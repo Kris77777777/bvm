@@ -1,0 +1,7 @@
+/vendor
+/.idea
+/.vscode
+/.vagrant
+framework/.env
+framework/storage/*.key
+framework/storage/framework
