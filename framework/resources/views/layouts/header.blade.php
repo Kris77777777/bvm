@@ -1,0 +1,48 @@
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ Hyvikk::get('app_name') }}</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url('files/'. Hyvikk::get('icon_img') ) }}" type="image/png">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ asset('assets/plugins/font-awesome/css/font-awesome.min.css') }}">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="{{asset('assets/css/ionicons.min.css')}}">
+    <!-- fullCalendar 2.2.5-->
+    <link rel="stylesheet" href="{{asset('assets/plugins/fullcalendar/fullcalendar.min.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/plugins/fullcalendar/fullcalendar.print.css')}}" media="print">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/datatables/dataTables.bootstrap4.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/cdn/buttons.dataTables.min.css')}}">
+    <!-- Select2 -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/select2/select2.min.css')}}">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{{asset('assets/css/dist/adminlte.min.css')}}">
+    <!-- iCheck -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/iCheck/flat/blue.css')}}">
+    <!-- iCheck for checkboxes and radio inputs -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/iCheck/all.css')}}">
+    <!-- Morris chart -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/morris/morris.css')}}">
+    <!-- jvectormap -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/jvectormap/jquery-jvectormap-1.2.2.css')}}">
+    <!-- bootstrap wysihtml5 - text editor -->
+    <link rel="stylesheet" href="{{asset('assets/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css')}}">
+    <!-- Google Font: Source Sans Pro -->
+    <link href="{{ asset('assets/css/fonts/fonts.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/pnotify.custom.min.css')}}" media="all" rel="stylesheet" type="text/css"/>
+    @yield("extra_css")
+
+    <script>
+        window.Laravel = {!! json_encode([
+                                  'csrfToken' => csrf_token(),
+                                  'subscription_url' => asset('assets/push_notification/push_subscription.php'),
+                                  'serviceWorkerUrl' => asset("serviceWorker.js")
+                                  ]) !!};
+    </script>
+
+    <!-- browser notification -->
+    <script type="text/javascript" src="{{asset('assets/push_notification/app.js')}}"></script>
+</head>
