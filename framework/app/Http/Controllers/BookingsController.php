@@ -27,8 +27,8 @@ class BookingsController extends Controller {
 		} else {
 			$data['data'] = Bookings::orderBy('id', 'desc')->get();
 		}
-		$data['types'] = IncCats::get();
-
+        	$data['types'] = IncCats::get();
+//        dd($data);
 		return view("bookings.index", $data);
 	}
 
