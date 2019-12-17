@@ -389,6 +389,8 @@ return [
 	'email' => 'Email Address',
 	'password' => 'Password',
 	'addDriver' => 'Add Driver',
+    'confirm'=>'Confirm Booking',
+    'reject'=>'Reject Booking',
 	'is_active' => 'Is Active?',
 	'editProfile' => 'Edit Profile',
 	'start_date' => 'Start Date',
@@ -557,5 +559,6 @@ return [
 	'tax_no' => 'Tax No',
 	'icon_img' => 'Icon Image',
 	'logo_img' => 'Logo Image',
+    'delivery'=>'Delivery',
 
 ];

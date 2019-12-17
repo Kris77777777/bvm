@@ -9,9 +9,22 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                  <h3 class="card-title">@lang('fleet.manage_customers')
-                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>
-                  </h3>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="float: left"><h3 class="card-title">@lang('fleet.manage_customers')</h3></div>
+                            <div class="pull-right" style="float: right">
+                                <a href="{{route("customers.create")}}"">
+                                    <button class="btn btn-success">
+                                        <i class="fa fa-plus"></i>
+                                        @lang('fleet.add_new')
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+{{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
+{{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
+{{--                  </h3>--}}
 
                 </div>
 
