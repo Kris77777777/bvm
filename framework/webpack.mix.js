@@ -11,12 +11,11 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.setPublicPath(path.normalize('../assets/dist'));
+mix.js('resources/assets/js/app.js', 'dist/js')
+    .js('resources/assets/js/axios.js', 'dist/js')
 
-mix.setResourceRoot(path.normalize('../assets/dist'));
-
-mix.js('resources/assets/js/app.js', 'js')
-    .js('resources/assets/js/axios.js', 'js')
+    //Driver
+    .js('resources/assets/js/driver/create.js', 'dist/js/driver')
 
     //CSS
     .sass('resources/assets/sass/app.scss', 'css').version();

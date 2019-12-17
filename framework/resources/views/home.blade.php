@@ -353,4 +353,7 @@ function random_color(i){
     window.location = "{{url('/')}}" + "?year=" + year; // redirect
   });
 </script>
+
+<script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+{{--<script src="{{ mix('js/driver/create.js') }}"></script>--}}
 @endsection

@@ -1,15 +1,15 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Http\Requests\Customers as CustomerRequest;
-use App\Model\User;
-// use App\Model\UserMeta;
+use App\Model\Customer;
 use Illuminate\Http\Request;
 use Validator;
 
 class CustomersController extends Controller {
 	public function index() {
-		$data['data'] = User::whereUser_type("C")->get();
+		$data['data'] = Customer::whereCustomer_type("C")->get();
 		return view("customers.index", $data);
 	}
 	public function create() {
@@ -17,22 +17,22 @@ class CustomersController extends Controller {
 	}
 	public function store(CustomerRequest $request) {
 
-		$id = User::create([
+		$id = Customer::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
 			"email" => $request->get("email"),
 			"password" => bcrypt("password"),
 			"user_type" => "C",
 			"api_token" => str_random(60),
 		])->id;
-		$user = User::find($id);
-		$user->first_name = $request->get("first_name");
-		$user->last_name = $request->get("last_name");
-		$user->address = $request->get("address");
-		$user->mobno = $request->get("phone");
-		$user->gender = $request->get('gender');
-		$user->save();
+		$customer = Customer::find($id);
+		$customer->first_name = $request->get("first_name");
+		$customer->last_name = $request->get("last_name");
+		$customer->address = $request->get("address");
+		$customer->mobno = $request->get("phone");
+		$customer->gender = $request->get('gender');
+		$customer->save();
 		/*
-			$meta = new UserMeta();
+			$meta = new CustomerMeta();
 			$meta->user_id = $id;
 			$meta->first_name = $request->get("first_name");
 			$meta->last_name = $request->get("last_name");
@@ -52,23 +52,21 @@ class CustomersController extends Controller {
 
 		if ($v->fails()) {
 			$d = 0;
-
 		} else {
-			$id = User::create([
+			$id = Customer::create([
 				"name" => $request->get("first_name") . " " . $request->get("last_name"),
 				"email" => $request->get("email"),
 				"password" => bcrypt("password"),
 				"user_type" => "C",
 				"api_token" => str_random(60),
 			])->id;
-			$user = User::find($id);
-			$user->first_name = $request->get("first_name");
-			$user->last_name = $request->get("last_name");
-			$user->address = $request->get("address");
-			$user->mobno = $request->get("phone");
-			$user->gender = $request->get('gender');
-			$user->save();
-			$d = User::whereUser_type("C")->get(["id", "name as text"]);
+			$customer = Customer::find($id);
+			$customer->first_name = $request->get("first_name");
+			$customer->last_name = $request->get("last_name");
+			$customer->address = $request->get("address");
+			$customer->mobno = $request->get("phone");
+			$customer->gender = $request->get('gender');
+			$customer->save();
 
 		}
 
@@ -76,33 +74,33 @@ class CustomersController extends Controller {
 
 	}
 	public function destroy(Request $request) {
-		// User::find($request->get('id'))->get_detail()->delete();
-		User::find($request->get('id'))->user_data()->delete();
-		User::find($request->get('id'))->delete();
+		// Customer::find($request->get('id'))->get_detail()->delete();
+		Customer::find($request->get('id'))->user_data()->delete();
+		Customer::find($request->get('id'))->delete();
 
 		return redirect()->route('customers.index');
 	}
 
 	public function edit($id) {
-		$index['data'] = User::whereId($id)->first();
+		$index['data'] = Customer::whereId($id)->first();
 		return view("customers.edit", $index);
 	}
 	public function update(CustomerRequest $request) {
 
-		$user = User::whereId($request->get("id"))->first();
-		$user->name = $request->get("first_name") . " " . $request->get("last_name");
-		$user->email = $request->get('email');
-		// $user->password = bcrypt($request->get("password"));
-		// $user->save();
-		$user->first_name = $request->get("first_name");
-		$user->last_name = $request->get("last_name");
-		$user->address = $request->get("address");
-		$user->mobno = $request->get("phone");
-		$user->gender = $request->get('gender');
-		$user->save();
+		$customer = Customer::whereId($request->get("id"))->first();
+		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
+		$customer->email = $request->get('email');
+		// $customer->password = bcrypt($request->get("password"));
+		// $customer->save();
+		$customer->first_name = $request->get("first_name");
+		$customer->last_name = $request->get("last_name");
+		$customer->address = $request->get("address");
+		$customer->mobno = $request->get("phone");
+		$customer->gender = $request->get('gender');
+		$customer->save();
 
 		/*
-			$meta = UserMeta::whereUser_id($request->get('id'))->first();
+			$meta = CustomerMeta::whereCustomer_id($request->get('id'))->first();
 			$meta->first_name = $request->get("first_name");
 			$meta->last_name = $request->get("last_name");
 			$meta->address = $request->get("address");
