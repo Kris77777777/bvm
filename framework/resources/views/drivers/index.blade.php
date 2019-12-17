@@ -37,18 +37,18 @@
                 <div class="card-body table-responsive">
                     <table class="table" id="data_table" style="padding-bottom: 15px">
                         <thead class="thead-inverse">
-                        <tr>
-                            <th>#</th>
-                            <th>@lang('fleet.driverImage')</th>
-                            <th>@lang('fleet.name')</th>
-                            <th>@lang('fleet.email')</th>
-                            <th>@lang('fleet.is_active')</th>
-                            <th>@lang('fleet.phone')</th>
-                            <th>@lang('fleet.assigned_vehicle')</th>
-                            <th>@lang('fleet.start_date')</th>
-                            <th>@lang('fleet.action')</th>
+                            <tr>
+                                <th>#</th>
+                                <th>@lang('fleet.driverImage')</th>
+                                <th>@lang('fleet.name')</th>
+                                <th>@lang('fleet.email')</th>
+                                <th>@lang('fleet.is_active')</th>
+                                <th>@lang('fleet.phone')</th>
+                                <th>@lang('fleet.assigned_vehicle')</th>
+                                <th>@lang('fleet.start_date')</th>
+                                <th>@lang('fleet.action')</th>
 
-                        </tr>
+                            </tr>
                         </thead>
                         <tbody>
 
@@ -193,6 +193,7 @@
                         <div class="modal-footer">
                             <button id="password" class="btn btn-info"
                                     type="submit">@lang('fleet.change_password')</button>
+                        </div>
                     </form>
                     <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')
                     </button>
@@ -207,6 +208,8 @@
 @endsection
 
 @section('script')
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{}}"></script>
     <script type="text/javascript">
 
         $("#del_btn").on("click", function () {
