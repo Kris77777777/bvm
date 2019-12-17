@@ -6,3 +6,7 @@ framework/.env
 framework/storage/*.key
 framework/storage/framework
 framework/storage/logs
+framework/package-lock.json
+framework/node_modules
+assets/dist
+uploads
