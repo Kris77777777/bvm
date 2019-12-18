@@ -282,7 +282,6 @@ class DriversController extends Controller {
 			'+263' => '+263');
 		return view("drivers.create", $data);
 	}
-
 	public function edit(User $driver) {
 		if ($driver->user_type != "D") {
 			return redirect("drivers");
