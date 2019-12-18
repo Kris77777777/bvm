@@ -1,0 +1,26 @@
+stages:
+- test
+- build
+- package
+- deploy
+
+before_script:
+
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+  - eval $(ssh-agent -s)
+  
+  - ssh-add <(echo "$SSH_KEY_KREUSNA_LAPTOP")
+  - mkdir -p ~/.ssh
+  - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
+deploy_development:
+  stage: deploy
+  type: deploy
+  environment:
+    name: development
+    url: 167.99.75.252
+  script:
+    - ssh root@167.99.75.252 "cd /var/www/bvm-dev.codingate.com && git fetch --all && git reset --hard FETCH_HEAD && sudo service php7.1-fpm restart && exit"
+    #- ssh root@159.65. "/root/document/penghuothDevServer.sh && exit"
+  only:
+    - development
