@@ -2,16 +2,19 @@
 
 namespace App\Model;
 
+use App\Http\Traits\Api\CustomerTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Kodeine\Metable\Metable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Customer extends Model
+class Customer extends Authenticatable
 {
     use Metable;
     use SoftDeletes;
     use Notifiable;
+    use CustomerTrait;
 
     protected $dates = ['deleted_at'];
 

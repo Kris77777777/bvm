@@ -14,6 +14,10 @@ class CustomerMobileResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return $this->only('id', 'name', 'email') + [
+            'address' => $this->getMeta('address'),
+            'phone_number' => $this->getMeta('mobno'),
+            'gender' => !$this->getMeta('gender') ? 'Female' : 'Male'
+        ];
     }
 }
