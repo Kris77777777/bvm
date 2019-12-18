@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 use App\Http\Requests\DriverRequest;
 use App\Model\Bookings;
+use App\Model\Driver;
 use App\Model\DriverLogsModel;
 use App\Model\DriverVehicleModel;
 use App\Model\ExpCats;
 use App\Model\IncCats;
 use App\Model\ServiceItemsModel;
-use App\Model\User;
 use App\Model\VehicleModel;
 use App\Rules\UniqueContractNumber;
 use App\Rules\UniqueEId;
@@ -23,22 +23,24 @@ use Redirect;
 
 class DriversController extends Controller {
 	public function index() {
-		$index['data'] = User::whereUser_type("D")->get();
+		$index['data'] = Driver::all();
 		return view("drivers.index", $index);
 	}
 
-	public function destroy(Request $request) {
-		User::find($request->get('id'))->user_data()->delete();
-		User::find($request->get('id'))->delete();
+	public function destroy(Request $request)
+    {
+		Driver::find($request->get('id'))->driver_data()->delete();
+		Driver::find($request->get('id'))->delete();
 
 		return redirect()->route('drivers.index');
 	}
 
-	public function create() {
-
+	public function create()
+    {
 		$exclude = DriverVehicleModel::select('vehicle_id')->get('vehicle_id')->pluck('vehicle_id')->toArray();
-		// dd($exclude);
+
 		$data['vehicles'] = VehicleModel::whereNotIn('id', $exclude)->get();
+
 		$data['phone_code'] = array('+93' => '+93',
 			'+358' => '+358',
 			'+355' => '+355',
@@ -282,13 +284,16 @@ class DriversController extends Controller {
 			'+263' => '+263');
 		return view("drivers.create", $data);
 	}
-	public function edit(User $driver) {
-		if ($driver->user_type != "D") {
-			return redirect("drivers");
-		}
-		$exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
+
+	public function edit(Driver $driver)
+    {
+//        if ($driver->user_type != "D") {
+//			return redirect("drivers");
+//		}
+        $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
 
 		$vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
+
 		$phone_code = array('+93' => '+93',
 			'+358' => '+358',
 			'+355' => '+355',
@@ -530,6 +535,7 @@ class DriversController extends Controller {
 			'+967' => '+967',
 			'+260' => '+260',
 			'+263' => '+263');
+
 		return view("drivers.edit", compact("driver", "phone_code", 'vehicles'));
 	}
 
@@ -540,21 +546,21 @@ class DriversController extends Controller {
 		$fileName1 = Str::uuid() . '.' . $extension;
 
 		$file->move($destinationPath, $fileName1);
-		$user = User::find($id);
-		$user->setMeta([$field => $fileName1]);
-		$user->save();
+		$driver = Driver::find($id);
+		$driver->setMeta([$field => $fileName1]);
+		$driver->save();
 
 	}
 
 	public function update(DriverRequest $request) {
 		$id = $request->get('id');
-		$user = User::find($id);
-		if ($user->vehicle_id != $request->vehicle_id) {
+		$driver = Driver::find($id);
+		if ($driver->vehicle_id != $request->vehicle_id) {
 			$vehicle = VehicleModel::find($request->get('vehicle_id'));
-			$vehicle->driver_id = $user->id;
+			$vehicle->driver_id = $driver->id;
 			$vehicle->save();
-			DriverLogsModel::create(['driver_id' => $user->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
-			DriverVehicleModel::updateOrCreate(['driver_id' => $user->id], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $user->id]);
+			DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
+			DriverVehicleModel::updateOrCreate(['driver_id' => $driver->id], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
 		}
 		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()) {
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
@@ -562,8 +568,8 @@ class DriversController extends Controller {
 
 		if (Input::hasFile('license_image') && Input::file('license_image')->isValid()) {
 			$this->upload_file(Input::file('license_image'), "license_image", $id);
-			$user->id_proof_type = "License";
-			$user->save();
+			$driver->id_proof_type = "License";
+			$driver->save();
 		}
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
@@ -571,22 +577,23 @@ class DriversController extends Controller {
 		}
 		// dd($request->all());
 
-		$user->name = $request->get("first_name") . " " . $request->get("last_name");
-		$user->email = $request->get('email');
-		$user->save();
-		// $user->driver_image = $request->get('driver_image');
+		$driver->name = $request->get("first_name") . " " . $request->get("last_name");
+		$driver->email = $request->get('email');
+		$driver->save();
+		// $driver->driver_image = $request->get('driver_image');
 		$form_data = $request->all();
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);
 
-		$user->setMeta($form_data);
-		$user->save();
+		$driver->setMeta($form_data);
+		$driver->save();
 
 		return Redirect::route("drivers.index");
 	}
 
 	public function store(Request $request) {
+
 		$request->validate([
 			'emp_id' => ['required', new UniqueEId],
 			'license_number' => ['required', new UniqueLicenceNumber],
@@ -600,22 +607,23 @@ class DriversController extends Controller {
 			'start_date' => 'date|date_format:Y-m-d',
 		]);
 
-		$id = User::create([
+		$id = Driver::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
 			"email" => $request->get("email"),
 			"password" => bcrypt($request->get("password")),
 			"user_type" => "D",
 			'api_token' => str_random(60),
 		])->id;
-		$user = User::find($id);
+		$driver = Driver::find($id);
 		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()) {
+
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
 		}
 
 		if (Input::hasFile('license_image') && Input::file('license_image')->isValid()) {
 			$this->upload_file(Input::file('license_image'), "license_image", $id);
-			$user->id_proof_type = "License";
-			$user->save();
+			$driver->id_proof_type = "License";
+			$driver->save();
 		}
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
@@ -626,21 +634,21 @@ class DriversController extends Controller {
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);
-		$user->setMeta($form_data);
-		$user->save();
+		$driver->setMeta($form_data);
+		$driver->save();
 
 		$vehicle = VehicleModel::find($request->get('vehicle_id'));
-		$vehicle->driver_id = $user->id;
+		$vehicle->driver_id = $driver->id;
 		$vehicle->save();
-		DriverLogsModel::create(['driver_id' => $user->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
-		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $user->id]);
+		DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
+		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
 		return Redirect::route("drivers.index");
 
 	}
 
 	public function enable($id) {
-		// $driver = UserMeta::whereUser_id($id)->first();
-		$driver = User::find($id);
+		// $driver = DriverMeta::whereDriver_id($id)->first();
+		$driver = Driver::find($id);
 		$driver->is_active = 1;
 		$driver->save();
 		return Redirect::route("drivers.index");
@@ -648,8 +656,8 @@ class DriversController extends Controller {
 	}
 
 	public function disable($id) {
-		// $driver = UserMeta::whereUser_id($id)->first();
-		$driver = User::find($id);
+		// $driver = DriverMeta::whereDriver_id($id)->first();
+		$driver = Driver::find($id);
 		$driver->is_active = 0;
 		$driver->save();
 		return Redirect::route("drivers.index");
@@ -965,9 +973,9 @@ class DriversController extends Controller {
 	// driver records from firebase
 	public function firebase() {
 
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
-		// $data = Firebase::get('/User_Locations/');
+		// $data = Firebase::get('/Driver_Locations/');
 
 		// dd($data);
 		$details = json_decode($data, true);
@@ -986,7 +994,7 @@ class DriversController extends Controller {
 	}
 
 	public function driver_maps() {
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
 		$all_data = json_decode($data, true);
 		$drivers = array();
@@ -1006,9 +1014,9 @@ class DriversController extends Controller {
 	}
 
 	public function markers() {
-		// $data = Firebase::get('/User_Locations/');
+		// $data = Firebase::get('/Driver_Locations/');
 
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
 		$details = json_decode($data, true);
 
@@ -1036,9 +1044,9 @@ class DriversController extends Controller {
 
 	//temp
 	public function markers_filter($id) {
-		// $data = Firebase::get('/User_Locations/');
+		// $data = Firebase::get('/Driver_Locations/');
 
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
 		$details = json_decode($data, true);
 
@@ -1077,7 +1085,7 @@ class DriversController extends Controller {
 
 	// marker with status selection in dropdown
 	public function track_markers($id) {
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
 		$details = json_decode($data, true);
 
@@ -1120,7 +1128,7 @@ class DriversController extends Controller {
 	// view of single driver tracking
 	public function track_driver($id) {
 
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
 		$details = $index['details'] = json_decode($data, true);
 		foreach ($details as $d) {
@@ -1142,7 +1150,7 @@ class DriversController extends Controller {
 	}
 
 	public function single_driver($id) {
-		$data = Firebase::get('/User_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
+		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 
 		$details = json_decode($data, true);
 		foreach ($details as $d) {
