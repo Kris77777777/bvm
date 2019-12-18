@@ -9,7 +9,7 @@ use Validator;
 
 class CustomersController extends Controller {
 	public function index() {
-		$data['data'] = Customer::whereCustomer_type("C")->get();
+		$data['data'] = Customer::all();
 		return view("customers.index", $data);
 	}
 	public function create() {
@@ -75,7 +75,7 @@ class CustomersController extends Controller {
 	}
 	public function destroy(Request $request) {
 		// Customer::find($request->get('id'))->get_detail()->delete();
-		Customer::find($request->get('id'))->user_data()->delete();
+		Customer::find($request->get('id'))->customer_data()->delete();
 		Customer::find($request->get('id'))->delete();
 
 		return redirect()->route('customers.index');
