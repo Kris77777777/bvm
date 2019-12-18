@@ -2,7 +2,6 @@
 
 @section('content')
     @php($modules=unserialize(Auth::user()->getMeta('module')))
-    <?php dd($modules);?>
     <div class="row">
         <div class="col-md-12">
             <div class="card card-default">

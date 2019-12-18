@@ -282,7 +282,6 @@ class DriversController extends Controller {
 			'+263' => '+263');
 		return view("drivers.create", $data);
 	}
-
 	public function edit(User $driver) {
 		if ($driver->user_type != "D") {
 			return redirect("drivers");
@@ -588,7 +587,6 @@ class DriversController extends Controller {
 	}
 
 	public function store(Request $request) {
-
 		$request->validate([
 			'emp_id' => ['required', new UniqueEId],
 			'license_number' => ['required', new UniqueLicenceNumber],
@@ -611,7 +609,6 @@ class DriversController extends Controller {
 		])->id;
 		$user = User::find($id);
 		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()) {
-
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
 		}
 
