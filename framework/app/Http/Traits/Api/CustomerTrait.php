@@ -45,18 +45,10 @@ trait CustomerTrait
         if (auth('customers')->attempt(['email' => $request->email,
             'password' => $request->password
         ])) {
-            $credential = auth()->user();
-
-            $user = self::with('media')->where('id', $credential->id)->first();
-
-            $auth = self::getLoginAccess(
+            return self::getLoginAccess(
                 $request,
-                $credential->id
+                self::find(auth('customers')->user()->id)
             );
-
-            $auth['user'] = $user;
-
-            return $auth;
         }
 
         return false;

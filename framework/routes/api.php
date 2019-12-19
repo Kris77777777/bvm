@@ -42,3 +42,13 @@ Route::namespace ('Api')->middleware(['throttle', 'auth:api'])->group(function (
 Route::middleware('auth:api')->post('/user', function (Request $request) {
 	return $request->user();
 });
+
+Route::namespace ('Api')->group(function () {
+    Route::post('/authorize', 'AuthController@getAuthorizeCode');
+
+    Route::group(['prefix' => 'customer'], function () {
+        Route::group(['prefix' => 'auth'], function () {
+            Route::post('login', 'CustomerAuthController@login');
+        });
+    });
+});
