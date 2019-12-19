@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html>
     @include('layouts.header')
-
     <body class="hold-transition sidebar-mini">
-
         {!! Form::hidden('loggedinuser',Auth::user()->id,['id'=>'loggedinuser']) !!}
-
         {!! Form::hidden('user_type',Auth::user()->user_type,['id'=>'user_type']) !!}
-
         <div class="wrapper">
             <!-- Navbar -->
             <nav class="main-header navbar navbar-expand bg-white navbar-light border-bottom">
@@ -182,7 +178,6 @@
                     </div><!-- /.container-fluid -->
                 </div>
                 <!-- /.content-header -->
-
                 <!-- Main content -->
                 <section class="content">
                     <div class="container-fluid">
@@ -191,7 +186,6 @@
                 </section>
                 <!-- /.content -->
             </div>
-
             <!-- /.content-wrapper -->
             <footer class="main-footer">
                 <strong>@lang('fleet.copyright') &copy; 2017-{{date("Y")}} <a href="https://codingate.com">Codingate

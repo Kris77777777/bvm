@@ -19,11 +19,9 @@ class HomeController extends Controller {
 		if (Auth::user()->user_type == "D") {
 			$index['data'] = User::whereId(Auth::user()->id)->first();
 			$index['bookings'] = Bookings::orderBy('id', 'desc')->where('driver_id', Auth::user()->id)->get();
-
 			$index['total'] = Bookings::whereDriver_id(Auth::user()->id)->get()->count();
 			// $index['vehicle'] = VehicleModel::where('driver_id', Auth::user()->id)->first();
 			return view("drivers.profile", $index);
-
 		} elseif (Auth::user()->user_type == "C") {
 			$data['income'] = DB::select(DB::raw("select sum(amount) as income from income where deleted_at is null and user_id =" . Auth::user()->id));
 			$data['total_kms'] = DB::select(DB::raw("select sum(mileage) as total_kms from income where deleted_at is null and user_id =" . Auth::user()->id));
@@ -39,7 +37,6 @@ class HomeController extends Controller {
 						if (starts_with($times[1], 'hour')) {
 							$data['travel_time'] += $times[0] * 60;
 						}
-
 						if (starts_with($times[1], 'min')) {
 							$data['travel_time'] += $times[0];
 						}
@@ -47,34 +44,27 @@ class HomeController extends Controller {
 							$data['travel_time'] += $times[0] * 24 * 60;
 						}
 					}
-
 					if (sizeof($times) == 4) {
 						if (starts_with($times[1], 'hour')) {
 							$data['travel_time'] += $times[0] * 60;
 						}
-
 						if (starts_with($times[1], 'day')) {
 							$data['travel_time'] += $times[0] * 24 * 60;
 						}
-
 						if (starts_with($times[3], 'hour')) {
 							$data['travel_time'] += $times[2] * 60;
 						}
-
 						if (starts_with($times[3], 'min')) {
 							$data['travel_time'] += $times[2];
 						}
 					}
-
 					if (sizeof($times) == 6) {
 						if (starts_with($times[1], 'day')) {
 							$data['travel_time'] += $times[0] * 24 * 60;
 						}
-
 						if (starts_with($times[3], 'hour')) {
 							$data['travel_time'] += $times[2] * 60;
 						}
-
 						if (starts_with($times[5], 'min')) {
 							$data['travel_time'] += $times[4];
 						}
@@ -94,11 +84,9 @@ class HomeController extends Controller {
 			foreach ($years as $year) {
 				$y[$year->years] = $year->years;
 			}
-
 			if ($years == null) {
 
 				$y[date('Y')] = date('Y');
-
 			}
 			$index['year_select'] = $pass_year;
 			$index['years'] = $y;
@@ -115,30 +103,23 @@ class HomeController extends Controller {
 			$index['expense'] = Expense::whereRaw('year(date) = ? and month(date)=?', [date("Y"), date("n")])->sum("amount");
 			$index['yearly_income'] = $this->yearly_income($pass_year);
 			$index['yearly_expense'] = $this->yearly_expense($pass_year);
-
 			$index['expenses'] = DB::select(DB::raw("select sum(amount) as expense, vehicle_id from expense where deleted_at is null and year(date)=" . date("Y") . " and month(date)=" . date("n") . " group by vehicle_id"));
-
 			$vv = array();
 			$all_vehicles = VehicleModel::get();
 			foreach ($all_vehicles as $key) {
 				$vv[$key->id] = $key->make . "-" . $key->model . "-" . $key->license_plate;
 			}
 			$index['vehicle_name'] = $vv;
-
 			return view('home', $index);
 		}
-
 	}
-
 	private function yearly_income($year) {
 		$incomes = DB::select('select monthname(date) as mnth,sum(amount) as tot from income where year(date)=? and  deleted_at is null group by month(date)', [$year]);
 		$months = ["January" => 0, "February" => 0, "March" => 0, "April" => 0, "May" => 0, "June" => 0, "July" => 0, "August" => 0, "September" => 0, "October" => 0, "November" => 0, "December" => 0];
 		$income2 = array();
 
 		foreach ($incomes as $income) {
-
 			$income2[$income->mnth] = $income->tot;
-
 		}
 		$yr = array_merge($months, $income2);
 		return implode(",", $yr);
@@ -147,14 +128,10 @@ class HomeController extends Controller {
 		$incomes = DB::select('select monthname(date) as mnth,sum(amount) as tot from expense where year(date)=? and  deleted_at is null group by month(date)', [$year]);
 		$months = ["January" => 0, "February" => 0, "March" => 0, "April" => 0, "May" => 0, "June" => 0, "July" => 0, "August" => 0, "September" => 0, "October" => 0, "November" => 0, "December" => 0];
 		$income2 = array();
-
 		foreach ($incomes as $income) {
-
 			$income2[$income->mnth] = $income->tot;
-
 		}
 		$yr = array_merge($months, $income2);
 		return implode(",", $yr);
-
 	}
 }

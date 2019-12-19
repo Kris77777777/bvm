@@ -115,7 +115,6 @@
                                                                                               style="color: #5cb85c;"></span> @lang('fleet.enable_driver')
                                                 </a>
                                             @endif
-
                                         </div>
                                     </div>
                                     {!! Form::open(['url' => 'drivers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
@@ -124,26 +123,17 @@
 
                                     {!! Form::close() !!}
                                 </td>
-
-
                             </tr>
                         @endforeach
-
-
                         </tbody>
                     </table>
-
                 </div>
             </div>
         </div>
-
     </div>
-
-
     <!-- Modal -->
     <div id="myModal" class="modal fade" role="dialog">
         <div class="modal-dialog">
-
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
@@ -154,23 +144,18 @@
                     <p>@lang('fleet.confirm_delete')</p>
                 </div>
                 <div class="modal-footer">
-                    <button id="del_btn" class="btn btn-danger" type="button"
-                            data-submit="">@lang('fleet.delete')</button>
+                    <button id="del_btn" class="btn btn-danger" type="button" data-submit="">@lang('fleet.delete')</button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')
                     </button>
-
                 </div>
             </div>
-
         </div>
     </div>
-
     <!-- Modal -->
 
     <!-- Modal -->
     <div id="changepass" class="modal fade" role="dialog">
         <div class="modal-dialog">
-
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">

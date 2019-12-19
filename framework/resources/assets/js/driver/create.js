@@ -1,4 +1,4 @@
-createDriver=new vue({
+createDriver=new Vue({
     el:'#createDriver',
     data:{
        data:{first_name:'',
@@ -44,7 +44,7 @@ createDriver=new vue({
                 if(result) {
                     this.save();
                 } else {
-                    hideLoading();
+                    //hideLoading();
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }

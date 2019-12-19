@@ -113,15 +113,6 @@
                                 </div>
                             </div>
                         @endif
-                            <div class="col-lg-4  col-xs-6">
-                                <div class="info-box">
-                                    <span class="info-box-icon bg-success"><i class="fa fa-b"></i></span>
-                                    <div class="info-box-content">
-                                        <span class="info-box-text">@lang('fleet.delivery')</span>
-                                        <span class="info-box-number">0</span>
-                                    </div>
-                                </div>
-                            </div>
                     </div>
                 </div>
             </div>

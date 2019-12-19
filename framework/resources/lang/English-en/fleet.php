@@ -390,7 +390,7 @@ return [
 	'password' => 'Password',
 	'addDriver' => 'Add Driver',
     'confirm'=>'Confirm Booking',
-    'reject'=>'Reject Booking',
+    'cancel'=>'Cancel Booking',
 	'is_active' => 'Is Active?',
 	'editProfile' => 'Edit Profile',
 	'start_date' => 'Start Date',
@@ -560,5 +560,9 @@ return [
 	'icon_img' => 'Icon Image',
 	'logo_img' => 'Logo Image',
     'delivery'=>'Delivery',
-
+    'truck'=>'Trucks',
+    'new_truck'=>'New Truck',
+    'manage_trucks'=>'Manage Trucks',
+    'password'=>'Password',
+    'addTruck'=>'Add Truck',
 ];

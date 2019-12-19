@@ -200,6 +200,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::get("/set-email", "SettingsController@set_email")->middleware('userpermission:S');
 	Route::post("/set-content/{type}", "SettingsController@set_content")->middleware('userpermission:S');
 	Route::post('enable-mail', 'SettingsController@enable_mail')->middleware('userpermission:S');
+	//truck
+    Route::resource('/truck','TruckController');
 });
 
 Route::group(['middleware' => ['lang_check', 'auth']], function () {
