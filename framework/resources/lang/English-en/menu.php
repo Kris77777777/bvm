@@ -38,4 +38,11 @@ return [
 	'profile' => 'Profile',
 	'logout' => "Logout",
 	'calendar' => 'Booking Calendar',
+    'truck_management'=>'Truck Management',
+    'truck'=>'Truck Inspection',
+    'maintenance'=>'Maintenance',
+    'stock'=>"Stock",
+    'stockTracking'=>'Stock Tracking',
+    'productManagement'=>'Product Management',
+    'product'=>'Product',
 ];

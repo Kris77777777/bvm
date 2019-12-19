@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html>
     @include('layouts.header')
-
     <body class="hold-transition sidebar-mini">
-
         {!! Form::hidden('loggedinuser',Auth::user()->id,['id'=>'loggedinuser']) !!}
-
         {!! Form::hidden('user_type',Auth::user()->user_type,['id'=>'user_type']) !!}
-
         <div class="wrapper">
             <!-- Navbar -->
             <nav class="main-header navbar navbar-expand bg-white navbar-light border-bottom">
@@ -17,7 +13,6 @@
                         <a class="nav-link" data-widget="pushmenu" href="#"><i class="fa fa-bars"></i></a>
                     </li>
                 </ul>
-
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
                     <!-- Notifications Dropdown Menu -->
@@ -30,18 +25,24 @@
                         @php($user= Auth::user())
                         @foreach ($user->unreadNotifications as $notification)
                             @if($notification->type == "App\Notifications\RenewRegistration")
-                                @php($r++)
+{{--                                @php($r++)--}}
+                                @php($GLOBALS['r']+1)
                             @elseif($notification->type == "App\Notifications\RenewInsurance")
-                                @php($i++)
+{{--                                @php($i++)--}}
+                                @php($GLOBALS['i']+1)
                             @elseif($notification->type == "App\Notifications\RenewVehicleLicence")
-                                @php($l++)
+{{--                                @php($l++)--}}
+                                @php($GLOBALS['l']+1)
                             @elseif($notification->type == "App\Notifications\RenewDriverLicence")
-                                @php($d++)
+{{--                                @php($d++)--}}
+                                @php($GLOBALS['d']+1)
                             @elseif($notification->type == "App\Notifications\ServiceReminderNotification")
-                                @php($s++)
+{{--                                @php($s++)--}}
+                                @php($GLOBALS['s']+1)
                             @endif
                         @endforeach
                         @php($n = $r + $i +$l + $d + $s)
+{{--                            @php($n=$GLOBALS['i']+$GLOBALS['l']+$GLOBALS['d']+$GLOBALS['s'])--}}
                         <li class="nav-item dropdown">
                             <a class="nav-link" data-toggle="dropdown" href="#">
                                 <i class="fa fa-bell-o"></i>
@@ -78,7 +79,6 @@
                             </div>
                         </li>
                     @endif
-
                     <!-- logout -->
                     <li class="nav-item dropdown">
                         <a class="nav-link" data-toggle="dropdown" href="#">
@@ -133,14 +133,11 @@
                                         <a href="{{ url('change-details/'.Auth::user()->id)}}"
                                            class="btn btn-secondary btn-flat"><i
                                                     class="fa fa-edit"></i> @lang('fleet.editProfile')</a>
-
                                         <a href="{{ route('logout') }}"
                                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                                            class="btn btn-secondary btn-flat pull-right"> <i class="fa fa-sign-out"></i>
                                             @lang('menu.logout')
                                         </a>
-
-
                                         <form id="logout-form" action="{{ route('logout') }}" method="POST"
                                               style="display: none;">
                                             {{ csrf_field() }}
@@ -182,7 +179,6 @@
                     </div><!-- /.container-fluid -->
                 </div>
                 <!-- /.content-header -->
-
                 <!-- Main content -->
                 <section class="content">
                     <div class="container-fluid">
@@ -191,7 +187,6 @@
                 </section>
                 <!-- /.content -->
             </div>
-
             <!-- /.content-wrapper -->
             <footer class="main-footer">
                 <strong>@lang('fleet.copyright') &copy; 2017-{{date("Y")}} <a href="https://codingate.com">Codingate

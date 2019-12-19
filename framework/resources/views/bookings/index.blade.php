@@ -45,7 +45,7 @@
                                 <th style="width:8% !important">@lang('fleet.amount')</th>
                                 <th style="width:8% !important">@lang('fleet.action')</th>
                                 <th style="width:8% !important">@lang('fleet.confirm')</th>
-                                <th style="width:8% !important;">@lang('fleet.reject')</th>
+                                <th style="width:8% !important;">@lang('fleet.cancel')</th>
 
                             </tr>
                             </thead>
@@ -170,7 +170,7 @@
                                         <button type="button" class="btn btn-primary">Confirm</button>
                                     </td>
                                     <td>
-                                        <button type="button" class="btn btn-danger">Reject</button>
+                                        <button type="button" class="btn btn-danger">Cancel</button>
                                     </td>
                                 </tr>
                             @endforeach

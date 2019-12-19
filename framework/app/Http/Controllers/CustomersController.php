@@ -16,7 +16,6 @@ class CustomersController extends Controller {
 		return view("customers.create");
 	}
 	public function store(CustomerRequest $request) {
-
 		$id = Customer::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
 			"email" => $request->get("email"),
