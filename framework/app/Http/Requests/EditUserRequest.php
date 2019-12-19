@@ -21,7 +21,7 @@ class EditUserRequest extends FormRequest {
 
 	public function rules() {
 		return [
-			'module' => 'required',
+//			'module' => 'required',
 			'first_name' => 'required',
 			'last_name' => 'required',
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
