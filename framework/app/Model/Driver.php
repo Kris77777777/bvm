@@ -2,16 +2,18 @@
 
 namespace App\Model;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Http\Traits\Api\DriverTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Kodeine\Metable\Metable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Driver extends Model
+class Driver extends Authenticatable
 {
     use Metable;
     use SoftDeletes;
     use Notifiable;
+    use DriverTrait;
 
     protected $dates = ['deleted_at'];
 

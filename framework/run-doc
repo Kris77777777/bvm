@@ -1,0 +1,4 @@
+#!/bin/bash
+cd resources/assets/api
+cd customerdoc && apidoc -o ../../../../../assets/api/customer/doc/ ;
+cd ../driverdoc && apidoc -o ../../../../../assets/api/driver/doc/ ;
