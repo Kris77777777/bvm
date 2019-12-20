@@ -51,4 +51,10 @@ Route::namespace ('Api')->group(function () {
             Route::post('login', 'CustomerAuthController@login');
         });
     });
+
+    Route::group(['prefix' => 'driver'], function () {
+        Route::group(['prefix' => 'auth'], function () {
+            Route::post('login', 'DriverAuthController@login');
+        });
+    });
 });

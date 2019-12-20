@@ -1,0 +1,12 @@
+{
+    "name": "Customer BVM API",
+    "version": "0.1.0",
+    "description": "Customer BVM API Doc",
+    "title": "Customer BVM API",
+    "url": "http://bvm-admin-dev.codingate.com",
+    "sampleUrl": "http://bvm-admin-dev.codingate.com",
+    "template": {
+        "withCompare": false,
+        "withGenerator": false
+    }
+}

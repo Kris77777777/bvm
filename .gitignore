@@ -10,4 +10,5 @@ framework/node_modules
 framework/public/dist
 framework/public/mix-manifest.json
 framework/vendor
-uploads
+uploads/
+assets/api
