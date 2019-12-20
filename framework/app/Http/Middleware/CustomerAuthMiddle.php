@@ -3,8 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Core\DateLib;
-use App\Models\Customer;
-use App\Models\CustomerLoginAccess;
+use App\Model\Customer;
+use App\Model\CustomerLoginAccess;
 use Closure;
 
 class CustomerAuthMiddle
@@ -22,15 +22,14 @@ class CustomerAuthMiddle
 
         if($token) {
             $auth = CustomerLoginAccess::where('access_token', $token)
-                ->join('customers', 'customers.id', 'customer_login_accesses.customer_id')
-                ->where('customers.enable_status', true)
-                ->where('customers.delete_status', false)
-                ->where('customer_login_accesses.expired_date', '>', DateLib::getNow()->toDateTimeString())
-                ->get(['customers.id'])->first();
-            if($auth){
-                $customer = Customer::find($auth->id);
+                ->where('expired_date', '>', DateLib::getNow()->toDateTimeString())
+                ->first();
+
+            $customer = Customer::find($auth->customer_id ?? null);
+
+            if($customer){
                 auth()->login($customer);
-                $request['auth_id'] = $customer['id'];
+                $request['auth_id'] = $customer->id;
                 $request['access_token'] = $token;
                 return $next($request);
             } if($must_auth == 1) {

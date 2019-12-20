@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Api\Customer\Profile;
+namespace App\Http\Requests\Api\Driver\Profile;
 
 use App\Http\Requests\Api\DefaultFormRequest;
 
-class CustomerUpdateRequest extends DefaultFormRequest
+class DriverUpdateProfileRequest extends DefaultFormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,7 +14,9 @@ class CustomerUpdateRequest extends DefaultFormRequest
     public function rules()
     {
         return [
-
+            'name' => 'required',
+            'email' => 'required',
+            'phone_number' => 'required',
         ];
     }
 }

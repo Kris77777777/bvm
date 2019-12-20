@@ -11,23 +11,23 @@ use Exception;
 
 class DriverAuthController extends ApiController
 {
-    public function verifyCode(DriverVerifyForgetCodeRequest $request) {
-        DB::beginTransaction();
-        try {
-            $request->merge(['phone_number' => phone($request->phone_number, 'kh')]);
-            $driver = Driver::verifyCode($request);
-
-            if(!$driver || $driver === -1) {
-                return self::fail(__('messages.validation.invalid_verify_code'));
-            }
-
-            DB::commit();
-            return $this->ok($driver);
-        } catch (Exception $e) {
-            DB::rollback();
-            return $this->fail($e->getMessage(), 500);
-        }
-    }
+//    public function verifyCode(DriverVerifyForgetCodeRequest $request) {
+//        DB::beginTransaction();
+//        try {
+//            $request->merge(['phone_number' => phone($request->phone_number, 'kh')]);
+//            $driver = Driver::verifyCode($request);
+//
+//            if(!$driver || $driver === -1) {
+//                return self::fail(__('messages.validation.invalid_verify_code'));
+//            }
+//
+//            DB::commit();
+//            return $this->ok($driver);
+//        } catch (Exception $e) {
+//            DB::rollback();
+//            return $this->fail($e->getMessage(), 500);
+//        }
+//    }
 
     /**
      * User Login
@@ -74,26 +74,26 @@ class DriverAuthController extends ApiController
         }
     }
 
-    /**
-     * Add Push Token
-     *
-     * @param DriverAddPushTokenRequest $request
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function addPushToken(DriverAddPushTokenRequest $request) {
-        DB::beginTransaction();
-        try{
-            AuthorizeToken::where('push_token', $request->push_token)
-                ->update(['push_token' => null]);
-
-            AuthorizeToken::where('token', $request['authorize_token'])
-                ->update(['push_token' => $request->push_token]);
-
-            DB::commit();
-            return self::ok("Adding push token successfully!");
-        }catch (Exception $ex) {
-            DB::rollback();
-            return self::fail($ex->getMessage(), 500);
-        }
-    }
+//    /**
+//     * Add Push Token
+//     *
+//     * @param DriverAddPushTokenRequest $request
+//     * @return \Illuminate\Http\JsonResponse
+//     */
+//    public function addPushToken(DriverAddPushTokenRequest $request) {
+//        DB::beginTransaction();
+//        try{
+//            AuthorizeToken::where('push_token', $request->push_token)
+//                ->update(['push_token' => null]);
+//
+//            AuthorizeToken::where('token', $request['authorize_token'])
+//                ->update(['push_token' => $request->push_token]);
+//
+//            DB::commit();
+//            return self::ok("Adding push token successfully!");
+//        }catch (Exception $ex) {
+//            DB::rollback();
+//            return self::fail($ex->getMessage(), 500);
+//        }
+//    }
 }

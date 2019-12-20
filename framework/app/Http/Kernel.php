@@ -41,6 +41,8 @@ class Kernel extends HttpKernel {
 		'officeadmin' => \App\Http\Middleware\OfficeAdmin::class,
 		'lang_check' => \App\Http\Middleware\SetLocale::class,
 		'canInstall' => \App\Http\Middleware\canInstall::class,
-		'userpermission' => \App\Http\Middleware\UserPermission::class,
+        'userpermission' => \App\Http\Middleware\UserPermission::class,
+        'customer.auth' => \App\Http\Middleware\CustomerAuthMiddle::class,
+        'driver.auth' => \App\Http\Middleware\DriverAuthMiddle::class,
 	];
 }

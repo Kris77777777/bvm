@@ -49,12 +49,24 @@ Route::namespace ('Api')->group(function () {
     Route::group(['prefix' => 'customer'], function () {
         Route::group(['prefix' => 'auth'], function () {
             Route::post('login', 'CustomerAuthController@login');
+            Route::post('logout', 'CustomerAuthController@logout');
+
+            Route::group(['prefix' => 'profile', 'middleware' => 'customer.auth'], function () {
+                Route::get('/', 'CustomerController@getProfile');
+                Route::post('/', 'CustomerController@updateProfile')->middleware('customer.auth');
+            });
         });
     });
 
     Route::group(['prefix' => 'driver'], function () {
         Route::group(['prefix' => 'auth'], function () {
             Route::post('login', 'DriverAuthController@login');
+            Route::post('logout', 'DriverAuthController@logout')->middleware('driver.auth');
+
+            Route::group(['prefix' => 'profile', 'middleware' => 'driver.auth'], function () {
+                Route::get('', 'DriverController@getProfile');
+                Route::post('', 'DriverController@updateProfile');
+            });
         });
     });
 });
