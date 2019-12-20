@@ -17,7 +17,8 @@ class DriverMobileResource extends JsonResource
         return $this->only('id', 'name', 'email') + [
             'address' => $this->getMeta('address'),
             'phone_number' => $this->getMeta('mobno'),
-            'gender' => !$this->getMeta('gender') ? 'Female' : 'Male'
-        ];
+            'gender' => !$this->getMeta('gender') ? 'Female' : 'Male',
+            'driver_image' => $this->getMeta('driver_image') ? url('uploads/'.$this->getMeta('driver_image')) : null
+       ];
     }
 }

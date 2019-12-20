@@ -3,6 +3,7 @@
 namespace App\Http\Traits\Api;
 
 use App\Core\DateLib;
+use App\Core\MediaLib;
 use App\Http\Resources\Driver\DriverMobileResource;
 use App\Model\DriverLoginAccess;
 use Illuminate\Support\Facades\Password;
@@ -52,5 +53,32 @@ trait DriverTrait
         }
 
         return false;
+    }
+
+    public static function updateProfile($request)
+    {
+        $driver = auth()->user();
+
+        $driver->update($request->only('name', 'email', 'phone_number'));
+
+        if(isset($request->passowrd)) {
+            $driver->update(['password' => bcrypt($request->passowrd)]);
+        }
+
+        $name = explode(' ', $request->name);
+
+        if(count($name) > 1) {
+            $last_name = $name[count($name) - 1];
+        }
+        unset($name[count($name) - 1]);
+        $driver->first_name = implode(' ', $name);
+        $driver->last_name = $last_name;
+
+        if(isset($request->image)) {
+            $driver->driver_image = MediaLib::generateImageBase64($request->image);
+        }
+
+        $driver->save();
+        return $driver;
     }
 }
