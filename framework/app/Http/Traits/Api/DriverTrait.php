@@ -65,14 +65,16 @@ trait DriverTrait
             $driver->update(['password' => bcrypt($request->passowrd)]);
         }
 
-        $name = explode(' ', $request->name);
+        if(isset($request->name)) {
+            $name = explode(' ', $request->name);
 
-        if(count($name) > 1) {
-            $last_name = $name[count($name) - 1];
+            if(count($name) > 1) {
+                $last_name = $name[count($name) - 1];
+            }
+            unset($name[count($name) - 1]);
+            $driver->first_name = implode(' ', $name);
+            $driver->last_name = $last_name;
         }
-        unset($name[count($name) - 1]);
-        $driver->first_name = implode(' ', $name);
-        $driver->last_name = $last_name;
 
         if(isset($request->image)) {
             $driver->driver_image = MediaLib::generateImageBase64($request->image);

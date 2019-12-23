@@ -65,14 +65,16 @@ trait CustomerTrait
             $customer->update(['password' => bcrypt($request->passowrd)]);
         }
 
-        $name = explode(' ', $request->name);
+        if(isset($request->name)) {
+            $name = explode(' ', $request->name);
 
-        if(count($name) > 1) {
-            $last_name = $name[count($name) - 1];
+            if(count($name) > 1) {
+                $last_name = $name[count($name) - 1];
+            }
+            unset($name[count($name) - 1]);
+            $customer->first_name = implode(' ', $name);
+            $customer->last_name = $last_name;
         }
-        unset($name[count($name) - 1]);
-        $customer->first_name = implode(' ', $name);
-        $customer->last_name = $last_name;
 
         if(isset($request->image)) {
             $customer->customer_image = MediaLib::generateImageBase64($request->image);

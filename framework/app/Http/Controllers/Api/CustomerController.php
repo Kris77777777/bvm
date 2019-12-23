@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Requests\Api\Customer\Profile\CustomerUpdateProfileRequest;
 use App\Http\Resources\Customer\CustomerMobileResource;
 use App\Model\Customer;
 use DB;
 use Exception;
+use Illuminate\Http\Request;
 
 class CustomerController extends ApiController
 {
@@ -20,7 +20,7 @@ class CustomerController extends ApiController
         }
     }
 
-    public function updateProfile(CustomerUpdateProfileRequest $request)
+    public function updateProfile(Request $request)
     {
         try {
             DB::BeginTransaction();

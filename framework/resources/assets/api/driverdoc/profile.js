@@ -33,11 +33,11 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
- * @apiParam {string} name              Name
- * @apiParam {string} phone_number      Phone Number
- * @apiParam {string} email             Email
+ * @apiParam {string} [name]            Name
+ * @apiParam {string} [phone_number]      Phone Number
+ * @apiParam {string} [email]             Email
  * @apiParam {string} [password]        Password
- * @apiParam {string} image             Image
+ * @apiParam {string} [image]             Image
  *
  * @apiExample {curl} Example usage:
 {
