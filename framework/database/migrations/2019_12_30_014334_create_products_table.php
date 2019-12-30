@@ -19,6 +19,7 @@ class CreateProductsTable extends Migration
             $table->string('code');
             $table->text('description')->nullable();
             $table->boolean('status')->default(1);
+            $table->string('image');
             $table->softDeletes();
             $table->timestamps();
         });
