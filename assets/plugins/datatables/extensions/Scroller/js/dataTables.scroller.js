@@ -544,8 +544,6 @@ Scroller.prototype = /** @lends Scroller.prototype */{
 			}
 		} );
 	},
-
-
 	/**
 	 * Scrolling function - fired whenever the scrolling position is changed.
 	 * This method needs to use the stored values to see if the table should be

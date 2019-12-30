@@ -202,6 +202,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::post('enable-mail', 'SettingsController@enable_mail')->middleware('userpermission:S');
 	//truck
     Route::resource('/truck','TruckController');
+    //product
+    Route::get('/product','ProductController@index');
+    Route::get('product/create','ProductController@create');
+    Route::post('product/store','ProductController@store');
+    Route::get('product/edit','ProductController@edit');
+    Route::get('product/{id}/update','ProductController@update');
+    Route::get('product/{id}/destroy','ProductController@destroy');
 });
 
 Route::group(['middleware' => ['lang_check', 'auth']], function () {

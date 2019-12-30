@@ -19,7 +19,7 @@ class CustomersController extends Controller {
 		$id = Customer::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
 			"email" => $request->get("email"),
-			"password" => bcrypt("password"),
+			"password" => bcrypt($request->get("password")),
 			"user_type" => "C",
 			"api_token" => str_random(60),
 		])->id;
@@ -30,6 +30,7 @@ class CustomersController extends Controller {
 		$customer->mobno = $request->get("phone");
 		$customer->gender = $request->get('gender');
 		$customer->save();
+
 		/*
 			$meta = new CustomerMeta();
 			$meta->user_id = $id;

@@ -11,9 +11,7 @@
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.addDriver')</li>
-
 @endsection
-
 @section('content')
     <div class="row">
         <div class="col-md-12">
@@ -21,7 +19,6 @@
                 <div class="card-header with-border">
                     <h3 class="card-title">@lang('fleet.addDriver')</h3>
                 </div>
-
                 <div class="card-body">
                     @if (count($errors) > 0)
                         <div class="alert alert-danger">
@@ -32,7 +29,6 @@
                             </ul>
                         </div>
                     @endif
-
                     {!! Form::open(['route' => 'drivers.store','files'=>true,'method'=>'post']) !!}
                     {!! Form::hidden('is_active',0) !!}
                     {!! Form::hidden('is_available',0) !!}
@@ -60,14 +56,13 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label required']) !!}
-
                                 <select id="vehicle_id" name="vehicle_id" class="form-control" >
-
                                     <option value="">@lang('fleet.selectVehicle')</option>
-
                                     @foreach($vehicles as $vehicle)
-                                        <option value="{{$vehicle->id}}">{{$vehicle->make}}-{{$vehicle->model}}
-                                            -{{$vehicle->license_plate}}</option>
+                                        <option value="{{$vehicle->id}}">{{$vehicle->make}}
+                                            -{{$vehicle->model}}
+                                            -{{$vehicle->license_plate}}
+                                        </option>
                                     @endforeach
                                 </select>
                             </div>
@@ -81,11 +76,9 @@
                                     </div>
                                     {!! Form::text('address', null,['class' => 'form-control','required']) !!}
                                 </div>
-
                             </div>
                         </div>
                         <div class="col-md-4">
-
                             <div class="form-group">
                                 {!! Form::label('email', __('fleet.email'), ['class' => 'form-label required']) !!}
                                 <div class="input-group mb-3">
@@ -94,7 +87,6 @@
                                     </div>
                                     {!! Form::email('email', null,['class' => 'form-control','required']) !!}
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -192,29 +184,23 @@
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
                                        checked> @lang('fleet.male')<br>
-
                                 <input type="radio" name="gender" class="flat-red gender"
                                        value="0"> @lang('fleet.female')
                             </div>
-
                             <div class="form-group">
                                 {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}
-
                                 {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}
                             </div>
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}
                                 {!! Form::file('documents',null,['class' => 'form-control','required']) !!}
                             </div>
-
-
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}
                                 {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}
                             </div>
                         </div>
                         <div class="col-md-6">
-
                             <div class="form-group">
                                 {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
                                 {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
@@ -223,10 +209,8 @@
                     </div>
                     <div class="col-md-12">
                         {!! Form::submit(__('fleet.saveDriver'), ['class' => 'btn btn-success']) !!}
-
                     </div>
                     {!! Form::close() !!}
-
                 </div>
             </div>
         </div>

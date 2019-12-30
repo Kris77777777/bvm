@@ -23,7 +23,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -31,7 +30,6 @@
                                style="padding-bottom: 35px; width: 100% !important">
                             <thead class="thead-inverse">
                             <tr>
-
                                 <th style="width:8% !important">@lang('fleet.customer')</th>
                                 <th style="width:8% !important">@lang('fleet.vehicle')</th>
                                 <th style="width:8% !important">@lang('fleet.pickup_addr')</th>
@@ -43,7 +41,7 @@
                                 <th style="width:8% !important">@lang('fleet.amount')</th>
                                 <th style="width:8% !important">@lang('fleet.action')</th>
                                 <th style="width:8% !important">@lang('fleet.confirm')</th>
-                                <th style="width:8% !important;">@lang('fleet.reject')</th>
+                                <th style="width:8% !important;">@lang('fleet.cancel')</th>
                             </tr>
                             </thead>
                             <tbody>

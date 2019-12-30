@@ -26,22 +26,17 @@ class DriversController extends Controller {
 		$index['data'] = Driver::all();
 		return view("drivers.index", $index);
 	}
-
 	public function destroy(Request $request)
     {
 		Driver::find($request->get('id'))->driver_data()->delete();
 		Driver::find($request->get('id'))->delete();
-
 		return redirect()->route('drivers.index');
 	}
-
 	public function create()
     {
-		$exclude = DriverVehicleModel::select('vehicle_id')->get('vehicle_id')->pluck('vehicle_id')->toArray();
-
-		$data['vehicles'] = VehicleModel::whereNotIn('id', $exclude)->get();
-
-		$data['phone_code'] = array('+93' => '+93',
+        $exclude = DriverVehicleModel::select('vehicle_id')->get('vehicle_id')->pluck('vehicle_id')->toArray();
+		$data['vehicles'] = VehicleModel::whereIn('id', $exclude)->get();//VehicleModel::orderBy('name', 'DESC')->where('id', '!=',$exclude)->get()
+        $data['phone_code'] = array('+93' => '+93',
 			'+358' => '+358',
 			'+355' => '+355',
 			'+213' => '+213',
@@ -284,16 +279,13 @@ class DriversController extends Controller {
 			'+263' => '+263');
 		return view("drivers.create", $data);
 	}
-
 	public function edit(Driver $driver)
     {
 //        if ($driver->user_type != "D") {
 //			return redirect("drivers");
 //		}
         $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
-
 		$vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
-
 		$phone_code = array('+93' => '+93',
 			'+358' => '+358',
 			'+355' => '+355',
@@ -542,16 +534,12 @@ class DriversController extends Controller {
 	private function upload_file($file, $field, $id) {
 		$destinationPath = './uploads'; // upload path
 		$extension = $file->getClientOriginalExtension();
-
 		$fileName1 = Str::uuid() . '.' . $extension;
-
 		$file->move($destinationPath, $fileName1);
 		$driver = Driver::find($id);
 		$driver->setMeta([$field => $fileName1]);
 		$driver->save();
-
 	}
-
 	public function update(DriverRequest $request) {
 		$id = $request->get('id');
 		$driver = Driver::find($id);
@@ -562,10 +550,9 @@ class DriversController extends Controller {
 			DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
 			DriverVehicleModel::updateOrCreate(['driver_id' => $driver->id], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
 		}
-		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()) {
+		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()){
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
 		}
-
 		if (Input::hasFile('license_image') && Input::file('license_image')->isValid()) {
 			$this->upload_file(Input::file('license_image'), "license_image", $id);
 			$driver->id_proof_type = "License";
@@ -573,10 +560,8 @@ class DriversController extends Controller {
 		}
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
-
 		}
 		// dd($request->all());
-
 		$driver->name = $request->get("first_name") . " " . $request->get("last_name");
 		$driver->email = $request->get('email');
 		$driver->save();
@@ -585,15 +570,11 @@ class DriversController extends Controller {
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);
-
 		$driver->setMeta($form_data);
 		$driver->save();
-
 		return Redirect::route("drivers.index");
 	}
-
 	public function store(Request $request) {
-
 		$request->validate([
 			'emp_id' => ['required', new UniqueEId],
 			'license_number' => ['required', new UniqueLicenceNumber],
@@ -606,7 +587,6 @@ class DriversController extends Controller {
 			'exp_date' => 'required|date|date_format:Y-m-d|after:tomorrow',
 			'start_date' => 'date|date_format:Y-m-d',
 		]);
-
 		$id = Driver::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
 			"email" => $request->get("email"),
@@ -615,11 +595,9 @@ class DriversController extends Controller {
 			'api_token' => str_random(60),
 		])->id;
 		$driver = Driver::find($id);
-		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()) {
-
+		if(Input::hasFile('driver_image') && Input::file('driver_image')->isValid()){
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
 		}
-
 		if (Input::hasFile('license_image') && Input::file('license_image')->isValid()) {
 			$this->upload_file(Input::file('license_image'), "license_image", $id);
 			$driver->id_proof_type = "License";
@@ -627,43 +605,34 @@ class DriversController extends Controller {
 		}
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
-
 		}
-
 		$form_data = $request->all();
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);
 		$driver->setMeta($form_data);
 		$driver->save();
-
 		$vehicle = VehicleModel::find($request->get('vehicle_id'));
 		$vehicle->driver_id = $driver->id;
 		$vehicle->save();
 		DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
 		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
 		return Redirect::route("drivers.index");
-
 	}
-
 	public function enable($id) {
 		// $driver = DriverMeta::whereDriver_id($id)->first();
 		$driver = Driver::find($id);
 		$driver->is_active = 1;
 		$driver->save();
 		return Redirect::route("drivers.index");
-
 	}
-
 	public function disable($id) {
 		// $driver = DriverMeta::whereDriver_id($id)->first();
 		$driver = Driver::find($id);
 		$driver->is_active = 0;
 		$driver->save();
 		return Redirect::route("drivers.index");
-
 	}
-
 	public function my_bookings() {
 		$data['data'] = Bookings::orderBy('id', 'desc')->whereDriver_id(Auth::user()->id)->get();
 		// dd($data['data']);
@@ -704,25 +673,18 @@ class DriversController extends Controller {
 		$data['expense_by_cat'] = DB::select(DB::raw("select type,expense_type,sum(amount) as expense from expense where deleted_at is null and year(date)=" . date("Y") . "  and vehicle_id in(" . $in . ") group by expense_type,type"));
 
 		$data['income_by_cat'] = DB::select(DB::raw("select income_cat,sum(amount) as amount from income where deleted_at is null and year(date)=" . date("Y") . " and vehicle_id in(" . $in . ") group by income_cat"));
-
 		$ss = ServiceItemsModel::get();
 		foreach ($ss as $s) {
 			$c[$s->id] = $s->description;
 		}
-
 		$kk = ExpCats::get();
-
 		foreach ($kk as $k) {
 			$b[$k->id] = $k->name;
-
 		}
 		$hh = IncCats::get();
-
 		foreach ($hh as $k) {
 			$i[$k->id] = $k->name;
-
 		}
-
 		$data['service'] = $c;
 		$data['expense_cats'] = $b;
 		$data['income_cats'] = $i;
@@ -730,9 +692,7 @@ class DriversController extends Controller {
 		$data['yearly_income'] = $this->yearly_income();
 		$data['yearly_expense'] = $this->yearly_expense();
 		return view('drivers.yearly', $data);
-
 	}
-
 	public function yearly_post(Request $request) {
 		$d_id = Auth::user()->id;
 		$bookings = Bookings::where('driver_id', $d_id)->get();
@@ -762,36 +722,26 @@ class DriversController extends Controller {
 		$data['income'] = DB::select(DB::raw("select sum(amount) as income from income where deleted_at is null and year(date)=" . $data['year_select'] . $vk));
 		$data['expenses'] = DB::select(DB::raw("select sum(amount) as expense from expense where deleted_at is null and year(date)=" . $data['year_select'] . $vk));
 		$data['expense_by_cat'] = DB::select(DB::raw("select type,expense_type,sum(amount) as expense from expense where deleted_at is null and year(date)=" . $data['year_select'] . "$vk group by expense_type,type"));
-
 		$data['income_by_cat'] = DB::select(DB::raw("select income_cat,sum(amount) as amount from income where deleted_at is null and year(date)=" . $data['year_select'] . "$vk group by income_cat"));
-
 		$ss = ServiceItemsModel::get();
 		foreach ($ss as $s) {
 			$c[$s->id] = $s->description;
 		}
-
 		$kk = ExpCats::get();
-
 		foreach ($kk as $k) {
 			$b[$k->id] = $k->name;
-
 		}
 		$hh = IncCats::get();
-
 		foreach ($hh as $k) {
 			$i[$k->id] = $k->name;
-
 		}
-
 		$data['service'] = $c;
 		$data['expense_cats'] = $b;
 		$data['income_cats'] = $i;
-
 		$data['years'] = $y;
 		$data['result'] = "";
 		return view('drivers.yearly', $data);
 	}
-
 	public function monthly() {
 		$d_id = Auth::user()->id;
 		$bookings = Bookings::where('driver_id', $d_id)->get();
@@ -800,22 +750,16 @@ class DriversController extends Controller {
 			if ($key->vehicle_id != null) {
 				$v_id[] = $key->vehicle_id;
 			}
-
 		}
-
 		$years = DB::select(DB::raw("select distinct year(date) as years from income  union select distinct year(date) as years from expense order by years desc"));
 		$y = array();
 		foreach ($years as $year) {
 			$y[$year->years] = $year->years;
 		}
-
 		if ($years == null) {
-
 			$y[] = date('Y');
-
 		}
 		$data['vehicles'] = VehicleModel::whereIn('id', $v_id)->get();
-
 		$data['year_select'] = date("Y");
 		$data['month_select'] = date("n");
 		$data['vehicle_select'] = null;
@@ -826,35 +770,25 @@ class DriversController extends Controller {
 		$data['income'] = DB::select(DB::raw("select sum(amount) as income from income where deleted_at is null and year(date)=" . date("Y") . " and month(date)=" . date("n") . " and vehicle_id in(" . $in . ")"));
 		$data['expenses'] = DB::select(DB::raw("select sum(amount) as expense from expense where deleted_at is null and year(date)=" . date("Y") . " and month(date)=" . $data['month_select'] . " and vehicle_id in(" . $in . ")"));
 		$data['expense_by_cat'] = DB::select(DB::raw("select type,expense_type,sum(amount) as expense from expense where deleted_at is null and year(date)=" . date("Y") . " and month(date)=" . date("n") . " and vehicle_id in(" . $in . ") group by expense_type,type"));
-
 		$data['income_by_cat'] = DB::select(DB::raw("select income_cat,sum(amount) as amount from income where deleted_at is null and year(date)=" . date("Y") . " and month(date)=" . date("n") . " and vehicle_id in(" . $in . ") group by income_cat"));
-
 		$ss = ServiceItemsModel::get();
 		foreach ($ss as $s) {
 			$c[$s->id] = $s->description;
 		}
-
 		$kk = ExpCats::get();
-
 		foreach ($kk as $k) {
 			$b[$k->id] = $k->name;
-
 		}
 		$hh = IncCats::get();
-
 		foreach ($hh as $k) {
 			$i[$k->id] = $k->name;
-
 		}
-
 		$data['service'] = $c;
 		$data['expense_cats'] = $b;
 		$data['income_cats'] = $i;
 		$data['result'] = "";
-
 		return view("drivers.monthly", $data);
 	}
-
 	public function monthly_post(Request $request) {
 		$d_id = Auth::user()->id;
 		$bookings = Bookings::where('driver_id', $d_id)->get();
@@ -863,7 +797,6 @@ class DriversController extends Controller {
 			if ($key->vehicle_id != null) {
 				$v_id[] = $key->vehicle_id;
 			}
-
 		}
 		$years = DB::select(DB::raw("select distinct year(date) as years from income  union select distinct year(date) as years from expense order by years desc"));
 		$y = array();
@@ -889,38 +822,27 @@ class DriversController extends Controller {
 		$data['income'] = DB::select(DB::raw("select sum(amount) as income from income where deleted_at is null and year(date)=" . $data['year_select'] . " and month(date)=" . $data['month_select'] . $vk));
 		$data['expenses'] = DB::select(DB::raw("select sum(amount) as expense from expense where deleted_at is null and year(date)=" . $data['year_select'] . " and month(date)=" . $data['month_select'] . $vk));
 		$data['expense_by_cat'] = DB::select(DB::raw("select type,expense_type,sum(amount) as expense from expense where deleted_at is null and year(date)=" . $data['year_select'] . " and month(date)=" . $data['month_select'] . "$vk group by expense_type,type"));
-
 		$data['income_by_cat'] = DB::select(DB::raw("select income_cat,sum(amount) as amount from income where deleted_at is null and year(date)=" . $data['year_select'] . " and month(date)=" . $data['month_select'] . "$vk group by income_cat"));
-
 		$ss = ServiceItemsModel::get();
 		foreach ($ss as $s) {
 			$c[$s->id] = $s->description;
 		}
-
 		$kk = ExpCats::get();
-
 		foreach ($kk as $k) {
 			$b[$k->id] = $k->name;
-
 		}
 		$hh = IncCats::get();
-
 		foreach ($hh as $k) {
 			$i[$k->id] = $k->name;
-
 		}
-
 		$data['service'] = $c;
 		$data['expense_cats'] = $b;
 		$data['income_cats'] = $i;
-
 		$data['years'] = $y;
 		$data['result'] = "";
 		return view("drivers.monthly", $data);
 	}
-
 	private function yearly_income() {
-
 		$d_id = Auth::user()->id;
 		$bookings = Bookings::where('driver_id', $d_id)->get();
 		$v_id = array('0');
@@ -928,18 +850,13 @@ class DriversController extends Controller {
 			if ($key->vehicle_id != null) {
 				$v_id[] = $key->vehicle_id;
 			}
-
 		}
-
 		$in = join(",", $v_id);
 		$incomes = DB::select('select monthname(date) as mnth,sum(amount) as tot from income where year(date)=? and  deleted_at is null and vehicle_id in(' . $in . ') group by month(date)', [date("Y")]);
 		$months = ["January" => 0, "February" => 0, "March" => 0, "April" => 0, "May" => 0, "June" => 0, "July" => 0, "August" => 0, "September" => 0, "October" => 0, "November" => 0, "December" => 0];
 		$income2 = array();
-
 		foreach ($incomes as $income) {
-
 			$income2[$income->mnth] = $income->tot;
-
 		}
 		$yr = array_merge($months, $income2);
 		return implode(",", $yr);
@@ -952,34 +869,24 @@ class DriversController extends Controller {
 			if ($key->vehicle_id != null) {
 				$v_id[] = $key->vehicle_id;
 			}
-
 		}
-
 		$in = join(",", $v_id);
 		$incomes = DB::select('select monthname(date) as mnth,sum(amount) as tot from expense where year(date)=? and  deleted_at is null and vehicle_id in(' . $in . ') group by month(date)', [date("Y")]);
 		$months = ["January" => 0, "February" => 0, "March" => 0, "April" => 0, "May" => 0, "June" => 0, "July" => 0, "August" => 0, "September" => 0, "October" => 0, "November" => 0, "December" => 0];
 		$income2 = array();
-
 		foreach ($incomes as $income) {
-
 			$income2[$income->mnth] = $income->tot;
-
 		}
 		$yr = array_merge($months, $income2);
 		return implode(",", $yr);
-
 	}
 
 	// driver records from firebase
 	public function firebase() {
-
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		// $data = Firebase::get('/Driver_Locations/');
-
 		// dd($data);
 		$details = json_decode($data, true);
-
 		dd($details);
 		$markers = array();
 		foreach ($details as $d) {
@@ -992,10 +899,8 @@ class DriversController extends Controller {
 		}
 		// dd($markers);
 	}
-
 	public function driver_maps() {
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		$all_data = json_decode($data, true);
 		$drivers = array();
 		foreach ($all_data as $d) {
@@ -1006,20 +911,15 @@ class DriversController extends Controller {
 					);
 				}
 			}
-
 		}
 		$index['details'] = $drivers;
 		// dd($drivers);
 		return view('driver_maps', $index);
 	}
-
 	public function markers() {
 		// $data = Firebase::get('/Driver_Locations/');
-
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		$details = json_decode($data, true);
-
 		// dd($details);
 		$markers = array();
 		foreach ($details as $d) {
@@ -1032,24 +932,17 @@ class DriversController extends Controller {
 						$icon = "offline.png";
 						$status = "Offline";
 					}
-
 					$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 				}
 			}
-
 		}
 		return json_encode($markers);
-
 	}
-
 	//temp
 	public function markers_filter($id) {
 		// $data = Firebase::get('/Driver_Locations/');
-
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		$details = json_decode($data, true);
-
 		// dd($details);
 		$markers = array();
 		foreach ($details as $d) {
@@ -1066,29 +959,22 @@ class DriversController extends Controller {
 						if ($d['availability'] == "1") {
 							$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 						}
-
 					}if ($id == 0) {
 						if ($d['availability'] == "0") {
 							$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 						}
-
 					}if ($id == 2) {
 						$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 					}
-
 				}
 			}
 		}
 		return json_encode($markers);
-
 	}
-
 	// marker with status selection in dropdown
 	public function track_markers($id) {
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		$details = json_decode($data, true);
-
 		// dd($details);
 		$markers = array();
 		foreach ($details as $d) {
@@ -1105,12 +991,10 @@ class DriversController extends Controller {
 						if ($d['availability'] == "1") {
 							$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 						}
-
 					}if ($id == 0) {
 						if ($d['availability'] == "0") {
 							$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 						}
-
 					}if ($id == 2) {
 						$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
 					}
@@ -1118,18 +1002,14 @@ class DriversController extends Controller {
 					// array_unshift($arr, $new);
 					// //now make it unique.
 					// $final = array_unique($arr);
-
 				}
 			}
 		}
 		return json_encode($markers);
 	}
-
 	// view of single driver tracking
 	public function track_driver($id) {
-
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		$details = $index['details'] = json_decode($data, true);
 		foreach ($details as $d) {
 			if ($d['user_id'] == $id) {
@@ -1148,10 +1028,8 @@ class DriversController extends Controller {
 		// dd($index['driver']);
 		return view('track_driver', $index);
 	}
-
 	public function single_driver($id) {
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-
 		$details = json_decode($data, true);
 		foreach ($details as $d) {
 			if ($d['user_id'] == $id) {
@@ -1167,7 +1045,6 @@ class DriversController extends Controller {
 		}
 		return json_encode($driver);
 	}
-
 	// sample marker data
 	public function markers1() {
 		$markerData = [0 => array("id" => 1, "name" => "Truck 1", "position" => ["lat" => 30.218135, "long" => -92.031441]), 1 => array("id" => 2, "name" => "Truck 2", "position" => ["lat" => 30.216652, "long" => -92.009468]), 2 => array("id" => 3, "name" => "Truck 3", "position" => ["lat" => 30.227925, "long" => -91.996078]),
@@ -1175,7 +1052,5 @@ class DriversController extends Controller {
 			4 => array("id" => 5, "name" => "Truck 5", "position" => ["lat" => 30.245425, "long" => -92.020111]), 5 => array("id" => 6, "name" => "Truck 5", "position" => ["lat" => 30.256335, "long" => -92.086211]),
 		];
 		return json_encode($markerData);
-
 	}
-
 }

@@ -76,8 +76,6 @@
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.addUser')</h3>
                 </div>
-
-
                 <div class="card-body">
                     @if (count($errors) > 0)
                         <div class="alert alert-danger">
@@ -88,7 +86,6 @@
                             </ul>
                         </div>
                     @endif
-
                     {!! Form::open(['route' => 'users.store','files'=>true,'method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
@@ -96,14 +93,12 @@
                                 {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}
                                 {!! Form::text('first_name', null,['class' => 'form-control','required']) !!}
                             </div>
-
                             <div class="form-group">
                                 {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}
                                 {!! Form::text('last_name', null,['class' => 'form-control','required']) !!}
                             </div>
                             <div class="form-group">
                                 {!! Form::label('profile_image', __('fleet.profile_photo'), ['class' => 'form-label']) !!}
-
                                 {!! Form::file('profile_image',null,['class' => 'form-control']) !!}
                             </div>
                             <div class="form-group" style="margin-top: 30px">

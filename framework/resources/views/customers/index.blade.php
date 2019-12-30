@@ -7,52 +7,34 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div style="float: left"><h3 class="card-title">@lang('fleet.manage_customers')</h3></div>
-                            <div class="pull-right" style="float: right">
-                                <a href="{{route("customers.create")}}">
-                                    <button class="btn btn-success">
-                                        <i class="fa fa-plus"></i>
-                                        @lang('fleet.add_new')
-                                    </button>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    <h3 class="card-title">@lang('fleet.manage_customers')
+                        <a href="{{ route('customers.create')}}" class="btn btn-success">@lang('fleet.addCustomer')</a>
+                    </h3>
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
                     {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
                     {{--                  </h3>--}}
-
                 </div>
-
                 <div class="card-body table-responsive">
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
-
                             <th>@lang('fleet.name')</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
                             <th>@lang('fleet.address')</th>
                             <th>@lang('fleet.action')</th>
-
                         </tr>
                         </thead>
                         <tbody>
-
                         @foreach($data as $row)
                             <tr>
                                 <td>{{$row->name}}</td>
                                 <td>{{$row->email}}</td>
                                 <td>{{$row->getMeta('mobno')}}</td>
                                 <td>{{$row->getMeta('address')}}</td>
-
                                 <td>
                                     <div class="btn-group">
-
-                                        <button type="button" class="btn btn-info dropdown-toggle"
-                                                data-toggle="dropdown">
+                                        <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
