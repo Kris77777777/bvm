@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Requests\Api\Driver\Profile\DriverUpdateProfileRequest;
 use App\Http\Resources\Driver\DriverMobileResource;
 use App\Model\Driver;
 use DB;
 use Exception;
+use Illuminate\Http\Request;
 
 class DriverController extends ApiController
 {
@@ -20,7 +20,7 @@ class DriverController extends ApiController
         }
     }
 
-    public function updateProfile(DriverUpdateProfileRequest $request)
+    public function updateProfile(Request $request)
     {
         try {
             DB::BeginTransaction();
