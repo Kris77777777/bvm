@@ -11,7 +11,7 @@ return [
 	'notifications' => 'Notifications',
 	'userManagement' => 'User Management',
 	'drivers' => 'Drivers',
-	'users' => 'Users',
+	'users' => 'Users Management',
 	'vehicles' => 'Vehicles',
 	'manageVehicles' => 'Manage Vehicles',
 	'acquisitionCategories' => 'Acquisition Categories',

@@ -7,19 +7,9 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div style="float: left"><h3 class="card-title">@lang('fleet.manageUsers')</h3></div>
-                            <div class="pull-right" style="float: right">
-                                <a href="{{route("users.create")}}">
-                                    <button class="btn btn-success">
-                                        <i class="fa fa-plus"></i>
-                                        @lang('fleet.addUser')
-                                    </button>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    <h3 class="card-title">@lang('fleet.manageUsers')
+                        <a href="{{ route('users.create')}}" class="btn btn-success">@lang('fleet.addUser')</a>
+                    </h3>
                 </div>
                 <div class="card-body table-responsive">
                     <table class="table" id="data_table">

@@ -6,7 +6,6 @@ use Illuminate\Contracts\Validation\Rule;
 use Input;
 
 class UniqueContractNumber implements Rule {
-
 	public function passes($attribute, $value) {
 		$contract_no = User::meta()
 			->where(function ($query) {
@@ -19,7 +18,6 @@ class UniqueContractNumber implements Rule {
 			return false;
 		}
 	}
-
 	public function message() {
 		return 'The :attribute must be unique.';
 	}

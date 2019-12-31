@@ -29,6 +29,7 @@ createDriver=new Vue({
                 if (response.data.success) {
                     window.location.href = '/drivers';
                 } else {
+                    console.log(error);
                      //showAlertError(response.data.message);
                     // hideLoading();
                 }
