@@ -3,6 +3,7 @@
 namespace App\Core;
 
 use Illuminate\Support\Str;
+use Input;
 
 class MediaLib
 {
@@ -13,5 +14,20 @@ class MediaLib
         file_put_contents('./uploads/'. $filename, base64_decode(explode(',', $data)[1]));
 
         return $filename;
+    }
+
+    public static function getFileNameFromInput($key)
+    {
+        $fileName1 = null;
+        if (Input::hasFile($key) && Input::file($key)->isValid()) {
+            $file = Input::file($key);
+            $destinationPath = './uploads'; // upload path
+            $extension = $file->getClientOriginalExtension();
+            $fileName1 = Str::uuid() . '.' . $extension;
+
+            $file->move($destinationPath, $fileName1);
+        }
+
+        return $fileName1;
     }
 }
