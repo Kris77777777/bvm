@@ -7,15 +7,12 @@
             padding-bottom: 4px;
             padding-left: 8px;
         }
-
-
     </style>
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">@lang('fleet.drivers')</li>
 @endsection
 @section('content')
-
     <div class="row">
         <div class="col-md-12">
             <div class="card card-info">

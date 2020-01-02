@@ -371,6 +371,7 @@ return [
 	'bookings' => 'Bookings',
 	'chart' => 'Chart',
 	'manage_drivers' => 'Manage Drivers',
+    'drivers'=>'Drivers',
 	'parts' => 'Parts',
 	'vehicles' => 'Vehicles',
 	'dropoff_time' => 'Dropoff Time (Estimated)',
@@ -573,4 +574,6 @@ return [
     'saveProduct'=>'Save Product',
     'product_photo'=>'Product Photo',
     'product_image'=>'Image',
+   	'addProduct'=>'Add Product',
+   	'products'=>'Products',
 ];

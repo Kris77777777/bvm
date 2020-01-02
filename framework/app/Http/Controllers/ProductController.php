@@ -1,8 +1,10 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Core\MediaLib;
 use App\Model\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use League\Flysystem\Exception;
 
 class ProductController extends Controller
@@ -15,32 +17,56 @@ class ProductController extends Controller
         return view('product.create');
     }
     public function store(Request $request) {
-        $request->validate([
-            'product_name'=>'required',
-            'product_code'=>'required',
-            'product_description'=>'',
-            'product_image'=>'required|image|mimes:jpg,jpeg,png|max:2048'
-        ]);
-        $product = new Product;
-        $product->name = $request->get('product_name');
-        $product->code=$request->get('product_code');
-        $product->description=$request->get('product_description');
-        $product->status='1';
-        $image=$request->file('product_image');
-//        dd($product->image);
-        $new_imagename=rand().'.'.$image->getClientOriginalExtension();
-        $product->image = '/public/images/' . $new_imagename;
-        $image->move(public_path('/images'),$new_imagename);
-        $product->save();
-        return redirect('/product');
+        try {
+            if($request->product_image!=null){
+            $product = Product::create([
+                'name' => $request->product_name,
+                'code' => $request->product_code,
+                'description' => $request->product_description,
+                'status' => '1',
+                'image' => MediaLib::getFileNameFromInput('product_image')
+            ]);
+    }
+    else{
+          $product = Product::create([
+                'name' => $request->product_name,
+                'code' => $request->product_code,
+                'description' => $request->product_description,
+                'status' => '1',
+                'image' =>""
+            ]);
+    }
+            return redirect('/product');
+        }catch (Exception $exception){
+            report($exception);
+        }
     }
     public function destroy($id){
         try{
             $deletedRows = Product::where('id', $id)->delete();
         }catch (Exception $exception){
-            echo $exception;
+            report($exception);
         }
-
         return redirect('/product');
+    }
+    public function edit($id){
+        $product=Product::where('id',$id)->first();
+        return view('product.edit',['product'=>$product]);
+    }
+    public function update(Request $request){
+        try {
+            if($request->product_image !=null){
+
+                $image = MediaLib::getFileNameFromInput('product_image');
+            }
+            else{
+                $image= $request->image_hidden;
+            }
+            Product::where('id', $request->id)
+                ->update(['name' => $request->product_name,'code'=>$request->product_code,'description'=>$request->product_description,'status'=>1,'image'=>$image]);
+
+            return redirect('/product');
+        }catch (Exception $exception){}
+        report($exception);
     }
 }
