@@ -6,6 +6,6 @@ trait ModelHelperTrait
 {
     public static function scopeActive($query)
     {
-        return $query->where('enable_status', 1);
+        return $query->where('status', 1);
     }
 }
