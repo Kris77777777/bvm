@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\Customer\CustomerMobileResource;
+use App\Http\Resources\Prodcut\CustomerProductResource;
 use App\Model\Customer;
 use App\Model\Product;
 use DB;
@@ -15,7 +16,7 @@ class ProductController extends ApiController
     {
         try {
             $this->getParams();
-            return $this->ok(Product::listCustomer($this->params));
+            return $this->ok(CustomerProductResource::collection(Product::listCustomer($this->params)));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
