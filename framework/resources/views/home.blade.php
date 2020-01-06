@@ -48,35 +48,37 @@
                         @endif
                         @if(in_array(1,$modules))
                             <div class="col-lg-4 col-xs-6">
-                                <div class="info-box">
-                                    <span class="info-box-icon bg-info"><i class="fa fa-taxi"></i></span>
-                                    <div class="info-box-content">
-                                        <span class="info-box-text">@lang('fleet.vehicles')</span>
-                                        <span class="info-box-number">{{$vehicles}}</span>
+                                <a href="{{url('vehicles')}}" style="color:black">
+                                    <div class="info-box">
+                                        <span class="info-box-icon bg-info"><i class="fa fa-taxi"></i></span>
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">@lang('fleet.vehicles')</span>
+                                            <span class="info-box-number">{{$vehicles}}</span>
+                                        </div>
                                     </div>
-                                </div>
+                                </a>
                             </div>
                         @endif
-                        @if(in_array(2,$modules))
-                            <div class="col-lg-4 col-xs-6">
-                                <div class="info-box">
-                                    <span class="info-box-icon bg-success"><i class="fa fa-money"></i></span>
-                                    <div class="info-box-content">
-                                        <span class="info-box-text">@lang('fleet.income')</span>
-                                        <span class="info-box-number"><small>{{ Hyvikk::get("currency")}}</small> {{$income}}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4  col-xs-6">
-                                <div class="info-box">
-                                    <span class="info-box-icon bg-danger"><i class="fa fa-credit-card"></i></span>
-                                    <div class="info-box-content">
-                                        <span class="info-box-text">@lang('fleet.expense')</span>
-                                        <span class="info-box-number"><small>{{ Hyvikk::get("currency")}}</small> {{$expense}}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
+{{--                        @if(in_array(2,$modules))--}}
+{{--                            <div class="col-lg-4 col-xs-6">--}}
+{{--                                <div class="info-box">--}}
+{{--                                    <span class="info-box-icon bg-success"><i class="fa fa-money"></i></span>--}}
+{{--                                    <div class="info-box-content">--}}
+{{--                                        <span class="info-box-text">@lang('fleet.income')</span>--}}
+{{--                                        <span class="info-box-number"><small>{{ Hyvikk::get("currency")}}</small> {{$income}}</span>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-lg-4  col-xs-6">--}}
+{{--                                <div class="info-box">--}}
+{{--                                    <span class="info-box-icon bg-danger"><i class="fa fa-credit-card"></i></span>--}}
+{{--                                    <div class="info-box-content">--}}
+{{--                                        <span class="info-box-text">@lang('fleet.expense')</span>--}}
+{{--                                        <span class="info-box-number"><small>{{ Hyvikk::get("currency")}}</small> {{$expense}}</span>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        @endif--}}
                         @if(in_array(0,$modules))
                             <div class="col-lg-4  col-xs-6">
                                 <a href="{{url('customers')}}" style="color:black">
@@ -90,28 +92,28 @@
                                 </a>
                             </div>
                         @endif
-                        @if(in_array(6,$modules))
-                            <div class="col-lg-4  col-xs-6">
-                                <div class="info-box">
-                                    <span class="info-box-icon bg-success"><i class="fa fa-cubes"></i></span>
-                                    <div class="info-box-content">
-                                        <span class="info-box-text">@lang('fleet.vendors')</span>
-                                        <span class="info-box-number">{{$vendors}}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                        @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && in_array(10,$modules))
-                            <div class="col-lg-4  col-xs-6">
-                                <div class="info-box">
-                                    <span class="info-box-icon bg-danger"><i class="fa fa-star"></i></span>
-                                    <div class="info-box-content">
-                                        <span class="info-box-text">@lang('fleet.reviews')</span>
-                                        <span class="info-box-number">{{$reviews}}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
+{{--                        @if(in_array(6,$modules))--}}
+{{--                            <div class="col-lg-4  col-xs-6">--}}
+{{--                                <div class="info-box">--}}
+{{--                                    <span class="info-box-icon bg-success"><i class="fa fa-cubes"></i></span>--}}
+{{--                                    <div class="info-box-content">--}}
+{{--                                        <span class="info-box-text">@lang('fleet.vendors')</span>--}}
+{{--                                        <span class="info-box-number">{{$vendors}}</span>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        @endif--}}
+{{--                        @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && in_array(10,$modules))--}}
+{{--                            <div class="col-lg-4  col-xs-6">--}}
+{{--                                <div class="info-box">--}}
+{{--                                    <span class="info-box-icon bg-danger"><i class="fa fa-star"></i></span>--}}
+{{--                                    <div class="info-box-content">--}}
+{{--                                        <span class="info-box-text">@lang('fleet.reviews')</span>--}}
+{{--                                        <span class="info-box-number">{{$reviews}}</span>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        @endif--}}
                     </div>
                 </div>
             </div>
