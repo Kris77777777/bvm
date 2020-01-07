@@ -149,6 +149,16 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="form-group">
+                                <label>Select Permission</label>
+                                @foreach($permission as $permission)
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input name="user_permission[]" type="checkbox" class="form-check-input" value="{{$permission->id}}">{{$permission->slug}}
+                                                </label>
+                                            </div>
+                                @endforeach
+                            </div>
 
 {{--                            <div class="form-group">--}}
 {{--                                {!! Form::label('module',__('fleet.select_modules'), ['class' => 'form-label']) !!} <br>--}}

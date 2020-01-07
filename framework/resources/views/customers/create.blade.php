@@ -114,15 +114,15 @@
                                 <div class="modal-body">
                                     <div class="row">
                                         <label>Village</label>
-                                        <input type="text" class="form-control" name="village" id="village">
+                                        <input type="text" class="form-control required" name="village" id="village">
                                     </div>
                                     <div class="row">
                                         <label>province</label>
-                                        <input type="text" class="form-control" name="province" id="province">
+                                        <input type="text" class="form-control" name="province" id="province" required>
                                     </div>
                                     <div class="row">
                                         <label>District</label>
-                                        <input type="text" class="form-control" name="district" id="district">
+                                        <input type="text" class="form-control" name="district" id="district" required>
                                     </div>
                                     <div class="row">
                                         <label>Home Numbers</label>

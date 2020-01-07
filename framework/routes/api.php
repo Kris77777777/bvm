@@ -56,6 +56,10 @@ Route::namespace ('Api')->group(function () {
                 Route::post('/', 'CustomerController@updateProfile')->middleware('customer.auth');
             });
         });
+
+        Route::group(['prefix' => 'product', 'middleware' => 'customer.auth'], function () {
+           Route::get('/list', 'ProductController@listCustomer');
+        });
     });
 
     Route::group(['prefix' => 'driver'], function () {
