@@ -60,6 +60,14 @@ Route::namespace ('Api')->group(function () {
         Route::group(['prefix' => 'product', 'middleware' => 'customer.auth'], function () {
            Route::get('/list', 'ProductController@listCustomer');
         });
+
+        Route::group(['prefix' => 'feedback', 'middleware' => 'customer.auth'], function() {
+            Route::post('/create', 'FeedbackController@createCustomer');
+        });
+
+        Route::group(['prefix' => 'issue', 'middleware' => 'customer.auth'], function() {
+            Route::post('/create', 'IssueController@createCustomer');
+        });
     });
 
     Route::group(['prefix' => 'driver'], function () {
