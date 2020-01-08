@@ -78,12 +78,14 @@ class UsersController extends Controller {
 		// if ($user->user_type != "O" || $user->user_type != "S") {
 		// 	return redirect("users");
 		// }
-		$groups = VehicleGroupModel::all();
-		return view("users.edit", compact("user", 'groups'));
+		$groups= VehicleGroupModel::all();
+		$permission=User::find($user->id)->permissions()->get();
+//		dd($permission);
+		$permissions=Permission::all();
+		return view("users.edit", compact("user", 'groups','permission','permissions'));
 	}
 
 	public function update(EditUserRequest $request) {
-
 		$user = User::whereId($request->get("id"))->first();
 		$user->name = $request->get("first_name") . " " . $request->get("last_name");
 		$user->email = $request->get("email");
@@ -107,6 +109,15 @@ class UsersController extends Controller {
 		if (Auth::user()->id == $user->id && !(in_array(0, $modules))) {
 			return redirect('/');
 		}
+		UserPermission::where('user_id',$request->id)->delete();
+
+        $num=count($request->user_permission);
+        for($i=0;$i<$num;$i++){
+            UserPermission::create([
+                "user_id" =>$request->id,
+                "permission_id" => $request->user_permission[$i]
+            ]);
+        }
 		return Redirect::route("users.index");
 	}
 

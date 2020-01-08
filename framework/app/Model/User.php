@@ -38,7 +38,6 @@ class User extends Authenticatable {
 	public function driver_vehicle() {
 		return $this->hasOne("App\Model\DriverVehicleModel", "driver_id", "id");
 	}
-
 	public function permissions(){
 	    return $this->belongsToMany(Permission::class, 'user_permissions');
     }
