@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     use ProductTrait, ModelHelperTrait;
+    
+    protected  $dates=['deleted_at'];
 
     protected $fillable = [
         'name', 'code', 'description','status','image'

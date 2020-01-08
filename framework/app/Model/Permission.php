@@ -9,6 +9,4 @@ class Permission extends Model
     protected $fillable = [
         'id', 'name', 'slug'
     ];
-
-    public $timestamps = false;
 }

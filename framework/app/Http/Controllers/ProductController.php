@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Core\MediaLib;
 use App\Model\Product;
 use Illuminate\Http\Request;
@@ -9,64 +10,73 @@ use League\Flysystem\Exception;
 
 class ProductController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $data['data'] = Product::all();
         return view("product.index", $data);
     }
-    public function create(){
+
+    public function create()
+    {
         return view('product.create');
     }
-    public function store(Request $request) {
-        try {
-            if($request->product_image!=null){
-            $product = Product::create([
-                'name' => $request->product_name,
-                'code' => $request->product_code,
-                'description' => $request->product_description,
-                'status' => '1',
-                'image' => MediaLib::getFileNameFromInput('product_image')
-            ]);
-    }
-    else{
-          $product = Product::create([
-                'name' => $request->product_name,
-                'code' => $request->product_code,
-                'description' => $request->product_description,
-                'status' => '1',
-                'image' =>""
-            ]);
-    }
-            return redirect('/product');
-        }catch (Exception $exception){
-            report($exception);
-        }
-    }
-    public function destroy($id){
-        try{
-            $deletedRows = Product::where('id', $id)->delete();
-        }catch (Exception $exception){
-            report($exception);
-        }
-        return redirect('/product');
-    }
-    public function edit($id){
-        $product=Product::where('id',$id)->first();
-        return view('product.edit',['product'=>$product]);
-    }
-    public function update(Request $request){
-        try {
-            if($request->product_image !=null){
 
-                $image = MediaLib::getFileNameFromInput('product_image');
+    public function store(Request $request)
+    {
+        try {
+            if ($request->product_image != null) {
+                Product::create([
+                    'name' => $request->product_name,
+                    'code' => $request->product_code,
+                    'description' => $request->product_description,
+                    'status' => '1',
+                    'image' => MediaLib::getFileNameFromInput('product_image')
+                ]);
+            } else {
+                ​​Product::create([
+                    'name' => $request->product_name,
+                    'code' => $request->product_code,
+                    'description' => $request->product_description,
+                    'status' => '1',
+                    'image' => ""
+                ]);
             }
-            else{
-                $image= $request->image_hidden;
+            return redirect('/product');
+        } catch (Exception $exception) {
+            report($exception);
+        }
+    }
+
+    public function destroy($id)
+    {
+        try {
+            Product::where('id', $id)->delete();
+            return redirect('/product');
+        } catch (Exception $exception) {
+            report($exception);
+        }
+    }
+
+    public function edit($id)
+    {
+        $product = Product::where('id', $id)->first();
+        return view('product.edit', ['product' => $product]);
+    }
+
+    public function update(Request $request)
+    {
+        try {
+            if ($request->product_image != null) {
+                $image = MediaLib::getFileNameFromInput('product_image');
+            } else {
+                $image = $request->image_hidden;
             }
             Product::where('id', $request->id)
-                ->update(['name' => $request->product_name,'code'=>$request->product_code,'description'=>$request->product_description,'status'=>1,'image'=>$image]);
+                ->update(['name' => $request->product_name, 'code' => $request->product_code, 'description' => $request->product_description, 'status' => 1, 'image' => $image]);
 
             return redirect('/product');
-        }catch (Exception $exception){}
+        } catch (Exception $exception) {
+        }
         report($exception);
     }
 }

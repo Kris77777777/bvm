@@ -90,7 +90,6 @@
                     @endif
 
                     @php($names = explode(" ", $user->name))
-
                     {!! Form::open(['route' => ['users.update',$user->id],'files'=>true,'method'=>'PATCH']) !!}
                     {!! Form::hidden('id',$user->id) !!}
                     <div class="row">
@@ -146,13 +145,28 @@
                                 </div>
 
                             </div>
-
                             <div class="form-group">
                                 {!! Form::label('profile_image', __('fleet.profile_photo'), ['class' => 'form-label']) !!}
 
                                 {!! Form::file('profile_image',null,['class' => 'form-control']) !!}
                             </div>
+                            <div class="form-group">
+                                <label>Select Permission</label>
 
+                                @foreach($permissions as $perm)
+
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input name="user_permission[]"
+                                                   @foreach($permission as $per)
+                                                        @if($per->id == $perm->id) checked @endif
+                                                   @endforeach
+
+                                                   type="checkbox" class="form-check-input" value="{{$perm->id}}">{{$perm->slug}}
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
 {{--                            <div class="form-group">--}}
 {{--                                {!! Form::label('module',__('fleet.select_modules'), ['class' => 'form-label']) !!} <br>--}}
 {{--                                @php($modules=unserialize($user->getMeta('module')))--}}
@@ -205,7 +219,6 @@
 
                     <div class="col-md-12">
                         {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-warning']) !!}
-
                     </div>
                     {!! Form::close() !!}
 
@@ -224,6 +237,7 @@
                 checkboxClass: 'icheckbox_flat-green',
                 radioClass: 'iradio_flat-green'
             });
+
 
         });
     </script>

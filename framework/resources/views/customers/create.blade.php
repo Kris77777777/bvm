@@ -83,8 +83,55 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
-                                <input type="radio" name="gender" class="flat-red gender" value="1" checked> @lang('fleet.male')<br>
-                                <input type="radio" name="gender" class="flat-red gender" value="0"> @lang('fleet.female')
+                                <input type="radio" name="gender" class="flat-red gender" value="1"
+                                       checked> @lang('fleet.male')<br>
+                                <input type="radio" name="gender" class="flat-red gender"
+                                       value="0"> @lang('fleet.female')
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="row">
+                                    {!! Form::label('location', __('fleet.delivery_location_address') , ['class' => 'form-label']) !!}
+                                    <i class="fa fa-plus-circle" data-toggle="modal" data-target="#myModal"
+                                       aria-hidden="true"
+                                       style="padding-left: 10px;padding-top: 5px;font-size:20px;"></i>
+                                </div>
+                                <br>
+                                <textarea class="form-control" rows="5" name="deliveryLocationAddress" id="deliveryLocationAddress" ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modal for add delivery location -->
+                    <div class="modal fade" id="myModal" role="dialog">
+                        <div class="modal-dialog">
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header" style="background-color: limegreen">
+                                    <span>Delivery Location Address</span>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <label>Village</label>
+                                        <input type="text" class="form-control required" name="village" id="village">
+                                    </div>
+                                    <div class="row">
+                                        <label>province</label>
+                                        <input type="text" class="form-control" name="province" id="province" required>
+                                    </div>
+                                    <div class="row">
+                                        <label>District</label>
+                                        <input type="text" class="form-control" name="district" id="district" required>
+                                    </div>
+                                    <div class="row">
+                                        <label>Home Numbers</label>
+                                        <input type="text" class="form-control" name="home_number" id="home_number">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" onclick="add()" class="btn btn-default"  data-dismiss="modal">Add</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -106,5 +153,21 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         })
+        function add() {
+           var village=document.getElementById('village').value;
+           var province= document.getElementById('province').value;
+           var district=document.getElementById('district').value;
+           var home_number= document.getElementById('home_number').value;
+           // document.getElementById('deliveryLocationAddress').value=village+" , "+province+" , "+district+" , "+home_number;
+            var location=document.getElementById('deliveryLocationAddress').value;
+            if(location !=''){
+               var loc=document.getElementById('deliveryLocationAddress').value;
+              var delivery= document.getElementById('deliveryLocationAddress').value=village+" , "+province+" , "+district+" , "+home_number;
+              document.getElementById('deliveryLocationAddress').value=loc+"/"+delivery;
+          }
+          else{
+              document.getElementById('deliveryLocationAddress').value=village+" , "+province+" , "+district+" , "+home_number;
+        }
+        }
     </script>
 @endsection
