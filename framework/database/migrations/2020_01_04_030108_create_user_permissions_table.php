@@ -11,7 +11,6 @@ class CreateUserPermissionsTable extends Migration
      *
      * @return void
      */
-    public $timestamps = false;
     public function up()
     {
         Schema::create('user_permissions', function (Blueprint $table) {

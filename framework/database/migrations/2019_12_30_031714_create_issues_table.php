@@ -15,9 +15,9 @@ class CreateIssuesTable extends Migration
     {
         Schema::create('issues', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('customer_id');
+            $table->bigInteger('customer_id')->nullable();
             $table->bigInteger('booking_id')->nullable();
-            $table->text('issue');
+            $table->text('issue')->nullable();
             $table->boolean('read')->default(0);
             $table->timestamps();
         });

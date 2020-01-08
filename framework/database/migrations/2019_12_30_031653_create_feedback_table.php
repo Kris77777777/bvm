@@ -17,9 +17,9 @@ class CreateFeedbackTable extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('customer_id');
             $table->bigInteger('booking_id')->nullable();
-            $table->boolean('is_confirmed_off_load');
-            $table->string('status');
-            $table->text('note');
+            $table->boolean('is_confirmed_off_load')->nullable();
+            $table->string('status')->nullable();
+            $table->text('note')->nullable();
             $table->boolean('read')->default(0);
             $table->timestamps();
         });
