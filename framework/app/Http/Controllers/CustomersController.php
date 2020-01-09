@@ -109,4 +109,7 @@ class CustomersController extends Controller {
 		*/
 		return redirect()->route("customers.index");
 	}
+    public function location(){
+        return view('customers.customerLocation');
+    }
 }
