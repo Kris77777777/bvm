@@ -4,18 +4,11 @@
     <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
 @endsection
 @section('content')
-    <style>
-        .select2-container--default .select2-selection--multiple .select2-selection__choice {
-            background-color: #007bff;
-            border-color: #006fe6;
-            padding: 1px 10px;
-            color:black;
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/css/select2.min.css" integrity="sha256-FdatTf20PQr/rWg+cAKfl6j4/IY3oohFAJ7gVC3M34E=" crossorigin="anonymous" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/js/select2.min.js" integrity="sha256-wfVTTtJ2oeqlexBsfa3MmUoB77wDNRPqT1Q1WA2MMn4=" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>
+    <link href="{{asset('assets/plugins/leaflet/leaflet.css')}}" rel="stylesheet" type="text/css" />
+    <script src="{{asset('assets/plugins/leaflet/leaflet.js')}}"></script>
+{{--    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css" />--}}
+{{--    <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>--}}
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
@@ -45,24 +38,24 @@
                             <div class="form-group">
                                 <label>Direction</label><br>
                                 <select style="color:black;" class="form-control" id="selectjs" multiple="multiple">
-                                    <option selected="selected">orange</option>
-                                    <option>white</option>
-                                    <option selected="selected">purple</option>
+                                    <option selected="selected">Phnom Penh</option>
+                                    <option>Kompong Cham</option>
+                                    <option selected="selected">Tboung Khmum</option>
                                 </select>
                             </div>
                         </div>
                     </div>
-                    <div class="portlet light portlet-fit bordered m-t-20">
-                        <div class="portlet-title">
-                            <div class="caption">
-                                <i class="icon-map font-red"></i>
-                                <span class="caption-subject font-red bold uppercase">Map</span>
+                        <div class="portlet light portlet-fit bordered m-t-20">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    <i class="icon-map font-red"></i>
+                                    <span class="caption-subject font-red bold uppercase">Customer Location Address</span>
+                                </div>
                             </div>
-                        </div>
                         <div class="portlet-body">
-                            <div id="map" style="width: 100%; height: 400px"></div>
+                            <div id="leaflet_map" this.onclick=null style="width: 70%; height: 500px"></div>
                         </div>
-                    </div>
+                        </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>Longitude</label>
@@ -92,21 +85,61 @@
 
 @section('script')
     <script type="text/javascript">
-        //Flat red color scheme for iCheck
-        $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
-            checkboxClass: 'icheckbox_flat-green',
-            radioClass: 'iradio_flat-green'
-        });
-        map = L.map('map'); // setView([ lat, lng ], zoomLevel)
+    //select2
+        const lat = $('#latitude');
+        const lng = $('#longitude');
 
-        map.setView([12.60817612881088, 105.15014648437501], 7);
-        L.tileLayer('https://api.maptiler.com/maps/streets/256/{z}/{x}/{y}.png?key=N3HD2x81ZMlsJT0DWAOL',{attribution:'<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'}).addTo(map)
-        var marker=L.marker([ 11.562108, 104.888535]).addTo(map);
         $(document).ready(function() {
             $('#selectjs').select2({
                 tags: true,
                 placeholder:'Select Direction'
             });
+
+            lat.on('input', function (e) {
+                setLatLng();
+            });
+
+            lng.on('input', function (e) {
+                setLatLng();
+            });
         });
+
+        //Flat red color scheme for iCheck
+        $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
+            checkboxClass: 'icheckbox_flat-green',
+            radioClass: 'iradio_flat-green'
+        });
+
+        const map = L.map('leaflet_map'); // setView([ lat, lng ], zoomLevel)
+        let theMarker = null;
+
+        function setLatLng() {
+            if (lat.val() && lng.val()) {
+                if (theMarker) {
+                    map.removeLayer(theMarker);
+                    theMarker = null;
+                }
+                theMarker = L.marker([lat.val(), lng.val()]).addTo(map).bindPopup("<b>You are here</b>");
+                map.panTo(new L.LatLng(lat.val(), lng.val()));
+            }
+        }
+
+        map.setView([11.569170912253048, 104.9077606201172], 12); //Website for tileLayer https://leaflet-extras.github.io/leaflet-providers/preview/
+
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+            maxZoom: 16,
+            minZoom: 2,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, Tiles courtesy of <a href="http://hot.openstreetmap.org/" target="_blank">Humanitarian OpenStreetMap Team</a>'
+        }).addTo(map);
+        var southWest = L.latLng(85, -180);
+        var northEast = L.latLng(-85, 180);
+        var bounds = L.latLngBounds(southWest, northEast);
+        map.setMaxBounds(bounds);
+
+        map.on('click', function (e) {
+            lat.val(e.latlng.lat);
+            lng.val(e.latlng.lng);
+            setLatLng();
+        });;
     </script>
 @endsection
