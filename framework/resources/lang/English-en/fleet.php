@@ -582,8 +582,11 @@ return [
     'customer_location_address'=>'Delivery Location Address',
     'add_customer_location'=>'Add Customer Location',
     'customer_direction'=>'Customer Direction',
+    'customer_management'=>'Customer Management',
     'select_direction'=>'Select Direction',
     'full_name'=>'Full Name',
     'longitude'=>'Longitude',
     'latitude'=>'Latitude',
+    'customer_location'=>'Customer Location Address'
+
 ];
