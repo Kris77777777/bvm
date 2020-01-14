@@ -2,13 +2,16 @@
 
 namespace App\Model;
 
+use App\Http\Traits\Api\VehicleTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Kodeine\Metable\Metable;
 
-class VehicleModel extends Model {
+class VehicleModel extends Model
+{
 	use Metable;
 	use SoftDeletes;
+	use VehicleTrait;
 	protected $dates = ['deleted_at'];
 	protected $table = "vehicles";
 	protected $metaTable = 'vehicles_meta'; //optional.
@@ -48,4 +51,9 @@ class VehicleModel extends Model {
 	function types() {
 		return $this->hasOne("App\Model\VehicleTypeModel", "id", "type_id")->withTrashed();
 	}
+
+	function compartments()
+    {
+        return $this->hasMany(Compartment::class, 'vehicle_id');
+    }
 }

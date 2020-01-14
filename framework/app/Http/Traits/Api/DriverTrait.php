@@ -12,6 +12,26 @@ trait DriverTrait
 {
     use BelongToMediaTrait;
 
+    public function scopeWhereDriverCanBookByCustomerLocationDirections($query, $customer_location_direction_ids)
+    {
+        return $query->with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
+                    ->where(function($query) use ($customer_location_direction_ids) {
+                        $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
+                            $query->whereIn('status', ['booked']);
+                        })
+                            ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids) {
+                                $query->whereIn('status', ['booked'])
+                                    ->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
+                                        $query->whereIn('directions.id', $customer_location_direction_ids);
+                                    });
+                            });
+                    })
+                    ->whereHas('driver_vehicle.vehicle.compartments', function ($query) {
+                        $query->where('compartments.is_booked', 0)
+                            ->orWhereNull('compartments.is_booked');
+                    });
+    }
+
     public static function getLoginAccess($request, $driver)
     {
         $token = Password::getRepository()->createNewToken();
@@ -61,14 +81,14 @@ trait DriverTrait
 
         $driver->update($request->only('name', 'email', 'phone_number'));
 
-        if(isset($request->passowrd)) {
+        if (isset($request->passowrd)) {
             $driver->update(['password' => bcrypt($request->passowrd)]);
         }
 
-        if(isset($request->name)) {
+        if (isset($request->name)) {
             $name = explode(' ', $request->name);
 
-            if(count($name) > 1) {
+            if (count($name) > 1) {
                 $last_name = $name[count($name) - 1];
             }
             unset($name[count($name) - 1]);
@@ -76,7 +96,7 @@ trait DriverTrait
             $driver->last_name = $last_name;
         }
 
-        if(isset($request->image)) {
+        if (isset($request->image)) {
             $driver->driver_image = MediaLib::generateImageBase64($request->image);
         }
 

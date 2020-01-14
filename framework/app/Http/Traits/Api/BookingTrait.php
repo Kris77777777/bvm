@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Traits\Api;
+
+use App\Model\BookingCompartment;
+use App\Model\Compartment;
+use App\Model\CustomerLocation;
+use App\Model\Driver;
+
+trait BookingTrait
+{
+    public static function customerBookingTruck($request)
+    {
+        $customer_location= CustomerLocation::with('directions')->find($request->customer_location_id);
+
+        if(!$customer_location) {
+            return false;
+        }
+
+        $driver = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->directions->pluck('id'));
+
+        foreach ($request->booking as $data) {
+            $driver->whereHas('driver_vehicle.vehicle.compartments', function ($query) use ($data) {
+                $query->where(function ($query) {
+                    $query->where('compartments.is_booked', 0)
+                    ->orWhereNull('compartments.is_booked');
+                })
+                ->where('compartments.id', $data['compartment_id']);
+            });
+        }
+
+        $driver = $driver->find($request->driver_id);
+
+        if(!$driver) {
+            return false;
+        }
+
+        $booking = self::create($request->only('driver_id', 'customer_location_id') + [
+            'status' => 'booked',
+            'customer_id' => auth()->user()->id,
+            'expected_at' => $request->expected_date . ' ' . $request->expected_time
+        ]);
+
+        foreach ($request->booking as $data) {
+            Compartment::where('id', $data['compartment_id'])->update(['is_booked' => 1]);
+
+            BookingCompartment::create([
+                'booking_id' => $booking->id,
+                'compartment_id' => $data['compartment_id'],
+                'product_id' => $data['compartment_id']
+            ]);
+        }
+
+        return $booking;
+    }
+}

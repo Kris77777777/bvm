@@ -40,4 +40,14 @@ class Driver extends Authenticatable
     public function vehicle_detail() {
         return $this->hasMany('App\Model\VehicleModel', 'user_id', 'id')->withTrashed();
     }
+
+    public function compartments()
+    {
+        return $this->hasManyThrough(Compartment::class, VehicleModel::class, 'id', 'vehicle_id');
+    }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
 }

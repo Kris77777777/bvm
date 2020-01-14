@@ -68,6 +68,18 @@ Route::namespace ('Api')->group(function () {
         Route::group(['prefix' => 'issue', 'middleware' => 'customer.auth'], function() {
             Route::post('/create', 'IssueController@createCustomer');
         });
+
+        Route::group(['prefix' => 'product', 'middleware' => 'customer.auth'], function () {
+            Route::get('/list', 'ProductController@listCustomer');
+        });
+
+        Route::group(['prefix' => 'vehicle', 'middleware' => 'customer.auth'], function () {
+            Route::get('/suggestion', 'VehicleController@listSuggestionCustomer');
+        });
+
+        Route::group(['prefix' => 'booking', 'middleware' => 'customer.auth'], function () {
+            Route::post('/truck', 'BookingController@customerBookingTruck');
+        });
     });
 
     Route::group(['prefix' => 'driver'], function () {
