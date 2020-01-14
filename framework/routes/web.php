@@ -143,7 +143,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::resource('/income', 'Income')->middleware('userpermission:2');
 	// Route::resource('/stock', 'StockController');
 	Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
+    Route::get('customer/location/{id}/edit','CustomersController@editLocation');
+    Route::post('customer/location/update','CustomersController@updateLocation');
 	Route::get('customers/location','CustomersController@location');
+    Route::post('customers/location/add','CustomersController@addLocation');
 	Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
 	Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
 	Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');

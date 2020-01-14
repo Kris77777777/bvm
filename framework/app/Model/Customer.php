@@ -29,7 +29,10 @@ class Customer extends Authenticatable
         return 'customer_id'; // The parent foreign key
     }
 
-    public function customer_data() {
+    public function customer_datas() {
         return $this->hasMany("App\Model\CustomerMeta", 'customer_id', 'id')->withTrashed();
+    }
+    public  function customer_locations(){
+        return $this->hasMany("App\Model\CustomerLocation");
     }
 }
