@@ -26,31 +26,18 @@
                             </ul>
                         </div>
                     @endif
-                    {!! Form::open(['url' => 'customer/location/update','method'=>'post']) !!}
+                    {!! Form::open(['url' => 'customer/location/'. $customer_location->id .'/update','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}
                                 <input type="text" class="form-control" value="{{$customer_location->customer->name}}" disabled>
-                                <input type="hidden" name="customer_id" value="{{$customer_location->customer->id}}">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Direction</label><br>
-{{--                                <select style="color:black;" class="form-control" name="direction[]" id="select2-directions" multiple="multiple">--}}
-{{--                                    @foreach($directions as $direction)--}}
-{{--                                        <option value="{{$direction->id}}"--}}
-{{--                                                @foreach ($customer_location->directions as $direct)--}}
-{{--                                                @if($direct->id==$direction->id)--}}
-{{--                                                selected="selected"--}}
-{{--                                                @endif--}}
-{{--                                                @endforeach>--}}
-{{--                                            {{$direction->name}}--}}
-{{--                                        </option>--}}
-{{--                                    @endforeach--}}
-{{--                                </select>--}}
-                                <select style="color:black;" class="form-control" name="direction[]" id="select2-directions" multiple="multiple">
+                                <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple">
                                     @foreach($directions as $direction)
                                         <option value="{{$direction->id}}">{{$direction->name}}</option>
                                     @endforeach
@@ -62,11 +49,11 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('addr', __('fleet.address'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="customerAddress" value="{{$customer_location->address}}">
-                                <input type="text" name="hidden" value="{{$customer_location->id}}">
+                                <input type="text" class="form-control" name="address" value="{{$customer_location->address}}">
                             </div>
                         </div>
                     </div>
+
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
@@ -76,6 +63,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>Longitude</label>
@@ -84,6 +72,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>Latitude</label>
@@ -92,6 +81,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="col-md-12">
                         {!! Form::submit(__('Edit'), ['class' => 'btn btn-success']) !!}
                     </div>
@@ -103,9 +93,6 @@
 @endsection
 
 @section('script')
-    //select2
-    <script src="{{asset('assets/js/customerNameAndDirectionSelect2.js')}}"></script>
-    //map
     <script src="{{asset('assets/js/map.js')}}"></script>
     <script type="text/javascript">
         //Flat red color scheme for iCheck
@@ -114,10 +101,23 @@
             radioClass: 'iradio_flat-green'
         });
 
-        $('#select2-directions').select2({
-            tags: true,
-            placeholder: 'Select Direction',
-            val: <?php echo json_encode($customer_location->directions->pluck('id')) ?>
-        })
+        $(document).ready(function () {
+            $('#seeclt2-directions').select2({
+                tags: true,
+                placeholder: 'Select Direction'
+            }).val(<?php echo json_encode($customer_location->directions->pluck('id')) ?>).trigger('change');
+
+            lat.on('input', function (e) {
+                setLatLng();
+            });
+
+            lng.on('input', function (e) {
+                setLatLng();
+            });
+
+            $('#customer_id').select2({
+                tags: true
+            });
+        });
     </script>
 @endsection

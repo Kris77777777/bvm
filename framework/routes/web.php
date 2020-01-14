@@ -144,7 +144,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	// Route::resource('/stock', 'StockController');
 	Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
     Route::get('customer/location/{id}/edit','CustomersController@editLocation');
-    Route::post('customer/location/update','CustomersController@updateLocation');
+    Route::post('customer/location/{id}/update','CustomersController@updateLocation');
 	Route::get('customers/location','CustomersController@location');
     Route::post('customers/location/add','CustomersController@addLocation');
 	Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');

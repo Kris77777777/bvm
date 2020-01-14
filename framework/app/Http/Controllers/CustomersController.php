@@ -8,8 +8,10 @@ use App\Model\CustomerLocation;
 use App\Model\CustomerLocationDirection;
 use App\Model\Direction;
 use Illuminate\Http\Request;
+use League\Flysystem\Exception;
 use PhpParser\Node\Scalar\MagicConst\Dir;
 use Validator;
+use DB;
 
 class CustomersController extends Controller {
 	public function index() {
@@ -123,41 +125,51 @@ class CustomersController extends Controller {
 		*/
 		return redirect()->route("customers.index");
 	}
-    public function location(){
+
+    public function location()
+    {
         $customers =Customer::all('id','name');
         $directions=Direction::all('id','name');
         return view('customers.customerLocation',compact('customers','directions'));
     }
-    public function addLocation(Request $request){
+
+    public function addLocation(Request $request)
+    {
 	    $customer_location = CustomerLocation::create(['customer_id'=>$request->customer_id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->customerAddress]);
 
 	    $customer_location->directions()->sync($request->direction);
 
         return redirect()->route('customers.index');
     }
+
     public function editLocation($id)
     {
         $directions = Direction::all();
         $customer_location = CustomerLocation::with('customer', 'directions')->find($id);
         return view('customers/editLocation',compact('customer_location','directions'));
 	}
-	public function updateLocation(Request $request){
-	   // dd(CustomerLocation::find($request->hidden));
-        $customerLocation=CustomerLocation::where('id',$request->hidden);
-            $customerLocation->update([
-                'customer_id'=>$request->customer_id,
-                'latitude'=>$request->latitude,
-                'longitude'=>$request->longitude,
-                'address'=>$request->customerAddress]);
-        CustomerLocationDirection::find($request->hidden)->delete();
-        $num=count($request->direction);
-//        for($i=0;$i<$num;$i++){
-//            CustomerLocationDirection::create([
-//                "customer_location_id" =>$request->hidden,
-//                "direction_id" => $request->direction[$i]
-//            ]);
-//        }
-     //   dd(CustomerLocationDirection::find($request->hidden));
-        return redirect()->route('customers.index');
+
+	public function updateLocation($id, Request $request)
+    {
+        try {
+            DB::BeginTransaction();
+
+            $customer_location=CustomerLocation::find($id);
+
+            if(!$customer_location) {
+                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+            }
+
+            $customer_location->update($request->only('latitude', 'longitude', 'address'));
+
+            $customer_location->directions()->sync($request->direction);
+
+            DB::commit();
+
+            return redirect()->route('customers.index');
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+        }
 	}
 }

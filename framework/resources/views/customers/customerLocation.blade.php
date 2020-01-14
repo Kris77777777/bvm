@@ -42,10 +42,10 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Direction</label><br>
-                                    <select style="color:black;" class="form-control" name="direction[]" id="selectjs" multiple="multiple">
+                                    <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple">
                                         @foreach($directions as $direction)
-                                        <option value="{{$direction->id}}">{{$direction->name}}</option>
-                                            @endforeach
+                                            <option value="{{$direction->id}}">{{$direction->name}}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -94,15 +94,31 @@
 @endsection
 
 @section('script')
-    //select2
-    <script src="{{asset('assets/js/customerNameAndDirectionSelect2.js')}}"></script>
-    //map
     <script src="{{asset('assets/js/map.js')}}"></script>
     <script type="text/javascript">
         //Flat red color scheme for iCheck
         $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
+        });
+
+        $(document).ready(function () {
+            $('#seeclt2-directions').select2({
+                tags: true,
+                placeholder: 'Select Direction'
+            });
+
+            lat.on('input', function (e) {
+                setLatLng();
+            });
+
+            lng.on('input', function (e) {
+                setLatLng();
+            });
+
+            $('#customer_id').select2({
+                tags: true
+            });
         });
     </script>
 @endsection
