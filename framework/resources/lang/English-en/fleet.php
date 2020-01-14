@@ -587,6 +587,7 @@ return [
     'full_name'=>'Full Name',
     'longitude'=>'Longitude',
     'latitude'=>'Latitude',
-    'customer_location'=>'Customer Location Address'
+    'customer_location'=>'Customer Location Address',
+    'address'=>'Address'
 
 ];

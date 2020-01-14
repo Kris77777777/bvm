@@ -4,7 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Customers as CustomerRequest;
 use App\Model\Customer;
+use App\Model\CustomerLocation;
+use App\Model\CustomerLocationDirection;
+use App\Model\Direction;
 use Illuminate\Http\Request;
+use PhpParser\Node\Scalar\MagicConst\Dir;
 use Validator;
 
 class CustomersController extends Controller {
@@ -82,11 +86,11 @@ class CustomersController extends Controller {
 	}
 
 	public function edit($id) {
-		$index['data'] = Customer::whereId($id)->first();
-		return view("customers.edit", $index);
+		$data = Customer::whereId($id)->first();
+        $customerLocations=CustomerLocation::where('customer_id',$id)->get();
+        return view("customers.edit", compact('data','customerLocations'));
 	}
 	public function update(CustomerRequest $request) {
-
 		$customer = Customer::whereId($request->get("id"))->first();
 		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
 		$customer->email = $request->get('email');
@@ -98,6 +102,16 @@ class CustomersController extends Controller {
 		$customer->mobno = $request->get("phone");
 		$customer->gender = $request->get('gender');
 		$customer->save();
+		CustomerLocation::where('customer_id',$request->id)->delete();
+		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
+        CustomerLocation::create(['customer_id'=>$request->id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->address]);
+//        $num=count($request->direction);
+//        for($i=0;$i<$num;$i++){
+//            CustomerLocationDirection::create([
+//                "customer_location_id" =>$request->id,
+//                "direction_id" => $request->direction[$i]
+//            ]);
+//        }
 
 		/*
 			$meta = CustomerMeta::whereCustomer_id($request->get('id'))->first();
@@ -110,6 +124,40 @@ class CustomersController extends Controller {
 		return redirect()->route("customers.index");
 	}
     public function location(){
-        return view('customers.customerLocation');
+        $customers =Customer::all('id','name');
+        $directions=Direction::all('id','name');
+        return view('customers.customerLocation',compact('customers','directions'));
     }
+    public function addLocation(Request $request){
+	    $customer_location = CustomerLocation::create(['customer_id'=>$request->customer_id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->customerAddress]);
+
+	    $customer_location->directions()->sync($request->direction);
+
+        return redirect()->route('customers.index');
+    }
+    public function editLocation($id)
+    {
+        $directions = Direction::all();
+        $customer_location = CustomerLocation::with('customer', 'directions')->find($id);
+        return view('customers/editLocation',compact('customer_location','directions'));
+	}
+	public function updateLocation(Request $request){
+	   // dd(CustomerLocation::find($request->hidden));
+        $customerLocation=CustomerLocation::where('id',$request->hidden);
+            $customerLocation->update([
+                'customer_id'=>$request->customer_id,
+                'latitude'=>$request->latitude,
+                'longitude'=>$request->longitude,
+                'address'=>$request->customerAddress]);
+        CustomerLocationDirection::find($request->hidden)->delete();
+        $num=count($request->direction);
+//        for($i=0;$i<$num;$i++){
+//            CustomerLocationDirection::create([
+//                "customer_location_id" =>$request->hidden,
+//                "direction_id" => $request->direction[$i]
+//            ]);
+//        }
+     //   dd(CustomerLocationDirection::find($request->hidden));
+        return redirect()->route('customers.index');
+	}
 }

@@ -91,14 +91,14 @@
                                        value="0"> @lang('fleet.female')
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>@lang('fleet.customer_location_address')</label><br>
-                                <a href="{{url('customers/location')}}">
-                                    <button type="button" class="btn btn-primary">@lang('fleet.add_customer_location')</button>
-                                </a>
-                            </div>
-                        </div>
+{{--                        <div class="col-md-6">--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label>@lang('fleet.customer_location_address')</label><br>--}}
+{{--                                <a href="{{url('customers/location')}}">--}}
+{{--                                    <button type="button" class="btn btn-primary">@lang('fleet.add_customer_location')</button>--}}
+{{--                                </a>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                     </div>
                     <div class="col-md-12">
                         {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}

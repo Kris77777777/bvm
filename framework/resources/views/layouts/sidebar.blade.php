@@ -285,7 +285,7 @@
                         </li>
                     @endif
                         {{--customer management--}}
-                        @if((Request::is('customer*'))|| (Request::is('location*')) )
+                        @if((Request::is('customers*'))|| (Request::is('location*')))
                             @php($class="menu-open")
                             @php($active="active")
                         @else
@@ -303,7 +303,7 @@
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
                                     <a href="{{ route('customers.index')}}"
-                                       class="nav-link @if(Request::is('customers*')) active @endif">
+                                       class="nav-link @if((Request::is('customers'))||(Request::is('customers/create'))) active @endif">
                                         <i class="fa fa-address-card nav-icon"></i>
                                         <p>@lang('fleet.customers')</p>
                                     </a>

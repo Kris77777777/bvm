@@ -17,4 +17,9 @@ class CustomerLocation extends Model
     {
         return $this->belongsToMany(Direction::Class, 'customer_location_directions');
     }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
 }
