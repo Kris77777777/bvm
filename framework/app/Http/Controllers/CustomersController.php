@@ -166,21 +166,53 @@ class CustomersController extends Controller {
 
             DB::commit();
 
-            return redirect()->route('customers.index');
+            return redirect('customers/'.$request->customer_id.'/edit');
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
         }
 	}
 	public function direction(){
+	    $directions=Direction::all();
+	    return view('customers.customerDirectionListing',compact('directions'));
+    }
+    public function createDirection(){
 	    return view('customers.direction');
     }
     public function addDirection(Request $request){
 	    try{
          Direction::create(['name'=>$request->dirctionName,'description'=>$request->description]);
-            return redirect()->route('customers.index');
+            return redirect('customers/direction');
 	    }catch (Exception $exception){
-
+            report($exception);
         }
 	}
+	public function editDirection($id){
+	    $direction=Direction::where('id',$id)->first();
+	    return view('customers.editDirection',compact('direction'));
+    }
+    public function updateDirection(Request $request){
+        try {
+            DB::BeginTransaction();
+
+            $customer_direction=Direction::find($request->id);
+
+            if(!$customer_direction) {
+                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+            }
+            $customer_direction->update($request->only( 'name', 'description'));
+
+            DB::commit();
+
+            return redirect('customers/direction');
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+        }
+    }
+	public function destroyDirection(Request $request){
+	    Direction::where('id',$request->id)->delete();
+        return redirect('customers/direction');
+
+    }
 }

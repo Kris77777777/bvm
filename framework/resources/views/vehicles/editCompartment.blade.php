@@ -37,7 +37,8 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('na', __('Vehicle Id'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" value="{{$compartment->vehicle_id}}" name="vehicle_id" disabled>
+                                <input type="text" class="form-control" value="{{$compartment->vehicle_id}}"  disabled>
+                                <input type="hidden" value="{{$compartment->vehicle_id}}" name="vehicle_id">
                             </div>
                         </div>
                         <div class="col-md-6">
