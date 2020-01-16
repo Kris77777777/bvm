@@ -967,14 +967,34 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item has-treeview {{$class}}">
-                    <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">
-                        <i class="nav-icon fa fa-cubes"></i>
-                        <p>
-                            @lang('menu.direction')
-                        </p>
-                    </a>
-                </li>
+
+                @if((Request::is('customers/direction*')))
+                    @php($class="menu-open")
+                    @php($active="active")
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                    <li class="nav-item has-treeview {{$class}}">
+                        <a href="#" class="nav-link {{$active}}">
+                            <i class="nav-icon fa fa-address-card"></i>
+                            <p>
+                                Direction Management
+                                <i class="right fa fa-angle-left"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item has-treeview {{$class}}">
+                                <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">
+                                    <i class="nav-icon fa fa-cubes"></i>
+                                    <p>
+                                        @lang('menu.direction')
+                                    </p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
             <!-- sidebar menus for office-admin and super-admin -->
             </ul>
         </nav>

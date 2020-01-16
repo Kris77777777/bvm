@@ -166,7 +166,6 @@
                 url: $(this).attr("action"),
                 data: $(this).serialize(),
                 success: function (data) {
-
                     new PNotify({
                         title: 'Success!',
                         text: 'Password Has Been Changed',

@@ -32,6 +32,7 @@
                             <div class="form-group">
                                 {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}
                                 <input type="text" class="form-control" value="{{$customer_location->customer->name}}" disabled>
+                                <input type="hidden" value="{{$customer_location->customer->id}}" name="customer_id">
                             </div>
                         </div>
                         <div class="col-md-6">

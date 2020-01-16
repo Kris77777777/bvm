@@ -4,12 +4,6 @@
     <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
 @endsection
 @section('content')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/js/select2.min.js"
-            integrity="sha256-wfVTTtJ2oeqlexBsfa3MmUoB77wDNRPqT1Q1WA2MMn4=" crossorigin="anonymous"></script>
-    <link href="{{asset('assets/plugins/leaflet/leaflet.css')}}" rel="stylesheet" type="text/css"/>
-    <script src="{{asset('assets/plugins/leaflet/leaflet.js')}}"></script>
-    {{--    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css" />--}}
-    {{--    <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>--}}
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
@@ -49,4 +43,5 @@
             </div>
         </div>
     </div>
+
 @endsection
