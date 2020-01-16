@@ -22,4 +22,5 @@ class CustomerLocation extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+
 }

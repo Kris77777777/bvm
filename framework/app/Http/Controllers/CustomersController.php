@@ -172,4 +172,15 @@ class CustomersController extends Controller {
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
         }
 	}
+	public function direction(){
+	    return view('customers.direction');
+    }
+    public function addDirection(Request $request){
+	    try{
+         Direction::create(['name'=>$request->dirctionName,'description'=>$request->description]);
+            return redirect()->route('customers.index');
+	    }catch (Exception $exception){
+
+        }
+	}
 }

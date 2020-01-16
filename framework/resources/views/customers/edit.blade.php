@@ -94,7 +94,7 @@
                                         @foreach($customerLocations as $location)
                                         <i class="fa fa-map-marker" style="font-size:24px"></i>
                                         <span>&nbsp;&nbsp;#{{$location->address}}</span>
-                                           <a href="{{url('/customer/location/'.$location->id.'/edit')}}"><i class="fa fa-plus-circle" style="font-size:20px"></i></a><br>
+                                           <a href="{{url('/customers/location/'.$location->id.'/edit')}}"><i class="fa fa-plus-circle" style="font-size:20px"></i></a><br>
                                         @endforeach
                                     </li>
                                 </ul>

@@ -56,4 +56,5 @@ class VehicleModel extends Model
     {
         return $this->hasMany(Compartment::class, 'vehicle_id');
     }
+
 }

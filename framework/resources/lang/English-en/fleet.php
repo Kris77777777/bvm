@@ -583,11 +583,13 @@ return [
     'add_customer_location'=>'Add Customer Location',
     'customer_direction'=>'Customer Direction',
     'customer_management'=>'Customer Management',
+    'direction_name'=>'Diretion Name',
+    '',
     'select_direction'=>'Select Direction',
     'full_name'=>'Full Name',
     'longitude'=>'Longitude',
     'latitude'=>'Latitude',
     'customer_location'=>'Customer Location Address',
-    'address'=>'Address'
-
+    'address'=>'Address',
+    'vehicle_compartment'=>'Vehicle Compartment',
 ];
