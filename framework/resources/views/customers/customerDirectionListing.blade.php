@@ -8,7 +8,7 @@
             <div class="card card-info">
                 <div class="card-header">
                     <h3 class="card-title">@lang('Customer Location Direction')
-                        <a href="{{ route('customers.create')}}" class="btn btn-success">@lang('fleet.addCustomer')</a>
+                        <a href="{{ url('customers/direction/create')}}" class="btn btn-success">Add Direction</a>
                     </h3>
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
                     {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
@@ -61,31 +61,30 @@
             </div>
         </div>
     </div>
-    @endsection
 
-
-<!-- Modal -->
-<div id="myModal" class="modal fade" role="dialog">
-    <div class="modal-dialog">
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title">@lang('fleet.delete')</h4>
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p>@lang('fleet.confirm_delete')</p>
-            </div>
-            <div class="modal-footer">
-                <button id="del_btn" class="btn btn-danger" type="button"
-                        data-submit="">@lang('fleet.delete')</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+    <!-- Modal -->
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">@lang('fleet.delete')</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>@lang('fleet.confirm_delete')</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="del_btn" class="btn btn-danger" type="button"
+                            data-submit="">@lang('fleet.delete')</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Modal -->
+    <!-- Modal -->
+    @endsection
 @section("script")
     <script type="text/javascript">
         $("#del_btn").on("click", function () {

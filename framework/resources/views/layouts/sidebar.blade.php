@@ -994,9 +994,8 @@
                             </li>
                         </ul>
                     </li>
-
-            <!-- sidebar menus for office-admin and super-admin -->
             </ul>
+            <!-- sidebar menus for office-admin and super-admin -->
         </nav>
         <!-- /.sidebar-menu -->
     </div>

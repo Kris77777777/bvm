@@ -181,7 +181,7 @@ class CustomersController extends Controller {
     }
     public function addDirection(Request $request){
 	    try{
-         Direction::create(['name'=>$request->dirctionName,'description'=>$request->description]);
+         Direction::create(['name'=>$request->name,'description'=>$request->description]);
             return redirect('customers/direction');
 	    }catch (Exception $exception){
             report($exception);
