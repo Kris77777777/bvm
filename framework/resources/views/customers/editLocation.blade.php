@@ -26,7 +26,7 @@
                             </ul>
                         </div>
                     @endif
-                    {!! Form::open(['url' => 'customer/location/'. $customer_location->id .'/update','method'=>'post']) !!}
+                    {!! Form::open(['url' => 'customers/location/'. $customer_location->id .'/update','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -37,7 +37,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Direction</label><br>
-                                <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple">
+                                <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple" required>
                                     @foreach($directions as $direction)
                                         <option value="{{$direction->id}}">{{$direction->name}}</option>
                                     @endforeach
@@ -49,7 +49,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('addr', __('fleet.address'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="address" value="{{$customer_location->address}}">
+                                <input type="text" class="form-control" name="address" value="{{$customer_location->address}}" required>
                             </div>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
                         <div class="form-group">
                             <label>Longitude</label>
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control" id="longitude" name="longitude" value="{{$customer_location->longitude}}">
+                                <input type="text" class="form-control" id="longitude" name="longitude" value="{{$customer_location->longitude}}" required>
                             </div>
                         </div>
                     </div>
@@ -77,13 +77,13 @@
                         <div class="form-group">
                             <label>Latitude</label>
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control" id="latitude" name="latitude" value="{{$customer_location->latitude}}">
+                                <input type="text" class="form-control" id="latitude" name="latitude" value="{{$customer_location->latitude}}" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-md-12">
-                        {!! Form::submit(__('Edit'), ['class' => 'btn btn-success']) !!}
+                        {!! Form::submit(__('Update'), ['class' => 'btn btn-success']) !!}
                     </div>
                     {!! Form::close() !!}
                 </div>

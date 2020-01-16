@@ -45,4 +45,5 @@ return [
     'stockTracking'=>'Stock Tracking',
     'productManagement'=>'Product Management',
     'addProduct'=>'Add Product',
+    'direction'=>'Direction',
 ];

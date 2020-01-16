@@ -5,6 +5,7 @@ use App\Http\Requests\InsuranceRequest;
 use App\Http\Requests\VehicleRequest;
 use App\Http\Requests\VehiclReviewRequest;
 // use App\Model\AcquisitionModel;
+use App\Model\Compartment;
 use App\Model\DriverLogsModel;
 // use App\Model\InsuranceModel;
 use App\Model\DriverVehicleModel;
@@ -16,9 +17,11 @@ use App\Model\VehicleModel;
 use App\Model\VehicleReviewModel;
 use App\Model\VehicleTypeModel;
 use Auth;
+use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Input;
+use League\Flysystem\Exception;
 use Redirect;
 
 class VehiclesController extends Controller {
@@ -28,7 +31,6 @@ class VehiclesController extends Controller {
 			$index['data'] = VehicleModel::get();
 		} else {
 			$index['data'] = VehicleModel::where('group_id', $user->group_id)->get();}
-
 		return view("vehicles.index", $index);
 	}
 
@@ -56,7 +58,6 @@ class VehiclesController extends Controller {
 	public function edit($id) {
 		$assigned = DriverVehicleModel::get();
 		$did[] = 0;
-
 		foreach ($assigned as $d) {
 			$did[] = $d->driver_id;
 		}
@@ -78,7 +79,9 @@ class VehiclesController extends Controller {
 		// 	echo $key . " - " . $value . "<br>";
 		// }
 		$types = VehicleTypeModel::all();
-		return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types'));
+
+        $compartments=VehicleModel::find($id)->with('compartments')->first();
+		return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
 	}
 	private function upload_file($file, $field, $id) {
 		$destinationPath = './uploads'; // upload path
@@ -109,15 +112,12 @@ class VehiclesController extends Controller {
 		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid()) {
 			$this->upload_file(Input::file('vehicle_image'), "vehicle_image", $vehicle);
 		}
-
 		$user = VehicleModel::find($request->get("id"));
 		$form_data = $request->all();
 		unset($form_data['vehicle_image']);
 		unset($form_data['documents']);
 		unset($form_data['udf']);
-
 		$user->update($form_data);
-
 		if ($request->get("in_service")) {
 			$user->in_service = 1;
 		} else {
@@ -128,7 +128,6 @@ class VehiclesController extends Controller {
 		$user->reg_exp_date = $request->get('reg_exp_date');
 		$user->udf = serialize($request->get('udf'));
 		$user->save();
-
 		return Redirect::route("vehicles.index");
 
 	}
@@ -365,5 +364,37 @@ class VehiclesController extends Controller {
 		$data['review'] = VehicleReviewModel::find($id);
 		return view('vehicles.print_vehicle_review', $data);
 	}
+    public function compartment(){
+	    $vehicleIds=VehicleModel::all('id');
+	    return view('vehicles.compartment',compact('vehicleIds'));
+    }
+    public function createCompartment(Request $request){
+	    try{
+            Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->amount]);
+            return redirect()->route('vehicles.index');
+	    }catch (Exception $e){
+	        report($e);
+        }
+    }
+    public function editCompartment($id){
+	    $compartment=Compartment::where('id',$id)->first();
+	    return view('vehicles.editCompartment',compact('compartment'));
+    }
+    public function updateCompartment($id,Request $request){
+	    try {
+            DB::BeginTransaction();
 
+            $vehicle_compartment=Compartment::find($id);
+
+            if(!$vehicle_compartment) {
+                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+            }
+            $vehicle_compartment->update($request->only('name', 'vehicle_id', 'amount'));
+            DB::commit();
+            return redirect('vehicles/'.$request->vehicle_id.'/edit');
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+        }
+    }
 }

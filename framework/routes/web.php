@@ -90,6 +90,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('userpermission:1');
 	Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('userpermission:1');
 	Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('userpermission:1');
+	Route::get('vehicle-compartment','VehiclesController@compartment');
+	Route::post('vehicle-compartment/add','VehiclesController@createCompartment');
+	Route::get('vehicles/compartment/{id}/edit','VehiclesController@editCompartment');
+	Route::post('vehicles/compartment/{id}/update','VehiclesController@updateCompartment');
 	//maps
 	Route::get('single-driver/{id}', 'DriversController@single_driver');
 	Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');
@@ -143,10 +147,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::resource('/income', 'Income')->middleware('userpermission:2');
 	// Route::resource('/stock', 'StockController');
 	Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
-    Route::get('customer/location/{id}/edit','CustomersController@editLocation');
-    Route::post('customer/location/{id}/update','CustomersController@updateLocation');
+    Route::get('customers/location/{id}/edit','CustomersController@editLocation');
+    Route::post('customers/location/{id}/update','CustomersController@updateLocation');
 	Route::get('customers/location','CustomersController@location');
     Route::post('customers/location/add','CustomersController@addLocation');
+    Route::get('customers/direction','CustomersController@direction');
+    Route::post('customers/direction/add','CustomersController@addDirection');
 	Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
 	Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
 	Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');

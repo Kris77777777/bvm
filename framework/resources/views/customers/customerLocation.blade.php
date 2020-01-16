@@ -14,7 +14,7 @@
             <div class="col-md-12">
                 <div class="card card-success">
                     <div class="card-header">
-                        <h3 class="card-title">@lang('fleet.add_new')</h3>
+                        <h3 class="card-title">Add Customer Location</h3>
                     </div>
                     <div class="card-body">
                         @if (count($errors) > 0)
@@ -31,7 +31,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}
-                                    <select class="form-control" id="customer_id" name="customer_id">
+                                    <select class="form-control" id="customer_id" name="customer_id" required>
                                         <option selected="selected" disabled>choose customer</option>
                                         @foreach($customers as $customer)
                                         <option value="{{$customer->id}}" name="customerId" >{{$customer->name}}</option>
@@ -42,7 +42,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Direction</label><br>
-                                    <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple">
+                                    <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple" required>
                                         @foreach($directions as $direction)
                                             <option value="{{$direction->id}}">{{$direction->name}}</option>
                                         @endforeach
@@ -54,7 +54,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('fu_name', __('fleet.address'), ['class' => 'form-label']) !!}
-                                    <input type="text" class="form-control" name="customerAddress">
+                                    <input type="text" class="form-control" name="customerAddress" required>
                                 </div>
                             </div>
                         </div>
@@ -71,7 +71,7 @@
                             <div class="form-group">
                                 <label>Longitude</label>
                                 <div class="input-group mb-3">
-                                    <input type="text" class="form-control" id="longitude" name="longitude">
+                                    <input type="text" class="form-control" id="longitude" name="longitude" required>
                                 </div>
                             </div>
                         </div>
@@ -79,7 +79,7 @@
                             <div class="form-group">
                                 <label>Latitude</label>
                                 <div class="input-group mb-3">
-                                    <input type="text" class="form-control" id="latitude" name="latitude">
+                                    <input type="text" class="form-control" id="latitude" name="latitude" required>
                                 </div>
                             </div>
                         </div>
