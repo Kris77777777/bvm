@@ -222,7 +222,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::post('product/store','ProductController@store');
     Route::get('product/{id}/edit','ProductController@edit');
     Route::post('product/update','ProductController@update');
-    Route::get('product/{id}/destroy','ProductController@destroy');
+    Route::delete('product/{id}','ProductController@destroy');
 });
 
 Route::group(['middleware' => ['lang_check', 'auth']], function () {

@@ -57,6 +57,12 @@
                                     <input type="text" class="form-control" name="customerAddress" required>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div>
+                                    <label>Province</label>
+                                    <input type="text" class="form-control" name="province" required>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">

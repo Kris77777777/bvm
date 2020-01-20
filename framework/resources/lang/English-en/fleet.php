@@ -575,6 +575,7 @@ return [
     'product_photo'=>'Product Photo',
     'product_image'=>'Image',
    	'addProduct'=>'Add Product',
+    'newProduct'=>'New Product',
    	'products'=>'Products',
     'add_new'=>'Add Customer',
     'delivery_location_address'=>'Delivery Location Address',

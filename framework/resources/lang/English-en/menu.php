@@ -46,4 +46,5 @@ return [
     'productManagement'=>'Product Management',
     'addProduct'=>'Add Product',
     'direction'=>'Direction',
+    'products'=>'Products',
 ];

@@ -21,6 +21,7 @@
                             <th>#</th>
                             <th>@lang('Direction Name')</th>
                             <th>@lang('Description')</th>
+                            <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
