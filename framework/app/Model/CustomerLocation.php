@@ -2,12 +2,13 @@
 
 namespace App\Model;
 
+use App\Http\Traits\Api\CustomerLocationTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CustomerLocation extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, CustomerLocationTrait;
 
     protected $fillable = [
         'customer_id', 'latitude', 'longitude', 'address'
