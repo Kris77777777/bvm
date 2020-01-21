@@ -10,7 +10,7 @@ trait VehicleTrait
 {
     public static function listSuggestionCustomer($params)
     {
-        $customer_location= CustomerLocation::with('directions')->find($params['customer_location_id']);
+        $customer_location= CustomerLocation::with('directions')->where('customer_id', auth()->user()->id)->find($params['customer_location_id']);
 
         if(!$customer_location) {
             return false;
