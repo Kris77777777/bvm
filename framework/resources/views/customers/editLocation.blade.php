@@ -49,6 +49,12 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label>Province</label>
+                                <input type="text" class="form-control" name="province" value="{{$customer_location->province}}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
                                 {!! Form::label('addr', __('fleet.address'), ['class' => 'form-label']) !!}
                                 <input type="text" class="form-control" name="address" value="{{$customer_location->address}}" required>
                             </div>

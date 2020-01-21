@@ -171,7 +171,7 @@
 {{--                </div>--}}
 {{--            </div>--}}
 {{--        </div>--}}
-{{--    </div>--}}
+    </div>
 
 @endsection
 
@@ -334,5 +334,5 @@
     </script>
 
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-{{--<script src="{{ mix('js/driver/create.js') }}"></script>--}}
+    <script src="{{ mix('dist/js/driver/create.js') }}"></script>
 @endsection

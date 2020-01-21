@@ -30,7 +30,8 @@ class VehiclesController extends Controller {
 		if ($user->group_id == null || $user->user_type == "S") {
 			$index['data'] = VehicleModel::get();
 		} else {
-			$index['data'] = VehicleModel::where('group_id', $user->group_id)->get();}
+			$index['data'] = VehicleModel::where('group_id', $user->group_id)->get();
+		}
 		return view("vehicles.index", $index);
 	}
 
@@ -79,8 +80,7 @@ class VehiclesController extends Controller {
 		// 	echo $key . " - " . $value . "<br>";
 		// }
 		$types = VehicleTypeModel::all();
-
-        $compartments=VehicleModel::find($id)->with('compartments')->first();
+        $compartments=VehicleModel::where('id',$id)->with('compartments')->first();
 		return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
 	}
 	private function upload_file($file, $field, $id) {
@@ -365,7 +365,7 @@ class VehiclesController extends Controller {
 		return view('vehicles.print_vehicle_review', $data);
 	}
     public function compartment(){
-	    $vehicleIds=VehicleModel::all('id');
+	    $vehicleIds=VehicleModel::all('id','model');
 	    return view('vehicles.compartment',compact('vehicleIds'));
     }
     public function createCompartment(Request $request){
@@ -378,7 +378,8 @@ class VehiclesController extends Controller {
     }
     public function editCompartment($id){
 	    $compartment=Compartment::where('id',$id)->first();
-	    return view('vehicles.editCompartment',compact('compartment'));
+	    $vehicleModel=VehicleModel::where('id',$compartment->vehicle_id)->first('model');
+	    return view('vehicles.editCompartment',compact('compartment','vehicleModel'));
     }
     public function updateCompartment($id,Request $request){
 	    try {
