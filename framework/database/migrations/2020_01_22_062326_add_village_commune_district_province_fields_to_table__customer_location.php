@@ -14,10 +14,13 @@ class AddVillageCommuneDistrictProvinceFieldsToTableCustomerLocation extends Mig
     public function up()
     {
         Schema::table('customer_locations', function (Blueprint $table) {
-            $table->string('village',50)->after('longitude');
-            $table->string('commune',50);
-            $table->string('district',50);
-            $table->dropColumn('address');
+            $table->string('district')->nullable()->after('longitude');
+            $table->string('commune')->nullable()->after('longitude');
+            $table->string('village')->nullable()->after('longitude');
+            $table->string('home_number')->nullable()->after('province');
+            if(Schema::hasColumn('customer_locations', 'address')) {
+                $table->dropColumn('address');
+            }
         });
     }
 
@@ -28,8 +31,8 @@ class AddVillageCommuneDistrictProvinceFieldsToTableCustomerLocation extends Mig
      */
     public function down()
     {
-        Schema::table('CustomerLocation', function (Blueprint $table) {
-            $table->dropColumn('village','commune','district');
+        Schema::table('customer_locations', function (Blueprint $table) {
+            $table->dropColumn('village'. 'commune', 'district', 'home_number');
         });
     }
 }
