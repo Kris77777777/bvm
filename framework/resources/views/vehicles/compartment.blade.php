@@ -38,9 +38,9 @@
                             <div class="form-group">
                                 {!! Form::label('name', __('Vehicle Id'), ['class' => 'form-label']) !!}
                                 <select class="form-control" id="select2-vehicleId" name="vehicleId" required>
-                                    <option selected="selected" disabled>choose vehicle id</option>
+                                    <option selected="selected" disabled>choose vehicle model</option>
                                     @foreach($vehicleIds as $vehicleId)
-                                        <option value="{{$vehicleId->id}}">{{$vehicleId->id}}</option>
+                                        <option value="{{$vehicleId->id}}">{{$vehicleId->model}}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -48,7 +48,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('id', __('Amount'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="amount" required>
+                                <input type="number" class="form-control" name="amount" required>
                             </div>
                         </div>
                     </div>

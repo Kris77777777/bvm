@@ -46,21 +46,42 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Province</label>
-                                <input type="text" class="form-control" name="province" value="{{$customer_location->province}}" required>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('addr', __('Village'), ['class' => 'form-label']) !!}
+                                    <input type="text" class="form-control" name="village" value="{{$customer_location->village}}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}
+                                    <input type="text" class="form-control" name="commune" value="{{$customer_location->commune}}" required>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('addr', __('fleet.address'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="address" value="{{$customer_location->address}}" required>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>District</label>
+                                    <input type="text" class="form-control" name="district" value="{{$customer_location->district}}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Province</label>
+                                    <input type="text" class="form-control" name="province" value="{{$customer_location->province}}" required>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Home Number</label>
+                                    <input type="text" name="home_number" class="form-control" value="{{$customer_location->home_number}}">
+                                </div>
+                            </div>
+                        </div>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">

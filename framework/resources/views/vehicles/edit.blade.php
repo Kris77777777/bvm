@@ -209,7 +209,7 @@
                                             <ul style="list-style-type:none;">
                                                 <li>
                                                     @foreach($compartments->compartments as $compartment)
-                                                        <span>&nbsp;&nbsp;amount:{{$compartment->amount}} Lite &nbsp</span>
+                                                        <span>&nbsp;&nbsp;Amount : {{$compartment->amount}} Lite &nbsp</span>
                                                         <a href="{{url('vehicles/compartment/'.$compartment->id.'/edit')}}"><i class="fa fa-edit" style="font-size:24px"></i></a><br>
                                                     @endforeach
                                                 </li>

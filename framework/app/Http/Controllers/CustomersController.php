@@ -136,13 +136,15 @@ class CustomersController extends Controller {
     public function addLocation(Request $request)
     {
         //$customer_location=CustomerLocation::create($request->only(' customer_id','latitude','longitude','address','province'));
-
-	    $customer_location = CustomerLocation::create([
+	        $customer_location=CustomerLocation::create([
 	        'customer_id'=>$request->customer_id,
             'latitude' =>$request->latitude,
             'longitude'=>$request->longitude,
-            'address' =>$request->address,
-            'province' =>$request->province
+            'village' =>$request->village,
+            'commune'=>$request->commune,
+            'district'=>$request->district,
+            'province' =>$request->province,
+            'home_number'=>$request->home_number
         ]);
 	    $customer_location->directions()->sync($request->direction);
         return redirect()->route('customers.index');
@@ -166,8 +168,7 @@ class CustomersController extends Controller {
             if(!$customer_location) {
                 return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
             }
-
-            $customer_location->update($request->only('latitude', 'longitude', 'address'));
+            $customer_location->update($request->only('latitude', 'longitude', 'village','commune','district','province','home_number'));
 
             $customer_location->directions()->sync($request->direction);
 
@@ -180,7 +181,6 @@ class CustomersController extends Controller {
         }
 	}
 	public function destroyLocation($id,Request $request){
-
         try {
             DB::BeginTransaction();
 
