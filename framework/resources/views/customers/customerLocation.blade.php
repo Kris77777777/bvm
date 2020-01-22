@@ -43,23 +43,50 @@
                                             <option value="{{$direction->id}}">{{$direction->name}}</option>
                                         @endforeach
                                     </select>
+{{--                                        <select class="form-control" name="direction">--}}
+{{--                                            @foreach($directions as $direction)--}}
+{{--                                                <option value="{{$direction->id}}">{{$direction->name}}</option>--}}
+{{--                                                @endforeach--}}
+{{--                                        </select>--}}
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Province</label>
-                                    <input type="text" class="form-control" placeholder="Province" name="province" required>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Village</label>
+                                        <input type="text" class="form-control" name="village" required placeholder="Village">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}
+                                        <input type="text" class="form-control" name="commune" required placeholder="Commune">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('addr', __('fleet.address'), ['class' => 'form-label']) !!}
-                                    <input type="text" class="form-control" name="address" required placeholder="Address">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>District</label>
+                                        <input type="text" class="form-control" name="district" required placeholder="District">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Province</label>
+                                        <input type="text" class="form-control" placeholder="Province" name="province" required>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Home Number</label>
+                                        <input type="text" name="home_number" class="form-control" placeholder="Home Number">
+                                    </div>
+                                </div>
+                            </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">

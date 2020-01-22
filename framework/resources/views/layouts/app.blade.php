@@ -25,24 +25,24 @@
                         @php($user= Auth::user())
                         @foreach ($user->unreadNotifications as $notification)
                             @if($notification->type == "App\Notifications\RenewRegistration")
-{{--                                @php($r++)--}}
-                                @php($GLOBALS['r']+1)
+                                @php($r++)
+{{--                                @php($GLOBALS['r']+1)--}}
                             @elseif($notification->type == "App\Notifications\RenewInsurance")
-{{--                                @php($i++)--}}
-                                @php($GLOBALS['i']+1)
+                                @php($i++)
+{{--                                @php($GLOBALS['i']+1)--}}
                             @elseif($notification->type == "App\Notifications\RenewVehicleLicence")
-{{--                                @php($l++)--}}
-                                @php($GLOBALS['l']+1)
+                                @php($l++)
+{{--                                @php($GLOBALS['l']+1)--}}
                             @elseif($notification->type == "App\Notifications\RenewDriverLicence")
-{{--                                @php($d++)--}}
-                                @php($GLOBALS['d']+1)
+                                @php($d++)
+{{--                                @php($GLOBALS['d']+1)--}}
                             @elseif($notification->type == "App\Notifications\ServiceReminderNotification")
-{{--                                @php($s++)--}}
-                                @php($GLOBALS['s']+1)
+                                @php($s++)
+{{--                                @php($GLOBALS['s']+1)--}}
                             @endif
                         @endforeach
                         @php($n = $r + $i +$l + $d + $s)
-{{--                            @php($n=$GLOBALS['i']+$GLOBALS['l']+$GLOBALS['d']+$GLOBALS['s'])--}}
+{{--                        s    @php($n=$GLOBALS['i']+$GLOBALS['l']+$GLOBALS['d']+$GLOBALS['s'])--}}
                         <li class="nav-item dropdown">
                             <a class="nav-link" data-toggle="dropdown" href="#">
                                 <i class="fa fa-bell-o"></i>

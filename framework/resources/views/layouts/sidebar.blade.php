@@ -308,13 +308,13 @@
                                         <p>@lang('fleet.customers')</p>
                                     </a>
                                 </li>
-                                <li class="nav-item">
-                                    <a href="{{ url('customers/location')}}"
-                                       class="nav-link @if(Request::is('customers/location*')) active @endif">
-                                        <i class="fa fa-truck nav-icon"></i>
-                                        <p>@lang('fleet.customer_location')</p>
-                                    </a>
-                                </li>
+{{--                                <li class="nav-item">--}}
+{{--                                    <a href="{{ url('customers/location')}}"--}}
+{{--                                       class="nav-link @if(Request::is('customers/location*')) active @endif">--}}
+{{--                                        <i class="fa fa-truck nav-icon"></i>--}}
+{{--                                        <p>@lang('fleet.customer_location')</p>--}}
+{{--                                    </a>--}}
+{{--                                </li>--}}
                             </ul>
                         </li>
                         {{--vehicles--}}

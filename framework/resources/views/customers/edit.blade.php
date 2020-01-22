@@ -97,13 +97,12 @@
                                         @foreach($customerLocations as $location)
                                             <i class="fa fa-map-marker" style="font-size:16px"></i>
                                             <b>{{$location->province}}</b><br>
-                                            <span>&nbsp;&nbsp;#{{$location->address}}</span>
-                                            <a href="{{url('/customers/location/'.$location->id.'/edit')}}"​><i id="edit"
-                                                        class="fa fa-edit" style="font-size:18px;"></i></a>
+                                            <span>&nbsp;&nbsp;#{{$location->village}}&nbsp{{$location->commune}}&nbsp{{$location->district}}&nbsp{{$location->province}}</span>
+                                            <a href="{{url('/customers/location/'.$location->id.'/edit')}}"​>
+                                                <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
-                                            <a data-id="{{$location->id}}" data-toggle="modal"
-                                               data-target="#myModal" ><span class="fa fa-trash" aria-hidden="true"
-                                                                            style="color: #dd4b39;font-size:18px" ></span>
+                                            <a data-id="{{$location->id}}" data-toggle="modal" data-target="#myModal" >
+                                                <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                             </a>
                                             <div id="myModal" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
@@ -131,7 +130,7 @@
                             </div>
                         </div>
                     </div>
-                        {!! Form::submit(__('Update'), ['class' => 'btn btn-success','id'=>'submit']) !!}
+                        {!! Form::submit(__('Update'), ['class' => 'btn btn-warning','id'=>'submit']) !!}
                         {!! Form::close() !!}
                 </div>
             </div>
@@ -162,8 +161,8 @@
                 data: {id : recordID},
                 dataType: 'json',
             });
-            location.reload();
             $("#myModal").hide();
+             setInterval('refreshPage()', 5000);
         });
         function refreshPage() {
             location.reload();
