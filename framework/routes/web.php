@@ -149,7 +149,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
     Route::get('customers/location/{id}/edit','CustomersController@editLocation');
     Route::post('customers/location/{id}/update','CustomersController@updateLocation');
-	Route::get('customers/location','CustomersController@location');
+    Route::post('/customers/location/{id}/delete','CustomersController@destroyLocation');
+	Route::get('customers/{id}/location','CustomersController@location');
     Route::post('customers/location/add','CustomersController@addLocation');
     Route::get('customers/direction','CustomersController@direction');
     Route::get('customers/direction/create','CustomersController@createDirection');

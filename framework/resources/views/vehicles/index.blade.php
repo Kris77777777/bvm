@@ -20,7 +20,9 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manageVehicles') &nbsp; <a href="{{ route('vehicles.create')}}" class="btn btn-success">@lang('fleet.addNew')</a></h3>
+                    <h3 class="card-title">@lang('fleet.manageVehicles') &nbsp;
+                        <a href="{{ route('vehicles.create')}}" class="btn btn-success">@lang('fleet.addNew')</a>
+                    </h3>
                 </div>
                 <div class="card-body table-responsive">
                     <table class="table" id="data_table" style="padding-bottom: 25px">
@@ -35,7 +37,6 @@
                             <th>@lang('fleet.group')</th>
                             <th>@lang('fleet.service')</th>
                             <th>@lang('fleet.action')</th>
-
                         </tr>
                         </thead>
                         <tbody>

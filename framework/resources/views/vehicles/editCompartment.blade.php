@@ -37,14 +37,14 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('na', __('Vehicle Id'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" value="{{$compartment->vehicle_id}}"  disabled>
+                                <input type="text" class="form-control" value="{{$vehicleModel->model}}"  disabled>
                                 <input type="hidden" value="{{$compartment->vehicle_id}}" name="vehicle_id">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('id', __('Amount'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="amount" value="{{$compartment->amount}}">
+                                <input type="text" class="form-control" name="amount" value="{{$compartment->amount}}" required>
                             </div>
                         </div>
                     </div>

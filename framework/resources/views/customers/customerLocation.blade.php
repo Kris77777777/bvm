@@ -31,12 +31,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}
-                                    <select class="form-control" id="customer_id" name="customer_id" required>
-                                        <option selected="selected" disabled>choose customer</option>
-                                        @foreach($customers as $customer)
-                                        <option value="{{$customer->id}}" name="customerId" >{{$customer->name}}</option>
-                                        @endforeach
-                                    </select>
+                                    <input type="text" value="{{$customers->name}}" class="form-control" disabled>
+                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -53,14 +49,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('fu_name', __('fleet.address'), ['class' => 'form-label']) !!}
-                                    <input type="text" class="form-control" name="customerAddress" required>
+                                    <label>Province</label>
+                                    <input type="text" class="form-control" placeholder="Province" name="province" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div>
-                                    <label>Province</label>
-                                    <input type="text" class="form-control" name="province" required>
+                                <div class="form-group">
+                                    {!! Form::label('addr', __('fleet.address'), ['class' => 'form-label']) !!}
+                                    <input type="text" class="form-control" name="address" required placeholder="Address">
                                 </div>
                             </div>
                         </div>
