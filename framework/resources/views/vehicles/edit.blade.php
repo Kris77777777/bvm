@@ -203,18 +203,47 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Vehicle Compartment</label>
+                                        <a href="{{ url('vehicle-compartment')}}"><i
+                                                    class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
                                         <div class="row">
                                             <ul style="list-style-type:none;">
                                                 <li>
                                                     @foreach($compartments->compartments as $compartment)
                                                         <span>&nbsp;&nbsp;Amount : {{$compartment->amount}} Lite &nbsp</span>
-                                                        <a href="{{url('vehicles/compartment/'.$compartment->id.'/edit')}}"><i class="fa fa-edit" style="font-size:24px"></i></a><br>
+                                                        <a href="{{url('vehicles/compartment/'.$compartment->id.'/edit')}}">
+                                                            <i class="fa fa-edit"></i>
+                                                        </a><i>|</i>&nbsp;
+                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal" >
+                                                            <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
+                                                        </a>
+                                                        <div id="myModal" class="modal fade" role="dialog">
+                                                            <div class="modal-dialog">
+                                                                <!-- Modal content-->
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                    </div>
+                                                                    <div class="modal-body" >
+                                                                        <p>@lang('fleet.confirm_delete')</p>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <button id="delete-btn" class="btn btn-danger" type="button"
+                                                                                data-id="{{$compartment->id}}" data-recordid ={{$compartment->id}} >@lang('fleet.delete')</button>
+                                                                        <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <br>
                                                     @endforeach
                                                 </li>
                                             </ul>
                                         </div>
+                                    </div>
                                     </div>
                                 </div>
 
