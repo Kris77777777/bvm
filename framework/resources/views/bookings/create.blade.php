@@ -87,7 +87,7 @@
 <div class="col-md-4">
   <div class="form-group">
  {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}
-   <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+   <select id="vehicle_id" name="vehicle_id" class="form-control" >
 <option value="">-</option>
 @foreach($vehicles as $vehicle)
 <option value="{{$vehicle->id}}" data-driver="{{$vehicle->driver_id}}">{{$vehicle->make}} - {{$vehicle->model}} - {{$vehicle->license_plate}}</option>
