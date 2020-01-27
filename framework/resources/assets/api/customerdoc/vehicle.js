@@ -7,7 +7,7 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
- * @apiParam {string} customer_location_id      Customer Location ID
+ * @apiParam {integer} customer_location_id      Customer Location ID
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
@@ -21,5 +21,36 @@
             "available": "15000.00"
         }
     ]
+}
+ */
+
+/**
+ * @api {get} /api/customer/vehicle/suggestion/show/{id} Show Suggestion Vehicle
+ * @apiVersion 1.0.0
+ * @apiName ShowSuggestionVehicle
+ * @apiGroup Vehicle
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {integer} id      ID
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": {
+        "driver_id": 1,
+        "license_plate": "9191bh",
+        "total": 15000,
+        "available": "5000.00",
+        "available_compartments": [
+            {
+                "id": 3,
+                "name": "Compartment 3",
+                "amount": "5000.00"
+            }
+        ]
+    }
 }
  */
