@@ -1,7 +1,7 @@
 /**
- * @api {get} /api/customer/product/list Get Product
+ * @api {get} /api/customer/product/list List Product
  * @apiVersion 1.0.0
- * @apiName Get Product
+ * @apiName ListProduct
  * @apiGroup Product
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
