@@ -36,13 +36,15 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('name', __('Vehicle Id'), ['class' => 'form-label']) !!}
-                                <select class="form-control" id="select2-vehicleId" name="vehicleId" required>
-                                    <option selected="selected" disabled>choose vehicle model</option>
-                                    @foreach($vehicleIds as $vehicleId)
-                                        <option value="{{$vehicleId->id}}">{{$vehicleId->model}}</option>
-                                    @endforeach
-                                </select>
+                                {!! Form::label('name', __('License Plate'), ['class' => 'form-label']) !!}
+                                <input type="text" class="form-control" value="{{$vehicleIds->license_plate}}" disabled>
+                                <input type="hidden" name="vehicleId" value="{{$vehicleIds->id}}">
+{{--                                <select class="form-control" id="select2-vehicleId" name="vehicleId" required>--}}
+{{--                                    <option selected="selected" disabled>choose vehicle model</option>--}}
+{{--                                    @foreach($vehicleIds as $vehicleId)--}}
+{{--                                        <option value="{{$vehicleId->id}}">{{$vehicleId->model}}</option>--}}
+{{--                                    @endforeach--}}
+{{--                                </select>--}}
                             </div>
                         </div>
                         <div class="col-md-6">

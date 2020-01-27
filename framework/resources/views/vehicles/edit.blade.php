@@ -203,23 +203,23 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Vehicle Compartment</label>
-                                        <a href="{{ url('vehicle-compartment')}}"><i
-                                                    class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
-                                        <div class="row">
+                                    <div class-md-6>
+                                        <div class="form-group">
+                                            <label>Vehicle Compartment</label>
+                                            <a href="{{ url('vehicle/'.$vehicle->id.'/compartment')}}"><i
+                                                        class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
                                             <ul style="list-style-type:none;">
                                                 <li>
                                                     @foreach($compartments->compartments as $compartment)
                                                         <span>&nbsp;&nbsp;Amount : {{$compartment->amount}} Lite &nbsp</span>
                                                         <a href="{{url('vehicles/compartment/'.$compartment->id.'/edit')}}">
                                                             <i class="fa fa-edit"></i>
-                                                        </a><i>|</i>&nbsp;
-                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal" >
+                                                        </a>
+                                                        <i>|</i>&nbsp;
+                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal{{$compartment->id}}"  >
                                                             <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                                         </a>
-                                                        <div id="myModal" class="modal fade" role="dialog">
+                                                        <div id="myModal{{$compartment->id}}" class="modal fade" role="dialog">
                                                             <div class="modal-dialog">
                                                                 <!-- Modal content-->
                                                                 <div class="modal-content">
@@ -231,8 +231,9 @@
                                                                         <p>@lang('fleet.confirm_delete')</p>
                                                                     </div>
                                                                     <div class="modal-footer">
-                                                                        <button id="delete-btn" class="btn btn-danger" type="button"
-                                                                                data-id="{{$compartment->id}}" data-recordid ={{$compartment->id}} >@lang('fleet.delete')</button>
+                                                                        <button id="delete-btn" class="btn btn-danger delete-btn" type="button"
+                                                                                data-id="{{$compartment->id}}" data-recordid ="{{$compartment->id}}" >@lang('fleet.delete')
+                                                                        </button>
                                                                         <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                                                     </div>
                                                                 </div>
@@ -243,7 +244,6 @@
                                                 </li>
                                             </ul>
                                         </div>
-                                    </div>
                                     </div>
                                 </div>
 
@@ -405,7 +405,6 @@
                             {!! Form::close() !!}
 
                         </div>
-
                         <div class="tab-pane " id="acq-tab">
                             <div class="alert alert-success hide fade in alert-dismissable" id="msg_acq">
                                 <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
@@ -451,7 +450,6 @@
                                         <div class="card-header">
                                             <h3 class="card-title">@lang('fleet.acquisition')
                                                 :<strong>{{ $vehicle->make }} {{ $vehicle->model }} {{ $vehicle->license_plate }}</strong>
-
 
                                             </h3>
                                         </div>
@@ -620,7 +618,6 @@
                     var vid = $(this).data("vehicle");
                     var key = $(this).data('key');
                     var action = "{{ route('acquisition.index')}}/" + vid;
-
                     $.ajax({
                         type: "POST",
                         url: action,
@@ -639,9 +636,7 @@
                     });
                 }
             });
-
             $("#add_form").on("submit", function (e) {
-
                 $.ajax({
                     type: "POST",
                     url: $(this).attr("action"),
@@ -659,8 +654,6 @@
                 });
                 e.preventDefault();
             });
-
-
             $("#accountForm").on("submit", function (e) {
 
                 $.ajax({
@@ -686,7 +679,24 @@
             });
 
         });
+
+        $('.delete-btn').on('click', function(){
+            var recordID = $(this).data('recordid');
+            var token = $(this).data('token');
+            $.ajax({
+                headers:{
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}'+'/vehicles/compartment/'+ recordID + '/delete',
+                type: 'POST',
+                data: {id : recordID},
+                dataType: 'json',
+            });
+             $("#myModal").hide();
+            setInterval('refreshPage()', 5000);
+        });
+        function refreshPage() {
+            location.reload();
+        }
     </script>
-
-
 @endsection

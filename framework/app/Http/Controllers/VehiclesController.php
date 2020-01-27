@@ -364,8 +364,8 @@ class VehiclesController extends Controller {
 		$data['review'] = VehicleReviewModel::find($id);
 		return view('vehicles.print_vehicle_review', $data);
 	}
-    public function compartment(){
-	    $vehicleIds=VehicleModel::all('id','model');
+    public function compartment($id){
+	    $vehicleIds=VehicleModel::where('id',$id)->first();
 	    return view('vehicles.compartment',compact('vehicleIds'));
     }
     public function createCompartment(Request $request){
@@ -378,7 +378,7 @@ class VehiclesController extends Controller {
     }
     public function editCompartment($id){
 	    $compartment=Compartment::where('id',$id)->first();
-	    $vehicleModel=VehicleModel::where('id',$compartment->vehicle_id)->first('model');
+	    $vehicleModel=VehicleModel::where('id',$compartment->vehicle_id)->first();
 	    return view('vehicles.editCompartment',compact('compartment','vehicleModel'));
     }
     public function updateCompartment($id,Request $request){
@@ -393,6 +393,22 @@ class VehiclesController extends Controller {
             $vehicle_compartment->update($request->only('name', 'vehicle_id', 'amount'));
             DB::commit();
             return redirect('vehicles/'.$request->vehicle_id.'/edit');
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+        }
+	}
+	public function destroyCompartment($id,Request $request){
+        try {
+            DB::BeginTransaction();
+
+            $compartment=Compartment::find($id);
+
+            if(!$compartment) {
+                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+            }
+            $compartment->delete();
+            DB::commit();
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
