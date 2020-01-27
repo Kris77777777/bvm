@@ -90,10 +90,11 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('userpermission:1');
 	Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('userpermission:1');
 	Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('userpermission:1');
-	Route::get('vehicle-compartment','VehiclesController@compartment');
+	Route::get('vehicle/{id}/compartment','VehiclesController@compartment');
 	Route::post('vehicle-compartment/add','VehiclesController@createCompartment');
 	Route::get('vehicles/compartment/{id}/edit','VehiclesController@editCompartment');
 	Route::post('vehicles/compartment/{id}/update','VehiclesController@updateCompartment');
+    Route::post('vehicles/compartment/{id}/delete','VehiclesController@destroyCompartment');
 	//maps
 	Route::get('single-driver/{id}', 'DriversController@single_driver');
 	Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');

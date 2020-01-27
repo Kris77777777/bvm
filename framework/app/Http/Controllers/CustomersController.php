@@ -81,7 +81,7 @@ class CustomersController extends Controller {
 	}
 	public function destroy(Request $request) {
 		// Customer::find($request->get('id'))->get_detail()->delete();
-		Customer::find($request->get('id'))->customer_data()->delete();
+		Customer::find($request->get('id'))->customer_datas()->delete();
 		Customer::find($request->get('id'))->delete();
 
 		return redirect()->route('customers.index');
