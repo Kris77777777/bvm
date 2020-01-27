@@ -18,10 +18,12 @@ class BookingController extends Controller
     public function listSuggestionDriver()
     {
         try {
-            $this->params['customer_location_id'] = request('customer_location_id');
-            $this->params['customer_id'] = request('customer_id');
+            $params = [
+                'customer_location_id' => request('customer_location_id'),
+                'customer_id' => request('customer_id')
+            ];
 
-            $drivers = Booking::listSuggestionDriver($this->params);
+            $drivers = Booking::listSuggestionDriver($params);
 
             if(!$drivers) {
                 return $this->fail('Customer Location Not Found');
