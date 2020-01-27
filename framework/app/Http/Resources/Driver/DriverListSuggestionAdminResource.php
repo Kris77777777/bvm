@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Resources\Customer;
+namespace App\Http\Resources\Driver;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class CustomerVehicleSuggestionResource extends JsonResource
+class DriverListSuggestionAdminResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
