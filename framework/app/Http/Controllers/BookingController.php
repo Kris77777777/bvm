@@ -7,7 +7,12 @@ use App\Model\Bookings;
 class BookingController extends Controller
 {
     public function index(){
-        Bookings::all();
-
+        $booking=Bookings::all();
+    }
+    public function create(){
+        return view('booking.create');
+    }
+    public function store(){
+        dd('test');
     }
 }

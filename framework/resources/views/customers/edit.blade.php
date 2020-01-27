@@ -116,8 +116,13 @@
                                                             <p>@lang('fleet.confirm_delete')</p>
                                                         </div>
                                                         <div class="modal-footer">
+<<<<<<< Updated upstream
                                                             <button id="delete-btn" class="btn btn-danger" type="button"
                                                                     data-id="{{$location->id}}" data-recordid ={{$location->id}} >@lang('fleet.delete')</button>
+=======
+                                                            <button class="btn btn-danger delete-btn" type="button"
+                                                                    data-id="{{$location->id}}" data-recordid ="{{$location->id}}" >@lang('fleet.delete')</button>
+>>>>>>> Stashed changes
                                                             <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                                         </div>
                                                     </div>

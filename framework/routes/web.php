@@ -1,5 +1,7 @@
 <?php
 use App\Model\VehicleTypeModel;
+use App\Http\resources\Compartment\CompartmentListCustomerResource as CompartmentList;
+use    App\Model\Compartment ;
 Route::get('fare', function () {
 
 	$no_seats = VehicleTypeModel::pluck('seats')->toArray();
@@ -94,7 +96,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::post('vehicle-compartment/add','VehiclesController@createCompartment');
 	Route::get('vehicles/compartment/{id}/edit','VehiclesController@editCompartment');
 	Route::post('vehicles/compartment/{id}/update','VehiclesController@updateCompartment');
+<<<<<<< Updated upstream
 	//maps
+=======
+    Route::post('vehicles/compartment/{id}/delete','VehiclesController@destroyCompartment');
+
+    //maps
+>>>>>>> Stashed changes
 	Route::get('single-driver/{id}', 'DriversController@single_driver');
 	Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');
 	Route::get('markers/', 'DriversController@markers');
@@ -224,8 +232,15 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::get('product/{id}/edit','ProductController@edit');
     Route::post('product/update','ProductController@update');
     Route::delete('product/{id}','ProductController@destroy');
+    //booking
+    Route::get('/booking','BookingController@index');
+    Route::get('booking/create','BookingController@create');
+    Route::post('booking/store','BookingController@store');
+    Route::get('compartmentListing',function ()
+    {
+         return CompartmentList::collection(Compartment::all());
+    });
 });
-
 Route::group(['middleware' => ['lang_check', 'auth']], function () {
 	Route::get('changepassword/{id}', 'UtilityController@change');
 	Route::post('changepassword/{id}', 'UtilityController@change_post');
