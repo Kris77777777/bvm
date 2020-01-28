@@ -3,12 +3,42 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\Api\Booking\CustomerBookingTruckRequest;
+use App\Http\Resources\Booking\BookingListCustomerResource;
+use App\Http\Resources\Booking\BookingShowCustomerResource;
 use App\Model\Booking;
 use DB;
 use Exception;
 
 class BookingController extends ApiController
 {
+    public function list()
+    {
+        try {
+            $this->getParams();
+
+            return $this->ok(BookingListCustomerResource::collection(Booking::listCustomer($this->params)));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function show($id)
+    {
+        try {
+            $booking = Booking::with('compartments', 'products')->ownerCustomer()->find($id);
+
+            if(!$booking) {
+                return $this->fail('Booking not found.');
+            }
+
+            return $this->ok(new BookingShowCustomerResource($booking));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
     public function customerBookingTruck(CustomerBookingTruckRequest $request)
     {
         try {
@@ -28,10 +58,5 @@ class BookingController extends ApiController
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
-    }
-
-    public function listCustomer()
-    {
-
     }
 }

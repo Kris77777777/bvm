@@ -21,6 +21,16 @@ class Booking extends Model
         return $this->belongsTo(CustomerLocation::class);
     }
 
+    public function compartments()
+    {
+        return $this->belongsToMany(Compartment::class, 'booking_compartments');
+    }
+
+    public function products()
+    {
+        return $this->belongsToMany(Product::class, 'booking_compartments')->withPivot('compartment_id');
+    }
+
     public static function listSuggestionDriver($params)
     {
         $customer_location= CustomerLocation::with('directions')
