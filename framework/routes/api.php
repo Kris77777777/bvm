@@ -79,6 +79,8 @@ Route::namespace ('Api')->group(function () {
         });
 
         Route::group(['prefix' => 'booking', 'middleware' => 'customer.auth'], function () {
+            Route::get('/list', 'BookingController@list');
+            Route::get('/show/{id}', 'BookingController@show');
             Route::post('/truck', 'BookingController@customerBookingTruck');
         });
 

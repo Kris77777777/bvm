@@ -2,6 +2,7 @@
 
 namespace App\Http\Traits\Api;
 
+use App\Core\Api\ListingHelper;
 use App\Model\BookingCompartment;
 use App\Model\Compartment;
 use App\Model\CustomerLocation;
@@ -9,6 +10,11 @@ use App\Model\Driver;
 
 trait BookingTrait
 {
+    public function scopeOwnerCustomer($query)
+    {
+        return $query->where('customer_id', auth()->user()->id);
+    }
+
     public static function customerBookingTruck($request)
     {
         $customer_location= CustomerLocation::with('directions')->find($request->customer_location_id);
@@ -52,5 +58,18 @@ trait BookingTrait
         }
 
         return $booking;
+    }
+
+    public static function listCustomer($params)
+    {
+        $data = self::ownerCustomer()
+                    ->when(filled($params['search']), function ($query) use ($params) {
+                        $query->where(function ($query) use ($params) {
+                            $query->where('status', 'LIKE', '%' . $params['search'] . '%')
+                                ->orWhere('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
+                        });
+                    });
+
+        return ListingHelper::getListBySortLimit($data, $params);
     }
 }
