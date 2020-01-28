@@ -18,6 +18,6 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/driver/create.js', 'dist/js/driver')
     // .js('resources/assets/js/driver/edit.js', 'dist/js/driver')
     .js('resources/assets/js/product/create.js','dist/js/product')
-
+    .js('resources/assets/js/booking/create.js','dist/js/booking')
     //CSS
     .sass('resources/assets/sass/app.scss', 'css').version();

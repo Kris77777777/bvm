@@ -1,7 +1,5 @@
 <?php
 use App\Model\VehicleTypeModel;
-use App\Http\resources\Compartment\CompartmentListCustomerResource as CompartmentList;
-use    App\Model\Compartment ;
 Route::get('fare', function () {
 
 	$no_seats = VehicleTypeModel::pluck('seats')->toArray();
@@ -92,17 +90,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 	Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('userpermission:1');
 	Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('userpermission:1');
 	Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('userpermission:1');
-	Route::get('vehicle-compartment','VehiclesController@compartment');
+	Route::get('vehicle/{id}/compartment','VehiclesController@compartment');
 	Route::post('vehicle-compartment/add','VehiclesController@createCompartment');
 	Route::get('vehicles/compartment/{id}/edit','VehiclesController@editCompartment');
 	Route::post('vehicles/compartment/{id}/update','VehiclesController@updateCompartment');
-<<<<<<< Updated upstream
-	//maps
-=======
     Route::post('vehicles/compartment/{id}/delete','VehiclesController@destroyCompartment');
-
-    //maps
->>>>>>> Stashed changes
+	//maps
 	Route::get('single-driver/{id}', 'DriversController@single_driver');
 	Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');
 	Route::get('markers/', 'DriversController@markers');
@@ -160,12 +153,14 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::post('/customers/location/{id}/delete','CustomersController@destroyLocation');
 	Route::get('customers/{id}/location','CustomersController@location');
     Route::post('customers/location/add','CustomersController@addLocation');
+    Route::get('customers/location/list','CustomersController@listLocations');
     Route::get('customers/direction','CustomersController@direction');
     Route::get('customers/direction/create','CustomersController@createDirection');
 	Route::post('customers/direction/add','CustomersController@addDirection');
     Route::get('customers/direction/{id}/edit','CustomersController@editDirection');
     Route::post('customers/direction/update','CustomersController@updateDirection');
 	Route::delete('customers/direction/{id}','CustomersController@destroyDirection');
+	Route::get('customers/listAll','CustomersController@listAll');
     Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
 	Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
 	Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');
@@ -236,10 +231,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::get('/booking','BookingController@index');
     Route::get('booking/create','BookingController@create');
     Route::post('booking/store','BookingController@store');
-    Route::get('compartmentListing',function ()
-    {
-         return CompartmentList::collection(Compartment::all());
-    });
+
 });
 Route::group(['middleware' => ['lang_check', 'auth']], function () {
 	Route::get('changepassword/{id}', 'UtilityController@change');

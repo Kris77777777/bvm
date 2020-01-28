@@ -7,7 +7,7 @@
     <li class="breadcrumb-item active">@lang('fleet.new_booking')</li>
 @endsection
 @section('content')
-    <div class="row">
+    <div class="row" id="createCompartment">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
@@ -38,16 +38,16 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                <select id="customer_id" name="customer_id" class="form-control" required>
-                                    <option value="">1</option>
+                                <select id="customer_id" name="customer_id" class="form-control" v-model="customer_id" @change='getLocation()' required>
+                                       <option v-for="customer in customers"  :value='customer.id' >@{{ customer.name }}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Select Location</label>
-                                <select class="form-control" name="location">
-                                    <option>1</option>
+                                <select class="form-control" name="location" v-model="location">
+                                    <option v-for='location in locations' :value='location.id'>@{{ location.village }}</option>
                                 </select>
                             </div>
                         </div>
@@ -60,15 +60,14 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                     </div>
-                                    {!! Form::text('pickup',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
-
+                                    {!! Form::text('pickup',date("Y-m-d H:i:s"),['class'=>'form-control','required','v-model'=>'expected_delivery']) !!}
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Select Truck</label>
-                                <select class="form-control" name="location">
+                                <select class="form-control" name="truck" v-model="truck">
                                     <option>1</option>
                                 </select>
                             </div>
@@ -78,7 +77,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" rows="3"></textarea>
+                                    <textarea class="form-control" rows="3" v-model="description"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -105,67 +104,66 @@
                         <div class="row">
                             <input type="button" class="btn btn-success" value="Add Compartment" data-id="" data-toggle="modal" data-target="#myModal">
                         </div>
-                        <div id="myModal" class="modal fade" role="dialog">
-                            <div class="modal-dialog">
-                                <!-- Modal content-->
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h4 class="modal-title">Add Vehicle Compartment</h4>
-                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                    </div>
-                                    <div class="modal-body" >
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                            <div class="form-group">
-                                                    <label>Compartment</label>
-                                                <select class="form-control">
-                                                    <option>1</option>
-                                                </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="form-group">
-                                                    <label>Driver</label>
-                                                    <select class="form-control">
-                                                    <option>1</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button class="btn btn-success" type="button"
-                                                data-id=" " data-recordid ="" >Add</button>
-                                        <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         <br>
                     <div class="blank"></div>
                     <div class="col-md-12">
                         {!! Form::submit(__('fleet.save_booking'), ['class' => 'btn btn-success']) !!}
-
                     </div>
                     {!! Form::close() !!}
-
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Vehicle Compartment</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body" >
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Compartment</label>
+                                <select class="form-control" v-model="compartment">
+                                    <option>1</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Product</label>
+                                <select class="form-control" v-model="product">
+                                    <option>1</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" type="button"
+                            data-id=" " data-recordid ="" >Add</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                 </div>
             </div>
         </div>
     </div>
 
-
 @endsection
 
 @section("script")
+    <script>
+        const url = '{{url('')}}';
+    </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
-
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/booking/create.js')) }}"></script>
     <script type="text/javascript">
-
-
         $('#pickup').datetimepicker({
             format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
