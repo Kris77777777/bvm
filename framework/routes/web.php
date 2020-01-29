@@ -153,7 +153,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::post('/customers/location/{id}/delete','CustomersController@destroyLocation');
 	Route::get('customers/{id}/location','CustomersController@location');
     Route::post('customers/location/add','CustomersController@addLocation');
-    Route::get('customers/location/list','CustomersController@listLocations');
+    Route::get('customers/location/list_by_customer','CustomersController@listLocationByCustomer');
     Route::get('customers/direction','CustomersController@direction');
     Route::get('customers/direction/create','CustomersController@createDirection');
 	Route::post('customers/direction/add','CustomersController@addDirection');

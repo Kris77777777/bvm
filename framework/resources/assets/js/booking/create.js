@@ -29,7 +29,7 @@
         methods: {
             getLocation:function () {
                 axios
-                     .get(url + 'customers/location/list?customer_id=',this.customer_id)
+                    .get(url + '/customers/location/list_by_customer?customer_id=' + this.customer_id)
                     .then(response => {
                         if(response.data.success) {
                             this.locations = response.data.data;

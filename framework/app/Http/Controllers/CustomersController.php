@@ -255,13 +255,9 @@ class CustomersController extends Controller {
             return $this->ok($customers);
         }
     }
-    public function listLocations(Request $request){
-        $location=CustomerLocation::where('customer_id',15);
-        if(!$location){
-            return $this->fail();
-        }
-        if(!$location){
-            return $this->ok($location);
-        }
+
+    public function listLocationByCustomer()
+    {
+        return $this->ok(CustomerLocation::where('customer_id', request('customer_id'))->get());
     }
 }
