@@ -236,20 +236,20 @@ class DefaultAdmin extends Seeder {
 
 		])->id;
 
-		BookingIncome::create(['booking_id' => 1, "income_id" => $income_id]);
-		$new_book = Bookings::find(1);
-		$new_book->status = 1;
-		$new_book->setMeta([
-			'customerId' => 4,
-			'vehicleId' => 1,
-			'day' => 1,
-			'mileage' => 10,
-			'waiting_time' => 0,
-			'date' => date('Y-m-d'),
-			'total' => 500,
-
-		]);
-		$new_book->save();
+//		BookingIncome::create(['booking_id' => 1, "income_id" => $income_id]);
+//		$new_book = Bookings::find(1);
+//		$new_book->status = 1;
+//		$new_book->setMeta([
+//			'customerId' => 4,
+//			'vehicleId' => 1,
+//			'day' => 1,
+//			'mileage' => 10,
+//			'waiting_time' => 0,
+//			'date' => date('Y-m-d'),
+//			'total' => 500,
+//
+//		]);
+//		$new_book->save();
 
 // completed booking
 
