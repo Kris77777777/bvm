@@ -153,12 +153,14 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::post('/customers/location/{id}/delete','CustomersController@destroyLocation');
 	Route::get('customers/{id}/location','CustomersController@location');
     Route::post('customers/location/add','CustomersController@addLocation');
+    Route::get('customers/location/list','CustomersController@listLocations');
     Route::get('customers/direction','CustomersController@direction');
     Route::get('customers/direction/create','CustomersController@createDirection');
 	Route::post('customers/direction/add','CustomersController@addDirection');
     Route::get('customers/direction/{id}/edit','CustomersController@editDirection');
     Route::post('customers/direction/update','CustomersController@updateDirection');
 	Route::delete('customers/direction/{id}','CustomersController@destroyDirection');
+	Route::get('customers/listAll','CustomersController@listAll');
     Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
 	Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
 	Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');
@@ -225,8 +227,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::get('product/{id}/edit','ProductController@edit');
     Route::post('product/update','ProductController@update');
     Route::delete('product/{id}','ProductController@destroy');
-});
+    //booking
+    Route::get('/booking','BookingController@index');
+    Route::get('booking/create','BookingController@create');
+    Route::post('booking/store','BookingController@store');
 
+});
 Route::group(['middleware' => ['lang_check', 'auth']], function () {
 	Route::get('changepassword/{id}', 'UtilityController@change');
 	Route::post('changepassword/{id}', 'UtilityController@change_post');

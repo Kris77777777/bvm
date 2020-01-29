@@ -12,7 +12,7 @@ use League\Flysystem\Exception;
 use PhpParser\Node\Scalar\MagicConst\Dir;
 use Validator;
 use DB;
-
+use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
 class CustomersController extends Controller {
 	public function index() {
 		$data['data'] = Customer::all();
@@ -239,5 +239,29 @@ class CustomersController extends Controller {
 	public function destroyDirection(Request $request){
 	    Direction::where('id',$request->id)->delete();
         return redirect('customers/direction');
+    }
+    public function listAll(){
+        $customers=Customer::all()->map(function ($customer) {
+            return [
+                'id' => $customer->id,
+                'name' => $customer->name
+            ];
+        });
+        if(!$customers){
+            return $this->fail();
+        }
+
+        if($customers){
+            return $this->ok($customers);
+        }
+    }
+    public function listLocations(Request $request){
+        $location=CustomerLocation::where('customer_id',15);
+        if(!$location){
+            return $this->fail();
+        }
+        if(!$location){
+            return $this->ok($location);
+        }
     }
 }

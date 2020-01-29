@@ -448,16 +448,16 @@
                                                                     </a>
                                                                     <ul class="nav nav-treeview">
                                                                         <li class="nav-item">
-                                                                            <a href="{{ route('bookings.create')}}"
-                                                                               class="nav-link @if(Request::is('bookings/create')) active @endif">
+                                                                            <a href="{{ url('booking/create')}}"
+                                                                               class="nav-link @if(Request::is('booking/create')) active @endif">
                                                                                 <i class="fa fa-address-book nav-icon "></i>
                                                                                 <p>
                                                                                     @lang('menu.newbooking')</p>
                                                                             </a>
                                                                         </li>
                                                                         <li class="nav-item">
-                                                                            <a href="{{ route('bookings.index')}}"
-                                                                               class="nav-link @if((Request::is('bookings*')) && !(Request::is('bookings/create')) && !(Request::is('bookings_calendar'))) active @endif">
+                                                                            <a href="{{ url('booking')}}"
+                                                                               class="nav-link @if((Request::is('booking')) && !(Request::is('bookings/create')) && !(Request::is('bookings_calendar'))) active @endif">
                                                                                 <i class="fa fa-tasks nav-icon"></i>
                                                                                 <p>
                                                                                     @lang('menu.manage_bookings')</p>

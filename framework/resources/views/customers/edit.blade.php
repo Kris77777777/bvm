@@ -116,7 +116,7 @@
                                                             <p>@lang('fleet.confirm_delete')</p>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <button class="btn btn-danger delete-btn" type="button"
+                                                            <button id="delete-btn" class="btn btn-danger" type="button"
                                                                     data-id="{{$location->id}}" data-recordid ={{$location->id}} >@lang('fleet.delete')</button>
                                                             <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                                         </div>
