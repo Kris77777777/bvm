@@ -228,9 +228,9 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::post('product/update','ProductController@update');
     Route::delete('product/{id}','ProductController@destroy');
     //booking
-    Route::get('/booking','BookingController@index');
     Route::get('booking/create','BookingController@create');
     Route::post('booking/store','BookingController@store');
+    Route::get('booking/truck/list_by_customer_id','BookingController@listSuggestionDriver');
 
 });
 Route::group(['middleware' => ['lang_check', 'auth']], function () {

@@ -14,18 +14,12 @@ use App\Model\Bookings;
 
 class BookingController extends Controller
 {
-    public function index(){
-        $booking=Bookings::all();
-    }
     public function create(){
-        //$customers=CustomerList::collection(Customer::all());
+
         return view('booking.create');
     }
     public function store(){
         dd('test');
-    }
-    public function listLocation(){
-        $customerLocations=customerLocations::collection(CustomerLocation::all());
     }
     public function listSuggestionDriver()
     {
@@ -36,11 +30,11 @@ class BookingController extends Controller
             ];
 
             $drivers = Booking::listSuggestionDriver($params);
-
+            //$drivers=CustomerLocation::with('directions')->where('customer_id',"=",request('customer_id'))->first();
             if(!$drivers) {
                 return $this->fail('Customer Location Not Found');
             }
-
+            //return $this->ok($drivers);
             return $this->ok(DriverListSuggestionAdminResource::collection($drivers));
         } catch (Exception $e) {
             report($e);
