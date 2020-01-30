@@ -818,6 +818,50 @@
                     {{--                        @endif--}}
                 @endif <!-- for user-type O or S -->
 
+                @if(Request::is('product*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('product')}}" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-cubes"></i>
+                        <p>
+                            @lang('menu.productManagement')
+                        </p>
+                    </a>
+                </li>
+
+                @if((Request::is('customers/direction*')))
+                    @php($class="menu-open")
+                    @php($active="active")
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('customers/direction')}}"
+                       class="nav-link @if(Request::is('customers/direction')) active @endif">
+                        <i class="nav-icon fa fa-road"></i>
+                        <p>
+                            @lang('menu.direction')
+                        </p>
+                    </a>
+                    {{--                        <ul class="nav nav-treeview">--}}
+                    {{--                            <li class="nav-item has-treeview {{$class}}">--}}
+                    {{--                                <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">--}}
+                    {{--                                    <i class="nav-icon fa fa-cubes"></i>--}}
+                    {{--                                    <p>--}}
+                    {{--                                        @lang('menu.direction')--}}
+                    {{--                                    </p>--}}
+                    {{--                                </a>--}}
+                    {{--                            </li>--}}
+                    {{--                        </ul>--}}
+                </li>
+
                 @if(Auth::user()->user_type=="S")
                     @if(Request::is('settings*') || Request::is('fare-settings') || Request::is('api-settings') || (Request::is('expensecategories*')) || (Request::is('incomecategories*')) || (Request::is('expensecategories*')) || (Request::is('send-email')) || (Request::is('set-email')) || (Request::is('cancel-reason*')))
                         @php($class="menu-open")
@@ -959,49 +1003,6 @@
                 {{--                        </li>--}}
                 {{--                    </ul>--}}
                 {{--                </li>--}}
-                @if(Request::is('product*'))
-                    @php($class="menu-open")
-                    @php($active="active")
-
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
-                <li class="nav-item has-treeview {{$class}}">
-                    <a href="{{url('product')}}" class="nav-link {{$active}}">
-                        <i class="nav-icon fa fa-cubes"></i>
-                        <p>
-                            @lang('menu.productManagement')
-                        </p>
-                    </a>
-                </li>
-
-                @if((Request::is('customers/direction*')))
-                    @php($class="menu-open")
-                    @php($active="active")
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
-                <li class="nav-item has-treeview {{$class}}">
-                    <a href="{{url('customers/direction')}}"
-                       class="nav-link @if(Request::is('customers/direction')) active @endif">
-                        <i class="nav-icon fa fa-cubes"></i>
-                        <p>
-                            @lang('menu.direction')
-                        </p>
-                    </a>
-                    {{--                        <ul class="nav nav-treeview">--}}
-                    {{--                            <li class="nav-item has-treeview {{$class}}">--}}
-                    {{--                                <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">--}}
-                    {{--                                    <i class="nav-icon fa fa-cubes"></i>--}}
-                    {{--                                    <p>--}}
-                    {{--                                        @lang('menu.direction')--}}
-                    {{--                                    </p>--}}
-                    {{--                                </a>--}}
-                    {{--                            </li>--}}
-                    {{--                        </ul>--}}
-                </li>
             </ul>
             <!-- sidebar menus for office-admin and super-admin -->
         </nav>
