@@ -3,7 +3,7 @@
     <a href="{{ url('/')}}" class="brand-link">
         <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" alt="Fleet Logo" class="brand-image"
              style="opacity: .8">
-     <span class="brand-text font-weight-light"><b>bvmpetroleum</b></span>{{--   {{  Hyvikk::get('app_name')  }}--}}
+        <span class="brand-text font-weight-light"><b>bvmpetroleum</b></span>{{--   {{  Hyvikk::get('app_name')  }}--}}
     </a>
     <!-- Sidebar -->
     <div class="sidebar">
@@ -239,7 +239,7 @@
 
                 @if (!Auth::guest() &&  Auth::user()->user_type!="D" && Auth::user()->user_type != "C" )
                     @if((Request::is('drivers*')) || (Request::is('users*')))
-{{--                        ||(Request::is('customers*'))--}}
+                        {{--                        ||(Request::is('customers*'))--}}
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -273,122 +273,122 @@
                                             <p>@lang('fleet.users')</p>
                                         </a>
                                     </li>
-{{--                                    <li class="nav-item">--}}
-{{--                                        <a href="{{ route('customers.index')}}"--}}
-{{--                                           class="nav-link @if(Request::is('customers*')) active @endif">--}}
-{{--                                            <i class="fa fa-address-card nav-icon"></i>--}}
-{{--                                            <p>@lang('fleet.customers')</p>--}}
-{{--                                        </a>--}}
-{{--                                    </li>--}}
+                                    {{--                                    <li class="nav-item">--}}
+                                    {{--                                        <a href="{{ route('customers.index')}}"--}}
+                                    {{--                                           class="nav-link @if(Request::is('customers*')) active @endif">--}}
+                                    {{--                                            <i class="fa fa-address-card nav-icon"></i>--}}
+                                    {{--                                            <p>@lang('fleet.customers')</p>--}}
+                                    {{--                                        </a>--}}
+                                    {{--                                    </li>--}}
                                 @endif
-                                    <li class="nav-item">
-                                        <a href="{{ route('customers.index')}}"
-                                           class="nav-link @if((Request::is('customers'))||(Request::is('customers/create'))) active @endif">
-                                            <i class="fa fa-address-card nav-icon"></i>
-                                            <p>@lang('fleet.customers')</p>
-                                        </a>
-                                    </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('customers.index')}}"
+                                       class="nav-link @if((Request::is('customers'))||(Request::is('customers/create'))) active @endif">
+                                        <i class="fa fa-address-card nav-icon"></i>
+                                        <p>@lang('fleet.customers')</p>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                     @endif
-                        {{--customer management--}}
-{{--                        @if((Request::is('customers'))|| (Request::is('customers/location*')))--}}
-{{--                            @php($class="menu-open")--}}
-{{--                            @php($active="active")--}}
-{{--                        @else--}}
-{{--                            @php($class="")--}}
-{{--                            @php($active="")--}}
-{{--                        @endif--}}
-{{--                        <li class="nav-item has-treeview {{$class}}">--}}
-{{--                            <a href="#" class="nav-link {{$active}}">--}}
-{{--                                <i class="nav-icon fa fa-taxi"></i>--}}
-{{--                                <p>--}}
-{{--                                    @lang('fleet.customer_management')--}}
-{{--                                    <i class="right fa fa-angle-left"></i>--}}
-{{--                                </p>--}}
-{{--                            </a>--}}
-{{--                            <ul class="nav nav-treeview">--}}
-{{--                                <li class="nav-item">--}}
-{{--                                    <a href="{{ route('customers.index')}}"--}}
-{{--                                       class="nav-link @if((Request::is('customers'))||(Request::is('customers/create'))) active @endif">--}}
-{{--                                        <i class="fa fa-address-card nav-icon"></i>--}}
-{{--                                        <p>@lang('fleet.customers')</p>--}}
-{{--                                    </a>--}}
-{{--                                </li>--}}
-{{--                            --}}
-{{--                                <li class="nav-item">--}}
-{{--                                    <a href="{{ url('customers/location')}}"--}}
-{{--                                       class="nav-link @if(Request::is('customers/location*')) active @endif">--}}
-{{--                                        <i class="fa fa-truck nav-icon"></i>--}}
-{{--                                        <p>@lang('fleet.customer_location')</p>--}}
-{{--                                    </a>--}}
-{{--                                </li>--}}
-{{--                            </ul>--}}
-{{--                        </li>--}}
-                        {{--vehicles--}}
-                                            @if((Request::is('driver-logs')) || (Request::is('vehicle-types*')) || (Request::is('vehicles*')) || (Request::is('vehicle_group*')) || (Request::is('vehicle-reviews'))||(Request::is('vehicle-compartment*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')))
-                                                @php($class="menu-open")
-                                                @php($active="active")
+                    {{--customer management--}}
+                    {{--                        @if((Request::is('customers'))|| (Request::is('customers/location*')))--}}
+                    {{--                            @php($class="menu-open")--}}
+                    {{--                            @php($active="active")--}}
+                    {{--                        @else--}}
+                    {{--                            @php($class="")--}}
+                    {{--                            @php($active="")--}}
+                    {{--                        @endif--}}
+                    {{--                        <li class="nav-item has-treeview {{$class}}">--}}
+                    {{--                            <a href="#" class="nav-link {{$active}}">--}}
+                    {{--                                <i class="nav-icon fa fa-taxi"></i>--}}
+                    {{--                                <p>--}}
+                    {{--                                    @lang('fleet.customer_management')--}}
+                    {{--                                    <i class="right fa fa-angle-left"></i>--}}
+                    {{--                                </p>--}}
+                    {{--                            </a>--}}
+                    {{--                            <ul class="nav nav-treeview">--}}
+                    {{--                                <li class="nav-item">--}}
+                    {{--                                    <a href="{{ route('customers.index')}}"--}}
+                    {{--                                       class="nav-link @if((Request::is('customers'))||(Request::is('customers/create'))) active @endif">--}}
+                    {{--                                        <i class="fa fa-address-card nav-icon"></i>--}}
+                    {{--                                        <p>@lang('fleet.customers')</p>--}}
+                    {{--                                    </a>--}}
+                    {{--                                </li>--}}
+                    {{--                            --}}
+                    {{--                                <li class="nav-item">--}}
+                    {{--                                    <a href="{{ url('customers/location')}}"--}}
+                    {{--                                       class="nav-link @if(Request::is('customers/location*')) active @endif">--}}
+                    {{--                                        <i class="fa fa-truck nav-icon"></i>--}}
+                    {{--                                        <p>@lang('fleet.customer_location')</p>--}}
+                    {{--                                    </a>--}}
+                    {{--                                </li>--}}
+                    {{--                            </ul>--}}
+                    {{--                        </li>--}}
+                    {{--vehicles--}}
+                    @if((Request::is('driver-logs')) || (Request::is('vehicle-types*')) || (Request::is('vehicles*')) || (Request::is('vehicle_group*')) || (Request::is('vehicle-reviews'))||(Request::is('vehicle-compartment*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')))
+                        @php($class="menu-open")
+                        @php($active="active")
 
-                                            @else
-                                                @php($class="")
-                                                @php($active="")
-                                            @endif
-                                            @if(in_array(1,$modules))
-                                                <li class="nav-item has-treeview {{$class}}">
-                                                    <a href="#" class="nav-link {{$active}}">
-                                                        <i class="nav-icon fa fa-taxi"></i>
-                                                        <p>
-                                                            @lang('menu.vehicles')
-                                                            <i class="right fa fa-angle-left"></i>
-                                                        </p>
-                                                    </a>
-                                                    <ul class="nav nav-treeview">
-                                                        <li class="nav-item">
-                                                            <a href="{{ route('vehicles.index')}}"
-                                                               class="nav-link @if(Request::is('vehicles*')) active @endif">
-                                                                <i class="fa fa-truck nav-icon"></i>
-                                                                <p>@lang('menu.manageVehicles')</p>
-                                                            </a>
-                                                        </li>
-                                                        <li class="nav-item">
-                                                            <a href="{{ route('vehicle-types.index')}}"
-                                                               class="nav-link @if(Request::is('vehicle-types*')) active @endif">
-                                                                <i class="fa fa-th-list nav-icon"></i>
-                                                                <p>@lang('fleet.manage_vehicle_types')</p>
-                                                            </a>
-                                                        </li>
-                                                        <li class="nav-item">
-                                                            <a href="{{ url('driver-logs')}}"
-                                                               class="nav-link @if(Request::is('driver-logs*')) active @endif">
-                                                                <i class="fa fa-history nav-icon"></i>
-                                                                <p>@lang('fleet.driver_logs')</p>
-                                                            </a>
-                                                        </li>
-                                                        <li class="nav-item">
-                                                            <a href="{{ route('vehicle_group.index')}}"
-                                                               class="nav-link @if(Request::is('vehicle_group*')) active @endif">
-                                                                <i class="fa fa-inbox nav-icon"></i>
-                                                                <p>@lang('fleet.manageGroup')</p>
-                                                            </a>
-                                                        </li>
-                                                        <li class="nav-item">
-                                                            <a href="{{ url('vehicle-reviews')}}"
-                                                               class="nav-link @if((Request::is('vehicle-reviews*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*'))) active @endif">
-                                                                <i class="fa fa-briefcase nav-icon"></i>
-                                                                <p>@lang('fleet.vehicle_inspection')</p>
-                                                            </a>
-                                                        </li>
-{{--                                                        <li class="nav-item">--}}
-{{--                                                            <a href="{{ url('vehicle-compartment')}}"--}}
-{{--                                                               class="nav-link @if((Request::is('vehicle-compartment*'))) active @endif">--}}
-{{--                                                                <i class="fa fa-briefcase nav-icon"></i>--}}
-{{--                                                                <p>@lang('fleet.vehicle_compartment')</p>--}}
-{{--                                                            </a>--}}
-{{--                                                        </li>--}}
-                                                    </ul>
-                                                </li>
-                                            @endif
+                    @else
+                        @php($class="")
+                        @php($active="")
+                    @endif
+                    @if(in_array(1,$modules))
+                        <li class="nav-item has-treeview {{$class}}">
+                            <a href="#" class="nav-link {{$active}}">
+                                <i class="nav-icon fa fa-taxi"></i>
+                                <p>
+                                    @lang('menu.vehicles')
+                                    <i class="right fa fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{{ route('vehicles.index')}}"
+                                       class="nav-link @if(Request::is('vehicles*')) active @endif">
+                                        <i class="fa fa-truck nav-icon"></i>
+                                        <p>@lang('menu.manageVehicles')</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('vehicle-types.index')}}"
+                                       class="nav-link @if(Request::is('vehicle-types*')) active @endif">
+                                        <i class="fa fa-th-list nav-icon"></i>
+                                        <p>@lang('fleet.manage_vehicle_types')</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ url('driver-logs')}}"
+                                       class="nav-link @if(Request::is('driver-logs*')) active @endif">
+                                        <i class="fa fa-history nav-icon"></i>
+                                        <p>@lang('fleet.driver_logs')</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('vehicle_group.index')}}"
+                                       class="nav-link @if(Request::is('vehicle_group*')) active @endif">
+                                        <i class="fa fa-inbox nav-icon"></i>
+                                        <p>@lang('fleet.manageGroup')</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ url('vehicle-reviews')}}"
+                                       class="nav-link @if((Request::is('vehicle-reviews*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*'))) active @endif">
+                                        <i class="fa fa-briefcase nav-icon"></i>
+                                        <p>@lang('fleet.vehicle_inspection')</p>
+                                    </a>
+                                </li>
+                                {{--                                                        <li class="nav-item">--}}
+                                {{--                                                            <a href="{{ url('vehicle-compartment')}}"--}}
+                                {{--                                                               class="nav-link @if((Request::is('vehicle-compartment*'))) active @endif">--}}
+                                {{--                                                                <i class="fa fa-briefcase nav-icon"></i>--}}
+                                {{--                                                                <p>@lang('fleet.vehicle_compartment')</p>--}}
+                                {{--                                                            </a>--}}
+                                {{--                                                        </li>--}}
+                            </ul>
+                        </li>
+                    @endif
 
 
                     {{--                        @if((Request::is('income')) || (Request::is('expense')) || (Request::is('transaction')) || (Request::is('income_records')) || (Request::is('expense_records')) )--}}
@@ -427,53 +427,53 @@
                     {{--                                </ul>--}}
                     {{--                            </li>--}}
                     {{--                        @endif--}}
-{{--                    Booking for addmin--}}
+                    {{--                    Booking for addmin--}}
 
-{{--                                                            @if((Request::is('bookings*'))  || (Request::is('bookings_calendar')))--}}
-{{--                                                                @php($class="menu-open")--}}
-{{--                                                                @php($active="active")--}}
-{{--                                                            @else--}}
-{{--                                                                @php($class="")--}}
-{{--                                                                @php($active="")--}}
-{{--                                                            @endif--}}
+                    {{--                                                            @if((Request::is('bookings*'))  || (Request::is('bookings_calendar')))--}}
+                    {{--                                                                @php($class="menu-open")--}}
+                    {{--                                                                @php($active="active")--}}
+                    {{--                                                            @else--}}
+                    {{--                                                                @php($class="")--}}
+                    {{--                                                                @php($active="")--}}
+                    {{--                                                            @endif--}}
 
-{{--                                                            @if(in_array(3,$modules))--}}
-{{--                                                                <li class="nav-item has-treeview {{$class}}">--}}
-{{--                                                                    <a href="#" class="nav-link {{$active}}">--}}
-{{--                                                                        <i class="nav-icon fa fa-address-card"></i>--}}
-{{--                                                                        <p>--}}
-{{--                                                                            @lang('menu.bookings')--}}
-{{--                                                                            <i class="right fa fa-angle-left"></i>--}}
-{{--                                                                        </p>--}}
-{{--                                                                    </a>--}}
-{{--                                                                    <ul class="nav nav-treeview">--}}
-{{--                                                                        <li class="nav-item">--}}
-{{--                                                                            <a href="{{ url('booking/create')}}"--}}
-{{--                                                                               class="nav-link @if(Request::is('booking/create')) active @endif">--}}
-{{--                                                                                <i class="fa fa-address-book nav-icon "></i>--}}
-{{--                                                                                <p>--}}
-{{--                                                                                    @lang('menu.newbooking')</p>--}}
-{{--                                                                            </a>--}}
-{{--                                                                        </li>--}}
-{{--                                                                        <li class="nav-item">--}}
-{{--                                                                            <a href="{{ url('booking')}}"--}}
-{{--                                                                               class="nav-link @if((Request::is('booking')) && !(Request::is('bookings/create')) && !(Request::is('bookings_calendar'))) active @endif">--}}
-{{--                                                                                <i class="fa fa-tasks nav-icon"></i>--}}
-{{--                                                                                <p>--}}
-{{--                                                                                    @lang('menu.manage_bookings')</p>--}}
-{{--                                                                            </a>--}}
-{{--                                                                        </li>--}}
-{{--                                                                        <li class="nav-item">--}}
-{{--                                                                            <a href="{{ route('bookings.calendar')}}"--}}
-{{--                                                                               class="nav-link @if(Request::is('bookings_calendar')) active @endif">--}}
-{{--                                                                                <i class="fa fa-calendar nav-icon"></i>--}}
-{{--                                                                                <p>--}}
-{{--                                                                                    @lang('menu.calendar')</p>--}}
-{{--                                                                            </a>--}}
-{{--                                                                        </li>--}}
-{{--                                                                    </ul>--}}
-{{--                                                                </li>--}}
-{{--                                                            @endif--}}
+                    {{--                                                            @if(in_array(3,$modules))--}}
+                    {{--                                                                <li class="nav-item has-treeview {{$class}}">--}}
+                    {{--                                                                    <a href="#" class="nav-link {{$active}}">--}}
+                    {{--                                                                        <i class="nav-icon fa fa-address-card"></i>--}}
+                    {{--                                                                        <p>--}}
+                    {{--                                                                            @lang('menu.bookings')--}}
+                    {{--                                                                            <i class="right fa fa-angle-left"></i>--}}
+                    {{--                                                                        </p>--}}
+                    {{--                                                                    </a>--}}
+                    {{--                                                                    <ul class="nav nav-treeview">--}}
+                    {{--                                                                        <li class="nav-item">--}}
+                    {{--                                                                            <a href="{{ url('booking/create')}}"--}}
+                    {{--                                                                               class="nav-link @if(Request::is('booking/create')) active @endif">--}}
+                    {{--                                                                                <i class="fa fa-address-book nav-icon "></i>--}}
+                    {{--                                                                                <p>--}}
+                    {{--                                                                                    @lang('menu.newbooking')</p>--}}
+                    {{--                                                                            </a>--}}
+                    {{--                                                                        </li>--}}
+                    {{--                                                                        <li class="nav-item">--}}
+                    {{--                                                                            <a href="{{ url('booking')}}"--}}
+                    {{--                                                                               class="nav-link @if((Request::is('booking')) && !(Request::is('bookings/create')) && !(Request::is('bookings_calendar'))) active @endif">--}}
+                    {{--                                                                                <i class="fa fa-tasks nav-icon"></i>--}}
+                    {{--                                                                                <p>--}}
+                    {{--                                                                                    @lang('menu.manage_bookings')</p>--}}
+                    {{--                                                                            </a>--}}
+                    {{--                                                                        </li>--}}
+                    {{--                                                                        <li class="nav-item">--}}
+                    {{--                                                                            <a href="{{ route('bookings.calendar')}}"--}}
+                    {{--                                                                               class="nav-link @if(Request::is('bookings_calendar')) active @endif">--}}
+                    {{--                                                                                <i class="fa fa-calendar nav-icon"></i>--}}
+                    {{--                                                                                <p>--}}
+                    {{--                                                                                    @lang('menu.calendar')</p>--}}
+                    {{--                                                                            </a>--}}
+                    {{--                                                                        </li>--}}
+                    {{--                                                                    </ul>--}}
+                    {{--                                                                </li>--}}
+                    {{--                                                            @endif--}}
 
                     {{--                        @if(Request::is('reports*'))--}}
                     {{--                            @php($class="menu-open")--}}
@@ -818,147 +818,147 @@
                     {{--                        @endif--}}
                 @endif <!-- for user-type O or S -->
 
-                {{--                    @if(Auth::user()->user_type=="S")--}}
-                {{--                        @if(Request::is('settings*') || Request::is('fare-settings') || Request::is('api-settings') || (Request::is('expensecategories*')) || (Request::is('incomecategories*')) || (Request::is('expensecategories*')) || (Request::is('send-email')) || (Request::is('set-email')) || (Request::is('cancel-reason*')))--}}
-                {{--                            @php($class="menu-open")--}}
-                {{--                            @php($active="active")--}}
+                @if(Auth::user()->user_type=="S")
+                    @if(Request::is('settings*') || Request::is('fare-settings') || Request::is('api-settings') || (Request::is('expensecategories*')) || (Request::is('incomecategories*')) || (Request::is('expensecategories*')) || (Request::is('send-email')) || (Request::is('set-email')) || (Request::is('cancel-reason*')))
+                        @php($class="menu-open")
+                        @php($active="active")
 
-                {{--                        @else--}}
-                {{--                            @php($class="")--}}
-                {{--                            @php($active="")--}}
-                {{--                        @endif--}}
-                {{--                        <li class="nav-item has-treeview {{$class}}">--}}
-                {{--                            <a href="#" class="nav-link {{$active}}">--}}
-                {{--                                <i class="nav-icon fa fa-gear"></i>--}}
-                {{--                                <p>--}}
-                {{--                                    @lang('menu.settings')--}}
-                {{--                                    <i class="right fa fa-angle-left"></i>--}}
-                {{--                                </p>--}}
-                {{--                            </a>--}}
-                {{--                            <ul class="nav nav-treeview">--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ route('settings.index') }}"--}}
-                {{--                                       class="nav-link @if(Request::is('settings')) active @endif">--}}
-                {{--                                        <i class="fa fa-gear nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.general_settings')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ url('api-settings')}}"--}}
-                {{--                                       class="nav-link @if(Request::is('api-settings')) active @endif">--}}
-                {{--                                        <i class="fa fa-gear nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.api_settings')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ route('cancel-reason.index')}}"--}}
-                {{--                                       class="nav-link @if(Request::is('cancel-reason*')) active @endif">--}}
-                {{--                                        <i class="fa fa-ban nav-icon"></i>--}}
-                {{--                                        <p>@lang('fleet.cancellation')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ url('send-email')}}"--}}
-                {{--                                       class="nav-link @if(Request::is('send-email')) active @endif">--}}
-                {{--                                        <i class="fa fa-envelope nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.email_notification')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ url('set-email')}}"--}}
-                {{--                                       class="nav-link @if(Request::is('set-email')) active @endif">--}}
-                {{--                                        <i class="fa fa-envelope-open nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.email_content')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ url('fare-settings')}}"--}}
-                {{--                                       class="nav-link @if(Request::is('fare-settings')) active @endif">--}}
-                {{--                                        <i class="fa fa-gear nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.fare_settings')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ route('expensecategories.index') }}"--}}
-                {{--                                       class="nav-link @if(Request::is('expensecategories*')) active @endif">--}}
-                {{--                                        <i class="fa fa-tasks nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.expenseCategories')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                                <li class="nav-item">--}}
-                {{--                                    <a href="{{ route('incomecategories.index') }}"--}}
-                {{--                                       class="nav-link @if(Request::is('incomecategories*')) active @endif">--}}
-                {{--                                        <i class="fa fa-tasks nav-icon"></i>--}}
-                {{--                                        <p>@lang('menu.incomeCategories')</p>--}}
-                {{--                                    </a>--}}
-                {{--                                </li>--}}
-                {{--                            </ul>--}}
-                {{--                        </li>--}}
+                    @else
+                        @php($class="")
+                        @php($active="")
+                    @endif
+                    <li class="nav-item has-treeview {{$class}}">
+                        <a href="#" class="nav-link {{$active}}">
+                            <i class="nav-icon fa fa-gear"></i>
+                            <p>
+                                @lang('menu.settings')
+                                <i class="right fa fa-angle-left"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a href="{{ route('settings.index') }}"
+                                   class="nav-link @if(Request::is('settings')) active @endif">
+                                    <i class="fa fa-gear nav-icon"></i>
+                                    <p>@lang('menu.general_settings')</p>
+                                </a>
+                            </li>
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ url('api-settings')}}"--}}
+{{--                                   class="nav-link @if(Request::is('api-settings')) active @endif">--}}
+{{--                                    <i class="fa fa-gear nav-icon"></i>--}}
+{{--                                    <p>@lang('menu.api_settings')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ route('cancel-reason.index')}}"--}}
+{{--                                   class="nav-link @if(Request::is('cancel-reason*')) active @endif">--}}
+{{--                                    <i class="fa fa-ban nav-icon"></i>--}}
+{{--                                    <p>@lang('fleet.cancellation')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ url('send-email')}}"--}}
+{{--                                   class="nav-link @if(Request::is('send-email')) active @endif">--}}
+{{--                                    <i class="fa fa-envelope nav-icon"></i>--}}
+{{--                                    <p>@lang('menu.email_notification')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ url('set-email')}}"--}}
+{{--                                   class="nav-link @if(Request::is('set-email')) active @endif">--}}
+{{--                                    <i class="fa fa-envelope-open nav-icon"></i>--}}
+{{--                                    <p>@lang('menu.email_content')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ url('fare-settings')}}"--}}
+{{--                                   class="nav-link @if(Request::is('fare-settings')) active @endif">--}}
+{{--                                    <i class="fa fa-gear nav-icon"></i>--}}
+{{--                                    <p>@lang('menu.fare_settings')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ route('expensecategories.index') }}"--}}
+{{--                                   class="nav-link @if(Request::is('expensecategories*')) active @endif">--}}
+{{--                                    <i class="fa fa-tasks nav-icon"></i>--}}
+{{--                                    <p>@lang('menu.expenseCategories')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ route('incomecategories.index') }}"--}}
+{{--                                   class="nav-link @if(Request::is('incomecategories*')) active @endif">--}}
+{{--                                    <i class="fa fa-tasks nav-icon"></i>--}}
+{{--                                    <p>@lang('menu.incomeCategories')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+                        </ul>
+                    </li>
 
-                {{--                        @if(in_array(12,$modules) && Hyvikk::api('api_key') != null)--}}
-                {{--                            <li class="nav-item">--}}
-                {{--                                <a href="{{ url('/driver-maps')}}"--}}
-                {{--                                   class="nav-link @if(Request::is('driver-maps') || Request::is('track-driver*')) active @endif">--}}
-                {{--                                    <i class="nav-icon fa fa-map"></i>--}}
-                {{--                                    <p>--}}
-                {{--                                        @lang('fleet.maps')--}}
-                {{--                                        <span class="right badge badge-danger"></span>--}}
-                {{--                                    </p>--}}
-                {{--                                </a>--}}
-                {{--                            </li>--}}
-                {{--                        @endif--}}
-                {{--                    @endif <!-- super-admin -->--}}
+                    @if(in_array(12,$modules) && Hyvikk::api('api_key') != null)
+                        <li class="nav-item">
+                            <a href="{{ url('/driver-maps')}}"
+                               class="nav-link @if(Request::is('driver-maps') || Request::is('track-driver*')) active @endif">
+                                <i class="nav-icon fa fa-map"></i>
+                                <p>
+                                    @lang('fleet.maps')
+                                    <span class="right badge badge-danger"></span>
+                                </p>
+                            </a>
+                        </li>
+                    @endif
+                @endif <!-- super-admin -->
 
-                {{--                    @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && in_array(10,$modules))--}}
-                {{--                        <li class="nav-item">--}}
-                {{--                            <a href="{{ url('reviews')}}" class="nav-link @if(Request::is('reviews')) active @endif">--}}
-                {{--                                <i class="nav-icon fa fa-star"></i>--}}
-                {{--                                <p>--}}
-                {{--                                    @lang('fleet.reviews')--}}
-                {{--                                    <span class="right badge badge-danger"></span>--}}
-                {{--                                </p>--}}
-                {{--                            </a>--}}
-                {{--                        </li>--}}
-                {{--                    @endif--}}
+{{--                @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && in_array(10,$modules))--}}
+{{--                    <li class="nav-item">--}}
+{{--                        <a href="{{ url('reviews')}}" class="nav-link @if(Request::is('reviews')) active @endif">--}}
+{{--                            <i class="nav-icon fa fa-star"></i>--}}
+{{--                            <p>--}}
+{{--                                @lang('fleet.reviews')--}}
+{{--                                <span class="right badge badge-danger"></span>--}}
+{{--                            </p>--}}
+{{--                        </a>--}}
+{{--                    </li>--}}
+{{--                @endif--}}
 
-                {{--                    @if(in_array(13,$modules))--}}
-                {{--                        <li class="nav-item">--}}
-                {{--                            <a href="https://goo.gl/forms/PtzIirmT3ap8m5dY2" target="_blank" class="nav-link">--}}
-                {{--                                <i class="nav-icon fa fa-comment"></i>--}}
-                {{--                                <p>--}}
-                {{--                                    @lang('fleet.helpus')--}}
-                {{--                                    <span class="right badge badge-danger"></span>--}}
-                {{--                                </p>--}}
-                {{--                            </a>--}}
-                {{--                        </li>--}}
-                {{--                    @endif--}}
+{{--                @if(in_array(13,$modules))--}}
+{{--                    <li class="nav-item">--}}
+{{--                        <a href="https://goo.gl/forms/PtzIirmT3ap8m5dY2" target="_blank" class="nav-link">--}}
+{{--                            <i class="nav-icon fa fa-comment"></i>--}}
+{{--                            <p>--}}
+{{--                                @lang('fleet.helpus')--}}
+{{--                                <span class="right badge badge-danger"></span>--}}
+{{--                            </p>--}}
+{{--                        </a>--}}
+{{--                    </li>--}}
+{{--                @endif--}}
 
-                {{--                                    @if((Request::is('bookings*'))  )--}}
-                {{--                                            @php($class="menu-open")--}}
-                {{--                                                @php($active="active")--}}
-                {{--                                                    @else--}}
-                {{--                                                        @php($class="")--}}
-                {{--                                                        @php($active="")--}}
-                {{--                                                    @endif--}}
+{{--                @if((Request::is('bookings*'))  )--}}
+{{--                    @php($class="menu-open")--}}
+{{--                    @php($active="active")--}}
+{{--                @else--}}
+{{--                    @php($class="")--}}
+{{--                    @php($active="")--}}
+{{--                @endif--}}
                 {{--                                                    @if(in_array(3,$modules))--}}
-{{--stock--}}
-{{--                <li class="nav-item has-treeview">--}}
-{{--                    <a href="#" class="nav-link">--}}
-{{--                        <i class="nav-icon fa fa-address-card"></i>--}}
-{{--                        <p>--}}
-{{--                            @lang('menu.stockTracking')--}}
-{{--                            <i class="right fa fa-angle-left"></i>--}}
-{{--                        </p>--}}
-{{--                    </a>--}}
-{{--                    <ul class="nav nav-treeview">--}}
-{{--                        <li class="nav-item">--}}
-{{--                            <a href="{{route('truck.index')}}" class="nav-link">--}}
-{{--                                <i class='nav-icon fa fa-truck' style='font-size:24px'></i>--}}
-{{--                                <p>@lang('menu.stock')</p>--}}
-{{--                            </a>--}}
-{{--                        </li>--}}
-{{--                    </ul>--}}
-{{--                </li>--}}
+                {{--stock--}}
+                {{--                <li class="nav-item has-treeview">--}}
+                {{--                    <a href="#" class="nav-link">--}}
+                {{--                        <i class="nav-icon fa fa-address-card"></i>--}}
+                {{--                        <p>--}}
+                {{--                            @lang('menu.stockTracking')--}}
+                {{--                            <i class="right fa fa-angle-left"></i>--}}
+                {{--                        </p>--}}
+                {{--                    </a>--}}
+                {{--                    <ul class="nav nav-treeview">--}}
+                {{--                        <li class="nav-item">--}}
+                {{--                            <a href="{{route('truck.index')}}" class="nav-link">--}}
+                {{--                                <i class='nav-icon fa fa-truck' style='font-size:24px'></i>--}}
+                {{--                                <p>@lang('menu.stock')</p>--}}
+                {{--                            </a>--}}
+                {{--                        </li>--}}
+                {{--                    </ul>--}}
+                {{--                </li>--}}
                 @if(Request::is('product*'))
                     @php($class="menu-open")
                     @php($active="active")
@@ -983,24 +983,25 @@
                     @php($class="")
                     @php($active="")
                 @endif
-                    <li class="nav-item has-treeview {{$class}}">
-                        <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">
-                            <i class="nav-icon fa fa-cubes"></i>
-                            <p>
-                                @lang('menu.direction')
-                            </p>
-                        </a>
-{{--                        <ul class="nav nav-treeview">--}}
-{{--                            <li class="nav-item has-treeview {{$class}}">--}}
-{{--                                <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">--}}
-{{--                                    <i class="nav-icon fa fa-cubes"></i>--}}
-{{--                                    <p>--}}
-{{--                                        @lang('menu.direction')--}}
-{{--                                    </p>--}}
-{{--                                </a>--}}
-{{--                            </li>--}}
-{{--                        </ul>--}}
-                    </li>
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('customers/direction')}}"
+                       class="nav-link @if(Request::is('customers/direction')) active @endif">
+                        <i class="nav-icon fa fa-cubes"></i>
+                        <p>
+                            @lang('menu.direction')
+                        </p>
+                    </a>
+                    {{--                        <ul class="nav nav-treeview">--}}
+                    {{--                            <li class="nav-item has-treeview {{$class}}">--}}
+                    {{--                                <a href="{{url('customers/direction')}}"  class="nav-link @if(Request::is('customers/direction')) active @endif">--}}
+                    {{--                                    <i class="nav-icon fa fa-cubes"></i>--}}
+                    {{--                                    <p>--}}
+                    {{--                                        @lang('menu.direction')--}}
+                    {{--                                    </p>--}}
+                    {{--                                </a>--}}
+                    {{--                            </li>--}}
+                    {{--                        </ul>--}}
+                </li>
             </ul>
             <!-- sidebar menus for office-admin and super-admin -->
         </nav>
