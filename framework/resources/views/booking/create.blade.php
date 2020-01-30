@@ -46,7 +46,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Select Location</label>
-                                <select class="form-control" name="location" v-model="location">
+                                <select id="customer_location_id" name="customer_location_id"  class="form-control" v-model="customer_location_id" @change="getTruck()">
                                     <option v-for='location in locations' :value='location.id'>@{{ location.village }}</option>
                                 </select>
                             </div>
@@ -67,8 +67,8 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Select Truck</label>
-                                <select class="form-control" name="truck" v-model="truck">
-                                    <option>1</option>
+                                <select class="form-control" v-model="drivers" @change="getTruck()">
+                                    <option v-for='driver in drivers' :value='driver.id'>@{{driver.id }}</option>
                                 </select>
                             </div>
                         </div>
