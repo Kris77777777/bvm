@@ -3,11 +3,12 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ route("bookings.index")}}">@lang('menu.bookings')</a></li>
+    <li class="breadcrumb-item "><a href="{{ url("booking/index")}}">@lang('menu.bookings')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.new_booking')</li>
 @endsection
 @section('content')
-    <div class="row" id="createCompartment">
+    <div id="createCompartment">
+    <div class="row" >
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
@@ -30,10 +31,10 @@
                         <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
                         <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                     </div>
+{{--                    {!! Form::open(['url' => 'booking/store','method'=>'post']) !!}--}}
+{{--                    {!! Form::hidden('user_id',Auth::user()->id)!!}--}}
+{{--                    {!! Form::hidden('status',0)!!}--}}
 
-                    {!! Form::open(['route' => 'bookings.store','method'=>'post']) !!}
-                    {!! Form::hidden('user_id',Auth::user()->id)!!}
-                    {!! Form::hidden('status',0)!!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -46,7 +47,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Select Location</label>
-                                <select id="customer_location_id" name="customer_location_id"  class="form-control" v-model="customer_location_id" @change="getTruck()">
+                                <select id="customer_location_id" name="customer_location_id"  class="form-control" v-model="customer_location_id" @change="getTruck()" required>
                                     <option v-for='location in locations' :value='location.id'>@{{ location.village }}</option>
                                 </select>
                             </div>
@@ -55,20 +56,22 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('pickup',__('Expected Delivery'), ['class' => 'form-label']) !!}
+                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
                                 <div class='input-group mb-3 date'>
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                     </div>
-                                    {!! Form::text('pickup',date("Y-m-d H:i:s"),['class'=>'form-control','required','v-model'=>'expected_delivery']) !!}
+                                    {!! Form::text('expected_at',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
+{{--                                    <input type="text" class="form-control datepicker" placeholder="Select Date"/>--}}
+{{--                                    <input class="form-control" v-model="expected_delivery" id="expected_delivery" name="expected_delivery"  placeholder="MM/DD/YYYY" type="text"/>--}}
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Select Truck</label>
-                                <select class="form-control" v-model="drivers" @change="getTruck()">
-                                    <option v-for='driver in drivers' :value='driver.id'>@{{driver.id }}</option>
+                                <select class="form-control" id="driver_license_plate" name="driver_id" v-model="selected_driver_index" @change="getAvailableCompartment()" required>
+                                    <option v-for='(driver,index) in drivers' :value='index'>@{{driver.license_plate }}</option>
                                 </select>
                             </div>
                         </div>
@@ -77,7 +80,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" rows="3" v-model="description"></textarea>
+                                    <textarea class="form-control" rows="3" name="description" v-model="description"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -91,11 +94,11 @@
                                         <th>Action</th>
                                     </tr>
                                     </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td>John</td>
-                                        <td>Doe</td>
-                                        <td>john@example.com</td>
+                                    <tbody >
+                                    <tr  v-for="compartment in compartments">
+                                        <th>@{{compartment.name }}</th>
+                                        <th>@{{compartment.amount }}</th>
+                                        <th>@{{action}}</th>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -107,9 +110,10 @@
                         <br>
                     <div class="blank"></div>
                     <div class="col-md-12">
-                        {!! Form::submit(__('fleet.save_booking'), ['class' => 'btn btn-success']) !!}
+                        <button type="button" @click="submit()" class="btn btn-success">Save Booking</button>
+{{--                        {!! Form::submit(__('fleet.save_booking'), ['class' => 'btn btn-success']) !!}--}}
                     </div>
-                    {!! Form::close() !!}
+{{--                    {!! Form::close() !!}--}}
                 </div>
             </div>
         </div>
@@ -122,13 +126,13 @@
                     <h4 class="modal-title">Add Vehicle Compartment</h4>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
-                <div class="modal-body" >
+                <div class="modal-body">
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Compartment</label>
-                                <select class="form-control" v-model="compartment">
-                                    <option>1</option>
+                                <select class="form-control" v-model="available_compartment" required>
+                                    <option v-for="compartment in compartments">@{{compartment.amount }}</option>
                                 </select>
                             </div>
                         </div>
@@ -137,8 +141,8 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Product</label>
-                                <select class="form-control" v-model="product">
-                                    <option>1</option>
+                                <select class="form-control" v-model="product" required>
+                                    <option v-for="product in products">@{{product.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -152,6 +156,7 @@
             </div>
         </div>
     </div>
+    </div>
 
 @endsection
 
@@ -163,28 +168,29 @@
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/booking/create.js')) }}"></script>
+{{--    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/js/bootstrap-datepicker.min.js"></script>--}}
+{{--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/css/bootstrap-datepicker3.css"/>--}}
+
+{{--    <script>--}}
+{{--        $(document).ready(function(){--}}
+{{--            var date_input=$('input[name="expected_delivery"]'); //our date input has the name "date"--}}
+{{--            var container=$('.bootstrap-iso form').length>0 ? $('.bootstrap-iso form').parent() : "body";--}}
+{{--            date_input.datepicker({--}}
+{{--                format: 'mm/dd/yyyy',--}}
+{{--                container: container,--}}
+{{--                todayHighlight: true,--}}
+{{--                autoclose: true,--}}
+{{--            })--}}
+{{--        })--}}
+{{--    </script>--}}
     <script type="text/javascript">
-        $('#pickup').datetimepicker({
+        $('#expected_at').datetimepicker({
             format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",
                 down: "fa fa-arrow-down"
             }
-        });
-
-
-        $(document).ready(function () {
-
-            $("#pickup").on("dp.change", function (e) {
-                var to_date = $('#dropoff').data("DateTimePicker").date().format("YYYY-MM-DD HH:mm:ss");
-                var from_date = e.date.format("YYYY-MM-DD HH:mm:ss");
-
-                get_driver(from_date, to_date);
-                get_vehicle(from_date, to_date);
-
-                $('#dropoff').data("DateTimePicker").minDate(e.date);
-            });
         });
     </script>
 @endsection

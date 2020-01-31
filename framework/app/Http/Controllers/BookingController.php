@@ -11,6 +11,7 @@ use App\Model\CustomerLocation;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 use App\Model\Bookings;
+use Zend\Http\Request;
 
 class BookingController extends Controller
 {
@@ -30,15 +31,16 @@ class BookingController extends Controller
             ];
 
             $drivers = Booking::listSuggestionDriver($params);
-            //$drivers=CustomerLocation::with('directions')->where('customer_id',"=",request('customer_id'))->first();
             if(!$drivers) {
                 return $this->fail('Customer Location Not Found');
             }
-            //return $this->ok($drivers);
             return $this->ok(DriverListSuggestionAdminResource::collection($drivers));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
+    }
+    public function createBooking(){
+
     }
 }
