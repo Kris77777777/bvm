@@ -2,7 +2,6 @@
 
 namespace App\Model;
 
-use App\Core\Api\ListingHelper;
 use App\Http\Traits\Api\BookingTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -13,7 +12,7 @@ class Booking extends Model
     use BookingTrait;
 
     protected $fillable = [
-        'customer_location_id', 'customer_id', 'driver_id', 'status', 'expected_at'
+        'customer_location_id', 'customer_id', 'driver_id', 'status', 'expected_at', 'note', 'is_quick_booking'
     ];
     public function customer(){
         return $this->belongsTo(Customer::class);
@@ -31,6 +30,11 @@ class Booking extends Model
     public function products()
     {
         return $this->belongsToMany(Product::class, 'booking_compartments')->withPivot('compartment_id');
+    }
+
+    public function quick_booking_products()
+    {
+        return $this->belongsToMany(Product::class, 'quick_booking_products')->withPivot('amount');
     }
 
     public static function listSuggestionDriver($params)
