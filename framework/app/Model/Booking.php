@@ -15,7 +15,9 @@ class Booking extends Model
     protected $fillable = [
         'customer_location_id', 'customer_id', 'driver_id', 'status', 'expected_at'
     ];
-
+    public function customer(){
+        return $this->belongsTo(Customer::class);
+    }
     public function customer_location()
     {
         return $this->belongsTo(CustomerLocation::class);
@@ -34,7 +36,7 @@ class Booking extends Model
     public static function listSuggestionDriver($params)
     {
         $customer_location= CustomerLocation::with('directions')
-                                            ->where('customer_id', $params['customer_location_id'])
+                                            ->where('customer_id', $params['customer_id'])
                                             ->find($params['customer_location_id']);
 
         if(!$customer_location) {

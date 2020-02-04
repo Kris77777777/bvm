@@ -8,7 +8,7 @@
             <div class="card card-info">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manage_bookings')
-                        <a href="{{route("booking.create")}}" class="btn btn-success"> @lang('fleet.new_booking')</a>
+                        <a href="{{url("booking/create")}}" class="btn btn-success"> @lang('fleet.new_booking')</a>
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -18,16 +18,19 @@
                             <th>No</th>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
-                            <th>Booking Time & Date</th>
+                            <th>Booking Date & Time</th>
+                            <th>Expected Delivery Date & Time</th>
                             <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($directions as $direction)
+                        @foreach($bookings as $booking)
                             <tr>
-                                <td>{{$direction->id}}</td>
-                                <td>{{$direction->name}}</td>
-                                <td>{{$direction->description}}</td>
+                                <th>{{$booking->id}}</th>
+                                <th>{{$booking->id}}</th>
+                                <th>{{$booking->customer->name}}</th>
+                                <td>{{$booking->created_at}}</td>
+                                <td>{{$booking->expected_at}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
@@ -36,24 +39,25 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             <a class="dropdown-item"
-                                               href="{{ url("customers/direction/".$direction->id."/edit")}}"><span aria-hidden="true"
+                                               href="{{ url("customers/direction/".$booking->id."/edit")}}"><span aria-hidden="true"
                                                                                                                     class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
-                                            <a class="dropdown-item" data-id="{{$direction->id}}" data-toggle="modal"
+                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
 
                                         </div>
                                     </div>
-                                    {!! Form::open(['url' => 'customers/direction/'.$direction->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$direction->id]) !!}
+                                    {!! Form::open(['url' => 'customers/direction/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}
 
-                                    {!! Form::hidden("id",$direction->id) !!}
+                                    {!! Form::hidden("id",$booking->id) !!}
 
                                     {!! Form::close() !!}
                                 </td>
-
+                            </tr>
                         @endforeach
+
                         </tbody>
                     </table>
                 </div>

@@ -227,11 +227,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::get('product/{id}/edit','ProductController@edit');
     Route::post('product/update','ProductController@update');
     Route::delete('product/{id}','ProductController@destroy');
+    Route::get('product/list','ProductController@list');
     //booking
+    Route::get('booking','BookingController@index');
     Route::get('booking/create','BookingController@create');
     Route::post('booking/store','BookingController@store');
     Route::get('booking/truck/list_by_customer_id','BookingController@listSuggestionDriver');
-
+    Route::post('booking/create_booking','BookingController@store');
 });
 Route::group(['middleware' => ['lang_check', 'auth']], function () {
 	Route::get('changepassword/{id}', 'UtilityController@change');
