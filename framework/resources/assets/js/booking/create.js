@@ -74,9 +74,11 @@ new Vue({
                 'product_and_compartment_ids':this.product_and_compartment_ids,
             })
         },
-        removeCompartment: function(index) {
-            this.product_and_compartment_ids.slice(index,1);
+
+        removeCompartment(index) {
+            Vue.delete(this.product_and_compartment_ids, index);
         },
+
         submitCompartment() {
            this.product_and_compartment_ids.push({
                product_id: this.products[this.selected_product_index].id,

@@ -95,11 +95,11 @@
                                     </tr>
                                     </thead>
                                     <tbody >
-                                    <tr  v-for="($compartment,index) in product_and_compartment_ids">
-                                        <th>@{{$compartment['compartment_name'] }}</th>
-                                        <th>@{{$compartment['product_name']}}</th>
-                                        <th><input type="button" class="btn btn-danger" value="Remove" @click="removeCompartment(index)"></th>
-                                    </tr>
+                                        <tr  v-for="(compartment, index) in product_and_compartment_ids">
+                                            <th>@{{ compartment.compartment_name }}</th>
+                                            <th>@{{ compartment.product_name }}</th>
+                                            <th><input type="button" class="btn btn-danger" value="Remove" @click="removeCompartment(index)"></th>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>

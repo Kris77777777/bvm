@@ -53,7 +53,7 @@ trait BookingTrait
             BookingCompartment::create([
                 'booking_id' => $booking->id,
                 'compartment_id' => $data['compartment_id'],
-                'product_id' => $data['compartment_id']
+                'product_id' => $data['product_id']
             ]);
         }
 
