@@ -100,5 +100,13 @@ Route::namespace ('Api')->group(function () {
                 Route::post('', 'DriverController@updateProfile');
             });
         });
+
+        Route::group(['prefix' => 'feedback', 'middleware' => 'driver.auth'], function() {
+            Route::post('/create', 'FeedbackController@createDriver');
+        });
+
+        Route::group(['prefix' => 'issue', 'middleware' => 'driver.auth'], function() {
+            Route::post('/create', 'IssueController@createDriver');
+        });
     });
 });

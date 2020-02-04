@@ -2,12 +2,24 @@
 
 namespace App\Http\Traits\Api;
 
+use App\Model\Customer;
+use App\Model\Driver;
+
 trait IssueTrait
 {
     public static function createCustomer($request)
     {
         self::create($request->only('booking_id', 'issue') + [
-            'customer_id' => auth()->user()->id ?? null
+            'user_id' => auth()->user()->id ?? null,
+            'user_type' => Customer::class
+        ]);
+    }
+
+    public static function createDriver($request)
+    {
+        self::create($request->only('booking_id', 'issue') + [
+            'user_id' => auth()->user()->id ?? null,
+            'user_type' => Driver::class
         ]);
     }
 }

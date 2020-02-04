@@ -8,16 +8,12 @@
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
  * @apiParam {integer} [booking_id]             Booking ID
- * @apiParam {integer} [is_confirm_off_load]    Confirm Off-load
- * @apiParam {string} [status]                  Status
- * @apiParam {string} note                      Note
+ * @apiParam {string} issue
  *
  * @apiExample {curl} Example usage:
 {
 	"booking_id": 1,
-	"is_confirm_off_load": 1,
-	"status": "Confirm arrival at customer place",
-	"note": "Issue"
+	"issue": "testing create issue"
 }
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
