@@ -6,13 +6,18 @@ new Vue({
         drivers:'',
         products:'',
         selected_driver_index: null,
+        selected_product_index: null,
+        selected_compartment_index: null,
         compartments:null,
         driver_id:'',
         customer_id:'',
         customer_location_id:'',
         expected_at:'',
         description:'',
-        pickup:''
+        pickup:'',
+        compartment_id:'',
+        product_id:'',
+        product_and_compartment_ids:[],
 
     },
     mounted() {
@@ -60,13 +65,28 @@ new Vue({
             })
         },
         submit(){
-            alert('test');
             this.expected_at= $('#expected_at').val();
             axios.post(url+"/booking/create_booking",{
-
+                'customer_location_id' : this.customer_location_id,
+                'customer_id':this.customer_id,
+                'driver_id':this.driver_id,
+                'expected_at':this.expected_at,
+                'product_and_compartment_ids':this.product_and_compartment_ids,
             })
-        }
         },
+        removeCompartment: function(index) {
+            this.product_and_compartment_ids.slice(index,1);
+        },
+        submitCompartment() {
+           this.product_and_compartment_ids.push({
+               product_id: this.products[this.selected_product_index].id,
+               product_name: this.products[this.selected_product_index].name,
+               compartment_id: this.compartments[this.selected_compartment_index].id,
+               compartment_name: this.compartments[this.selected_compartment_index].name,
+               compartment_amount:this.compartments[this.selected_compartment_index].amount
+           });
+        }
+    },
 
     watch: {
         selected_driver_index() {

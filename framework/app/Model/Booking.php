@@ -15,7 +15,9 @@ class Booking extends Model
     protected $fillable = [
         'customer_location_id', 'customer_id', 'driver_id', 'status', 'expected_at'
     ];
-
+    public function customer(){
+        return $this->belongsTo(Customer::class);
+    }
     public function customer_location()
     {
         return $this->belongsTo(CustomerLocation::class);

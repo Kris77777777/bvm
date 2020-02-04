@@ -90,15 +90,15 @@
                                     <thead>
                                     <tr>
                                         <th>Compartment</th>
-                                        <th>Amount</th>
+                                        <th>Product</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
                                     <tbody >
-                                    <tr  v-for="compartment in compartments">
-                                        <th>@{{compartment.name }}</th>
-                                        <th>@{{compartment.amount }}</th>
-                                        <th>@{{action}}</th>
+                                    <tr  v-for="($compartment,index) in product_and_compartment_ids">
+                                        <th>@{{$compartment['compartment_name'] }}</th>
+                                        <th>@{{$compartment['product_name']}}</th>
+                                        <th><input type="button" class="btn btn-danger" value="Remove" @click="removeCompartment(index)"></th>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -131,8 +131,8 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Compartment</label>
-                                <select class="form-control" v-model="available_compartment" required>
-                                    <option v-for="compartment in compartments">@{{compartment.amount }}</option>
+                                <select class="form-control" v-model="selected_compartment_index" required>
+                                    <option v-for="(compartment, index) in compartments" :value="index">@{{compartment.name }}--@{{compartment.amount }}</option>
                                 </select>
                             </div>
                         </div>
@@ -141,8 +141,8 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Product</label>
-                                <select class="form-control" v-model="product" required>
-                                    <option v-for="product in products">@{{product.name}}</option>
+                                <select class="form-control" v-model="selected_product_index" required>
+                                    <option v-for="(product, index) in products" :value="index">@{{product.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -150,7 +150,7 @@
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-success" type="button"
-                            data-id=" " data-recordid ="" >Add</button>
+                            data-id=" " data-recordid ="" @click="submitCompartment()">Add</button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                 </div>
             </div>

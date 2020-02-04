@@ -12,15 +12,38 @@ use DB;
 use Illuminate\Database\Eloquent\Model;
 use App\Model\Bookings;
 use Zend\Http\Request;
+use App\Model\Compartment;
+use App\Model\BookingCompartment;
 
 class BookingController extends Controller
 {
+    public function index(){
+        $bookings=Booking::with('customer')->where('status','booked')->get();
+        return view('booking.index',compact('bookings'));
+    }
     public function create(){
 
         return view('booking.create');
     }
     public function store(){
-        dd('test');
+        $booking = Booking::create([
+            'customer_location_id'=>request()->customer_location_id,
+            'customer_id'=>request()->customer_id,
+            'driver_id'=>request()->driver_id,
+            'expected_at'=>request()->expected_at,
+            'status'=> 'booked'
+        ]);
+
+        foreach (request()->product_and_compartment_ids as $product_and_compartment_id )
+        {
+            Compartment::where('id', $product_and_compartment_id['compartment_id'])->update(['is_booked' => 1]);
+            BookingCompartment::create([
+                'booking_id' => $booking->id,
+                'compartment_id' => $product_and_compartment_id['compartment_id'],
+                'product_id' => $product_and_compartment_id['product_id']
+            ]);
+
+        }
     }
     public function listSuggestionDriver()
     {
