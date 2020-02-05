@@ -25,12 +25,17 @@ class Booking extends Model
 
     public function compartments()
     {
-        return $this->belongsToMany(Compartment::class, 'booking_compartments');
+        return $this->belongsToMany(Compartment::class, 'booking_compartments')->withPivot('product_id');
     }
 
     public function products()
     {
         return $this->belongsToMany(Product::class, 'booking_compartments')->withPivot('compartment_id');
+    }
+
+    public function driver()
+    {
+        return $this->belongsTo(Driver::class);
     }
 
     public static function listSuggestionDriver($params)
