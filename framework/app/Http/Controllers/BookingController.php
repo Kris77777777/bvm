@@ -1,17 +1,9 @@
 <?php
 namespace App\Http\Controllers;
-use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
 use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
-use App\Http\Resources\CustomerLocation\CustomerLocationCustomerResource as customerLocations;
-
 use App\Model\Booking;
-use App\Model\Customer;
-use App\Model\VehicleModel;
 use App\Model\CustomerLocation;
 use DB;
-use Illuminate\Database\Eloquent\Model;
-use App\Model\Bookings;
-use Zend\Http\Request;
 use App\Model\Compartment;
 use App\Model\BookingCompartment;
 
@@ -42,9 +34,48 @@ class BookingController extends Controller
                 'compartment_id' => $product_and_compartment_id['compartment_id'],
                 'product_id' => $product_and_compartment_id['product_id']
             ]);
-
         }
     }
+
+    public function edit($id)
+    {
+       // $booking_id=$id;
+        $booking= Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products')->find($id);
+        $compartments=Compartment::all();
+        $locations=CustomerLocation::where('customer_id',$booking->customer->id)->get();
+        $trucks=Booking::with('driver.driver_vehicle.vehicle')->get();
+        return view('booking.edit',compact('booking','compartments','locations','trucks'));
+    }
+    public function update(){
+        dd(request());
+        try {
+            DB::BeginTransaction();
+
+             $booking=Booking::find(request()->id);
+
+            if(!$booking) {
+                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+            }
+            $booking->update(request()->only('customer_location_id', 'customer_id', 'driver_id','expected_at'));
+
+            DB::commit();
+            return redirect('/booking');
+
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+        }
+        foreach (request()->product_and_compartment_ids as $product_and_compartment_id )
+        {
+            Compartment::where('id', $product_and_compartment_id['compartment_id'])->update(['is_booked' => 1]);
+            BookingCompartment::update([
+                'booking_id' => $booking->id,
+                'compartment_id' => $product_and_compartment_id['compartment_id'],
+                'product_id' => $product_and_compartment_id['product_id']
+            ]);
+        }
+    }
+
     public function listSuggestionDriver()
     {
         try {
@@ -62,8 +93,5 @@ class BookingController extends Controller
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
-    }
-    public function createBooking(){
-
     }
 }

@@ -230,6 +230,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::get('product/list','ProductController@list');
     //booking
     Route::get('booking','BookingController@index');
+    Route::get('booking/{id}/edit','BookingController@edit');
+    Route::post('booking/update','BookingController@update');
     Route::get('booking/create','BookingController@create');
     Route::post('booking/store','BookingController@store');
     Route::get('booking/truck/list_by_customer_id','BookingController@listSuggestionDriver');
