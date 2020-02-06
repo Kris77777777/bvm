@@ -16,25 +16,40 @@ class BookingShowCustomerResource extends JsonResource
     public function toArray($request)
     {
         $products = [];
-        foreach ($this->products as $product) {
-            $amount = $this->compartments->firstWhere('id', $product->pivot->compartment_id)->amount;
+        if(filled($this->products)) {
+            foreach ($this->products as $product) {
+                $amount = $this->compartments->firstWhere('id', $product->pivot->compartment_id)->amount;
 
-            if(isset($products[$product->id])) {
-                $products[$product->id]['amount'] += $amount;
-            } else {
+                if(isset($products[$product->id])) {
+                    $products[$product->id]['amount'] += $amount;
+                } else {
+                    $products[$product->id] = [
+                        'id' => $product->id,
+                        'name' => $product->name,
+                        'image' => $product->image,
+                        'code' => $product->code,
+                        'amount' => $amount
+                    ];
+                }
+            }
+            $total_quantity = $this->compartments->sum('amount');
+        } else {
+            $total_quantity = 0;
+            foreach ($this->quick_booking_products as $product) {
+                $total_quantity += $product->pivot->amount;
                 $products[$product->id] = [
                     'id' => $product->id,
                     'name' => $product->name,
                     'image' => $product->image,
                     'code' => $product->code,
-                    'amount' => $amount
+                    'amount' => $product->pivot->amount
                 ];
             }
         }
 
         return $this->only('id', 'expected_at', 'status') + [
             'booking_at' => Carbon::parse($this->created_at)->format('Y-m-d H:i:s'),
-            'total_quantity' => $this->compartments->sum('amount'),
+            'total_quantity' => $total_quantity,
             'products' => $products
         ];
     }

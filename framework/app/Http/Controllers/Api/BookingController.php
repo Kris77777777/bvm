@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\Api\Booking\CustomerBookingQuickRequest;
 use App\Http\Requests\Api\Booking\CustomerBookingTruckRequest;
 use App\Http\Resources\Booking\BookingListCustomerResource;
 use App\Http\Resources\Booking\BookingShowCustomerResource;
@@ -26,7 +27,7 @@ class BookingController extends ApiController
     public function show($id)
     {
         try {
-            $booking = Booking::with('compartments', 'products')->ownerCustomer()->find($id);
+            $booking = Booking::with('compartments', 'products', 'quick_booking_products')->ownerCustomer()->find($id);
 
             if(!$booking) {
                 return $this->fail('Booking not found.');
@@ -48,6 +49,23 @@ class BookingController extends ApiController
             if(!$booking) {
                 return $this->fail('Vehicle has already booked');
             }
+
+            DB::commit();
+            return $this->ok([
+                'booking_id' => $booking->id
+            ]);
+        } catch (Exception $e) {
+            DB::rollback();
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function customerBookingQuick(CustomerBookingQuickRequest $request)
+    {
+        try {
+            DB::BeginTransaction();
+            $booking = Booking::customerBookingQuick($request);
 
             DB::commit();
             return $this->ok([

@@ -93,6 +93,7 @@
  * @apiParam {date} expected_date
  * @apiParam {time} expected_time
  * @apiParam {array} booking
+ * @apiParam {text} [note]
  * @apiParam {integer} booking[product_id]
  * @apiParam {integer} booking[compartment_id]
  *
@@ -111,7 +112,51 @@
 			"product_id": 1,
 			"compartment_id": 1
 		}
-	]
+	],
+	"note" : "Testing Booking"
+}
+ *
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": {
+        "booking_id": 8
+    }
+}
+ */
+
+/**
+ * @api {post} /api/customer/booking/quick Quick Booking
+ * @apiVersion 1.0.0
+ * @apiName QuickBooking
+ * @apiGroup Booking
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {integer} customer_location_id
+ * @apiParam {date} expected_date
+ * @apiParam {time} expected_time
+ * @apiParam {text} [note]
+ * @apiParam {array} booking
+ * @apiParam {integer} booking[amount]
+ *
+ * @apiExample {curl} Example usage:
+{
+	"customer_location_id": 1,
+	"expected_date": "2020-01-16",
+	"expected_time": "13:00:00",
+	"booking": {
+		"1": {
+			"amount": 10000
+		},
+		"2": {
+			"amount": 5000
+		}
+	},
+	"note" : "Testing Booking"
 }
  *
  *

@@ -41,7 +41,7 @@ trait BookingTrait
             return false;
         }
 
-        $booking = self::create($request->only('driver_id', 'customer_location_id') + [
+        $booking = self::create($request->only('driver_id', 'customer_location_id', 'note') + [
             'status' => 'booked',
             'customer_id' => auth()->user()->id,
             'expected_at' => $request->expected_date . ' ' . $request->expected_time
@@ -56,6 +56,22 @@ trait BookingTrait
                 'product_id' => $data['product_id']
             ]);
         }
+
+        return $booking;
+    }
+
+    public static function customerBookingQuick($request)
+    {
+        $booking = self::create([
+            'customer_id' => auth()->user()->id,
+            'customer_location_id' => $request->customer_location_id,
+            'status' => 'booked',
+            'expected_at' => $request->expected_date . ' ' . $request->expected_time,
+            'is_quick_booking' => 1,
+            'note' => $request->note
+        ]);
+
+        $booking->quick_booking_products()->sync($request->booking);
 
         return $booking;
     }
