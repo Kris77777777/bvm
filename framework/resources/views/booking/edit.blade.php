@@ -66,11 +66,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Select Truck</label>
-                                    <select class="form-control" id="driver_license_plate" name="driver_id"
-                                            v-model="selected_driver_index" @change="getAvailableCompartment()"
+                                    <select class="form-control"
+                                            v-model="selected_driver_index"
+                                            @change="getAvailableCompartment()"
                                             required>
-                                        <option v-for='(driver,index) in drivers' :value='index'>@{{driver.license_plate
-                                            }}
+                                        <option v-for='(driver,index) in drivers' :value='index' >
+                                            @{{driver.license_plate }}
                                         </option>
                                     </select>
                                 </div>
@@ -105,9 +106,7 @@
                         <div class="blank"></div>
                         <div class="col-md-12">
                             <button type="button" @click="submit()" class="btn btn-success">Update</button>
-                            {{--                        {!! Form::submit(__('fleet.save_booking'), ['class' => 'btn btn-success']) !!}--}}
                         </div>
-                        {{--                    {!! Form::close() !!}--}}
                     </div>
                 </div>
             </div>
@@ -138,8 +137,7 @@
                                 <div class="form-group">
                                     <label>Product</label>
                                     <select class="form-control" v-model="selected_product_index" required>
-                                        <option v-for="(product, index) in products" :value="index">@{{product.name}}
-                                        </option>
+                                        <option v-for="(product, index) in products" :value="index">@{{product.name}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -161,6 +159,7 @@
 @section("script")
     <script>
         const url = '{{url('')}}';
+        var edit = <?php echo json_encode($booking) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
