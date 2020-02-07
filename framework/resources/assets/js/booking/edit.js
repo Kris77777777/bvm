@@ -1,32 +1,34 @@
+
 new Vue({
     el:'#editBooking',
     data:{
-        booking_id:'',
-        customers: '',
-        locations: '',
-        drivers:'',
-        products:'',
-        selected_driver_index: null,
-        selected_product_index: null,
-        selected_compartment_index: null,
-        compartments:null,
-        driver_id:'',
-        customer_id:'',
-        customer_location_id:'',
-        expected_at:'',
-        description:'',
-        pickup:'',
-        compartment_id:'',
-        product_id:'',
-        product_and_compartment_ids:[],
+            booking_id: '',
+            customers: '',
+            locations: '',
+            drivers:'',
+            products: '',
+            selected_driver_index:'',
+            selected_product_index: null,
+            selected_compartment_index: null,
+            compartments: null,
+            driver_id: '',
+            customer_id: '',
+            customer_location_id: edit.customer_location_id,
+            expected_at: '',
+            description: '',
+            pickup: '',
+            compartment_id: '',
+            product_id: '',
+            product_and_compartment_ids: [],
     },
-    mounted(){
-        this.customer_id= $('#customer_id').val();
+    mounted() {
+        this.customer_id = $('#customer_id').val();
         axios
             .get(url + '/customers/location/list_by_customer?customer_id=' + this.customer_id)
             .then(response => {
                 if (response.data.success) {
                     this.locations = response.data.data;
+                    this.getTruck();
                 } else {
                     alert('Could not get data');
                 }
@@ -35,10 +37,17 @@ new Vue({
     methods:{
         getTruck() {
             this.customer_id= $('#customer_id').val();
+            console.log(this.customer_id);
+            console.log(this.customer_location_id);
             axios.get(url + "/booking/truck/list_by_customer_id?customer_location_id="+this.customer_location_id+"&customer_id="+this.customer_id)
                 .then(response=>{
+                    console.log(response.data);
+
                     if(response.data.success){
                         this.drivers = response.data.data;
+                        if(this.driver_id) {
+                            this.selected_driver_index = this.drivers.findIndex(driver => driver.id == this.driver_id);
+                        }
                     }
                     else {
                         alert('Could not get data');
