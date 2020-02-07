@@ -2,7 +2,6 @@
 namespace App\Http\Controllers;
 use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
 use App\Model\Booking;
-use App\Model\CustomerLocation;
 use DB;
 use App\Model\Compartment;
 use App\Model\BookingCompartment;
@@ -18,13 +17,6 @@ class BookingController extends Controller
         return view('booking.create');
     }
     public function store(){
-//        request()->validate([
-//            'customer_location_id' => 'required',
-//            'customer_id' => 'required',
-//            'driver_id' => 'required',
-//            'expected_at'=>'required',
-//            'product_and_compartment_ids'=>'required',
-//        ]);
         $booking = Booking::create([
             'customer_location_id'=>request()->customer_location_id,
             'customer_id'=>request()->customer_id,
@@ -47,7 +39,6 @@ class BookingController extends Controller
     public function edit($id)
     {
         $booking = Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products')->find($id);
-        dd($booking);
         return view('booking.edit',compact('booking'));
     }
     public function update(){

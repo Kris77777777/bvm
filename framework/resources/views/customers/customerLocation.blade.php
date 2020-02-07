@@ -43,11 +43,6 @@
                                             <option value="{{$direction->id}}">{{$direction->name}}</option>
                                         @endforeach
                                     </select>
-{{--                                        <select class="form-control" name="direction">--}}
-{{--                                            @foreach($directions as $direction)--}}
-{{--                                                <option value="{{$direction->id}}">{{$direction->name}}</option>--}}
-{{--                                                @endforeach--}}
-{{--                                        </select>--}}
                                 </div>
                             </div>
                         </div>

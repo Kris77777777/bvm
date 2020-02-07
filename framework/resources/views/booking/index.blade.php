@@ -24,9 +24,10 @@
                         </tr>
                         </thead>
                         <tbody>
+                        {{$i=1}}
                         @foreach($bookings as $booking)
                             <tr>
-                                <th>{{$booking->id}}</th>
+                                <th>{{$i++}}</th>
                                 <th>{{$booking->id}}</th>
                                 <th>{{$booking->customer->name}}</th>
                                 <td>{{$booking->created_at}}</td>

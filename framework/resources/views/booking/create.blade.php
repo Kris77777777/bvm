@@ -4,7 +4,7 @@
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item "><a href="{{ url("/booking")}}">@lang('menu.bookings')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.new_booking')</li>
+    <li class="breadcrumb-item active">Add Booking</li>
 @endsection
 @section('content')
     <div id="createCompartment">
