@@ -26,7 +26,7 @@
                             </ul>
                         </div>
                     @endif
-                    {!! Form::open(['url' => 'vehicle-compartment/add','method'=>'post']) !!}
+                    {!! Form::open(['url' => 'vehicle/vehicle-compartment/add','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
