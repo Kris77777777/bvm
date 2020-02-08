@@ -19,12 +19,12 @@ trait DriverTrait
                         $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
                             $query->whereIn('status', ['booked']);
                         })
-                            ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids) {
-                                $query->whereIn('status', ['booked'])
-                                    ->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
-                                        $query->whereIn('directions.id', $customer_location_direction_ids);
-                                    });
-                            });
+                        ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids) {
+                            $query->whereIn('status', ['booked'])
+                                ->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
+                                    $query->whereIn('directions.id', $customer_location_direction_ids);
+                                });
+                        });
                     })
                     ->whereHas('driver_vehicle.vehicle.compartments', function ($query) {
                         $query->where('compartments.is_booked', 0)

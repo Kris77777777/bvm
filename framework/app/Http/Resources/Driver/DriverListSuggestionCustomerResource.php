@@ -14,11 +14,18 @@ class DriverListSuggestionCustomerResource extends JsonResource
      */
     public function toArray($request)
     {
+        $compartments = $this->driver_vehicle->vehicle->compartments();
+
+        $available_compartments = $compartments
+                                    ->where(function ($query) {
+                                        $query->where('is_booked', 0)
+                                            ->orWhereNull('is_booked');
+                                    });
         return [
             'driver_id' => $this->id,
             'license_plate' => $this->driver_vehicle->vehicle->license_plate ?? '',
-            'total' => $this->driver_vehicle->vehicle->compartments->sum('amount'),
-            'available' => $this->driver_vehicle->vehicle->compartments()->where('is_booked', 0)->orWhereNull('is_booked')->sum('amount')
+            'total' => $compartments->sum('amount'),
+            'available' => $available_compartments->sum('amount')
         ];
     }
 }

@@ -12,7 +12,7 @@ use Exception;
 
 class BookingController extends ApiController
 {
-    public function list()
+    public function listCustomer()
     {
         try {
             $this->getParams();
@@ -24,10 +24,38 @@ class BookingController extends ApiController
         }
     }
 
-    public function show($id)
+    public function listDriver()
+    {
+        try {
+            $this->getParams();
+
+            return $this->ok(BookingListCustomerResource::collection(Booking::listDriver($this->params)));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function showCustomer($id)
     {
         try {
             $booking = Booking::with('compartments', 'products', 'quick_booking_products')->ownerCustomer()->find($id);
+
+            if(!$booking) {
+                return $this->fail('Booking not found.');
+            }
+
+            return $this->ok(new BookingShowCustomerResource($booking));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function showDriver($id)
+    {
+        try {
+            $booking = Booking::with('compartments', 'products', 'quick_booking_products')->ownerDriver()->find($id);
 
             if(!$booking) {
                 return $this->fail('Booking not found.');

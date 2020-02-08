@@ -79,8 +79,8 @@ Route::namespace ('Api')->group(function () {
         });
 
         Route::group(['prefix' => 'booking', 'middleware' => 'customer.auth'], function () {
-            Route::get('/list', 'BookingController@list');
-            Route::get('/show/{id}', 'BookingController@show');
+            Route::get('/list', 'BookingController@listCustomer');
+            Route::get('/show/{id}', 'BookingController@showCustomer');
             Route::post('/truck', 'BookingController@customerBookingTruck');
             Route::post('/quick', 'BookingController@customerBookingQuick');
         });
@@ -99,6 +99,11 @@ Route::namespace ('Api')->group(function () {
                 Route::get('', 'DriverController@getProfile');
                 Route::post('', 'DriverController@updateProfile');
             });
+        });
+
+        Route::group(['prefix' => 'booking', 'middleware' => 'driver.auth'], function () {
+            Route::get('/list', 'BookingController@listDriver');
+            Route::get('/show/{id}', 'BookingController@showDriver');
         });
 
         Route::group(['prefix' => 'feedback', 'middleware' => 'driver.auth'], function() {
