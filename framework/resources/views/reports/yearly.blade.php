@@ -32,7 +32,7 @@
   </select>
 </div>
 <button type="submit" class="btn btn-info" style="margin-right: 10px">@lang('fleet.generate_report')</button>
-<button type="submit" formaction="{{url('/print-yearly-report')}}" class="btn btn-danger"><i class="fa fa-print"></i> @lang('fleet.print')</button>
+<button type="submit" formaction="{{url('reports/print-yearly-report')}}" class="btn btn-danger"><i class="fa fa-print"></i> @lang('fleet.print')</button>
 </div>
 {!! Form::close() !!}
 

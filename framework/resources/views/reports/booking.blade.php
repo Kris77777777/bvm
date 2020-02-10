@@ -59,7 +59,7 @@
 
                         <button type="submit" class="btn btn-info"
                                 style="margin-right: 1px">@lang('fleet.generate_report')</button>
-                        <button type="submit" formaction="{{url('/print-booking-report')}}" class="btn btn-danger"><i
+                        <button type="submit" formaction="{{url('reports/print-booking-report')}}" class="btn btn-danger"><i
                                     class="fa fa-print"></i> @lang('fleet.print')</button>
                     </div>
                     {!! Form::close() !!}

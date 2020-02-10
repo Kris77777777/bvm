@@ -13,7 +13,7 @@
 <div class="card card-info">
 <div class="card-header">
 <h3 class="card-title">
-@lang('fleet.vendorReport') &nbsp; <a href="{{url('/print-vendor-report')}}" class="btn btn-danger"><i class="fa fa-print"></i> @lang('fleet.print')</a>
+@lang('fleet.vendorReport') &nbsp; <a href="{{url('reports/print-vendor-report')}}" class="btn btn-danger"><i class="fa fa-print"></i> @lang('fleet.print')</a>
 </h3>
 </div>
 

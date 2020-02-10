@@ -212,7 +212,7 @@
                                                 <li>
                                                     @foreach($compartments->compartments as $compartment)
                                                         <span>&nbsp;&nbsp;Amount : {{$compartment->amount}} Lite &nbsp</span>
-                                                        <a href="{{url('vehicles/compartment/'.$compartment->id.'/edit')}}">
+                                                        <a href="{{url('vehicle/compartment/'.$compartment->id.'/edit')}}">
                                                             <i class="fa fa-edit"></i>
                                                         </a>
                                                         <i>|</i>&nbsp;
@@ -687,7 +687,7 @@
                 headers:{
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '{{url("")}}'+'/vehicles/compartment/'+ recordID + '/delete',
+                url: '{{url("")}}'+'/vehicle/compartment/'+ recordID + '/delete',
                 type: 'POST',
                 data: {id : recordID},
                 dataType: 'json',
