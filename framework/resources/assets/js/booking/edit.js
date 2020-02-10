@@ -2,7 +2,6 @@
 new Vue({
     el:'#editBooking',
     data:{
-            booking_id: '',
             customers: '',
             locations: '',
             drivers:'',
@@ -37,16 +36,12 @@ new Vue({
     methods:{
         getTruck() {
             this.customer_id= $('#customer_id').val();
-            console.log(this.customer_id);
-            console.log(this.customer_location_id);
             axios.get(url + "/booking/truck/list_by_customer_id?customer_location_id="+this.customer_location_id+"&customer_id="+this.customer_id)
                 .then(response=>{
-                    console.log(response.data);
-
                     if(response.data.success){
                         this.drivers = response.data.data;
                         if(this.driver_id) {
-                            this.selected_driver_index = this.drivers.findIndex(driver => driver.id == this.driver_id);
+                            this.selected_driver_index = this.drivers.findIndex(driver => {driver.id == this.driver_id});
                         }
                     }
                     else {
