@@ -208,7 +208,7 @@ class CustomersController extends Controller {
     public function addDirection(Request $request){
 	    try{
          Direction::create(['name'=>$request->name,'description'=>$request->description]);
-            return redirect('customers/direction');
+            return redirect('direction');
 	    }catch (Exception $exception){
             report($exception);
         }
@@ -230,7 +230,7 @@ class CustomersController extends Controller {
 
             DB::commit();
 
-            return redirect('customers/direction');
+            return redirect('direction');
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
@@ -238,7 +238,7 @@ class CustomersController extends Controller {
     }
 	public function destroyDirection(Request $request){
 	    Direction::where('id',$request->id)->delete();
-        return redirect('customers/direction');
+        return redirect('direction');
     }
     public function listAll(){
         $customers=Customer::all()->map(function ($customer) {
