@@ -227,8 +227,8 @@ $i+=$row['exp_amount'];
 			<div class="row">
 				<div class="col-md-12">
 				@foreach($vehicle->reviews as $r)
-					<a href="{{url('view-vehicle-review/'.$r->id)}}" class="btn btn-success" style="margin-bottom: 5px;" title="View Review">@lang('fleet.reg_no'): {{$r->reg_no}}</a>
-					&nbsp; <a href="{{url('print-vehicle-review/'.$r->id)}}" class="btn btn-danger" target="_blank" title="@lang('fleet.print')" style="margin-bottom: 5px;"><i class="fa fa-print"></i> @lang('fleet.print')</a>
+					<a href="{{url('vehicle/view-vehicle-review/'.$r->id)}}" class="btn btn-success" style="margin-bottom: 5px;" title="View Review">@lang('fleet.reg_no'): {{$r->reg_no}}</a>
+					&nbsp; <a href="{{url('vehicle/print-vehicle-review/'.$r->id)}}" class="btn btn-danger" target="_blank" title="@lang('fleet.print')" style="margin-bottom: 5px;"><i class="fa fa-print"></i> @lang('fleet.print')</a>
 					<br>
 				@endforeach
 				</div>

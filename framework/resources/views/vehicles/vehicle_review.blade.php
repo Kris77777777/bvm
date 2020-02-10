@@ -26,7 +26,7 @@
 </div>
 @endif
 
-{!! Form::open(['url' => 'store-vehicle-review','method'=>'post']) !!}
+{!! Form::open(['url' => 'vehicle/store-vehicle-review','method'=>'post']) !!}
 {!! Form::hidden('user_id',Auth::user()->id)!!}
 
 <div class="row">

@@ -10,7 +10,7 @@
                   <h3 class="card-title">
                   @lang('fleet.vehicle_inspection')
                 &nbsp;
-                <a href="{{ url('vehicle-reviews-create')}}" class="btn btn-success">@lang('fleet.add_vehicle_inspection')</a></h3>
+                <a href="{{ url('vehicle/vehicle-reviews-create')}}" class="btn btn-success">@lang('fleet.add_vehicle_inspection')</a></h3>
                 </div>
 
                 <div class="card-body table-responsive">
@@ -42,14 +42,14 @@
                 {!! Form::hidden("id",$r->id) !!}
 
                 <a class="dropdown-item" data-id="{{$r->id}}" data-toggle="modal" data-target="#myModal"><span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')</a>
-                  <a class="dropdown-item" href="{{url('view-vehicle-review/'.$r->id)}}">
+                  <a class="dropdown-item" href="{{url('vehicle/view-vehicle-review/'.$r->id)}}">
                   <span class="fa fa-eye" aria-hidden="true" style="color: #398439"></span> @lang('fleet.view')
                  </a>
 
 
               </div>
             </div>
-            {!! Form::open(['url' => 'delete-vehicle-review/'.$r->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$r->id]) !!}
+            {!! Form::open(['url' => 'vehicle/delete-vehicle-review/'.$r->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$r->id]) !!}
 
             {!! Form::hidden("id",$r->id) !!}
 

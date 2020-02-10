@@ -14,7 +14,6 @@
                     <div class="card-header">
                         <h3 class="card-title">Edit Booking</h3>
                     </div>
-
                     <div class="card-body">
                         @if (count($errors) > 0)
                             <div class="alert alert-danger">
@@ -35,7 +34,6 @@
                                     {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
                                     <input type="text" class="form-control" value='{{$booking->customer->name}}'>
                                     <input type="hidden" id="customer_id" value='{{$booking->customer->id}}'>
-                                    <input type="hidden" id="booking_id" value="{{$booking->id}}">
                                 </div>
                             </div>
                             <div class="col-md-6">

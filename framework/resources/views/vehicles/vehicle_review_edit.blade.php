@@ -3,7 +3,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('vehicle-reviews')}}">@lang('fleet.vehicle_inspection')</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('vehicle/vehicle-reviews')}}">@lang('fleet.vehicle_inspection')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.edit_vehicle_inspection')</li>
 @endsection
 @section('content')
@@ -26,7 +26,7 @@
                         </div>
                     @endif
 
-                    {!! Form::open(['url' => 'vehicle-review-update','method'=>'post']) !!}
+                    {!! Form::open(['url' => 'vehicle/vehicle-review-update','method'=>'post']) !!}
                     {!! Form::hidden('user_id',Auth::user()->id)!!}
                     {!! Form::hidden('id',$review->id)!!}
 

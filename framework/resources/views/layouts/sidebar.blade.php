@@ -360,7 +360,7 @@
                                 </li>
                                 <li class="nav-item">
                                     <a href="{{ url('driver-logs')}}"
-                                       class="nav-link @if(Request::is('driver-logs*')) active @endif">
+                                       class="nav-link @if(Request::is('vehicle/driver-logs*')) active @endif">
                                         <i class="fa fa-history nav-icon"></i>
                                         <p>@lang('fleet.driver_logs')</p>
                                     </a>

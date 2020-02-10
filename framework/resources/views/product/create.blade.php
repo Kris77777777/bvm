@@ -23,7 +23,8 @@
                     <div class="tab-content">
                         <div class="tab-pane active" id="info-tab">
                             <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
-                            @include('product.form')
+                                {{ csrf_field() }}
+                                @include('product.form')
                             </form>
                         </div>
                     </div>
