@@ -11,6 +11,7 @@ new Vue({
             selected_compartment_index: null,
             compartments: null,
             driver_id: '',
+            driver_ID:edit.driver_id,
             customer_id: '',
             customer_location_id: edit.customer_location_id,
             expected_at: '',
@@ -19,6 +20,7 @@ new Vue({
             compartment_id: '',
             product_id: '',
             product_and_compartment_ids: [],
+            selected:'',
     },
     mounted() {
         this.customer_id = $('#customer_id').val();
@@ -40,8 +42,9 @@ new Vue({
                 .then(response=>{
                     if(response.data.success){
                         this.drivers = response.data.data;
-                        if(this.driver_id) {
-                            this.selected_driver_index = this.drivers.findIndex(driver => {driver.id == this.driver_id});
+                        if(this.driver_ID) {
+                            this.selected = this.drivers.findIndex(driver => {driver.driver_id== this.driver_ID});
+                            console.log(this.drivers.findIndex(driver=>driver.driver_id));
                         }
                     }
                     else {
@@ -55,7 +58,9 @@ new Vue({
                     if(response.data.success){
                         this.products=response.data.data;
                     }
-                    else{}
+                    else{
+                        alert('could not get data');
+                    }
                 })
         },
 

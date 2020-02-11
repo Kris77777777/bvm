@@ -238,7 +238,7 @@
                 @endif
 
                 @if (!Auth::guest() &&  Auth::user()->user_type!="D" && Auth::user()->user_type != "C" )
-                    @if((Request::is('drivers*')) || (Request::is('users*')))
+                    @if((Request::is('drivers*')) || (Request::is('users*')) || Request::is('customers*'))
                         {{--                        ||(Request::is('customers*'))--}}
                         @php($class="menu-open")
                         @php($active="active")
@@ -360,7 +360,7 @@
                                 </li>
                                 <li class="nav-item">
                                     <a href="{{ url('driver-logs')}}"
-                                       class="nav-link @if(Request::is('vehicle/driver-logs*')) active @endif">
+                                       class="nav-link @if(Request::is('driver-logs*')) active @endif">
                                         <i class="fa fa-history nav-icon"></i>
                                         <p>@lang('fleet.driver_logs')</p>
                                     </a>
@@ -836,7 +836,7 @@
                     </a>
                 </li>
 
-                @if((Request::is('customers/direction*')))
+                @if((Request::is('direction*')))
                     @php($class="menu-open")
                     @php($active="active")
                 @else
@@ -844,8 +844,8 @@
                     @php($active="")
                 @endif
                 <li class="nav-item has-treeview {{$class}}">
-                    <a href="{{url('customers/direction')}}"
-                       class="nav-link @if(Request::is('customers/direction')) active @endif">
+                    <a href="{{url('direction')}}"
+                       class="nav-link @if(Request::is('direction')) active @endif">
                         <i class="nav-icon fa fa-road"></i>
                         <p>
                             @lang('menu.direction')
