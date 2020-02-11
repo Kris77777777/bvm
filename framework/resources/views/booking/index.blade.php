@@ -49,7 +49,7 @@
 
                                         </div>
                                     </div>
-                                    {!! Form::open(['url' => 'customers/direction/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}
+                                    {!! Form::open(['url' => 'direction/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}
 
                                     {!! Form::hidden("id",$booking->id) !!}
 

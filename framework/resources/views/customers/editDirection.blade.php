@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("customers/direction/add")}}">@lang('fleet.customers')</a></li>
+    <li class="breadcrumb-item"><a href="{{ url("direction/add")}}">@lang('fleet.customers')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
 @endsection
 @section('content')
@@ -20,7 +20,7 @@
                             </ul>
                         </div>
                     @endif
-                    {!! Form::open(['url' => 'customers/direction/update','method'=>'post']) !!}
+                    {!! Form::open(['url' => 'direction/update','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">

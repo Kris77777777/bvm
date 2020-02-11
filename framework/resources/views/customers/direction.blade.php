@@ -20,7 +20,7 @@
                             </ul>
                         </div>
                     @endif
-                    {!! Form::open(['url' => 'customers/direction/add','method'=>'post']) !!}
+                    {!! Form::open(['url' => 'direction/add','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">

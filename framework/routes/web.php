@@ -71,8 +71,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::prefix('reports')->group(function () {
 
         Route::prefix('income')->group(function () {
-            Route::get('income', 'ReportsController@income')->middleware('userpermission:4');
-            Route::post('income', 'ReportsController@income_post')->middleware('userpermission:4');
+            Route::get('/', 'ReportsController@income')->middleware('userpermission:4');
+            Route::post('/', 'ReportsController@income_post')->middleware('userpermission:4');
         });
 
         Route::prefix('expense')->group(function () {
@@ -133,8 +133,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('print-vehicle-review/{id}', 'VehiclesController@print_vehicle_review')->middleware('userpermission:1');
         Route::get('view-vehicle-review/{id}', 'VehiclesController@view_vehicle_review')->middleware('userpermission:1');
         Route::get('vehicle-reviews-create', 'VehiclesController@vehicle_review')->middleware('userpermission:1');
-        Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('userpermission:1');
-        Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('userpermission:1');
         Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('userpermission:1');
         Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('userpermission:1');
         Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('userpermission:1');
@@ -146,8 +144,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::post('/{id}/update', 'VehiclesController@updateCompartment');
             Route::post('/{id}/delete', 'VehiclesController@destroyCompartment');
         });
-
-        Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('userpermission:1');
     });
 
     Route::prefix('customers')->group(function () {
@@ -161,16 +157,16 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::get('/list_by_customer', 'CustomersController@listLocationByCustomer');
         });
 
-        Route::prefix('direction')->group(function () {
-            Route::get('/', 'CustomersController@direction');
-            Route::get('/create', 'CustomersController@createDirection');
-            Route::post('/add', 'CustomersController@addDirection');
-            Route::get('/{id}/edit', 'CustomersController@editDirection');
-            Route::post('/update', 'CustomersController@updateDirection');
-            Route::delete('/{id}', 'CustomersController@destroyDirection');
-        });
-
         Route::get('/listAll','CustomersController@listAll');
+    });
+
+    Route::prefix('direction')->group(function () {
+        Route::get('/', 'CustomersController@direction');
+        Route::get('/create', 'CustomersController@createDirection');
+        Route::post('/add', 'CustomersController@addDirection');
+        Route::get('/{id}/edit', 'CustomersController@editDirection');
+        Route::post('/update', 'CustomersController@updateDirection');
+        Route::delete('/{id}', 'CustomersController@destroyDirection');
     });
 
     Route::prefix('product')->group(function () {
@@ -228,7 +224,9 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/', 'SettingsController@fare_settings')->middleware('userpermission:S');
         Route::post('/', 'SettingsController@store_fareSettings')->middleware('userpermission:S');
     });
-
+         Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('userpermission:1');
+         Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('userpermission:1');
+         Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('userpermission:1');
          Route::get('work_order/logs', 'WorkOrdersController@logs')->middleware('userpermission:7');
         //maps
          Route::get('single-driver/{id}', 'DriversController@single_driver');

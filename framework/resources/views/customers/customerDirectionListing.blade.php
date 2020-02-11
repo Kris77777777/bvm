@@ -9,7 +9,7 @@
             <div class="card card-info">
                 <div class="card-header">
                     <h3 class="card-title">@lang('Customer Location Direction')
-                        <a href="{{ url('customers/direction/create')}}" class="btn btn-success">Add Direction</a>
+                        <a href="{{ url('direction/create')}}" class="btn btn-success">Add Direction</a>
                     </h3>
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
                     {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
@@ -39,7 +39,7 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             <a class="dropdown-item"
-                                               href="{{ url("customers/direction/".$direction->id."/edit")}}"><span aria-hidden="true"
+                                               href="{{ url("direction/".$direction->id."/edit")}}"><span aria-hidden="true"
                                                                                                      class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
                                             <a class="dropdown-item" data-id="{{$direction->id}}" data-toggle="modal"
@@ -49,7 +49,7 @@
 
                                         </div>
                                     </div>
-                                    {!! Form::open(['url' => 'customers/direction/'.$direction->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$direction->id]) !!}
+                                    {!! Form::open(['url' => 'direction/'.$direction->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$direction->id]) !!}
 
                                     {!! Form::hidden("id",$direction->id) !!}
 
