@@ -9,7 +9,7 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        @if(in_array(0,$modules))
+                        @if(true || in_array(0,$modules))
                             <div class="col-lg-4 col-xs-6">
                                 <a href="{{url('users')}}" style="color:black">
                                     <div class="info-box">
@@ -33,7 +33,7 @@
                                 </a>
                             </div>
                         @endif
-                        @if(in_array(3,$modules))
+                        @if(true || in_array(3,$modules))
                             <div class="col-lg-4 col-xs-6">
                                 <a href="{{url('bookings')}}" style="color:black">
                                     <div class="info-box">
@@ -46,7 +46,7 @@
                                 </a>
                             </div>
                         @endif
-                        @if(in_array(1,$modules))
+                        @if(true || in_array(1,$modules))
                             <div class="col-lg-4 col-xs-6">
                                 <a href="{{url('vehicles')}}" style="color:black">
                                     <div class="info-box">
@@ -59,7 +59,7 @@
                                 </a>
                             </div>
                         @endif
-{{--                        @if(in_array(2,$modules))--}}
+{{--                        @if(true || in_array(2,$modules))--}}
 {{--                            <div class="col-lg-4 col-xs-6">--}}
 {{--                                <div class="info-box">--}}
 {{--                                    <span class="info-box-icon bg-success"><i class="fa fa-money"></i></span>--}}
@@ -79,7 +79,7 @@
 {{--                                </div>--}}
 {{--                            </div>--}}
 {{--                        @endif--}}
-                        @if(in_array(0,$modules))
+                        @if(true || in_array(0,$modules))
                             <div class="col-lg-4  col-xs-6">
                                 <a href="{{url('customers')}}" style="color:black">
                                     <div class="info-box">
@@ -92,7 +92,7 @@
                                 </a>
                             </div>
                         @endif
-{{--                        @if(in_array(6,$modules))--}}
+{{--                        @if(true || in_array(6,$modules))--}}
 {{--                            <div class="col-lg-4  col-xs-6">--}}
 {{--                                <div class="info-box">--}}
 {{--                                    <span class="info-box-icon bg-success"><i class="fa fa-cubes"></i></span>--}}
@@ -103,7 +103,7 @@
 {{--                                </div>--}}
 {{--                            </div>--}}
 {{--                        @endif--}}
-{{--                        @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && in_array(10,$modules))--}}
+{{--                        @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && true || in_array(10,$modules))--}}
 {{--                            <div class="col-lg-4  col-xs-6">--}}
 {{--                                <div class="info-box">--}}
 {{--                                    <span class="info-box-icon bg-danger"><i class="fa fa-star"></i></span>--}}
