@@ -173,44 +173,44 @@
 {{--                                <div class="row">--}}
 {{--                                    <div class="col-md-4" style="padding: 0px;">--}}
 {{--                                        <input type="checkbox" name="module[]" value="0" class="flat-red form-control"--}}
-{{--                                               @if(in_array(0,$modules)) checked @endif>&nbsp; @lang('menu.users')<br>--}}
+{{--                                               @if(true || in_array(0,$modules)) checked @endif>&nbsp; @lang('menu.users')<br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="1" class="flat-red form-control"--}}
-{{--                                               @if(in_array(1,$modules)) checked @endif>&nbsp; @lang('fleet.vehicles')--}}
+{{--                                               @if(true || in_array(1,$modules)) checked @endif>&nbsp; @lang('fleet.vehicles')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="2" class="flat-red form-control"--}}
-{{--                                               @if(in_array(2,$modules)) checked @endif>&nbsp; @lang('menu.transactions')--}}
+{{--                                               @if(true || in_array(2,$modules)) checked @endif>&nbsp; @lang('menu.transactions')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="3" class="flat-red form-control"--}}
-{{--                                               @if(in_array(3,$modules)) checked @endif>&nbsp; @lang('fleet.bookings')--}}
+{{--                                               @if(true || in_array(3,$modules)) checked @endif>&nbsp; @lang('fleet.bookings')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="13" class="flat-red form-control"--}}
-{{--                                               @if(in_array(13,$modules)) checked @endif>&nbsp; @lang('fleet.helpus')--}}
+{{--                                               @if(true || in_array(13,$modules)) checked @endif>&nbsp; @lang('fleet.helpus')--}}
 {{--                                    </div>--}}
 {{--                                    <div class="col-md-4" style="padding: 0px;">--}}
 {{--                                        <input type="checkbox" name="module[]" value="4" class="flat-red form-control"--}}
-{{--                                               @if(in_array(4,$modules)) checked @endif>&nbsp; @lang('menu.reports')<br>--}}
+{{--                                               @if(true || in_array(4,$modules)) checked @endif>&nbsp; @lang('menu.reports')<br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="5" class="flat-red form-control"--}}
-{{--                                               @if(in_array(5,$modules)) checked @endif>&nbsp; @lang('fleet.fuel')<br>--}}
+{{--                                               @if(true || in_array(5,$modules)) checked @endif>&nbsp; @lang('fleet.fuel')<br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="6" class="flat-red form-control"--}}
-{{--                                               @if(in_array(6,$modules)) checked @endif>&nbsp; @lang('fleet.vendors')--}}
+{{--                                               @if(true || in_array(6,$modules)) checked @endif>&nbsp; @lang('fleet.vendors')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="7" class="flat-red form-control"--}}
-{{--                                               @if(in_array(7,$modules)) checked @endif>&nbsp; @lang('fleet.work_orders')--}}
+{{--                                               @if(true || in_array(7,$modules)) checked @endif>&nbsp; @lang('fleet.work_orders')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="14" class="flat-red form-control"--}}
-{{--                                               @if(in_array(14,$modules)) checked @endif>&nbsp; @lang('fleet.parts')--}}
+{{--                                               @if(true || in_array(14,$modules)) checked @endif>&nbsp; @lang('fleet.parts')--}}
 {{--                                    </div>--}}
 {{--                                    <div class="col-md-4" style="padding: 0px;">--}}
 {{--                                        <input type="checkbox" name="module[]" value="8" class="flat-red form-control"--}}
-{{--                                               @if(in_array(8,$modules)) checked @endif>&nbsp; @lang('fleet.notes')<br>--}}
+{{--                                               @if(true || in_array(8,$modules)) checked @endif>&nbsp; @lang('fleet.notes')<br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="9" class="flat-red form-control"--}}
-{{--                                               @if(in_array(9,$modules)) checked @endif>&nbsp; @lang('fleet.serviceReminders')--}}
+{{--                                               @if(true || in_array(9,$modules)) checked @endif>&nbsp; @lang('fleet.serviceReminders')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="10" class="flat-red form-control"--}}
-{{--                                               @if(in_array(10,$modules)) checked @endif>&nbsp; @lang('fleet.reviews')--}}
+{{--                                               @if(true || in_array(10,$modules)) checked @endif>&nbsp; @lang('fleet.reviews')--}}
 {{--                                        <br>--}}
 {{--                                        <input type="checkbox" name="module[]" value="12" class="flat-red form-control"--}}
-{{--                                               @if(in_array(12,$modules)) checked @endif>&nbsp; @lang('fleet.maps')--}}
+{{--                                               @if(true || in_array(12,$modules)) checked @endif>&nbsp; @lang('fleet.maps')--}}
 {{--                                    </div>--}}
 {{--                                </div>--}}
 {{--                            </div>--}}

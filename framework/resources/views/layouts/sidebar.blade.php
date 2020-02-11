@@ -248,7 +248,7 @@
                         @php($active="")
                     @endif
 
-                    @if(in_array(0,$modules))
+                    @if(true || in_array(0,$modules))
                         <li class="nav-item has-treeview {{$class}}">
                             <a href="#" class="nav-link {{$active}}">
                                 <i class="nav-icon fa fa-users"></i>
@@ -334,7 +334,7 @@
                         @php($class="")
                         @php($active="")
                     @endif
-                    @if(in_array(1,$modules))
+                    @if(true || in_array(1,$modules))
                         <li class="nav-item has-treeview {{$class}}">
                             <a href="#" class="nav-link {{$active}}">
                                 <i class="nav-icon fa fa-taxi"></i>
@@ -400,7 +400,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(2,$modules))--}}
+                    {{--                        @if(true || in_array(2,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-money"></i>--}}
@@ -437,7 +437,7 @@
                                                                 @php($active="")
                                                             @endif
 
-                                                            @if(in_array(3,$modules))
+                                                            @if(true || in_array(3,$modules))
                                                                 <li class="nav-item has-treeview {{$class}}">
                                                                     <a href="#" class="nav-link {{$active}}">
                                                                         <i class="nav-icon fa fa-address-card"></i>
@@ -485,7 +485,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(4,$modules))--}}
+                    {{--                        @if(true || in_array(4,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-book"></i>--}}
@@ -585,7 +585,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(5,$modules))--}}
+                    {{--                        @if(true || in_array(5,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-filter"></i>--}}
@@ -622,7 +622,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(6,$modules))--}}
+                    {{--                        @if(true || in_array(6,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-cubes"></i>--}}
@@ -659,7 +659,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(14,$modules))--}}
+                    {{--                        @if(true || in_array(14,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-gears"></i>--}}
@@ -703,7 +703,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(7,$modules))--}}
+                    {{--                        @if(true || in_array(7,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-shopping-cart"></i>--}}
@@ -747,7 +747,7 @@
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
 
-                    {{--                        @if(in_array(8,$modules))--}}
+                    {{--                        @if(true || in_array(8,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-sticky-note"></i>--}}
@@ -783,7 +783,7 @@
                     {{--                            @php($class="")--}}
                     {{--                            @php($active="")--}}
                     {{--                        @endif--}}
-                    {{--                        @if(in_array(9,$modules))--}}
+                    {{--                        @if(true || in_array(9,$modules))--}}
                     {{--                            <li class="nav-item has-treeview {{$class}}">--}}
                     {{--                                <a href="#" class="nav-link {{$active}}">--}}
                     {{--                                    <i class="nav-icon fa fa-clock-o"></i>--}}
@@ -940,7 +940,7 @@
                         </ul>
                     </li>
 
-                    @if(in_array(12,$modules) && Hyvikk::api('api_key') != null)
+                    @if(true || in_array(12,$modules) && Hyvikk::api('api_key') != null)
                         <li class="nav-item">
                             <a href="{{ url('/driver-maps')}}"
                                class="nav-link @if(Request::is('driver-maps') || Request::is('track-driver*')) active @endif">
@@ -954,7 +954,7 @@
                     @endif
                 @endif <!-- super-admin -->
 
-{{--                @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && in_array(10,$modules))--}}
+{{--                @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && true || in_array(10,$modules))--}}
 {{--                    <li class="nav-item">--}}
 {{--                        <a href="{{ url('reviews')}}" class="nav-link @if(Request::is('reviews')) active @endif">--}}
 {{--                            <i class="nav-icon fa fa-star"></i>--}}
@@ -966,7 +966,7 @@
 {{--                    </li>--}}
 {{--                @endif--}}
 
-{{--                @if(in_array(13,$modules))--}}
+{{--                @if(true || in_array(13,$modules))--}}
 {{--                    <li class="nav-item">--}}
 {{--                        <a href="https://goo.gl/forms/PtzIirmT3ap8m5dY2" target="_blank" class="nav-link">--}}
 {{--                            <i class="nav-icon fa fa-comment"></i>--}}
@@ -985,7 +985,7 @@
 {{--                    @php($class="")--}}
 {{--                    @php($active="")--}}
 {{--                @endif--}}
-                {{--                                                    @if(in_array(3,$modules))--}}
+                {{--                                                    @if(true || in_array(3,$modules))--}}
                 {{--stock--}}
                 {{--                <li class="nav-item has-treeview">--}}
                 {{--                    <a href="#" class="nav-link">--}}

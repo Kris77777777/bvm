@@ -383,7 +383,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-            @if(Auth::user()->user_type=="S" || in_array(0,$modules)) <li  class="{{$class}}" >
+            @if(Auth::user()->user_type=="S" || true || in_array(0,$modules)) <li  class="{{$class}}" >
             <a href="#">
             <i class="fa fa-users"></i> <span>@lang('menu.users')</span>
             <span class="pull-right-container">
@@ -421,7 +421,7 @@ window.Laravel = {!! json_encode([
 
             @endif
 
-            @if(in_array(1,$modules))<li  class="{{$class}}">
+            @if(true || in_array(1,$modules))<li  class="{{$class}}">
               <a href="#">
                 <i class="fa fa-taxi"></i>
                 <span>@lang('menu.vehicles')</span>
@@ -460,7 +460,7 @@ window.Laravel = {!! json_encode([
 
             @endif
 
-             @if(in_array(2,$modules)) <li  class="{{$class}}">
+             @if(true || in_array(2,$modules)) <li  class="{{$class}}">
               <a href="#">
                 <i class="fa fa-money"></i>
                 <span>@lang('menu.transactions')</span>
@@ -489,7 +489,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-             @if(in_array(3,$modules)) <li  class="{{$class}}">
+             @if(true || in_array(3,$modules)) <li  class="{{$class}}">
               <a href="#">
 
                 <i class="fa fa-address-card"></i>
@@ -524,7 +524,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-            @if(in_array(4,$modules)) <li  class="{{$class}}">
+            @if(true || in_array(4,$modules)) <li  class="{{$class}}">
               <a href="#">
                 <i class="fa fa-book"></i>
                 <span>@lang('menu.reports')</span>
@@ -572,7 +572,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-             @if(in_array(5,$modules)) <li class="{{$class}}">
+             @if(true || in_array(5,$modules)) <li class="{{$class}}">
               <a href="#">
                 <i class="fa fa-filter"></i>
                 <span>@lang('fleet.fuel')</span>
@@ -599,7 +599,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-            @if(in_array(6,$modules)) <li  class="{{$class}}">
+            @if(true || in_array(6,$modules)) <li  class="{{$class}}">
               <a href="#">
 
                 <i class="fa fa-cubes"></i>
@@ -627,7 +627,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-            @if(in_array(7,$modules)) <li class="{{$class}}">
+            @if(true || in_array(7,$modules)) <li class="{{$class}}">
               <a href="#">
                  <i class="fa fa-shopping-cart"></i>
                 <span>@lang('fleet.work_orders')</span>
@@ -655,7 +655,7 @@ window.Laravel = {!! json_encode([
             @php($menu="")
 
             @endif
-            @if(in_array(8,$modules)) <li  class="{{$class}}">
+            @if(true || in_array(8,$modules)) <li  class="{{$class}}">
               <a href="#">
                 <i class="fa fa-sticky-note"></i>
                 <span> @lang('fleet.notes')</span>
@@ -687,7 +687,7 @@ window.Laravel = {!! json_encode([
             @php($class="treeview")
             @php($menu="")
             @endif
-            @if(in_array(9,$modules)) <li  class="{{$class}}" >
+            @if(true || in_array(9,$modules)) <li  class="{{$class}}" >
               <a href="#">
                 <i class="fa fa-clock-o"></i>
                 <span>  @lang('fleet.serviceReminders')</span>
@@ -779,7 +779,7 @@ window.Laravel = {!! json_encode([
               </ul>
             </li>
 
-           @if(in_array(12,$modules)) <li>
+           @if(true || in_array(12,$modules)) <li>
               <a href="{{ url("/driver-maps")}}">
                 <i class="fa fa-map"></i> <span> @lang('fleet.maps')</span>
               </a>
@@ -787,20 +787,20 @@ window.Laravel = {!! json_encode([
             @endif
 
             @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1)
-              @if(in_array(10,$modules))  <li @if(Request::is('/reviews')) class="active" @endif>
+              @if(true || in_array(10,$modules))  <li @if(Request::is('/reviews')) class="active" @endif>
                 <a href="{{ url("/reviews")}}">
                   <i class="fa fa-star"></i> <span> @lang('fleet.reviews')</span>
                 </a>
               </li> @endif
             @endif
 
-       <!--  @if(in_array(11,$modules)) <li @if(Request::is('/contact-us')) class="active" @endif>
+       <!--  @if(true || in_array(11,$modules)) <li @if(Request::is('/contact-us')) class="active" @endif>
           <a href="{{ url("/contact-us")}}">
             <i class="fa fa-comments"></i> <span> @lang('fleet.contact')</span>
           </a>
         </li> @endif -->
 
-          @if(in_array(13,$modules)) <li>
+          @if(true || in_array(13,$modules)) <li>
             <a href="https://goo.gl/forms/PtzIirmT3ap8m5dY2" target="_blank">
               <i class="fa fa-comment"></i> <span> @lang('fleet.helpus')</span>
             </a>
