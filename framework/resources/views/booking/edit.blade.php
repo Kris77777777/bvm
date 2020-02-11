@@ -14,6 +14,7 @@
                     <div class="card-header">
                         <h3 class="card-title">Edit Booking</h3>
                     </div>
+
                     <div class="card-body">
                         @if (count($errors) > 0)
                             <div class="alert alert-danger">
@@ -32,8 +33,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                    <input type="text" class="form-control" value='{{$booking->customer->name}}'>
-                                    <input type="hidden" id="customer_id" value='{{$booking->customer->id}}'>
+                                    <input type="text" class="form-control" value='{{$booking->customer->name}}' readonly>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -64,7 +64,6 @@
                                     <label>Select Truck</label>
                                     <select class="form-control"
                                             v-model="selected_driver_index"
-                                            @change="getAvailableCompartment()"
                                             required>
                                         <option v-for='(driver,index) in drivers' :value='index' >
                                             @{{driver.license_plate }}
@@ -120,7 +119,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Compartment</label>
-                                    <select class="form-control" v-model="selected_compartment_index" required>
+                                    <select class="form-control" v-model="selected_compartment_index">
                                         <option v-for="(compartment, index) in compartments" :value="index">
                                             @{{compartment.name }} - @{{compartment.amount }}
                                         </option>
@@ -132,7 +131,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Product</label>
-                                    <select class="form-control" v-model="selected_product_index" required>
+                                    <select class="form-control" v-model="selected_product_index">
                                         <option v-for="(product, index) in products" :value="index">@{{product.name}}</option>
                                     </select>
                                 </div>
@@ -155,7 +154,8 @@
 @section("script")
     <script>
         const url = '{{url('')}}';
-        var edit = <?php echo json_encode($booking) ?>;
+        const booking = <?php echo json_encode($booking) ?>;
+        const products = <?php echo json_encode($products) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>

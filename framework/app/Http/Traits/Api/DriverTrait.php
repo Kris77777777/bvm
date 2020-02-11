@@ -20,8 +20,7 @@ trait DriverTrait
                             $query->whereIn('status', ['booked']);
                         })
                         ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids) {
-                            $query->whereIn('status', ['booked'])
-                                ->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
+                            $query->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
                                     $query->whereIn('directions.id', $customer_location_direction_ids);
                                 });
                         });
@@ -30,6 +29,29 @@ trait DriverTrait
                         $query->where('compartments.is_booked', 0)
                             ->orWhereNull('compartments.is_booked');
                     });
+    }
+
+    public function scopeWhereDriverCanBookByCustomerLocationDirectionsAndByBooking($query, $customer_location_direction_ids, $booking_id)
+    {
+        return $query->with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
+            ->where(function($query) use ($customer_location_direction_ids, $booking_id) {
+                $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
+                    $query->whereIn('status', ['booked']);
+                })
+                ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids, $booking_id) {
+                    $query->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
+                        $query->whereIn('directions.id', $customer_location_direction_ids);
+                    })
+                    ->orWhere('bookings.id', $booking_id);
+                });
+            })
+            ->whereHas('driver_vehicle.vehicle.compartments', function ($query) use ($booking_id) {
+                $query->where('compartments.is_booked', 0)
+                    ->orWhereNull('compartments.is_booked')
+                    ->orwhereHas('bookings', function ($query) use ($booking_id) {
+                        $query->orWhere('bookings.id', $booking_id);
+                    });
+            });
     }
 
     public static function getLoginAccess($request, $driver)

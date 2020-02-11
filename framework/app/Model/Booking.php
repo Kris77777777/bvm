@@ -14,9 +14,12 @@ class Booking extends Model
     protected $fillable = [
         'customer_location_id', 'customer_id', 'driver_id', 'status', 'expected_at', 'note', 'is_quick_booking'
     ];
-    public function customer(){
+
+    public function customer()
+    {
         return $this->belongsTo(Customer::class);
     }
+
     public function customer_location()
     {
         return $this->belongsTo(CustomerLocation::class);
@@ -44,14 +47,27 @@ class Booking extends Model
 
     public static function listSuggestionDriver($params)
     {
-        $customer_location= CustomerLocation::with('directions')
+        $customer_location = CustomerLocation::with('directions')
                                             ->where('customer_id', $params['customer_id'])
                                             ->find($params['customer_location_id']);
 
-        if(!$customer_location) {
+        if (!$customer_location) {
             return false;
         }
 
         return Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->directions->pluck('id'))->get();
+    }
+
+    public static function listSuggestionDriverByBooking($params)
+    {
+        $customer_location = CustomerLocation::with('directions')
+                                            ->where('customer_id', $params['customer_id'])
+                                            ->find($params['customer_location_id']);
+
+        if (!$customer_location) {
+            return false;
+        }
+
+        return Driver::whereDriverCanBookByCustomerLocationDirectionsAndByBooking($customer_location->directions->pluck('id'), $params['booking_id'])->get();
     }
 }

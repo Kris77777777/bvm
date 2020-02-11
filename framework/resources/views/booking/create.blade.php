@@ -71,7 +71,7 @@
                                 <div class="form-group">
                                     <label>Select Truck</label>
                                     <select class="form-control" id="driver_license_plate" name="driver_id"
-                                            v-model="selected_driver_index" @change="getAvailableCompartment()"
+                                            v-model="selected_driver_index"
                                             required>
                                         <option v-for='(driver,index) in drivers' :value='index'>@{{driver.license_plate }}</option>
                                     </select>
@@ -163,6 +163,7 @@
 @section("script")
     <script>
         const url = '{{url('')}}';
+        const products = <?php echo json_encode($products) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>

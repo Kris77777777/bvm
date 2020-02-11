@@ -4,7 +4,7 @@ new Vue({
         customers: '',
         locations: '',
         drivers:'',
-        products:'',
+        products: products,
         selected_driver_index: null,
         selected_product_index: null,
         selected_compartment_index: null,
@@ -45,7 +45,7 @@ new Vue({
         },
 
         getTruck: function () {
-            axios.get(url + "/booking/truck/list_by_customer_id?customer_location_id="+this.customer_location_id+"&customer_id="+this.customer_id)
+            axios.get(url + "/booking/truck/list_suggestion?customer_location_id="+this.customer_location_id+"&customer_id="+this.customer_id)
                 .then(response=>{
                 if(response.data.success){
                     this.drivers = response.data.data;
@@ -55,15 +55,7 @@ new Vue({
                 }
             })
         },
-        getAvailableCompartment() {
-            axios.get(url+"/product/list")
-                 .then(response=>{
-                if(response.data.success){
-                    this.products=response.data.data;
-                }
-                else{}
-            })
-        },
+
         submit(){
             this.expected_at= $('#expected_at').val();
             axios.post(url+"/booking/create_booking",{
@@ -72,6 +64,14 @@ new Vue({
                 'driver_id':this.driver_id,
                 'expected_at':this.expected_at,
                 'product_and_compartment_ids':this.product_and_compartment_ids,
+            }).then(res => {
+                if(res.data.success) {
+                    window.location.replace(url + '/booking');
+                } else {
+                    alert('Cannot create booking');
+                }
+            }).catch(err => {
+                alert('Cannot create booking');
             })
         },
 
@@ -80,20 +80,55 @@ new Vue({
         },
 
         submitCompartment() {
-           this.product_and_compartment_ids.push({
-               product_id: this.products[this.selected_product_index].id,
-               product_name: this.products[this.selected_product_index].name,
-               compartment_id: this.compartments[this.selected_compartment_index].id,
-               compartment_name: this.compartments[this.selected_compartment_index].name,
-               compartment_amount:this.compartments[this.selected_compartment_index].amount
-           });
+            if(this.selected_compartment_index != null && this.selected_product_index != null) {
+                if(this.product_and_compartment_ids.findIndex(item => item.compartment_id === this.compartments[this.selected_compartment_index].id) === -1) {
+                    //New Compartment
+                    this.product_and_compartment_ids.push({
+                        product_id: this.products[this.selected_product_index].id,
+                        product_name: this.products[this.selected_product_index].name,
+                        compartment_id: this.compartments[this.selected_compartment_index].id,
+                        compartment_name: this.compartments[this.selected_compartment_index].name,
+                        compartment_amount:this.compartments[this.selected_compartment_index].amount
+                    });
+
+                    this.selected_product_index = null;
+                    this.selected_compartment_index = null;
+
+                    $('#myModal').modal('hide');
+                } else {
+                    alert('Compartment already booked.');
+                }
+            } else {
+                alert('Please select product and compartment.');
+            }
         }
     },
 
     watch: {
-        selected_driver_index() {
-            this.driver_id = this.drivers[this.selected_driver_index].driver_id;
-            this.compartments = this.drivers[this.selected_driver_index].available_compartments;
+        selected_driver_index(newValue, oldValue) {
+            if(oldValue != null) {
+                this.compartments = null;
+                this.product_and_compartment_ids = [];
+            }
+
+            if(newValue != null) {
+                this.driver_id = this.drivers[this.selected_driver_index].driver_id;
+                this.compartments = this.drivers[this.selected_driver_index].available_compartments;
+            }
+        },
+
+        customer_location_id(newValue, oldValue) {
+            if(oldValue != null) {
+                this.drivers = null;
+                this.selected_driver_index = null;
+                this.driver_id = null;
+            }
+        },
+
+        customer_id(newValue, oldValue) {
+            if(oldValue != null) {
+                this.customer_location_id = null;
+            }
         }
     }
 });

@@ -182,10 +182,15 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::prefix('booking')->group(function () {
         Route::get('/', 'BookingController@index');
         Route::get('/{id}/edit', 'BookingController@edit');
-        Route::post('/update', 'BookingController@update');
+        Route::post('{id}/update', 'BookingController@update');
         Route::get('/create', 'BookingController@create');
         Route::post('/store', 'BookingController@store');
-        Route::get('/truck/list_by_customer_id', 'BookingController@listSuggestionDriver');
+
+        Route::prefix('truck')->group(function () {
+            Route::get('/list_suggestion', 'BookingController@listSuggestionDriver');
+            Route::get('/list_suggestion_by_booking', 'BookingController@listSuggestionDriverByBooking');
+        });
+
         Route::post('/create_booking', 'BookingController@store');
     });
     Route::prefix('bookings')->group(function () {

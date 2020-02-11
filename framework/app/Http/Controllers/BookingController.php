@@ -1,7 +1,9 @@
 <?php
 namespace App\Http\Controllers;
 use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
+use App\Http\Resources\Driver\DriverListSuggestionByBookingAdminResource;
 use App\Model\Booking;
+use App\Model\Product;
 use DB;
 use App\Model\Compartment;
 use App\Model\BookingCompartment;
@@ -13,10 +15,13 @@ class BookingController extends Controller
         return view('booking.index',compact('bookings'));
     }
     public function create(){
+        $products = Product::all();
 
-        return view('booking.create');
+        return view('booking.create', compact('products'));
     }
-    public function store(){
+
+    public function store()
+    {
         $booking = Booking::create([
             'customer_location_id'=>request()->customer_location_id,
             'customer_id'=>request()->customer_id,
@@ -25,51 +30,63 @@ class BookingController extends Controller
             'status'=> 'booked'
         ]);
 
+        $booking_compartments = [];
         foreach (request()->product_and_compartment_ids as $product_and_compartment_id )
         {
             Compartment::where('id', $product_and_compartment_id['compartment_id'])->update(['is_booked' => 1]);
-            BookingCompartment::create([
-                'booking_id' => $booking->id,
-                'compartment_id' => $product_and_compartment_id['compartment_id'],
+
+            $booking_compartments[$product_and_compartment_id['compartment_id']] = [
                 'product_id' => $product_and_compartment_id['product_id']
-            ]);
+            ];
         }
+
+        $booking->compartments()->sync($booking_compartments);
+
+        return $this->ok();
     }
 
     public function edit($id)
     {
         $booking = Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products')->find($id);
-        return view('booking.edit',compact('booking'));
+        $products = Product::all();
+
+        return view('booking.edit',compact('booking', 'products'));
     }
-    public function update(){
+
+    public function update($id)
+    {
         try {
             DB::BeginTransaction();
 
-             $booking=Booking::find(request()->booking_id);
+             $booking=Booking::with('compartments')->find($id);
 
             if(!$booking) {
-                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+                return $this->fail('Booking not found', 200);
             }
-            $booking->update(request()->only('customer_location_id', 'customer_id', 'driver_id','expected_at'));
+
+            $booking->update(request()->only('customer_location_id', 'driver_id','expected_at'));
+
+            $booking->compartments()->update([
+                'is_booked' => 0
+            ]);
+
+            $booking_compartments = [];
             foreach (request()->product_and_compartment_ids as $product_and_compartment_id )
             {
-                Compartment::updateOrCreate(['id'=>$product_and_compartment_id['compartment_id']],['is_booked'=>1]);
-                BookingCompartment::updateOrCreate([
-                    'booking_id'=>request()->booking_id,
-                    'compartment_id' => $product_and_compartment_id['compartment_id']
-                ],
-                    [
-                        'booking_id' => $booking->id,
-                        'compartment_id' => $product_and_compartment_id['compartment_id'],
-                        'product_id' => $product_and_compartment_id['product_id']
-                    ]);
-            }
-            DB::commit();
-            return redirect('/booking');
+                Compartment::where('id', $product_and_compartment_id['compartment_id'])->update(['is_booked' => 1]);
 
+                $booking_compartments[$product_and_compartment_id['compartment_id']] = [
+                    'product_id' => $product_and_compartment_id['product_id']
+                ];
+            }
+
+            $booking->compartments()->sync($booking_compartments);
+
+            DB::commit();
+            return $this->ok();
         } catch (Exception $e) {
             DB::rollback();
-            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+            return $this->fail( $e->getMessage(), 200);
         }
     }
 
@@ -83,9 +100,29 @@ class BookingController extends Controller
 
             $drivers = Booking::listSuggestionDriver($params);
             if(!$drivers) {
-                return $this->fail('Customer Location Not Found');
+                return $this->fail('Customer Location Not Found', 200);
             }
             return $this->ok(DriverListSuggestionAdminResource::collection($drivers));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function listSuggestionDriverByBooking()
+    {
+        try {
+            $params = [
+                'customer_location_id' => request('customer_location_id'),
+                'customer_id' => request('customer_id'),
+                'booking_id' => request('booking_id')
+            ];
+
+            $drivers = Booking::listSuggestionDriverByBooking($params);
+            if(!$drivers) {
+                return $this->fail('Customer Location Not Found', 200);
+            }
+            return $this->ok(DriverListSuggestionByBookingAdminResource::collection($drivers));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
