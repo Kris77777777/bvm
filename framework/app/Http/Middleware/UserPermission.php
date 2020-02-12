@@ -17,7 +17,7 @@ class UserPermission {
 		if ($m != "S") {
 			if (Auth::user()->user_type == "S" || Auth::user()->user_type == "O") {
 				$modules = unserialize(Auth::user()->getMeta('module'));
-				if (!in_array($m, $modules)) {
+				if (false && !in_array($m, $modules)) {
 					abort(404);
 					// return redirect("/");
 				}

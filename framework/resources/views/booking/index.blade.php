@@ -34,19 +34,32 @@
                                 <td>{{$booking->expected_at}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                                data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            <a class="dropdown-item"
-                                               href="{{ url("booking/".$booking->id."/edit")}}"><span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                            </a>
+                                            @if($booking->is_quick_booking==0)
+                                                <a class="dropdown-item"
+                                                   href="{{ url("booking/".$booking->id."/edit")}}">
+                                                    <span aria-hidden="true"
+                                                          class="fa fa-edit"
+                                                          style="color: #f0ad4e;">
+                                                    </span>
+                                                    @lang('fleet.edit')
+                                                </a>
+                                            @endif
+                                            @if($booking->is_quick_booking==1)
+                                                <a href="{{url('booking/'.$booking->id.'/quickbooking')}}" class="dropdown-item">
+                                                    <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                    Quick Booking
+                                                </a>
+                                            @endif
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
-
                                         </div>
                                     </div>
                                     {!! Form::open(['url' => 'direction/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}

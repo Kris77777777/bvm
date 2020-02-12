@@ -40,7 +40,7 @@ new Vue({
                     this.locations = response.data.data;
                     this.getTruck();
                 } else {
-                    alert('Could not get data');
+                    alert('Could not get location data');
                 }
             });
     },
@@ -55,7 +55,7 @@ new Vue({
                         }
                     }
                     else {
-                        alert('Could not get data');
+                        alert('Could not get driver data');
                     }
                 })
         },

@@ -449,7 +449,7 @@
                                                                     <ul class="nav nav-treeview">
                                                                         <li class="nav-item">
                                                                             <a href="{{ url('booking')}}"
-                                                                               class="nav-link @if(Request::is('booking')) active @endif">
+                                                                               class="nav-link @if(Request::is('booking*')) active @endif">
                                                                                 <i class="fa fa-address-book nav-icon "></i>
                                                                                 <p>
                                                                                     @lang('menu.bookings')</p>
@@ -845,7 +845,7 @@
                 @endif
                 <li class="nav-item has-treeview {{$class}}">
                     <a href="{{url('direction')}}"
-                       class="nav-link @if(Request::is('direction')) active @endif">
+                       class="nav-link @if(Request::is('direction*')) active @endif">
                         <i class="nav-icon fa fa-road"></i>
                         <p>
                             @lang('menu.direction')
