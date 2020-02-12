@@ -25,41 +25,54 @@ trait BookingTrait
         $customer_location= CustomerLocation::with('directions')->find($request->customer_location_id);
 
         if(!$customer_location) {
-            return false;
+            return [
+                'error_message' => 'Customer location not found.'
+            ];
         }
 
         $driver = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->directions->pluck('id'));
 
-        foreach ($request->booking as $data) {
-            $driver->whereHas('driver_vehicle.vehicle.compartments', function ($query) use ($data) {
-                $query->where(function ($query) {
-                    $query->where('compartments.is_booked', 0)
-                    ->orWhereNull('compartments.is_booked');
-                })
-                ->where('compartments.id', $data['compartment_id']);
-            });
+        $booking_compartment_ids = [];
+
+        foreach ($request->booking as $product_id => $compartment_ids) {
+            foreach ($compartment_ids as $compartment_id) {
+                $driver->whereHas('driver_vehicle.vehicle.compartments', function ($query) use ($compartment_id) {
+                    $query->where('compartments.id', $compartment_id);
+                });
+
+                if(in_array($compartment_id, $booking_compartment_ids)) {
+                    return [
+                        'error_message' => 'One compartment can book only one product.'
+                    ];
+                }
+            }
         }
 
         $driver = $driver->find($request->driver_id);
 
         if(!$driver) {
-            return false;
+            return [
+                'error_message' => 'Vehicle has already booked.'
+            ];
         }
 
         $booking = self::create($request->only('driver_id', 'customer_location_id', 'note') + [
-            'status' => 'booked',
-            'customer_id' => auth()->user()->id,
-            'expected_at' => $request->expected_date . ' ' . $request->expected_time
-        ]);
-
-        foreach ($request->booking as $data) {
-            Compartment::where('id', $data['compartment_id'])->update(['is_booked' => 1]);
-
-            BookingCompartment::create([
-                'booking_id' => $booking->id,
-                'compartment_id' => $data['compartment_id'],
-                'product_id' => $data['product_id']
+                'status' => 'booked',
+                'customer_id' => auth()->user()->id,
+                'expected_at' => $request->expected_date . ' ' . $request->expected_time
             ]);
+
+        foreach ($request->booking as $product_id => $compartment_ids) {
+            foreach ($compartment_ids as $compartment_id) {
+                Compartment::where('id', $compartment_id)->update(['is_booked' => 1]);
+                $booking_compartment_ids[] = $compartment_id;
+
+                BookingCompartment::create([
+                    'booking_id' => $booking->id,
+                    'compartment_id' => $compartment_id,
+                    'product_id' => $product_id
+                ]);
+            }
         }
 
         return $booking;

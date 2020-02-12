@@ -11,11 +11,10 @@ class CustomerBookingTruckRequest extends DefaultFormRequest
         return [
             'customer_location_id' => 'required',
             'driver_id' => 'required',
-            'booking.*.compartment_id' => 'required',
-            'booking.*.product_id' => 'required',
-            'booking' => 'required|array',
             'expected_date' => 'required',
-            'expected_time' => 'required'
+            'expected_time' => 'required',
+            'booking' => 'required|array',
+            'booking.*' => 'required|array'
         ];
     }
 }

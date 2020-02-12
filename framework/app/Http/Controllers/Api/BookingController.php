@@ -74,8 +74,8 @@ class BookingController extends ApiController
             DB::BeginTransaction();
             $booking = Booking::customerBookingTruck($request);
 
-            if(!$booking) {
-                return $this->fail('Vehicle has already booked');
+            if(isset($booking['error_message'])) {
+                return $this->fail($booking['error_message']);
             }
 
             DB::commit();

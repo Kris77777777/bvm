@@ -92,28 +92,23 @@
  * @apiParam {integer} driver_id
  * @apiParam {date} expected_date
  * @apiParam {time} expected_time
- * @apiParam {array} booking
  * @apiParam {text} [note]
- * @apiParam {integer} booking[product_id]
- * @apiParam {integer} booking[compartment_id]
+ * @apiParam {array} booking
  *
  * @apiExample {curl} Example usage:
 {
 	"customer_location_id": 1,
 	"driver_id": 1,
-	"expected_date": "2020-01-16",
+	"expected_date": "2020-02-02",
 	"expected_time": "13:00:00",
-	"booking": [
-		{
-			"product_id": 1,
-			"compartment_id": 2
-		},
-		{
-			"product_id": 1,
-			"compartment_id": 1
-		}
-	],
-	"note" : "Testing Booking"
+	"booking": {
+		"1": [
+			2, 3
+		],
+		"2": [
+			1
+		]
+	}
 }
  *
  *
