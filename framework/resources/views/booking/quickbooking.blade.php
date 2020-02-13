@@ -40,7 +40,7 @@
                                 <div class="form-group">
                                     <label>Select Location</label>
                                     <select id="customer_location_id" name="customer_location_id" class="form-control"
-                                            v-model="customer_location_id" @change="getTruck()" required>
+                                            v-model="customer_location_id" @change="getTruck()" required disabled>
                                         <option v-for='location in locations' :value='location.id'>@{{ location.village }}</option>
                                     </select>
                                 </div>
@@ -55,7 +55,7 @@
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                         </div>
                                         <input type="text" id="expected_at" name="expected_at"
-                                               value="{{$booking->expected_at}}" class="form-control">
+                                               value="{{$booking->expected_at}}" class="form-control" disabled>
                                     </div>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <table class="table">
-                                        <thead>
+                                        <thead class="thead-light">
                                         <tr>
                                             <th>Product</th>
                                             <th>Amount</th>
@@ -96,7 +96,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table">
-                                    <thead>
+                                    <thead class="thead-light">
                                     <tr>
                                         <th>Compartment</th>
                                         <th>Product</th>

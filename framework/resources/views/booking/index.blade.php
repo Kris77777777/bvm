@@ -20,6 +20,7 @@
                             <th>Customer Name</th>
                             <th>Booking Date & Time</th>
                             <th>Expected Delivery Date & Time</th>
+                            <th>Status</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -32,6 +33,11 @@
                                 <th>{{$booking->customer->name}}</th>
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
+                                @if($booking->is_quick_booking==1)
+                                    <th>Quick Booking</th>
+                                @else
+                                    <th>Booking By Truck</th>
+                                @endif
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"

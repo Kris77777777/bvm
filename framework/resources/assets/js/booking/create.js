@@ -39,7 +39,7 @@ new Vue({
                     if (response.data.success) {
                         this.locations = response.data.data;
                     } else {
-                        alert('Could not get data');
+                        alert('Could not get location data');
                     }
                 });
         },
@@ -51,7 +51,7 @@ new Vue({
                     this.drivers = response.data.data;
                 }
                 else {
-                    alert('Could not get data');
+                    alert('Could not get driver data');
                 }
             })
         },

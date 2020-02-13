@@ -75,7 +75,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table">
-                                    <thead>
+                                    <thead class="thead-light">
                                     <tr>
                                         <th>Compartment</th>
                                         <th>Product</th>
