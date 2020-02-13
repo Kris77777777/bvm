@@ -6,7 +6,7 @@ use App\Model\Booking;
 use App\Model\Product;
 use DB;
 use App\Model\Compartment;
-use App\Model\BookingCompartment;
+use League\Flysystem\Exception;
 
 class BookingController extends Controller
 {
@@ -126,6 +126,23 @@ class BookingController extends Controller
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
+        }
+    }
+    public function quickBooking($id){
+        $booking = Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products')->find($id);
+        $products = Product::all();
+        return view('booking.quickbooking',compact('booking', 'products'));
+    }
+    public function listQuickBooking(){
+        try {
+             $quick_booking=Booking::with('quick_booking_products')->where( 'id',request('booking_id'))->get();
+             if (!$quick_booking) {
+                return $this->fail('Quick Booking Not Found', 200);
+            }
+            return $this->ok($quick_booking);
+        }catch (Exception $exception){
+            report($exception);
+            return $this->fail($exception->getMessage(),500);
         }
     }
 }

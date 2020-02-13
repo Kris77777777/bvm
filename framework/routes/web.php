@@ -185,7 +185,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('{id}/update', 'BookingController@update');
         Route::get('/create', 'BookingController@create');
         Route::post('/store', 'BookingController@store');
-
+        Route::get('/{id}/quickbooking','BookingController@quickBooking');
+        Route::get('/list_quick_booking_info','BookingController@listQuickBooking');
         Route::prefix('truck')->group(function () {
             Route::get('/list_suggestion', 'BookingController@listSuggestionDriver');
             Route::get('/list_suggestion_by_booking', 'BookingController@listSuggestionDriverByBooking');
