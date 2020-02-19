@@ -16,7 +16,6 @@ new Vue({
             customer_location_id: booking.customer_location_id,
             expected_at: booking.exected_at,
             description: booking.description,
-            pickup: '',
             compartment_id: '',
             product_id: '',
             product_and_compartment_ids: [],
@@ -110,6 +109,8 @@ new Vue({
     },
     watch: {
         selected_driver_index(newValue, oldValue) {
+            console.log(newValue);
+            console.log(oldValue);
             if(oldValue != null) {
                 this.compartments = null;
                 this.product_and_compartment_ids = [];
