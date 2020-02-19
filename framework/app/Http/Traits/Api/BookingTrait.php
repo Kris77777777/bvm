@@ -124,7 +124,7 @@ trait BookingTrait
                 break;
         }
 
-        $data = self::with('compartments', 'products')
+        $data = self::with('compartments', 'products', 'quick_booking_products')
                     ->ownerCustomer()
                     ->whereIn('status', $status)
                     ->when(filled($params['search']), function ($query) use ($params) {

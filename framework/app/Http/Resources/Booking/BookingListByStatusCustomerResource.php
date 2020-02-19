@@ -15,19 +15,34 @@ class BookingListByStatusCustomerResource extends JsonResource
      */
     public function toArray($request)
     {
+        if($this->products->count()) {
+             $products = $this->products->groupBy('id')->map(function ($product) {
+                 $product = $product[0];
+                 return [
+                     'id' => $product->id,
+                     'name' => $product->name,
+                     'image' => url('uploads/'. $this->image)
+                 ];
+             });
+             $amount = $this->compartments->sum('amount');
+        } else {
+            $amount = 0;
+            $products = $this->quick_booking_products->map(function ($product) use (&$amount){
+                $amount += $product->pivot->amount;
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'image' => url('uploads/'. $this->image)
+                ];
+            });
+        }
+
         return $this->only('id', 'expected_at') + [
                 'status' => $this->status == 'booked' ? 'pending' : $this->status,
                 'booked_at' => DateLib::getMobileDateTimeString($this->created_at),
                 'order_code' => '# ' . sprintf("%06d", $this->id),
-                'amount' => $this->compartments->sum('amount'),
-                'products' => $this->products->groupBy('id')->map(function ($product) {
-                    $product = $product[0];
-                    return [
-                        'id' => $product->id,
-                        'name' => $product->name,
-                        'image' => url('uploads/'. $this->image)
-                    ];
-                })
+                'amount' => $amount,
+                'products' => $products ?? []
             ];
     }
 }
