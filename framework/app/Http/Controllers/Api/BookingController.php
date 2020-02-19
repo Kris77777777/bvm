@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\Api\Booking\CustomerBookingQuickRequest;
 use App\Http\Requests\Api\Booking\CustomerBookingTruckRequest;
+use App\Http\Resources\Booking\BookingListByStatusCustomerResource;
 use App\Http\Resources\Booking\BookingListCustomerResource;
 use App\Http\Resources\Booking\BookingShowCustomerResource;
 use App\Model\Booking;
@@ -16,8 +17,22 @@ class BookingController extends ApiController
     {
         try {
             $this->getParams();
+            $this->params['status'] = request('status');
 
             return $this->ok(BookingListCustomerResource::collection(Booking::listCustomer($this->params)));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function listByStatusCustomer()
+    {
+        try {
+            $this->getParams();
+            $this->params['status'] = request('status');
+
+            return $this->ok(BookingListByStatusCustomerResource::collection(Booking::listByStatusCustomer($this->params)));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

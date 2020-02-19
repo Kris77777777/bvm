@@ -1,7 +1,10 @@
 <?php
 
 return [
-
+    'mobile' => [
+        'format_date_time' => 'Y-m-d H:i:s',
+        'format_date' => 'Y-m-d'
+    ],
 	'name' => str_replace("_", " ", env('APP_NAME', 'Fleet Manager')),
 	'env' => "local",
 	'debug' => true,

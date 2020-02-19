@@ -107,6 +107,35 @@ trait BookingTrait
         return ListingHelper::getListBySortLimit($data, $params);
     }
 
+    public static function listByStatusCustomer($params)
+    {
+        switch ($params['status']) {
+            case 'delivery':
+                $status = ['coming_up', 'arrived'];
+                break;
+            case 'pending':
+                $status = ['booked', 'confirm'];
+                break;
+            case 'completed':
+                $status = ['completed'];
+                break;
+            default:
+                $status = [null];
+                break;
+        }
+
+        $data = self::with('compartments', 'products')
+                    ->ownerCustomer()
+                    ->whereIn('status', $status)
+                    ->when(filled($params['search']), function ($query) use ($params) {
+                        $query->where(function ($query) use ($params) {
+                            $query->where('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
+                        });
+                    });
+
+        return ListingHelper::getListBySortLimit($data, $params);
+    }
+
     public static function listDriver($params)
     {
         $data = self::ownerDriver()

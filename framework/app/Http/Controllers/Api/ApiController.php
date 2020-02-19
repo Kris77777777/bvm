@@ -13,12 +13,12 @@ class ApiController extends Controller
      */
     protected $params = [];
 
-    public function getParams()
+    public function getParams($order = 'created_at', $sort = 'desc')
     {
         $this->params['offset'] = request()->get('offset', 0) ?? 0;
         $this->params['limit'] = request()->get('limit', 10) ?? 10;
         $this->params['search'] = request()->get('search');
-        $this->params['order'] = request()->get('order', 'created_at') ?? 'created_at';
-        $this->params['sort'] = request()->get('sort', 'desc') ?? 'desc';
+        $this->params['order'] = request()->get('order', $order) ?? $order;
+        $this->params['sort'] = request()->get('sort', $sort) ?? $sort;
     }
 }

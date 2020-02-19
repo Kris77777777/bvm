@@ -15,7 +15,7 @@
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
-{
+ {
     "success": true,
     "data": [
         {
@@ -38,7 +38,54 @@
         }
     ]
 }
- *//**
+ */
+
+/**
+ * @api {get} /api/customer/booking/list_by_status List Booking By status
+ * @apiVersion 1.0.0
+ * @apiName ListBookingByStatus
+ * @apiGroup Booking
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {string} status        Status = 'pending'|'delivery'|'completed'
+ * @apiParam {string} [search]      Search
+ * @apiParam {integer} [offset]      Offset
+ * @apiParam {integer} [limit]       Limit
+ * @apiParam {string} [sort]         Sort. eg. order=updated_at
+ * @apiParam {string} [order]        Order. eg. sort=asc|desc
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+ {
+    "success": true,
+    "data": [
+        {
+            "id": 41,
+            "expected_at": "2020-02-02 13:00:00",
+            "status": "pending",
+            "booked_at": "2020-02-19 02:39:43",
+            "order_code": "# 000041",
+            "amount": 15000,
+            "products": {
+                "1": {
+                    "id": 1,
+                    "name": "Risa Quinn",
+                    "image": "http://localhost/uploads"
+                },
+                "2": {
+                    "id": 2,
+                    "name": "Risa Quinn 1",
+                    "image": "http://localhost/uploads"
+                }
+            }
+        }
+    ]
+}
+ */
+
+/**
  * @api {get} /api/customer/booking/show/{id} Show Booking
  * @apiVersion 1.0.0
  * @apiName ShowBooking
