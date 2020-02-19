@@ -21,7 +21,7 @@ class BookingListByStatusCustomerResource extends JsonResource
                  return [
                      'id' => $product->id,
                      'name' => $product->name,
-                     'image' => url('uploads/'. $this->image)
+                     'image' => $product->image ? url('uploads/'. $product->image) : null
                  ];
              });
              $amount = $this->compartments->sum('amount');
@@ -32,7 +32,7 @@ class BookingListByStatusCustomerResource extends JsonResource
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
-                    'image' => url('uploads/'. $this->image)
+                    'image' => $product->image ? url('uploads/'. $product->image) : null
                 ];
             });
         }
