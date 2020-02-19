@@ -47,4 +47,5 @@ return [
     'addProduct'=>'Add Product',
     'direction'=>'Direction',
     'products'=>'Products',
+    'daily_transaction'=>'Daily Transaction',
 ];

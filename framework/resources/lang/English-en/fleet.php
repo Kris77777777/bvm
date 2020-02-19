@@ -593,4 +593,7 @@ return [
     'customer_location'=>'Customer Location Address',
     'address'=>'Address',
     'vehicle_compartment'=>'Vehicle Compartment',
+    'booked_trucks'=>'Booked trucks',
+    'prepare_delivery'=>'Prepare Delivery',
+    'booking_detail'=>'Booking Detail',
 ];
