@@ -15,7 +15,6 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
-                            <th>No</th>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
                             <th>Booking Date & Time</th>
@@ -25,19 +24,13 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {{$i=1}}
                         @foreach($bookings as $booking)
                             <tr>
-                                <th>{{$i++}}</th>
-                                <th>{{$booking->id}}</th>
-                                <th>{{$booking->customer->name}}</th>
+                                <td>{{$booking->id}}</td>
+                                <td>{{$booking->customer->name}}</td>
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
-                                @if($booking->is_quick_booking==1)
-                                    <th>Quick Booking</th>
-                                @else
-                                    <th>Booking By Truck</th>
-                                @endif
+                                <td>{{$booking->status}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"
@@ -48,7 +41,13 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             @if($booking->is_quick_booking==0)
                                                 <a class="dropdown-item"
-                                                   href="{{ url("booking/".$booking->id."/edit")}}">
+                                                   href="{{ url("booking/".$booking->id."/edit")}}" @if($booking->check_status=='Confirmed')
+                                                   style="
+                                                   color: currentColor;
+                                                   cursor: not-allowed;
+                                                   opacity: 0.5;
+                                                   text-decoration: none;"
+                                                        @endif>
                                                     <span aria-hidden="true"
                                                           class="fa fa-edit"
                                                           style="color: #f0ad4e;">
@@ -57,18 +56,27 @@
                                                 </a>
                                             @endif
                                             @if($booking->is_quick_booking==1)
-                                                <a href="{{url('booking/'.$booking->id.'/quickbooking')}}" class="dropdown-item">
+                                                <a href="{{url('booking/'.$booking->id.'/quickbooking')}}" class="dropdown-item" @if($booking->check_status=='Confirmed')
+                                                   style="
+                                                   color: currentColor;
+                                                   cursor: not-allowed;
+                                                   opacity: 0.5;
+                                                   text-decoration: none;"
+                                                        @endif>
                                                     <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                    Quick Booking
+                                                    @lang('fleet.edit')
                                                 </a>
                                             @endif
+                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#detailBooking">
+                                                <sapn class="fa fa-info" aria-hidden="true" style="color:DodgerBlue"></sapn> Detail
+                                            </a>
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
-                                               data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                            style="color: #dd4b39"></span> @lang('fleet.delete')
+                                               data-target="#myModal">
+                                                <span class="fa fa-trash" aria-hidden="true" style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
                                         </div>
                                     </div>
-                                    {!! Form::open(['url' => 'direction/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}
+                                    {!! Form::open(['url' => 'booking/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}
 
                                     {!! Form::hidden("id",$booking->id) !!}
 
@@ -99,7 +107,97 @@
                 <div class="modal-footer">
                     <button id="del_btn" class="btn btn-danger" type="button"
                             data-submit="">@lang('fleet.delete')</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                    <button type="button" class="btn btn-success" data-dismiss="modal">@lang('fleet.close')</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <!-- Modal detail-->
+    <div class="modal fade" role="dialog" id="detailBooking">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">@lang('fleet.booking_detail')</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
+                                <input type="text" class="form-control" id="customer_name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" class="form-control" id="location">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
+                                <div class='input-group mb-3 date'>
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                    </div>
+                                    <input type="text" id="expected_at" name="expected_at" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Truck</label>
+                                <input type="text" class="form-control" id="truck">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Booking Status</label>
+                                <input type="text" class="form-control" id="status">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="tbl_product">
+                        <div class="col-md-12">
+                            <table class="table">
+                                <thead class="thead-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tbody1">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table">
+                                <thead class="thead-light">
+                                <tr>
+                                    <th>Compartment</th>
+                                    <th>Product</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tbody">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-dismiss="modal">@lang('fleet.close')</button>
                 </div>
             </div>
         </div>
@@ -117,5 +215,57 @@
             var id = e.relatedTarget.dataset.id;
             $("#del_btn").attr("data-submit", id);
         });
+
     </script>
+    <script type="text/javascript">
+        const url = '{{url('')}}';
+        $('#detailBooking').on('show.bs.modal', function (e) {
+            var bookingId= e.relatedTarget.dataset.id;
+            $.ajax({
+                url:url+'/booking/' + bookingId+'/detail',
+                method: "GET",
+                dataType:"JSON",
+                success:function(data)
+                {
+                    $("#tbody1").empty();
+                    $("#tbody").empty();
+                    $('#customer_name').empty();
+                    $('#location').empty();
+                    $('#expected_at').empty();
+                    $('#truck').val('');
+                    $('#status').empty();
+                    $('#customer_name').val(data.data.customer.name);
+                    $('#location').val(data.data.customer_location.village);
+                    $('#expected_at').val(data.data.expected_at);
+                    $('#status').val(data.data.status);
+                    var obj=data.data.compartments;
+                    var pro=data.data.products;
+                    if(data.data.driver !=null){
+                        $('#truck').val(data.data.driver.name);
+                    }
+                    for(var i=0;i<obj.length;i++)
+                    {
+                        var tr="<tr>";
+                        var td1="<td>"+obj[i]["name"]+"</td>";
+                        var td2="<td>"+pro[i]["name"]+"</td></tr>";
+                        $("#tbody").append(tr+td1+td2);
+
+                    }
+                    if(data.data.is_quick_booking==0){
+                        $('#tbl_product').hide();
+                    }
+                    else{
+                        var quick_booking_product=data.data.quick_booking_products;
+                        for(var i=0;i<quick_booking_product.length;i++){
+                            var tr1="<tr>";
+                            var td3="<td>"+quick_booking_product[i]["name"]+"</td>";
+                            var td4="<td>"+quick_booking_product[i].pivot["amount"]+"</td></tr>"
+                            $("#tbody1").append(tr1+td3+td4);
+                            $('#tbl_product').show();
+                        }
+                    }
+                }
+            })
+        });
+        </script>
 @endsection

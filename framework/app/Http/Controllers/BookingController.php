@@ -27,7 +27,8 @@ class BookingController extends Controller
             'customer_id'=>request()->customer_id,
             'driver_id'=>request()->driver_id,
             'expected_at'=>request()->expected_at,
-            'status'=> 'booked'
+            'status'=> 'booked',
+            'check_status'=>'pending'
         ]);
 
         $booking_compartments = [];
@@ -49,7 +50,6 @@ class BookingController extends Controller
     {
         $booking = Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products')->find($id);
         $products = Product::all();
-
         return view('booking.edit',compact('booking', 'products'));
     }
 
@@ -63,9 +63,7 @@ class BookingController extends Controller
             if(!$booking) {
                 return $this->fail('Booking not found', 200);
             }
-
-            $booking->update(request()->only('customer_location_id', 'driver_id','expected_at'));
-
+            $booking->update(request()->only('customer_location_id', 'driver_id','expected_at','check_status'));
             $booking->compartments()->update([
                 'is_booked' => 0
             ]);
@@ -89,7 +87,39 @@ class BookingController extends Controller
             return $this->fail( $e->getMessage(), 200);
         }
     }
+    public function detail($id){
+        try{
+            $booking = Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products','quick_booking_products')->find($id);
+            if(!$booking) {
+                return $this->fail('Booking not found', 200);
+            }
+            return $this->ok($booking);
+        }catch (Exception $exception){
+            report($exception);
+            return $this->fail($exception->getMessage(), 500);
+        }
+    }
+    public function destroy($id)
+    {
+        try {
+            $booking=Booking::with('compartments')->find($id);
+            $booking->compartments()->update(['is_booked' => 0]);
+//            $booking->compartments()->sync([]);
+            $booking->delete();
+            return redirect('booking');
 
+        } catch (Exception $exception){
+            report($exception);
+        }
+    }
+    public function listBookedTruck(){
+        try{
+            $bookings=Booking::with('driver.driver_vehicle.vehicle')->get();
+            return view('daily_transaction.booked_truck',compact('bookings'));
+        }catch (Exception $exception){
+
+        }
+    }
     public function listSuggestionDriver()
     {
         try {

@@ -19,6 +19,7 @@ new Vue({
             compartment_id: '',
             product_id: '',
             product_and_compartment_ids: [],
+            check_status:booking.check_status,
     },
     mounted() {
         this.product_and_compartment_ids = booking.compartments.map(item => {
@@ -68,9 +69,10 @@ new Vue({
                 'driver_id':this.driver_id,
                 'expected_at':this.expected_at,
                 'product_and_compartment_ids':this.product_and_compartment_ids,
+                'check_status':this.check_status,
             }).then(res => {
                 if(res.data.success) {
-                    window.location.replace(url + '/booking');
+                     window.location.replace(url + '/booking');
                 } else {
                     alert('Cannot update booking');
                 }

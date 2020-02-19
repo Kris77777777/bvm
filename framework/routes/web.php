@@ -185,14 +185,19 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('{id}/update', 'BookingController@update');
         Route::get('/create', 'BookingController@create');
         Route::post('/store', 'BookingController@store');
+        Route::delete('/{id}','BookingController@destroy');
         Route::get('/{id}/quickbooking','BookingController@quickBooking');
         Route::get('/list_quick_booking_info','BookingController@listQuickBooking');
+        Route::get('/{id}/detail','BookingController@detail');
         Route::prefix('truck')->group(function () {
             Route::get('/list_suggestion', 'BookingController@listSuggestionDriver');
             Route::get('/list_suggestion_by_booking', 'BookingController@listSuggestionDriverByBooking');
         });
 
         Route::post('/create_booking', 'BookingController@store');
+    });
+    Route::prefix('daily_transaction')->group(function (){
+        Route::get('/booked_truck','BookingController@listBookedTruck');
     });
     Route::prefix('bookings')->group(function () {
         Route::get('/receipt/{id}', 'BookingsController@receipt')->middleware('userpermission:3');
