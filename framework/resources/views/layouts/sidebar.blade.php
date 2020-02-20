@@ -283,7 +283,7 @@
                                 @endif
                                 <li class="nav-item">
                                     <a href="{{ route('customers.index')}}"
-                                       class="nav-link @if((Request::is('customers'))||(Request::is('customers/create'))) active @endif">
+                                       class="nav-link @if(Request::is('customers*')) active @endif">
                                         <i class="fa fa-address-card nav-icon"></i>
                                         <p>@lang('fleet.customers')</p>
                                     </a>

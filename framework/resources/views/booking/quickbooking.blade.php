@@ -76,9 +76,10 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Booking Status</label>
-                                        <select class="form-control" v-model="check_status">
+                                        <select class="form-control" v-model="status">
                                             <option>pending</option>
                                             <option>Confirmed</option>
+                                            <option>booked</option>
                                         </select>
                                     </div>
                                 </div>
