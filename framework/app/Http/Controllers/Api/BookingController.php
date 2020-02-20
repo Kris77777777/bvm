@@ -19,24 +19,24 @@ class BookingController extends ApiController
             $this->getParams();
             $this->params['status'] = request('status');
 
-            return $this->ok(BookingListCustomerResource::collection(Booking::listCustomer($this->params)));
+            return $this->ok(BookingListByStatusCustomerResource::collection(Booking::listCustomer($this->params)));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
     }
 
-    public function listByStatusCustomer()
+    public function listHistoryCustomer()
     {
-//        try {
+        try {
             $this->getParams();
             $this->params['status'] = request('status');
 
-            return $this->ok(BookingListByStatusCustomerResource::collection(Booking::listByStatusCustomer($this->params)));
-//        } catch (Exception $e) {
-//            report($e);
-//            return $this->fail($e->getMessage(), 500);
-//        }
+            return $this->ok(BookingListCustomerResource::collection(Booking::listHistoryCustomer($this->params)));
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
     }
 
     public function listDriver()

@@ -7,48 +7,6 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
- * @apiParam {string} [search]      Search
- * @apiParam {integer} [offset]      Offset
- * @apiParam {integer} [limit]       Limit
- * @apiParam {string} [sort]         Sort. eg. order=updated_at
- * @apiParam {string} [order]        Order. eg. sort=asc|desc
- *
- * @apiSuccessExample  Response (example):
- HTTP/1.1 200 Success Request
- {
-    "success": true,
-    "data": [
-        {
-            "id": 8,
-            "expected_at": "2020-01-16 13:00:00",
-            "status": "booked",
-            "order_code": "# 000008"
-        },
-        {
-            "id": 7,
-            "expected_at": "2020-01-16 13:00:00",
-            "status": "booked",
-            "order_code": "# 000007"
-        },
-        {
-            "id": 6,
-            "expected_at": "2020-01-16 13:00:00",
-            "status": "booked",
-            "order_code": "# 000006"
-        }
-    ]
-}
- */
-
-/**
- * @api {get} /api/customer/booking/list_by_status List Booking By status
- * @apiVersion 1.0.0
- * @apiName ListBookingByStatus
- * @apiGroup Booking
- *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
- *
  * @apiParam {string} status        Status = 'pending'|'delivery'|'completed'
  * @apiParam {string} [search]      Search
  * @apiParam {integer} [offset]      Offset
@@ -58,7 +16,7 @@
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
- {
+{
     "success": true,
     "data": [
         {
@@ -80,6 +38,48 @@
                     "image": "http://localhost/uploads"
                 }
             }
+        }
+    ]
+}
+ */
+
+/**
+ * @api {get} /api/customer/booking/list_history List History Booking
+ * @apiVersion 1.0.0
+ * @apiName ListHistoryBooking
+ * @apiGroup Booking
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {string} [search]      Search
+ * @apiParam {integer} [offset]      Offset
+ * @apiParam {integer} [limit]       Limit
+ * @apiParam {string} [sort]         Sort. eg. order=updated_at
+ * @apiParam {string} [order]        Order. eg. sort=asc|desc
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": [
+        {
+            "id": 8,
+            "expected_at": "2020-01-16 13:00:00",
+            "status": "booked",
+            "order_code": "# 000008"
+        },
+        {
+            "id": 7,
+            "expected_at": "2020-01-16 13:00:00",
+            "status": "booked",
+            "order_code": "# 000007"
+        },
+        {
+            "id": 6,
+            "expected_at": "2020-01-16 13:00:00",
+            "status": "booked",
+            "order_code": "# 000006"
         }
     ]
 }

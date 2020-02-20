@@ -96,19 +96,6 @@ trait BookingTrait
 
     public static function listCustomer($params)
     {
-        $data = self::ownerCustomer()
-            ->when(filled($params['search']), function ($query) use ($params) {
-                $query->where(function ($query) use ($params) {
-                    $query->where('status', 'LIKE', '%' . $params['search'] . '%')
-                        ->orWhere('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
-                });
-            });
-
-        return ListingHelper::getListBySortLimit($data, $params);
-    }
-
-    public static function listByStatusCustomer($params)
-    {
         switch ($params['status']) {
             case 'delivery':
                 $status = ['coming_up', 'arrived'];
@@ -125,11 +112,24 @@ trait BookingTrait
         }
 
         $data = self::with('compartments', 'products', 'quick_booking_products')
-                    ->ownerCustomer()
-                    ->whereIn('status', $status)
+            ->ownerCustomer()
+            ->whereIn('status', $status)
+            ->when(filled($params['search']), function ($query) use ($params) {
+                $query->where(function ($query) use ($params) {
+                    $query->where('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
+                });
+            });
+
+        return ListingHelper::getListBySortLimit($data, $params);
+    }
+
+    public static function listHistoryCustomer($params)
+    {
+        $data = self::ownerCustomer()
                     ->when(filled($params['search']), function ($query) use ($params) {
                         $query->where(function ($query) use ($params) {
-                            $query->where('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
+                            $query->where('status', 'LIKE', '%' . $params['search'] . '%')
+                                ->orWhere('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
                         });
                     });
 
