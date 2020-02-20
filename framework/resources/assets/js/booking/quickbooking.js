@@ -21,7 +21,7 @@ new Vue({
         product_id: '',
         product_and_compartment_ids: [],
         quick_booking_info:'',
-        check_status:booking.check_status,
+        status:booking.status,
     },
     mounted() {
         this.product_and_compartment_ids = booking.compartments.map(item => {
@@ -79,7 +79,7 @@ new Vue({
                 'driver_id':this.driver_id,
                 'expected_at':this.expected_at,
                 'product_and_compartment_ids':this.product_and_compartment_ids,
-                'check_status':this.check_status,
+                'status':this.status,
             }).then(res => {
                 if(res.data.success) {
                     window.location.replace(url + '/booking');

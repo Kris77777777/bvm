@@ -229,19 +229,27 @@
                 {
                     $("#tbody1").empty();
                     $("#tbody").empty();
-                    $('#customer_name').empty();
-                    $('#location').empty();
-                    $('#expected_at').empty();
+                    $('#customer_name').val('');
+                    $('#location').val('');
+                    $('#expected_at').val('');
                     $('#truck').val('');
-                    $('#status').empty();
-                    $('#customer_name').val(data.data.customer.name);
-                    $('#location').val(data.data.customer_location.village);
-                    $('#expected_at').val(data.data.expected_at);
-                    $('#status').val(data.data.status);
+                    $('#status').val('');
                     var obj=data.data.compartments;
                     var pro=data.data.products;
-                    if(data.data.driver !=null){
+                    if(data.data.driver != null){
                         $('#truck').val(data.data.driver.name);
+                    }
+                    if(data.data.customer.name != null){
+                        $('#customer_name').val(data.data.customer.name);
+                    }
+                    if(data.data.customer_location != null){
+                        $('#location').val(data.data.customer_location.village);
+                    }
+                    if(data.data.expected_at != null){
+                        $('#expected_at').val(data.data.expected_at);
+                    }
+                    if(data.data.status != null){
+                        $('#status').val(data.data.status);
                     }
                     for(var i=0;i<obj.length;i++)
                     {

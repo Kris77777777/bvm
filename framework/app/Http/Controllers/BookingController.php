@@ -63,7 +63,7 @@ class BookingController extends Controller
             if(!$booking) {
                 return $this->fail('Booking not found', 200);
             }
-            $booking->update(request()->only('customer_location_id', 'driver_id','expected_at','check_status'));
+            $booking->update(request()->only('customer_location_id', 'driver_id','expected_at','status'));
             $booking->compartments()->update([
                 'is_booked' => 0
             ]);

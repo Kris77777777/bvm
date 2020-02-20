@@ -101,10 +101,10 @@
                                             <a href="{{url('/customers/location/'.$location->id.'/edit')}}"​>
                                                 <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
-                                            <a data-id="{{$location->id}}" data-toggle="modal" data-target="#myModal{{$location->id}}" >
+                                            <a data-id="{{$location->id}}" data-toggle="modal" data-target="#myModal" >
                                                 <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                             </a>
-                                            <div id="myModal{{$location->id}}" class="modal fade" role="dialog">
+                                            <div id="myModal" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
                                                     <!-- Modal content-->
                                                     <div class="modal-content">
@@ -117,7 +117,7 @@
                                                         </div>
                                                         <div class="modal-footer">
                                                             <button id="delete-btn" class="btn btn-danger" type="button"
-                                                                    data-id="{{$location->id}}" data-recordid ={{$location->id}} >@lang('fleet.delete')</button>
+                                                                    data-id="{{$location->id}}" data-recordid ="{{$location->id}}" >@lang('fleet.delete')</button>
                                                             <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                                         </div>
                                                     </div>
@@ -149,7 +149,7 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         });
-        $('.delete-btn').on('click', function(){
+        $("#delete-btn").on('click', function(){
             var recordID = $(this).data('recordid');
             var token = $(this).data('token');
             $.ajax({
