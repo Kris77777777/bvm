@@ -186,6 +186,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/create', 'BookingController@create');
         Route::post('/store', 'BookingController@store');
         Route::delete('/{id}','BookingController@destroy');
+        Route::post('/{id}/confirm','BookingController@confirmBooking');
         Route::get('/{id}/quickbooking','BookingController@quickBooking');
         Route::get('/list_quick_booking_info','BookingController@listQuickBooking');
         Route::get('/{id}/detail','BookingController@detail');

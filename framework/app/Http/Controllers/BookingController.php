@@ -138,6 +138,13 @@ class BookingController extends Controller
             return $this->fail($e->getMessage(), 500);
         }
     }
+    public function confirmBooking($id){
+        try{
+            Booking::find($id)->update(['status'=>'confirmed']);
+        }catch (Exception $exception){
+            report($exception);
+        }
+    }
 
     public function listSuggestionDriverByBooking()
     {
