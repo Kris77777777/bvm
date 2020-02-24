@@ -68,10 +68,13 @@
                                                 </a>
                                             @endif
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#detailBooking">
-                                                <sapn class="fa fa-info" aria-hidden="true" style="color:DodgerBlue"></sapn> Detail
+                                                <i class="fa fa-info" aria-hidden="true" style="color:MediumSeaGreen"></i> Detail
                                             </a>
+                                                <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal"  >
+                                                    <i class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></i>Confirm Booking
+                                                </a>
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
-                                               data-target="#myModal">
+                                               data-target="#deleteModal">
                                                 <span class="fa fa-trash" aria-hidden="true" style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
                                         </div>
@@ -83,6 +86,27 @@
                                     {!! Form::close() !!}
                                 </td>
                             </tr>
+{{--                            confirm Booking Model--}}
+                            <div id="myModal" class="modal fade" role="dialog">
+                                <div class="modal-dialog">
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Confirm Booking</h4>
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <div class="modal-body" >
+                                            <p>Confirm Booking</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button id="confirm_booking" class="btn btn-danger" type="button"
+                                                    data-id="{{$booking->id}}" data-recordid ="{{$booking->id}}" > Confirm Booking
+                                            </button>
+                                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         @endforeach
 
                         </tbody>
@@ -93,7 +117,7 @@
     </div>
 
     <!-- Modal -->
-    <div id="myModal" class="modal fade" role="dialog">
+    <div id="deleteModal" class="modal fade" role="dialog">
         <div class="modal-dialog">
             <!-- Modal content-->
             <div class="modal-content">
@@ -211,7 +235,7 @@
             var id = $(this).data("submit");
             $("#form_" + id).submit();
         });
-        $('#myModal').on('show.bs.modal', function (e) {
+        $('#deleteModal').on('show.bs.modal', function (e) {
             var id = e.relatedTarget.dataset.id;
             $("#del_btn").attr("data-submit", id);
         });
@@ -237,7 +261,7 @@
                     var obj=data.data.compartments;
                     var pro=data.data.products;
                     if(data.data.driver != null){
-                        $('#truck').val(data.data.driver.name);
+                        $('#truck').val(data.data.driver.driver_vehicle.vehicle.license_plate);
                     }
                     if(data.data.customer.name != null){
                         $('#customer_name').val(data.data.customer.name);
@@ -276,4 +300,27 @@
             })
         });
         </script>
+{{--    confirm booking--}}
+<script>
+    $('#confirm_booking').on('click', function(){
+        var bookingID = $(this).data('recordid');
+        console.log(bookingID);
+        alert(bookingID);
+        var token = $(this).data('token');
+        $.ajax({
+            headers:{
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: '{{url("")}}'+'/booking/'+ bookingID + '/confirm',
+            type: 'POST',
+            data: {id : bookingID},
+            dataType: 'json',
+        });
+        $("#myModal").hide();
+        setInterval('refreshPage()', 5000);
+    });
+    function refreshPage() {
+        location.reload();
+    }
+</script>
 @endsection
