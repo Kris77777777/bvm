@@ -51,6 +51,12 @@ Route::namespace ('Api')->group(function () {
             Route::post('login', 'CustomerAuthController@login');
             Route::post('logout', 'CustomerAuthController@logout');
 
+            Route::group(['prefix' => 'forget'], function () {
+                Route::post('/', 'CustomerAuthController@generateForgetCode');
+                Route::post('/verify', 'CustomerAuthController@verifyForgetCode');
+                Route::post('/reset', 'CustomerAuthController@resetPassword');
+            });
+
             Route::group(['prefix' => 'profile', 'middleware' => 'customer.auth'], function () {
                 Route::get('/', 'CustomerController@getProfile');
                 Route::post('/', 'CustomerController@updateProfile')->middleware('customer.auth');

@@ -40,10 +40,10 @@ class MailLib
                     $message->to($reciever['email'], $reciever['name'])->subject($title);
 				});
 
-                self::LogMail($title, null, $user['email'], $sender, (empty($result)) ? 'sent' : 'fail');
+//                self::LogMail($title, null, $user['email'], $sender, (empty($result)) ? 'sent' : 'fail');
             } catch (Exception $ex){
-                Log::info('send mail: ',['error'  => $ex->getMessage()]);
-                self::LogMail($title, $ex->getMessage(), $user['email'], $sender, 'fail');
+			    report($ex);
+//                self::LogMail($title, $ex->getMessage(), $user['email'], $sender, 'fail');
             }
 		}
 

@@ -59,10 +59,14 @@ trait CustomerTrait
     {
         $customer = auth()->user();
 
-        $customer->update($request->only('name', 'email', 'phone_number'));
+        $customer->update($request->only('name', 'email'));
 
         if(isset($request->passowrd)) {
             $customer->update(['password' => bcrypt($request->passowrd)]);
+        }
+
+        if($request->phone_number == null || $request->phone_number) {
+            $customer->mobno = $request->phone_number;
         }
 
         if(isset($request->name)) {
