@@ -216,10 +216,10 @@
                                                             <i class="fa fa-edit"></i>
                                                         </a>
                                                         <i>|</i>&nbsp;
-                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal{{$compartment->id}}"  >
+                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal"  >
                                                             <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                                         </a>
-                                                        <div id="myModal{{$compartment->id}}" class="modal fade" role="dialog">
+                                                        <div id="myModal" class="modal fade" role="dialog">
                                                             <div class="modal-dialog">
                                                                 <!-- Modal content-->
                                                                 <div class="modal-content">
@@ -231,7 +231,7 @@
                                                                         <p>@lang('fleet.confirm_delete')</p>
                                                                     </div>
                                                                     <div class="modal-footer">
-                                                                        <button id="delete-btn" class="btn btn-danger delete-btn" type="button"
+                                                                        <button id="delete_btn" class="btn btn-danger delete-btn" type="button"
                                                                                 data-id="{{$compartment->id}}" data-recordid ="{{$compartment->id}}" >@lang('fleet.delete')
                                                                         </button>
                                                                         <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
@@ -679,8 +679,7 @@
             });
 
         });
-
-        $('.delete-btn').on('click', function(){
+        $('#delete_btn').on('click', function(){
             $("#myModal").hide();
             var recordID = $(this).data('recordid');
             var token = $(this).data('token');
@@ -692,7 +691,10 @@
                 type: 'POST',
                 data: {id : recordID},
                 dataType: 'json',
+
             }).done(function() {
+                location.reload();
+            }).fail(function() {
                 location.reload();
             });
         });

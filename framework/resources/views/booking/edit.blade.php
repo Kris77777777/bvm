@@ -78,8 +78,7 @@
                                         <label>Booking Status</label>
                                         <select class="form-control" v-model="status">
                                             <option>pending</option>
-                                            <option>Confirmed</option>
-                                            <option>booked</option>
+                                            <option>confirmed</option>
                                         </select>
                                     </div>
                                 </div>
