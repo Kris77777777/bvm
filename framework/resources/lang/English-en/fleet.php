@@ -197,6 +197,7 @@ return [
 	'qty_on_hand' => 'Qty on hand',
 	'member' => 'Member since',
 	'booking_detail' => 'Booking Details',
+    'detail'=>'Detail',
 	'select_image' => 'Select Image',
 	'activity' => 'Activity',
 	'about_me' => 'About Me',
@@ -390,7 +391,7 @@ return [
 	'email' => 'Email Address',
 	'password' => 'Password',
 	'addDriver' => 'Add Driver',
-    'confirm'=>'Confirm Booking',
+    'confirm'=>'Confirm',
     'cancel'=>'Cancel Booking',
 	'is_active' => 'Is Active?',
 	'editProfile' => 'Edit Profile',
@@ -596,4 +597,6 @@ return [
     'booked_trucks'=>'Booked trucks',
     'prepare_delivery'=>'Prepare Delivery',
     'booking_detail'=>'Booking Detail',
+    'confirm_booking'=>'Confirm Booking',
+    ''
 ];

@@ -30,7 +30,19 @@
                                 <td>{{$booking->customer->name}}</td>
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
-                                <td>{{$booking->status}}</td>
+                                <td @if($booking->status=='confirmed' || $booking->status=='Confirmed')
+                                    style=" color:#00ad4e";
+                                        @endif
+                                        @if($booking->status=='pending')
+                                        style=" color:#ff66ff";
+                                        @endif
+                                    @if($booking->status=='completed')
+                                    style=" color:#3399FF";
+                                        @endif
+                                    @if($booking->status=='booked')
+                                    style=" color:#9933FF";
+                                        @endif
+                                >{{$booking->status}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"
@@ -41,40 +53,52 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             @if($booking->is_quick_booking==0)
                                                 <a class="dropdown-item"
-                                                   href="{{ url("booking/".$booking->id."/edit")}}" @if($booking->check_status=='Confirmed')
+                                                   href="{{ url("booking/".$booking->id."/edit")}}" @if($booking->status!='pending')
                                                    style="
                                                    color: currentColor;
                                                    cursor: not-allowed;
                                                    opacity: 0.5;
                                                    text-decoration: none;"
                                                         @endif>
-                                                    <span aria-hidden="true"
-                                                          class="fa fa-edit"
-                                                          style="color: #f0ad4e;">
+                                                    <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;">
                                                     </span>
                                                     @lang('fleet.edit')
                                                 </a>
                                             @endif
                                             @if($booking->is_quick_booking==1)
-                                                <a href="{{url('booking/'.$booking->id.'/quickbooking')}}" class="dropdown-item" @if($booking->check_status=='Confirmed')
-                                                   style="
-                                                   color: currentColor;
-                                                   cursor: not-allowed;
-                                                   opacity: 0.5;
-                                                   text-decoration: none;"
+                                                <a href="{{url('booking/'.$booking->id.'/quickbooking')}}" class="dropdown-item"
+                                                   @if($booking->status!='pending')
+                                                        style="
+                                                           color: currentColor;
+                                                           cursor: not-allowed;
+                                                           opacity: 0.5;
+                                                           text-decoration: none;"
                                                         @endif>
                                                     <span class="fa fa-edit" style="color:#f0ad4e"></span>
                                                     @lang('fleet.edit')
                                                 </a>
                                             @endif
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#detailBooking">
-                                                <i class="fa fa-info" aria-hidden="true" style="color:MediumSeaGreen"></i> Detail
+{{--                                                <span class="fa fa-info" aria-hidden="true" style="color:MediumSeaGreen"></span> @lang('fleet.detail')--}}
+                                                <span class="fa fa-info-circle" aria-hidden="true" style="color:MediumSeaGreen"></span> @lang('fleet.detail')
                                             </a>
-                                                <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal"  >
-                                                    <i class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></i>Confirm Booking
+                                                <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal"
+                                                   @if($booking->status!='pending')
+                                                        style="display:none;"
+                                                   @endif
+                                                >
+                                                    <span class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></span>
+                                                    @lang('fleet.confirm')
                                                 </a>
-                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
-                                               data-target="#deleteModal">
+                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#deleteModal"
+                                               @if($booking->status=='confirmed' || $booking->status=='Confirmed'||$booking->status=='completed')
+                                               style="
+                                                   color: currentColor;
+                                                   cursor: not-allowed;
+                                                   opacity: 0.5;
+                                                   text-decoration: none;"
+                                                    @endif
+                                            >
                                                 <span class="fa fa-trash" aria-hidden="true" style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
                                         </div>
@@ -96,11 +120,11 @@
                                             <button type="button" class="close" data-dismiss="modal">&times;</button>
                                         </div>
                                         <div class="modal-body" >
-                                            <p>Confirm Booking</p>
+                                            <p>Do you want to confirm Booking?</p>
                                         </div>
                                         <div class="modal-footer">
                                             <button id="confirm_booking" class="btn btn-danger" type="button"
-                                                    data-id="{{$booking->id}}" data-recordid ="{{$booking->id}}" > Confirm Booking
+                                                    data-id="{{$booking->id}}" data-recordid ="{{$booking->id}}" >Yes
                                             </button>
                                             <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                         </div>
@@ -304,8 +328,6 @@
 <script>
     $('#confirm_booking').on('click', function(){
         var bookingID = $(this).data('recordid');
-        console.log(bookingID);
-        alert(bookingID);
         var token = $(this).data('token');
         $.ajax({
             headers:{
@@ -315,12 +337,10 @@
             type: 'POST',
             data: {id : bookingID},
             dataType: 'json',
+
+        }).done(function() {
+           location.reload();
         });
-        $("#myModal").hide();
-        setInterval('refreshPage()', 5000);
     });
-    function refreshPage() {
-        location.reload();
-    }
 </script>
 @endsection
