@@ -30,14 +30,14 @@
                                 <td>{{$booking->customer->name}}</td>
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
-                                <td @if($booking->status=='confirmed' || $booking->status=='Confirmed')
+                                <td @if($booking->status=='confirmed')
                                     style=" color:#00ad4e";
                                         @endif
                                         @if($booking->status=='pending')
-                                        style=" color:#ff66ff";
+                                        style=" color:#FF884D";
                                         @endif
                                     @if($booking->status=='completed')
-                                    style=" color:#3399FF";
+                                    style=" color:#3674B3";
                                         @endif
                                     @if($booking->status=='booked')
                                     style=" color:#9933FF";
@@ -53,7 +53,8 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             @if($booking->is_quick_booking==0)
                                                 <a class="dropdown-item"
-                                                   href="{{ url("booking/".$booking->id."/edit")}}" @if($booking->status!='pending')
+                                                   href="{{ url("booking/".$booking->id."/edit")}}"
+                                                   @if($booking->status!='pending')
                                                    style="
                                                    color: currentColor;
                                                    cursor: not-allowed;
@@ -79,11 +80,10 @@
                                                 </a>
                                             @endif
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#detailBooking">
-{{--                                                <span class="fa fa-info" aria-hidden="true" style="color:MediumSeaGreen"></span> @lang('fleet.detail')--}}
-                                                <span class="fa fa-info-circle" aria-hidden="true" style="color:MediumSeaGreen"></span> @lang('fleet.detail')
+                                                <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span> @lang('fleet.detail')
                                             </a>
                                                 <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal"
-                                                   @if($booking->status!='pending')
+                                                   @if($booking->status!='pending' || $booking->customer_location_id ==null || $booking->driver_id ==null)
                                                         style="display:none;"
                                                    @endif
                                                 >
@@ -91,7 +91,7 @@
                                                     @lang('fleet.confirm')
                                                 </a>
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#deleteModal"
-                                               @if($booking->status=='confirmed' || $booking->status=='Confirmed'||$booking->status=='completed')
+                                               @if($booking->status=='confirmed' || $booking->status=='completed')
                                                style="
                                                    color: currentColor;
                                                    cursor: not-allowed;
@@ -337,10 +337,13 @@
             type: 'POST',
             data: {id : bookingID},
             dataType: 'json',
-
         }).done(function() {
-           location.reload();
+            alert("Success.");
+            location.reload();
+        }).fail(function() {
+            alert("Sorry. Server unavailable. ");
         });
+
     });
 </script>
 @endsection
