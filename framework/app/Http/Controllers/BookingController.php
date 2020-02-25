@@ -11,7 +11,7 @@ use League\Flysystem\Exception;
 class BookingController extends Controller
 {
     public function index(){
-        $bookings=Booking::with('customer')->where('status','booked')->get();
+        $bookings=Booking::with('customer')->orderBy('created_at', 'desc')->get();
         return view('booking.index',compact('bookings'));
     }
     public function create(){
@@ -140,7 +140,7 @@ class BookingController extends Controller
     }
     public function confirmBooking($id){
         try{
-            Booking::find($id)->update(['status'=>'confirmed']);
+            Booking::find($id)->where('status','booked')->update(['status'=>'confirmed']);
         }catch (Exception $exception){
             report($exception);
         }

@@ -681,6 +681,7 @@
         });
 
         $('.delete-btn').on('click', function(){
+            $("#myModal").hide();
             var recordID = $(this).data('recordid');
             var token = $(this).data('token');
             $.ajax({
@@ -691,12 +692,9 @@
                 type: 'POST',
                 data: {id : recordID},
                 dataType: 'json',
+            }).done(function() {
+                location.reload();
             });
-             $("#myModal").hide();
-            setInterval('refreshPage()', 5000);
         });
-        function refreshPage() {
-            location.reload();
-        }
     </script>
 @endsection
