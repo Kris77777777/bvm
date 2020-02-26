@@ -1,5 +1,5 @@
 /**
- * @api {get} /api/driver/feedback/create Create Feedback
+ * @api {post} /api/driver/feedback/create Create Feedback
  * @apiVersion 1.0.0
  * @apiName Create Feedback
  * @apiGroup Feedback

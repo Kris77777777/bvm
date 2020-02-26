@@ -6,6 +6,7 @@ use App\Core\DateLib;
 use App\Core\MediaLib;
 use App\Http\Resources\Customer\CustomerMobileResource;
 use App\Model\CustomerLoginAccess;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 
 trait CustomerTrait
@@ -61,10 +62,6 @@ trait CustomerTrait
 
         $customer->update($request->only('name', 'email'));
 
-        if(isset($request->passowrd)) {
-            $customer->update(['password' => bcrypt($request->passowrd)]);
-        }
-
         if($request->phone_number == null || $request->phone_number) {
             $customer->mobno = $request->phone_number;
         }
@@ -80,5 +77,18 @@ trait CustomerTrait
 
         $customer->save();
         return $customer;
+    }
+
+    public static function updatePassword($request)
+    {
+        $customer = auth()->user();
+
+        if(Hash::check($request->old_password, $customer->password)) {
+            return $customer->update([
+                'password' => bcrypt($request->password)
+            ]);
+        }
+
+        return false;
     }
 }
