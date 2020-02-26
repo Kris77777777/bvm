@@ -70,14 +70,8 @@ trait CustomerTrait
         }
 
         if(isset($request->name)) {
-            $name = explode(' ', $request->name);
-
-            if(count($name) > 1) {
-                $last_name = $name[count($name) - 1];
-            }
-            unset($name[count($name) - 1]);
-            $customer->first_name = implode(' ', $name);
-            $customer->last_name = $last_name;
+            $customer->first_name = '';
+            $customer->last_name = '';
         }
 
         if(isset($request->image)) {
