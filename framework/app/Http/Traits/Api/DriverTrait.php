@@ -17,7 +17,7 @@ trait DriverTrait
         return $query->with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
                     ->where(function($query) use ($customer_location_direction_ids) {
                         $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
-                            $query->whereIn('status', ['booked']);
+                            $query->whereIn('status', ['pending']);
                         })
                         ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids) {
                             $query->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
@@ -36,7 +36,7 @@ trait DriverTrait
         return $query->with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
             ->where(function($query) use ($customer_location_direction_ids, $booking_id) {
                 $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
-                    $query->whereIn('status', ['booked']);
+                    $query->whereIn('status', ['pending']);
                 })
                 ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids, $booking_id) {
                     $query->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {

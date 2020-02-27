@@ -79,7 +79,7 @@
                                         <select class="form-control" v-model="status">
                                             <option>pending</option>
                                             <option>Confirmed</option>
-                                            <option>booked</option>
+                                            <option>completed</option>
                                         </select>
                                     </div>
                                 </div>
