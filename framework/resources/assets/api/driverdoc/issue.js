@@ -1,5 +1,5 @@
 /**
- * @api {get} /api/driver/issue/create Create Issue
+ * @api {post} /api/driver/issue/create Create Issue
  * @apiVersion 1.0.0
  * @apiName Create Issue
  * @apiGroup Issue

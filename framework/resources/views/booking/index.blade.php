@@ -39,9 +39,6 @@
                                     @if($booking->status=='completed')
                                     style=" color:#3674B3" ;
                                     @endif
-                                    @if($booking->status=='booked')
-                                    style=" color:#9933FF" ;
-                                        @endif
                                     @if($booking->status=='cancel')
                                     style=" color:#FA8072" ;
                                         @endif

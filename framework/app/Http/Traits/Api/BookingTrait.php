@@ -57,7 +57,7 @@ trait BookingTrait
         }
 
         $booking = self::create($request->only('driver_id', 'customer_location_id', 'note') + [
-                'status' => 'booked',
+                'status' => 'pending',
                 'customer_id' => auth()->user()->id,
                 'expected_at' => $request->expected_date . ' ' . $request->expected_time
             ]);
@@ -83,7 +83,7 @@ trait BookingTrait
         $booking = self::create([
             'customer_id' => auth()->user()->id,
             'customer_location_id' => $request->customer_location_id,
-            'status' => 'booked',
+            'status' => 'pending',
             'expected_at' => $request->expected_date . ' ' . $request->expected_time,
             'is_quick_booking' => 1,
             'note' => $request->note
@@ -101,7 +101,7 @@ trait BookingTrait
                 $status = ['coming_up', 'arrived'];
                 break;
             case 'pending':
-                $status = ['booked', 'confirm'];
+                $status = ['pending', 'confirm'];
                 break;
             case 'completed':
                 $status = ['completed'];

@@ -27,8 +27,8 @@ class BookingController extends Controller
             'customer_id'=>request()->customer_id,
             'driver_id'=>request()->driver_id,
             'expected_at'=>request()->expected_at,
-            'status'=> 'booked',
-            'check_status'=>'pending'
+            'status'=> 'confirm',
+            'check_status'=>'confirm'
         ]);
 
         $booking_compartments = [];

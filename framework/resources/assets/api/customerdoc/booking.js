@@ -66,19 +66,19 @@
         {
             "id": 8,
             "expected_at": "2020-01-16 13:00:00",
-            "status": "booked",
+            "status": "pending",
             "order_code": "# 000008"
         },
         {
             "id": 7,
             "expected_at": "2020-01-16 13:00:00",
-            "status": "booked",
+            "status": "pending",
             "order_code": "# 000007"
         },
         {
             "id": 6,
             "expected_at": "2020-01-16 13:00:00",
-            "status": "booked",
+            "status": "pending",
             "order_code": "# 000006"
         }
     ]
@@ -103,7 +103,7 @@
     "data": {
         "id": 8,
         "expected_at": "2020-01-16 13:00:00",
-        "status": "booked",
+        "status": "pending",
         "booking_at": "2020-01-14 07:42:10",
         "total_quantity": 15000,
         "products": [
