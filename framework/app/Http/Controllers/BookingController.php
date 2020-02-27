@@ -140,7 +140,14 @@ class BookingController extends Controller
     }
     public function confirmBooking($id){
         try{
-            Booking::find($id)->where('status','booked')->update(['status'=>'confirmed']);
+            Booking::find($id)->where('status','pending')->update(['status'=>'confirmed']);
+        }catch (Exception $exception){
+            report($exception);
+        }
+    }
+    public function cancelBooking($id){
+        try{
+            Booking::find($id)->where('status','pending')->update(['status'=>'canceled']);
         }catch (Exception $exception){
             report($exception);
         }
