@@ -598,5 +598,7 @@ return [
     'prepare_delivery'=>'Prepare Delivery',
     'booking_detail'=>'Booking Detail',
     'confirm_booking'=>'Confirm Booking',
-    ''
+    'cancel'=>'Cancel',
+    'confirm_cancel'=>'Are sure to cancel booking?',
+    'cancel_booking'=>'Cancel Booking',
 ];

@@ -145,6 +145,13 @@ class BookingController extends Controller
             report($exception);
         }
     }
+    public function cancelBooking($id){
+        try{
+            Booking::find($id)->where('status','pending')->update(['status'=>'canceled']);
+        }catch (Exception $exception){
+            report($exception);
+        }
+    }
 
     public function listSuggestionDriverByBooking()
     {

@@ -31,13 +31,16 @@
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
                                 <td @if($booking->status=='confirmed')
-                                    style=" color:#00ad4e";
-                                        @endif
-                                        @if($booking->status=='pending')
-                                        style=" color:#FF884D";
-                                        @endif
+                                    style=" color:#00ad4e" ;
+                                    @endif
+                                    @if($booking->status=='pending')
+                                    style=" color:#FF884D" ;
+                                    @endif
                                     @if($booking->status=='completed')
-                                    style=" color:#3674B3";
+                                    style=" color:#3674B3" ;
+                                    @endif
+                                    @if($booking->status=='cancel')
+                                    style=" color:#FA8072" ;
                                         @endif
                                 >{{$booking->status}}</td>
                                 <td>
@@ -50,7 +53,9 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             @if($booking->is_quick_booking==0)
                                                 <a class="dropdown-item"
-                                                   href="{{ url("booking/".$booking->id."/edit")}}"
+                                                   @if($booking->status!='pending') href="{{url('booking/')}}" @endif
+                                                   @if($booking =='pending') href="{{url('booking/'.$booking->id.'/quickbooking')}}"
+                                                   @endif
                                                    @if($booking->status!='pending')
                                                    style="
                                                    color: currentColor;
@@ -64,9 +69,12 @@
                                                 </a>
                                             @endif
                                             @if($booking->is_quick_booking==1)
-                                                <a href="{{url('booking/'.$booking->id.'/quickbooking')}}" class="dropdown-item"
+                                                <a @if($booking->status!='pending')href="{{url('booking/')}}" @endif
+                                                @if($booking== 'pending')href="{{url('booking/'.$booking->id.'/quickbooking')}}"
+                                                   @endif
+                                                   class="dropdown-item"
                                                    @if($booking->status!='pending')
-                                                        style="
+                                                   style="
                                                            color: currentColor;
                                                            cursor: not-allowed;
                                                            opacity: 0.5;
@@ -76,38 +84,38 @@
                                                     @lang('fleet.edit')
                                                 </a>
                                             @endif
-                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#detailBooking">
-                                                <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span> @lang('fleet.detail')
+                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
+                                               data-target="#detailBooking">
+                                                <span class="fa fa-info-circle" aria-hidden="true"
+                                                      style="color:#275380"></span> @lang('fleet.detail')
                                             </a>
-                                                <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal"
-                                                   @if($booking->status!='pending' || $booking->customer_location_id ==null || $booking->driver_id ==null)
-                                                        style="display:none;"
-                                                   @endif
-                                                >
-                                                    <span class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></span>
-                                                    @lang('fleet.confirm')
-                                                </a>
-                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#deleteModal"
-                                               @if($booking->status=='confirmed' || $booking->status=='completed')
+                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
+                                               data-target="#myModal"
+                                               @if($booking->status!='pending' || $booking->customer_location_id ==null || $booking->driver_id ==null)
+                                               style="display:none;"
+                                                    @endif
+                                            >
+                                                <span class="fa fa-check-square-o" aria-hidden="true"
+                                                      style="color: DodgerBlue;font-size:18px"></span>
+                                                @lang('fleet.confirm')
+                                            </a>
+                                            <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
+                                               @if($booking->status=='pending') data-target="#deleteModal" @endif
+                                               @if($booking->status!='pending')
                                                style="
                                                    color: currentColor;
                                                    cursor: not-allowed;
                                                    opacity: 0.5;
                                                    text-decoration: none;"
-                                                    @endif
-                                            >
-                                                <span class="fa fa-trash" aria-hidden="true" style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                    @endif>
+                                                <span class="fa fa-ban" aria-hidden="true"
+                                                      style="color: #dd4b39"></span> @lang('fleet.cancel')
                                             </a>
                                         </div>
                                     </div>
-                                    {!! Form::open(['url' => 'booking/'.$booking->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$booking->id]) !!}
-
-                                    {!! Form::hidden("id",$booking->id) !!}
-
-                                    {!! Form::close() !!}
                                 </td>
                             </tr>
-{{--                            confirm Booking Model--}}
+{{--Confirm Booking Model                            --}}
                             <div id="myModal" class="modal fade" role="dialog">
                                 <div class="modal-dialog">
                                     <!-- Modal content-->
@@ -116,14 +124,38 @@
                                             <h4 class="modal-title">Confirm Booking</h4>
                                             <button type="button" class="close" data-dismiss="modal">&times;</button>
                                         </div>
-                                        <div class="modal-body" >
+                                        <div class="modal-body">
                                             <p>Do you want to confirm Booking?</p>
                                         </div>
                                         <div class="modal-footer">
                                             <button id="confirm_booking" class="btn btn-danger" type="button"
-                                                    data-id="{{$booking->id}}" data-recordid ="{{$booking->id}}" >Yes
+                                                    data-id="{{$booking->id}}" data-recordid="{{$booking->id}}">Yes
                                             </button>
-                                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                            <button type="button" class="btn btn-default"
+                                                    data-dismiss="modal">@lang('fleet.close')</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+{{--cancel Booking Model                            --}}
+                            <div id="deleteModal" class="modal fade" role="dialog">
+                                <div class="modal-dialog">
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">@lang('fleet.cancel_booking')</h4>
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p>@lang('fleet.confirm_cancel')</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button id="del_btn" class="btn btn-danger" type="button"
+                                                    data-id="{{$booking->id}}"
+                                                    data-recordid="{{$booking->id}}">@lang('fleet.cancel')
+                                            </button>
+                                            <button type="button" class="btn btn-default"
+                                                    data-dismiss="modal">@lang('fleet.close')</button>
                                         </div>
                                     </div>
                                 </div>
@@ -136,29 +168,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Modal -->
-    <div id="deleteModal" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-            <!-- Modal content-->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">@lang('fleet.delete')</h4>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete')</p>
-                </div>
-                <div class="modal-footer">
-                    <button id="del_btn" class="btn btn-danger" type="button"
-                            data-submit="">@lang('fleet.delete')</button>
-                    <button type="button" class="btn btn-success" data-dismiss="modal">@lang('fleet.close')</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal -->
     <!-- Modal detail-->
     <div class="modal fade" role="dialog" id="detailBooking">
         <div class="modal-dialog">
@@ -170,50 +179,25 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" id="customer_name">
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Location</label>
-                                <input type="text" class="form-control" id="location">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
-                                <div class='input-group mb-3 date'>
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
-                                    </div>
-                                    <input type="text" id="expected_at" name="expected_at" class="form-control">
+                        <div class="col-md-12">
+                            <div class="tab-content">
+                                <!-- tab1-->
+                                <div class="tab-pane active" id="info-tab">
+
+                                    <table class="table table-hover">
+
+                                        <tbody id="bodyDetail">
+
+                                        </tbody>
+                                    </table>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Truck</label>
-                                <input type="text" class="form-control" id="truck">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Booking Status</label>
-                                <input type="text" class="form-control" id="status">
                             </div>
                         </div>
                     </div>
                     <div class="row" id="tbl_product">
                         <div class="col-md-12">
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-primary">
                                 <tr>
                                     <th>Product</th>
                                     <th>Amount</th>
@@ -228,7 +212,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-primary">
                                 <tr>
                                     <th>Compartment</th>
                                     <th>Product</th>
@@ -249,98 +233,116 @@
     </div>
 
     <!-- Modal -->
+
 @endsection
 @section("script")
     <script type="text/javascript">
-        $("#del_btn").on("click", function () {
-            var id = $(this).data("submit");
-            $("#form_" + id).submit();
-        });
-        $('#deleteModal').on('show.bs.modal', function (e) {
-            var id = e.relatedTarget.dataset.id;
-            $("#del_btn").attr("data-submit", id);
-        });
-
-    </script>
-    <script type="text/javascript">
         const url = '{{url('')}}';
         $('#detailBooking').on('show.bs.modal', function (e) {
-            var bookingId= e.relatedTarget.dataset.id;
+            var bookingId = e.relatedTarget.dataset.id;
             $.ajax({
-                url:url+'/booking/' + bookingId+'/detail',
+                url: url + '/booking/' + bookingId + '/detail',
                 method: "GET",
-                dataType:"JSON",
-                success:function(data)
-                {
+                dataType: "JSON",
+                success: function (data) {
                     $("#tbody1").empty();
                     $("#tbody").empty();
+                    $("#bodyDetail").empty();
                     $('#customer_name').val('');
                     $('#location').val('');
                     $('#expected_at').val('');
                     $('#truck').val('');
                     $('#status').val('');
-                    var obj=data.data.compartments;
-                    var pro=data.data.products;
-                    if(data.data.driver != null){
+                    var obj = data.data.compartments;
+                    var pro = data.data.products;
+                    if (data.data.driver != null) {
                         $('#truck').val(data.data.driver.driver_vehicle.vehicle.license_plate);
                     }
-                    if(data.data.customer.name != null){
+                    if (data.data.customer.name != null) {
                         $('#customer_name').val(data.data.customer.name);
                     }
-                    if(data.data.customer_location != null){
+                    if (data.data.customer_location != null) {
                         $('#location').val(data.data.customer_location.village);
                     }
-                    if(data.data.expected_at != null){
+                    if (data.data.expected_at != null) {
                         $('#expected_at').val(data.data.expected_at);
                     }
-                    if(data.data.status != null){
+                    if (data.data.status != null) {
                         $('#status').val(data.data.status);
                     }
-                    for(var i=0;i<obj.length;i++)
-                    {
-                        var tr="<tr>";
-                        var td1="<td>"+obj[i]["name"]+"</td>";
-                        var td2="<td>"+pro[i]["name"]+"</td></tr>";
-                        $("#tbody").append(tr+td1+td2);
+
+                    var tr1 = "<tr><th>Customer</th><td>" + data.data.customer.name + "</td></tr>";
+                    if (data.data.customer_location != null) {
+                        var tr2 = "<tr><th>Location</th><td>" + data.data.customer_location.village + "</td></tr>";
+                    }
+                    var tr3 = "<tr><th>Expected Delivery</th><td>" + data.data.expected_at + "</td></tr>";
+                    if (data.data.driver != null) {
+                        var tr4 = "<tr><th>Truck</th><td>" + data.data.driver.driver_vehicle.vehicle.license_plate + "</td></tr>";
+                    }
+                    var tr5 = "<tr><th>Status</th><td>" + data.data.status + "</td></tr>";
+                    $("#bodyDetail").append(tr1 + tr2 + tr3 + tr4 + tr5);
+                    for (var i = 0; i < obj.length; i++) {
+                        var tr = "<tr>";
+                        var td1 = "<td>" + obj[i]["name"] + "</td>";
+                        var td2 = "<td>" + pro[i]["name"] + "</td></tr>";
+                        $("#tbody").append(tr + td1 + td2);
 
                     }
-                    if(data.data.is_quick_booking==0){
+                    if (data.data.is_quick_booking == 0) {
                         $('#tbl_product').hide();
-                    }
-                    else{
-                        var quick_booking_product=data.data.quick_booking_products;
-                        for(var i=0;i<quick_booking_product.length;i++){
-                            var tr1="<tr>";
-                            var td3="<td>"+quick_booking_product[i]["name"]+"</td>";
-                            var td4="<td>"+quick_booking_product[i].pivot["amount"]+"</td></tr>"
-                            $("#tbody1").append(tr1+td3+td4);
+                    } else {
+                        var quick_booking_product = data.data.quick_booking_products;
+                        for (var i = 0; i < quick_booking_product.length; i++) {
+                            var tr1 = "<tr>";
+                            var td3 = "<td>" + quick_booking_product[i]["name"] + "</td>";
+                            var td4 = "<td>" + quick_booking_product[i].pivot["amount"] + "</td></tr>"
+                            $("#tbody1").append(tr1 + td3 + td4);
                             $('#tbl_product').show();
                         }
                     }
                 }
             })
         });
-        </script>
-{{--    confirm booking--}}
-<script>
-    $('#confirm_booking').on('click', function(){
-        var bookingID = $(this).data('recordid');
-        var token = $(this).data('token');
-        $.ajax({
-            headers:{
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            url: '{{url("")}}'+'/booking/'+ bookingID + '/confirm',
-            type: 'POST',
-            data: {id : bookingID},
-            dataType: 'json',
-        }).done(function() {
-            alert("Success.");
-            location.reload();
-        }).fail(function() {
-            alert("Sorry. Server unavailable. ");
+
+    {{--    confirm booking--}}
+
+        $('#confirm_booking').on('click', function () {
+            var bookingID = $(this).data('recordid');
+            var token = $(this).data('token');
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/booking/' + bookingID + '/confirm',
+                type: 'POST',
+                data: {id: bookingID},
+                dataType: 'json',
+            }).done(function () {
+                alert("Success.");
+                location.reload();
+            }).fail(function () {
+                location.reload();
+            });
         });
 
-    });
-</script>
+        $('#del_btn').on('click', function () {
+            var bookingID = $(this).data('recordid');
+            var token = $(this).data('token');
+            $('#deleteModal').hide();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/booking/' + bookingID + '/cancel',
+                type: 'POST',
+                data: {id: bookingID},
+                dataType: 'json',
+            }).done(function () {
+                alert("Success.");
+                location.reload();
+            }).fail(function () {
+                location.reload();
+            });
+        });
+    </script>
 @endsection
