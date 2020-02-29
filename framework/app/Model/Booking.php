@@ -15,6 +15,10 @@ class Booking extends Model
         'customer_location_id', 'customer_id', 'driver_id', 'status','expected_at', 'note', 'is_quick_booking'
     ];
 
+    protected $appends = [
+        'can_confirm'
+    ];
+
     public function customer()
     {
         return $this->belongsTo(Customer::class);
@@ -43,6 +47,11 @@ class Booking extends Model
     public function driver()
     {
         return $this->belongsTo(Driver::class);
+    }
+
+    public function getCanConfirmAttribute()
+    {
+        return !!$this->compartments->count();
     }
 
     public static function listSuggestionDriver($params)
