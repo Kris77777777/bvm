@@ -112,14 +112,6 @@ class BookingController extends Controller
             report($exception);
         }
     }
-    public function listBookedTruck(){
-        try{
-            $bookings=Booking::with('driver.driver_vehicle.vehicle')->get();
-            return view('daily_transaction.booked_truck',compact('bookings'));
-        }catch (Exception $exception){
-
-        }
-    }
     public function listSuggestionDriver()
     {
         try {

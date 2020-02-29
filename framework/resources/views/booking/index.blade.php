@@ -54,7 +54,7 @@
                                             @if($booking->is_quick_booking==0)
                                                 <a class="dropdown-item"
                                                    @if($booking->status!='pending') href="{{url('booking/')}}" @endif
-                                                   @if($booking =='pending') href="{{url('booking/'.$booking->id.'/quickbooking')}}"
+                                                   @if($booking->status =='pending') href="{{url('booking/'.$booking->id.'/edit')}}"
                                                    @endif
                                                    @if($booking->status!='pending')
                                                    style="
@@ -70,7 +70,7 @@
                                             @endif
                                             @if($booking->is_quick_booking==1)
                                                 <a @if($booking->status!='pending')href="{{url('booking/')}}" @endif
-                                                @if($booking== 'pending')href="{{url('booking/'.$booking->id.'/quickbooking')}}"
+                                                @if($booking->status== 'pending')href="{{url('booking/'.$booking->id.'/quickbooking')}}"
                                                    @endif
                                                    class="dropdown-item"
                                                    @if($booking->status!='pending')
@@ -184,7 +184,7 @@
                                 <!-- tab1-->
                                 <div class="tab-pane active" id="info-tab">
 
-                                    <table class="table table-hover">
+                                    <table class="table">
 
                                         <tbody id="bodyDetail">
 
