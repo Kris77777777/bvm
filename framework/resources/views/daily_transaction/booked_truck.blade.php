@@ -16,11 +16,15 @@
                         <thead class="thead-inverse">
                         <tr>
                             <th>No</th>
-                            <th>Vehicle Model</th>
-                            <th>License Plate</th>
-                            <th>Color</th>
+                            <th>Truck</th>
+                            <th>Total</th>
+                            <th>Available</th>
+                            <th>Direction</th>
+                            <th>Orders</th>
+                            <th>Delivery Date & Time</th>
+                            <th>Return Date & Time</th>
                             <th>Status</th>
-{{--                            <th>Action</th>--}}
+                            <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -29,7 +33,7 @@
                             @if($booking->driver!=null && $booking->driver->driver_vehicle !=null && $booking->driver->driver_vehicle->vehicle!=null)
                             <tr>
                                 <td>{{$i++}}</td>
-                                <td>{{$booking->driver->driver_vehicle->vehicle->model}}</td>
+                                <td>{{$booking->driver->driver_vehicle->vehicle->license_plate}}</td>
                                 <td>{{$booking->driver->driver_vehicle->vehicle->license_plate}}</td>
                                 <td>{{$booking->driver->driver_vehicle->vehicle->color}}</td>
                                 @if($booking->is_quick_booking==1)
