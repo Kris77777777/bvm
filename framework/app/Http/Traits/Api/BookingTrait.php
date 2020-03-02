@@ -148,4 +148,24 @@ trait BookingTrait
 
         return ListingHelper::getListBySortLimit($data, $params);
     }
+
+    public static function customerCancel($id)
+    {
+        $booking = self::ownerCustomer()
+                        ->find($id);
+
+        if(!$booking) {
+            return [
+                'error_message' => 'Booking not found'
+            ];
+        } else if($booking->status != 'pending') {
+            return [
+                'error_message' => 'Can not cancel booking, booking already confirmed'
+            ];
+        }
+
+        return $booking->update([
+            'status' => 'customer_canceled'
+        ]);
+    }
 }

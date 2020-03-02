@@ -211,3 +211,26 @@
     }
 }
  */
+
+/**
+ * @api {post} /api/customer/booking/cancel Cancel Booking
+ * @apiVersion 1.0.0
+ * @apiName CancelBooking
+ * @apiGroup Booking
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {integer} booking_id       Booking ID
+ *
+ * @apiExample {curl} Example usage:
+{
+    "booking_id": 1
+}
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": null
+}
+ */

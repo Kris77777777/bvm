@@ -120,4 +120,23 @@ class BookingController extends ApiController
             return $this->fail($e->getMessage(), 500);
         }
     }
+
+    public function customerCancel()
+    {
+        try {
+            DB::BeginTransaction();
+            $booking = Booking::customerCancel(request('booking_id'));
+
+            if(isset($booking['error_message'])) {
+                return $this->fail($booking['error_message']);
+            }
+
+            DB::commit();
+            return $this->ok();
+        } catch (Exception $e) {
+            DB::rollback();
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
 }

@@ -92,6 +92,7 @@ Route::namespace ('Api')->group(function () {
             Route::get('/show/{id}', 'BookingController@showCustomer');
             Route::post('/truck', 'BookingController@customerBookingTruck');
             Route::post('/quick', 'BookingController@customerBookingQuick');
+            Route::post('/cancel', 'BookingController@customerCancel');
         });
 
         Route::group(['prefix' => 'location', 'middleware' => 'customer.auth'], function () {
