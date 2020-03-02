@@ -27,8 +27,7 @@ class BookingController extends Controller
             'customer_id'=>request()->customer_id,
             'driver_id'=>request()->driver_id,
             'expected_at'=>request()->expected_at,
-            'status'=> 'confirm',
-            'check_status'=>'confirm'
+            'status'=> 'pending',
         ]);
 
         $booking_compartments = [];
@@ -132,7 +131,7 @@ class BookingController extends Controller
     }
     public function confirmBooking($id){
         try{
-            Booking::find($id)->where('status','pending')->update(['status'=>'confirmed']);
+            Booking::where('id',$id)->where('status','pending')->update(['status'=>'confirmed']);
         }catch (Exception $exception){
             report($exception);
         }

@@ -73,18 +73,6 @@
                             </div>
                         </div>
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Booking Status</label>
-                                        <select class="form-control" v-model="status">
-                                            <option>pending</option>
-                                            <option>Confirmed</option>
-                                            <option>completed</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
                                 <div class="col-md-12">
                                     <table class="table">
                                         <thead class="thead-light">

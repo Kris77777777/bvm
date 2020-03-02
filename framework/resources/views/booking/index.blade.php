@@ -91,7 +91,7 @@
                                             </a>
                                             <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal"
                                                data-target="#myModal"
-                                               @if($booking->status!='pending' || $booking->customer_location_id ==null || $booking->driver_id ==null)
+                                               @if($booking->status!='pending' || $booking->can_confirm !=1 || $booking->customer_location_id ==null || $booking->driver_id ==null)
                                                style="display:none;"
                                                     @endif
                                             >
