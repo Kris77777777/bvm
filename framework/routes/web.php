@@ -147,26 +147,26 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('customers')->group(function () {
-        Route::get('/{id}/location','CustomersController@location');
+        Route::get('/{id}/location','CustomerLocationController@location');
 
         Route::prefix('location')->group(function () {
-            Route::get('/{id}/edit', 'CustomersController@editLocation');
-            Route::post('/{id}/update', 'CustomersController@updateLocation');
-            Route::post('/{id}/delete', 'CustomersController@destroyLocation');
-            Route::post('/add', 'CustomersController@addLocation');
-            Route::get('/list_by_customer', 'CustomersController@listLocationByCustomer');
+            Route::get('/{id}/edit', 'CustomerLocationController@editLocation');
+            Route::post('/{id}/update', 'CustomerLocationController@updateLocation');
+            Route::post('/{id}/delete', 'CustomerLocationController@destroyLocation');
+            Route::post('/add', 'CustomerLocationController@addLocation');
+            Route::get('/list_by_customer', 'CustomerLocationController@listLocationByCustomer');
         });
 
         Route::get('/listAll','CustomersController@listAll');
     });
 
     Route::prefix('direction')->group(function () {
-        Route::get('/', 'CustomersController@direction');
-        Route::get('/create', 'CustomersController@createDirection');
-        Route::post('/add', 'CustomersController@addDirection');
-        Route::get('/{id}/edit', 'CustomersController@editDirection');
-        Route::post('/update', 'CustomersController@updateDirection');
-        Route::delete('/{id}', 'CustomersController@destroyDirection');
+        Route::get('/', 'CustomerDirectionController@direction');
+        Route::get('/create', 'CustomerDirectionController@createDirection');
+        Route::post('/add', 'CustomerDirectionController@addDirection');
+        Route::get('/{id}/edit', 'CustomerDirectionController@editDirection');
+        Route::post('/update', 'CustomerDirectionController@updateDirection');
+        Route::delete('/{id}', 'CustomerDirectionController@destroyDirection');
     });
 
     Route::prefix('product')->group(function () {
@@ -198,11 +198,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 
         Route::post('/create_booking', 'BookingController@store');
     });
+
     Route::prefix('daily_transaction')->group(function (){
-        Route::get('/booked_truck','BookingController@listBookedTruck');
-        Route::get('/prepare_delivery','BookingController@prepareDelivery');
-        Route::get('/listTruck','BookingController@listTruck');
+        Route::get('/booked_truck','DeliveryController@listBookedTruck');
+        Route::get('/prepare_delivery','DeliveryController@prepareDelivery');
+        Route::get('/listTruck','DeliveryController@listTruck');
     });
+
     Route::prefix('bookings')->group(function () {
         Route::get('/receipt/{id}', 'BookingsController@receipt')->middleware('userpermission:3');
         Route::get('/payment/{id}', 'BookingsController@payment')->middleware('userpermission:3');

@@ -35,6 +35,7 @@ class ProductController extends ApiController
         } catch (Exception $e) {
             DB::rollback();
             report($e);
+
             return $this->fail($e->getMessage(), 500);
         }
     }

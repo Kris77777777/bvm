@@ -25,27 +25,37 @@ use League\Flysystem\Exception;
 use Redirect;
 
 class VehiclesController extends Controller {
-	public function index() {
+
+    public function index()
+    {
 		$user = Auth::user();
-		if ($user->group_id == null || $user->user_type == "S") {
+
+		if ($user->group_id == null || $user->user_type == "S")
+		{
 			$index['data'] = VehicleModel::get();
 		} else {
 			$index['data'] = VehicleModel::where('group_id', $user->group_id)->get();
 		}
+
 		return view("vehicles.index", $index);
 	}
 
 	public function driver_logs() {
 		$data['logs'] = DriverLogsModel::get();
+
 		return view('vehicles.driver_logs', $data);
 	}
 
-	public function create() {
+	public function create()
+    {
 		$index['groups'] = VehicleGroupModel::all();
 		$index['types'] = VehicleTypeModel::all();
+
 		return view("vehicles.create", $index);
 	}
-	public function destroy(Request $request) {
+
+	public function destroy(Request $request)
+    {
 		VehicleModel::find($request->get('id'))->income()->delete();
 		VehicleModel::find($request->get('id'))->expense()->delete();
 		VehicleModel::find($request->get('id'))->delete();
@@ -53,19 +63,25 @@ class VehiclesController extends Controller {
 
 		ServiceReminderModel::where('vehicle_id', $request->get('id'))->delete();
 		FuelModel::where('vehicle_id', $request->get('id'))->delete();
+
 		return redirect()->route('vehicles.index');
 	}
 
-	public function edit($id) {
+	public function edit($id)
+    {
 		$assigned = DriverVehicleModel::get();
 		$did[] = 0;
-		foreach ($assigned as $d) {
+
+		foreach ($assigned as $d)
+		{
 			$did[] = $d->driver_id;
 		}
 
 		$data = DriverVehicleModel::where('vehicle_id', $id)->first();
 		// $except = array_diff($did, array($data->driver_id));
-		if ($data != null) {
+
+        if ($data != null)
+        {
 			$except = array_diff($did, array($data->driver_id));
 		} else { $except = $did;}
 
@@ -81,9 +97,12 @@ class VehiclesController extends Controller {
 		// }
 		$types = VehicleTypeModel::all();
         $compartments=VehicleModel::where('id',$id)->with('compartments')->first();
-		return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
+
+        return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
 	}
-	private function upload_file($file, $field, $id) {
+
+	private function upload_file($file, $field, $id)
+    {
 		$destinationPath = './uploads'; // upload path
 		$extension = $file->getClientOriginalExtension();
 		$fileName1 = Str::uuid() . '.' . $extension;
@@ -94,7 +113,8 @@ class VehiclesController extends Controller {
 
 	}
 
-	private function upload_doc($file, $field, $id) {
+	private function upload_doc($file, $field, $id)
+    {
 		$destinationPath = './uploads'; // upload path
 		$extension = $file->getClientOriginalExtension();
 		$fileName1 = Str::uuid() . '.' . $extension;
@@ -106,19 +126,23 @@ class VehiclesController extends Controller {
 
 	}
 
-	public function update(VehicleRequest $request) {
-
+	public function update(VehicleRequest $request)
+    {
 		$vehicle = $request->get('id');
-		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid()) {
+		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid())
+		{
 			$this->upload_file(Input::file('vehicle_image'), "vehicle_image", $vehicle);
 		}
+
 		$user = VehicleModel::find($request->get("id"));
 		$form_data = $request->all();
 		unset($form_data['vehicle_image']);
 		unset($form_data['documents']);
 		unset($form_data['udf']);
 		$user->update($form_data);
-		if ($request->get("in_service")) {
+
+		if ($request->get("in_service"))
+		{
 			$user->in_service = 1;
 		} else {
 			$user->in_service = 0;
@@ -128,12 +152,12 @@ class VehiclesController extends Controller {
 		$user->reg_exp_date = $request->get('reg_exp_date');
 		$user->udf = serialize($request->get('udf'));
 		$user->save();
-		return Redirect::route("vehicles.index");
 
+		return Redirect::route("vehicles.index");
 	}
 
-	public function store(VehicleRequest $request) {
-		// dd($request->all());
+	public function store(VehicleRequest $request)
+    {
 		$user_id = $request->get('user_id');
 		$vehicle = VehicleModel::create([
 			'make' => $request->get("make"),
@@ -154,7 +178,9 @@ class VehiclesController extends Controller {
 			'type_id' => $request->get('type_id'),
 			// 'vehicle_image' => $request->get('vehicle_image'),
 		])->id;
-		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid()) {
+
+		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid())
+		{
 			$this->upload_file(Input::file('vehicle_image'), "vehicle_image", $vehicle);
 		}
 
@@ -179,15 +205,19 @@ class VehiclesController extends Controller {
 		return redirect("vehicles/" . $vehicle_id . "/edit?tab=vehicle");
 	}
 
-	public function store_insurance(InsuranceRequest $request) {
+	public function store_insurance(InsuranceRequest $request)
+    {
 		$vehicle = VehicleModel::find($request->get('vehicle_id'));
 		$vehicle->setMeta([
 			'ins_number' => $request->get("insurance_number"),
 			'ins_exp_date' => $request->get('exp_date'),
 			// 'documents' => $request->get('documents'),
 		]);
+
 		$vehicle->save();
-		if (Input::hasFile('documents') && Input::file('documents')->isValid()) {
+
+		if (Input::hasFile('documents') && Input::file('documents')->isValid())
+		{
 			$this->upload_doc(Input::file('documents'), 'documents', $vehicle->id);
 		}
 
@@ -195,37 +225,51 @@ class VehiclesController extends Controller {
 		// return redirect('vehicles/' . $request->get('vehicle_id') . '/edit?tab=insurance');
 	}
 
-	public function view_event($id) {
+	public function view_event($id)
+    {
 		// $data['acq'] = AcquisitionModel::whereVehicle_id($id)->get();
 		$data['vehicle'] = VehicleModel::where('id', $id)->get()->first();
+
 		return view("vehicles.view_event", $data);
 	}
 
 	public function assign_driver(Request $request) {
 		$records = User::meta()->where('users_meta.key', '=', 'vehicle_id')->where('users_meta.value', '=', $request->get('vehicle_id'))->get();
 		// remove records of this vehicle which are assigned to other drivers
-		foreach ($records as $record) {
+		foreach ($records as $record)
+		{
 			$record->vehicle_id = null;
 			$record->save();
 		}
+
 		$vehicle = VehicleModel::find($request->get('vehicle_id'));
 		$vehicle->driver_id = $request->get('driver_id');
 		$vehicle->save();
+
 		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $request->get('driver_id')]);
+
 		DriverLogsModel::create(['driver_id' => $request->get('driver_id'), 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
+
 		$driver = User::find($request->get('driver_id'));
-		if ($driver != null) {
+
+		if ($driver != null)
+		{
 			$driver->vehicle_id = $request->get('vehicle_id');
-			$driver->save();}
+			$driver->save();
+		}
+
 		return redirect('vehicles/' . $request->get('vehicle_id') . '/edit?tab=driver');
 	}
 
-	public function vehicle_review() {
+	public function vehicle_review()
+    {
 		$data['vehicles'] = VehicleModel::get();
+
 		return view('vehicles.vehicle_review', $data);
 	}
 
-	public function store_vehicle_review(VehiclReviewRequest $request) {
+	public function store_vehicle_review(VehiclReviewRequest $request)
+    {
 		// dd($request->all());
 		$petrol_card = array('flag' => $request->get('petrol_card'), 'text' => $request->get('petrol_card_text'));
 		$lights = array('flag' => $request->get('lights'), 'text' => $request->get('lights_text'));
@@ -281,20 +325,22 @@ class VehiclesController extends Controller {
 		return redirect()->route('vehicle_reviews');
 	}
 
-	public function vehicle_review_index() {
+	public function vehicle_review_index()
+    {
 		$data['reviews'] = VehicleReviewModel::get();
+
 		return view('vehicles.vehicle_review_index', $data);
 	}
 
 	public function review_edit($id) {
-		// dd($id);
 		$data['review'] = VehicleReviewModel::find($id);
 		$data['vehicles'] = VehicleModel::get();
+
 		return view('vehicles.vehicle_review_edit', $data);
 	}
 
-	public function update_vehicle_review(VehiclReviewRequest $request) {
-		// dd($request->all());
+	public function update_vehicle_review(VehiclReviewRequest $request)
+    {
 		$petrol_card = array('flag' => $request->get('petrol_card'), 'text' => $request->get('petrol_card_text'));
 		$lights = array('flag' => $request->get('lights'), 'text' => $request->get('lights_text'));
 		$invertor = array('flag' => $request->get('invertor'), 'text' => $request->get('invertor_text'));
@@ -349,45 +395,60 @@ class VehiclesController extends Controller {
 		return redirect()->route('vehicle_reviews');
 	}
 
-	public function destroy_vehicle_review(Request $request) {
+	public function destroy_vehicle_review(Request $request)
+    {
 		VehicleReviewModel::find($request->get('id'))->delete();
+
 		return redirect()->route('vehicle_reviews');
 	}
 
-	public function view_vehicle_review($id) {
+	public function view_vehicle_review($id)
+    {
 		$data['review'] = VehicleReviewModel::find($id);
+
 		return view('vehicles.view_vehicle_review', $data);
+    }
 
-	}
-
-	public function print_vehicle_review($id) {
+	public function print_vehicle_review($id)
+    {
 		$data['review'] = VehicleReviewModel::find($id);
+
 		return view('vehicles.print_vehicle_review', $data);
 	}
-    public function compartment($id){
+
+	public function compartment($id)
+    {
 	    $vehicleIds=VehicleModel::where('id',$id)->first();
+
 	    return view('vehicles.compartment',compact('vehicleIds'));
     }
-    public function createCompartment(Request $request){
+
+    public function createCompartment(Request $request)
+    {
 	    try{
             Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->amount]);
+
             return redirect()->route('vehicles.index');
 	    }catch (Exception $e){
 	        report($e);
         }
     }
+
     public function editCompartment($id){
 	    $compartment=Compartment::where('id',$id)->first();
 	    $vehicleModel=VehicleModel::where('id',$compartment->vehicle_id)->first();
+
 	    return view('vehicles.editCompartment',compact('compartment','vehicleModel'));
     }
+
     public function updateCompartment($id,Request $request){
 	    try {
             DB::BeginTransaction();
 
             $vehicle_compartment=Compartment::find($id);
 
-            if(!$vehicle_compartment) {
+            if(!$vehicle_compartment)
+            {
                 return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
             }
             $vehicle_compartment->update($request->only('name', 'vehicle_id', 'amount'));
@@ -395,22 +456,28 @@ class VehiclesController extends Controller {
             return redirect('vehicles/'.$request->vehicle_id.'/edit');
         } catch (Exception $e) {
             DB::rollback();
+
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
         }
 	}
+
 	public function destroyCompartment($id,Request $request){
         try {
             DB::BeginTransaction();
 
             $compartment=Compartment::find($id);
 
-            if(!$compartment) {
+            if(!$compartment)
+            {
                 return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
             }
+
             $compartment->delete();
+
             DB::commit();
         } catch (Exception $e) {
             DB::rollback();
+
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
         }
     }
