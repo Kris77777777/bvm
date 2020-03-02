@@ -200,6 +200,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
     Route::prefix('daily_transaction')->group(function (){
         Route::get('/booked_truck','BookingController@listBookedTruck');
+        Route::get('/prepare_delivery','BookingController@prepareDelivery');
+        Route::get('/listTruck','BookingController@listTruck');
     });
     Route::prefix('bookings')->group(function () {
         Route::get('/receipt/{id}', 'BookingsController@receipt')->middleware('userpermission:3');
