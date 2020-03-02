@@ -56,27 +56,25 @@ class Booking extends Model
 
     public static function listSuggestionDriver($params)
     {
-        $customer_location = CustomerLocation::with('directions')
-                                            ->where('customer_id', $params['customer_id'])
+        $customer_location = CustomerLocation::where('customer_id', $params['customer_id'])
                                             ->find($params['customer_location_id']);
 
         if (!$customer_location) {
             return false;
         }
 
-        return Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->directions->pluck('id'))->get();
+        return Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->direction_id)->get();
     }
 
     public static function listSuggestionDriverByBooking($params)
     {
-        $customer_location = CustomerLocation::with('directions')
-                                            ->where('customer_id', $params['customer_id'])
+        $customer_location = CustomerLocation::where('customer_id', $params['customer_id'])
                                             ->find($params['customer_location_id']);
 
         if (!$customer_location) {
             return false;
         }
 
-        return Driver::whereDriverCanBookByCustomerLocationDirectionsAndByBooking($customer_location->directions->pluck('id'), $params['booking_id'])->get();
+        return Driver::whereDriverCanBookByCustomerLocationDirectionsAndByBooking($customer_location->direction_id, $params['booking_id'])->get();
     }
 }

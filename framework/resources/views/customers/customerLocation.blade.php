@@ -38,7 +38,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Direction</label><br>
-                                    <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple" required>
+                                    <select style="color:black;" class="form-control" name="direction_id" id="direction_id" required>
+                                        <option value="">Select Direction</option>
                                         @foreach($directions as $direction)
                                             <option value="{{$direction->id}}">{{$direction->name}}</option>
                                         @endforeach
@@ -127,11 +128,6 @@
         });
 
         $(document).ready(function () {
-            $('#seeclt2-directions').select2({
-                tags: true,
-                placeholder: 'Select Direction'
-            });
-
             lat.on('input', function (e) {
                 setLatLng();
             });

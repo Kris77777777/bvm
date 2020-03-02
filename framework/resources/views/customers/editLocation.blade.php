@@ -38,9 +38,10 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Direction</label><br>
-                                <select style="color:black;" class="form-control" name="direction[]" id="seeclt2-directions" multiple="multiple" required>
+                                <select style="color:black;" class="form-control" name="direction_id" id="direction_id" required>
+                                    <option value="">Select Direction</option>
                                     @foreach($directions as $direction)
-                                        <option value="{{$direction->id}}">{{$direction->name}}</option>
+                                        <option value="{{$direction->id}}" {{ $direction->id == $customer_location->direction_id ? 'selected' : '' }}>{{$direction->name}}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -130,11 +131,6 @@
         });
 
         $(document).ready(function () {
-            $('#seeclt2-directions').select2({
-                tags: true,
-                placeholder: 'Select Direction'
-            }).val(<?php echo json_encode($customer_location->directions->pluck('id')) ?>).trigger('change');
-
             lat.on('input', function (e) {
                 setLatLng();
             });

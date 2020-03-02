@@ -22,7 +22,7 @@ trait BookingTrait
 
     public static function customerBookingTruck($request)
     {
-        $customer_location= CustomerLocation::with('directions')->find($request->customer_location_id);
+        $customer_location= CustomerLocation::find($request->customer_location_id);
 
         if(!$customer_location) {
             return [
@@ -30,7 +30,7 @@ trait BookingTrait
             ];
         }
 
-        $driver = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->directions->pluck('id'));
+        $driver = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->direction_id);
 
         $booking_compartment_ids = [];
 

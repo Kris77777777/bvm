@@ -18,7 +18,12 @@ class CreateCustomerLocationsTable extends Migration
             $table->unsignedBigInteger('customer_id');
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();
-            $table->string('address');
+            $table->string('province')->nullable();
+            $table->string('district')->nullable();
+            $table->string('commune')->nullable();
+            $table->string('village')->nullable();
+            $table->string('home_number')->nullable();
+            $table->unsignedBigInteger('direction_id')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

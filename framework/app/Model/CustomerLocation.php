@@ -11,12 +11,12 @@ class CustomerLocation extends Model
     use SoftDeletes, CustomerLocationTrait;
 
     protected $fillable = [
-        'customer_id', 'latitude', 'longitude','village','commune','district','province','home_number'
+        'customer_id', 'direction_id', 'latitude', 'longitude','village','commune','district','province','home_number'
     ];
 
-    public function directions()
+    public function direction()
     {
-        return $this->belongsToMany(Direction::Class, 'customer_location_directions');
+        return $this->belongsTo(Direction::Class);
     }
 
     public function customer()

@@ -5,22 +5,23 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Customers as CustomerRequest;
 use App\Model\Customer;
 use App\Model\CustomerLocation;
-use App\Model\CustomerLocationDirection;
 use App\Model\Direction;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
-use PhpParser\Node\Scalar\MagicConst\Dir;
 use Validator;
 use DB;
-use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
+
 class CustomersController extends Controller {
 	public function index() {
 		$data['data'] = Customer::all();
 		return view("customers.index", $data);
 	}
-	public function create() {
-		return view("customers.create");
+
+	public function create()
+    {
+        return view("customers.create");
 	}
+
 	public function store(CustomerRequest $request) {
 		$id = Customer::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
@@ -105,15 +106,7 @@ class CustomersController extends Controller {
 		$customer->gender = $request->get('gender');
 		$customer->save();
 		CustomerLocation::where('customer_id',$request->id)->delete();
-		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
-        CustomerLocation::create(['customer_id'=>$request->id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->address]);
-//        $num=count($request->direction);
-//        for($i=0;$i<$num;$i++){
-//            CustomerLocationDirection::create([
-//                "customer_location_id" =>$request->id,
-//                "direction_id" => $request->direction[$i]
-//            ]);
-//        }
+        CustomerLocation::create(['customer_id'=>$request->id, 'direction_id' => $request->direction_id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->address]);
 
 		/*
 			$meta = CustomerMeta::whereCustomer_id($request->get('id'))->first();
@@ -135,9 +128,9 @@ class CustomersController extends Controller {
 
     public function addLocation(Request $request)
     {
-        //$customer_location=CustomerLocation::create($request->only(' customer_id','latitude','longitude','address','province'));
-	        $customer_location=CustomerLocation::create([
+        $customer_location = CustomerLocation::create([
 	        'customer_id'=>$request->customer_id,
+            'direction_id' => $request->direction_id,
             'latitude' =>$request->latitude,
             'longitude'=>$request->longitude,
             'village' =>$request->village,
@@ -146,15 +139,16 @@ class CustomersController extends Controller {
             'province' =>$request->province,
             'home_number'=>$request->home_number
         ]);
-	    $customer_location->directions()->sync($request->direction);
+
         return redirect()->route('customers.index');
     }
 
     public function editLocation($id)
     {
         $directions = Direction::all();
-        $customer_location = CustomerLocation::with('customer', 'directions')->find($id);
-       // dd($customer_location);
+
+        $customer_location = CustomerLocation::with('customer')->find($id);
+
         return view('customers/editLocation',compact('customer_location','directions'));
 	}
 
@@ -163,14 +157,13 @@ class CustomersController extends Controller {
         try {
             DB::BeginTransaction();
 
-            $customer_location=CustomerLocation::find($id);
+            $customer_location = CustomerLocation::find($id);
 
             if(!$customer_location) {
                 return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
             }
-            $customer_location->update($request->only('latitude', 'longitude', 'village','commune','district','province','home_number'));
 
-            $customer_location->directions()->sync($request->direction);
+            $customer_location->update($request->only('latitude', 'direction_id', 'longitude', 'village','commune','district','province','home_number'));
 
             DB::commit();
 
@@ -190,7 +183,6 @@ class CustomersController extends Controller {
                 return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
             }
             $customer_location->delete();
-            CustomerLocationDirection::where('customer_location_id',$id)->delete();
             DB::commit();
             return redirect('customers/'.$request->customer_id.'/edit');
         } catch (Exception $e) {

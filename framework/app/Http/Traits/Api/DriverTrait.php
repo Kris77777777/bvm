@@ -12,16 +12,16 @@ trait DriverTrait
 {
     use BelongToMediaTrait;
 
-    public function scopeWhereDriverCanBookByCustomerLocationDirections($query, $customer_location_direction_ids)
+    public function scopeWhereDriverCanBookByCustomerLocationDirections($query, $customer_location_direction_id)
     {
-        return $query->with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
-                    ->where(function($query) use ($customer_location_direction_ids) {
-                        $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
+        return $query->with('bookings.customer_location', 'driver_vehicle.vehicle.compartments')
+                    ->where(function($query) use ($customer_location_direction_id) {
+                        $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_id) {
                             $query->whereIn('status', ['pending']);
                         })
-                        ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids) {
-                            $query->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
-                                    $query->whereIn('directions.id', $customer_location_direction_ids);
+                        ->orwhereHas('bookings', function ($query) use ($customer_location_direction_id) {
+                            $query->whereHas('customer_location', function ($query) use ($customer_location_direction_id) {
+                                    $query->where('direction_id', $customer_location_direction_id);
                                 });
                         });
                     })
@@ -31,16 +31,16 @@ trait DriverTrait
                     });
     }
 
-    public function scopeWhereDriverCanBookByCustomerLocationDirectionsAndByBooking($query, $customer_location_direction_ids, $booking_id)
+    public function scopeWhereDriverCanBookByCustomerLocationDirectionsAndByBooking($query, $customer_location_direction_id, $booking_id)
     {
-        return $query->with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
-            ->where(function($query) use ($customer_location_direction_ids, $booking_id) {
-                $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_ids) {
+        return $query->with('bookings.customer_location', 'driver_vehicle.vehicle.compartments')
+            ->where(function($query) use ($customer_location_direction_id, $booking_id) {
+                $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_id) {
                     $query->whereIn('status', ['pending']);
                 })
-                ->orwhereHas('bookings', function ($query) use ($customer_location_direction_ids, $booking_id) {
-                    $query->whereHas('customer_location.directions', function ($query) use ($customer_location_direction_ids) {
-                        $query->whereIn('directions.id', $customer_location_direction_ids);
+                ->orwhereHas('bookings', function ($query) use ($customer_location_direction_id, $booking_id) {
+                    $query->whereHas('customer_location', function ($query) use ($customer_location_direction_id) {
+                        $query->where('direction_id', $customer_location_direction_id);
                     })
                     ->orWhere('bookings.id', $booking_id);
                 });

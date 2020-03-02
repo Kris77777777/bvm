@@ -16,7 +16,7 @@ class DriverListSuggestionCustomerResource extends JsonResource
     {
         $compartments = $this->driver_vehicle->vehicle->compartments();
 
-        $available_compartments = $compartments
+        $available_compartments = $this->driver_vehicle->vehicle->compartments()
                                     ->where(function ($query) {
                                         $query->where('is_booked', 0)
                                             ->orWhereNull('is_booked');

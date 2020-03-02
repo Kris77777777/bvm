@@ -20,7 +20,8 @@ class DriverListSuggestionByBookingAdminResource extends JsonResource
                                             $query->where('is_booked', 0)
                                                 ->orWhereNull('is_booked')
                                                 ->orwhereHas('bookings', function ($query) use ($request) {
-                                                    $query->orWhere('bookings.id', $request->booking_id);
+                                                    $query->where('bookings.id', $request->booking_id)
+                                                        ->whereIn('bookings.status', ['pending']);
                                                 });
                                         });
 

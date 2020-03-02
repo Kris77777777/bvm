@@ -33,7 +33,7 @@ class VehicleController extends ApiController
     public function showSuggestionCustomer($id)
     {
         try {
-            $driver = Driver::with('bookings.customer_location.directions', 'driver_vehicle.vehicle.compartments')
+            $driver = Driver::with('bookings.customer_location', 'driver_vehicle.vehicle.compartments')
                             ->whereHas('driver_vehicle.vehicle.compartments', function ($query) {
                                 $query->where('compartments.is_booked', 0)
                                     ->orWhereNull('compartments.is_booked');
