@@ -68,10 +68,10 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/booking');
                 } else {
-                    alert('Cannot create booking');
+                    alert('Can not create booking');
                 }
             }).catch(err => {
-                alert('Cannot create booking');
+                alert('Can not create booking');
             })
         },
 

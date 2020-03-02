@@ -62,8 +62,6 @@
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                         </div>
                                         {!! Form::text('expected_at',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
-                                        {{--                                    <input type="text" class="form-control datepicker" placeholder="Select Date"/>--}}
-                                        {{--                                    <input class="form-control" v-model="expected_delivery" id="expected_delivery" name="expected_delivery"  placeholder="MM/DD/YYYY" type="text"/>--}}
                                     </div>
                                 </div>
                             </div>
