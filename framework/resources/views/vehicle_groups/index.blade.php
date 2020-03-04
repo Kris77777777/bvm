@@ -17,6 +17,7 @@
                     <table class="table" id="data_table">
   <thead class="thead-inverse">
     <tr>
+      <th>No</th>
       <th>@lang('fleet.groupName')</th>
       <th>@lang('fleet.description')</th>
       <th>@lang('fleet.vehicles')</th>
@@ -25,8 +26,9 @@
     </tr>
   </thead>
   <tbody>
-@foreach($data as $row)
+@foreach($data as $index => $row)
    <tr>
+       <td>{{$index+1}}</td>
       <td>
         {{$row->name}}
       </td>

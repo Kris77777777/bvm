@@ -17,6 +17,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
   <thead class="thead-inverse">
     <tr>
+      <th>No</th>
       <th>@lang('fleet.vehicle')</th>
       <th>@lang('fleet.review_by')</th>
       <th>@lang('fleet.reg_no')</th>
@@ -24,8 +25,9 @@
     </tr>
   </thead>
   <tbody>
-    @foreach($reviews as $r)
+    @foreach($reviews as $index => $r)
       <tr>
+        <td>{{$index+1}}</td>
         <td>{{$r->vehicle->make}} - {{$r->vehicle->model}} - {{$r->vehicle->types->displayname}}</td>
         <td>{{$r->user->name}}</td>
         <td>{{$r->reg_no}}</td>

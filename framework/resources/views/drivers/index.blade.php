@@ -26,7 +26,7 @@
                 <table class="table" id="data_table" style="padding-bottom: 15px">
                     <thead class="thead-inverse">
                     <tr>
-                        <th>#</th>
+                        <th>No</th>
                         <th>@lang('fleet.driverImage')</th>
                         <th>@lang('fleet.name')</th>
                         <th>@lang('fleet.email')</th>
@@ -38,9 +38,9 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($data as $row)
+                    @foreach($data as $index => $row)
                         <tr>
-                            <td>{{$row->id}}</td>
+                            <td>{{$index+1}}</td>
                             <td>
                                 @if($row->getMeta('driver_image') != null)
                                     @if(starts_with($row->getMeta('driver_image'),'http'))

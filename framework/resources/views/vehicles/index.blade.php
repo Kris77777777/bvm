@@ -28,6 +28,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
+                            <th>No</th>
                             <th>@lang('fleet.vehicleImage')</th>
                             <th>@lang('fleet.make')</th>
                             <th>@lang('fleet.model')</th>
@@ -41,8 +42,9 @@
                         </thead>
                         <tbody>
 
-                        @foreach($data as $row)
+                        @foreach($data as $index => $row)
                             <tr>
+                                <td>{{$index+1}}</td>
                                 <td>
                                     @if($row->vehicle_image != null)
                                         <img src="{{url('uploads/'.$row->vehicle_image)}}" height="70px" width="70px">

@@ -17,7 +17,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
-                            <th>#</th>
+                            <th>No</th>
                             <th style="width:20% !important;">@lang('fleet.product_image')</th>
                             <th style="width:20% !important;">@lang('fleet.product_name')</th>
                             <th style="width:20% !important;">@lang('fleet.product_code')</th>
@@ -26,9 +26,9 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($data as $row)
+                        @foreach($data as $index => $row)
                             <tr>
-                                <td>{{$row->id}}</td>
+                                <td>{{$index+1}}</td>
                                 <td>
                                     @if($row->image != null)
                                         <img src="{{URL::to('./uploads')}}/{{$row->image}}" style='width: 70px;height: 70px;'>
