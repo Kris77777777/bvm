@@ -101,10 +101,10 @@
                                             <a href="{{url('/customers/location/'.$location->id.'/edit')}}"​>
                                                 <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
-                                            <a data-id="{{$location->id}}" data-toggle="modal" data-target="#myModal" >
+                                            <a data-id="{{$location->id}}" data-toggle="modal" data-target="#myModal{{$location->id}}">
                                                 <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                             </a>
-                                            <div id="myModal" class="modal fade" role="dialog">
+                                            <div id="myModal{{$location->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
                                                     <!-- Modal content-->
                                                     <div class="modal-content">
@@ -116,8 +116,9 @@
                                                             <p>@lang('fleet.confirm_delete')</p>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <button id="delete-btn" class="btn btn-danger" type="button"
-                                                                    data-id="{{$location->id}}" data-recordid ="{{$location->id}}" >@lang('fleet.delete')</button>
+                                                            <button id="btn_delete" class="btn btn-danger delete-btn" type="button"
+                                                                    data-id="{{$location->id}}" data-recordid ="{{$location->id}}" >@lang('fleet.delete')
+                                                            </button>
                                                             <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                                         </div>
                                                     </div>
@@ -138,8 +139,6 @@
     </div>
     <!-- Modal -->
 
-
-    <!-- Modal -->
 @endsection
 @section('script')
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
@@ -149,8 +148,9 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         });
-        $("#delete-btn").on('click', function(){
+        $(".delete-btn").on('click', function(){
             var recordID = $(this).data('recordid');
+            $("#myModal"+recordID).hide();
             var token = $(this).data('token');
             $.ajax({
                 headers:{
@@ -160,12 +160,11 @@
                 type: 'POST',
                 data: {id : recordID},
                 dataType: 'json',
+            }).done(function () {
+               location.reload();
+            }).fail(function () {
+                location.reload();
             });
-            $("#myModal").hide();
-             setInterval('refreshPage()', 5000);
         });
-        function refreshPage() {
-            location.reload();
-        }
     </script>
 @endsection

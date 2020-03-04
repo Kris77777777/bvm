@@ -15,6 +15,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
+                            <th>No</th>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
                             <th>Booking Date & Time</th>
@@ -24,8 +25,9 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($bookings as $booking)
+                        @foreach($bookings as $index => $booking)
                             <tr>
+                                <td>{{$index+1}}</td>
                                 <td>{{$booking->id}}</td>
                                 <td>{{$booking->customer->name}}</td>
                                 <td>{{$booking->created_at}}</td>
@@ -39,7 +41,7 @@
                                     @if($booking->status=='completed')
                                     style=" color:#3674B3" ;
                                     @endif
-                                    @if($booking->status=='cancel')
+                                    @if($booking->status=='canceled')
                                     style=" color:#FA8072" ;
                                         @endif
                                 >{{$booking->status}}</td>
@@ -53,7 +55,7 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             @if($booking->is_quick_booking==0)
                                                 <a class="dropdown-item"
-                                                   @if($booking->status!='pending') href="{{url('booking/')}}" @endif
+                                                   @if($booking->status!='pending') href="{{url('#')}}" @endif
                                                    @if($booking->status =='pending') href="{{url('booking/'.$booking->id.'/edit')}}"
                                                    @endif
                                                    @if($booking->status!='pending')
@@ -69,7 +71,7 @@
                                                 </a>
                                             @endif
                                             @if($booking->is_quick_booking==1)
-                                                <a @if($booking->status!='pending')href="{{url('booking/')}}" @endif
+                                                <a @if($booking->status!='pending')href="{{url('#')}}" @endif
                                                 @if($booking->status== 'pending')href="{{url('booking/'.$booking->id.'/quickbooking')}}"
                                                    @endif
                                                    class="dropdown-item"

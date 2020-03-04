@@ -4,11 +4,9 @@ use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
 use App\Http\Resources\Driver\DriverListSuggestionByBookingAdminResource;
 use App\Model\Booking;
 use App\Model\Product;
-use App\Model\VehicleModel;
 use DB;
 use App\Model\Compartment;
 use League\Flysystem\Exception;
-use Zend\Http\Request;
 
 class BookingController extends Controller
 {
@@ -103,7 +101,8 @@ class BookingController extends Controller
         try{
             $booking = Booking::with('customer', 'compartments', 'driver.driver_vehicle.vehicle', 'customer_location','products','quick_booking_products')->find($id);
 
-            if(!$booking) {
+            if(!$booking)
+            {
                 return $this->fail('Booking not found', 200);
             }
 
@@ -153,6 +152,7 @@ class BookingController extends Controller
     public function confirmBooking($id)
     {
         try{
+
             Booking::where('id',$id)->where('status','pending')->update(['status'=>'confirmed']);
         }catch (Exception $exception){
             report($exception);
@@ -162,7 +162,9 @@ class BookingController extends Controller
     public function cancelBooking($id)
     {
         try{
-            Booking::find($id)->where('status','pending')->update(['status'=>'canceled']);
+            Booking::where('id',$id)->where('status','pending')->update(['status'=>'canceled']);
+            $booking=Booking::with('compartments')->find($id);
+            $booking->compartments()->update(['is_booked' => 0]);
         }catch (Exception $exception){
             report($exception);
         }

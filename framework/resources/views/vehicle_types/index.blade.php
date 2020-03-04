@@ -15,7 +15,7 @@
                     <table class="table" id="data_table">
   <thead class="thead-inverse">
     <tr>
-      <th>#</th>
+      <th>No</th>
       <th>@lang('fleet.icon_img')</th>
       <th>@lang('fleet.vehicle_type')</th>
       <th>@lang('fleet.displayname')</th>
@@ -27,9 +27,9 @@
   </thead>
   <tbody>
 
-  @foreach($data as $row)
+  @foreach($data as $index => $row)
    <tr>
-      <td>{{$row->id}}</td>
+      <td>{{$index+1}}</td>
       <td>
         @if($row->icon != null)
         <img src="{{url('uploads/'.$row->icon)}}" height="70px" width="70px">

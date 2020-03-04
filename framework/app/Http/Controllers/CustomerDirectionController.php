@@ -9,12 +9,12 @@ class CustomerDirectionController extends Controller
     public function direction()
     {
         $directions=Direction::all();
-        return view('customers.customerDirectionListing',compact('directions'));
+        return view('customerDirection.customerDirectionListing',compact('directions'));
     }
 
     public function createDirection()
     {
-        return view('customers.direction');
+        return view('customerDirection.direction');
     }
 
     public function addDirection(Request $request){
@@ -29,7 +29,7 @@ class CustomerDirectionController extends Controller
     public function editDirection($id)
     {
         $direction=Direction::where('id',$id)->first();
-        return view('customers.editDirection',compact('direction'));
+        return view('customerDirection.editDirection',compact('direction'));
     }
 
     public function updateDirection(Request $request)

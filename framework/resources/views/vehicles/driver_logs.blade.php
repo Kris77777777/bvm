@@ -15,16 +15,16 @@
                     <table class="table" id="data_table">
                       <thead class="thead-inverse">
                         <tr>
-                          <th>#</th>
+                          <th>No</th>
                           <th>@lang('fleet.vehicle')</th>
                           <th>@lang('fleet.driver')</th>
                           <th>@lang('fleet.assigned_on')</th>
                         </tr>
                       </thead>
                       <tbody>
-                      @foreach($logs as $row)
+                      @foreach($logs as $index => $row)
                         <tr>
-                          <td>{{$row->id}}</td>
+                          <td>{{$index+1}}</td>
                           <td>{{$row->vehicle->make ?? ''}} - {{$row->vehicle->model ?? ''}} - {{$row->vehicle->license_plate ?? ''}}</td>
                           <td>{{$row->driver->name ?? '' }}</td>
                           <td>{{date('d-m-Y g:i A',strtotime($row->date))}}</td>

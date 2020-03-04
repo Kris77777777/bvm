@@ -19,16 +19,16 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
-                            <th>#</th>
+                            <th>No</th>
                             <th>@lang('Direction Name')</th>
                             <th>@lang('Description')</th>
                             <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($directions as $direction)
+                        @foreach($directions as $index => $direction)
                             <tr>
-                                <td>{{$direction->id}}</td>
+                                <td>{{$index+1}}</td>
                                 <td>{{$direction->name}}</td>
                                 <td>{{$direction->description}}</td>
                                 <td>

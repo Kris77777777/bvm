@@ -18,6 +18,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
+                            <th>No</th>
                             <th>@lang('fleet.name')</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
@@ -26,8 +27,9 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($data as $row)
+                        @foreach($data as $index => $row)
                             <tr>
+                                <td>{{$index+1}}</td>
                                 <td>{{$row->name}}</td>
                                 <td>{{$row->email}}</td>
                                 <td>{{$row->getMeta('mobno')}}</td>

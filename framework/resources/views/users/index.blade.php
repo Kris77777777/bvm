@@ -15,7 +15,7 @@
                     <table class="table" id="data_table">
                         <thead class="thead-inverse">
                         <tr>
-                            <th>#</th>
+                            <th>No</th>
                             <th>@lang('fleet.profile_photo')</th>
                             <th>@lang('fleet.name')</th>
                             <th>@lang('fleet.email')</th>
@@ -24,20 +24,20 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($data as $row)
+                        @foreach($data as $index => $row)
                             <tr>
-                                <th>{{$row->id}}</th>
-                                <th>
+                                <td>{{$index+1}}</td>
+                                <td>
                                     @if($row->getMeta('profile_image') != null)
                                         <img src="{{url('uploads/'.$row->getMeta('profile_image'))}}" height="70px"
                                              width="70px">
                                     @else
                                         <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
                                     @endif
-                                </th>
-                                <th>{{$row->name}}</th>
-                                <th>{{$row->email}}</th>
-                                <th>{{$row->created_at}}</th>
+                                </td>
+                                <td>{{$row->name}}</td>
+                                <td>{{$row->email}}</td>
+                                <td>{{$row->created_at}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"
