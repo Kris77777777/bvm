@@ -35,10 +35,10 @@
                             </div>
                         </div>
                     </div>
-                        <div class="col-md-12">
-                            {!! Form::submit(__('Add Direction'), ['class' => 'btn btn-success']) !!}
-                        </div>
-                        {!! Form::close() !!}
+                    <div class="col-md-12">
+                        {!! Form::submit(__('Add Direction'), ['class' => 'btn btn-success']) !!}
+                    </div>
+                    {!! Form::close() !!}
                 </div>
             </div>
         </div>

@@ -10,7 +10,7 @@ use DB;
 
 class CustomerLocationController extends Controller
 {
-    public function location($id)
+    public function create($id)
     {
         $customers =Customer::find($id);
         $directions=Direction::all('id','name');
@@ -18,7 +18,7 @@ class CustomerLocationController extends Controller
         return view('customerLocation.customerLocation',compact('customers','directions'));
     }
 
-    public function addLocation()
+    public function store()
     {
         CustomerLocation::create([
             'customer_id'=>Request()->customer_id,
@@ -34,7 +34,7 @@ class CustomerLocationController extends Controller
         return redirect()->route('customers.index');
     }
 
-    public function editLocation($id)
+    public function edit($id)
     {
         $directions = Direction::all();
 
@@ -43,7 +43,7 @@ class CustomerLocationController extends Controller
         return view('customerLocation/editLocation',compact('customer_location','directions'));
     }
 
-    public function updateLocation($id)
+    public function update($id)
     {
         try {
             DB::BeginTransaction();
@@ -64,7 +64,7 @@ class CustomerLocationController extends Controller
         }
     }
 
-    public function destroyLocation($id)
+    public function destroy($id)
     {
         try {
 

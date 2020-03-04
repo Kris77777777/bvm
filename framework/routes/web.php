@@ -147,13 +147,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('customers')->group(function () {
-        Route::get('/{id}/location','CustomerLocationController@location');
+        Route::get('/{id}/location','CustomerLocationController@create');
 
         Route::prefix('location')->group(function () {
-            Route::get('/{id}/edit', 'CustomerLocationController@editLocation');
-            Route::post('/{id}/update', 'CustomerLocationController@updateLocation');
-            Route::post('/{id}/delete', 'CustomerLocationController@destroyLocation');
-            Route::post('/add', 'CustomerLocationController@addLocation');
+            Route::get('/{id}/edit', 'CustomerLocationController@edit');
+            Route::post('/{id}/update', 'CustomerLocationController@update');
+            Route::post('/{id}/delete', 'CustomerLocationController@destroy');
+            Route::post('/add', 'CustomerLocationController@store');
             Route::get('/list_by_customer', 'CustomerLocationController@listLocationByCustomer');
         });
 
@@ -161,12 +161,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('direction')->group(function () {
-        Route::get('/', 'CustomerDirectionController@direction');
-        Route::get('/create', 'CustomerDirectionController@createDirection');
-        Route::post('/add', 'CustomerDirectionController@addDirection');
-        Route::get('/{id}/edit', 'CustomerDirectionController@editDirection');
-        Route::post('/update', 'CustomerDirectionController@updateDirection');
-        Route::delete('/{id}', 'CustomerDirectionController@destroyDirection');
+        Route::get('/', 'DirectionController@index');
+        Route::get('/create', 'DirectionController@create');
+        Route::post('/add', 'DirectionController@store');
+        Route::get('/{id}/edit', 'DirectionController@edit');
+        Route::post('/update', 'DirectionController@update');
+        Route::delete('/{id}', 'DirectionController@destroy');
     });
 
     Route::prefix('product')->group(function () {

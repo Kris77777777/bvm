@@ -4,20 +4,20 @@
 namespace App\Http\Controllers;
 use App\Model\Direction;
 
-class CustomerDirectionController extends Controller
+class DirectionController extends Controller
 {
-    public function direction()
+    public function index()
     {
         $directions=Direction::all();
-        return view('customerDirection.customerDirectionListing',compact('directions'));
+        return view('direction.index',compact('directions'));
     }
 
-    public function createDirection()
+    public function create()
     {
-        return view('customerDirection.direction');
+        return view('direction.create');
     }
 
-    public function addDirection(Request $request){
+    public function store(Request $request){
         try{
             Direction::create(['name'=>$request->name,'description'=>$request->description]);
             return redirect('direction');
@@ -26,13 +26,13 @@ class CustomerDirectionController extends Controller
         }
     }
 
-    public function editDirection($id)
+    public function edit($id)
     {
         $direction=Direction::where('id',$id)->first();
-        return view('customerDirection.editDirection',compact('direction'));
+        return view('direction.edit',compact('direction'));
     }
 
-    public function updateDirection(Request $request)
+    public function update(Request $request)
     {
         try {
             DB::BeginTransaction();
@@ -54,7 +54,7 @@ class CustomerDirectionController extends Controller
         }
     }
 
-    public function destroyDirection(Request $request)
+    public function destroy(Request $request)
     {
         Direction::where('id',$request->id)->delete();
 
