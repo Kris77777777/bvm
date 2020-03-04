@@ -40,7 +40,7 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             <a class="dropdown-item"
                                                href="{{ url("direction/".$direction->id."/edit")}}"><span aria-hidden="true"
-                                                                                                     class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                                                                          class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
                                             <a class="dropdown-item" data-id="{{$direction->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
@@ -86,7 +86,7 @@
     </div>
 
     <!-- Modal -->
-    @endsection
+@endsection
 @section("script")
     <script type="text/javascript">
         $("#del_btn").on("click", function () {
