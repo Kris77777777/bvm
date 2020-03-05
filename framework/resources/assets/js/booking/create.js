@@ -128,7 +128,8 @@ new Vue({
     watch: {
         customer_id(newValue, oldValue) {
             if(oldValue != null) {
-                this.customer_location_id = null;
+                $('.location-select2').val(null).trigger('change');
+                this.temp_product_compartment.location_id = null;
             }
         },
 

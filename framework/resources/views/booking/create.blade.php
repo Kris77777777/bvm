@@ -73,10 +73,11 @@
                                 </div>
                             </div>
                         </div>
+                        <h3>- Sale Orders</h3>
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
-                                    <thead>
+                                    <thead class="table-info">
                                         <tr>
                                             <th>No</th>
                                             <th width="200px">Location</th>
@@ -93,7 +94,7 @@
                                             <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
                                             <th><input type="button" class="btn btn-danger" value="Remove"  style="width: 85px" @click="removeCompartment(index)"></th>
                                         </tr>
-                                        <tr>
+                                        <tr v-show="product_compartments.length !== compartments.length">
                                             <td>
                                                 @{{ product_compartments.length + 1 }}
                                             </td>
