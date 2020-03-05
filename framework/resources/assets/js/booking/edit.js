@@ -2,130 +2,143 @@
 new Vue({
     el:'#editBooking',
     data:{
-            booking_id: booking.id,
-            customers: '',
-            locations: '',
-            drivers:'',
-            products: products,
-            selected_driver_index: null,
-            selected_product_index: null,
-            selected_compartment_index: null,
-            compartments: null,
-            driver_id: booking.driver_id,
-            customer_id: booking.customer_id,
-            customer_location_id: booking.customer_location_id,
-            expected_at: booking.exected_at,
-            description: booking.description,
-            compartment_id: '',
-            product_id: '',
-            product_and_compartment_ids: [],
-    },
-    mounted() {
-        this.product_and_compartment_ids = booking.compartments.map(item => {
-           return {
-               'compartment_amount' : item.amount,
-               'compartment_name' : item.name,
-               'compartment_id' : item.id,
-               'product_id' : item.pivot.product_id,
-               'product_name' : this.products.find(product => product.id == item.pivot.product_id).name
-           }
-        });
-
-
-        axios
-            .get(url + '/customers/location/list_by_customer?customer_id=' + this.customer_id)
-            .then(response => {
-                if (response.data.success) {
-                    this.locations = response.data.data;
-                    this.getTruck();
-                } else {
-                    alert('Could not get location data');
-                }
-            });
-    },
-    methods:{
-        getTruck() {
-            axios.get(url + "/booking/truck/list_suggestion_by_booking?booking_id="+this.booking_id+"&customer_location_id="+this.customer_location_id+"&customer_id="+this.customer_id)
-                .then(response=>{
-                    if(response.data.success){
-                        this.drivers = response.data.data;
-                        if(this.driver_id) {
-                            this.selected_driver_index = this.drivers.findIndex(driver => driver.driver_id == this.driver_id);
-                        }
-                    }
-                    else {
-                        alert('Could not get driver data');
-                    }
-                })
+        locations: locations,
+        products: products,
+        compartments: compartments,
+        expected_at: booking.exected_at,
+        description: booking.description,
+        product_compartments: product_compartments,
+        temp_product_compartment:{
+            location_id: booking.customer_location_id
         },
+        is_quick_booking: booking.is_quick_booking,
+        is_confirm: true
+    },
 
-        submit() {
-            this.expected_at = $('#expected_at').val();
-
-            axios.post(`${url}/booking/${this.booking_id}/update`,{
-                'customer_location_id' : this.customer_location_id,
+    methods:{
+        submit(){
+            this.expected_at= $('#expected_at').val();
+            if(!this.expected_at || !this.product_compartments.length) {
+                alert('Please fill all field and Sale Order to submit booking');
+                return false;
+            }
+            axios.post(`${url}/booking/${booking.id}/update`,{
                 'customer_id':this.customer_id,
-                'driver_id':this.driver_id,
                 'expected_at':this.expected_at,
-                'product_and_compartment_ids':this.product_and_compartment_ids,
+                'product_compartments':this.product_compartments,
+                'is_confirm': this.is_confirm
             }).then(res => {
                 if(res.data.success) {
-                     window.location.replace(url + '/booking');
+                    window.location.replace(url + '/booking');
                 } else {
-                    alert('Cannot update booking');
+                    alert('Can not create booking');
                 }
             }).catch(err => {
-                alert('Cannot update booking');
+                alert('Can not create booking');
             })
         },
 
-        submitCompartment() {
-            if(this.selected_compartment_index != null && this.selected_product_index != null) {
-                if(this.product_and_compartment_ids.findIndex(item => item.compartment_id === this.compartments[this.selected_compartment_index].id) === -1) {
-                    //New Compartment
-                    this.product_and_compartment_ids.push({
-                        product_id: this.products[this.selected_product_index].id,
-                        product_name: this.products[this.selected_product_index].name,
-                        compartment_id: this.compartments[this.selected_compartment_index].id,
-                        compartment_name: this.compartments[this.selected_compartment_index].name,
-                        compartment_amount:this.compartments[this.selected_compartment_index].amount
-                    });
-
-                    this.selected_product_index = null;
-                    this.selected_compartment_index = null;
-
-                    $('#myModal').modal('hide');
-                } else {
-                    alert('Compartment already booked.');
-                }
-            } else {
-                alert('Please select product and compartment.');
-            }
+        checkVehicleNotInProductCompartment(vehicle_id) {
+            console.log(vehicle_id);
+            return this.product_compartments.findIndex(product_compartment => {
+                return this.compartments.findIndex(compartment => compartment.id === product_compartment.compartment_id && compartment.vehcle_id === vehicle_id) !== -1;
+            }) === -1;
         },
 
         removeCompartment(index) {
-            Vue.delete(this.product_and_compartment_ids, index);
+            const compartment = this.compartments.find(compartment => compartment.id === this.product_compartments[index].compartment_id);
+            Vue.delete(this.product_compartments, index);
+
+            if(!compartment.original_direction && this.checkVehicleNotInProductCompartment(compartment.vehicle_id)) {
+                this.compartments.forEach(item => {
+                    if(item.vehicle_id === compartment.vehicle_id) {
+                        item.direction_id = null;
+                    }
+                });
+            }
+
+            this.resetSelect2Options($('.compartment-select2'));
         },
+
+        addProductCompartment()
+        {
+            if(!this.temp_product_compartment.location_id || !this.temp_product_compartment.compartment_id || !this.temp_product_compartment.product_id) {
+                alert('Please fill all field to add new sale order.');
+                return false;
+            }
+
+            if(this.product_compartments.findIndex(item => item.compartment_id === this.temp_product_compartment.compartment_id) !== -1) {
+                alert('Compartment already added.');
+                return false;
+            }
+
+            const compartment = this.compartments.find(compartment => compartment.id === this.temp_product_compartment.compartment_id);
+            const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
+
+            if(!compartment.original_direction_id) {
+                this.compartments.forEach(item => {
+                    if(item.vehicle_id === compartment.vehicle_id) {
+                        item.direction_id = location.direction_id;
+                    }
+                });
+            }
+
+            this.product_compartments.push(Object.assign({}, this.temp_product_compartment));
+            this.clearProductCompartment();
+        },
+
+        getCompartmentLabel(id)
+        {
+            const compartment = this.compartments.find(compartment => compartment.id === id);
+
+            if(!compartment) {
+                return '';
+            }
+
+            return compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount;
+        },
+
+        resetSelect2Options(target)
+        {
+            var select2Instance = target.data('select2');
+            var resetOptions = select2Instance.options.options;
+            target.select2('destroy').select2(resetOptions)
+        },
+
+        clearProductCompartment()
+        {
+            this.temp_product_compartment = {
+                location_id: booking.customer_location_id
+            };
+
+            if(!this.is_quick_booking) {
+                $('.location-select2').val(null).trigger('change');
+            }
+
+            $('.product-select2').val(null).trigger('change');
+            const compartment_select2 = $('.compartment-select2');
+            compartment_select2.val(null).trigger('change');
+            this.resetSelect2Options(compartment_select2);
+        }
     },
-    watch: {
-        selected_driver_index(newValue, oldValue) {
-            if(oldValue != null) {
-                this.compartments = null;
-                this.product_and_compartment_ids = [];
-            }
 
-            if(newValue != null) {
-                this.driver_id = this.drivers[this.selected_driver_index].driver_id;
-                this.compartments = this.drivers[this.selected_driver_index].available_compartments;
-            }
-        },
+    computed: {
+        filtered_compartments()
+        {
+            return this.compartments.filter(compartment => {
+                if(this.product_compartments.findIndex(item => item.compartment_id === compartment.id) !== -1) {
+                    return false;
+                }
 
-        customer_location_id(newValue, oldValue) {
-            if(oldValue != null) {
-                this.drivers = null;
-                this.selected_driver_index = null;
-                this.driver_id = null;
-            }
+                if(!this.locations || (!compartment.original_direction_id && !compartment.direction_id)) return true;
+
+                const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
+
+                if(!location) {
+                    return true;
+                }
+                return compartment.original_direction_id === location.direction_id || compartment.direction_id === location.direction_id;
+            });
         }
     }
 });

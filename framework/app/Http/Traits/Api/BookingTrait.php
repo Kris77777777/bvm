@@ -56,7 +56,24 @@ trait BookingTrait
             ];
         }
 
-        $booking = self::create($request->only('driver_id', 'customer_location_id', 'note') + [
+        $compartment = $driver->driver_vehicle->vehicle->compartments[0] ?? null;
+
+        if(!$compartment) {
+            return [
+                'error_message' => 'Vehicle has already booked.'
+            ];
+        }
+
+        $direction_id = Compartment::getDirectionOfVehicle($compartment);
+
+        if(!($direction_id == null || $customer_location->direction_id == $direction_id))
+        {
+            return [
+                'error_message' => 'Vehicle and your location has wrong direction.'
+            ];
+        }
+
+        $booking = self::create($request->only('note') + [
                 'status' => 'pending',
                 'customer_id' => auth()->user()->id,
                 'expected_at' => $request->expected_date . ' ' . $request->expected_time
@@ -70,7 +87,8 @@ trait BookingTrait
                 BookingCompartment::create([
                     'booking_id' => $booking->id,
                     'compartment_id' => $compartment_id,
-                    'product_id' => $product_id
+                    'product_id' => $product_id,
+                    'customer_location_id' => $request->customer_location_id
                 ]);
             }
         }

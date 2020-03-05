@@ -2,11 +2,13 @@
 
 
 namespace App\Http\Controllers;
+
 use App\Model\CustomerLocation;
 use App\Model\Customer;
 use App\Model\Direction;
 use App\Model\CustomerLocationDirection;
 use DB;
+use Illuminate\Http\Request;
 
 class CustomerLocationController extends Controller
 {
@@ -67,9 +69,7 @@ class CustomerLocationController extends Controller
     public function destroy($id)
     {
         try {
-
             $customer_location=CustomerLocation::find($id);
-
 
             if(!$customer_location)
             {
@@ -81,13 +81,12 @@ class CustomerLocationController extends Controller
 
             return redirect('customers/'.Request()->customer_id.'/edit');
         } catch (Exception $e) {
-
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
         }
     }
 
     public function listLocationByCustomer()
     {
-        return $this->ok(CustomerLocation::where('customer_id', request('customer_id'))->get());
+        return $this->ok(CustomerLocation::select('id', 'direction_id', 'village')->where('customer_id', request('customer_id'))->get());
     }
 }

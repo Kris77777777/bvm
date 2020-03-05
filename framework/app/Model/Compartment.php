@@ -14,4 +14,32 @@ class Compartment extends Model
     {
         return $this->belongsToMany(Booking::class, 'booking_compartments');
     }
+
+    public function pending_bookings()
+    {
+        return $this->belongsToMany(Booking::class, 'booking_compartments')->whereIn('status', ['pending'])->withPivot(['customer_location_id', 'product_id']);
+    }
+
+    public function vehicle()
+    {
+        return $this->belongsTo(VehicleModel::class);
+    }
+
+    public static function getDirectionOfVehicle($compartment)
+    {
+        $direction_id = null;
+        foreach ($compartment->vehicle->compartments as $all_compartment)
+        {
+            if(!$all_compartment->is_booked) continue;
+            foreach ($all_compartment->pending_bookings as $booking) {
+                $customer_location = CustomerLocation::find($booking->pivot->customer_location_id);
+
+                if($customer_location) $direction_id = $customer_location->direction_id;
+            }
+
+            if($direction_id) break;
+        }
+
+        return $direction_id;
+    }
 }

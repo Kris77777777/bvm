@@ -17,6 +17,7 @@ class CreateBookingCompartmentsTable extends Migration
             $table->unsignedBigInteger('booking_id');
             $table->unsignedBigInteger('compartment_id');
             $table->unsignedBigInteger('product_id');
+            $table->unsignedBigInteger('customer_location_id');
         });
     }
 

@@ -1,53 +1,57 @@
 <?php
+
 use App\Model\VehicleTypeModel;
+
 Route::get('fare', function () {
 
-	$no_seats = VehicleTypeModel::pluck('seats')->toArray();
-	dd(max($no_seats));
+    $no_seats = VehicleTypeModel::pluck('seats')->toArray();
+    dd(max($no_seats));
 
-	$input = array("Neo", "Morpheus", "Trinity", "Cypher", "Tank");
-	$rand_keys = array_rand($input);
-	dd($rand_keys);
+    $input = array("Neo", "Morpheus", "Trinity", "Cypher", "Tank");
+    $rand_keys = array_rand($input);
+    dd($rand_keys);
 });
+
 use Minishlink\WebPush\Subscription;
 use Minishlink\WebPush\WebPush;
+
 Route::get('notify-test', function () {
-	// sample notification testing
-	$auth = array(
-		'VAPID' => array(
-			'subject' => 'Alert about new post',
-			'publicKey' => 'BKt+swntut+5W32Psaggm4PVQanqOxsD5PRRt93p+/0c+7AzbWl87hFF184AXo/KlZMazD5eNb1oQVNbK1ti46Y=',
-			'privateKey' => 'NaMmQJIvddPfwT1rkIMTlgydF+smNzNXIouzRMzc29c=', // in the real world, this would be in a secret file
-		),
-	);
+    // sample notification testing
+    $auth = array(
+        'VAPID' => array(
+            'subject' => 'Alert about new post',
+            'publicKey' => 'BKt+swntut+5W32Psaggm4PVQanqOxsD5PRRt93p+/0c+7AzbWl87hFF184AXo/KlZMazD5eNb1oQVNbK1ti46Y=',
+            'privateKey' => 'NaMmQJIvddPfwT1rkIMTlgydF+smNzNXIouzRMzc29c=', // in the real world, this would be in a secret file
+        ),
+    );
 
-	$select1 = DB::table('push_notification')->select('*')->get()->toArray();
-	$webPush = new WebPush($auth);
-	foreach ($select1 as $fetch) {
-		$sub = Subscription::create([
-			'endpoint' => $fetch->endpoint, // Firefox 43+,
-			'publicKey' => $fetch->publickey, // base 64 encoded, should be 88 chars
-			'authToken' => $fetch->authtoken, // base 64 encoded, should be 24 chars
-			'contentEncoding' => $fetch->contentencoding,
-		]);
+    $select1 = DB::table('push_notification')->select('*')->get()->toArray();
+    $webPush = new WebPush($auth);
+    foreach ($select1 as $fetch) {
+        $sub = Subscription::create([
+            'endpoint' => $fetch->endpoint, // Firefox 43+,
+            'publicKey' => $fetch->publickey, // base 64 encoded, should be 88 chars
+            'authToken' => $fetch->authtoken, // base 64 encoded, should be 24 chars
+            'contentEncoding' => $fetch->contentencoding,
+        ]);
 
-		$array = array(
-			'title' => "test",
-			'body' => "test",
-			'img' => url('files/' . Hyvikk::get('icon_img')),
-			'url' => url('/'),
-		);
-		$object = json_encode($array);
+        $array = array(
+            'title' => "test",
+            'body' => "test",
+            'img' => url('files/' . Hyvikk::get('icon_img')),
+            'url' => url('/'),
+        );
+        $object = json_encode($array);
 
-		$webPush->sendNotification($sub, $object);
+        $webPush->sendNotification($sub, $object);
 
-		foreach ($webPush->flush() as $report) {
+        foreach ($webPush->flush() as $report) {
 
-			$endpoint = $report->getRequest()->getUri()->__toString();
+            $endpoint = $report->getRequest()->getUri()->__toString();
 
-		}
+        }
 
-	}
+    }
 
 });
 
@@ -62,14 +66,13 @@ Route::get('upgrade3', 'UpdateVersion@upgrade3')->middleware('canInstall');
 Auth::routes();
 
 Route::get("/clear_cache", function () {
-	Artisan::call('cache:clear');
-	Artisan::call('view:clear');
+    Artisan::call('cache:clear');
+    Artisan::call('view:clear');
 });
 
 Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth']);
 Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
     Route::prefix('reports')->group(function () {
-
         Route::prefix('income')->group(function () {
             Route::get('/', 'ReportsController@income')->middleware('userpermission:4');
             Route::post('/', 'ReportsController@income_post')->middleware('userpermission:4');
@@ -129,6 +132,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         // Route::post("parts", "ReportsController@parts_post")->name("reports.parts");
         Route::post("delinquent", "ReportsController@delinquent_post")->name("reports.delinquent")->middleware('userpermission:4');
     });
+
     Route::prefix('vehicle')->group(function () {
         Route::get('print-vehicle-review/{id}', 'VehiclesController@print_vehicle_review')->middleware('userpermission:1');
         Route::get('view-vehicle-review/{id}', 'VehiclesController@view_vehicle_review')->middleware('userpermission:1');
@@ -136,8 +140,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('userpermission:1');
         Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('userpermission:1');
         Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('userpermission:1');
-        Route::get('/{id}/compartment','VehiclesController@compartment');
-        Route::post('vehicle-compartment/add','VehiclesController@createCompartment');
+        Route::get('/{id}/compartment', 'VehiclesController@compartment');
+        Route::post('vehicle-compartment/add', 'VehiclesController@createCompartment');
 
         Route::prefix('compartment')->group(function () {
             Route::get('/{id}/edit', 'VehiclesController@editCompartment');
@@ -157,7 +161,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::get('/list_by_customer', 'CustomerLocationController@listLocationByCustomer');
         });
 
-        Route::get('/listAll','CustomersController@listAll');
+        Route::get('/listAll', 'CustomersController@listAll');
     });
 
     Route::prefix('direction')->group(function () {
@@ -185,24 +189,22 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('{id}/update', 'BookingController@update');
         Route::get('/create', 'BookingController@create');
         Route::post('/store', 'BookingController@store');
-        Route::delete('/{id}','BookingController@destroy');
-        Route::post('/{id}/cancel','BookingController@cancelBooking');
-        Route::post('/{id}/confirm','BookingController@confirmBooking');
-        Route::get('/{id}/quickbooking','BookingController@quickBooking');
-        Route::get('/list_quick_booking_info','BookingController@listQuickBooking');
-        Route::get('/{id}/detail','BookingController@detail');
+        Route::delete('/{id}', 'BookingController@destroy');
+        Route::post('/{id}/cancel', 'BookingController@cancelBooking');
+        Route::post('/{id}/confirm', 'BookingController@confirmBooking');
+        Route::get('/{id}/quickbooking', 'BookingController@quickBooking');
+        Route::get('/list_quick_booking_info', 'BookingController@listQuickBooking');
+        Route::get('/{id}/detail', 'BookingController@detail');
         Route::prefix('truck')->group(function () {
             Route::get('/list_suggestion', 'BookingController@listSuggestionDriver');
             Route::get('/list_suggestion_by_booking', 'BookingController@listSuggestionDriverByBooking');
         });
-
-        Route::post('/create_booking', 'BookingController@store');
     });
 
-    Route::prefix('daily_transaction')->group(function (){
-        Route::get('/booked_truck','DeliveryController@listBookedTruck');
-        Route::get('/prepare_delivery','DeliveryController@prepareDelivery');
-        Route::get('/listTruck','DeliveryController@listTruck');
+    Route::prefix('daily_transaction')->group(function () {
+        Route::get('/booked_truck', 'DeliveryController@listBookedTruck');
+        Route::get('/prepare_delivery', 'DeliveryController@prepareDelivery');
+        Route::get('/listTruck', 'DeliveryController@listTruck');
     });
 
     Route::prefix('bookings')->group(function () {
@@ -241,106 +243,108 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/', 'SettingsController@fare_settings')->middleware('userpermission:S');
         Route::post('/', 'SettingsController@store_fareSettings')->middleware('userpermission:S');
     });
-         Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('userpermission:1');
-         Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('userpermission:1');
-         Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('userpermission:1');
-         Route::get('work_order/logs', 'WorkOrdersController@logs')->middleware('userpermission:7');
-        //maps
-         Route::get('single-driver/{id}', 'DriversController@single_driver');
-         Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');
-         Route::get('markers/', 'DriversController@markers');
-         Route::get('track-driver/{id}', 'DriversController@track_driver');
-        // Route::get('print-bookings', 'BookingsController@print_bookings');
-         Route::get('reviews', 'ReviewRatings@index')->middleware('userpermission:10');
-         Route::get('contact-us', 'ContactUs@index')->middleware('userpermission:11');
-         Route::get('fb', 'SettingsController@fb_create')->name('fb');
-         Route::post('firebase-settings', 'SettingsController@firebase')->middleware('userpermission:S');
-         Route::post('store-key', 'SettingsController@store_key')->middleware('userpermission:S');
-         Route::get('test-key', 'SettingsController@test_key')->middleware('userpermission:S');
-         Route::post('store-api', 'SettingsController@store_api')->middleware('userpermission:S');
-         Route::post('/income_records', 'Income@income_records')->middleware('userpermission:2');
-         Route::post('/expense_records', 'ExpenseController@expense_records')->middleware('userpermission:2');
-         Route::post('/store_insurance', 'VehiclesController@store_insurance');
-         Route::get('vehicle/event/{id}', 'VehiclesController@view_event')->middleware('userpermission:1');
-         Route::post('assignDriver', 'VehiclesController@assign_driver');
-         Route::post('/prev-address', 'BookingsController@prev_address');
-         Route::get('print/{id}', 'BookingsController@print')->middleware('userpermission:3');
-         // Route::get('/stock/add/{id}', 'StockController@add');
-         Route::post('/customer/ajax_save', 'CustomersController@ajax_store')->name('customers.ajax_store');
-         Route::get("/bookings_calendar", 'BookingsController@calendar_view')->name("bookings.calendar")->middleware('userpermission:3');
-         Route::post('/searchvehicles/search', 'SearchvehiclesController@search');
-         Route::post('/searchdrivers/search', 'SearchdriversController@search');
-         Route::post('/get_driver', 'BookingsController@get_driver');
-         Route::post('/get_vehicle', 'BookingsController@get_vehicle');
-         Route::get("/send-email", "SettingsController@send_email")->middleware('userpermission:S');
-         Route::post("/email-settings", "SettingsController@email_settings")->middleware('userpermission:S');
-         Route::get("/set-email", "SettingsController@set_email")->middleware('userpermission:S');
-         Route::post("/set-content/{type}", "SettingsController@set_content")->middleware('userpermission:S');
-         Route::post('enable-mail', 'SettingsController@enable_mail')->middleware('userpermission:S  ');
+
+    Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('userpermission:1');
+    Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('userpermission:1');
+    Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('userpermission:1');
+    Route::get('work_order/logs', 'WorkOrdersController@logs')->middleware('userpermission:7');
+    //maps
+    Route::get('single-driver/{id}', 'DriversController@single_driver');
+    Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');
+    Route::get('markers/', 'DriversController@markers');
+    Route::get('track-driver/{id}', 'DriversController@track_driver');
+    // Route::get('print-bookings', 'BookingsController@print_bookings');
+    Route::get('reviews', 'ReviewRatings@index')->middleware('userpermission:10');
+    Route::get('contact-us', 'ContactUs@index')->middleware('userpermission:11');
+    Route::get('fb', 'SettingsController@fb_create')->name('fb');
+    Route::post('firebase-settings', 'SettingsController@firebase')->middleware('userpermission:S');
+    Route::post('store-key', 'SettingsController@store_key')->middleware('userpermission:S');
+    Route::get('test-key', 'SettingsController@test_key')->middleware('userpermission:S');
+    Route::post('store-api', 'SettingsController@store_api')->middleware('userpermission:S');
+    Route::post('/income_records', 'Income@income_records')->middleware('userpermission:2');
+    Route::post('/expense_records', 'ExpenseController@expense_records')->middleware('userpermission:2');
+    Route::post('/store_insurance', 'VehiclesController@store_insurance');
+    Route::get('vehicle/event/{id}', 'VehiclesController@view_event')->middleware('userpermission:1');
+    Route::post('assignDriver', 'VehiclesController@assign_driver');
+    Route::post('/prev-address', 'BookingsController@prev_address');
+    Route::get('print/{id}', 'BookingsController@print')->middleware('userpermission:3');
+    // Route::get('/stock/add/{id}', 'StockController@add');
+    Route::post('/customer/ajax_save', 'CustomersController@ajax_store')->name('customers.ajax_store');
+    Route::get("/bookings_calendar", 'BookingsController@calendar_view')->name("bookings.calendar")->middleware('userpermission:3');
+    Route::post('/searchvehicles/search', 'SearchvehiclesController@search');
+    Route::post('/searchdrivers/search', 'SearchdriversController@search');
+    Route::post('/get_driver', 'BookingsController@get_driver');
+    Route::post('/get_vehicle', 'BookingsController@get_vehicle');
+    Route::get("/send-email", "SettingsController@send_email")->middleware('userpermission:S');
+    Route::post("/email-settings", "SettingsController@email_settings")->middleware('userpermission:S');
+    Route::get("/set-email", "SettingsController@set_email")->middleware('userpermission:S');
+    Route::post("/set-content/{type}", "SettingsController@set_content")->middleware('userpermission:S');
+    Route::post('enable-mail', 'SettingsController@enable_mail')->middleware('userpermission:S  ');
 
     //resource route
-         Route::resource('service-reminder', 'ServiceReminderController')->middleware('userpermission:9');
-         Route::resource('service-item', 'ServiceItemsController')->middleware('userpermission:9');
-         Route::resource('/vehicle_group', 'VehicleGroupController')->middleware('userpermission:1');
-         Route::resource('/acquisition', 'AcquisitionController');Route::resource('/income', 'Income')->middleware('userpermission:2');
-         Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
-         Route::resource('/truck','TruckController');
-         Route::resource('parts-category', 'PartsCategoryController')->middleware('userpermission:14');
-         Route::resource('/vehicles', 'VehiclesController')->middleware('userpermission:1');
-         Route::resource('/vehicle-types', 'VehicleTypeController')->middleware('userpermission:1');
-         Route::resource('/work_order', 'WorkOrdersController')->middleware('userpermission:7');
-         Route::resource('/vendors', 'VendorController')->middleware('userpermission:6');
-         Route::resource('/fuel', 'FuelController')->middleware('userpermission:5');
-         Route::resource('/drivers', 'DriversController')->middleware('userpermission:0');
-         Route::resource('/parts', 'PartsController')->middleware('userpermission:14');
-         Route::resource('/bookings', 'BookingsController')->middleware('userpermission:3');
-         Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
-         Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
-         Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');
-         Route::resource('/incomecategories', 'IncomeCategories')->middleware('userpermission:S');
-         Route::resource('/searchdrivers', 'SearchdriversController');
-         Route::resource('/searchvehicles', 'SearchvehiclesController');
-         // Route::get('/parts-used', 'CompletedServiceController@parts_used');
-         // Route::resource('/technician', 'TechnicianController');
-         // Route::resource('/notes', 'NotesController');
-        // Route::resource('/stock', 'StockController');
-        // Route::get('/completed-services', 'WorkOrdersController@completed_service');
+    Route::resource('service-reminder', 'ServiceReminderController')->middleware('userpermission:9');
+    Route::resource('service-item', 'ServiceItemsController')->middleware('userpermission:9');
+    Route::resource('/vehicle_group', 'VehicleGroupController')->middleware('userpermission:1');
+    Route::resource('/acquisition', 'AcquisitionController');
+    Route::resource('/income', 'Income')->middleware('userpermission:2');
+    Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
+    Route::resource('/truck', 'TruckController');
+    Route::resource('parts-category', 'PartsCategoryController')->middleware('userpermission:14');
+    Route::resource('/vehicles', 'VehiclesController')->middleware('userpermission:1');
+    Route::resource('/vehicle-types', 'VehicleTypeController')->middleware('userpermission:1');
+    Route::resource('/work_order', 'WorkOrdersController')->middleware('userpermission:7');
+    Route::resource('/vendors', 'VendorController')->middleware('userpermission:6');
+    Route::resource('/fuel', 'FuelController')->middleware('userpermission:5');
+    Route::resource('/drivers', 'DriversController')->middleware('userpermission:0');
+    Route::resource('/parts', 'PartsController')->middleware('userpermission:14');
+    Route::resource('/bookings', 'BookingsController')->middleware('userpermission:3');
+    Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
+    Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
+    Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');
+    Route::resource('/incomecategories', 'IncomeCategories')->middleware('userpermission:S');
+    Route::resource('/searchdrivers', 'SearchdriversController');
+    Route::resource('/searchvehicles', 'SearchvehiclesController');
+    // Route::get('/parts-used', 'CompletedServiceController@parts_used');
+    // Route::resource('/technician', 'TechnicianController');
+    // Route::resource('/notes', 'NotesController');
+    // Route::resource('/stock', 'StockController');
+    // Route::get('/completed-services', 'WorkOrdersController@completed_service');
 });
-    Route::group(['middleware' => ['lang_check', 'auth']], function () {
 
-        Route::prefix('changepassword')->group(function () {
-            Route::get('/{id}', 'UtilityController@change');
-            Route::post('/{id}', 'UtilityController@change_post');
-        });
+Route::group(['middleware' => ['lang_check', 'auth']], function () {
+    Route::prefix('changepassword')->group(function () {
+        Route::get('/{id}', 'UtilityController@change');
+        Route::post('/{id}', 'UtilityController@change_post');
+    });
 
-        Route::prefix('change-details')->group(function () {
-            Route::get('/{id}', 'UtilityController@changepass')->name("changepass");
-            Route::post('/{id}', 'UtilityController@changepassword')->name("changepass");
-        });
+    Route::prefix('change-details')->group(function () {
+        Route::get('/{id}', 'UtilityController@changepass')->name("changepass");
+        Route::post('/{id}', 'UtilityController@changepassword')->name("changepass");
+    });
 
-        Route::post('/change_password', 'UtilityController@password_change');
-        Route::get('/vehicle_notification/{type}', 'NotificationController@vehicle_notification');
-        Route::resource('/notes', 'NotesController')->middleware('userpermission:8');
-        Route::get('driver_notification/{type}', 'NotificationController@driver_notification');
-        Route::get('/reminder/{type}', 'NotificationController@service_reminder');
-        Route::get('/my_bookings', 'DriversController@my_bookings')->name('my_bookings');
+    Route::post('/change_password', 'UtilityController@password_change');
+    Route::get('/vehicle_notification/{type}', 'NotificationController@vehicle_notification');
+    Route::resource('/notes', 'NotesController')->middleware('userpermission:8');
+    Route::get('driver_notification/{type}', 'NotificationController@driver_notification');
+    Route::get('/reminder/{type}', 'NotificationController@service_reminder');
+    Route::get('/my_bookings', 'DriversController@my_bookings')->name('my_bookings');
 
     // driver reports
-        Route::prefix('driver-reports')->group(function () {
-            Route::prefix('yearly')->group(function () {
-                Route::get("/", "DriversController@yearly")->name("dreports.yearly");
-                Route::post("/", "DriversController@yearly_post")->name("dreports.yearly");
-            });
-            Route::prefix('monthly')->group(function () {
-                Route::get("/", "DriversController@monthly")->name("dreports.monthly");
-                Route::post("/", "DriversController@monthly_post")->name("dreports.monthly");
-            });
+    Route::prefix('driver-reports')->group(function () {
+        Route::prefix('yearly')->group(function () {
+            Route::get("/", "DriversController@yearly")->name("dreports.yearly");
+            Route::post("/", "DriversController@yearly_post")->name("dreports.yearly");
         });
-
-        Route::get('/addresses', 'AddressController@index');
-        Route::resource('/cancel-reason', 'ReasonController')->middleware('userpermission:3');
+        Route::prefix('monthly')->group(function () {
+            Route::get("/", "DriversController@monthly")->name("dreports.monthly");
+            Route::post("/", "DriversController@monthly_post")->name("dreports.monthly");
+        });
     });
 
-    Route::group(['middleware' => ['lang_check', 'auth', 'superadmin']], function () {
-        Route::resource('/users', 'UsersController')->middleware('userpermission:0');
-    });
+    Route::get('/addresses', 'AddressController@index');
+    Route::resource('/cancel-reason', 'ReasonController')->middleware('userpermission:3');
+});
+
+Route::group(['middleware' => ['lang_check', 'auth', 'superadmin']], function () {
+    Route::resource('/users', 'UsersController')->middleware('userpermission:0');
+});

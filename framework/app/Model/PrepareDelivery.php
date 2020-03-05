@@ -19,4 +19,21 @@ class PrepareDelivery extends Model
     {
         return $this->belongsToMany(Booking::class, 'prepare_delivery_bookings');
     }
+
+    public function driver()
+    {
+        return $this->belongsTo(Driver::class);
+    }
+
+    public function direction()
+    {
+        return $this->belongsTo(Direction::class)->withTrashed();
+    }
+
+    public static function listAdmin($params)
+    {
+        return self::with('driver.driver_vehicle.vehicle.compartments', 'direction', 'bookings')
+            ->orderBy($params['order'], $params['sort'])
+            ->paginate(15);
+    }
 }

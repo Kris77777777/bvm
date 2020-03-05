@@ -12,19 +12,9 @@ trait DriverTrait
 {
     use BelongToMediaTrait;
 
-    public function scopeWhereDriverCanBookByCustomerLocationDirections($query, $customer_location_direction_id)
+    public function scopeWhereDriverCanBookByCustomerLocationDirections($query)
     {
-        return $query->with('bookings.customer_location', 'driver_vehicle.vehicle.compartments')
-                    ->where(function($query) use ($customer_location_direction_id) {
-                        $query->orWhereDoesntHave('bookings', function ($query) use ($customer_location_direction_id) {
-                            $query->whereIn('status', ['pending']);
-                        })
-                        ->orwhereHas('bookings', function ($query) use ($customer_location_direction_id) {
-                            $query->whereHas('customer_location', function ($query) use ($customer_location_direction_id) {
-                                    $query->where('direction_id', $customer_location_direction_id);
-                                });
-                        });
-                    })
+        return $query->with('driver_vehicle.vehicle.compartments')
                     ->whereHas('driver_vehicle.vehicle.compartments', function ($query) {
                         $query->where('compartments.is_booked', 0)
                             ->orWhereNull('compartments.is_booked');

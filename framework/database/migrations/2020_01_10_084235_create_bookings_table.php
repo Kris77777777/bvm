@@ -18,10 +18,11 @@ class CreateBookingsTable extends Migration
         Schema::dropIfExists('bookings_meta');
         Schema::create('bookings', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('customer_location_id');
             $table->unsignedBigInteger('customer_id');
-            $table->unsignedBigInteger('driver_id')->nullable();
+            $table->unsignedBigInteger('customer_location_id')->nullable();
             $table->dateTime('expected_at');
+            $table->text('note')->nullable();
+            $table->boolean('is_quick_booking')->default(0);
             $table->string('status');
             $table->softDeletes();
             $table->timestamps();

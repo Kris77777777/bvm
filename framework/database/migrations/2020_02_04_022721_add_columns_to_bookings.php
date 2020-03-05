@@ -14,8 +14,6 @@ class AddColumnsToBookings extends Migration
     public function up()
     {
         Schema::table('bookings', function (Blueprint $table) {
-            $table->boolean('is_quick_booking')->default(0);
-            $table->text('note')->nullable();
         });
     }
 
@@ -26,8 +24,5 @@ class AddColumnsToBookings extends Migration
      */
     public function down()
     {
-        Schema::table('bookings', function (Blueprint $table) {
-            //
-        });
     }
 }

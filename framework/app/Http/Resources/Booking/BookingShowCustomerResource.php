@@ -40,7 +40,7 @@ class BookingShowCustomerResource extends JsonResource
                 $products[$product->id] = [
                     'id' => $product->id,
                     'name' => $product->name,
-                    'image' => $product->image,
+                    'image' => $product->image ? url('uploads/'. $product->image) : null,
                     'code' => $product->code,
                     'amount' => $product->pivot->amount
                 ];

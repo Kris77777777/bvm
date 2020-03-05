@@ -14,7 +14,7 @@ class AlertColumnsToIssues extends Migration
     public function up()
     {
         Schema::table('issues', function (Blueprint $table) {
-            if(Schema::hasColumn('feedback', 'customer_id')) {
+            if(Schema::hasColumn('issues', 'customer_id')) {
                 $table->dropColumn('customer_id');
             }
             $table->string('user_type');

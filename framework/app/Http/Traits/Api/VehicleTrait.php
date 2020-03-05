@@ -3,6 +3,7 @@
 namespace App\Http\Traits\Api;
 
 use App\Core\Api\ListingHelper;
+use App\Model\Compartment;
 use App\Model\CustomerLocation;
 use App\Model\Driver;
 
@@ -16,8 +17,19 @@ trait VehicleTrait
             return false;
         }
 
-        $driver = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->direction_id);
+        $drivers = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->direction_id);
 
-        return ListingHelper::getListBySortLimit($driver, $params);
+        return ListingHelper::getListBySortLimit($drivers, $params)
+                            ->filter(function ($driver) use ($customer_location) {
+                                $compartment = $driver->driver_vehicle->vehicle->compartments[0] ?? null;
+
+                                if(!$compartment) {
+                                   return false;
+                                }
+
+                                $direction_id = Compartment::getDirectionOfVehicle($compartment);
+
+                                return $direction_id == null || $customer_location->direction_id == $direction_id;
+                            });
     }
 }

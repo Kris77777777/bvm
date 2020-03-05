@@ -19,11 +19,11 @@ new Vue({
         pickup: '',
         compartment_id: '',
         product_id: '',
-        product_and_compartment_ids: [],
+        product_compartments: [],
         quick_booking_info:'',
     },
     mounted() {
-        this.product_and_compartment_ids = booking.compartments.map(item => {
+        this.product_compartments = booking.compartments.map(item => {
             return {
                 'compartment_amount' : item.amount,
                 'compartment_name' : item.name,
@@ -77,7 +77,7 @@ new Vue({
                 'customer_id':this.customer_id,
                 'driver_id':this.driver_id,
                 'expected_at':this.expected_at,
-                'product_and_compartment_ids':this.product_and_compartment_ids,
+                'product_compartments':this.product_compartments,
             }).then(res => {
                 if(res.data.success) {
                     window.location.replace(url + '/booking');
@@ -91,9 +91,9 @@ new Vue({
 
         submitCompartment() {
             if(this.selected_compartment_index != null && this.selected_product_index != null) {
-                if(this.product_and_compartment_ids.findIndex(item => item.compartment_id === this.compartments[this.selected_compartment_index].id) === -1) {
+                if(this.product_compartments.findIndex(item => item.compartment_id === this.compartments[this.selected_compartment_index].id) === -1) {
                     //New Compartment
-                    this.product_and_compartment_ids.push({
+                    this.product_compartments.push({
                         product_id: this.products[this.selected_product_index].id,
                         product_name: this.products[this.selected_product_index].name,
                         compartment_id: this.compartments[this.selected_compartment_index].id,
@@ -114,14 +114,14 @@ new Vue({
         },
 
         removeCompartment(index) {
-            Vue.delete(this.product_and_compartment_ids, index);
+            Vue.delete(this.product_compartments, index);
         },
     },
     watch: {
         selected_driver_index(newValue, oldValue) {
             if(oldValue != null) {
                 this.compartments = null;
-                this.product_and_compartment_ids = [];
+                this.product_compartments = [];
             }
 
             if(newValue != null) {

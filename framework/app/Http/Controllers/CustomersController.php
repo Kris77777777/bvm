@@ -121,7 +121,7 @@ class CustomersController extends Controller {
 		$customer->gender = $request->get('gender');
 		$customer->save();
 		CustomerLocation::where('customer_id',$request->id)->delete();
-		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
+//		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
         CustomerLocation::create(['customer_id'=>$request->id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->address]);
 //        $num=count($request->direction);
 //        for($i=0;$i<$num;$i++){
@@ -152,14 +152,6 @@ class CustomersController extends Controller {
             ];
         });
 
-        if(!$customers)
-        {
-            return $this->fail();
-        }
-
-        if($customers)
-        {
-            return $this->ok($customers);
-        }
+        return $this->ok($customers ?? []);
     }
 }

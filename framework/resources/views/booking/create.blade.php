@@ -7,7 +7,7 @@
     <li class="breadcrumb-item active">Add Booking</li>
 @endsection
 @section('content')
-    <div id="createCompartment">
+    <div id="createCompartment" v-cloak>
         <div class="row">
             <div class="col-md-12">
                 <div class="card card-success">
@@ -35,21 +35,21 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                    <select id="customer_id" name="customer_id" class="form-control"
-                                            v-model="customer_id" @change='getLocation()' required>
-                                        <option v-for="customer in customers" :value='customer.id'>@{{ customer.name
-                                            }}
-                                        </option>
+                                    <select id="customer_id" name="customer_id" class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()' required>
+                                        @foreach($customers as $customer)
+                                            <option value='{{$customer->id}}'>{{ $customer->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Select Location</label>
-                                    <select id="customer_location_id" name="customer_location_id" class="form-control"
-                                            v-model="customer_location_id" @change="getTruck()" required>
-                                        <option v-for='location in locations' :value='location.id'>@{{ location.village }}</option>
-                                    </select>
+                                    <label>Tel</label>
+                                    {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-if' => '!customer_id']) !!}
+                                    @foreach($customers as $customer)
+                                        {!! Form::text('customer_tel', $customer->mobno, ['class'=>'form-control', 'readonly', 'required', 'v-else-if' => 'customer_id == ' . $customer->id]) !!}
+                                    @endforeach
+                                    {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-else']) !!}
                                 </div>
                             </div>
                         </div>
@@ -65,91 +65,75 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Select Truck</label>
-                                    <select class="form-control" id="driver_license_plate" name="driver_id"
-                                            v-model="selected_driver_index"
-                                            required>
-                                        <option v-for='(driver,index) in drivers' :value='index'>@{{driver.license_plate }}</option>
-                                    </select>
+                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}
+                                    <input type="text" id="status" name="status" value="Pending" class="form-control" readonly>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <table class="table">
+                                <table class="table table-bordered">
                                     <thead>
-                                    <tr>
-                                        <th>Compartment</th>
-                                        <th>Product</th>
-                                        <th>Action</th>
-                                    </tr>
+                                        <tr>
+                                            <th>No</th>
+                                            <th width="200px">Location</th>
+                                            <th>Product</th>
+                                            <th>Truck - Compartment - Amount</th>
+                                            <th width="125px">Action</th>
+                                        </tr>
                                     </thead>
                                     <tbody>
-                                    <tr v-for="(compartment, index) in product_and_compartment_ids">
-                                        <th>@{{ compartment.compartment_name }}</th>
-                                        <th>@{{ compartment.product_name }}</th>
-                                        <th><input type="button" class="btn btn-danger" value="Remove"
-                                                   @click="removeCompartment(index)"></th>
-                                    </tr>
+                                        <tr v-for="(product_compartment, index) in product_compartments">
+                                            <th>@{{ index + 1 }}</th>
+                                            <th>@{{ locations.find(location => location.id == product_compartment.location_id).village }}</th>
+                                            <th>@{{ products.find(product => product.id == product_compartment.product_id).name }}</th>
+                                            <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
+                                            <th><input type="button" class="btn btn-danger" value="Remove"  style="width: 85px" @click="removeCompartment(index)"></th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                @{{ product_compartments.length + 1 }}
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id">
+                                                        <option v-for="location in locations" :value="location.id">@{{ location.village }}</option>
+                                                    </select>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id">
+                                                        <option v-for="product in products" :value="product.id">@{{ product.name }}</option>
+                                                    </select>
+
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id">
+                                                        <option v-for="compartment in filtered_compartments" :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount }}</option>
+                                                    </select>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <input type="button" @click="addProductCompartment" form="add-product-compartment" style="width: 85px" class="btn btn-info" value="Add New">
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-                        <div class="row">
-                            <input type="button" class="btn btn-success" value="Add Compartment" data-id=""
-                                   data-toggle="modal" data-target="#myModal">
-                        </div>
                         <br>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="button" @click="submit()" class="btn btn-success">Save Booking</button>
-                            {{--                        {!! Form::submit(__('fleet.save_booking'), ['class' => 'btn btn-success']) !!}--}}
+                            <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
+                            <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
+                            <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
                         </div>
-                        {{--                    {!! Form::close() !!}--}}
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="myModal" class="modal fade" role="dialog">
-            <div class="modal-dialog">
-                <!-- Modal content-->
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">Add Vehicle Compartment</h4>
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label>Compartment</label>
-                                    <select class="form-control" v-model="selected_compartment_index" required>
-                                        <option v-for="(compartment, index) in compartments" :value="index">
-                                            @{{compartment.name }} - @{{compartment.amount }}
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label>Product</label>
-                                    <select class="form-control" v-model="selected_product_index" required>
-                                        <option v-for="(product, index) in products" :value="index">@{{product.name}}
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button class="btn btn-success" type="button"
-                                data-id=" " data-recordid="" @click="submitCompartment()">Add
-                        </button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                     </div>
                 </div>
             </div>
@@ -162,6 +146,7 @@
     <script>
         const url = '{{url('')}}';
         const products = <?php echo json_encode($products) ?>;
+        const compartments = <?php echo json_encode($compartments) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
@@ -174,6 +159,29 @@
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",
                 down: "fa fa-arrow-down"
+            }
+        });
+
+        $(".customer-select2").select2({
+            placeholder: " Select Customer"
+        });
+
+        $(".product-select2").select2({
+            placeholder: " Select Product",
+        });
+
+        $(".compartment-select2").select2({
+            placeholder: " Select Compartment",
+        });
+
+        $(".location-select2").select2({
+            placeholder: " Select Location",
+        });
+
+        $(document).on('focus', '.select2.select2-container', function (e) {
+            // only open on original attempt - close focus event should not fire open
+            if (e.originalEvent && $(this).find(".select2-selection--single").length > 0) {
+                $(this).siblings('select').select2('open');
             }
         });
     </script>

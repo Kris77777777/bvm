@@ -79,15 +79,10 @@ class ProductController extends Controller
         }
         report($exception);
     }
-    public function list(){
-        try{
-            $product=Product::all();
-            if(!$product){
-                return $this->fail('Customer Location Not Found');
-            }
-            else{
-                return $this->ok($product);
-            }
-        }catch (Exception $e){}
+
+    public function list()
+    {
+        $product=Product::where('status', 1)->all();
+        return $this->ok($product ?? []);
     }
 }
