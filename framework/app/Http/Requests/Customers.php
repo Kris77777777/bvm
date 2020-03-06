@@ -28,13 +28,14 @@ class Customers extends FormRequest {
 		return [
 			'first_name' => 'required',
 			'last_name' => 'required',
-			'email' => 'unique:users,email,' . \Request::get("id"),
+			'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
 			'phone' => 'numeric',
 			'gender' => 'required',
 			// 'address1' => 'required',
 
 		];
 	}
+
 	public function messages() {
 		return [
 			// 'email.required' => 'email must be required',

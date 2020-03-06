@@ -477,43 +477,43 @@
                                                             @endif
 
 {{--    Daily Transaction                --}}
-                        @if(Request::is('daily_transaction*'))
-                            @php($class="menu-open")
-                            @php($active="active")
-                        @else
-                            @php($class="")
-                            @php($active="")
-                        @endif
+{{--                        @if(Request::is('daily_transaction*'))--}}
+{{--                            @php($class="menu-open")--}}
+{{--                            @php($active="active")--}}
+{{--                        @else--}}
+{{--                            @php($class="")--}}
+{{--                            @php($active="")--}}
+{{--                        @endif--}}
 
-                        @if(true || in_array(3,$modules))
-                            <li class="nav-item has-treeview {{$class}}">
-                                <a href="#" class="nav-link {{$active}}">
-                                    <i class="nav-icon fa fa-address-card"></i>
-                                    <p>
-                                        @lang('menu.daily_transaction')
-                                        <i class="right fa fa-angle-left"></i>
-                                    </p>
-                                </a>
-                                <ul class="nav nav-treeview">
-                                    <li class="nav-item">
-                                        <a href="{{ url('daily_transaction/booked_truck')}}"
-                                           class="nav-link @if(Request::is('daily_transaction/booked_truck*')) active @endif">
-                                            <i class="fa fa-address-book nav-icon "></i>
-                                            <p>
-                                                @lang('fleet.booked_trucks')</p>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="{{ url('daily_transaction/prepare_delivery')}}"
-                                           class="nav-link @if(Request::is('daily_transaction/prepare_delivery*')) active @endif">
-                                            <i class="fa fa-address-book nav-icon "></i>
-                                            <p>
-                                                @lang('fleet.prepare_delivery')</p>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                        @endif
+{{--                        @if(true || in_array(3,$modules))--}}
+{{--                            <li class="nav-item has-treeview {{$class}}">--}}
+{{--                                <a href="#" class="nav-link {{$active}}">--}}
+{{--                                    <i class="nav-icon fa fa-address-card"></i>--}}
+{{--                                    <p>--}}
+{{--                                        @lang('menu.daily_transaction')--}}
+{{--                                        <i class="right fa fa-angle-left"></i>--}}
+{{--                                    </p>--}}
+{{--                                </a>--}}
+{{--                                <ul class="nav nav-treeview">--}}
+{{--                                    <li class="nav-item">--}}
+{{--                                        <a href="{{ url('daily_transaction/booked_truck')}}"--}}
+{{--                                           class="nav-link @if(Request::is('daily_transaction/booked_truck*')) active @endif">--}}
+{{--                                            <i class="fa fa-address-book nav-icon "></i>--}}
+{{--                                            <p>--}}
+{{--                                                @lang('fleet.booked_trucks')</p>--}}
+{{--                                        </a>--}}
+{{--                                    </li>--}}
+{{--                                    <li class="nav-item">--}}
+{{--                                        <a href="{{ url('daily_transaction/prepare_delivery')}}"--}}
+{{--                                           class="nav-link @if(Request::is('daily_transaction/prepare_delivery*')) active @endif">--}}
+{{--                                            <i class="fa fa-address-book nav-icon "></i>--}}
+{{--                                            <p>--}}
+{{--                                                @lang('fleet.prepare_delivery')</p>--}}
+{{--                                        </a>--}}
+{{--                                    </li>--}}
+{{--                                </ul>--}}
+{{--                            </li>--}}
+{{--                        @endif--}}
                     {{--                        @if(Request::is('reports*'))--}}
                     {{--                            @php($class="menu-open")--}}
                     {{--                            @php($active="active")--}}
@@ -978,18 +978,18 @@
                         </ul>
                     </li>
 
-                    @if(true || in_array(12,$modules) && Hyvikk::api('api_key') != null)
-                        <li class="nav-item">
-                            <a href="{{ url('/driver-maps')}}"
-                               class="nav-link @if(Request::is('driver-maps') || Request::is('track-driver*')) active @endif">
-                                <i class="nav-icon fa fa-map"></i>
-                                <p>
-                                    @lang('fleet.maps')
-                                    <span class="right badge badge-danger"></span>
-                                </p>
-                            </a>
-                        </li>
-                    @endif
+{{--                    @if(true || in_array(12,$modules) && Hyvikk::api('api_key') != null)--}}
+{{--                        <li class="nav-item">--}}
+{{--                            <a href="{{ url('/driver-maps')}}"--}}
+{{--                               class="nav-link @if(Request::is('driver-maps') || Request::is('track-driver*')) active @endif">--}}
+{{--                                <i class="nav-icon fa fa-map"></i>--}}
+{{--                                <p>--}}
+{{--                                    @lang('fleet.maps')--}}
+{{--                                    <span class="right badge badge-danger"></span>--}}
+{{--                                </p>--}}
+{{--                            </a>--}}
+{{--                        </li>--}}
+{{--                    @endif--}}
                 @endif <!-- super-admin -->
 
 {{--                @if(Hyvikk::api('api') && Hyvikk::api('driver_review') == 1 && true || in_array(10,$modules))--}}

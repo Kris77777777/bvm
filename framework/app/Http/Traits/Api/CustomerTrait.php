@@ -67,8 +67,9 @@ trait CustomerTrait
         }
 
         if(isset($request->name)) {
-            $customer->first_name = '';
-            $customer->last_name = '';
+            $name = trim($request->name);
+            $customer->last_name = (strpos($name, ' ') === false) ? '' : preg_replace('#.*\s([\w-]*)$#', '$1', $name);
+            $customer->first_name = trim( preg_replace('#'.$customer->last_name.'#', '', $name ) );
         }
 
         if(isset($request->image)) {
