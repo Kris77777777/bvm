@@ -30,7 +30,7 @@
                             <tr>
                                 <td>{{$index+1}}</td>
                                 <td>{{$booking->id}}</td>
-                                <td>{{$booking->customer->name}}</td>
+                                <td>{{$booking->customer->name ?? null}}</td>
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
                                 <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>
