@@ -101,7 +101,8 @@ class CustomersController extends Controller {
 
 	public function edit($id)
     {
-		$data = Customer::whereId($id)->first();
+		$data = Customer::findOrFail($id);
+
         $customerLocations=CustomerLocation::where('customer_id',$id)->get();
 
         return view("customers.edit", compact('data','customerLocations'));
