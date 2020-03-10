@@ -110,9 +110,7 @@
                                     <tbody>
                                     <tr v-for="(product_compartment, index) in product_compartments">
                                         <th>@{{ index + 1 }}</th>
-                                        <th>@{{ locations.find(location => location.id ==
-                                            product_compartment.location_id).village }}
-                                        </th>
+                                        <th>@{{ getLocationVillage(product_compartment.location_id) }}
                                         <th>@{{ products.find(product => product.id ==
                                             product_compartment.product_id).name }}
                                         </th>

@@ -19,6 +19,9 @@ new Vue({
                 .then(response => {
                     if (response.data.success) {
                         this.locations = response.data.data;
+                        const location_select2 =  $('.location-select2');
+                        location_select2.val(null).trigger('change');
+                        this.resetSelect2Options(location_select2);
                     } else {
                         alert('Could not get location data');
                     }
@@ -128,7 +131,6 @@ new Vue({
     watch: {
         customer_id(newValue, oldValue) {
             if(oldValue != null) {
-                $('.location-select2').val(null).trigger('change');
                 this.temp_product_compartment.location_id = null;
             }
         },
