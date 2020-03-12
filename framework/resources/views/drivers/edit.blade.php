@@ -93,7 +93,6 @@
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
                                     {!! Form::email('email', $driver->email,['class' => 'form-control','required']) !!}
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -121,7 +120,6 @@
                                 {!! Form::label('contract_number', __('fleet.contract'), ['class' => 'form-label']) !!}
                                 {!! Form::text('contract_number', $driver->getMeta('contract_number'),['class' => 'form-control','required']) !!}
                             </div>
-
                         </div>
                     </div>
                     <div class="row">
@@ -131,7 +129,6 @@
                                 {!! Form::text('license_number', $driver->getMeta('license_number'),['class' => 'form-control','required']) !!}
                             </div>
                         </div>
-
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('issue_date', __('fleet.issueDate'), ['class' => 'form-label']) !!}
@@ -142,7 +139,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('exp_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}
@@ -156,7 +152,6 @@
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-
                             <div class="form-group">
                                 {!! Form::label('start_date', __('fleet.join_date'), ['class' => 'form-label']) !!}
                                 <div class="input-group date">
@@ -227,8 +222,6 @@
     </div>
 
 @endsection
-
-
 
 @section("script")
     <script src="{{ asset('assets/js/moment.js') }}"></script>

@@ -30,18 +30,17 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Select Truck</label>
-                                    <select id="truck" name="truck" class="form-control"
-                                            @change='getDirection()' required>
-                                        <option v-for="truck in trucks">@{{truck}}</option>
+                                    <label>Direction</label>
+                                    <select id="truck" name="direction" class="form-control" required>
+                                        <option>National Road 5</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Select Location</label>
-                                    <select id="direction" v-model="direction" class="form-control" required>
-                                        <option></option>
+                                    <label>Truck</label>
+                                    <select id="truck" v-model="truck" class="form-control" required>
+                                        <option>T001</option>
                                     </select>
                                 </div>
                             </div>
@@ -70,29 +69,44 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label>Select Orders</label>
-                                    <select v-model="order" class="form-control">
-                                        <option></option>
-                                    </select>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table class="table table-bordered">
+                                        <thead style="background:aquamarine;">
+                                        <tr>
+                                            <th>OrderID</th>
+                                            <th>Direction</th>
+                                            <th>Product</th>
+                                            <th>Compartment</th>
+                                            <th>Customer</th>
+                                            <th>Booking Date</th>
+                                            <th>Expected Delivery Date</th>
+                                            <th>Select</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr>
+                                            <td>#001</td>
+                                            <td>NR6</td>
+                                            <td>Oil95</td>
+                                            <td>1000L</td>
+                                            <td>Dara</td>
+                                            <td>9/12/2019</td>
+                                            <td>12/12/2019</td>
+                                            <td>
+                                                <center>
+                                                    <input class="form-check-input" type="checkbox">
+                                                </center>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="comment">Description</label>
-                                    <textarea class="form-control" rows="5" v-model="description"
-                                              name="description"></textarea>
-                                </div>
-                            </div>
-                        </div>
-                        <br>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="button" @click="submit()" class="btn btn-success">Save Booking</button>
+                            <button type="button" @click="submit()" class="btn btn-success">Prepare</button>
+                            <a href="{{ url('daily_transaction')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
                         </div>
                     </div>
                 </div>

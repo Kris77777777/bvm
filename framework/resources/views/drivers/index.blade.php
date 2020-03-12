@@ -166,14 +166,13 @@
                     </button>
                 </div>
             </div>
-
         </div>
     </div>
     <!-- Modal -->
 @endsection
 
 @section('script')
-{{--    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>--}}
+    {{--    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>--}}
     <script type="text/javascript">
 
         $("#del_btn").on("click", function () {
@@ -184,7 +183,6 @@
             var id = e.relatedTarget.dataset.id;
             $("#del_btn").attr("data-submit", id);
         });
-
 
         $('#changepass').on('show.bs.modal', function (e) {
             var id = e.relatedTarget.dataset.id;

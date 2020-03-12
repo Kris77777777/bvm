@@ -1,17 +1,17 @@
 @component('mail::message')
-# Service Reminder
+    # Service Reminder
 
-Dear {{$user}},
+    Dear {{$user}},
 
-{!! Hyvikk::email_msg('service_reminder') !!}
+    {!! Hyvikk::email_msg('service_reminder') !!}
 
-	Vehicle: {{$vehicle}}
-	Service Item: {{$detail}}
-	Next due date: {{date('d-m-Y',strtotime($date))}}
-	Remaining days: {{$diff_in_days}}
+    Vehicle: {{$vehicle}}
+    Service Item: {{$detail}}
+    Next due date: {{date('d-m-Y',strtotime($date))}}
+    Remaining days: {{$diff_in_days}}
 
 
 
-Thanks,<br>
-{{ config('app.name') }}
+    Thanks,<br>
+    {{ config('app.name') }}
 @endcomponent

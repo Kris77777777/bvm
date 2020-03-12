@@ -56,7 +56,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label required']) !!}
-                                <select id="vehicle_id" name="vehicle_id" class="form-control" >
+                                <select id="vehicle_id" name="vehicle_id" class="form-control">
                                     <option value="">@lang('fleet.selectVehicle')</option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}">{{$vehicle->make}}
@@ -133,7 +133,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('exp_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}
@@ -165,7 +164,6 @@
                                     {!! Form::text('end_date', null,['class' => 'form-control']) !!}
                                 </div>
                             </div>
-
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
