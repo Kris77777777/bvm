@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @section('extra_css')
     <style type="text/css">
-        .nav-tabs-custom>.nav-tabs>li.active{border-top-color:#00a65a !important;}
+        .nav-tabs-custom > .nav-tabs > li.active {
+            border-top-color: #00a65a !important;
+        }
 
         /* The switch - the box around the slider */
         .switch {
@@ -12,7 +14,9 @@
         }
 
         /* Hide default HTML checkbox */
-        .switch input {display:none;}
+        .switch input {
+            display: none;
+        }
 
         /* The slider */
         .slider {
@@ -61,6 +65,7 @@
         .slider.round:before {
             border-radius: 50%;
         }
+
         .custom .nav-link.active {
 
             background-color: #21bc6c !important;
@@ -95,7 +100,9 @@
                 <div class="card-body">
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-pills custom">
-                            <li class="nav-item"><a class="nav-link active" href="#info-tab" data-toggle="tab"> @lang('fleet.general_info') <i class="fa"></i></a></li>
+                            <li class="nav-item"><a class="nav-link active" href="#info-tab"
+                                                    data-toggle="tab"> @lang('fleet.general_info') <i
+                                            class="fa"></i></a></li>
                         </ul>
                     </div>
                     <div class="tab-content">
@@ -146,7 +153,8 @@
                                         {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
                                         <div class="col-xs-6">
                                             <div class="input-group date">
-                                                <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-calendar"></i></span></div>
+                                                <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="fa fa-calendar"></i></span></div>
                                                 {!! Form::text('reg_exp_date', null,['class' => 'form-control','required']) !!}
                                             </div>
                                         </div>
@@ -167,7 +175,7 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <div class="form-group" >
+                                    <div class="form-group">
                                         {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}
                                         <div class="col-xs-6">
                                             {!! Form::select('engine_type',["Petrol"=>"Petrol","Diesel"=>"Diesel"],null,['class' => 'form-control','required']) !!}
@@ -206,7 +214,8 @@
                                         {!! Form::label('lic_exp_date',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
                                         <div class="col-xs-6">
                                             <div class="input-group date">
-                                                <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-calendar"></i></span></div>
+                                                <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="fa fa-calendar"></i></span></div>
                                                 {!! Form::text('lic_exp_date', null,['class' => 'form-control','required']) !!}
                                             </div>
                                         </div>
@@ -219,7 +228,8 @@
                                                 {!! Form::text('udf1', null,['class' => 'form-control']) !!}
                                             </div>
                                             <div class="col-md-4">
-                                                <button type="button" class="btn btn-info add_udf"> @lang('fleet.add')</button>
+                                                <button type="button"
+                                                        class="btn btn-info add_udf"> @lang('fleet.add')</button>
                                             </div>
                                         </div>
                                     </div>
@@ -257,19 +267,17 @@
         $(".add_udf").click(function () {
             // alert($('#udf').val());
             var field = $('#udf1').val();
-            if(field == "" || field == null){
+            if (field == "" || field == null) {
                 alert('Enter field name');
-            }
-
-            else{
-                $(".blank").append('<div class="row"><div class="col-md-8">  <div class="form-group"> <label class="form-label">'+ field.toUpperCase() +'</label> <input type="text" name="udf['+ field +']" class="form-control" placeholder="Enter '+ field +'" required></div></div><div class="col-md-4"> <div class="form-group" style="margin-top: 30px"><button class="btn btn-danger" type="button" onclick="this.parentElement.parentElement.parentElement.remove();">Remove</button> </div></div></div>');
+            } else {
+                $(".blank").append('<div class="row"><div class="col-md-8">  <div class="form-group"> <label class="form-label">' + field.toUpperCase() + '</label> <input type="text" name="udf[' + field + ']" class="form-control" placeholder="Enter ' + field + '" required></div></div><div class="col-md-4"> <div class="form-group" style="margin-top: 30px"><button class="btn btn-danger" type="button" onclick="this.parentElement.parentElement.parentElement.remove();">Remove</button> </div></div></div>');
                 $('#udf1').val("");
             }
         });
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#group_id').select2({placeholder: "Vehicle Group"});
-            $('#type_id').select2({placeholder:"Select Vehicle Type"});
+            $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#start_date').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'
@@ -298,7 +306,7 @@
             //Flat green color scheme for iCheck
             $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
                 checkboxClass: 'icheckbox_flat-green',
-                radioClass   : 'iradio_flat-green'
+                radioClass: 'iradio_flat-green'
             });
 
         });

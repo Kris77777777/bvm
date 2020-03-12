@@ -28,15 +28,16 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}
-                                <input type="text" name="first_name" value="{{$data->getMeta('first_name')}}" class="form-control" required>
-{{--                                {!! Form::text('first_name', $data->getMeta('first_name'),['class' => 'form-control','required']) !!}--}}
+                                <input type="text" name="first_name" value="{{$data->getMeta('first_name')}}"
+                                       class="form-control" required>
+                                {{--                                {!! Form::text('first_name', $data->getMeta('first_name'),['class' => 'form-control','required']) !!}--}}
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}
-{{--                                {!! Form::text('last_name', $data->getMeta('last_name'),['class' => 'form-control','required'])!!}--}}
-                                <input type="text" name="last_name" value="{{$data->getMeta('last_name')}}" class="form-control" required>
+                                <input type="text" name="last_name" value="{{$data->getMeta('last_name')}}"
+                                       class="form-control" required>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -46,8 +47,9 @@
                                     <div class="input-group-prepend date">
                                         <span class="input-group-text"><i class="fa fa-phone"></i></span>
                                     </div>
-                                    <input type="number" name="phone" value="{{$data->getMeta('mobno')}}" class="form-control" required>
-{{--                                    {!! Form::number('phone', $data->getMeta('mobno'),['class' => 'form-control','required']) !!}--}}
+                                    <input type="number" name="phone" value="{{$data->getMeta('mobno')}}"
+                                           class="form-control" required>
+                                    {{--                                    {!! Form::number('phone', $data->getMeta('mobno'),['class' => 'form-control','required']) !!}--}}
                                 </div>
                             </div>
                         </div>
@@ -59,7 +61,8 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                                     </div>
-                                    <input type="email" value="{{$data->email}}" name="email" class="form-control" required>
+                                    <input type="email" value="{{$data->email}}" name="email" class="form-control"
+                                           required>
                                 </div>
                             </div>
                         </div>
@@ -71,8 +74,8 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
                                     </div>
-{{--                                    {!! Form::textarea('address', $data->getMeta('address'),['class' => 'form-control','size'=>'30x2']) !!}--}}
-                                    <textarea class="form-control" value="{{ $data->getMeta('address')}}" rows="2" name="address" required>{{$data->getMeta('address')}}</textarea>
+                                    <textarea class="form-control" value="{{ $data->getMeta('address')}}" rows="2"
+                                              name="address" required>{{$data->getMeta('address')}}</textarea>
                                 </div>
                             </div>
                         </div>
@@ -98,11 +101,13 @@
                                             <i class="fa fa-map-marker" style="font-size:16px"></i>
                                             <b>{{$location->province}}</b><br>
                                             <span>&nbsp;&nbsp;#{{$location->village}}&nbsp{{$location->commune}}&nbsp{{$location->district}}&nbsp{{$location->province}}</span>
-                                            <a href="{{url('/customers/location/'.$location->id.'/edit')}}"​>
+                                            <a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                 <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
-                                            <a data-id="{{$location->id}}" data-toggle="modal" data-target="#myModal{{$location->id}}">
-                                                <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
+                                            <a data-id="{{$location->id}}" data-toggle="modal"
+                                               data-target="#myModal{{$location->id}}">
+                                                <i class="fa fa-trash" aria-hidden="true"
+                                                   style="color: #dd4b39;font-size:18px"></i>
                                             </a>
                                             <div id="myModal{{$location->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
@@ -110,16 +115,21 @@
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                            <button type="button" class="close" data-dismiss="modal">
+                                                                &times;
+                                                            </button>
                                                         </div>
-                                                        <div class="modal-body" >
+                                                        <div class="modal-body">
                                                             <p>@lang('fleet.confirm_delete')</p>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <button id="btn_delete" class="btn btn-danger delete-btn" type="button"
-                                                                    data-id="{{$location->id}}" data-recordid ="{{$location->id}}" >@lang('fleet.delete')
+                                                            <button id="btn_delete" class="btn btn-danger delete-btn"
+                                                                    type="button"
+                                                                    data-id="{{$location->id}}"
+                                                                    data-recordid="{{$location->id}}">@lang('fleet.delete')
                                                             </button>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                            <button type="button" class="btn btn-default"
+                                                                    data-dismiss="modal">@lang('fleet.close')</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -131,8 +141,8 @@
                             </div>
                         </div>
                     </div>
-                        {!! Form::submit(__('Update'), ['class' => 'btn btn-warning','id'=>'submit']) !!}
-                        {!! Form::close() !!}
+                    {!! Form::submit(__('Update'), ['class' => 'btn btn-warning','id'=>'submit']) !!}
+                    {!! Form::close() !!}
                 </div>
             </div>
         </div>
@@ -148,20 +158,20 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         });
-        $(".delete-btn").on('click', function(){
+        $(".delete-btn").on('click', function () {
             var recordID = $(this).data('recordid');
-            $("#myModal"+recordID).hide();
+            $("#myModal" + recordID).hide();
             var token = $(this).data('token');
             $.ajax({
-                headers:{
+                headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '{{url("")}}'+'/customers/location/'+ recordID + '/delete',
+                url: '{{url("")}}' + '/customers/location/' + recordID + '/delete',
                 type: 'POST',
-                data: {id : recordID},
+                data: {id: recordID},
                 dataType: 'json',
             }).done(function () {
-               location.reload();
+                location.reload();
             }).fail(function () {
                 location.reload();
             });

@@ -7,30 +7,14 @@ use App\Model\Booking;
 use App\Http\Resources\Compartment\CompartmentListCustomerResource;
 
 class DeliveryController extends Controller {
-    public function listBookedTruck()
+    public function index()
     {
-        $booking=Booking::with('driver.driver_vehicle.vehicle')->first();
-        $available_compartments =$booking->driver
-            ->driver_vehicle
-            ->vehicle
-            ->compartments() ->where(function ($query) {
-                $query->where('is_booked', 0)
-                    ->orWhereNull('is_booked');
-            });
-
-        $data= [
-            'license_plate' => $booking->driver->driver_vehicle->vehicle->license_plate ?? '',
-            'total' => $booking->driver->driver_vehicle->vehicle->compartments->sum('amount') ?? "",
-            'available' => $available_compartments->sum('amount') ?? "",
-            'available_compartments' => CompartmentListCustomerResource::collection($available_compartments->get()) ?? ""
-        ];
-        dd($data);
-        return view(' booking.booked_truck');
+        return view(' daily_transaction.index');
     }
 
     public function prepareDelivery()
     {
-        return view('booking.prepare_delivery');
+        return view('daily_transaction.prepare_delivery');
     }
 
     public function listTruck()
