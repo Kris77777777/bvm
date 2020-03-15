@@ -586,6 +586,7 @@ class DriversController extends Controller {
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
 			'exp_date' => 'required|date|date_format:Y-m-d|after:tomorrow',
 			'start_date' => 'date|date_format:Y-m-d',
+            'vehicle_id' => 'required'
 		]);
 		$id = Driver::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
