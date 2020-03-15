@@ -613,8 +613,12 @@ class DriversController extends Controller {
 		$driver->setMeta($form_data);
 		$driver->save();
 		$vehicle = VehicleModel::find($request->get('vehicle_id'));
-		$vehicle->driver_id = $driver->id;
-		$vehicle->save();
+
+		if($vehicle) {
+            $vehicle->driver_id = $driver->id;
+            $vehicle->save();
+        }
+
 		DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
 		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
 		return Redirect::route("drivers.index");

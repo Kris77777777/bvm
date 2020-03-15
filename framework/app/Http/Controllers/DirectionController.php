@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Model\Direction;
 use Illuminate\Http\Request;
 use Exception;
+use DB;
 
 class DirectionController extends Controller
 {
