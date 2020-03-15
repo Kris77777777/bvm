@@ -204,7 +204,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 
     Route::prefix('daily_transaction')->group(function () {
         Route::get('/', 'DeliveryController@index');
-        Route::get('/prepare_delivery', 'DeliveryController@prepareDelivery');
+        Route::get('/booked_truck', 'DeliveryController@listBookedTruck');
         Route::get('/listTruck', 'DeliveryController@listTruck');
     });
 
@@ -310,6 +310,16 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     // Route::resource('/notes', 'NotesController');
     // Route::resource('/stock', 'StockController');
     // Route::get('/completed-services', 'WorkOrdersController@completed_service');
+
+    Route::prefix('prepare_deliveries')->group(function () {
+        Route::get('/', 'PrepareDeliveryController@index');
+        Route::get('/create', 'PrepareDeliveryController@create');
+        Route::post('/store', 'PrepareDeliveryController@store');
+        Route::get('/{id}/edit', 'PrepareDeliveryController@edit');
+        Route::post('/update', 'PrepareDeliveryController@update');
+        Route::delete('/{id}', 'PrepareDeliveryController@destroy');
+        Route::get('/list', 'PrepareDeliveryController@list');
+    });
 });
 
 Route::group(['middleware' => ['lang_check', 'auth']], function () {

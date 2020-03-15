@@ -22,5 +22,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/booking/edit.js','dist/js/booking')
     .js('resources/assets/js/booking/quickbooking','dist/js/booking')
     .js('resources/assets/js/booking/prepare_delivery','dist/js/booking')
+
+    //Prepare Delivery
+    .js('resources/assets/js/prepare_delivery/edit','dist/js/prepare_delivery')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'css').version();
