@@ -3,7 +3,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/booking")}}">@lang('menu.bookings')</a></li>
+    <li class="breadcrumb-item "><a href="{{ url("/daily_transaction")}}">@lang('menu.daily_transaction')</a></li>
     <li class="breadcrumb-item active">Prepare Delivery</li>
 @endsection
 @section('content')
@@ -13,7 +13,7 @@
                 <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">
-                            @lang('fleet.new_booking')
+                            Prepare Delivery
                         </h3>
                     </div>
 
