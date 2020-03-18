@@ -497,20 +497,20 @@
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
                                     <a href="{{ url('daily_transaction')}}"
-                                       class="nav-link @if(Request::is('daily_transaction')) active @endif">
+                                       class="nav-link @if(Request::is('daily_transaction*')) active @endif">
                                         <i class="fa fa-address-book nav-icon "></i>
                                         <p>
                                             @lang('menu.daily_transaction')</p>
                                     </a>
                                 </li>
-                                <li class="nav-item">
-                                    <a href="{{ url('daily_transaction/prepare_delivery')}}"
-                                       class="nav-link @if(Request::is('daily_transaction/prepare_delivery*')) active @endif">
-                                        <i class="fa fa-address-book nav-icon "></i>
-                                        <p>
-                                            @lang('fleet.prepare_delivery')</p>
-                                    </a>
-                                </li>
+{{--                                <li class="nav-item">--}}
+{{--                                    <a href="{{ url('daily_transaction/prepare_delivery')}}"--}}
+{{--                                       class="nav-link @if(Request::is('daily_transaction/prepare_delivery*')) active @endif">--}}
+{{--                                        <i class="fa fa-address-book nav-icon "></i>--}}
+{{--                                        <p>--}}
+{{--                                            @lang('fleet.prepare_delivery')</p>--}}
+{{--                                    </a>--}}
+{{--                                </li>--}}
                             </ul>
                         </li>
                     @endif
