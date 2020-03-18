@@ -204,6 +204,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 
     Route::prefix('daily_transaction')->group(function () {
         Route::get('/', 'DeliveryController@index');
+        Route::get('/prepare_delivery', 'DeliveryController@prepareDelivery');
         Route::get('/booked_truck', 'DeliveryController@listBookedTruck');
         Route::get('/listTruck', 'DeliveryController@listTruck');
     });
