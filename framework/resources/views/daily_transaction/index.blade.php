@@ -43,6 +43,10 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             <a href="#" class="dropdown-item">
+                                                <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span>
+                                                Detail
+                                            </a>
+                                            <a href="#" class="dropdown-item">
                                                     <span class="fa fa-edit" style="color:#f0ad4e"></span>
                                                     @lang('fleet.edit')
                                             </a>

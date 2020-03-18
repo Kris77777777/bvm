@@ -14,7 +14,6 @@ new Vue({
         is_quick_booking: booking.is_quick_booking,
         is_confirm: true
     },
-
     methods:{
         submit(){
             this.expected_at= $('#expected_at').val();

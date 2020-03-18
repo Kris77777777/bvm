@@ -95,49 +95,60 @@
                                 <label>Customer Location Address</label>
                                 <a href="{{ url('customers/'.$data->id.'/location')}}"><i
                                             class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
-                                <ul style="list-style-type:none;">
-                                    <li>
-                                        @foreach($customerLocations as $location)
-                                            <i class="fa fa-map-marker" style="font-size:16px"></i>
-                                            <b>{{$location->province}}</b><br>
-                                            <span>&nbsp;&nbsp;#{{$location->village}}&nbsp{{$location->commune}}&nbsp{{$location->district}}&nbsp{{$location->province}}</span>
-                                            <a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
-                                                <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
-                                            <i>|</i>&nbsp;
-                                            <a data-id="{{$location->id}}" data-toggle="modal"
-                                               data-target="#myModal{{$location->id}}">
-                                                <i class="fa fa-trash" aria-hidden="true"
-                                                   style="color: #dd4b39;font-size:18px"></i>
-                                            </a>
-                                            <div id="myModal{{$location->id}}" class="modal fade" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                            <button type="button" class="close" data-dismiss="modal">
-                                                                &times;
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            <p>@lang('fleet.confirm_delete')</p>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button id="btn_delete" class="btn btn-danger delete-btn"
-                                                                    type="button"
-                                                                    data-id="{{$location->id}}"
-                                                                    data-recordid="{{$location->id}}">@lang('fleet.delete')
-                                                            </button>
-                                                            <button type="button" class="btn btn-default"
-                                                                    data-dismiss="modal">@lang('fleet.close')</button>
-                                                        </div>
+                                    <table class="table">
+                                        <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Location</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach($customerLocations as $index => $location)
+                                        <tr>
+                                            <td>{{$index+1}}</td>
+                                            <td>
+                                                {{$location->province}} &nbsp{{$location->village}}&nbsp{{$location->commune}}&nbsp{{$location->district}}&nbsp{{$location->province}}
+                                            </td>
+                                            <td> <a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
+                                                    <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
+                                                <i>|</i>&nbsp;
+                                                <a data-id="{{$location->id}}" data-toggle="modal"
+                                                   data-target="#myModal{{$location->id}}">
+                                                    <i class="fa fa-trash" aria-hidden="true"
+                                                       style="color: #dd4b39;font-size:18px"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <div id="myModal{{$location->id}}" class="modal fade" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                        <button type="button" class="close" data-dismiss="modal">
+                                                            &times;
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <p>@lang('fleet.confirm_delete')</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button id="btn_delete" class="btn btn-danger delete-btn"
+                                                                type="button"
+                                                                data-id="{{$location->id}}"
+                                                                data-recordid="{{$location->id}}">@lang('fleet.delete')
+                                                        </button>
+                                                        <button type="button" class="btn btn-default"
+                                                                data-dismiss="modal">@lang('fleet.close')</button>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <br>
+                                        </div>
+                                        <br>
                                         @endforeach
-                                    </li>
-                                </ul>
+                                        </tbody>
+                                    </table>
                             </div>
                         </div>
                     </div>
