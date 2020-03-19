@@ -42,7 +42,7 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            <a href="#" class="dropdown-item">
+                                            <a href="{{url('daily_transaction/detail')}}" class="dropdown-item">
                                                 <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span>
                                                 Detail
                                             </a>

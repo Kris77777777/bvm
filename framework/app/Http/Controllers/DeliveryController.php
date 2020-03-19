@@ -34,4 +34,7 @@ class DeliveryController extends Controller {
             return $this->fail($exception->getMessage(), 500);
         }
     }
+    public function detail(){
+        return view('daily_transaction.detail');
+    }
 }
