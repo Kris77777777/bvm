@@ -109,6 +109,10 @@
                             <li class="nav-item"><a class="nav-link" href="#driver"
                                                     data-toggle="tab"> @lang('fleet.assign_driver') <i
                                             class="fa"></i></a></li>
+
+                            <li class="nav-item"><a class="nav-link" href="#compartment"
+                                                    data-toggle="tab">Compartment <i class="fa"></i></a>
+                            </li>
                         </ul>
                     </div>
                     <div class="tab-content">
@@ -201,48 +205,6 @@
                                                     <span class="slider round"></span>
                                                 </label>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class-md-6>
-                                        <div class="form-group">
-                                            <label>Vehicle Compartment</label>
-                                            <a href="{{ url('vehicle/'.$vehicle->id.'/compartment')}}"><i
-                                                        class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
-                                            <ul style="list-style-type:none;">
-                                                <li>
-                                                    @foreach($compartments->compartments as $compartment)
-                                                        <span>&nbsp;&nbsp;Amount : {{$compartment->amount}} Lite &nbsp</span>
-                                                        <a href="{{url('vehicle/compartment/'.$compartment->id.'/edit')}}">
-                                                            <i class="fa fa-edit"></i>
-                                                        </a>
-                                                        <i>|</i>&nbsp;
-                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal"  >
-                                                            <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
-                                                        </a>
-                                                        <div id="myModal" class="modal fade" role="dialog">
-                                                            <div class="modal-dialog">
-                                                                <!-- Modal content-->
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                                    </div>
-                                                                    <div class="modal-body" >
-                                                                        <p>@lang('fleet.confirm_delete')</p>
-                                                                    </div>
-                                                                    <div class="modal-footer">
-                                                                        <button id="delete_btn" class="btn btn-danger delete-btn" type="button"
-                                                                                data-id="{{$compartment->id}}" data-recordid ="{{$compartment->id}}" >@lang('fleet.delete')
-                                                                        </button>
-                                                                        <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <br>
-                                                    @endforeach
-                                                </li>
-                                            </ul>
                                         </div>
                                     </div>
                                 </div>
@@ -553,6 +515,64 @@
                             </div>
                         </div>
                         {!! Form::close() !!}
+                        <div class="tab-pane " id="compartment">
+                            <div class="row card-body">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>Vehicle Compartment</label>
+                                        <a href="{{ url('vehicle/'.$vehicle->id.'/compartment')}}"><i
+                                                    class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
+                                        <table class="table">
+                                            <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Amount</th>
+                                                <th>Action</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach($compartments->compartments as $index => $compartment)
+                                                <tr>
+                                                    <td>{{$index+1}}</td>
+                                                    <td>{{$compartment->amount}} Lite &nbsp</td>
+                                                    <td>
+                                                        <a href="{{url('vehicle/compartment/'.$compartment->id.'/edit')}}">
+                                                            <i class="fa fa-edit"></i>
+                                                        </a>
+                                                        <i>|</i>&nbsp;
+                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal"  >
+                                                            <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
+                                                        </a>
+                                                    </td>
+                                                    <div id="myModal" class="modal fade" role="dialog">
+                                                        <div class="modal-dialog">
+                                                            <!-- Modal content-->
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                </div>
+                                                                <div class="modal-body" >
+                                                                    <p>@lang('fleet.confirm_delete')</p>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button id="delete_btn" class="btn btn-danger delete-btn" type="button"
+                                                                            data-id="{{$compartment->id}}" data-recordid ="{{$compartment->id}}" >@lang('fleet.delete')
+                                                                    </button>
+                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endforeach
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
                     </div>
                 </div>
 

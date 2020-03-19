@@ -72,8 +72,8 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <table class="table table-bordered">
-                                        <thead style="background:aquamarine;">
-                                        <tr>
+                                        <thead>
+                                        <tr style="background-color: #5cb85c ">
                                             <th>OrderID</th>
                                             <th>Direction</th>
                                             <th>Product</th>
