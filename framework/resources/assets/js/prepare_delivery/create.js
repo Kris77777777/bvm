@@ -17,9 +17,11 @@ createPrepareDeliver = new Vue({
 
             if(!this.selected_track_info) {
                 Vue.set(this.data, 'vehicle_id', booking_compartment.vehicle_id);
-                Vue.set(this.data, 'direction_id', booking_compartment.direction_id);
-
                 $('.truck-select2').val(booking_compartment.vehicle_id).trigger('change');
+            }
+
+            if(booking_compartment.direction_id != this.data.direction_id) {
+                Vue.set(this.data, 'direction_id', booking_compartment.direction_id);
                 $('.direction-select2').val(booking_compartment.direction_id).trigger('change');
             }
 
