@@ -15,10 +15,10 @@ class CreatePrepareDeliveriesTable extends Migration
     {
         Schema::create('prepare_deliveries', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('driver_id');
-            $table->unsignedBigInteger('direction_id');
+            $table->unsignedBigInteger('vehicle_id')->nullable();
+            $table->unsignedBigInteger('direction_id')->nullable();
             $table->dateTime('delivery_date')->nullable();
-            $table->dateTime('return_date')->nullable();
+            $table->dateTime('expected_date')->nullable();
             $table->string('status')->default('preparation');
             $table->text('description')->nullable();
             $table->softDeletes();

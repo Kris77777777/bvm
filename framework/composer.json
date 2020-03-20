@@ -22,6 +22,9 @@
     },
 
     "autoload": {
+        "files": [
+            "app/Core/HelperFunction.php"
+        ],
         "classmap": [
             "database",
             "database/seeds",

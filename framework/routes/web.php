@@ -202,14 +202,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         });
     });
 
-    Route::prefix('daily_transaction')->group(function () {
-        Route::get('/', 'DeliveryController@index');
-        Route::get('/detail','DeliveryController@detail');
-        Route::get('/prepare_delivery', 'DeliveryController@prepareDelivery');
-        Route::get('/booked_truck', 'DeliveryController@listBookedTruck');
-        Route::get('/listTruck', 'DeliveryController@listTruck');
-    });
-
     Route::prefix('bookings')->group(function () {
         Route::get('/receipt/{id}', 'BookingsController@receipt')->middleware('userpermission:3');
         Route::get('/payment/{id}', 'BookingsController@payment')->middleware('userpermission:3');
@@ -313,10 +305,11 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     // Route::resource('/stock', 'StockController');
     // Route::get('/completed-services', 'WorkOrdersController@completed_service');
 
-    Route::prefix('prepare_deliveries')->group(function () {
+    Route::prefix('prepare_delivery')->group(function () {
         Route::get('/', 'PrepareDeliveryController@index');
         Route::get('/create', 'PrepareDeliveryController@create');
         Route::post('/store', 'PrepareDeliveryController@store');
+        Route::get('/detail','PrepareDeliveryController@detail');
         Route::get('/{id}/edit', 'PrepareDeliveryController@edit');
         Route::post('/update', 'PrepareDeliveryController@update');
         Route::delete('/{id}', 'PrepareDeliveryController@destroy');

@@ -12,17 +12,22 @@ class PrepareDelivery extends Model
     use PrePareDeliveryTrait;
 
     protected $fillable = [
-        'driver_id', 'direction_id', 'delivery_date', 'return_date','status', 'description'
+        'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description'
     ];
 
     public function bookings()
     {
-        return $this->belongsToMany(Booking::class, 'prepare_delivery_bookings');
+        return $this->belongsToMany(Booking::class, 'booking_compartments');
     }
 
-    public function driver()
+    public function compartments()
     {
-        return $this->belongsTo(Driver::class);
+        return $this->belongsToMany(Compartment::class, 'booking_compartments', 'prepare_delivery_id', 'prepare_delivery_compartment_id');
+    }
+
+    public function vehicle()
+    {
+        return $this->belongsTo(VehicleModel::class)->withTrashed();
     }
 
     public function direction()
@@ -32,8 +37,8 @@ class PrepareDelivery extends Model
 
     public static function listAdmin($params)
     {
-        return self::with('driver.driver_vehicle.vehicle.compartments', 'direction', 'bookings')
-            ->orderBy($params['order'], $params['sort'])
-            ->paginate(15);
+        return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings')
+                    ->orderBy($params['order'], $params['sort'])
+                    ->paginate(15);
     }
 }

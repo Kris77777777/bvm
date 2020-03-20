@@ -477,7 +477,7 @@
                     @endif
 
                     {{--    Daily Transaction                --}}
-                    @if(Request::is('daily_transaction*'))
+                    @if(Request::is('prepare_delivery*'))
                         @php($class="menu-open")
                         @php($active="active")
                     @else
@@ -490,22 +490,22 @@
                             <a href="#" class="nav-link {{$active}}">
                                 <i class="nav-icon fa fa-address-card"></i>
                                 <p>
-                                    @lang('menu.daily_transaction')
+                                    Prepare Delivery
                                     <i class="right fa fa-angle-left"></i>
                                 </p>
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="{{ url('daily_transaction')}}"
-                                       class="nav-link @if(Request::is('daily_transaction*')) active @endif">
+                                    <a href="{{ url('prepare_delivery')}}"
+                                       class="nav-link @if(Request::is('prepare_delivery*')) active @endif">
                                         <i class="fa fa-address-book nav-icon "></i>
                                         <p>
-                                            @lang('menu.daily_transaction')</p>
+                                            Prepare Delivery</p>
                                     </a>
                                 </li>
 {{--                                <li class="nav-item">--}}
-{{--                                    <a href="{{ url('daily_transaction/prepare_delivery')}}"--}}
-{{--                                       class="nav-link @if(Request::is('daily_transaction/prepare_delivery*')) active @endif">--}}
+{{--                                    <a href="{{ url('prepare_delivery/prepare_delivery')}}"--}}
+{{--                                       class="nav-link @if(Request::is('prepare_delivery/prepare_delivery*')) active @endif">--}}
 {{--                                        <i class="fa fa-address-book nav-icon "></i>--}}
 {{--                                        <p>--}}
 {{--                                            @lang('fleet.prepare_delivery')</p>--}}

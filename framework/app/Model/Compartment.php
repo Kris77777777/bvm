@@ -25,6 +25,11 @@ class Compartment extends Model
         return $this->belongsTo(VehicleModel::class);
     }
 
+    public function prepare_deliveries()
+    {
+        return $this->belongsToMany(PrepareDelivery::class, 'booking_compartments', 'prepare_delivery_compartment_id', 'prepare_delivery_id')->where('status', '<>', 'completed');
+    }
+
     public static function getDirectionOfVehicle($compartment)
     {
         $direction_id = null;

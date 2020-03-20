@@ -4,8 +4,8 @@
 @endsection
 
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/booking")}}">@lang('menu.bookings')</a></li>
-    <li class="breadcrumb-item active">Edit Booking</li>
+    <li class="breadcrumb-item "><a href="{{ url("/prepare_delivery")}}">Prepare Delivery</a></li>
+    <li class="breadcrumb-item active">Prepare Delivery Detail</li>
 @endsection
 
 @section('content')

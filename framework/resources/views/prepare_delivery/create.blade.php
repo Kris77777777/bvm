@@ -3,17 +3,17 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/prepare_deliveries")}}">Prepare Delivery</a></li>
-    <li class="breadcrumb-item active">Edit</li>
+    <li class="breadcrumb-item "><a href="{{ url("/prepare_delivery")}}">Prepare Delivery</a></li>
+    <li class="breadcrumb-item active">Create</li>
 @endsection
 @section('content')
-    <div id="prepareDelivery">
+    <div id="CreatePrepareDelivery" v-cloak>
         <div class="row">
             <div class="col-md-12">
                 <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">
-                            @lang('fleet.new_booking')
+                            Create
                         </h3>
                     </div>
 
@@ -30,64 +30,158 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label>Direction</label>
+                                    <select v-model="data.direction_id" v-select2 class="form-control direction-select2" required>
+                                        @foreach($directions as $direction)
+                                            <option value="{{ $direction['id'] }}">{{ $direction['name'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label>Truck</label>
-                                    {!! Form::text('track_name', $prepare_delivery->driver->driver_vehicle->vehicle->license_plate ?? '',['class'=>'form-control', 'readonly']) !!}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Available Amount</label>
-                                    {!! Form::text('available_amount', 0, ['class'=>'form-control', 'readonly', 'v-model' => 'available_amount']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('deliveryDate', 'Delivery Date & Time', ['class' => 'form-label']) !!}
-                                    <div class='input-group mb-3 date'>
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
-                                        </div>
-                                        {!! Form::text('deliveryDate', $prepare_delivery->delivery_date,['class'=>'form-control','required']) !!}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('expectedDate', 'Expected Return Date & Time', ['class' => 'form-label']) !!}
-                                    <div class='input-group mb-3 date'>
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
-                                        </div>
-                                        {!! Form::text('expectedDate', $prepare_delivery->return_date,['class'=>'form-control','required']) !!}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label>Select Bookings</label>
-                                    <select v-model="prepare_delivery_booking_ids" multiple="multiple" class="bookings-select2 form-control">
-                                        <option v-for="booking in filtered_bookings" :value="booking.id">@{{ booking.booking_code }}</option>
+                                    <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2" required :readonly="selected_booking_compartments.length">
+                                        @foreach($vehicles as $vehicle)
+                                            <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="comment">Description</label>
-                                    <textarea class="form-control" rows="5" v-model="description"
-                                              name="description"></textarea>
+                                    {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}
+                                    <div class='input-group mb-3 date'>
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                        </div>
+                                        {!! Form::text('deliveryDate',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}
+                                    <div class='input-group mb-3 date'>
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                        </div>
+                                        {!! Form::text('expectedDate',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <br>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    {!! Form::label('description', __('fleet.description'), ['class' => 'form-label']) !!}
+                                    <textarea class="form-control" name="description"  v-model="data.description" rows="5" style="resize: vertical"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-bordered">
+                                    <thead class="table-success">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>OrderID</th>
+                                        <th>Direction</th>
+                                        <th>Product</th>
+                                        <th>Compartment</th>
+                                        <th>Customer</th>
+                                        <th>Booking Date</th>
+                                        <th>Expected Delivery Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(booking_compartment, index) in filtered_booking_compartments">
+                                            <td>@{{ index + 1 }}</td>
+                                            <td>@{{ booking_compartment.booking_id }}</td>
+                                            <td>@{{ booking_compartment.direction }}</td>
+                                            <td>@{{ booking_compartment.product_name }}</td>
+                                            <td>@{{ booking_compartment.compartment_name + ' - ' + booking_compartment.compartment_amount }}</td>
+                                            <td>@{{ booking_compartment.customer_name }}</td>
+                                            <td>@{{ booking_compartment.booking_date }}</td>
+                                            <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                            <td>
+                                                <button class="btn btn-success" @click="selectCompartment(index)">Select</button>
+                                            </td>
+                                        </tr>
+
+                                        <tr v-show="!filtered_booking_compartments.length">
+                                            <td colspan="9999" class="text-center">No record</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row" v-if="data.vehicle_id">
+                            <h3>- Selected Track - @{{ selected_track_info.license_plate }}</h3>
+                            <div class="col-md-12">
+                                <table class="table table-bordered">
+                                    <thead class="table-success">
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Compartment</th>
+                                            <th>Amount</th>
+                                            <th>Selected</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(compartment, index) in selected_track_info.compartments" :class="{'table-secondary': compartment.is_selected}">
+                                            <td>@{{ index + 1 }}</td>
+                                            <td>@{{ compartment.name }}</td>
+                                            <td>@{{ compartment.amount }}</td>
+                                            <td>@{{ compartment.is_selected ? 'Selected' : 'Not yet select' }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row" v-if="selected_booking_compartments.length">
+                            <h3>- Selected Orders</h3>
+                            <div class="col-md-12">
+                                <table class="table table-bordered">
+                                    <thead class="table-success">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>OrderID</th>
+                                        <th>Direction</th>
+                                        <th>Product</th>
+                                        <th>Compartment</th>
+                                        <th>Customer</th>
+                                        <th>Booking Date</th>
+                                        <th>Expected Delivery Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="(booking_compartment, index) in selected_booking_compartments">
+                                        <td>@{{ index + 1 }}</td>
+                                        <td>@{{ booking_compartment.booking_id }}</td>
+                                        <td>@{{ booking_compartment.direction }}</td>
+                                        <td>@{{ booking_compartment.product_name }}</td>
+                                        <td>@{{ booking_compartment.compartment_name + ' - ' + booking_compartment.compartment_amount }}</td>
+                                        <td>@{{ booking_compartment.customer_name }}</td>
+                                        <td>@{{ booking_compartment.booking_date }}</td>
+                                        <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                        <td>
+                                            <button class="btn btn-danger" @click="removeSelectCompartment(index)">Remove</button>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="button" @click="submit()" class="btn btn-success">Save Booking</button>
+                            <button type="button" @click="submit()" class="btn btn-success">Submit</button>
+                            <a href="{{ url('prepare_delivery')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
                         </div>
                     </div>
                 </div>
@@ -99,33 +193,16 @@
 @section("script")
     <script>
         const url = '{{url('')}}';
-        @php
-            try {
-                $available_amount = $prepare_delivery
-                                            ->driver
-                                            ->driver_vehicle
-                                            ->vehicle
-                                            ->compartments()
-                                            ->where(function ($query) {
-                                                $query->where('is_booked', 0)
-                                                    ->orWhereNull('is_booked');
-                                            })
-                                            ->sum('amount');
-            } catch (Exception $e)
-            {
-                $available_amount = 0;
-            }
-        @endphp
-        const available_amount = {{$available_amount}};
-        const compartments = <?php echo json_encode($compartments) ?>;
-        const bookings = <?php echo json_encode($bookings) ?>;
-        const prepare_delivery_booking_ids = <?php echo json_encode($prepare_delivery_booking_ids) ?>;
-        let editPrepareDeliver;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
+    <script>
+        const booking_compartments = <?php echo json_encode($booking_compartments) ?>;
+        const vehicles = <?php echo json_encode($vehicles) ?>;
+        let createPrepareDeliver;
+    </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/edit.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/create.js')) }}"></script>
     <script type="text/javascript">
         $('#deliveryDate').datetimepicker({
             format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
@@ -135,7 +212,6 @@
                 down: "fa fa-arrow-down"
             }
         });
-
         $('#expectedDate').datetimepicker({
             format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
@@ -145,10 +221,18 @@
             }
         });
 
-        $(".bookings-select2").select2({
-            placeholder: " Select Bookings",
+        $('.truck-select2').select2({
+            'placeholder' : ' Select Truck',
+            allowClear: true
         }).on('select2:unselect', function (e) {
-            editPrepareDeliver.removeBooking(e.params.data.id)
+            createPrepareDeliver.data.vehicle_id = null;
+        });
+
+        $('.direction-select2').select2({
+            'placeholder' : ' Select Direction',
+            allowClear: true
+        }).on('select2:unselect', function (e) {
+            createPrepareDeliver.data.direction_id = null;
         });
     </script>
 @endsection
