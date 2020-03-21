@@ -122,7 +122,7 @@
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/booking/prepare_delivery.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/edit.js')) }}"></script>
     <script type="text/javascript">
         $('#deliveryDate').datetimepicker({
             format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
