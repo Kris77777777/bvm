@@ -45,10 +45,16 @@
                                                     <span class="sr-only">Toggle Dropdown</span>
                                                 </button>
                                                 <div class="dropdown-menu custom" role="menu">
-                                                    <a href="#" class="dropdown-item">
-                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                        @lang('fleet.edit')
-                                                    </a>
+                                                    @foreach($list->bookings as $book)
+                                                        <a href="{{url('prepare_delivery/detail')}}" class="dropdown-item">
+                                                            <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span>
+                                                            Detail
+                                                        </a>
+                                                        <a href="{{url('prepare_delivery/'.$book->pivot->prepare_delivery_id.'/edit')}}" class="dropdown-item">
+                                                            <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                            @lang('fleet.edit')
+                                                        </a>
+                                                    @endforeach
                                                     <a class="dropdown-item" data-id="" data-toggle="modal" data-target="#deleteModal">
                                                         <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
                                                         @lang('fleet.delete')
@@ -72,7 +78,7 @@
     </div>
 
     <!-- Modal -->
-    <div id="myModal" class="modal fade" role="dialog">
+    <div id="deleteModal" class="modal fade" role="dialog">
         <div class="modal-dialog">
             <!-- Modal content-->
             <div class="modal-content">
@@ -100,7 +106,7 @@
             var id = $(this).data("submit");
             $("#form_" + id).submit();
         });
-        $('#myModal').on('show.bs.modal', function (e) {
+        $('#deleteModal').on('show.bs.modal', function (e) {
             var id = e.relatedTarget.dataset.id;
             $("#del_btn").attr("data-submit", id);
         });
