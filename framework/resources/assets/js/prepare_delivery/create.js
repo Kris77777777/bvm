@@ -55,6 +55,7 @@ createPrepareDeliver = new Vue({
                 'vehicle_id':this.data.vehicle_id,
                 'delivery_date':delivery_date,
                 'expected_date':expected_date,
+                'description': this.data.description,
                 'selected_booking_compartments': this.selected_booking_compartments.map(booking_compartment => { return {'booking_id': booking_compartment.booking_id, 'compartment_id' : booking_compartment.compartment_id}}),
             }).then(res => {
                 if(res.data.success) {

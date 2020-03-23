@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Compartment extends Model
 {
     protected $fillable = [
-        'name', 'vehicle_id', 'amount'
+        'name', 'vehicle_id', 'amount', 'is_booked'
     ];
 
     public function bookings()

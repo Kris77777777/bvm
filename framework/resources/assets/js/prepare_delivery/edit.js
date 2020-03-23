@@ -1,50 +1,125 @@
 editPrepareDeliver = new Vue({
-    el: '#prepareDelivery',
+    el: '#EditPrepareDelivery',
     data: {
-        description: null,
-        available_amount: available_amount,
-        bookings: bookings,
-        prepare_delivery_booking_ids: prepare_delivery_booking_ids,
-        compartments: compartments
-    },
-
-    mounted() {
+        data: data,
+        booking_compartments: booking_compartments,
+        vehicles: vehicles,
+        selected_booking_compartments: selected_booking_compartments
     },
 
     methods: {
-        removeBooking(search_id)
+        selectCompartment(index)
         {
-            const index = this.prepare_delivery_booking_ids.findIndex(id => id === search_id);
+            const booking_compartment = this.filtered_booking_compartments[index];
 
-            this.prepare_delivery_booking_ids.splice(index, 1);
+            if(!this.selected_track_info) {
+                Vue.set(this.data, 'vehicle_id', booking_compartment.vehicle_id);
+                $('.truck-select2').val(booking_compartment.vehicle_id).trigger('change');
+            }
+
+            if(booking_compartment.direction_id != this.data.direction_id) {
+                Vue.set(this.data, 'direction_id', booking_compartment.direction_id);
+                $('.direction-select2').val(booking_compartment.direction_id).trigger('change');
+            }
+
+            const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == booking_compartment.compartment_amount);
+            compartment.is_selected = true;
+
+            this.selected_booking_compartments.push(booking_compartment);
+        },
+
+        removeSelectCompartment(index)
+        {
+            const selected_booking_compartment = this.selected_booking_compartments[index];
+
+            const compartment = this.selected_track_info.compartments.find(compartment => compartment.amount == selected_booking_compartment.compartment_amount && compartment.is_selected);
+
+            if(compartment)
+            {
+                compartment.is_selected = false;
+            }
+
+            this.selected_booking_compartments.splice(index, 1);
+        },
+
+        submit()
+        {
+            const delivery_date =  $('#deliveryDate').val();
+            const expected_date =  $('#expectedDate').val();
+
+
+            if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
+                alert('Please fill all field and Sale Order to prepare delivery');
+                return false;
+            }
+
+            axios.post(url+"/prepare_delivery/"+data.id+"/update",{
+                'vehicle_id':this.data.vehicle_id,
+                'delivery_date':delivery_date,
+                'expected_date':expected_date,
+                'description': this.data.description,
+                'selected_booking_compartments': this.selected_booking_compartments.map(booking_compartment => { return {'booking_id': booking_compartment.booking_id, 'compartment_id' : booking_compartment.compartment_id}}),
+            }).then(res => {
+                if(res.data.success) {
+                    window.location.replace(url + '/prepare_delivery');
+                } else {
+                    alert('Can not update prepare delivery');
+                }
+            }).catch(err => {
+                alert('Can not update prepare delivery');
+            })
         }
     },
 
-    computed: {
-        filtered_bookings() {
-            return this.bookings.filter(booking => {
-                if(this.prepare_delivery_booking_ids.includes(booking.id)) {
+    computed:
+        {
+            filtered_booking_compartments() {
+                return this.booking_compartments.filter(booking_compartment => {
+                    if(this.data.direction_id != null && booking_compartment.direction_id != this.data.direction_id) return false;
+
+                    if(this.selected_booking_compartments.find(selected_booking_compartment => selected_booking_compartment.booking_id == booking_compartment.booking_id && selected_booking_compartment.compartment_id == booking_compartment.compartment_id)) return false;
+
+                    if(this.data.vehicle_id != null) {
+                        let can_select = false;
+                        this.selected_track_info.compartments.forEach(compartment => {
+                            if(!compartment.is_selected && compartment.amount == booking_compartment.compartment_amount) {
+                                can_select = true;
+                            }
+                        });
+
+                        return can_select;
+                    }
+
                     return true;
-                }
+                });
+            },
 
-                // let can_add = true;
-                //
-                // booking.compartments.forEach(booking_compartment => {
-                //     compartment = this.compartments.find(compartment => {
-                //         return compartment.amount == booking_compartment.amount;
-                //     });
-                //
-                //     if(caN)
-                // });
-                //
-                // if(can_add) {
-                //
-                // }
-                //
-                // return false;
+            selected_track_info()
+            {
+                return this.vehicles.find(vehicle => vehicle.id  == this.data.vehicle_id);
+            }
+        },
 
-                return true;
-            });
+    watch: {
+        'data.vehicle_id'(newValue, oldValue) {
+            if(oldValue != null) {
+                const vehicle = this.vehicles.find(vehicle => vehicle.id  == oldValue);
+
+                vehicle.compartments.forEach(compartment => {
+                    compartment.is_selected = false;
+                });
+            }
+        },
+
+        selected_booking_compartments()
+        {
+            $('.truck-select2').prop('disabled', this.selected_booking_compartments.length);
+            $('.direction-select2').prop('disabled', this.selected_booking_compartments.length);
         }
+    },
+
+    mounted() {
+        $('.truck-select2').prop('disabled', this.selected_booking_compartments.length);
+        $('.direction-select2').prop('disabled', this.selected_booking_compartments.length);
     }
 });

@@ -45,16 +45,10 @@
                                                     <span class="sr-only">Toggle Dropdown</span>
                                                 </button>
                                                 <div class="dropdown-menu custom" role="menu">
-                                                    @foreach($list->bookings as $book)
-                                                        <a href="{{url('prepare_delivery/detail')}}" class="dropdown-item">
-                                                            <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span>
-                                                            Detail
-                                                        </a>
-                                                        <a href="{{url('prepare_delivery/'.$book->pivot->prepare_delivery_id.'/edit')}}" class="dropdown-item">
-                                                            <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                            @lang('fleet.edit')
-                                                        </a>
-                                                    @endforeach
+                                                    <a href="{{url('prepare_delivery/'.$list->id.'/edit')}}" class="dropdown-item">
+                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                        @lang('fleet.edit')
+                                                    </a>
                                                     <a class="dropdown-item" data-id="" data-toggle="modal" data-target="#deleteModal">
                                                         <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
                                                         @lang('fleet.delete')

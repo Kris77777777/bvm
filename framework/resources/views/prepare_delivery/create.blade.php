@@ -129,7 +129,7 @@
                                             <th>No</th>
                                             <th>Compartment</th>
                                             <th>Amount</th>
-                                            <th>Selected</th>
+{{--                                            <th>Selected</th>--}}
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -137,7 +137,7 @@
                                             <td>@{{ index + 1 }}</td>
                                             <td>@{{ compartment.name }}</td>
                                             <td>@{{ compartment.amount }}</td>
-                                            <td>@{{ compartment.is_selected ? 'Selected' : 'Not yet select' }}</td>
+{{--                                            <td>@{{ compartment.is_selected ? 'Selected' : 'Not yet select' }}</td>--}}
                                         </tr>
                                     </tbody>
                                 </table>
