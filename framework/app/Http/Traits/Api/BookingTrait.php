@@ -154,19 +154,6 @@ trait BookingTrait
         return ListingHelper::getListBySortLimit($data, $params);
     }
 
-    public static function listDriver($params)
-    {
-        $data = self::ownerDriver()
-                    ->when(filled($params['search']), function ($query) use ($params) {
-                        $query->where(function ($query) use ($params) {
-                            $query->where('status', 'LIKE', '%' . $params['search'] . '%')
-                                ->orWhere('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
-                        });
-                    });
-
-        return ListingHelper::getListBySortLimit($data, $params);
-    }
-
     public static function customerCancel($id)
     {
         $booking = self::ownerCustomer()

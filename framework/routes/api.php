@@ -111,17 +111,17 @@ Route::namespace ('Api')->group(function () {
             });
         });
 
-        Route::group(['prefix' => 'booking', 'middleware' => 'driver.auth'], function () {
-            Route::get('/list', 'BookingController@listDriver');
-            Route::get('/show/{id}', 'BookingController@showDriver');
-        });
-
         Route::group(['prefix' => 'feedback', 'middleware' => 'driver.auth'], function() {
             Route::post('/create', 'FeedbackController@createDriver');
         });
 
         Route::group(['prefix' => 'issue', 'middleware' => 'driver.auth'], function() {
             Route::post('/create', 'IssueController@createDriver');
+        });
+
+        Route::group(['prefix' => 'prepare_delivery', 'middleware' => 'driver.auth'], function() {
+            Route::get('/list', 'PrepareDeliveryController@listDriver');
+            Route::get('/show/{id}', 'PrepareDeliveryController@showDriver');
         });
     });
 });

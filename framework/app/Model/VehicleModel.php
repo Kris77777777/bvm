@@ -22,7 +22,7 @@ class VehicleModel extends Model
 	}
 
 	function driver() {
-		return $this->hasOne("App\Model\Drivervehicle", "vehicle_id", "id")->withTrashed();
+		return $this->hasOne("App\Model\DriverVehicleModel", "vehicle_id", "id");
 	}
 
 	function income() {
