@@ -17,7 +17,7 @@ trait IssueTrait
 
     public static function createDriver($request)
     {
-        self::create($request->only('booking_id', 'issue') + [
+        self::create($request->only('prepare_delivery_id', 'issue') + [
             'user_id' => auth()->user()->id ?? null,
             'user_type' => Driver::class
         ]);

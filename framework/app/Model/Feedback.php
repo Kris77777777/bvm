@@ -10,7 +10,7 @@ class Feedback extends Model
     use FeedbackTrait;
 
     protected $fillable = [
-        'user_id', 'user_type', 'booking_id', 'is_confirmed_off_load', 'status', 'note', 'read'
+        'user_id', 'user_type', 'booking_id', 'prepare_delivery_id', 'is_confirmed_off_load', 'status', 'note', 'read'
     ];
 
     public function user()

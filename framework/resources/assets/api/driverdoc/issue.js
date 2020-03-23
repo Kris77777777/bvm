@@ -12,7 +12,7 @@
  *
  * @apiExample {curl} Example usage:
 {
-	"booking_id": 1,
+	"prepare_delivery_id": 1,
 	"issue": "testing create issue"
 }
  * @apiSuccessExample  Response (example):

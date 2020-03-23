@@ -10,6 +10,6 @@ class Issue extends Model
     use IssueTrait;
 
     protected $fillable = [
-        'user_id', 'user_type', 'booking', 'issue', 'read'
+        'user_id', 'user_type', 'booking_id', 'prepare_delivery_id', 'issue', 'read'
     ];
 }
