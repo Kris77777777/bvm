@@ -64,7 +64,9 @@
                                                     @lang('fleet.detail')
                                                 @endif
                                             </a>
-
+                                            @if($booking->status == 'confirmed')
+                                                <a href="{{url('booking/print_booking/'.$booking->id)}}" class="btn btn-danger" target="_blank" title="@lang('fleet.print')" style="margin-bottom: 5px;"><i class="fa fa-print"></i> @lang('fleet.print')</a>
+                                            @endif
                                             @if($booking->status == 'pending' || $booking->can_confirm != 1)
                                                 <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal-{{$booking->id}}">
                                                     <span class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></span>

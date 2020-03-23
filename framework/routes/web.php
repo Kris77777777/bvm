@@ -195,6 +195,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/quickbooking', 'BookingController@quickBooking');
         Route::get('/list_quick_booking_info', 'BookingController@listQuickBooking');
         Route::get('/{id}/detail', 'BookingController@detail');
+        Route::get('/print_booking/{id}', 'BookingController@printBooking');
 
         Route::prefix('truck')->group(function () {
             Route::get('/list_suggestion', 'BookingController@listSuggestionDriver');
