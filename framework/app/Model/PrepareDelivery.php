@@ -12,7 +12,7 @@ class PrepareDelivery extends Model
     use PrePareDeliveryTrait;
 
     protected $fillable = [
-        'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description'
+        'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description'
     ];
 
     public function bookings()

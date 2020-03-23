@@ -16,7 +16,7 @@ class CreateNotificationUsersTable extends Migration
         Schema::create('notification_users', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('user_id')->nullable();
-            $table->integer('user_id')->nullable();
+            $table->string('user_type')->nullable();
             $table->integer('not_id')->nullable();
             $table->boolean('read')->nullable();
             $table->timestamps();
