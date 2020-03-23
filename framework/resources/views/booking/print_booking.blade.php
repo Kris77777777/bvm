@@ -38,72 +38,91 @@
         <!-- title row -->
         <div class="row">
             <div class="col-xs-12">
-                <h2 class="page-header">
-{{--                    <small class="pull-right"> <b>@lang('fleet.date') :</b> {{date('d-m-Y')}}</small>--}}
-                    <p class="pull-right">ក្រុមហ៊ុន ប្រាយ​​ វិកថិរី មេគង្គ ភេត្រូលៀម អុីមផត-អិចផត ខូឡិលធីឌី</p>
-                </h2>
+
+                {{--                    <small class="pull-right"> <b>@lang('fleet.date') :</b> {{date('d-m-Y')}}</small>--}}
+                <h4 class="pull-right">ក្រុមហ៊ុន ប្រាយ​​ វិកថិរី មេគង្គ ភេត្រូលៀម អុីមផត-អិចផត ខូឡិលធីឌី</h4>
+
             </div>
             <!-- /.col -->
         </div>
         <div class="row">
-           <div class="col-md-12">
+            <div class="col-md-12">
                   <span class="logo-lg">
           <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" class="navbar-brand" style="margin-top: -15px">
           {{  Hyvikk::get('app_name')  }}
           </span>
-               <span class="pull-right">
+                <span class="pull-right">
                    <p>#46 Monivong Blvd Sangkat Sras Chork Khan Daun Penh Phnom Penh</p>
                    <p>Tel: , Fax:(+855)23 992 093</p>
                    <p>Email: info@bvmpetroleum.com</p>
                </span>
-           </div>
+            </div>
         </div>
         <div class="row">
             <div class="col-md-12 text-center">
                 <h3>ប័ណ្ណបញ្ជាទិញ&nbsp;</h3>
                 <h4>SALE ORDER VOUCHER</h4>
-​​​​​​​​​​​​​​​​​​​​​​​​​​​​
+                ​​​​​​​​​​​​​​​​​​​​​​​​​​​​
             </div>
         </div>
 
         <div class="row">
-            <div class="col-md-6">
-                <div class="col-md-4">
-                    <div class="row"><b>អតិថិជន(Customer)</b></div><br>
-                    <div class="row"><b>ទូរស័ព្ទ (Phone)</b></div><br>
-                    <div class="row"><b>អុីម៉ែល (E-mail)</b></div><br>
-                    <div class="row"><b>អាសយដ្ជាន (Address)</b></div><br>
-                    <div class="row"><b>ទំនាក់ទំនង (Attn to)</b></div><br>
-                    <div class="row"><b>អ្នកស្នើរ (Requestor)</b></div><br>
-                    <div class="row"><b>ចំណាំ (Memo)</b></div>
-                </div>
-                <div class="col-md-8">
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div>
-                </div>
+            <div class="col-xs-6">
+                <table class="table">
+                    <tr>
+                        <th>អតិថិជន(Customer)</th>
+                        <td>:</td>
+                    </tr>
+                    <tr>
+                        <th>ទូរស័ព្ទ (Phone)</th>
+                        <td>:</td>
+                    </tr>
+                    <tr>
+                        <th>អុីម៉ែល (E-mail)</th>
+                        <td>:</td>
+                    </tr>
+                    <tr>
+                        <th>អាសយដ្ជាន (Address)</th>
+                        <td>:</td>
+                    </tr>
+                    <tr>
+                        <th>ទំនាក់ទំនង (Attn to)</th>
+                        <td>:</td>
+                    </tr>
+                    <tr>
+                        <th>អ្នកស្នើរ (Requestor)</th>
+                        <td>:</td>
+                    </tr>
+                    <tr>
+                        <th>ចំណាំ (Memo)</th>
+                        <td>:</td>
+                    </tr>
+                </table>
             </div>
-            <div class="col-md-6">
-                <div class="col-md-5">
-                    <div class="row"><b>លេខកក់(Prepayment Ref.)</b></div><br>
-                    <div class="row"><b>លេខបញ្ជាទិញ (S.O No.)</b></div><br>
-                    <div class="row"><b>កាលបរិច្ឆេទ (Date)</b></div><br>
-                    <div class="row"><b>កាលបរិច្ឆេទផុតកំណត់  (Due Date)</b></div><br>
-                </div>
-                <div class="col-md-7">
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div><br>
-                    <div class="row"><b>:</b></div>
-                </div>
+            <div class="col-xs-6">
+                <table class="table">
+                <tr>
+                    <th>លេខកក់(Prepayment Ref.)</th>
+                    <td>:</td>
+                </tr>
+                <tr>
+                    <th>លេខបញ្ជាទិញ (S.O No.)</th>
+                    <td>:</td>
+                </tr>
+                <tr>
+                    <th>កាលបរិច្ឆេទ (Date)</th>
+                    <td>:</td>
+                </tr>
+                <tr>
+                    <th>កាលបរិច្ឆេទផុតកំណត់ (Due Date)</th>
+                    <td>:</td>
+                </tr>
+                </table>
             </div>
         </div>
         <br>
         <div class="row">
+            <div class="col-xs-12">
             <table class="table table-bordered">
                 <thead>
                 <tr>
@@ -117,20 +136,42 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td class="text-right">John</td>
-                    <td class="text-right">Doe</td>
-                    <td class="text-right">john@example.com</td>
-                    <td class="text-right">Mary</td>
-                    <td class="text-right">Moe</td>
-                    <td class="text-right">mary@example.com</td>
+                    <td class="text-right">1</td>
+                    <td class="text-right">930</td>
+                    <td class="text-right">Medium oils</td>
+                    <td class="text-right">1000L</td>
+                    <td class="text-right">500$</td>
+                    <td class="text-right">500$</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="no-border"></td>
-                    <td colspan="2" class="text-right">សរុបតម្លៃ(Total Amount):</td>
-                    <td>11$</td>
+{{--                    <td colspan="3" style="border-bottom: hidden;border-left: hidden"></td>--}}
+                    <td colspan="5" class="text-right">សរុបតម្លៃ(Total Amount) :</td>
+                    <td class="text-left">11$</td>
                 </tr>
                 </tbody>
             </table>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-xs-1"></div>
+            <div class="col-xs-2" style="border: 1px solid dimgray">
+                <p>កត់ត្រាដោយ (Recorded)</p><br>
+                <p>....../...../......</p>
+                <p>Name:</p>
+            </div>
+            <div class="col-xs-2"></div>
+            <div class="col-xs-2" style="border: 1px solid dimgray">
+                <p>កត់ត្រាដោយ (Recorded)</p><br>
+                <p>....../...../......</p>
+                <p>Name:</p>
+            </div>
+            <div class="col-xs-2"></div>
+            <div class="col-xs-2" style="border: 1px solid dimgray">
+                <p>កត់ត្រាដោយ (Recorded)</p><br>
+                <p>....../...../......</p>
+                <p>Name:</p>
+            </div>
         </div>
     </section>
 </div>

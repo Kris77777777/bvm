@@ -29,177 +29,356 @@
                             <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
                             <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                    <input type="text" class="form-control" value='{{$booking->customer->name ?? null}}'
-                                           readonly>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Tel</label>
-                                    {!! Form::text('customer_tel', $booking->customer->mobno ?? null, ['class'=>'form-control', 'readonly', 'required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
-                                    <div class='input-group mb-3 date'>
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                        <div role="tabpanel">
+                            <ul class="nav nav-pills">
+                                <li class="nav-item"><a href="#edit" data-toggle="tab" class="nav-link custom_padding">
+                                        Edit<i class="fa"></i></a>
+                                </li>
+                                <li class="nav-item"><a href="#detail" data-toggle="tab"
+                                                        class="nav-link custom_padding"> Detail <i class="fa"></i></a>
+                                </li>
+                            </ul>
+                            <br>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="edit">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
+                                                <input type="text" class="form-control"
+                                                       value='{{$booking->customer->name ?? null}}'
+                                                       readonly>
+                                            </div>
                                         </div>
-                                        <input type="text" id="expected_at" name="expected_at"
-                                               value="{{$booking->expected_at}}" class="form-control" {{ $booking->status != 'pending' ? 'readonly' : '' }}>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Tel</label>
+                                                {!! Form::text('customer_tel', $booking->customer->mobno ?? null, ['class'=>'form-control', 'readonly', 'required']) !!}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
+                                                <div class='input-group mb-3 date'>
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"> <span
+                                                                    class="fa fa-calendar"></span></span>
+                                                    </div>
+                                                    <input type="text" id="expected_at" name="expected_at"
+                                                           value="{{$booking->expected_at}}"
+                                                           class="form-control" {{ $booking->status != 'pending' ? 'readonly' : '' }}>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}
+                                                <input type="text" id="status" name="status"
+                                                       value="{{ ucwords($booking->status) }}" class="form-control"
+                                                       readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <h3>- Sale Orders</h3>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-bordered">
+                                                <thead class="table-info">
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th width="200px">Location</th>
+                                                    <th>Product</th>
+                                                    <th>Truck - Compartment - Amount</th>
+                                                    @if($booking->status == 'pending')
+                                                        <th width="125px">Action</th>
+                                                    @endif
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr v-for="(product_compartment, index) in product_compartments">
+                                                    <th>@{{ index + 1 }}</th>
+                                                    <th>@{{ getLocationVillage(product_compartment.location_id) }}
+                                                    </th>
+                                                    <th>@{{ products.find(product => product.id ==
+                                                        product_compartment.product_id).name }}
+                                                    </th>
+                                                    <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}
+                                                    </th>
+                                                    @if($booking->status == 'pending')
+                                                        <th><input type="button" class="btn btn-danger" value="Remove"
+                                                                   style="width: 85px"
+                                                                   @click="removeCompartment(index)"></th>
+                                                    @endif
+                                                </tr>
+                                                @if($booking->status == 'pending')
+                                                    <tr v-show="product_compartments.length !== compartments.length">
+                                                        <td>
+                                                            @{{ product_compartments.length + 1 }}
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group">
+                                                                <select class="form-control location-select2"
+                                                                        style="width: 100%;"
+                                                                        v-select2
+                                                                        v-model="temp_product_compartment.location_id">
+                                                                    <option v-for="location in locations"
+                                                                            :value="location.id">@{{
+                                                                        location.village }}
+                                                                    </option>
+                                                                </select>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group">
+                                                                <select class="form-control product-select2"
+                                                                        style="width: 100%;"
+                                                                        v-select2
+                                                                        v-model="temp_product_compartment.product_id">
+                                                                    <option v-for="product in products"
+                                                                            :value="product.id">@{{
+                                                                        product.name }}
+                                                                    </option>
+                                                                </select>
+
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group">
+                                                                <select class="form-control compartment-select2"
+                                                                        style="width: 100%;"
+                                                                        v-select2
+                                                                        v-model="temp_product_compartment.compartment_id">
+                                                                    <option v-for="compartment in filtered_compartments"
+                                                                            :value="compartment.id">@{{
+                                                                        compartment.license_plate + ' - ' +
+                                                                        compartment.name + ' - ' + compartment.amount }}
+                                                                    </option>
+                                                                </select>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="button" @click="addProductCompartment"
+                                                                   form="add-product-compartment" style="width: 85px"
+                                                                   class="btn btn-info" value="Add New">
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    @if($booking->status == 'pending')
+                                        <br>
+                                        <div class="blank"></div>
+                                        <div class="col-md-12">
+                                            <button type="button" @click="is_confirm = false; submit()"
+                                                    class="btn btn-info">Save
+                                            </button>
+                                            <button type="button" @click="is_confirm = true; submit()"
+                                                    class="btn btn-success">Confirm
+                                            </button>
+                                            <a href="{{ url('booking') }}" type="button"
+                                               class="btn btn-danger">Cancel</a>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="tab-pane " id="detail">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table">
+                                                <thead>
+                                                <th>@lang('fleet.expenseType')</th>
+                                                <th>@lang('fleet.expenseAmount')</th>
+
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}
-                                    <input type="text" id="status" name="status" value="{{ ucwords($booking->status) }}" class="form-control" readonly>
-                                </div>
-                            </div>
                         </div>
-
-                        <h3>- Sale Orders</h3>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <table class="table table-bordered">
-                                    <thead class="table-info">
-                                        <tr>
-                                            <th>No</th>
-                                            <th width="200px">Location</th>
-                                            <th>Product</th>
-                                            <th>Truck - Compartment - Amount</th>
-                                            @if($booking->status == 'pending')
-                                                <th width="125px">Action</th>
-                                            @endif
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr v-for="(product_compartment, index) in product_compartments">
-                                            <th>@{{ index + 1 }}</th>
-                                            <th>@{{ getLocationVillage(product_compartment.location_id) }}
-                                            </th>
-                                            <th>@{{ products.find(product => product.id ==
-                                                product_compartment.product_id).name }}
-                                            </th>
-                                            <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
-                                            @if($booking->status == 'pending')
-                                                <th><input type="button" class="btn btn-danger" value="Remove" style="width: 85px" @click="removeCompartment(index)"></th>
-                                            @endif
-                                        </tr>
-                                        @if($booking->status == 'pending')
-                                            <tr v-show="product_compartments.length !== compartments.length">
-                                                <td>
-                                                    @{{ product_compartments.length + 1 }}
-                                                </td>
-                                                <td>
-                                                    <div class="form-group">
-                                                        <select class="form-control location-select2" style="width: 100%;"
-                                                                v-select2 v-model="temp_product_compartment.location_id">
-                                                            <option v-for="location in locations" :value="location.id">@{{
-                                                                location.village }}
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group">
-                                                        <select class="form-control product-select2" style="width: 100%;"
-                                                                v-select2 v-model="temp_product_compartment.product_id">
-                                                            <option v-for="product in products" :value="product.id">@{{
-                                                                product.name }}
-                                                            </option>
-                                                        </select>
-
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group">
-                                                        <select class="form-control compartment-select2" style="width: 100%;"
-                                                                v-select2 v-model="temp_product_compartment.compartment_id">
-                                                            <option v-for="compartment in filtered_compartments"
-                                                                    :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' + compartment.amount }}
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <input type="button" @click="addProductCompartment"
-                                                           form="add-product-compartment" style="width: 85px" class="btn btn-info" value="Add New">
-                                                </td>
-                                            </tr>
-                                        @endif
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        @if($booking->status == 'pending')
-                            <br>
-                            <div class="blank"></div>
-                            <div class="col-md-12">
-                                    <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
-                                <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
-                                <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
-                            </div>
-                        @endif
                     </div>
                 </div>
             </div>
+
+
+            {{--                            <div class="row">--}}
+            {{--                            <div class="col-md-6">--}}
+            {{--                                <div class="form-group">--}}
+            {{--                                    {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
+            {{--                                    <input type="text" class="form-control" value='{{$booking->customer->name ?? null}}'--}}
+            {{--                                           readonly>--}}
+            {{--                                </div>--}}
+            {{--                            </div>--}}
+            {{--                            <div class="col-md-6">--}}
+            {{--                                <div class="form-group">--}}
+            {{--                                    <label>Tel</label>--}}
+            {{--                                    {!! Form::text('customer_tel', $booking->customer->mobno ?? null, ['class'=>'form-control', 'readonly', 'required']) !!}--}}
+            {{--                                </div>--}}
+            {{--                            </div>--}}
+            {{--                        </div>--}}
+            {{--                        <div class="row">--}}
+            {{--                            <div class="col-md-6">--}}
+            {{--                                <div class="form-group">--}}
+            {{--                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
+            {{--                                    <div class='input-group mb-3 date'>--}}
+            {{--                                        <div class="input-group-prepend">--}}
+            {{--                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>--}}
+            {{--                                        </div>--}}
+            {{--                                        <input type="text" id="expected_at" name="expected_at"--}}
+            {{--                                               value="{{$booking->expected_at}}" class="form-control" {{ $booking->status != 'pending' ? 'readonly' : '' }}>--}}
+            {{--                                    </div>--}}
+            {{--                                </div>--}}
+            {{--                            </div>--}}
+
+            {{--                            <div class="col-md-6">--}}
+            {{--                                <div class="form-group">--}}
+            {{--                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}--}}
+            {{--                                    <input type="text" id="status" name="status" value="{{ ucwords($booking->status) }}" class="form-control" readonly>--}}
+            {{--                                </div>--}}
+            {{--                            </div>--}}
+            {{--                        </div>--}}
+
+            {{--                        <h3>- Sale Orders</h3>--}}
+            {{--                        <div class="row">--}}
+            {{--                            <div class="col-md-12">--}}
+            {{--                                <table class="table table-bordered">--}}
+            {{--                                    <thead class="table-info">--}}
+            {{--                                        <tr>--}}
+            {{--                                            <th>No</th>--}}
+            {{--                                            <th width="200px">Location</th>--}}
+            {{--                                            <th>Product</th>--}}
+            {{--                                            <th>Truck - Compartment - Amount</th>--}}
+            {{--                                            @if($booking->status == 'pending')--}}
+            {{--                                                <th width="125px">Action</th>--}}
+            {{--                                            @endif--}}
+            {{--                                        </tr>--}}
+            {{--                                    </thead>--}}
+            {{--                                    <tbody>--}}
+            {{--                                        <tr v-for="(product_compartment, index) in product_compartments">--}}
+            {{--                                            <th>@{{ index + 1 }}</th>--}}
+            {{--                                            <th>@{{ getLocationVillage(product_compartment.location_id) }}--}}
+            {{--                                            </th>--}}
+            {{--                                            <th>@{{ products.find(product => product.id ==--}}
+            {{--                                                product_compartment.product_id).name }}--}}
+            {{--                                            </th>--}}
+            {{--                                            <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>--}}
+            {{--                                            @if($booking->status == 'pending')--}}
+            {{--                                                <th><input type="button" class="btn btn-danger" value="Remove" style="width: 85px" @click="removeCompartment(index)"></th>--}}
+            {{--                                            @endif--}}
+            {{--                                        </tr>--}}
+            {{--                                        @if($booking->status == 'pending')--}}
+            {{--                                            <tr v-show="product_compartments.length !== compartments.length">--}}
+            {{--                                                <td>--}}
+            {{--                                                    @{{ product_compartments.length + 1 }}--}}
+            {{--                                                </td>--}}
+            {{--                                                <td>--}}
+            {{--                                                    <div class="form-group">--}}
+            {{--                                                        <select class="form-control location-select2" style="width: 100%;"--}}
+            {{--                                                                v-select2 v-model="temp_product_compartment.location_id">--}}
+            {{--                                                            <option v-for="location in locations" :value="location.id">@{{--}}
+            {{--                                                                location.village }}--}}
+            {{--                                                            </option>--}}
+            {{--                                                        </select>--}}
+            {{--                                                    </div>--}}
+            {{--                                                </td>--}}
+            {{--                                                <td>--}}
+            {{--                                                    <div class="form-group">--}}
+            {{--                                                        <select class="form-control product-select2" style="width: 100%;"--}}
+            {{--                                                                v-select2 v-model="temp_product_compartment.product_id">--}}
+            {{--                                                            <option v-for="product in products" :value="product.id">@{{--}}
+            {{--                                                                product.name }}--}}
+            {{--                                                            </option>--}}
+            {{--                                                        </select>--}}
+
+            {{--                                                    </div>--}}
+            {{--                                                </td>--}}
+            {{--                                                <td>--}}
+            {{--                                                    <div class="form-group">--}}
+            {{--                                                        <select class="form-control compartment-select2" style="width: 100%;"--}}
+            {{--                                                                v-select2 v-model="temp_product_compartment.compartment_id">--}}
+            {{--                                                            <option v-for="compartment in filtered_compartments"--}}
+            {{--                                                                    :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' + compartment.amount }}--}}
+            {{--                                                            </option>--}}
+            {{--                                                        </select>--}}
+            {{--                                                    </div>--}}
+            {{--                                                </td>--}}
+            {{--                                                <td>--}}
+            {{--                                                    <input type="button" @click="addProductCompartment"--}}
+            {{--                                                           form="add-product-compartment" style="width: 85px" class="btn btn-info" value="Add New">--}}
+            {{--                                                </td>--}}
+            {{--                                            </tr>--}}
+            {{--                                        @endif--}}
+            {{--                                    </tbody>--}}
+            {{--                                </table>--}}
+            {{--                            </div>--}}
+            {{--                        </div>--}}
+            {{--                        @if($booking->status == 'pending')--}}
+            {{--                            <br>--}}
+            {{--                            <div class="blank"></div>--}}
+            {{--                            <div class="col-md-12">--}}
+            {{--                                    <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>--}}
+            {{--                                <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>--}}
+            {{--                                <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>--}}
+            {{--                            </div>--}}
+            {{--                        @endif--}}
+            {{--                    </div>--}}
         </div>
     </div>
-@endsection
 
-@section("script")
-    <script>
-        const url = '{{url('')}}';
-        const booking = <?php echo json_encode($booking->only('id', 'exected_at', 'is_quick_booking', 'description', 'customer_location_id')) ?>;
-        const products = <?php echo json_encode($products) ?>;
-        const locations = <?php echo json_encode($locations) ?>;
-        const compartments = <?php echo json_encode($compartments) ?>;
-        const product_compartments = <?php echo json_encode($product_compartments) ?>;
-    </script>
-    <script src="{{ asset('assets/js/moment.js') }}"></script>
-    <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
-    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'. mix('dist/js/booking/edit.js')) }}"></script>
-    <script type="text/javascript">
-        $('#expected_at').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
-                previous: 'fa fa-arrow-left',
-                next: 'fa fa-arrow-right',
-                up: "fa fa-arrow-up",
-                down: "fa fa-arrow-down"
-            }
-        });
+        @endsection
 
-        $(".customer-select2").select2({
-            placeholder: " Select Customer"
-        });
+        @section("script")
+            <script>
+                const url = '{{url('')}}';
+                const booking = <?php echo json_encode($booking->only('id', 'exected_at', 'is_quick_booking', 'description', 'customer_location_id')) ?>;
+                const products = <?php echo json_encode($products) ?>;
+                const locations = <?php echo json_encode($locations) ?>;
+                const compartments = <?php echo json_encode($compartments) ?>;
+                const product_compartments = <?php echo json_encode($product_compartments) ?>;
+            </script>
+            <script src="{{ asset('assets/js/moment.js') }}"></script>
+            <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
+            <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+            <script src="{{ url('framework/public'. mix('dist/js/booking/edit.js')) }}"></script>
+            <script type="text/javascript">
+                $('#expected_at').datetimepicker({
+                    format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+                        previous: 'fa fa-arrow-left',
+                        next: 'fa fa-arrow-right',
+                        up: "fa fa-arrow-up",
+                        down: "fa fa-arrow-down"
+                    }
+                });
 
-        $(".product-select2").select2({
-            placeholder: " Select Product",
-        });
+                $(".customer-select2").select2({
+                    placeholder: " Select Customer"
+                });
 
-        $(".compartment-select2").select2({
-            placeholder: " Select Compartment",
-        });
+                $(".product-select2").select2({
+                    placeholder: " Select Product",
+                });
 
-        $(".location-select2").select2({
-            placeholder: " Select Location",
-        });
+                $(".compartment-select2").select2({
+                    placeholder: " Select Compartment",
+                });
 
-        $(document).on('focus', '.select2.select2-container', function (e) {
-            // only open on original attempt - close focus event should not fire open
-            if (e.originalEvent && $(this).find(".select2-selection--single").length > 0) {
-                $(this).siblings('select').select2('open');
-            }
-        });
-    </script>
+                $(".location-select2").select2({
+                    placeholder: " Select Location",
+                });
+
+                $(document).on('focus', '.select2.select2-container', function (e) {
+                    // only open on original attempt - close focus event should not fire open
+                    if (e.originalEvent && $(this).find(".select2-selection--single").length > 0) {
+                        $(this).siblings('select').select2('open');
+                    }
+                });
+            </script>
 @endsection
