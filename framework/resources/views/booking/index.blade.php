@@ -97,10 +97,8 @@
                                             <p>Do you want to confirm Booking?</p>
                                         </div>
                                         <div class="modal-footer">
-                                            <button id="confirm_booking" class="btn btn-danger" type="button" onclick="confirm_booking({{$booking->id}})">Yes
-                                            </button>
-                                            <button type="button" class="btn btn-default"
-                                                    data-dismiss="modal">@lang('fleet.close')</button>
+                                            <button id="confirm_booking" class="btn btn-danger" type="button" onclick="confirm_booking({{$booking->id}})">Yes</button>
+                                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                         </div>
                                     </div>
                                 </div>

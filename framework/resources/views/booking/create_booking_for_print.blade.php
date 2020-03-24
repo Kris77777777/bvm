@@ -10,17 +10,15 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manage_bookings')
-                    </h3>
+                    <h3 class="card-title">@lang('fleet.manage_bookings')</h3>
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-xs-12">
-                            <h3>
-                                ក្រុមហ៊ុន ប្រាយ​​ វិកថិរី មេគង្គ ភេត្រូលៀម អុីមផត-អិចផត ខូឡិលធីឌី
-                            </h3>
+                        <div class="col-md-12">
+                            <span class="pull-right">
+                       <h4 style=" font-family:serif,Times New Roman, Times;"> ក្រុមហ៊ុន ប្រាយ​​ វិកថិរី មេគង្គ ភេត្រូលៀម អុីមផត-អិចផត ខូឡិលធីឌី</h4>
+                         </span>
                         </div>
-                        <!-- /.col -->
                     </div>
                     <br>
                     <div class="row">
@@ -30,9 +28,9 @@
                                  {{  Hyvikk::get('app_name')  }}
                          </span>
                             <span class="pull-right">
-                             <p>#46 Monivong Blvd Sangkat Sras Chork Khan Daun Penh Phnom Penh</p>
-                             <p>Tel: , Fax:(+855)23 992 093</p>
-                             <p>Email: info@bvmpetroleum.com</p>
+                                 <p>#46 Monivong Blvd Sangkat Sras Chork Khan Daun Penh Phnom Penh</p>
+                                 <p>Tel: , Fax:(+855)23 992 093</p>
+                                 <p>Email: info@bvmpetroleum.com</p>
                          </span>
                         </div>
                     </div>
