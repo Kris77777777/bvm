@@ -4,13 +4,11 @@ namespace App\Model;
 
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 use Kodeine\Metable\Metable;
 
 class User extends Authenticatable {
 	use Metable;
 	use SoftDeletes;
-	use Notifiable;
 	protected $dates = ['deleted_at'];
 	protected $table = "users";
 	protected $metaTable = 'users_meta'; //optional.
@@ -40,5 +38,15 @@ class User extends Authenticatable {
 	}
 	public function permissions(){
 	    return $this->belongsToMany(Permission::class, 'user_permissions');
+    }
+
+    public function notification_users()
+    {
+        return $this->morphMany(NotificationUser::class, 'user');
+    }
+
+    public function unread_notification_users()
+    {
+        return $this->morphMany(NotificationUser::class, 'user')->where('read', 0);
     }
 }

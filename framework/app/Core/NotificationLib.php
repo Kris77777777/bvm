@@ -5,6 +5,7 @@ namespace App\Core;
 use App\Model\Customer;
 use App\Model\Driver;
 use App\Model\Notification;
+use App\Model\NotificationUser;
 use App\Model\User;
 use DB;
 use Illuminate\Support\Str;
@@ -164,7 +165,8 @@ class NotificationLib
 
         try {
             foreach ($user_ids as $user_id) {
-                $notification->notification_user()->create([
+                NotificationUser::create([
+                    'not_id' => $notification->id,
                     'user_id' => $user_id,
                     'user_type' => $user_type == 'user' ? User::class : ($user_type == 'customer' ? Customer::class : Driver::class)
                 ]);

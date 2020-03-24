@@ -17,4 +17,9 @@ class Notification extends Model
     {
         return $this->hasMany(NotificationUser::class, 'not_id');
     }
+
+    public function notification_user()
+    {
+        return $this->hasOne(NotificationUser::class, 'not_id');
+    }
 }

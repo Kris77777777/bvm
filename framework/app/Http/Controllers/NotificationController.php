@@ -1,5 +1,6 @@
 <?php
 namespace App\Http\Controllers;
+use App\Model\Notification;
 use App\Model\ServiceReminderModel;
 use App\Model\User;
 use App\Model\VehicleModel;
@@ -19,4 +20,19 @@ class NotificationController extends Controller {
 		return view('notifications.service_reminder', compact('type', 'reminder'));
 	}
 
+
+	public function index()
+    {
+        $notifications = Notification::with('notification_user')
+                                    ->whereHas('notification_user', function ($q) {
+                                        $q->where('user_type', User::class)
+                                            ->where('user_id', auth()->user()->id);
+                                    })
+                                    ->when(request('type'), function ($q) {
+                                        $q->where('type', request('type'));
+                                    })
+                                    ->paginate(15);
+
+        return view('notifications.index', compact('notifications'));
+    }
 }

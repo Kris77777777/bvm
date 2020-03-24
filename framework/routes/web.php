@@ -316,6 +316,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::delete('/{id}', 'PrepareDeliveryController@destroy');
         Route::get('/list', 'PrepareDeliveryController@list');
     });
+
+    Route::prefix('notifications')->group(function () {
+        Route::get('', 'NotificationController@index');
+    });
 });
 
 Route::group(['middleware' => ['lang_check', 'auth']], function () {
@@ -330,10 +334,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::post('/change_password', 'UtilityController@password_change');
-    Route::get('/vehicle_notification/{type}', 'NotificationController@vehicle_notification');
     Route::resource('/notes', 'NotesController')->middleware('userpermission:8');
-    Route::get('driver_notification/{type}', 'NotificationController@driver_notification');
-    Route::get('/reminder/{type}', 'NotificationController@service_reminder');
     Route::get('/my_bookings', 'DriversController@my_bookings')->name('my_bookings');
 
     // driver reports

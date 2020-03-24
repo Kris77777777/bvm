@@ -1,14 +1,12 @@
 <?php
 
 namespace App\Console\Commands;
+use App\Core\NotificationLib;
+use App\Model\Driver;
 use App\Model\ServiceReminderModel;
 use App\Model\User;
 use App\Model\VehicleModel;
-use App\Notifications\RenewDriverLicence;
-use App\Notifications\RenewInsurance;
-use App\Notifications\RenewRegistration;
-use App\Notifications\RenewVehicleLicence;
-use App\Notifications\ServiceReminderNotification;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class NotificationsCommand extends Command {
@@ -25,117 +23,111 @@ class NotificationsCommand extends Command {
 		$this->service_reminder();
 		$this->driver_notify();
 		$this->vehicle_notify();
-		$this->insurance_notify();
 	}
 
 	private function driver_notify() {
-		$users = User::where('user_type', 'S')->get();
-		$d = User::where('user_type', 'D')->get();
+		$user_ids = User::where('user_type', 'S')->get()->pluck('id');
+		$d = Driver::get();
 
 		foreach ($d as $data) {
-
-			$driver_id = $data->id;
 			$lic_date = $data->getMeta('exp_date');
-			$msg = $data->getMeta('exp_date');
-			$to = \Carbon\Carbon::now();
-			$from = \Carbon\Carbon::createFromFormat('Y-m-d', $lic_date);
+			$to = Carbon::now();
+			$from = Carbon::createFromFormat('Y-m-d', $lic_date);
 			$diff_in_days = $to->diffInDays($from);
-			if ($diff_in_days <= 20) {
-				foreach ($users as $user) {
-					$user->notify(new RenewDriverLicence($msg, $driver_id, $lic_date));
-				}
-			}
 
+			if ($diff_in_days <= 20) {
+			    $notification_data = [
+			        'title' => 'Renew Driver Licence',
+			        'message' => 'Your Driving licence expire on ' . $lic_date,
+                    'date' => $lic_date
+                ];
+
+			    NotificationLib::createAndSend('user', $user_ids, $notification_data, 'renew_driver_licence', $data->id);
+			}
 		}
 	}
+
 	private function vehicle_notify() {
-		$users = User::where('user_type', 'S')->get();
+        $user_ids = User::where('user_type', 'S')->get()->pluck('id');
 
 		$d = VehicleModel::get();
 		foreach ($d as $data) {
-
-			$vehicle_id = $data->id;
 			$reg_date = $data->reg_exp_date;
-			$msg = $data->reg_exp_date;
-			$to = \Carbon\Carbon::now();
-			$from = \Carbon\Carbon::createFromFormat('Y-m-d', $reg_date);
+            $to = Carbon::now();
+			$from = Carbon::createFromFormat('Y-m-d', $reg_date);
 			$diff_in_days = $to->diffInDays($from);
 			if ($diff_in_days <= 20) {
-				foreach ($users as $user) {
+                $notification_data = [
+                    'title' => 'Renew Vehicle Register',
+                    'message' => 'Your vehicle registration certificate expire on ' . $reg_date,
+                    'date' => $reg_date
+                ];
 
-					$user->notify(new RenewRegistration($msg, $vehicle_id, $reg_date));
-				}
+                NotificationLib::createAndSend('user', $user_ids, $notification_data, 'renew_vehicle_register', $data->id);
 			}
 
-		}
+            $lic_date = $data->lic_exp_date;
+            $to = Carbon::now();
+            $from = Carbon::createFromFormat('Y-m-d', $lic_date);
+            $diff_in_days = $to->diffInDays($from);
+            if ($diff_in_days <= 20) {
+                $notification_data = [
+                    'title' => 'Renew Vehicle Licence',
+                    'message' => 'Your vehicle licence expire on ' . $lic_date,
+                    'date' => $lic_date
+                ];
 
-		foreach ($d as $data) {
+                NotificationLib::createAndSend('user', $user_ids, $notification_data, 'renew_vehicle_licence', $data->id);
+            }
 
-			$vehicle_id = $data->id;
-			$lic_date = $data->lic_exp_date;
-			$msg = $data->lic_exp_date;
-			$to = \Carbon\Carbon::now();
-			$from = \Carbon\Carbon::createFromFormat('Y-m-d', $lic_date);
-			$diff_in_days = $to->diffInDays($from);
-			if ($diff_in_days <= 20) {
-				foreach ($users as $user) {
+            if ($data->getMeta('ins_exp_date') != null) {
+                $ins_date = $data->getMeta('ins_exp_date');
+                $to = Carbon::now();
+                $from = Carbon::createFromFormat('Y-m-d', $ins_date);
+                $diff_in_days = $to->diffInDays($from);
+                if ($diff_in_days <= 20) {
+                    $notification_data = [
+                        'title' => 'Renew Vehicle Insurance',
+                        'message' => 'Your vehicle insurance certificate expire on ' . $ins_date,
+                        'date' => $ins_date
+                    ];
 
-					$user->notify(new RenewVehicleLicence($msg, $vehicle_id, $lic_date));
-				}
-			}
-
-		}
-
-	}
-
-	private function insurance_notify() {
-		$users = User::where('user_type', 'S')->get();
-
-		$v = VehicleModel::get();
-		foreach ($v as $vehicle) {
-			if ($vehicle->getMeta('ins_exp_date') != null) {
-				$ins_date = $vehicle->getMeta('ins_exp_date');
-
-				$to = \Carbon\Carbon::now();
-				$from = \Carbon\Carbon::createFromFormat('Y-m-d', $ins_date);
-				$diff_in_days = $to->diffInDays($from);
-				if ($diff_in_days <= 20) {
-					foreach ($users as $user) {
-						$user->notify(new RenewInsurance($ins_date, $vehicle->id, $ins_date));
-					}
-				}
-			}
-		}
+                    NotificationLib::createAndSend('user', $user_ids, $notification_data, 'renew_vehicle_insurance', $data->id);
+                }
+            }
+        }
 	}
 
 	private function service_reminder() {
-		$users = User::where('user_type', 'S')->get();
+		$user_ids = User::where('user_type', 'S')->get()->pluck('id');
 		$d = ServiceReminderModel::get();
 		foreach ($d as $data) {
 			$interval = substr($data->services->overdue_unit, 0, -3);
 			$int = $data->services->overdue_time . $interval;
 			$date = date('Y-m-d', strtotime($int, strtotime(date('Y-m-d'))));
 
-			$to = \Carbon\Carbon::now();
-			$from = \Carbon\Carbon::createFromFormat('Y-m-d', $date);
+			$to = Carbon::now();
+			$from = Carbon::createFromFormat('Y-m-d', $date);
 			$diff_in_days = $to->diffInDays($from);
 
 			$duesoon = substr($data->services->duesoon_unit, 0, -3);
 			$int1 = $data->services->duesoon_time . $duesoon;
 			$date1 = date('Y-m-d', strtotime($int1, strtotime(date('Y-m-d'))));
 
-			$from1 = \Carbon\Carbon::createFromFormat('Y-m-d', $date1);
+			$from1 = Carbon::createFromFormat('Y-m-d', $date1);
 			$condition = $to->diffInDays($from1);
 			if ($data->services->duesoon_time = null) {
 				$condition = 20;
 			}
 			if ($diff_in_days <= $condition) {
-				foreach ($users as $user) {
-					$user->notify(new ServiceReminderNotification($data->services->description, $data->id, $date));
-				}
-			}
+                $notification_data = [
+                    'title' => 'Service Reminder',
+                    'message' => $data->services->description,
+                    'date' => $date
+                ];
 
+                NotificationLib::createAndSend('user', $user_ids, $notification_data, 'service_reminder', $data->id);
+			}
 		}
 	}
-
 }

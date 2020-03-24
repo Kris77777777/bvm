@@ -2,8 +2,10 @@
 <html>
     @include('layouts.header')
     <body class="hold-transition sidebar-mini">
-        {!! Form::hidden('loggedinuser',Auth::user()->id,['id'=>'loggedinuser']) !!}
-        {!! Form::hidden('user_type',Auth::user()->user_type,['id'=>'user_type']) !!}
+        @php($user = auth()->user()->load('unread_notification_users.notification'))
+
+        {!! Form::hidden('loggedinuser',$user->id,['id'=>'loggedinuser']) !!}
+        {!! Form::hidden('user_type',$user->user_type,['id'=>'user_type']) !!}
         <div class="wrapper">
             <!-- Navbar -->
             <nav class="main-header navbar navbar-expand bg-white navbar-light border-bottom">
@@ -16,33 +18,27 @@
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
                     <!-- Notifications Dropdown Menu -->
-                    @if(Auth::user()->user_type=="S")
+                    @if($user->user_type=="S")
                         @php($r = 0)
                         @php($i = 0)
                         @php($l = 0)
                         @php($d = 0)
                         @php($s = 0)
-                        @php($user= Auth::user())
-                        @foreach ($user->unreadNotifications as $notification)
-                            @if($notification->type == "App\Notifications\RenewRegistration")
+                        @foreach ($user->unread_notification_users as $notification_user)
+                            @php($type = optional($notification_user->notification)->type)
+                            @if($type == "renew_vehicle_register")
                                 @php($r++)
-{{--                                @php($GLOBALS['r']+1)--}}
-                            @elseif($notification->type == "App\Notifications\RenewInsurance")
+                            @elseif($type == "renew_vehicle_insurance")
                                 @php($i++)
-{{--                                @php($GLOBALS['i']+1)--}}
-                            @elseif($notification->type == "App\Notifications\RenewVehicleLicence")
+                            @elseif($type == "renew_vehicle_licence")
                                 @php($l++)
-{{--                                @php($GLOBALS['l']+1)--}}
-                            @elseif($notification->type == "App\Notifications\RenewDriverLicence")
+                            @elseif($type == "renew_driver_licence")
                                 @php($d++)
-{{--                                @php($GLOBALS['d']+1)--}}
-                            @elseif($notification->type == "App\Notifications\ServiceReminderNotification")
+                            @elseif($type == "service_reminder")
                                 @php($s++)
-{{--                                @php($GLOBALS['s']+1)--}}
                             @endif
                         @endforeach
                         @php($n = $r + $i +$l + $d + $s)
-{{--                        s    @php($n=$GLOBALS['i']+$GLOBALS['l']+$GLOBALS['d']+$GLOBALS['s'])--}}
                         <li class="nav-item dropdown">
                             <a class="nav-link" data-toggle="dropdown" href="#">
                                 <i class="fa fa-bell-o"></i>
@@ -51,28 +47,27 @@
                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                                 @if($n>0)<span class="dropdown-item dropdown-header"> {{$n}} Notifications </span>
                                 <div class="dropdown-divider"></div>@endif
-                                <a href="{{url('vehicle_notification',['type'=>'renew-registrations'])}}" class="dropdown-item">
+                                <a href="{{ url('notifications?type=renew_vehicle_register') }}" class="dropdown-item">
                                     <i class="fa fa-id-card-o mr-2"></i> @lang('fleet.renew_registration')
                                     <span class="float-right text-muted text-sm">@if($r>0) {{$r}} @endif</span>
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a href="{{url('vehicle_notification',['type'=>'renew-insurance'])}}" class="dropdown-item">
+                                <a href="{{ url('notifications?type=renew_vehicle_insurance') }}" class="dropdown-item">
                                     <i class="fa fa-file-text mr-2"></i> @lang('fleet.renew_insurance')
                                     <span class="float-right text-muted text-sm">@if($i>0) {{$i}} @endif</span>
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a href="{{url('vehicle_notification',['type'=>'renew-licence'])}}" class="dropdown-item">
+                                    <a href="{{ url('notifications?type=renew_vehicle_licence') }}" class="dropdown-item">
                                     <i class="fa fa-file-o mr-2"></i> @lang('fleet.renew_licence')
                                     <span class="float-right text-muted text-sm">@if($l>0) {{$l}} @endif</span>
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a href="{{url('driver_notification',['type'=>'renew-driving-licence'])}}"
-                                   class="dropdown-item">
+                                <a href="{{ url('notifications?type=renew_driver_licence') }}" class="dropdown-item">
                                     <i class="fa fa-file-text-o mr-2"></i> @lang('fleet.renew_driving_licence')
                                     <span class="float-right text-muted text-sm">@if($d>0) {{$d}} @endif</span>
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a href="{{url('reminder',['type'=>'service-reminder'])}}" class="dropdown-item">
+                                <a href="{{ url('notifications?type=service_reminder') }}" class="dropdown-item">
                                     <i class="fa fa-clock-o mr-2"></i> @lang('fleet.serviceReminders')
                                     <span class="float-right text-muted text-sm">@if($s>0) {{$s}} @endif</span>
                                 </a>
@@ -89,28 +84,14 @@
                             <a href="#" class="dropdown-item">
                                 <!-- Message Start -->
                                 <div class="media">
-                                    @if(Auth::user()->user_type == 'D' && Auth::user()->getMeta('driver_image') != null)
-                                        @if(starts_with(Auth::user()->getMeta('driver_image'),'http'))
-                                            @php($src = Auth::user()->getMeta('driver_image'))
-                                        @else
-                                            @php($src=url('uploads/'.Auth::user()->getMeta('driver_image')))
-                                        @endif
-                                        <img src="{{$src}}" class="img-size-50 mr-3 img-circle" alt="User Image">
-                                    @elseif(Auth::user()->user_type == 'S' || Auth::user()->user_type == 'O')
-                                        @if(Auth::user()->getMeta('profile_image') == null)
+                                    @if($user->user_type == 'S' || $user->user_type == 'O')
+                                        @if($user->getMeta('profile_image') == null)
                                             <img src="{{ asset("img/no-user.jpg")}}" class="img-size-50 mr-3 img-circle"
                                                  alt="User Image">
                                         @else
-                                            <img src="{{url('uploads/'.Auth::user()->getMeta('profile_image'))}}"
+                                            <img src="{{url('uploads/'.$user->getMeta('profile_image'))}}"
                                                  class="img-size-50 mr-3 img-circle" alt="User Image">
                                         @endif
-                                    @elseif(Auth::user()->user_type == 'C' && Auth::user()->getMeta('profile_pic') != null)
-                                        @if(starts_with(Auth::user()->getMeta('profile_pic'),'http'))
-                                            @php($src = Auth::user()->getMeta('profile_pic'))
-                                        @else
-                                            @php($src=url('uploads/'.Auth::user()->getMeta('profile_pic')))
-                                        @endif
-                                        <img src="{{$src}}" class="img-size-50 mr-3 img-circle" alt="User Image">
                                     @else
                                         <img src="{{ asset("img/no-user.jpg")}}" class="img-size-50 mr-3 img-circle"
                                              alt="User Image">
@@ -118,11 +99,11 @@
 
                                     <div class="media-body">
                                         <h3 class="dropdown-item-title">
-                                            {{Auth::user()->name}}
+                                            {{$user->name}}
                                             <span class="float-right text-sm text-danger"></span>
                                         </h3>
 
-                                        <p class="text-sm text-muted">{{Auth::user()->email}}</p>
+                                        <p class="text-sm text-muted">{{$user->email}}</p>
 
                                         <p class="text-sm text-muted"></p>
                                     </div>
@@ -130,7 +111,7 @@
 
                                 <div>
                                     <div style="margin: 5px;">
-                                        <a href="{{ url('change-details/'.Auth::user()->id)}}"
+                                        <a href="{{ url('change-details/'.$user->id)}}"
                                            class="btn btn-secondary btn-flat"><i
                                                     class="fa fa-edit"></i> @lang('fleet.editProfile')</a>
                                         <a href="{{ route('logout') }}"
