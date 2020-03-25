@@ -15,6 +15,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
+                            <th>#</th>
                             <th>No</th>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
@@ -27,7 +28,8 @@
                         </thead>
                         <tbody>
                         @foreach($bookings as $index => $booking)
-                            <tr>
+                            <tr class="breakrow">
+                                <td class="btn_detail"></td>
                                 <td>{{$index+1}}</td>
                                 <td>{{$booking->id}}</td>
                                 <td>{{$booking->customer->name ?? null}}</td>
@@ -84,7 +86,39 @@
                                     </div>
                                 </td>
                             </tr>
-{{--Confirm Booking Model                            --}}
+                            <tr class="datarow">
+                                <td colspan="8">
+                                    <div class="row" style="background-color: lightgray">
+                                        <div class="col-md-1" style="border:1px solid black;border-bottom: none"><b>No</b></div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Customer</b></div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Tel</b></div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Expected Delivery</b></div>
+                                        <div class="col-md-2" style="border:1px solid black;border-left: none;border-bottom: none"><b>Status</b></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1" style="border:1px solid black">{{$index+1}}</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none">{{$booking->customer->name ?? null}}</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none"> {{$booking->customer->mobno ?? null}}</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none">{{$booking->expected_at}}</div>
+                                        <div class="col-md-2" style="border:1px solid black;border-left: none">{{$booking->status}}</div>
+                                    </div>
+                                    <br>
+                                    <h5>- Sale Orders</h5>
+                                    <div class="row" style="background-color: lightblue">
+                                        <div class="col-md-1" style="border:1px solid black;border-bottom: none">No</div>
+                                        <div class="col-md-4" style="border:1px solid black;border-left: none;border-bottom: none">Location</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Product</div>
+                                        <div class="col-md-4" style="border:1px solid black;border-left: none;border-bottom: none">Truck - Compartment - Amount</div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1" style="border:1px solid black">test</div>
+                                        <div class="col-md-4" style="border:1px solid black;border-left: none">test</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none">test</div>
+                                        <div class="col-md-4" style="border:1px solid black;border-left: none">test</div>
+                                    </div>
+                                </td>
+                            </tr>
+                                {{--Confirm Booking Model                            --}}
                             <div id="myModal-{{$booking->id}}" class="modal fade" role="dialog">
                                 <div class="modal-dialog">
                                     <!-- Modal content-->
@@ -245,5 +279,17 @@
                 location.reload();
             });
         });
+    </script>
+    <script>
+        $(document).ready(function(){
+            $(".datarow").hide();
+            $(".btn_detail").html("<i class='fa fa-angle-down'></i>");
+            $(".breakrow").click(function(){
+                $(this).nextUntil('.breakrow').slideToggle(200);
+
+            });
+        });
+
+
     </script>
 @endsection
