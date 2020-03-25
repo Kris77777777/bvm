@@ -62,7 +62,27 @@
         .slider.round:before {
             border-radius: 50%;
         }
+        #permission_list {
+            padding-left: 10px;
+        }
 
+        .list-unstyled {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .list-permission-actions {
+            padding-left: 30px;
+        }
+
+        input[type="checkbox"] + label, input[type="radio"] + label {
+            font-weight: 300 !important;
+            color: #aaaaaa;
+            font-size: 12px;
+            letter-spacing: 0.25px;
+            line-height: 20px;
+            margin-top: 7px;
+        }
     </style>
 @endsection
 @section("breadcrumb")
@@ -150,71 +170,30 @@
 
                                 {!! Form::file('profile_image',null,['class' => 'form-control']) !!}
                             </div>
-                            <div class="form-group">
-                                <label>Select Permission</label>
-
-                                @foreach($permissions as $perm)
-
-                                    <div class="form-check">
-                                        <label class="form-check-label">
-                                            <input name="user_permission[]"
-                                                   @foreach($permission as $per)
-                                                        @if($per->id == $perm->id) checked @endif
-                                                   @endforeach
-
-                                                   type="checkbox" class="form-check-input" value="{{$perm->id}}">{{$perm->slug}}
-                                        </label>
-                                    </div>
-                                @endforeach
-                            </div>
-{{--                            <div class="form-group">--}}
-{{--                                {!! Form::label('module',__('fleet.select_modules'), ['class' => 'form-label']) !!} <br>--}}
-{{--                                @php($modules=unserialize($user->getMeta('module')))--}}
-{{--                                <div class="row">--}}
-{{--                                    <div class="col-md-4" style="padding: 0px;">--}}
-{{--                                        <input type="checkbox" name="module[]" value="0" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(0,$modules)) checked @endif>&nbsp; @lang('menu.users')<br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="1" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(1,$modules)) checked @endif>&nbsp; @lang('fleet.vehicles')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="2" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(2,$modules)) checked @endif>&nbsp; @lang('menu.transactions')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="3" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(3,$modules)) checked @endif>&nbsp; @lang('fleet.bookings')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="13" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(13,$modules)) checked @endif>&nbsp; @lang('fleet.helpus')--}}
-{{--                                    </div>--}}
-{{--                                    <div class="col-md-4" style="padding: 0px;">--}}
-{{--                                        <input type="checkbox" name="module[]" value="4" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(4,$modules)) checked @endif>&nbsp; @lang('menu.reports')<br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="5" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(5,$modules)) checked @endif>&nbsp; @lang('fleet.fuel')<br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="6" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(6,$modules)) checked @endif>&nbsp; @lang('fleet.vendors')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="7" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(7,$modules)) checked @endif>&nbsp; @lang('fleet.work_orders')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="14" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(14,$modules)) checked @endif>&nbsp; @lang('fleet.parts')--}}
-{{--                                    </div>--}}
-{{--                                    <div class="col-md-4" style="padding: 0px;">--}}
-{{--                                        <input type="checkbox" name="module[]" value="8" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(8,$modules)) checked @endif>&nbsp; @lang('fleet.notes')<br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="9" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(9,$modules)) checked @endif>&nbsp; @lang('fleet.serviceReminders')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="10" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(10,$modules)) checked @endif>&nbsp; @lang('fleet.reviews')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="12" class="flat-red form-control"--}}
-{{--                                               @if(true || in_array(12,$modules)) checked @endif>&nbsp; @lang('fleet.maps')--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Permission</label>
+                        <ul id="permission_list" class="list-unstyled">
+                            @php($user_permission_ids = $user->permissions->pluck('id')->toArray())
+                            @foreach($modules as $module)
+                                <li>
+                                    <span class="text-success">{{$module->name}}:</span>
+                                    <span class="text-warning">{{ implode(', ', $module->actions->pluck('name')->toArray()) }}</span>
+                                    <ul class="list-unstyled list-permission-actions">
+                                        @foreach($module->actions as $action)
+                                            <li>
+                                                <input type="checkbox" name="permission[{{$action->pivot->id}}]"
+                                                       id="permissions_{{$action->pivot->id}}" {{ in_array($action->pivot->id, $user_permission_ids) ? 'checked' : '' }}>
+                                                <label for="permissions_{{$action->pivot->id}}"><span></span></label>
+                                                <span class="text-info">{{ $action->name }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
 
                     <div class="col-md-12">
