@@ -80,7 +80,7 @@
                                     <thead class="table-info">
                                         <tr>
                                             <th>No</th>
-                                            <th width="200px">Location</th>
+                                            <th>Direction - Location</th>
                                             <th>Product</th>
                                             <th>Truck - Compartment - Amount</th>
                                             <th width="125px">Action</th>
@@ -89,7 +89,7 @@
                                     <tbody>
                                         <tr v-for="(product_compartment, index) in product_compartments">
                                             <th>@{{ index + 1 }}</th>
-                                            <th>@{{ locations.find(location => location.id == product_compartment.location_id).village }}</th>
+                                            <th>@{{ showDirectionLocation(product_compartment.location_id) }}</th>
                                             <th>@{{ products.find(product => product.id == product_compartment.product_id).name }}</th>
                                             <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
                                             <th><input type="button" class="btn btn-danger" value="Remove"  style="width: 85px" @click="removeCompartment(index)"></th>
@@ -101,7 +101,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id">
-                                                        <option v-for="location in locations" :value="location.id">@{{ location.village }}</option>
+                                                        <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}</option>
                                                     </select>
                                                 </div>
                                             </td>

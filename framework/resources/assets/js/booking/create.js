@@ -125,6 +125,13 @@ new Vue({
             const compartment_select2 = $('.compartment-select2');
             compartment_select2.val(null).trigger('change');
             this.resetSelect2Options(compartment_select2);
+        },
+
+        showDirectionLocation(location_id)
+        {
+            const location = this.locations.find(location => location.id == location_id);
+            if(!location) return null;
+            return location.direction_name + ' - ' + location.village;
         }
     },
 
