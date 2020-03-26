@@ -78,23 +78,22 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            @if (count($errors) > 0)
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-
             <div class="card card-warning">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.edit_vehicle')</h3>
                 </div>
 
                 <div class="card-body">
+                    @if (count($errors) > 0)
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-pills custom">
                             <li class="nav-item"><a class="nav-link active" href="#info-tab"
@@ -115,9 +114,9 @@
                             </li>
                         </ul>
                     </div>
+
                     <div class="tab-content">
                         <div class="tab-pane active" id="info-tab">
-
                             {!! Form::open(['route' =>['vehicles.update',$vehicle->id],'files'=>true, 'method'=>'PATCH','class'=>'form-horizontal','id'=>'accountForm1']) !!}
                             {!! Form::hidden('user_id',Auth::user()->id) !!}
                             {!! Form::hidden('id',$vehicle->id) !!}

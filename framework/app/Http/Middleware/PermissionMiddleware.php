@@ -20,7 +20,7 @@ class PermissionMiddleware
         $permissions->load('action', 'module');
         $user_per = [];
         foreach ($permissions as $permission) {
-            $user_per[$permission->module->slug . '-' . $permission->action->slug] = true;
+            $user_per[optional($permission->module)->slug . '-' . optional($permission->action)->slug] = true;
         }
 
         if(!checkUserPermissionAnd($user_per, explode("/", $route_permissions))){
