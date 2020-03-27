@@ -66,7 +66,15 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span>
                                     </div>
-                                    {!! Form::password('password',['class' => 'form-control','required']) !!}
+                                    <input type="password" name="password" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Customer No</label>
+                                <div class="input-group">
+                                    <input type="text" name="customer_no" class="form-control" required>
                                 </div>
                             </div>
                         </div>
@@ -83,14 +91,6 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Customer No</label>
-                                <div class="input-group">
-                                    <input type="text" class="form-control" required>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
                                        checked> @lang('fleet.male')<br>
@@ -100,15 +100,22 @@
                         </div>
                         </table>
                     </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                            <a href="{{url('customers')}}">
+                                <button type="button" class="btn btn-info">Cancel</button>
+                            </a>
+                        </div>
                 </div>
-                <div class="col-md-12">
-                    <button type="submit" class="btn btn-success">Save</button>&nbsp;
-                    <a href="{{url('customers')}}">
-                        <button type="button" class="btn btn-info">Cancel</button>
-                    </a>
-                    {{--                        {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}--}}
-                </div>
-                {{--                    {!! Form::close() !!}--}}
+{{--                <div class="col-md-12">--}}
+{{--                    <button type="submit" class="btn btn-success">Save</button>&nbsp;--}}
+{{--                                            {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}--}}
+{{--                    <a href="{{url('customers')}}">--}}
+{{--                        <button type="button" class="btn btn-info">Cancel</button>--}}
+{{--                    </a>--}}
+{{--                </div>--}}
+{{--                <br>--}}
+                                    {!! Form::close() !!}
             </div>
         </div>
     </div>

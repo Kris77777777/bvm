@@ -20,7 +20,7 @@ class Customer extends Authenticatable
     protected $metaTable = 'customer_metas'; //optional.
 
     protected $fillable = [
-        'name', 'email', 'password',
+        'name', 'email', 'password','customer_no'
     ];
 
     protected $hidden = ['password'];

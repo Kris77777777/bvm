@@ -21,7 +21,6 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/booking/create.js','dist/js/booking')
     .js('resources/assets/js/booking/edit.js','dist/js/booking')
     .js('resources/assets/js/booking/quickbooking.js','dist/js/booking')
-    .js('resources/assets/js/customer/create.js','dist/js/customer')
 
     //Prepare Delivery
     .js('resources/assets/js/prepare_delivery/create','dist/js/prepare_delivery')

@@ -41,6 +41,7 @@ class CustomersController extends Controller {
 		$customer->address = $request->get("address");
 		$customer->mobno = $request->get("phone");
 		$customer->gender = $request->get('gender');
+		$customer->customer_no=$request->get('customer_no');
 		$customer->save();
 
 		/*
@@ -120,6 +121,7 @@ class CustomersController extends Controller {
 		$customer->address = $request->get("address");
 		$customer->mobno = $request->get("phone");
 		$customer->gender = $request->get('gender');
+		$customer->customer_no=$request->get('customer_no');
 		$customer->save();
 		CustomerLocation::where('customer_id',$request->id)->delete();
 //		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
