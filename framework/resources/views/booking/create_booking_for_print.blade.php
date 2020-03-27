@@ -24,7 +24,7 @@
                     <div class="row">
                         <div class="col-md-12">
                          <span class="logo-lg">
-                             <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" class="navbar-brand" style="margin-top: -15px">
+                             <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" class="navbar-brand" style="margin-top: -15px;height: 75px;">
                                  {{  Hyvikk::get('app_name')  }}
                          </span>
                             <span class="pull-right">

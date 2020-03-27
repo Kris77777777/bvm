@@ -48,7 +48,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
@@ -84,12 +83,90 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label>Customer No</label>
+                                <div class="input-group">
+                                   <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
                                        checked> @lang('fleet.male')<br>
                                 <input type="radio" name="gender" class="flat-red gender"
                                        value="0"> @lang('fleet.female')
                             </div>
+                        </div>
+                        <div class="col-md-12">
+                            <b>Delivery Location Address</b>&nbsp;<input type="button" class="btn btn-success" value="Add New">
+                            <hr>
+                        </div>
+                        <div class="col-md-12">
+                            <table class="table table-bordered table-striped">
+                                <tr class="header">
+                                    <th>No</th>
+                                    <th>Location Code</th>
+                                    <th>Client No</th>
+                                    <th>Client No Shortcut</th>
+                                    <th>Sub Client</th>
+                                    <th>Province</th>
+                                    <th>Action</th>
+                                </tr>
+{{--                                @foreach($products as $key => $product)--}}
+                                    <tr>
+{{--                                        <td>{{ $products->firstItem() + $key }}</td>--}}
+                                        <td>test</td>
+                                        <td>test</td>
+                                        <td>test</td>
+                                        <td>test</td>
+                                        <td>test</td>
+                                        <td>test</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-info dropdown-toggle"
+                                                        data-toggle="dropdown">
+                                                    <i class="fa fa-cog"></i>
+                                                    <span class="sr-only">Toggle Dropdown</span>
+                                                </button>
+                                                <div class="dropdown-menu custom" role="menu">
+                                                    <a href="#" class="dropdown-item">
+                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                        Edit
+                                                    </a>
+                                                    <a class="dropdown-item" data-id="" data-toggle="modal" data-target="#deleteModal">
+                                               <span aria-hidden="true" class="fa fa-trash"
+                                                     style="color: #dd4b39"></span>
+                                                        Delete
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <div id="deleteModal" class="modal fade" role="dialog">
+                                        <div class="modal-dialog">
+                                            <!-- Modal content-->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">Delete</h4>
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Are you sure to delete Deliver Location Address?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button id="del_btn" class="btn btn-danger" type="button"
+                                                            data-id=""
+                                                            data-recordid="">Delete
+                                                    </button>
+                                                    <button type="button" class="btn btn-default"
+                                                            data-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+{{--                                @endforeach--}}
+                            </table>
                         </div>
 {{--                        <div class="col-md-6">--}}
 {{--                            <div class="form-group">--}}
@@ -100,10 +177,12 @@
 {{--                            </div>--}}
 {{--                        </div>--}}
                     </div>
-                    <div class="col-md-12">
-                        {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success">Save </button>&nbsp;
+                            <a href="{{url('customers')}}"><button type="button" class="btn btn-info">Cancel</button></a>
+{{--                        {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}--}}
                     </div>
-                    {!! Form::close() !!}
+{{--                    {!! Form::close() !!}--}}
                 </div>
             </div>
         </div>
