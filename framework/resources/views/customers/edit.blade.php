@@ -104,6 +104,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
+                                        <label>Customer No</label>
+                                        <div class="input-group">
+                                            <input type="text" name="customer_no" class="form-control" value="{{$data->customer_no}}" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
                                         {!! Form::label('address', __('fleet.address'), ['class' => 'form-label']) !!}
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
