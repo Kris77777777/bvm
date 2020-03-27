@@ -18,8 +18,8 @@ class AddMultipleColumnToCustomerLocations extends Migration
             $table->string('client_no');
             $table->integer('number_of_location');
             $table->string('client_no_shortcut');
-            $table->integer('station_id');
-            $table->integer('province_id');
+            $table->unsignedBigInteger('station_id');
+            $table->unsignedBigInteger('province_id');
             $table->integer('delivery_location_no');
             $table->string('sub_client');
             $table->integer('street_no');
