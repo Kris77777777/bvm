@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Http\Requests\DriverRequest;
 use App\Model\Bookings;
 use App\Model\Driver;
@@ -8,7 +9,9 @@ use App\Model\DriverLogsModel;
 use App\Model\DriverVehicleModel;
 use App\Model\ExpCats;
 use App\Model\IncCats;
+use App\Model\NotificationUser;
 use App\Model\ServiceItemsModel;
+use App\Model\User;
 use App\Model\VehicleModel;
 use App\Rules\UniqueContractNumber;
 use App\Rules\UniqueEId;
@@ -527,6 +530,18 @@ class DriversController extends Controller {
 			'+967' => '+967',
 			'+260' => '+260',
 			'+263' => '+263');
+
+		NotificationUser::where('user_id', auth()->user()->id)
+                        ->where('user_type', User::class)
+                        ->where(function ($q) {
+                            $q->where('read', 0)
+                                ->orWhereNull('read');
+                        })
+                        ->whereHas('notification', function ($q) use ($driver) {
+                                $q->where('type', 'renew_driver_licence')
+                                    ->where('type_id', $driver->id);
+                        })
+                        ->update(['read' => 1]);
 
 		return view("drivers.edit", compact("driver", "phone_code", 'vehicles'));
 	}

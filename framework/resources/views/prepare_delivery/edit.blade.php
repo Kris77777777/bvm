@@ -261,7 +261,7 @@
                             <div class="tab-pane" id="issue-tab">
                                 <div class="row card-body">
                                     <div class="col-md-12">
-                                        <h4>Issue</h4>
+                                        <h4>Issues</h4>
                                         <div class="table-responsive">
                                             <table class="table">
                                                 <tbody>

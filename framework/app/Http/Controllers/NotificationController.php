@@ -1,9 +1,11 @@
 <?php
 namespace App\Http\Controllers;
+
 use App\Model\Notification;
 use App\Model\ServiceReminderModel;
 use App\Model\User;
 use App\Model\VehicleModel;
+use DB;
 
 class NotificationController extends Controller {
 	public function vehicle_notification($type) {
@@ -20,12 +22,15 @@ class NotificationController extends Controller {
 		return view('notifications.service_reminder', compact('type', 'reminder'));
 	}
 
-
 	public function index()
     {
         $notifications = Notification::with('notification_user')
                                     ->whereHas('notification_user', function ($q) {
                                         $q->where('user_type', User::class)
+                                            ->where(function ($q) {
+                                                $q->where('read', 0)
+                                                    ->orWhereNull('read');
+                                            })
                                             ->where('user_id', auth()->user()->id);
                                     })
                                     ->when(request('type'), function ($q) {

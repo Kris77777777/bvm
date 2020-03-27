@@ -10,6 +10,7 @@ use App\Model\DriverLogsModel;
 // use App\Model\InsuranceModel;
 use App\Model\DriverVehicleModel;
 use App\Model\FuelModel;
+use App\Model\NotificationUser;
 use App\Model\ServiceReminderModel;
 use App\Model\User;
 use App\Model\VehicleGroupModel;
@@ -97,6 +98,18 @@ class VehiclesController extends Controller {
 		// }
 		$types = VehicleTypeModel::all();
         $compartments=VehicleModel::where('id',$id)->with('compartments')->first();
+
+        NotificationUser::where('user_id', auth()->user()->id)
+                        ->where('user_type', User::class)
+                        ->where(function ($q) {
+                            $q->where('read', 0)
+                                ->orWhereNull('read');
+                        })
+                        ->whereHas('notification', function ($q) use ($vehicle) {
+                            $q->whereIn('type', ['renew_vehicle_insurance', 'renew_vehicle_licence', 'renew_vehicle_register'])
+                                ->where('type_id', $vehicle->id);
+                        })
+                        ->update(['read' => 1]);
 
         return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
 	}

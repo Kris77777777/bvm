@@ -7,7 +7,7 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Notifications</h3>
+                    <h3 class="card-title">Notifications {!! request('type') ? '<label style="text-transform: capitalize; font-size: 14px">(' . str_replace("_", " ", request('type')) . ')</label>' : '' !!}</h3>
                 </div>
                 <div class="card-body table-responsive">
                     <table class="table">
@@ -19,16 +19,18 @@
                             <th>Info</th>
                             <th>Image</th>
                             <th>@lang('fleet.remaining_days')</th>
+                            <th width="90px">Action</th>
                         </tr>
                         </thead>
                         <tbody>
                             @php   ($to = \Carbon\Carbon::now())
-                            @foreach ($notifications as $index => $notification)
-                                <tr class="{{ $notification->notification_user->read ? 'text-black-50' : '' }}">
+                            @forelse ($notifications as $index => $notification)
+                                <tr>
                                     <td>{{ $notifications->firstItem() + $index }}</td>
                                     <td>{{ $notification->title_en }}</td>
                                     <td>{{ $notification->content_en }}</td>
                                     @if($notification->type == 'service_reminder')
+                                        @php($url = 'service-reminder')
                                         <td>
                                             @php ($data = \App\Model\ServiceReminderModel::with('vehicle')->find($notification->type_id))
                                             {{$data->vehicle->year}} {{$data->vehicle->make}} {{$data->vehicle->model}}
@@ -47,7 +49,7 @@
                                             @endif
                                         </td>
                                     @elseif ($notification->type == 'renew_vehicle_insurance' || $notification->type == 'renew_vehicle_licence' || $notification->type == 'renew_vehicle_register')
-
+                                        @php($url = 'vehicles/' . $notification->type_id . '/edit')
                                         <td>
                                             @php ($vehicle = \App\Model\VehicleModel::find($notification->type_id))
                                             {{$vehicle->year}} {{$vehicle->make}} {{$vehicle->model}}
@@ -66,6 +68,7 @@
                                             @endif
                                         </td>
                                     @elseif($notification->type == 'renew_driver_licence')
+                                        @php($url = 'drivers/' . $notification->type_id . '/edit')
                                         <td>
                                             @php ($data = \App\Model\Driver::find($notification->type_id))
                                             {{$data->getMeta('first_name')}} {{$data->getMeta('last_name')}}
@@ -92,9 +95,15 @@
                                             <span class="text-danger">Expired</span>
                                         @endif
                                     </td>
+                                    <td>
+                                        <a href="{{ isset($url) ? url($url) : '#' }}" class="btn btn-info"><i class="fa fa-eye"></i></a>
+                                    </td>
                                 </tr>
-                                @php ($notification->notification_user->update(['read' => 1]))
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="9999" class="text-center">No record</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>

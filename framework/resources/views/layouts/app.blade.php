@@ -45,7 +45,9 @@
                                 <span class="badge badge-warning navbar-badge">@if($n>0) {{$n}} @endif</span>
                             </a>
                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                                @if($n>0)<span class="dropdown-item dropdown-header"> {{$n}} Notifications </span>
+                                <a href="{{ url('notifications') }}">
+                                    @if($n>0)<span class="dropdown-item dropdown-header"> {{$n}} Notifications </span>
+                                </a>
                                 <div class="dropdown-divider"></div>@endif
                                 <a href="{{ url('notifications?type=renew_vehicle_register') }}" class="dropdown-item">
                                     <i class="fa fa-id-card-o mr-2"></i> @lang('fleet.renew_registration')
