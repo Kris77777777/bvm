@@ -45,7 +45,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Number of Location</label>
-                                        <input type="text" class="form-control" name="number_of_location" required placeholder="Enter Number of Location">
+                                        <input type="number" class="form-control" name="number_of_location" required placeholder="Enter Number of Location">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -59,16 +59,16 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Station Code</label>
-                                        <select style="color:black;" class="form-control" name="station_code" required>
-                                            <option value="">test</option>
+                                        <select style="color:black;" class="form-control" name="station_id" required>
+                                            <option value="test">test</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Province Code</label><br>
-                                        <select style="color:black;" class="form-control" name="province_code" required>
-                                            <option value="">test</option>
+                                        <select style="color:black;" class="form-control" name="province_id" required>
+                                            <option value="test">test</option>
                                         </select>
                                     </div>
                                 </div>
@@ -77,7 +77,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Delivery Location No</label>
-                                        <input type="text" class="form-control" name="delivery_location_n" required placeholder="Enter Number of Location">
+                                        <input type="text" class="form-control" name="delivery_location_no" required placeholder="Enter Number of Location">
                                     </div>
                                 </div>
 
@@ -150,8 +150,9 @@
                                     <div class="form-group">
                                         <label>Logo</label>
                                         <div class="custom-file">
-                                            <input type="file" class="custom-file-input" id="logo">
-                                            <label class="custom-file-label" for="customFile">Choose Logo</label>
+                                            <input type="file" name="logo" class="form-control">
+{{--                                            <input type="file" class="custom-file-input" name="logo">--}}
+{{--                                            <label class="custom-file-label" for="customFile"></label>--}}
                                         </div>
                                     </div>
                                 </div>
@@ -242,10 +243,11 @@
                         <div class="col-md-12">
                             {!! Form::submit(__('Add Location'), ['class' => 'btn btn-success']) !!}
                         </div>
-                        {!! Form::close() !!}
+
                     </div>
                 </div>
             </div>
+            {!! Form::close() !!}
         </div>
 @endsection
 
