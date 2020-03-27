@@ -17,6 +17,7 @@
                     <table class="table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
+                            <th>#</th>
                             <th>No</th>
                             <th>ID</th>
                             <th>Truck</th>
@@ -29,7 +30,8 @@
                         </thead>
                         <tbody>
                             @foreach($data as $key => $list)
-                                <tr>
+                                    <tr class="breakrow">
+                                        <td class="btn_detail"></td>
                                         <td>{{ $data->firstItem() + $key }}</td>
                                         <td>{{ $list->id }}</td>
                                         <td>{{ $list->vehicle->license_plate }}</td>
@@ -57,6 +59,40 @@
                                             </div>
                                         </td>
                                 </tr>
+                                    <tr class="datarow">
+                                        <td colspan="9">
+                                            <div class="row" style="background-color: lightgray">
+                                                <div class="col-md-1" style="border:1px solid black;border-bottom: none"><b>No</b></div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none;border-bottom: none"><b>Direction</b></div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none;border-bottom: none"><b>Truck</b></div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none;border-bottom: none"><b>Delivery Date & Time</b></div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none;border-bottom: none"><b>Expected Return Date & Time</b></div>
+                                                <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Description</b></div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-1" style="border:1px solid black">test</div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none"> test</div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none"> test</div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none">test</div>
+                                                <div class="col-md-2" style="border:1px solid black;border-left: none">test</div>
+                                                <div class="col-md-3" style="border:1px solid black;border-left: none">test</div>
+                                            </div>
+                                            <br>
+                                            <h5>- Sale Orders</h5>
+                                            <div class="row" style="background-color: lightblue">
+                                                <div class="col-md-1" style="border:1px solid black;border-bottom: none">No</div>
+                                                <div class="col-md-4" style="border:1px solid black;border-left: none;border-bottom: none">Location</div>
+                                                <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Product</div>
+                                                <div class="col-md-4" style="border:1px solid black;border-left: none;border-bottom: none">Truck - Compartment - Amount</div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-1" style="border:1px solid black">test</div>
+                                                <div class="col-md-4" style="border:1px solid black;border-left: none">test</div>
+                                                <div class="col-md-3" style="border:1px solid black;border-left: none">test</div>
+                                                <div class="col-md-4" style="border:1px solid black;border-left: none">test</div>
+                                            </div>
+                                        </td>
+                                    </tr>
                             @endforeach
                         </tbody>
                     </table>
@@ -104,5 +140,17 @@
             var id = e.relatedTarget.dataset.id;
             $("#del_btn").attr("data-submit", id);
         });
+    </script>
+    <script>
+        $(document).ready(function(){
+            $(".datarow").hide();
+            $(".btn_detail").html("<i class='fa fa-angle-down'></i>");
+            $(".breakrow").click(function(){
+                $(this).nextUntil('.breakrow').slideToggle(200);
+
+            });
+        });
+
+
     </script>
 @endsection

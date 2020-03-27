@@ -1,4 +1,14 @@
 @extends('layouts.app')
+<style>
+    .btn-circle.btn-sm {
+        width: 30px;
+        height: 30px;
+        padding: 6px 0px;
+        border-radius: 15px;
+        font-size: 8px;
+        text-align: center;
+    }
+</style>
 @section("breadcrumb")
     <li class="breadcrumb-item active">@lang('menu.bookings')</li>
 @endsection
@@ -87,35 +97,32 @@
                                 </td>
                             </tr>
                             <tr class="datarow">
-                                <td colspan="8">
-                                    <div class="row" style="background-color: lightgray">
-                                        <div class="col-md-1" style="border:1px solid black;border-bottom: none"><b>No</b></div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Customer</b></div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Tel</b></div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none"><b>Expected Delivery</b></div>
-                                        <div class="col-md-2" style="border:1px solid black;border-left: none;border-bottom: none"><b>Status</b></div>
+                                <td colspan="7">
+                                    <div class="row">
+                                        <div class="col-md-3" style="border:1px solid black;border-bottom: none">No</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Customer</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Tel</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Expected Delivery</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Status</div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-1" style="border:1px solid black">{{$index+1}}</div>
+                                        <div class="col-md-3" style="border:1px solid black;">{{}}</div>
                                         <div class="col-md-3" style="border:1px solid black;border-left: none">{{$booking->customer->name ?? null}}</div>
                                         <div class="col-md-3" style="border:1px solid black;border-left: none"> {{$booking->customer->mobno ?? null}}</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none">{{$booking->expected_at}}</div>
-                                        <div class="col-md-2" style="border:1px solid black;border-left: none">{{$booking->status}}</div>
+                                        <div class="col-md-3" style="border:1px solid black;border-left: none">Truck - Compartment - Amount</div>
                                     </div>
-                                    <br>
-                                    <h5>- Sale Orders</h5>
-                                    <div class="row" style="background-color: lightblue">
-                                        <div class="col-md-1" style="border:1px solid black;border-bottom: none">No</div>
-                                        <div class="col-md-4" style="border:1px solid black;border-left: none;border-bottom: none">Location</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Product</div>
-                                        <div class="col-md-4" style="border:1px solid black;border-left: none;border-bottom: none">Truck - Compartment - Amount</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-1" style="border:1px solid black">test</div>
-                                        <div class="col-md-4" style="border:1px solid black;border-left: none">test</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none">test</div>
-                                        <div class="col-md-4" style="border:1px solid black;border-left: none">test</div>
-                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="datarow"><td>{{$booking->customer->name ?? null}}</td><td> {{$booking->customer->mobno ?? null}}</td><td>{{$booking->expected_at}}</td><td>{{$booking->status}}</td></tr>
+                            <tr class="datarow">
+                                <td colspan="7">
+                                   <div class="row">
+                                       <div class="col-md-3" style="border:1px solid black;">No</div>
+                                       <div class="col-md-3" style="border:1px solid black;border-left: none">Location</div>
+                                       <div class="col-md-3" style="border:1px solid black;border-left: none">Product</div>
+                                       <div class="col-md-3" style="border:1px solid black;border-left: none">Truck - Compartment - Amount</div>
+                                   </div>
                                 </td>
                             </tr>
                                 {{--Confirm Booking Model                            --}}
