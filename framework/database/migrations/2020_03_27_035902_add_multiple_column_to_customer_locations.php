@@ -14,19 +14,19 @@ class AddMultipleColumnToCustomerLocations extends Migration
     public function up()
     {
         Schema::table('customer_locations', function (Blueprint $table) {
-            $table->integer('location_code');
-            $table->integer('client_no');
+            $table->string('location_code');
+            $table->string('client_no');
             $table->integer('number_of_location');
-            $table->integer('client_no_shortcut');
-            $table->integer('station_code');
-            $table->integer('province_code');
+            $table->string('client_no_shortcut');
+            $table->integer('station_id');
+            $table->integer('province_id');
             $table->integer('delivery_location_no');
             $table->string('sub_client');
             $table->integer('street_no');
             $table->integer('km');
             $table->integer('contact_no');
             $table->string('nature_of_truck_delivery');
-            $table->integer('address');
+            $table->string('address');
             $table->string('logo');
         });
     }
