@@ -44,5 +44,6 @@ class Kernel extends HttpKernel {
         'userpermission' => \App\Http\Middleware\UserPermission::class,
         'customer.auth' => \App\Http\Middleware\CustomerAuthMiddle::class,
         'driver.auth' => \App\Http\Middleware\DriverAuthMiddle::class,
+        'permission' => \App\Http\Middleware\PermissionMiddleware::class,
 	];
 }

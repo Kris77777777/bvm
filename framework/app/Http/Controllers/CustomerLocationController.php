@@ -33,7 +33,8 @@ class CustomerLocationController extends Controller
             'province' =>Request()->province,
             'home_number'=>Request()->home_number
         ]);
-        return redirect()->route('customers.index');
+
+        return redirect()->to('customers/' . request('customer_id') . '/edit' );
     }
 
     public function edit($id)
@@ -59,7 +60,7 @@ class CustomerLocationController extends Controller
 
             DB::commit();
 
-            return redirect('customers/'.Request()->customer_id.'/edit');
+            return redirect()->to('customers/' . $customer_location->customer_id . '/edit' );
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
@@ -87,6 +88,10 @@ class CustomerLocationController extends Controller
 
     public function listLocationByCustomer()
     {
-        return $this->ok(CustomerLocation::select('id', 'direction_id', 'village')->where('customer_id', request('customer_id'))->get());
+        return $this->ok(CustomerLocation::select('customer_locations.id', 'customer_locations.direction_id', 'customer_locations.village', 'directions.name as direction_name')
+                                        ->join('directions', 'directions.id', '=', 'customer_locations.direction_id', 'left')
+                                        ->where('customer_id', request('customer_id'))
+                                        ->get()
+                        );
     }
 }

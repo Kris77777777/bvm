@@ -120,14 +120,11 @@ new Vue({
             this.resetSelect2Options(compartment_select2);
         },
 
-        getLocationVillage(id) {
-            const location = locations.find(location => location.id === id);
-
-            if(!location) {
-                return null;
-            }
-
-            return location.village;
+        showDirectionLocation(location_id)
+        {
+            const location = this.locations.find(location => location.id == location_id);
+            if(!location) return null;
+            return location.direction_name + ' - ' + location.village;
         }
     },
 

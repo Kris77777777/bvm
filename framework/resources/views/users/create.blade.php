@@ -62,7 +62,27 @@
         .slider.round:before {
             border-radius: 50%;
         }
+        #permission_list {
+            padding-left: 10px;
+        }
 
+        .list-unstyled {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .list-permission-actions {
+            padding-left: 30px;
+        }
+
+        input[type="checkbox"] + label, input[type="radio"] + label {
+            font-weight: 300 !important;
+            color: #aaaaaa;
+            font-size: 12px;
+            letter-spacing: 0.25px;
+            line-height: 20px;
+            margin-top: 7px;
+        }
     </style>
 @endsection
 @section("breadcrumb")
@@ -149,69 +169,39 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label>Select Permission</label>
-                                @foreach($permission as $permission)
-                                            <div class="form-check">
-                                                <label class="form-check-label">
-                                                    <input name="user_permission[]" type="checkbox" class="form-check-input" value="{{$permission->id}}">{{$permission->slug}}
-                                                </label>
-                                            </div>
-                                @endforeach
-                            </div>
-
-{{--                            <div class="form-group">--}}
-{{--                                {!! Form::label('module',__('fleet.select_modules'), ['class' => 'form-label']) !!} <br>--}}
-{{--                                <div class="row">--}}
-{{--                                    <div class="col-md-4" style="padding: 0px;">--}}
-{{--                                        <input type="checkbox" name="module[]" value="0" class="flat-red form-control">&nbsp; @lang('menu.users')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="1" class="flat-red form-control">&nbsp; @lang('fleet.vehicles')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="2" class="flat-red form-control">--}}
-{{--                                        &nbsp;@lang('menu.transactions') <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="3" class="flat-red form-control">&nbsp; @lang('fleet.bookings')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="13" class="flat-red form-control">&nbsp; @lang('fleet.helpus')--}}
-{{--                                    </div>--}}
-{{--                                    <div class="col-md-4" style="padding: 0px;">--}}
-{{--                                        <input type="checkbox" name="module[]" value="4" class="flat-red form-control">&nbsp; @lang('menu.reports')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="5" class="flat-red form-control">&nbsp; @lang('fleet.fuel')--}}
-{{--                                        <br>--}}
-
-{{--                                        <input type="checkbox" name="module[]" value="6" class="flat-red form-control">&nbsp; @lang('fleet.vendors')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="7" class="flat-red form-control">&nbsp; @lang('fleet.work_orders')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="14" class="flat-red form-control">&nbsp; @lang('fleet.parts')--}}
-{{--                                    </div>--}}
-{{--                                    <div class="col-md-4" style="padding: 0px;">--}}
-{{--                                        <input type="checkbox" name="module[]" value="8" class="flat-red form-control">&nbsp; @lang('fleet.notes')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="9" class="flat-red form-control">&nbsp; @lang('fleet.serviceReminders')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="10" class="flat-red form-control">&nbsp; @lang('fleet.reviews')--}}
-{{--                                        <br>--}}
-{{--                                        <input type="checkbox" name="module[]" value="12" class="flat-red form-control">&nbsp; @lang('fleet.maps')--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
                         </div>
                     </div>
 
+                    <div class="form-group">
+                        <label>Select Permission</label>
+                        <ul id="permission_list" class="list-unstyled">
+                            @foreach($modules as $module)
+                                <li>
+                                    <span class="text-success">{{$module->name}}:</span>
+                                    <span class="text-warning">{{ implode(', ', $module->actions->pluck('name')->toArray()) }}</span>
+                                    <ul class="list-unstyled list-permission-actions">
+                                        @foreach($module->actions as $action)
+                                            <li>
+                                                <input type="checkbox" name="permission[{{$action->pivot->id}}]"
+                                                       id="permissions_{{$action->pivot->id}}">
+                                                <label for="permissions_{{$action->pivot->id}}"><span></span></label>
+                                                <span class="text-info">{{ $action->name }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+
                     <div class="col-md-12">
-
                         {!! Form::submit(__('fleet.addUser'), ['class' => 'btn btn-success']) !!}
-
                     </div>
                     {!! Form::close() !!}
-
                 </div>
             </div>
         </div>
     </div>
-
 @endsection
 @section('script')
     <script type="text/javascript">

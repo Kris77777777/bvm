@@ -99,7 +99,7 @@
                                     <thead class="table">
                                     <tr style="background-color:#f0ad4e ">
                                         <th>No</th>
-                                        <th width="200px">Location</th>
+                                        <th>Direction - Location</th>
                                         <th>Product</th>
                                         <th>Truck - Compartment - Amount</th>
                                         @if($booking->status == 'pending')
@@ -110,7 +110,7 @@
                                     <tbody>
                                     <tr v-for="(product_compartment, index) in product_compartments">
                                         <th>@{{ index + 1 }}</th>
-                                        <th>@{{ getLocationVillage(product_compartment.location_id) }}
+                                        <th>@{{ showDirectionLocation(product_compartment.location_id) }}</th>
                                         <th>@{{ products.find(product => product.id ==
                                             product_compartment.product_id).name }}
                                         </th>
@@ -128,8 +128,7 @@
                                                 <div class="form-group">
                                                     <select class="form-control location-select2" style="width: 100%;"
                                                             v-select2 v-model="temp_product_compartment.location_id">
-                                                        <option v-for="location in locations" :value="location.id">@{{
-                                                            location.village }}
+                                                        <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}
                                                         </option>
                                                     </select>
                                                 </div>

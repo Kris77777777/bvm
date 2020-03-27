@@ -3,6 +3,15 @@
     <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
     <li class="breadcrumb-item active"> @lang('fleet.edit_customer')</li>
 @endsection
+@section('extra_css')
+    <style>
+        .custom .nav-link.active {
+
+            background-color: #f4bc4b !important;
+            color: inherit;
+        }
+    </style>
+@endsection
 @section('content')
     <div class="row" id="editCustomer">
         <div class="col-md-12">
@@ -22,95 +31,119 @@
                             </ul>
                         </div>
                     @endif
-                    {!! Form::open(['route' => ['customers.update',$data->id],'method'=>'PATCH'])  !!}
-                    {!! Form::hidden('id',$data->id) !!}
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}
-                                <input type="text" name="first_name" value="{{$data->getMeta('first_name')}}"
-                                       class="form-control" required>
-                                {{--                                {!! Form::text('first_name', $data->getMeta('first_name'),['class' => 'form-control','required']) !!}--}}
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}
-                                <input type="text" name="last_name" value="{{$data->getMeta('last_name')}}"
-                                       class="form-control" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}
-                                <div class=" input-group mb-3">
-                                    <div class="input-group-prepend date">
-                                        <span class="input-group-text"><i class="fa fa-phone"></i></span>
+
+                    <div class="nav-tabs-custom">
+                        <ul class="nav nav-pills custom">
+                            <li class="nav-item"><a class="nav-link active" href="#info-tab"
+                                                    data-toggle="tab"> @lang('fleet.general_info') <i
+                                            class="fa"></i></a></li>
+                            <li class="nav-item"><a class="nav-link" href="#locations-tab"
+                                                    data-toggle="tab"> Locations <i
+                                            class="fa"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="info-tab">
+                            {!! Form::open(['route' => ['customers.update',$data->id],'method'=>'PATCH'])  !!}
+                            {!! Form::hidden('id',$data->id) !!}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}
+                                        <input type="text" name="first_name" value="{{$data->getMeta('first_name')}}"
+                                               class="form-control" required>
+                                        {{--                                {!! Form::text('first_name', $data->getMeta('first_name'),['class' => 'form-control','required']) !!}--}}
                                     </div>
-                                    <input type="number" name="phone" value="{{$data->getMeta('mobno')}}"
-                                           class="form-control" required>
-                                    {{--                                    {!! Form::number('phone', $data->getMeta('mobno'),['class' => 'form-control','required']) !!}--}}
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}
+                                        <input type="text" name="last_name" value="{{$data->getMeta('last_name')}}"
+                                               class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}
+                                        <div class=" input-group mb-3">
+                                            <div class="input-group-prepend date">
+                                                <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                            </div>
+                                            <input type="number" name="phone" value="{{$data->getMeta('mobno')}}"
+                                                   class="form-control" required>
+                                            {{--                                    {!! Form::number('phone', $data->getMeta('mobno'),['class' => 'form-control','required']) !!}--}}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                            </div>
+                                            <input type="email" value="{{$data->email}}" name="email"
+                                                   class="form-control"
+                                                   required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('address', __('fleet.address'), ['class' => 'form-label']) !!}
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i
+                                                            class="fa fa-address-book-o"></i></span>
+                                            </div>
+                                            <textarea class="form-control" value="{{ $data->getMeta('address')}}"
+                                                      rows="2"
+                                                      name="address" required>{{$data->getMeta('address')}}</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}
+                                        <br>
+                                        <input type="radio" name="gender" class="flat-red gender" value="1"
+                                               @if($data->gender == 1) checked @endif required> @lang('fleet.male')<br>
+
+                                        <input type="radio" name="gender" class="flat-red gender" value="0"
+                                               @if($data->gender == 0) checked @endif required> @lang('fleet.female')
+                                    </div>
                                 </div>
                             </div>
+                            {!! Form::submit(__('Update'), ['class' => 'btn btn-warning','id'=>'submit']) !!}
+                            {!! Form::close() !!}
                         </div>
 
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                                    </div>
-                                    <input type="email" value="{{$data->email}}" name="email" class="form-control"
-                                           required>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('address', __('fleet.address'), ['class' => 'form-label']) !!}
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
-                                    </div>
-                                    <textarea class="form-control" value="{{ $data->getMeta('address')}}" rows="2"
-                                              name="address" required>{{$data->getMeta('address')}}</textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
-                                <input type="radio" name="gender" class="flat-red gender" value="1"
-                                       @if($data->gender == 1) checked @endif required> @lang('fleet.male')<br>
-
-                                <input type="radio" name="gender" class="flat-red gender" value="0"
-                                       @if($data->gender == 0) checked @endif required> @lang('fleet.female')
-                            </div>
-                        </div>
-                        <div class-md-6>
-                            <div class="form-group">
-                                <label>Customer Location Address</label>
-                                <a href="{{ url('customers/'.$data->id.'/location')}}"><i
-                                            class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
-                                    <table class="table">
-                                        <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Location</th>
-                                            <th>Action</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @foreach($customerLocations as $index => $location)
+                        <div class="tab-pane" id="locations-tab">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Location</th>
+                                        <th>Direction</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($customerLocations as $index => $location)
                                         <tr>
                                             <td>{{$index+1}}</td>
                                             <td>
-                                                {{$location->province}} &nbsp{{$location->village}}&nbsp{{$location->commune}}&nbsp{{$location->district}}&nbsp{{$location->province}}
+                                                {{$location->province}} &nbsp{{$location->village}}
+                                                &nbsp{{$location->commune}}&nbsp{{$location->district}}
+                                                &nbsp{{$location->province}}
                                             </td>
-                                            <td> <a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
+                                            <td>{{ $location->direction->name ?? null }}</td>
+                                            <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                     <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                                 <i>|</i>&nbsp;
                                                 <a data-id="{{$location->id}}" data-toggle="modal"
@@ -146,20 +179,19 @@
                                             </div>
                                         </div>
                                         <br>
-                                        @endforeach
-                                        </tbody>
-                                    </table>
-                            </div>
+                                    @endforeach
+                                </tbody>
+                            </table>
+
+                            <a href="{{ url('customers/'.$data->id.'/location')}}" class="btn btn-success">
+                                <i class="fa fa-plus-square" style="font-size:18px;"></i> Add New
+                            </a>
                         </div>
                     </div>
-                    {!! Form::submit(__('Update'), ['class' => 'btn btn-warning','id'=>'submit']) !!}
-                    {!! Form::close() !!}
                 </div>
             </div>
         </div>
     </div>
-    <!-- Modal -->
-
 @endsection
 @section('script')
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

@@ -9,6 +9,28 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Controller extends BaseController
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            if(auth()->user()) {
+                $user_per = $request->get('user_per');
+                if(!$user_per) {
+                    auth()->user()->load('permissions');
+                    $permissions = auth()->user()->permissions;
+                    $permissions->load('action', 'module');
+                    $user_per = [];
+                    foreach ($permissions as $permission) {
+                        $user_per[$permission->module->slug . '-' . $permission->action->slug] = true;
+                    }
+                }
+
+                view()->share('user_per', $user_per);
+            }
+
+            return $next($request);
+        });
+    }
+
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
     /*

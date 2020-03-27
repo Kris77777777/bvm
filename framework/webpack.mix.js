@@ -27,4 +27,4 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/prepare_delivery/edit','dist/js/prepare_delivery')
 
     //CSS
-    .sass('resources/assets/sass/app.scss', 'css').version();
+    .sass('resources/assets/sass/app.scss', 'dist/css').version();

@@ -47,6 +47,6 @@ class User extends Authenticatable {
 
     public function unread_notification_users()
     {
-        return $this->morphMany(NotificationUser::class, 'user')->where('read', 0);
+        return $this->morphMany(NotificationUser::class, 'user')->where(function ($q) {$q->where('read', 0)->orWhereNull('read'); });
     }
 }
