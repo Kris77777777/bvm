@@ -25,7 +25,6 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
-                            <th>#</th>
                             <th>No</th>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
@@ -38,8 +37,7 @@
                         </thead>
                         <tbody>
                         @foreach($bookings as $index => $booking)
-                            <tr class="breakrow">
-                                <td class="btn_detail"></td>
+                            <tr>
                                 <td>{{$index+1}}</td>
                                 <td>{{$booking->id}}</td>
                                 <td>{{$booking->customer->name ?? null}}</td>
@@ -94,35 +92,6 @@
                                             @endif
                                         </div>
                                     </div>
-                                </td>
-                            </tr>
-                            <tr class="datarow">
-                                <td colspan="7">
-                                    <div class="row">
-                                        <div class="col-md-3" style="border:1px solid black;border-bottom: none">No</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Customer</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Tel</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Expected Delivery</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none;border-bottom: none">Status</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-3" style="border:1px solid black;">{{}}</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none">{{$booking->customer->name ?? null}}</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none"> {{$booking->customer->mobno ?? null}}</div>
-                                        <div class="col-md-3" style="border:1px solid black;border-left: none">Truck - Compartment - Amount</div>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr class="datarow"><td>{{$booking->customer->name ?? null}}</td><td> {{$booking->customer->mobno ?? null}}</td><td>{{$booking->expected_at}}</td><td>{{$booking->status}}</td></tr>
-                            <tr class="datarow">
-                                <td colspan="7">
-                                   <div class="row">
-                                       <div class="col-md-3" style="border:1px solid black;">No</div>
-                                       <div class="col-md-3" style="border:1px solid black;border-left: none">Location</div>
-                                       <div class="col-md-3" style="border:1px solid black;border-left: none">Product</div>
-                                       <div class="col-md-3" style="border:1px solid black;border-left: none">Truck - Compartment - Amount</div>
-                                   </div>
                                 </td>
                             </tr>
                                 {{--Confirm Booking Model                            --}}
@@ -286,17 +255,5 @@
                 location.reload();
             });
         });
-    </script>
-    <script>
-        $(document).ready(function(){
-            $(".datarow").hide();
-            $(".btn_detail").html("<i class='fa fa-angle-down'></i>");
-            $(".breakrow").click(function(){
-                $(this).nextUntil('.breakrow').slideToggle(200);
-
-            });
-        });
-
-
     </script>
 @endsection

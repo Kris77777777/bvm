@@ -48,7 +48,7 @@
         <div class="row">
             <div class="col-md-12">
                   <span class="logo-lg">
-          <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" class="navbar-brand" style="margin-top: -15px">
+          <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" class="navbar-brand" style="margin-top: -15px;height: 75px;">
           {{  Hyvikk::get('app_name')  }}
           </span>
                 <span class="pull-right">
@@ -65,59 +65,40 @@
                 ​​​​​​​​​​​​​​​​​​​​​​​​​​​​
             </div>
         </div>
-
         <div class="row">
             <div class="col-xs-6">
-                <table class="table">
-                    <tr>
-                        <th>អតិថិជន(Customer)</th>
-                        <td>:</td>
-                    </tr>
-                    <tr>
-                        <th>ទូរស័ព្ទ (Phone)</th>
-                        <td>:</td>
-                    </tr>
-                    <tr>
-                        <th>អុីម៉ែល (E-mail)</th>
-                        <td>:</td>
-                    </tr>
-                    <tr>
-                        <th>អាសយដ្ជាន (Address)</th>
-                        <td>:</td>
-                    </tr>
-                    <tr>
-                        <th>ទំនាក់ទំនង (Attn to)</th>
-                        <td>:</td>
-                    </tr>
-                    <tr>
-                        <th>អ្នកស្នើរ (Requestor)</th>
-                        <td>:</td>
-                    </tr>
-                    <tr>
-                        <th>ចំណាំ (Memo)</th>
-                        <td>:</td>
-                    </tr>
-                </table>
+                <div class="col-xs-4">
+                    <p>អតិថិជន(Customer)</p>
+                    <p>ទូរស័ព្ទ (Phone)</p>
+                    <p>អុីម៉ែល (E-mail)</p>
+                    <p>អាស័យដ្ជាន (Address)</p>
+                    <p>ទំនាក់ទំនង (Attn to)</p>
+                    <p>អ្នកស្នើរ (Requestor)</p>
+                    <p>ចំណាំ (Memo)</p>
+                </div>
+                <div class="col-xs-8">
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                </div>
             </div>
             <div class="col-xs-6">
-                <table class="table">
-                <tr>
-                    <th>លេខកក់(Prepayment Ref.)</th>
-                    <td>:</td>
-                </tr>
-                <tr>
-                    <th>លេខបញ្ជាទិញ (S.O No.)</th>
-                    <td>:</td>
-                </tr>
-                <tr>
-                    <th>កាលបរិច្ឆេទ (Date)</th>
-                    <td>:</td>
-                </tr>
-                <tr>
-                    <th>កាលបរិច្ឆេទផុតកំណត់ (Due Date)</th>
-                    <td>:</td>
-                </tr>
-                </table>
+                <div class="col-xs-4">
+                    <p>លេខកក់(Prepayment Ref.)</p>
+                    <p>លេខបញ្ជាទិញ (S.O No.)</p>
+                    <p>កាលបរិច្ឆេទ (Date)</p>
+                    <p>កាលបរិច្ឆេទផុតកំណត់ (Due Date)</p>
+                </div>
+                <div class="col-xs-8">
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                    <p>:</p>
+                </div>
             </div>
         </div>
         <br>

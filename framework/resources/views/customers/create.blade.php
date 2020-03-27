@@ -48,7 +48,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
@@ -84,6 +83,14 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label>Customer No</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
                                        checked> @lang('fleet.male')<br>
@@ -91,24 +98,20 @@
                                        value="0"> @lang('fleet.female')
                             </div>
                         </div>
-{{--                        <div class="col-md-6">--}}
-{{--                            <div class="form-group">--}}
-{{--                                <label>@lang('fleet.customer_location_address')</label><br>--}}
-{{--                                <a href="{{url('customers/location')}}">--}}
-{{--                                    <button type="button" class="btn btn-primary">@lang('fleet.add_customer_location')</button>--}}
-{{--                                </a>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
+                        </table>
                     </div>
-                    <div class="col-md-12">
-                        {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}
-                    </div>
-                    {!! Form::close() !!}
                 </div>
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                    <a href="{{url('customers')}}">
+                        <button type="button" class="btn btn-info">Cancel</button>
+                    </a>
+                    {{--                        {!! Form::submit(__('fleet.add_new'), ['class' => 'btn btn-success']) !!}--}}
+                </div>
+                {{--                    {!! Form::close() !!}--}}
             </div>
         </div>
     </div>
-
 @endsection
 
 @section('script')

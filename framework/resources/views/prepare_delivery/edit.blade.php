@@ -121,7 +121,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
-                                            <thead class="table-success">
+                                            <thead class="table-warning">
                                             <tr>
                                                 <th>No</th>
                                                 <th>OrderID</th>
@@ -166,7 +166,7 @@
                                     <h3>- Selected Track - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
-                                            <thead class="table-success">
+                                            <thead class="table-warning">
                                             <tr>
                                                 <th>No</th>
                                                 <th>Compartment</th>
@@ -190,7 +190,7 @@
                                     <h3>- Selected Orders</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
-                                            <thead class="table-success">
+                                            <thead class="table-warning">
                                             <tr>
                                                 <th>No</th>
                                                 <th>OrderID</th>

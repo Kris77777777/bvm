@@ -27,37 +27,78 @@
                             </div>
                         @endif
                         {!! Form::open(['url' => 'customers/location/add','method'=>'post']) !!}
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}
-                                    <input type="text" value="{{$customers->name}}" class="form-control" disabled>
-                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Direction</label><br>
-                                    <select style="color:black;" class="form-control" name="direction_id" id="direction_id" required>
-                                        <option value="">Select Direction</option>
-                                        @foreach($directions as $direction)
-                                            <option value="{{$direction->id}}">{{$direction->name}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Village</label>
-                                        <input type="text" class="form-control" name="village" required placeholder="Village">
+                                        <label>Location Code</label>
+                                        <input type="text" class="form-control" name="location_code" required placeholder="Enter Location Code">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}
-                                        <input type="text" class="form-control" name="commune" required placeholder="Commune">
+                                        <label>Client No</label>
+                                        <input type="text" class="form-control" name="client_no" required placeholder="Enter Client No">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Number of Location</label>
+                                        <input type="text" class="form-control" name="number_of_location" required placeholder="Enter Number of Location">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Client No Shortcut</label>
+                                        <input type="text" class="form-control" name="client_no_shortcut" required placeholder="Enter Client No Shortcut">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Station Code</label>
+                                        <select style="color:black;" class="form-control" name="station_code" required>
+                                            <option value="">test</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Province Code</label><br>
+                                        <select style="color:black;" class="form-control" name="province_code" required>
+                                            <option value="">test</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Delivery Location No</label>
+                                        <input type="text" class="form-control" name="delivery_location_n" required placeholder="Enter Number of Location">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Sub Client</label>
+                                        <input type="text" class="form-control" name="sub_client" required placeholder="Enter Client No Shortcut">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Street No</label>
+                                        <input type="text" class="form-control" name="street_no" required placeholder="Enter Number of Location">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Village</label>
+                                        <input type="text" class="form-control" name="village" required placeholder="Village">
                                     </div>
                                 </div>
                             </div>
@@ -65,24 +106,112 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>District</label>
-                                        <input type="text" class="form-control" name="district" required placeholder="District">
+                                        <input type="text" class="form-control" name="district" required placeholder="Enter District">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Province</label>
-                                        <input type="text" class="form-control" placeholder="Province" name="province" required>
+                                        {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}
+                                        <input type="text" class="form-control" name="commune" required placeholder="Enter Commune">
+                                    </div>
+                                </div>
+                            </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>KM</label>
+                                            <input type="number" class="form-control" name="km" required placeholder="Enter KM">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Contact No</label>
+                                            <input type="number" class="form-control" name="contact_no" required placeholder="Enter Contact No">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Nature of Truck Delivery</label>
+                                        <input type="text" class="form-control" name="nature_of_truck_delivery" required placeholder="Enter Natuer of Truck Delivery">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Address</label>
+                                        <input type="text" class="form-control" name="address"" required placeholder="Enter Address">
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
                                     <div class="form-group">
-                                        <label>Home Number</label>
-                                        <input type="text" name="home_number" class="form-control" placeholder="Home Number">
+                                        <label>Logo</label>
+                                        <div class="custom-file">
+                                            <input type="file" class="custom-file-input" id="logo">
+                                            <label class="custom-file-label" for="customFile">Choose Logo</label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+{{--                        <div class="row">--}}
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}--}}
+{{--                                    <input type="text" value="{{$customers->name}}" class="form-control" disabled>--}}
+{{--                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <label>Direction</label><br>--}}
+{{--                                    <select style="color:black;" class="form-control" name="direction_id" id="direction_id" required>--}}
+{{--                                        <option value="">Select Direction</option>--}}
+{{--                                        @foreach($directions as $direction)--}}
+{{--                                            <option value="{{$direction->id}}">{{$direction->name}}</option>--}}
+{{--                                        @endforeach--}}
+{{--                                    </select>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                            <div class="row">--}}
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label>Village</label>--}}
+{{--                                        <input type="text" class="form-control" name="village" required placeholder="Village">--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}--}}
+{{--                                        <input type="text" class="form-control" name="commune" required placeholder="Commune">--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="row">--}}
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label>District</label>--}}
+{{--                                        <input type="text" class="form-control" name="district" required placeholder="District">--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label>Province</label>--}}
+{{--                                        <input type="text" class="form-control" placeholder="Province" name="province" required>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="row">--}}
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label>Home Number</label>--}}
+{{--                                        <input type="text" name="home_number" class="form-control" placeholder="Home Number">--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -92,22 +221,24 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Longitude</label>
-                                <div class="input-group mb-3">
-                                    <input type="text" class="form-control" id="longitude" name="longitude" required>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Longitude</label>
+                                        <div class="input-group mb-3">
+                                            <input type="text" class="form-control" id="longitude" name="longitude" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Latitude</label>
+                                        <div class="input-group mb-3">
+                                            <input type="text" class="form-control" id="latitude" name="latitude" required>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Latitude</label>
-                                <div class="input-group mb-3">
-                                    <input type="text" class="form-control" id="latitude" name="latitude" required>
-                                </div>
-                            </div>
-                        </div>
                         <div class="col-md-12">
                             {!! Form::submit(__('Add Location'), ['class' => 'btn btn-success']) !!}
                         </div>
