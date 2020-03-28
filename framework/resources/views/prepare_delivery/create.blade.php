@@ -121,7 +121,7 @@
                             </div>
                         </div>
                         <div class="row" v-if="data.vehicle_id">
-                            <h3>- Selected Track - @{{ selected_track_info.license_plate }}</h3>
+                            <h3>- Selected Truck - @{{ selected_track_info.license_plate }}</h3>
                             <div class="col-md-12">
                                 <table class="table table-bordered">
                                     <thead class="table-success">

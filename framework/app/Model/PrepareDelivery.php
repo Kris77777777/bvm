@@ -37,7 +37,7 @@ class PrepareDelivery extends Model
 
     public static function listAdmin($params)
     {
-        return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings')
+        return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer')
                     ->orderBy($params['order'], $params['sort'])
                     ->paginate(15);
     }

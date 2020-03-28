@@ -19,16 +19,16 @@ trait PrePareDeliveryTrait
     {
         switch ($params['status']) {
             case 'pending':
-                $status = 'preparation';
+                $status = ['preparation'];
                 break;
             case 'delivery':
-                $status = 'delivery';
+                $status = ['confirmed', 'start_delivery'];
                 break;
             case 'coming_up':
-                $status = 'preparation';
+                $status = ['preparation'];
                 break;
             case 'completed':
-                $status = 'preparation';
+                $status = ['completed'];
                 break;
             default:
                 $status = null;
@@ -37,7 +37,7 @@ trait PrePareDeliveryTrait
 
         $list = self::with('direction')
                     ->ownerDriver()
-                    ->where('status', $status)
+                    ->whereIn('status', $status)
                     ->when(filled($params['search']), function ($q) use($params) {
                         $q->whereHas('direction', function ($q) use($params) {
                             $q->where('name', 'LIKE', '%' . $params['search'] . '%');

@@ -1,5 +1,11 @@
 @extends('layouts.app')
 @section('extra_css')
+    <style type="text/css">
+        .custom .nav-link.active {
+            background-color: #f4bc4b !important;
+            color: inherit;
+        }
+    </style>
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
@@ -10,7 +16,7 @@
     <div id="editBooking" v-cloak>
         <div class="row">
             <div class="col-md-12">
-                <div class="card card-success">
+                <div class="card card-warning">
                     <div class="card-header">
                         <h3 class="card-title">Edit Booking</h3>
                     </div>
@@ -29,13 +35,19 @@
                             <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
                             <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                         </div>
-                        <div role="tabpanel">
-                            <ul class="nav nav-pills">
-                                <li class="nav-item"><a href="#edit" data-toggle="tab" class="nav-link custom_padding">
-                                        Edit<i class="fa"></i></a>
+
+                        <div class="nav-tabs-custom">
+                            <ul class="nav nav-pills custom">
+                                <li class="nav-item"><a class="nav-link active" href="#info-tab"
+                                                        data-toggle="tab"> @lang('fleet.general_info') <i
+                                                class="fa"></i></a></li>
+                                <li class="nav-item"><a class="nav-link" href="#issue-tab"
+                                                        data-toggle="tab"> Issues <i
+                                                class="fa"></i></a>
                                 </li>
-                                <li class="nav-item"><a href="#detail" data-toggle="tab"
-                                                        class="nav-link custom_padding"> Detail <i class="fa"></i></a>
+                                <li class="nav-item"><a class="nav-link" href="#feedback-tab"
+                                                        data-toggle="tab"> Feedback <i
+                                                class="fa"></i></a>
                                 </li>
                             </ul>
                             <br>
@@ -141,7 +153,6 @@
                                                                         product.name }}
                                                                     </option>
                                                                 </select>
-
                                                             </div>
                                                         </td>
                                                         <td>
@@ -184,20 +195,52 @@
                                         </div>
                                     @endif
                                 </div>
-                                <div class="tab-pane " id="detail">
-                                    <div class="row">
+
+                                <div class="tab-pane" id="issue-tab">
+                                    <div class="row card-body">
                                         <div class="col-md-12">
-                                            <table class="table">
-                                                <thead>
-                                                <th>@lang('fleet.expenseType')</th>
-                                                <th>@lang('fleet.expenseAmount')</th>
-
-                                                </thead>
-                                                <tbody>
-                                                </tbody>
-                                            </table>
+                                            <h4>Issues</h4>
+                                            <div class="table-responsive">
+                                                <table class="table">
+                                                    <tbody>
+                                                    <tr>
+                                                        <th width="300px">2020-03-19 14:44:33</th>
+                                                        <td>
+                                                            <b>
+                                                                Admin
+                                                            </b>
+                                                            update status
+                                                            to <b style="text-transform: capitalize">confirm order</b>
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
+                                    </div>
+                                </div>
 
+                                <div class="tab-pane" id="feedback-tab">
+                                    <div class="row card-body">
+                                        <div class="col-md-12">
+                                            <h4>Feedback</h4>
+                                            <div class="table-responsive">
+                                                <table class="table">
+                                                    <tbody>
+                                                    <tr>
+                                                        <th width="300px">2020-03-19 14:44:33</th>
+                                                        <td>
+                                                            <b>
+                                                                Admin
+                                                            </b>
+                                                            update status
+                                                            to <b style="text-transform: capitalize">confirm order</b>
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

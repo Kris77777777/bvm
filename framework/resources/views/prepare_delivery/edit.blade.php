@@ -44,7 +44,7 @@
                                                 class="fa"></i></a>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#issue-tab"
-                                                        data-toggle="tab"> Issue <i
+                                                        data-toggle="tab"> Issues <i
                                                 class="fa"></i></a>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#feedback-tab"
@@ -163,7 +163,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="data.vehicle_id">
-                                    <h3>- Selected Track - @{{ selected_track_info.license_plate }}</h3>
+                                    <h3>- Selected Truck - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-warning">

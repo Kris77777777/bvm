@@ -314,6 +314,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/detail','PrepareDeliveryController@detail');
         Route::get('/{id}/edit', 'PrepareDeliveryController@edit');
         Route::post('{id}/update', 'PrepareDeliveryController@update');
+        Route::post('/{id}/confirm', 'PrepareDeliveryController@confirmDelivery');
         Route::delete('/{id}', 'PrepareDeliveryController@destroy');
         Route::get('/list', 'PrepareDeliveryController@list');
     });
