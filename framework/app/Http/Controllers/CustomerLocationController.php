@@ -22,7 +22,7 @@ class CustomerLocationController extends Controller
     }
 
     public function store()
-    {dd('test');
+    {
         try{
             $image=Request()->logo;
             $customerLocation=CustomerLocation::create(['location_code'=>Request()->location_code,

@@ -183,6 +183,24 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/list', 'ProductController@list');
     });
 
+    Route::prefix('province')->group(function () {
+        Route::get('/', 'ProvinceController@index');
+        Route::get('/create', 'ProvinceController@create');
+        Route::post('/store', 'ProvinceController@store');
+        Route::get('/{id}/edit', 'ProvinceController@edit');
+        Route::post('/update', 'ProvinceController@update');
+        Route::delete('/{id}', 'ProvinceController@destroy');
+    });
+
+    Route::prefix('station')->group(function () {
+        Route::get('/', 'StationController@index');
+        Route::get('/create', 'StationController@create');
+        Route::post('/store', 'StationController@store');
+        Route::get('/{id}/edit', 'StationController@edit');
+        Route::post('/update', 'StationController@update');
+        Route::delete('/{id}', 'StationController@destroy');
+    });
+
     Route::prefix('booking')->group(function () {
         Route::get('/', 'BookingController@index');
         Route::get('/{id}/edit', 'BookingController@edit');
