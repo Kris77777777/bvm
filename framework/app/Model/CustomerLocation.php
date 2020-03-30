@@ -23,4 +23,10 @@ class CustomerLocation extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+    public function province(){
+        return $this->belongsTo(Province::class);
+    }
+    public function station(){
+        return $this->belongsTo(Station::class);
+    }
 }

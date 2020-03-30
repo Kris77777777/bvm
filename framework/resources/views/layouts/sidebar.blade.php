@@ -863,6 +863,38 @@
                         </p>
                     </a>
                 </li>
+                @if(Request::is('province*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('province')}}" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-cubes"></i>
+                        <p>
+                            Province
+                        </p>
+                    </a>
+                </li>
+                @if(Request::is('station*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('station')}}" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-cubes"></i>
+                        <p>
+                            Station
+                        </p>
+                    </a>
+                </li>
 
                 @if((Request::is('direction*')))
                     @php($class="menu-open")
