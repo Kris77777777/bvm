@@ -22,26 +22,34 @@ class CustomerLocationController extends Controller
     }
 
     public function store()
-    {
-        CustomerLocation::create(['location_code'=>Request()->location_code,
-                            'client_no'=>Request()->client_no,
-                            'number_of_location'=>Request()->number_of_location,
-                            'client_no_shortcut'=>Request()->client_no_shortcut,
-                            'station_id'=>Request()->station_id,
-                            'province_id'=>Request()->province_id,
-                            'delivery_location_no'=>Request()->delivery_location_no,
-                            'sub_client'=>Request()->sub_client,
-                            'street_no'=>Request()->street_no,
-                            'village'=>Request()->village,
-                            'district'=>Request()->district,
-                            'commune'=>Request()->commune,
-                            'km'=>Request()->km,
-                            'contact_no'=>Request()->contact_no,
-                            'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
-                            'address'=>Request()->address,
-                            'logo'=>MediaLib::getFileNameFromInput('logo'),
-                            'longitude'=>Request()->longitude,
-                            'latitude'=>Request()->latitude]);
+    {dd('test');
+        try{
+            $image=Request()->logo;
+            $customerLocation=CustomerLocation::create(['location_code'=>Request()->location_code,
+                'client_no'=>Request()->client_no,
+                'number_of_location'=>Request()->number_of_location,
+                'client_no_shortcut'=>Request()->client_no_shortcut,
+                'station_id'=>Request()->station_id,
+                'province_id'=>Request()->province_id,
+                'delivery_location_no'=>Request()->delivery_location_no,
+                'sub_client'=>Request()->sub_client,
+                'street_no'=>Request()->street_no,
+                'village'=>Request()->village,
+                'district'=>Request()->district,
+                'commune'=>Request()->commune,
+                'km'=>Request()->km,
+                'contact_no'=>Request()->contact_no,
+                'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
+                'address'=>Request()->address,
+                'logo'=>MediaLib::generateImageBase64($image),
+                'longitude'=>Request()->longitude,
+                'latitude'=>Request()->latitude]);
+
+            return $this->ok($customerLocation);
+        }catch (Exception $exception){
+            report($exception);
+            return $this->fail($exception->getMessage(), 500);
+        }
 //            [
 //            'customer_id'=>Request()->customer_id,
 //            'direction_id'=>Request()->direction_id,
@@ -56,7 +64,7 @@ class CustomerLocationController extends Controller
 //        ]);
 
 //        return redirect()->to('customers/' . request('customer_id') . '/edit' );
-        return redirect()->to('customers');
+//        return redirect()->to('customers');
     }
 
     public function edit($id)
