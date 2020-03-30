@@ -32,7 +32,7 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Code</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="station_code" required class="form-control" placeholder="Name">
+                                                <input type="text" name="code" required class="form-control" placeholder="Name">
                                             </div>
                                         </div>
                                     </div>
@@ -40,14 +40,14 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Name</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="station_name" v-validate="required" class="form-control" placeholder="Code" required >
+                                                <input type="text" name="name" class="form-control" placeholder="Code" required >
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Maximum Storage capacity (L)</label>
-                                            <textarea class="form-control" name="maximum_storage_capacity" rows="5" v-model="product.description" required ></textarea>
+                                            <input type="number" class="form-control" name="maximum_storage_capacity" required >
                                         </div>
                                     </div>
                                     <div class="col-md-12">

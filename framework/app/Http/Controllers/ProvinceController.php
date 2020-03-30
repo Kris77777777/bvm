@@ -9,7 +9,8 @@ use League\Flysystem\Exception;
 class ProvinceController extends Controller
 {
     public function index(){
-        return view('province.index');
+        $provinces=Province::all();
+        return view('province.index',compact('provinces'));
     }
     public function create(){
         try {
@@ -18,26 +19,35 @@ class ProvinceController extends Controller
             report($exception);
         }
     }
+    public function store(Request $request){
+        Province::create($request->only(['code','name','noted']));
+    }
     public function edit($id){
         try {
-            $provinces = Province::find($id);
-            if($provinces) {
-                return view('province.edit', compact('provinces'));
+            $province = Province::find($id);
+            if($province) {
+                return view('province.edit', compact('province'));
             }
         }catch (Exception $exception){
             report($exception);
         }
     }
-    public function update($id){
-
+    public function update(Request $request){
+        try{
+            $province=Province::find($request->id);
+            if($province) {
+                $province->update($request->only(['code','name','noted']));
+                return redirect('/province');
+            }
+        }catch (Exception $exception){
+            report($exception);
+        }
     }
     public function destroy($id){
         try {
-            $province = Province::find($id);
-            if ($province) {
-                $province->delete();
-            }
-        }catch (Exception $exception){
+            Province::where('id', $id)->delete();
+            return redirect('/province');
+        } catch (Exception $exception) {
             report($exception);
         }
     }

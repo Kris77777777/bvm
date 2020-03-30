@@ -32,7 +32,8 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Code</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="station_code" required class="form-control" placeholder="Station Code">
+                                                <input type="text" name="code" value="{{$station->code}}" required class="form-control" placeholder="Station Code">
+                                                <input type="hidden" name="id" value="{{$station->id}}">
                                             </div>
                                         </div>
                                     </div>
@@ -40,18 +41,18 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Name</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="station_name"  class="form-control" placeholder="Station Name" required >
+                                                <input type="text" name="name" value="{{$station->name}}" class="form-control" placeholder="Station Name" required >
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Maximum Storage capacity (L)</label>
-                                            <textarea class="form-control" name="maximum_storage_capacity" rows="5" required ></textarea>
+                                            <input type="number" class="form-control" value="{{$station->maximum_storage_capacity}}" name="maximum_storage_capacity" required >
                                         </div>
                                     </div>
                                     <div class="col-md-12">
-                                        <button type="submit" class="btn btn-success">Save</button>
+                                        <button type="submit" class="btn btn-warning">Save</button>
                                         <a href="{{url('station')}}"><button type="button" class="btn">Cancel</button></a>
                                     </div>
                                 </div>
