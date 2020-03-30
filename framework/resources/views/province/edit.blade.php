@@ -15,7 +15,7 @@
                     </ul>
                 </div>
             @endif
-            <div class="card card-success" id="creatProduct">
+            <div class="card card-warning" id="creatProduct">
                 <div class="card-header">
                     <h3 class="card-title">Edit Province</h3>
                 </div>
@@ -32,7 +32,8 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Province Code</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="code" required class="form-control" placeholder="Name">
+                                                <input type="text" name="code" value="{{$province->code}}" class="form-control" placeholder="Name" required>
+                                                <input type="hidden" name="id" value="{{$province->id}}">
                                             </div>
                                         </div>
                                     </div>
@@ -40,18 +41,18 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Province Name</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="name" v-validate="required" class="form-control" placeholder="Code" required >
+                                                <input type="text" name="name" value="{{$province->name}}" class="form-control" placeholder="Code" required >
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Noted</label>
-                                            <textarea class="form-control" name="noted" rows="5" v-model="product.description" required ></textarea>
+                                            <input type="number" class="form-control" name="noted" rows="5" required >{{$province->noted}}
                                         </div>
                                     </div>
                                     <div class="col-md-12">
-                                        <button type="submit" class="btn btn-success">Save</button>
+                                        <button type="submit" class="btn btn-warning">Save</button>
                                         <a href="{{url('province')}}"><button type="button" class="btn">Cancel</button></a>
                                     </div>
                                 </div>
@@ -67,4 +68,3 @@
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
 @endsection
-<?php

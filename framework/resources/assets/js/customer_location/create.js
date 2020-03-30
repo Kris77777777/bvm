@@ -19,15 +19,14 @@ new Vue({
             nature_of_truck_delivery:null,
             address:null,
             logo:null,
-            longitude:null,
-            latitude:null
+            longitude:'',
+            latitude:'',
         },
     },
 
     methods: {
         uploadImageLogo(event) {
             let image = event.target.files[0];
-            this.image = event.target.files[0];
             let reader = new FileReader();
             reader.readAsDataURL(image);
             reader.onload = event =>{
@@ -69,7 +68,6 @@ new Vue({
         },
 
         submit() {
-            alert('tews');
             this.$validator.validateAll().then((result) => {
                 if(result) {
                     this.save();
@@ -78,11 +76,25 @@ new Vue({
                 }
             })
         },
+        getLocationCode(){
+            if(this.data.client_no && this.data.province_id && this.data.station_id && this.delivery_location_no){
+                this.data.location_code=this.data.client_no+'-'+this.data.province_id+'.'+this.data.station_id+'.'+this.data.delivery_location_no
+            }
+        }
     },
 
     watch: {
         'data.client_no' () {
-            this.data.location_code =(this.data.client_no)? this.data.client_no: null
+            this.getLocationCode()
+        },
+        'data.province_id' (){
+            this.getLocationCode()
+        },
+        'data.station_id' (){
+            this.getLocationCode()
+        },
+        'data.delivery_location_no' (){
+            this.getLocationCode()
         }
     },
 });

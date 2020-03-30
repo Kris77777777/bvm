@@ -40,7 +40,7 @@
                                         <label>Client No</label>
                                         <input type="text" class="form-control" name="client_no"
                                                v-model="data.client_no"
-                                               placeholder="Enter Client No" disabled>
+                                               placeholder="Enter Client No" >
                                     </div>
                                 </div>
                             </div>
@@ -55,7 +55,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Client No Shortcut</label>
-                                        <input type="text" class="form-control" name="client_no_shortcut" data-vv-as="Client No Shortcut" v-model="data.client_no_shortcut"  placeholder="Enter Client No Shortcut">
+                                        <input type="text" class="form-control" name="client_no_shortcut" data-vv-as="Client No Shortcut" v-validate="'required'" v-model="data.client_no_shortcut"  placeholder="Enter Client No Shortcut">
                                         <span class="help-block" style="color:red">@{{ errors.first('client_no_shortcut') }}</span>
                                     </div>
                                 </div>
@@ -72,11 +72,6 @@
                                             <option value="1">test</option>
                                         </select>
                                         <span class="help-block" style="color:red">@{{ errors.first('station_id') }}</span>
-{{--                                        <label>Station Code</label>--}}
-{{--                                        <select style="color:black;" class="form-control" v-model="data.station_id" name="station_id" data-vv-as="Station ID">--}}
-{{--                                            <option value="1">test</option>--}}
-{{--                                        </select>--}}
-{{--                                        <span class="help-block" style="color:red">@{{ errors.first('station_id') }}</span>--}}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -145,7 +140,7 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>KM</label>
-                                            <input type="number" class="form-control" v-model="data.km" data-vv-as="KM" v-validate="'required" name="km" placeholder="Enter KM">
+                                            <input type="number" class="form-control" v-model="data.km" data-vv-as="KM" v-validate="'required'" name="km" placeholder="Enter KM">
                                             <span class="help-block" style="color:red">@{{ errors.first('km') }}</span>
                                         </div>
                                     </div>
@@ -162,14 +157,14 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Nature of Truck Delivery</label>
-                                        <input type="text" class="form-control" v-model="data.nature_of_truck_delivery" name="nature_of_truck_delivery" data-vv-as="Nature of Truck Delivery" v-validate="'required"  placeholder="Enter Natuer of Truck Delivery">
+                                        <input type="text" class="form-control" v-model="data.nature_of_truck_delivery" name="nature_of_truck_delivery" data-vv-as="Nature of Truck Delivery" v-validate="'required'"  placeholder="Enter Natuer of Truck Delivery">
                                         <span class="help-block" style="color:red">@{{ errors.first('nature_of_truck_delivery') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Address</label>
-                                        <input type="text" class="form-control" v-model="data.address" name="address" data-vv-as="Address" v-validate="'required" placeholder="Enter Address">
+                                        <input type="text" class="form-control" v-model="data.address" name="address" data-vv-as="Address" v-validate="'required'" placeholder="Enter Address">
                                         <span class="help-block" style="color:red">@{{ errors.first('address') }}</span>
                                     </div>
                                 </div>
@@ -180,9 +175,8 @@
                                         <label>Logo</label>
                                         <div class="custom-file">
                                             <input type="file"
-                                                   @change="uploadImageLogo" id="logo" name="logo" class="form-control" data-vv-as="Logo" v-validate="'required">
+                                                   @change="uploadImageLogo" id="logo" name="logo" class="form-control" data-vv-as="Logo" v-validate="'required'">
                                             <span class="help-block" style="color:red">@{{ errors.first('logo') }}</span>
-{{--                                            <input type="file" v-model="data.logo" @click="uploadLogo()" id="logo" name="logo" class="form-control">--}}
                                         </div>
                                     </div>
                                 </div>
@@ -257,18 +251,18 @@
                                     <div class="form-group">
                                         <label>Longitude</label>
                                         <div class="input-group mb-3">
-                                            <input type="text" class="form-control" id="longitude" v-model="data.longitude" name="longitude" data-vv-as="Longitude" v-validate="'required'">
+                                            <input type="text" class="form-control" id="longitude" name="longitude" data-vv-as="Longitude">
                                         </div>
-                                        <span class="help-block" style="color:red">@{{ errors.first('longitude') }}</span>
+{{--                                        <span class="help-block" style="color:red">@{{ errors.first('longitude') }}</span>--}}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Latitude</label>
                                         <div class="input-group mb-3">
-                                            <input type="text" class="form-control" id="latitude" name="latitude" data-vv-as="Latitude" v-validate="'required'" v-model="data.latitude" >
+                                            <input type="text" class="form-control" id="latitude" name="latitude" data-vv-as="Latitude">
                                         </div>
-                                        <span class="help-block" style="color:red">@{{ errors.first('latitude') }}</span>
+{{--                                        <span class="help-block" style="color:red">@{{ errors.first('latitude') }}</span>--}}
                                     </div>
                                 </div>
                             </div>

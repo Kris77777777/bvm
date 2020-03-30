@@ -20,16 +20,17 @@
                             <th>No</th>
                             <th>Station Code</th>
                             <th>Station Name</th>
+                            <th>Maximum Storage Capacity</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
                         <tbody>
-                        {{--                        @foreach($data as $index => $row)--}}
+                        @foreach($stations as $index => $station)
                         <tr>
-                            {{--                                <td>{{$index+1}}</td>--}}
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td>{{$index+1}}</td>
+                            <td>{{$station->code}}</td>
+                            <td>{{$station->name}}</td>
+                            <td>{{$station->maximum_storage_capacity}}</td>
                             <td>
                                 <div class="btn-group">
                                     <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
@@ -38,10 +39,10 @@
                                     </button>
                                     <div class="dropdown-menu custom" role="menu">
                                         <a class="dropdown-item"
-                                           href="{{ url("/product/"."/edit")}}"><span aria-hidden="true"
-                                                                                      class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                           href="{{ url("/station/".$station->id."/edit")}}"><span aria-hidden="true"
+                                                                                               class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                         </a>
-                                        <a class="dropdown-item" data-id="" data-toggle="modal"
+                                        <a class="dropdown-item" data-id="{{$station->id}}" data-toggle="modal"
                                            data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                         style="color: #dd4b39"></span> @lang('fleet.delete')
                                         </a>
@@ -49,14 +50,14 @@
                                     </div>
                                 </div>
 
-                                {!! Form::open(['url' => 'product/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_']) !!}
+                                {!! Form::open(['url' => 'station/'.$station->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$station->id]) !!}
 
-                                {!! Form::hidden("id") !!}
+                                {!! Form::hidden("id",$station->id) !!}
 
                                 {!! Form::close() !!}
                             </td>
                         </tr>
-                        {{--                        @endforeach--}}
+                        @endforeach
                         </tbody>
                     </table>
                 </div>
