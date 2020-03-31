@@ -5,10 +5,10 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Tank
-                        <a href="{{url("tank/create")}}" class="btn btn-success">
+                        <a href="{{url("tank/create")}}" class="btn btn-warning">
                             New Tank
                         </a>
                     </h3>
