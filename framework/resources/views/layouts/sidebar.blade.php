@@ -342,7 +342,7 @@
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-taxi"></i>
                             <p>
-                                @lang('menu.vehicles')
+                                @lang('menu.vehicles_management')
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
@@ -394,42 +394,42 @@
                 @endif
 
 
-                @if((Request::is('income')) || (Request::is('expense')) || (Request::is('transaction')) || (Request::is('income_records')) || (Request::is('expense_records')) )
-                    @php($class="menu-open")
-                    @php($active="active")
+                {{--@if((Request::is('income')) || (Request::is('expense')) || (Request::is('transaction')) || (Request::is('income_records')) || (Request::is('expense_records')) )--}}
+                    {{--@php($class="menu-open")--}}
+                    {{--@php($active="active")--}}
 
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
+                {{--@else--}}
+                    {{--@php($class="")--}}
+                    {{--@php($active="")--}}
+                {{--@endif--}}
 
-                @if(true || in_array(2,$modules))
-                    <li class="nav-item has-treeview {{$class}}">
-                        <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-money"></i>
-                            <p>
-                                @lang('menu.transactions')
-                                <i class="right fa fa-angle-left"></i>
-                            </p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="{{ route('income.index')}}"
-                                   class="nav-link @if((Request::is('income'))|| (Request::is('income_records'))) active @endif">
-                                    <i class="fa fa-newspaper-o nav-icon"></i>
-                                    <p>@lang('fleet.manage_income')</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('expense.index')}}"
-                                   class="nav-link @if((Request::is('expense')) || (Request::is('expense_records'))) active @endif">
-                                    <i class="fa fa-newspaper-o nav-icon"></i>
-                                    <p>@lang('fleet.manage_expense')</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                @endif
+                {{--@if(true || in_array(2,$modules))--}}
+                    {{--<li class="nav-item has-treeview {{$class}}">--}}
+                        {{--<a href="#" class="nav-link {{$active}}">--}}
+                            {{--<i class="nav-icon fa fa-money"></i>--}}
+                            {{--<p>--}}
+                                {{--@lang('menu.transactions')--}}
+                                {{--<i class="right fa fa-angle-left"></i>--}}
+                            {{--</p>--}}
+                        {{--</a>--}}
+                        {{--<ul class="nav nav-treeview">--}}
+                            {{--<li class="nav-item">--}}
+                                {{--<a href="{{ route('income.index')}}"--}}
+                                   {{--class="nav-link @if((Request::is('income'))|| (Request::is('income_records'))) active @endif">--}}
+                                    {{--<i class="fa fa-newspaper-o nav-icon"></i>--}}
+                                    {{--<p>@lang('fleet.manage_income')</p>--}}
+                                {{--</a>--}}
+                            {{--</li>--}}
+                            {{--<li class="nav-item">--}}
+                                {{--<a href="{{ route('expense.index')}}"--}}
+                                   {{--class="nav-link @if((Request::is('expense')) || (Request::is('expense_records'))) active @endif">--}}
+                                    {{--<i class="fa fa-newspaper-o nav-icon"></i>--}}
+                                    {{--<p>@lang('fleet.manage_expense')</p>--}}
+                                {{--</a>--}}
+                            {{--</li>--}}
+                        {{--</ul>--}}
+                    {{--</li>--}}
+                {{--@endif--}}
                 {{--                    Booking for addmin--}}
 
                 @if((Request::is('booking*'))  || (Request::is('bookings_calendar')))
