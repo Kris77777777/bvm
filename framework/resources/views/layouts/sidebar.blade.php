@@ -1,4 +1,4 @@
-<aside class="main-sidebar sidebar-dark-warning elevation-4">
+<aside class="main-sidebar sidebar-dark-success elevation-4">
     <!-- Brand Logo -->
     <a href="{{ url('/')}}" class="brand-link">
         <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" alt="Fleet Logo" class="brand-image"

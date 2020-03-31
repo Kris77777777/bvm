@@ -73,7 +73,7 @@ input:checked + .slider:before {
           {!! Form::open(['route' => ['service-item.update',$service->id],'method'=>'Patch']) !!}
                   {!! Form::hidden('user_id',Auth::user()->id)!!}
                   {!! Form::hidden('id',$service->id)!!}
-            <div class="card card-warning">
+            <div class="card card-success">
                 <div class="card-header">
                   <h3 class="card-title">
                   @lang('fleet.edit_service_item')
@@ -223,7 +223,7 @@ input:checked + .slider:before {
                     </div>
                   </div>
                 <div class="col-md-12">
-                  {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-warning']) !!}
+                  {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
                 </div>
                 </div>
 

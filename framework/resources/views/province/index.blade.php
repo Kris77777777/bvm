@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item active">@lang('menu.products')</li>
+    <li class="breadcrumb-item active">Provinces</li>
 @endsection
 @section('content')
     <div class="row">

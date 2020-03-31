@@ -212,7 +212,7 @@
                         </div>
                         <div class="col-md-12">
                             {{--                            <input type="button" class="btn btn-success" value="save"  @click="test">--}}
-                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="submit" class="btn btn-success">Update</button>
                         </div>
                     </form>
                 </div>

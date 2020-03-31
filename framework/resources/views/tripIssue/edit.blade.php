@@ -1,0 +1,46 @@
+@extends('layouts.app')
+@section("breadcrumb")
+    <li class="breadcrumb-item"><a href="{{ url('trip_issue')}}">Trip Issue</a></li>
+    <li class="breadcrumb-item active">Edit Trip Issue</li>
+@endsection
+@section('content')
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success" >
+                <div class="card-header">
+                    <h3 class="card-title">Edit Trip Issue</h3>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="info-tab">
+                            <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
+                                {{ csrf_field() }}
+                                <div class="row card-body">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-xs-5 control-label">Trip Issue Name</label>
+                                            <div class="col-xs-6">
+                                                <input type="text" name="name" value="{{$trip_issue->name}}" required class="form-control" placeholder="enter trip issue name">
+                                                <input type="hidden" name="id" value="{{$trip_issue->id}}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-xs-5 control-label">Noted</label>
+                                            <textarea class="form-control" name="noted" rows="5" required >{{$trip_issue->noted}}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <button type="submit" class="btn btn-success">Save</button>
+                                        <a href="{{url('/trip_issue')}}"><button type="button" class="btn">Cancel</button></a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

@@ -15,7 +15,7 @@
 @section('content')
     <div class="row" id="editCustomer">
         <div class="col-md-12">
-            <div class="card card-warning">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">
                         @lang('fleet.edit_customer')
@@ -137,7 +137,7 @@
                                     </div>
                                 </div>
                             </div>
-                            {!! Form::submit(__('Update'), ['class' => 'btn btn-warning','id'=>'submit']) !!}
+                            {!! Form::submit(__('Update'), ['class' => 'btn btn-success','id'=>'submit']) !!}
                             {!! Form::close() !!}
                         </div>
 
