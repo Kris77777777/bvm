@@ -10,7 +10,7 @@
 
 <div class="row">
 <div class="col-md-12">
-<div class="card card-info">
+<div class="card card-success">
 <div class="card-header">
 <h3 class="card-title">
 @lang('fleet.vendorReport') &nbsp; <a href="{{url('reports/print-vendor-report')}}" class="btn btn-danger"><i class="fa fa-print"></i> @lang('fleet.print')</a>

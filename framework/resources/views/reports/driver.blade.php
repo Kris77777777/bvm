@@ -6,7 +6,7 @@
 @section('content')
 <div class="row">
 <div class="col-md-12">
-<div class="card card-info">
+<div class="card card-success">
 <div class="card-header">
 <h3 class="card-title">@lang('fleet.driverReport')
 </h3>
@@ -35,7 +35,7 @@
 </div>
 <div class="row">
 	<div class="col-md-12">
-<div class="card card-info">
+<div class="card card-success">
 <div class="card-header">
 <h3 class="card-title">@lang('fleet.monthlyReport')
 </h3>
@@ -77,7 +77,7 @@
 </div>
 <div class="row">
 	<div class="col-md-12">
-<div class="card card-info">
+<div class="card card-success">
 <div class="card-header">
 <h3 class="card-title">@lang('fleet.yearlyReport')
 </h3>
