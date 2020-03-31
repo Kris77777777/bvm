@@ -478,9 +478,9 @@
                     @if(true || in_array(3,$modules))
                         <li class="nav-item has-treeview {{$class}}">
                             <a href="#" class="nav-link {{$active}}">
-                                <i class="nav-icon fa fa-address-card"></i>
+                                <i class="nav-icon fas fa-truck"></i>
                                 <p>
-                                    Prepare Delivery
+                                    Delivery Management
                                     <i class="right fa fa-angle-left"></i>
                                 </p>
                             </a>
@@ -488,9 +488,10 @@
                                 <li class="nav-item">
                                     <a href="{{ url('prepare_delivery')}}"
                                        class="nav-link @if(Request::is('prepare_delivery*')) active @endif">
-                                        <i class="fa fa-address-book nav-icon "></i>
+                                        <i class="fas fa-truck nav-icon"></i>
                                         <p>
-                                            Prepare Delivery</p>
+                                            Prepare Delivery
+                                        </p>
                                     </a>
                                 </li>
                                 {{--                                <li class="nav-item">--}}

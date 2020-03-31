@@ -109,16 +109,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            {!! Form::label('description', __('fleet.description'), ['class' => 'form-label']) !!}
-                                            <textarea class="form-control" name="description"
-                                                      v-model="data.description" rows="5"
-                                                      style="resize: vertical"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
+                                    <h3>- Add Compartments to Truck</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -163,7 +154,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="data.vehicle_id">
-                                    <h3>- Selected Truck - @{{ selected_track_info.license_plate }}</h3>
+                                    <h3>- Compartments Availability - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -187,7 +178,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="selected_booking_compartments.length">
-                                    <h3>- Selected Orders</h3>
+                                    <h3>- Remove Compartments from Truck</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -225,6 +216,16 @@
                                         </table>
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            {!! Form::label('note', __('fleet.description'), ['class' => 'form-label']) !!}
+                                            <textarea class="form-control" name="description"
+                                                      v-model="data.description" rows="5"
+                                                      style="resize: vertical"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="blank"></div>
                                 <div class="col-md-12">
                                     <button type="button" @click="submit()" class="btn btn-success">Submit</button>
@@ -237,7 +238,7 @@
                             <div class="tab-pane" id="tracking-tab">
                                 <div class="row card-body">
                                     <div class="col-md-12">
-                                        <h4>Order Tracking</h4>
+                                        <h4>Delivery Tracking</h4>
                                         <div class="table-responsive">
                                             <table class="table">
                                                 <tbody>
@@ -261,20 +262,32 @@
                             <div class="tab-pane" id="issue-tab">
                                 <div class="row card-body">
                                     <div class="col-md-12">
-                                        <h4>Issues</h4>
+                                        <div class="pb-4">
+                                            <h4>Issues
+                                                <a href="{{ url("/prepare_delivery/issue/$data->id") }}" class="btn btn-primary">New Issue</a>
+                                            </h4>
+                                        </div>
                                         <div class="table-responsive">
                                             <table class="table">
-                                                <tbody>
+                                                <thead>
                                                 <tr>
-                                                    <th width="300px">2020-03-19 14:44:33</th>
-                                                    <td>
-                                                        <b>
-                                                            Admin
-                                                        </b>
-                                                        update status
-                                                        to <b style="text-transform: capitalize">confirm order</b>
-                                                    </td>
+                                                    <th>#</th>
+                                                    <th>Issue</th>
+                                                    <th>Booking</th>
+                                                    <th>Created By</th>
+                                                    <th>Date</th>
                                                 </tr>
+                                                </thead>
+                                                <tbody>
+                                                @foreach($issues as $index => $issue)
+                                                    <tr>
+                                                        <td>{{ $index + 1 }}</td>
+                                                        <td>{{ $issue->issue }}</td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td>{{ $issue->created_at }}</td>
+                                                    </tr>
+                                                @endforeach
                                                 </tbody>
                                             </table>
                                         </div>

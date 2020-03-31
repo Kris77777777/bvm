@@ -12,3 +12,5 @@ framework/public/mix-manifest.json
 framework/vendor
 uploads/
 assets/api
+
+.DS_Store

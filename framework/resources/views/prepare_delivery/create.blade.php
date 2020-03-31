@@ -31,7 +31,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Direction</label>
-                                    <select v-model="data.direction_id" v-select2 class="form-control direction-select2" required>
+                                    <select v-model="data.direction_id" v-select2 class="form-control direction-select2"
+                                            required>
                                         @foreach($directions as $direction)
                                             <option value="{{ $direction['id'] }}">{{ $direction['name'] }}</option>
                                         @endforeach
@@ -42,7 +43,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Truck</label>
-                                    <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2" required :readonly="selected_booking_compartments.length">
+                                    <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2"
+                                            required :readonly="selected_booking_compartments.length">
                                         @foreach($vehicles as $vehicle)
                                             <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
                                         @endforeach
@@ -76,14 +78,6 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <div class="form-group">
-                                    {!! Form::label('description', __('fleet.description'), ['class' => 'form-label']) !!}
-                                    <textarea class="form-control" name="description"  v-model="data.description" rows="5" style="resize: vertical"></textarea>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
                                 <table class="table table-bordered">
                                     <thead class="table-success">
                                     <tr>
@@ -99,23 +93,28 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                        <tr v-for="(booking_compartment, index) in filtered_booking_compartments">
-                                            <td>@{{ index + 1 }}</td>
-                                            <td>@{{ booking_compartment.booking_id }}</td>
-                                            <td>@{{ booking_compartment.direction }}</td>
-                                            <td>@{{ booking_compartment.product_name }}</td>
-                                            <td>@{{ booking_compartment.compartment_name + ' - ' + booking_compartment.compartment_amount }}</td>
-                                            <td>@{{ booking_compartment.customer_name }}</td>
-                                            <td>@{{ booking_compartment.booking_date }}</td>
-                                            <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                            <td>
-                                                <button class="btn btn-success" @click="selectCompartment(index)" v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">Select</button>
-                                            </td>
-                                        </tr>
+                                    <tr v-for="(booking_compartment, index) in filtered_booking_compartments">
+                                        <td>@{{ index + 1 }}</td>
+                                        <td>@{{ booking_compartment.booking_id }}</td>
+                                        <td>@{{ booking_compartment.direction }}</td>
+                                        <td>@{{ booking_compartment.product_name }}</td>
+                                        <td>@{{ booking_compartment.compartment_name + ' - ' +
+                                            booking_compartment.compartment_amount }}
+                                        </td>
+                                        <td>@{{ booking_compartment.customer_name }}</td>
+                                        <td>@{{ booking_compartment.booking_date }}</td>
+                                        <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                        <td>
+                                            <button class="btn btn-success" @click="selectCompartment(index)"
+                                                    v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">
+                                                Select
+                                            </button>
+                                        </td>
+                                    </tr>
 
-                                        <tr v-show="!filtered_booking_compartments.length">
-                                            <td colspan="9999" class="text-center">No record</td>
-                                        </tr>
+                                    <tr v-show="!filtered_booking_compartments.length">
+                                        <td colspan="9999" class="text-center">No record</td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -125,20 +124,21 @@
                             <div class="col-md-12">
                                 <table class="table table-bordered">
                                     <thead class="table-success">
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Compartment</th>
-                                            <th>Amount</th>
-{{--                                            <th>Selected</th>--}}
-                                        </tr>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Compartment</th>
+                                        <th>Amount</th>
+                                        {{--                                            <th>Selected</th>--}}
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        <tr v-for="(compartment, index) in selected_track_info.compartments" :class="{'table-secondary': compartment.is_selected}">
-                                            <td>@{{ index + 1 }}</td>
-                                            <td>@{{ compartment.name }}</td>
-                                            <td>@{{ compartment.amount }}</td>
-{{--                                            <td>@{{ compartment.is_selected ? 'Selected' : 'Not yet select' }}</td>--}}
-                                        </tr>
+                                    <tr v-for="(compartment, index) in selected_track_info.compartments"
+                                        :class="{'table-secondary': compartment.is_selected}">
+                                        <td>@{{ index + 1 }}</td>
+                                        <td>@{{ compartment.name }}</td>
+                                        <td>@{{ compartment.amount }}</td>
+                                        {{--                                            <td>@{{ compartment.is_selected ? 'Selected' : 'Not yet select' }}</td>--}}
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -166,22 +166,37 @@
                                         <td>@{{ booking_compartment.booking_id }}</td>
                                         <td>@{{ booking_compartment.direction }}</td>
                                         <td>@{{ booking_compartment.product_name }}</td>
-                                        <td>@{{ booking_compartment.compartment_name + ' - ' + booking_compartment.compartment_amount }}</td>
+                                        <td>@{{ booking_compartment.compartment_name + ' - ' +
+                                            booking_compartment.compartment_amount }}
+                                        </td>
                                         <td>@{{ booking_compartment.customer_name }}</td>
                                         <td>@{{ booking_compartment.booking_date }}</td>
                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
                                         <td>
-                                            <button class="btn btn-danger" @click="removeSelectCompartment(index)">Remove</button>
+                                            <button class="btn btn-danger" @click="removeSelectCompartment(index)">
+                                                Remove
+                                            </button>
                                         </td>
                                     </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    {!! Form::label('note', __('fleet.description'), ['class' => 'form-label']) !!}
+                                    <textarea class="form-control" name="description" v-model="data.description"
+                                              rows="5" style="resize: vertical"></textarea>
+                                </div>
+                            </div>
+                        </div>
                         <div class="blank"></div>
                         <div class="col-md-12">
                             <button type="button" @click="submit()" class="btn btn-success">Submit</button>
-                            <a href="{{ url('prepare_delivery')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
+                            <a href="{{ url('prepare_delivery')}}">
+                                <button type="button" class="btn btn-secondary">Cancel</button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -222,14 +237,14 @@
         });
 
         $('.truck-select2').select2({
-            'placeholder' : ' Select Truck',
+            'placeholder': ' Select Truck',
             allowClear: true
         }).on('select2:unselect', function (e) {
             createPrepareDeliver.data.vehicle_id = null;
         });
 
         $('.direction-select2').select2({
-            'placeholder' : ' Select Direction',
+            'placeholder': ' Select Direction',
             allowClear: true
         }).on('select2:unselect', function (e) {
             createPrepareDeliver.data.direction_id = null;
