@@ -5,10 +5,10 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manage_products')
-                        <a href="{{url("product/create")}}" class="btn btn-success">
+                        <a href="{{url("product/create")}}" class="btn btn-warning">
                             @lang('fleet.new_product')
                         </a>
                     </h3>
