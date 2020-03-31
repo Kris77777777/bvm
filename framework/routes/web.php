@@ -344,6 +344,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/confirm', 'PrepareDeliveryController@confirmDelivery');
         Route::delete('/{id}', 'PrepareDeliveryController@destroy');
         Route::get('/list', 'PrepareDeliveryController@list');
+
+        Route::prefix('issue')->group(function () {
+            Route::get('/{delivery_id}', 'IssueController@create');
+        });
     });
 
     Route::prefix('notifications')->group(function () {

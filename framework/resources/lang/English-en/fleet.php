@@ -586,7 +586,6 @@ return [
     'customer_direction'=>'Customer Direction',
     'customer_management'=>'Customer Management',
     'direction_name'=>'Diretion Name',
-    '',
     'select_direction'=>'Select Direction',
     'full_name'=>'Full Name',
     'longitude'=>'Longitude',
@@ -601,4 +600,7 @@ return [
     'cancel'=>'Cancel',
     'confirm_cancel'=>'Are sure to cancel booking?',
     'cancel_booking'=>'Cancel Booking',
+
+    'new_issue' => 'New Issue',
+    'issue' => 'Issue',
 ];

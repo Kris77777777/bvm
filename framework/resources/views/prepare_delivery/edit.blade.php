@@ -238,7 +238,7 @@
                             <div class="tab-pane" id="tracking-tab">
                                 <div class="row card-body">
                                     <div class="col-md-12">
-                                        <h4>Order Tracking</h4>
+                                        <h4>Delivery Tracking</h4>
                                         <div class="table-responsive">
                                             <table class="table">
                                                 <tbody>
@@ -262,20 +262,32 @@
                             <div class="tab-pane" id="issue-tab">
                                 <div class="row card-body">
                                     <div class="col-md-12">
-                                        <h4>Issues</h4>
+                                        <div class="pb-4">
+                                            <h4>Issues
+                                                <a href="{{ url("/prepare_delivery/issue/$data->id") }}" class="btn btn-primary">New Issue</a>
+                                            </h4>
+                                        </div>
                                         <div class="table-responsive">
                                             <table class="table">
-                                                <tbody>
+                                                <thead>
                                                 <tr>
-                                                    <th width="300px">2020-03-19 14:44:33</th>
-                                                    <td>
-                                                        <b>
-                                                            Admin
-                                                        </b>
-                                                        update status
-                                                        to <b style="text-transform: capitalize">confirm order</b>
-                                                    </td>
+                                                    <th>#</th>
+                                                    <th>Issue</th>
+                                                    <th>Booking</th>
+                                                    <th>Created By</th>
+                                                    <th>Date</th>
                                                 </tr>
+                                                </thead>
+                                                <tbody>
+                                                @foreach($issues as $index => $issue)
+                                                    <tr>
+                                                        <td>{{ $index + 1 }}</td>
+                                                        <td>{{ $issue->issue }}</td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td>{{ $issue->created_at }}</td>
+                                                    </tr>
+                                                @endforeach
                                                 </tbody>
                                             </table>
                                         </div>
