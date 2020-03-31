@@ -109,16 +109,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            {!! Form::label('description', __('fleet.description'), ['class' => 'form-label']) !!}
-                                            <textarea class="form-control" name="description"
-                                                      v-model="data.description" rows="5"
-                                                      style="resize: vertical"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
+                                    <h3>- Add Compartments to Truck</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -163,7 +154,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="data.vehicle_id">
-                                    <h3>- Selected Truck - @{{ selected_track_info.license_plate }}</h3>
+                                    <h3>- Compartments Availability - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -187,7 +178,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="selected_booking_compartments.length">
-                                    <h3>- Selected Orders</h3>
+                                    <h3>- Remove Compartments from Truck</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -223,6 +214,16 @@
                                             </tr>
                                             </tbody>
                                         </table>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            {!! Form::label('note', __('fleet.description'), ['class' => 'form-label']) !!}
+                                            <textarea class="form-control" name="description"
+                                                      v-model="data.description" rows="5"
+                                                      style="resize: vertical"></textarea>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="blank"></div>
