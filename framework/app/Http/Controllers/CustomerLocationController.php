@@ -72,7 +72,6 @@ class CustomerLocationController extends Controller
 //        $directions = Direction::all();
 
         $customer_location = CustomerLocation::with('customer', 'direction')->find($id);
-        dd($customer_location);
         return view('customerLocation/editLocation',compact('customer_location','directions'));
     }
 

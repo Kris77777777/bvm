@@ -72,7 +72,7 @@
                         <div class="row mb-2">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
-                                    <thead>
+                                    <thead class="table-success">
                                         <tr>
                                             <th>No</th>
                                             <th>Product</th>
@@ -96,8 +96,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
-                                    <thead class="table">
-                                    <tr style="background-color:#f0ad4e ">
+                                    <thead class="table-success">
+                                    <tr>
                                         <th>No</th>
                                         <th>Direction - Location</th>
                                         <th>Product</th>
@@ -168,7 +168,7 @@
                             <br>
                             <div class="blank"></div>
                             <div class="col-md-12">
-                                <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
+                                <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Update</button>
                                 <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
                                 <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
                             </div>
