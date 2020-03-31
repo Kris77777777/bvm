@@ -6,16 +6,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            @if (count($errors) > 0)
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-            <div class="card card-success" id="creatProduct">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Add Province</h3>
                 </div>
@@ -24,15 +15,12 @@
                         <div class="tab-pane active" id="info-tab">
                             <form  method="post" class="form-horizontal" action="{{url('province\store')}}" enctype="multipart/form-data">
                                 {{ csrf_field() }}
-                                {{--"--}}
-                                {{--@submit.prevent="submit()--}}
-                                {{ csrf_field() }}
                                 <div class="row card-body">
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Province Code</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="code" required class="form-control" placeholder="Name">
+                                                <input type="text" name="code" required class="form-control" placeholder="enter province code">
                                             </div>
                                         </div>
                                     </div>
@@ -40,7 +28,7 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Province Name</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="name" required class="form-control" placeholder="Code" >
+                                                <input type="text" name="name" required class="form-control" placeholder="enter province name" >
                                             </div>
                                         </div>
                                     </div>
@@ -62,8 +50,4 @@
             </div>
         </div>
     </div>
-@endsection
-@section("script")
-    <script src="{{ asset('assets/js/moment.js') }}"></script>
-    <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
 @endsection

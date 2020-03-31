@@ -38,9 +38,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Client No</label>
-                                        <input type="text" class="form-control" name="client_no"
-                                               v-model="data.client_no"
-                                               placeholder="Enter Client No" >
+                                        <input type="text" class="form-control" id="client_no" name="client_no" value="{{$customer->getMeta('customer_no')}}" disabled>
                                     </div>
                                 </div>
                             </div>

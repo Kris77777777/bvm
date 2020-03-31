@@ -92,7 +92,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-warning">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.editUser')</h3>
 
@@ -180,7 +180,7 @@
                             @foreach($modules as $module)
                                 <li>
                                     <span class="text-success">{{$module->name}}:</span>
-                                    <span class="text-warning">{{ implode(', ', $module->actions->pluck('name')->toArray()) }}</span>
+                                    <span class="text-success">{{ implode(', ', $module->actions->pluck('name')->toArray()) }}</span>
                                     <ul class="list-unstyled list-permission-actions">
                                         @foreach($module->actions as $action)
                                             <li>
@@ -197,7 +197,7 @@
                     </div>
 
                     <div class="col-md-12">
-                        {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-warning']) !!}
+                        {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
                     </div>
                     {!! Form::close() !!}
 

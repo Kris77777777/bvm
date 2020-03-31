@@ -36,6 +36,7 @@ new Vue({
         save() {
              this.data.longitude= $('#longitude').val();
             this.data.latitude= $('#latitude').val();
+            this.data.client_no=$('#client_no').val();
             axios.post(url+`/customers/location/add`,{
                 'location_code':this.data.location_code,
                 'client_no':this.data.client_no,
@@ -76,17 +77,16 @@ new Vue({
                 }
             })
         },
+
         getLocationCode(){
-            if(this.data.client_no && this.data.province_id && this.data.station_id && this.delivery_location_no){
+            this.data.client_no=$('#client_no').val();
+            if(this.data.client_no && this.data.province_id && this.data.station_id && this.data.delivery_location_no){
                 this.data.location_code=this.data.client_no+'-'+this.data.province_id+'.'+this.data.station_id+'.'+this.data.delivery_location_no
             }
         }
     },
 
     watch: {
-        'data.client_no' () {
-            this.getLocationCode()
-        },
         'data.province_id' (){
             this.getLocationCode()
         },

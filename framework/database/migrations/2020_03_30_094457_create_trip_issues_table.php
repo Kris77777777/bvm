@@ -15,6 +15,8 @@ class CreateTripIssuesTable extends Migration
     {
         Schema::create('trip_issues', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('name');
+            $table->string('noted');
             $table->timestamps();
         });
     }
