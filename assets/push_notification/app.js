@@ -1,3 +1,5 @@
+import VeeValidate from "vee-validate";
+Vue.use(VeeValidate);
 document.addEventListener("DOMContentLoaded", () => {
     const applicationServerKey = "BKt+swntut+5W32Psaggm4PVQanqOxsD5PRRt93p+/0c+7AzbWl87hFF184AXo/KlZMazD5eNb1oQVNbK1ti46Y=";
         
