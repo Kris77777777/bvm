@@ -122,7 +122,6 @@
                                     @endforeach
                                     @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
                                     @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
-                                    {{--{{ dd($list->bookings) }}--}}
                                     @foreach($list->bookings as $booking)
                                         <div class="row">
                                             <div class="col-md-1" style="border:1px solid black">
