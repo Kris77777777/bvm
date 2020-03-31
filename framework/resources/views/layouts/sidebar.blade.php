@@ -439,7 +439,7 @@
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
                                     <a href="{{ url('booking')}}"
-                                       class="nav-link @if(Request::is('booking*')) active @endif">
+                                       class="nav-link @if(Request::is('booking') || Request::is('booking/*')) active @endif">
                                         <i class="fa fa-address-book nav-icon "></i>
                                         <p>
                                             @lang('menu.bookings')</p>
@@ -454,14 +454,14 @@
                                 {{--                                            @lang('menu.manage_bookings')</p>--}}
                                 {{--                                    </a>--}}
                                 {{--                                </li>--}}
-                                <li class="nav-item">
-                                    <a href="{{ route('bookings.calendar')}}"
-                                       class="nav-link @if(Request::is('bookings_calendar')) active @endif">
-                                        <i class="fa fa-calendar nav-icon"></i>
-                                        <p>
-                                            @lang('menu.calendar')</p>
-                                    </a>
-                                </li>
+                                {{--<li class="nav-item">--}}
+                                    {{--<a href="{{ route('bookings.calendar')}}"--}}
+                                       {{--class="nav-link @if(Request::is('bookings_calendar')) active @endif">--}}
+                                        {{--<i class="fa fa-calendar nav-icon"></i>--}}
+                                        {{--<p>--}}
+                                            {{--@lang('menu.calendar')</p>--}}
+                                    {{--</a>--}}
+                                {{--</li>--}}
                             </ul>
                         </li>
                     @endif
