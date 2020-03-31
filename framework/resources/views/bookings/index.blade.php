@@ -8,14 +8,14 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header with-border">
                     <div class="row">
                         <div class="col-md-12">
                             <div style="float: left"><h3 class="card-title">@lang('fleet.manage_bookings')</h3></div>
                             <div class="pull-right" style="float: right">
                                 <a href="{{route("bookings.create")}}">
-                                <button class="btn btn-success">
+                                <button class="btn btn-warning">
                                     <i class="fa fa-plus"></i>
                                     @lang('fleet.new_booking')
                                 </button>
