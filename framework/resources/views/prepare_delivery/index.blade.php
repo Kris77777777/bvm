@@ -41,22 +41,22 @@
                                 <td>{{ formatDateTime($list->expected_date) }}</td>
                                 <td>{{ $list->bookings->count() }}</td>
                                 <td style="text-transform: capitalize;
-                                    @switch ($list->status)
-                                        @case('preparation')
-                                            @break
-                                        @case('confirmed')
-                                            color:#3674B3;
-                                            @break
-                                        @case('start_delivery')
-                                            color:#3674B3;
-                                            @break
-                                        @case('canceled')
-                                            color:#FA8072;
-                                            @break
-                                        @case('completed')
-                                            color:#00ad4e;
-                                    @endswitch
-                                ">{{ str_replace('_', ' ', $list->status) }}</td>
+                                @switch ($list->status)
+                                @case('preparation')
+                                @break
+                                @case('confirmed')
+                                        color:#3674B3;
+                                @break
+                                @case('start_delivery')
+                                        color:#3674B3;
+                                @break
+                                @case('canceled')
+                                        color:#FA8072;
+                                @break
+                                @case('completed')
+                                        color:#00ad4e;
+                                @endswitch
+                                        ">{{ str_replace('_', ' ', $list->status) }}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"
@@ -71,12 +71,16 @@
                                                 @lang('fleet.edit')
                                             </a>
                                             @if($list->status == 'preparation')
-                                                <a class="dropdown-item" data-toggle="modal" data-target="#myModal-{{$list->id}}">
-                                                    <span class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></span>
+                                                <a class="dropdown-item" data-toggle="modal"
+                                                   data-target="#myModal-{{$list->id}}">
+                                                    <span class="fa fa-check-square-o" aria-hidden="true"
+                                                          style="color: DodgerBlue;font-size:18px"></span>
                                                     @lang('fleet.confirm')
                                                 </a>
-                                                <a class="dropdown-item" data-id="{{$list->id}}" data-toggle="modal" data-target="#deleteModal">
-                                                    <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
+                                                <a class="dropdown-item" data-id="{{$list->id}}" data-toggle="modal"
+                                                   data-target="#deleteModal">
+                                                    <span class="fa fa-ban" aria-hidden="true"
+                                                          style="color: #dd4b39"></span>
                                                     @lang('fleet.cancel')
                                                 </a>
                                             @endif
@@ -90,13 +94,15 @@
                                         <div class="col-md-1" style="border:1px solid black;border-bottom: none">
                                             <b>No</b></div>
                                         <div class="col-md-1"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Booking ID</b>
+                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Booking
+                                                ID</b>
                                         </div>
                                         <div class="col-md-1"
                                              style="border:1px solid black;border-left: none;border-bottom: none"><b>Product</b>
                                         </div>
                                         <div class="col-md-3"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Compartment - Amount</b>
+                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Compartment
+                                                - Amount</b>
                                         </div>
                                         <div class="col-md-2"
                                              style="border:1px solid black;border-left: none;border-bottom: none"><b>Customer</b>
@@ -116,6 +122,7 @@
                                     @endforeach
                                     @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
                                     @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
+                                    {{--{{ dd($list->bookings) }}--}}
                                     @foreach($list->bookings as $booking)
                                         <div class="row">
                                             <div class="col-md-1" style="border:1px solid black">
@@ -128,7 +135,9 @@
                                                 {{ optional(optional($products[$booking->pivot->product_id])->first())->name }}
                                             </div>
                                             <div class="col-md-3" style="border:1px solid black;border-left: none">
-                                                {{ optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->name . ' - ' . optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->amount }}
+                                                @if (filled($compartments))
+                                                    {{ optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->name . ' - ' . optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->amount }}
+                                                @endif
                                             </div>
                                             <div class="col-md-2" style="border:1px solid black;border-left: none">
                                                 {{ $booking->customer->name ?? null }}
@@ -150,14 +159,18 @@
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4 class="modal-title">Confirm Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
                                             </div>
                                             <div class="modal-body">
                                                 <p>Do you want to confirm Delivery?</p>
                                             </div>
                                             <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button" onclick="confirm_delivery({{$list->id}})">Yes</button>
-                                                <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                <button class="btn btn-danger" type="button"
+                                                        onclick="confirm_delivery({{$list->id}})">Yes
+                                                </button>
+                                                <button type="button" class="btn btn-default"
+                                                        data-dismiss="modal">@lang('fleet.close')</button>
                                             </div>
                                         </div>
                                     </div>
@@ -212,7 +225,7 @@
                 data: {id: id},
                 dataType: 'json',
             }).done(function (data) {
-                if(data.success) {
+                if (data.success) {
                     alert('Confirm delivery successfully.');
                     location.reload();
                 } else {
