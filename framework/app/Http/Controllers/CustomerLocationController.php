@@ -15,9 +15,9 @@ class CustomerLocationController extends Controller
 {
     public function create($id)
     {
-//        $customers =Customer::find($id);
+        $customer =Customer::find($id);
 //        $directions=Direction::all('id','name');
-          return view('customerLocation.customerLocation');
+          return view('customerLocation.customerLocation',compact('customer'));
 //        return view('customerLocation.customerLocation',compact('customers','directions'));
     }
 
@@ -69,10 +69,9 @@ class CustomerLocationController extends Controller
 
     public function edit($id)
     {
-        $directions = Direction::all();
+//        $directions = Direction::all();
 
         $customer_location = CustomerLocation::with('customer', 'direction')->find($id);
-
         return view('customerLocation/editLocation',compact('customer_location','directions'));
     }
 

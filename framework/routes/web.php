@@ -192,6 +192,15 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::delete('/{id}', 'ProvinceController@destroy');
     });
 
+    Route::prefix('trip_issue')->group(function () {
+        Route::get('/', 'TripIssueController@index');
+        Route::get('/create', 'TripIssueController@create');
+        Route::post('/store', 'TripIssueController@store');
+        Route::get('/{id}/edit', 'TripIssueController@edit');
+        Route::post('/update', 'TripIssueController@update');
+        Route::delete('/{id}', 'TripIssueController@destroy');
+    });
+
     Route::prefix('station')->group(function () {
         Route::get('/', 'StationController@index');
         Route::get('/create', 'StationController@create');

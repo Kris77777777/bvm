@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item active">@lang('menu.products')</li>
+    <li class="breadcrumb-item active">Provinces</li>
 @endsection
 @section('content')
     <div class="row">
@@ -25,13 +25,12 @@
                         </tr>
                         </thead>
                         <tbody>
-{{--                        @foreach($data as $index => $row)--}}
+                        @foreach($provinces as $index => $province)
                             <tr>
-{{--                                <td>{{$index+1}}</td>--}}
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{$index+1}}</td>
+                                <td>{{$province->code}}</td>
+                                <td>{{$province->name}}</td>
+                                <td>{{$province->noted}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
@@ -40,10 +39,10 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             <a class="dropdown-item"
-                                               href="{{ url("/product/"."/edit")}}"><span aria-hidden="true"
+                                               href="{{ url("/province/".$province->id."/edit")}}"><span aria-hidden="true"
                                                                                                    class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
-                                            <a class="dropdown-item" data-id="" data-toggle="modal"
+                                            <a class="dropdown-item" data-id="{{$province->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
@@ -51,14 +50,14 @@
                                         </div>
                                     </div>
 
-                                    {!! Form::open(['url' => 'product/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_']) !!}
+                                    {!! Form::open(['url' => 'province/'.$province->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$province->id]) !!}
 
-                                    {!! Form::hidden("id") !!}
+                                    {!! Form::hidden("id",$province->id) !!}
 
                                     {!! Form::close() !!}
                                 </td>
                             </tr>
-{{--                        @endforeach--}}
+                        @endforeach
                         </tbody>
                     </table>
                 </div>

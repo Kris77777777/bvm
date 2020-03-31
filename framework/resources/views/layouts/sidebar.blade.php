@@ -1,4 +1,4 @@
-<aside class="main-sidebar sidebar-dark-warning elevation-4">
+<aside class="main-sidebar sidebar-dark-success elevation-4">
     <!-- Brand Logo -->
     <a href="{{ url('/')}}" class="brand-link">
         <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" alt="Fleet Logo" class="brand-image"
@@ -889,9 +889,25 @@
                 @endif
                 <li class="nav-item has-treeview {{$class}}">
                     <a href="{{url('station')}}" class="nav-link {{$active}}">
-                        <i class="nav-icon fa fa-cubes"></i>
+                        <i class="nav-icon fa fa-fire" aria-hidden="true"></i>
                         <p>
-                            Station
+                            Station Management
+                        </p>
+                    </a>
+                </li>
+                @if(Request::is('trip_issue*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('trip_issue')}}" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
+                        <p>
+                            Trip Issue
                         </p>
                     </a>
                 </li>

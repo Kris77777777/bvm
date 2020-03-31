@@ -37,7 +37,7 @@
                         </div>
                     </div>
                     <div class="col-md-12">
-                        {!! Form::submit(__('Update Direction'), ['class' => 'btn btn-success']) !!}
+                        {!! Form::submit(__('Update'), ['class' => 'btn btn-success']) !!}
                     </div>
                     {!! Form::close() !!}
                 </div>

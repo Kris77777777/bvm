@@ -78,7 +78,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-warning">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.edit_vehicle')</h3>
                 </div>
@@ -310,7 +310,7 @@
                             <div style=" margin-bottom: 20px;">
                                 <div class="form-group" style="margin-top: 15px;">
                                     <div class="col-xs-6 col-xs-offset-3">
-                                        {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-warning']) !!}
+                                        {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
                                     </div>
                                 </div>
                             </div>
@@ -359,7 +359,7 @@
                             <div style=" margin-bottom: 20px;">
                                 <div class="form-group" style="margin-top: 15px;">
 
-                                    {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-warning']) !!}
+                                    {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
 
                                 </div>
                             </div>
@@ -507,7 +507,7 @@
                                 <div class="col-md-6" style=" margin-bottom: 20px;">
                                     <div class="form-group" style="margin-top: 15px;">
                                         <div class="col-xs-6 col-xs-offset-3">
-                                            {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-warning']) !!}
+                                            {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
                                         </div>
                                     </div>
                                 </div>

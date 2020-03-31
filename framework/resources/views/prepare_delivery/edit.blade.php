@@ -16,7 +16,7 @@
     <div id="EditPrepareDelivery" v-cloak>
         <div class="row">
             <div class="col-md-12">
-                <div class="card card-warning">
+                <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">
                             Edit Prepare Delivery
@@ -121,7 +121,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
-                                            <thead class="table-warning">
+                                            <thead class="table-success">
                                             <tr>
                                                 <th>No</th>
                                                 <th>OrderID</th>
@@ -166,7 +166,7 @@
                                     <h3>- Selected Truck - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
-                                            <thead class="table-warning">
+                                            <thead class="table-success">
                                             <tr>
                                                 <th>No</th>
                                                 <th>Compartment</th>
@@ -190,7 +190,7 @@
                                     <h3>- Selected Orders</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
-                                            <thead class="table-warning">
+                                            <thead class="table-success">
                                             <tr>
                                                 <th>No</th>
                                                 <th>OrderID</th>

@@ -12,7 +12,7 @@
     <div id="editBooking" v-cloak>
         <div class="row">
             <div class="col-md-12">
-                <div class="card card-warning">
+                <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">Edit Booking</h3>
                     </div>
@@ -72,8 +72,8 @@
                         <div class="row mb-2">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
-                                    <thead>
-                                        <tr style="background-color: #f0ad4e ">
+                                    <thead class="table-success">
+                                        <tr>
                                             <th>No</th>
                                             <th>Product</th>
                                             <th>Amount</th>
@@ -96,8 +96,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
-                                    <thead class="table">
-                                    <tr style="background-color:#f0ad4e ">
+                                    <thead class="table-success">
+                                    <tr>
                                         <th>No</th>
                                         <th>Direction - Location</th>
                                         <th>Product</th>
@@ -156,7 +156,7 @@
                                             </td>
                                             <td>
                                                 <input type="button" @click="addProductCompartment"
-                                                       form="add-product-compartment" style="width: 85px" class="btn btn-warning" value="Add New">
+                                                       form="add-product-compartment" style="width: 85px" class="btn btn-success" value="Add New">
                                             </td>
                                         </tr>
                                     @endif
@@ -168,7 +168,7 @@
                             <br>
                             <div class="blank"></div>
                             <div class="col-md-12">
-                                <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
+                                <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Update</button>
                                 <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
                                 <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
                             </div>

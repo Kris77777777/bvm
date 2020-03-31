@@ -22,7 +22,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/booking/edit.js','dist/js/booking')
     .js('resources/assets/js/booking/quickbooking.js','dist/js/booking')
     .js('resources/assets/js/customer_location/create.js','dist/js/customer_location')
-
+    .js('resources/assets/js/customer_location/edit.js','dist/js/customer_location')
     //Prepare Delivery
     .js('resources/assets/js/prepare_delivery/create','dist/js/prepare_delivery')
     .js('resources/assets/js/prepare_delivery/edit','dist/js/prepare_delivery')
