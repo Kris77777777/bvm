@@ -5,10 +5,10 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manageUsers')
-                        <a href="{{ route('users.create')}}" class="btn btn-success">@lang('fleet.addUser')</a>
+                        <a href="{{ route('users.create')}}" class="btn btn-warning">@lang('fleet.addUser')</a>
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
