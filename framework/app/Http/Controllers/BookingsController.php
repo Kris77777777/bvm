@@ -28,7 +28,6 @@ class BookingsController extends Controller {
 			$data['data'] = Bookings::orderBy('id', 'desc')->get();
 		}
         	$data['types'] = IncCats::get();
-//        dd($data);
 		return view("bookings.index", $data);
 	}
 
@@ -233,7 +232,7 @@ class BookingsController extends Controller {
 
 	}
 	public function calendar_view() {
-		$booking = Bookings::where('user_id', Auth::user()->id)->exists();
+		$booking = Bookings::where('customer_id', Auth::user()->id)->exists();
 		return view("bookings.calendar", compact('booking'));
 	}
 
