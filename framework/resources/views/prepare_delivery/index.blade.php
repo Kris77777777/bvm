@@ -47,10 +47,13 @@
                                 @case('confirmed')
                                         color:#3674B3;
                                 @break
+                                @case('approved')
+                                        color:#3674B3;
+                                @break
                                 @case('start_delivery')
                                         color:#3674B3;
                                 @break
-                                @case('canceled')
+                                @case('cancelled')
                                         color:#FA8072;
                                 @break
                                 @case('completed')
@@ -73,14 +76,26 @@
                                             @if($list->status == 'preparation')
                                                 <a class="dropdown-item" data-toggle="modal"
                                                    data-target="#myModal-{{$list->id}}">
-                                                    <span class="fa fa-check-square-o" aria-hidden="true"
-                                                          style="color: DodgerBlue;font-size:18px"></span>
+                                                    <span class="fa fa-check-square-o text-primary" aria-hidden="true"
+                                                          style="font-size:18px"></span>
                                                     @lang('fleet.confirm')
                                                 </a>
                                                 <a class="dropdown-item" data-id="{{$list->id}}" data-toggle="modal"
-                                                   data-target="#deleteModal">
-                                                    <span class="fa fa-ban" aria-hidden="true"
-                                                          style="color: #dd4b39"></span>
+                                                   data-target="#cancel-{{$list->id}}">
+                                                    <span class="fa fa-ban text-danger" aria-hidden="true"></span>
+                                                    @lang('fleet.cancel')
+                                                </a>
+                                            @endif
+                                            @if($list->status == 'confirmed')
+                                                <a class="dropdown-item" data-toggle="modal"
+                                                   data-target="#comfirm-{{$list->id}}">
+                                                    <span class="fa fa-check-square-o text-primary" aria-hidden="true"
+                                                          style="font-size:18px"></span>
+                                                    @lang('fleet.approve')
+                                                </a>
+                                                <a class="dropdown-item" data-id="{{$list->id}}" data-toggle="modal"
+                                                   data-target="#cancel-{{$list->id}}">
+                                                    <span class="fa fa-ban text-danger" aria-hidden="true"></span>
                                                     @lang('fleet.cancel')
                                                 </a>
                                             @endif
@@ -142,7 +157,6 @@
                                     </table>
                                 </td>
                             </tr>
-
                             @if($list->status == 'preparation')
                                 <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                     <div class="modal-dialog">
@@ -166,6 +180,11 @@
                                     </div>
                                 </div>
                             @endif
+
+                            @if($list->status == 'confirmed')
+                                @include('prepare_delivery.approve')
+                            @endif
+                            @include('prepare_delivery.cancel')
                         @endforeach
                         </tbody>
                     </table>

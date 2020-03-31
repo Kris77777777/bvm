@@ -603,4 +603,12 @@ return [
 
     'new_issue' => 'New Issue',
     'issue' => 'Issue',
+    'approve' => 'Approve',
+    'approval' => 'Approval',
+    'reject' => 'Reject',
+    'approve_attribute' => 'Approve :attribute',
+    'cancel_attribute' => 'Cancel :attribute',
+    'confirm_check' => 'Are you sure you want to confirm this :attribute?',
+    'cancel_check' => 'Are you sure you want to cancel this :attribute?',
+
 ];
