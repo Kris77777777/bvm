@@ -5,10 +5,10 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-              <div class="card card-info">
+              <div class="card card-success">
                  <div class="card-header">
               <h3 class="card-title">@lang('menu.manageParts')
-                <a href="{{ route('parts.create')}}" class="btn btn-success">@lang('fleet.addParts')</a>
+                <a href="{{ route('parts.create')}}" class="btn btn-warning">@lang('fleet.addParts')</a>
               </h3>
                 </div>
 
