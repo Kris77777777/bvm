@@ -7,6 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="{{ url('files/'. Hyvikk::get('icon_img') ) }}" type="image/png">
     <!-- Font Awesome -->
+    <link href="{{asset('assets/plugins/fontawesome-free-5.12.1/css/fontawesome.min.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{asset('assets/plugins/fontawesome-free-5.12.1/css/brands.min.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{asset('assets/plugins/fontawesome-free-5.12.1/css/solid.min.css')}}" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="{{ asset('assets/plugins/font-awesome/css/font-awesome.min.css') }}">
     <!-- Ionicons -->
     <link rel="stylesheet" href="{{asset('assets/css/ionicons.min.css')}}">
