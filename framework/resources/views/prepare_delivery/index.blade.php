@@ -7,7 +7,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Prepare Delivery
                         <a href="{{url("prepare_delivery/create")}}" class="btn btn-success">Add New</a>
@@ -90,65 +90,56 @@
                             </tr>
                             <tr class="datarow">
                                 <td colspan="9">
-                                    <div class="row" style="background-color: lightgray">
-                                        <div class="col-md-1" style="border:1px solid black;border-bottom: none">
-                                            <b>No</b></div>
-                                        <div class="col-md-1"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Booking
-                                                ID</b>
-                                        </div>
-                                        <div class="col-md-1"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Product</b>
-                                        </div>
-                                        <div class="col-md-3"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Compartment
-                                                - Amount</b>
-                                        </div>
-                                        <div class="col-md-2"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Customer</b>
-                                        </div>
-                                        <div class="col-md-2"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Booking
-                                                Date</b></div>
-                                        <div class="col-md-2"
-                                             style="border:1px solid black;border-left: none;border-bottom: none"><b>Expected
-                                                Delivery Date</b></div>
-                                    </div>
-                                    @php($product_ids = [])
-                                    @php($compartment_ids = [])
-                                    @foreach($list->bookings as $booking)
-                                        @php($product_ids[] = $booking->pivot->product_id)
-                                        @php($compartment_ids[] = $booking->pivot->prepare_delivery_compartment_id)
-                                    @endforeach
-                                    @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
-                                    @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
-                                    @foreach($list->bookings as $booking)
-                                        <div class="row">
-                                            <div class="col-md-1" style="border:1px solid black">
-                                                {{ $loop->iteration }}
-                                            </div>
-                                            <div class="col-md-1" style="border:1px solid black;border-left: none">
-                                                {{ $booking->id }}
-                                            </div>
-                                            <div class="col-md-1" style="border:1px solid black;border-left: none">
-                                                {{ optional(optional($products[$booking->pivot->product_id])->first())->name }}
-                                            </div>
-                                            <div class="col-md-3" style="border:1px solid black;border-left: none">
-                                                @if (filled($compartments))
-                                                    {{ optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->name . ' - ' . optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->amount }}
-                                                @endif
-                                            </div>
-                                            <div class="col-md-2" style="border:1px solid black;border-left: none">
-                                                {{ $booking->customer->name ?? null }}
-                                            </div>
-                                            <div class="col-md-2" style="border:1px solid black;border-left: none">
-                                                {{ $booking->created_at }}
-                                            </div>
-                                            <div class="col-md-2" style="border:1px solid black;border-left: none">
-                                                {{ $booking->expected_at }}
-                                            </div>
-                                        </div>
-                                    @endforeach
+                                    <table class="table table-striped">
+                                        <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Booking ID</th>
+                                            <th>Product</th>
+                                            <th>Compartment - Amount</th>
+                                            <th>Customer</th>
+                                            <th>Booking</th>
+                                            <th>Expected Delivery Date</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @php($product_ids = [])
+                                        @php($compartment_ids = [])
+                                        @foreach($list->bookings as $booking)
+                                            @php($product_ids[] = $booking->pivot->product_id)
+                                            @php($compartment_ids[] = $booking->pivot->prepare_delivery_compartment_id)
+                                        @endforeach
+                                        @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
+                                        @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
+                                        @foreach($list->bookings as $booking)
+                                            <tr>
+                                                <td>
+                                                    {{ $loop->iteration }}
+                                                </td>
+                                                <td>
+                                                    {{ $booking->id }}
+                                                </td>
+                                                <td>
+                                                    {{ optional(optional($products[$booking->pivot->product_id])->first())->name }}
+                                                </td>
+                                                <td>
+                                                    @if (filled($compartments))
+                                                        {{ optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->name . ' - ' . optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->amount }}
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    {{ $booking->customer->name ?? null }}
+                                                </td>
+                                                <td>
+                                                    {{ $booking->created_at }}
+                                                </td>
+                                                <td>
+                                                    {{ $booking->expected_at }}
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
                                 </td>
                             </tr>
 
@@ -247,9 +238,9 @@
 
         $(document).ready(function () {
             $(".datarow").hide();
-            $(".btn_detail").html("<i class='fa fa-angle-down'></i>");
-            $(".breakrow").click(function () {
-                $(this).nextUntil('.breakrow').slideToggle(200);
+            $(".btn_detail").html("<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>");
+            $(".btn_detail").click(function () {
+                $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
             });
         });
     </script>
