@@ -13,6 +13,7 @@ return [
 	'drivers' => 'Drivers',
 	'users' => 'Users Management',
 	'vehicles' => 'Vehicles',
+	'vehicles_management' => 'Vehicles Management',
 	'manageVehicles' => 'Manage Vehicles',
 	'acquisitionCategories' => 'Acquisition Categories',
 	'manageParts' => 'Manage Parts',

@@ -296,6 +296,7 @@ return [
 	'website' => 'Website',
 	'add_vendor' => 'Add Vendor',
 	'vendors' => 'Vendors',
+	'vendors_management' => 'Vendors Management',
 	'picture' => 'Picture',
 
 	'driver_licence' => 'Your Driving licence expire on ',
@@ -349,6 +350,7 @@ return [
 	'vendor' => 'Vendor',
 	'nd' => 'N/D',
 	'fuel' => 'Fuel',
+	'fuel_management' => 'Fuel Management',
 	'add_fuel' => 'Add Fuel',
 	'complete_fill_up' => 'Complete fill up',
 	'cost_per_unit' => 'Cost/Unit',
@@ -374,6 +376,7 @@ return [
 	'manage_drivers' => 'Manage Drivers',
     'drivers'=>'Drivers',
 	'parts' => 'Parts',
+	'parts_management' => 'Parts Management',
 	'vehicles' => 'Vehicles',
 	'dropoff_time' => 'Dropoff Time (Estimated)',
 	'income' => 'Income',
@@ -603,4 +606,19 @@ return [
 
     'new_issue' => 'New Issue',
     'issue' => 'Issue',
+    'approve' => 'Approve',
+    'approval' => 'Approval',
+    'reject' => 'Reject',
+    'approve_attribute' => 'Approve :attribute',
+    'cancel_attribute' => 'Cancel :attribute',
+    'confirm_check' => 'Are you sure you want to confirm this :attribute?',
+    'cancel_check' => 'Are you sure you want to cancel this :attribute?',
+    'location_management' => 'Location Management',
+    'maintenance_management' => 'Maintenance Management',
+    'maintenance' => 'Maintenance',
+    'add_maintenance' => 'Add Maintenance',
+    'edit_maintenance' => 'Edit Maintenance',
+    'manage_maintenance' => 'Manage Maintenance',
+    'maintenance_logs' => 'Maintenance History',
+
 ];
