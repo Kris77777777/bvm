@@ -6,10 +6,10 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('Customer Location Direction')
-                        <a href="{{ url('direction/create')}}" class="btn btn-success">Add Direction</a>
+                        <a href="{{ url('direction/create')}}" class="btn btn-warning">Add Direction</a>
                     </h3>
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
                     {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}

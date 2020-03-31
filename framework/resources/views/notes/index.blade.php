@@ -6,12 +6,12 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                   <h3 class="card-title">
                   @lang('fleet.notes')
                   &nbsp;
-                <a href="{{ route('notes.create')}}" class="btn btn-success">@lang('fleet.create_note')</a></h3>
+                <a href="{{ route('notes.create')}}" class="btn btn-warning">@lang('fleet.create_note')</a></h3>
                 </div>
 
                 <div class="card-body table-responsive">

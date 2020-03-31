@@ -5,7 +5,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-info">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Notifications {!! request('type') ? '<label style="text-transform: capitalize; font-size: 14px">(' . str_replace("_", " ", request('type')) . ')</label>' : '' !!}</h3>
                 </div>
