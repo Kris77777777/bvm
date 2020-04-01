@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
+    <li class="breadcrumb-item active">Add Customer Location</li>
 @endsection
 @section('content')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/js/select2.min.js"
@@ -17,15 +17,6 @@
                         <h3 class="card-title">Add Customer Location</h3>
                     </div>
                     <div class="card-body">
-                        @if (count($errors) > 0)
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
                         <form action="#" method="post" @submit.prevent="submit">
                             @csrf
                             <div class="row">
@@ -39,6 +30,7 @@
                                     <div class="form-group">
                                         <label>Client No</label>
                                         <input type="text" class="form-control" id="client_no" name="client_no" value="{{$customer->getMeta('customer_no')}}" disabled>
+                                        <input type="hidden" value="{{$customer->id}}" id="customer_id">
                                     </div>
                                 </div>
                             </div>
@@ -66,8 +58,10 @@
                                                 data-drop-right="true"
                                                 data-label="left"
                                                 data-width="100%" id="station_id" name="station_id">
-                                            <option value="" disabled>Choose Station Code</option>
-                                            <option value="1">test</option>
+                                            <option disabled>choose station code</option>
+                                            @foreach($stations as $station)
+                                                <option value="{{$station->id}}">{{$station->code}}</option>
+                                            @endforeach
                                         </select>
                                         <span class="help-block" style="color:red">@{{ errors.first('station_id') }}</span>
                                     </div>
@@ -79,8 +73,10 @@
                                                 data-drop-right="true"
                                                 data-label="left"
                                                 data-width="100%" id="province_id" name="province_id">
-                                            <option value="" disabled>Choose Province Code</option>
-                                            <option :value="1">test</option>
+                                            <option disabled>choose province code</option>
+                                            @foreach($provinces as $province)
+                                            <option value="{{$province->id}}">{{$province->code}}</option>
+                                             @endforeach
                                         </select>
                                         <span class="help-block" style="color:red">@{{ errors.first('province_id') }}</span>
                                     </div>
@@ -162,7 +158,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Address</label>
-                                        <input type="text" class="form-control" v-model="data.address" name="address" data-vv-as="Address" v-validate="'required'" placeholder="Enter Address">
+                                        <input type="text" class="form-control" v-model="data.address" name="address" data-vv-as="Address" v-validate="'required'" disabled>
                                         <span class="help-block" style="color:red">@{{ errors.first('address') }}</span>
                                     </div>
                                 </div>
@@ -295,10 +291,6 @@
 
             lng.on('input', function (e) {
                 setLatLng();
-            });
-
-            $('#customer_id').select2({
-                tags: true
             });
         });
     </script>

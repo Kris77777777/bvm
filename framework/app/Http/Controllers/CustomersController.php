@@ -104,8 +104,7 @@ class CustomersController extends Controller {
     {
 		$data = Customer::findOrFail($id);
 
-        $customerLocations=CustomerLocation::with('direction')->where('customer_id',$id)->get();
-
+        $customerLocations=CustomerLocation::with('province','station')->where('customer_id',$id)->get();
         return view("customers.edit", compact('data','customerLocations'));
 	}
 

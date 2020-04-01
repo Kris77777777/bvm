@@ -146,8 +146,11 @@
                                 <thead>
                                     <tr>
                                         <th>No</th>
-                                        <th>Location</th>
-                                        <th>Direction</th>
+                                        <th>Location Code</th>
+                                        <th>Client No</th>
+                                        <th>Client No Shortcut</th>
+                                        <th>Sub Client</th>
+                                        <th>Province</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -155,12 +158,11 @@
                                     @foreach($customerLocations as $index => $location)
                                         <tr>
                                             <td>{{$index+1}}</td>
-                                            <td>
-                                                {{$location->province}} &nbsp{{$location->village}}
-                                                &nbsp{{$location->commune}}&nbsp{{$location->district}}
-                                                &nbsp{{$location->province}}
-                                            </td>
-                                            <td>{{ $location->direction->name ?? null }}</td>
+                                            <td>{{$location->location_code}} </td>
+                                            <td>{{$location->client_no}}</td>
+                                            <td>{{$location->client_no_shortcut}}</td>
+                                            <td>{{$location->sub_client ?? null }}</td>
+                                            <td>{{$location->province->name}}</td>
                                             <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                     <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                                 <i>|</i>&nbsp;
