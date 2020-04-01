@@ -1,26 +1,27 @@
 new Vue({
-    el:'#createCustomerLocation',
+    el:'#editCustomerLocation',
     data:{
         data:{
-            location_code: '',
-            client_no: '',
-            number_of_location:null,
-            client_no_shortcut:null,
-            station_id:null,
-            province_id:null,
-            delivery_location_no:null,
-            sub_client:null,
-            street_no:null,
-            village:null,
-            district:null,
-            commune:null,
-            km:null,
-            contact_no:null,
-            nature_of_truck_delivery:null,
-            address:null,
-            logo:null,
-            longitude:'',
-            latitude:'',
+            location_code: customer_location.location_code,
+            client_no: customer_location.client_no,
+            number_of_location:customer_location.number_of_location,
+            client_no_shortcut:customer_location.client_no_shortcut,
+            station_id:customer_location.station_id,
+            province_id:customer_location.province_id,
+            delivery_location_no:customer_location.delivery_location_no,
+            sub_client:customer_location.sub_client,
+            street_no:customer_location.street_no,
+            village:customer_location.village,
+            district:customer_location.district,
+            commune:customer_location.commune,
+            km:customer_location.km,
+            contact_no:customer_location.contact_no,
+            nature_of_truck_delivery:customer_location.nature_of_truck_delivery,
+            address:customer_location.address,
+            logo:customer_location.logo,
+            longitude:customer_location.longitude,
+            latitude:customer_location.latitude,
+            customer_id:'',
         },
     },
 
@@ -36,8 +37,11 @@ new Vue({
         save() {
             this.data.longitude= $('#longitude').val();
             this.data.latitude= $('#latitude').val();
-            axios.post(url+`/customers/location/add`,{
+            this.data.client_no=$('#client_no').val();
+            this.data.customer_id=$('#customer_id').val();
+            axios.post(`${url}/customers/location/${customer_location.id}/update`,{
                 'location_code':this.data.location_code,
+                'customer_id':this.data.customer_id,
                 'client_no':this.data.client_no,
                 'number_of_location':this.data.number_of_location,
                 'client_no_shortcut':this.data.client_no_shortcut,
@@ -76,11 +80,40 @@ new Vue({
                 }
             })
         },
+        getAddress(){
+            if(this.data.location_code && this.data.sub_client && this.data.village && this.data.commune && this.data.province_id) {
+                this.data.address = this.data.location_code+':,'+ this.data.sub_client +',,'+this.data.village+','+ this.data.commune +','+ this.data.province_id
+            }
+        },
+        getLocationCode(){
+            this.data.client_no=$('#client_no').val();
+            if(this.data.client_no && this.data.province_id && this.data.station_id && this.data.delivery_location_no){
+                this.data.location_code=this.data.client_no+'-'+this.data.province_id+'.'+this.data.station_id+'.'+this.data.delivery_location_no
+            }
+        }
     },
 
     watch: {
-        'data.client_no' () {
-            this.data.location_code =(this.data.client_no)? this.data.client_no: null
+        'data.sub_client' (){
+            this.getAddress();
+        },
+        'data.village' (){
+            this.getAddress();
+        },
+        'data.commune' (){
+            this.getAddress();
+        },
+        'data.province_id' (){
+            this.getAddress();
+        },
+        'data.province_id' (){
+            this.getLocationCode()
+        },
+        'data.station_id' (){
+            this.getLocationCode()
+        },
+        'data.delivery_location_no' (){
+            this.getLocationCode()
         }
     },
 });

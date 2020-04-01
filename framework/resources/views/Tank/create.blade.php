@@ -35,25 +35,25 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Maximum storage capacity (L)</label>
-                                            <input type="number" class="form-control" name="maximum_storage_capacity" required >
+                                            <input type="text" class="form-control" name="maximum_storage_capacity" placeholder="enter maximum storage capacity" required >
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Non recoverable amount (air)</label>
-                                            <input type="number" class="form-control" name="non_recoverable_amount" required >
+                                            <input type="text" class="form-control" name="non_recoverable_amount" placeholder="enter non recoverable amount" required >
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">the amount of oil in the air (L)</label>
-                                            <input type="number" class="form-control" name="the_amount_of_oil_in_the_air" required >
+                                            <input type="text" class="form-control" name="the_amount_of_oil_in_the_air" placeholder="enter the amount of oil the air" required >
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">MT (MT)</label>
-                                            <input type="number" class="form-control" name="mt" required >
+                                            <input type="text" class="form-control" name="mt" required placeholder="enter mt">
                                         </div>
                                     </div>
                                     <div class="col-md-12">

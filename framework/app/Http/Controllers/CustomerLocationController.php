@@ -8,6 +8,8 @@ use App\Model\CustomerLocation;
 use App\Model\Customer;
 use App\Model\Direction;
 use App\Model\CustomerLocationDirection;
+use App\Model\Province;
+use App\Model\Station;
 use DB;
 use Illuminate\Http\Request;
 
@@ -16,9 +18,9 @@ class CustomerLocationController extends Controller
     public function create($id)
     {
         $customer =Customer::find($id);
-//        $directions=Direction::all('id','name');
-          return view('customerLocation.customerLocation',compact('customer'));
-//        return view('customerLocation.customerLocation',compact('customers','directions'));
+        $provinces=Province::all();
+        $stations=Station::all();
+          return view('customerLocation.create',compact('customer','provinces','stations'));
     }
 
     public function store()
@@ -26,6 +28,7 @@ class CustomerLocationController extends Controller
         try{
             $image=Request()->logo;
             $customerLocation=CustomerLocation::create(['location_code'=>Request()->location_code,
+                'customer_id'=>Request()->customer_id,
                 'client_no'=>Request()->client_no,
                 'number_of_location'=>Request()->number_of_location,
                 'client_no_shortcut'=>Request()->client_no_shortcut,
@@ -69,30 +72,47 @@ class CustomerLocationController extends Controller
 
     public function edit($id)
     {
-//        $directions = Direction::all();
-
-        $customer_location = CustomerLocation::with('customer', 'direction')->find($id);
-        return view('customerLocation/editLocation',compact('customer_location','directions'));
+        $provinces=Province::all();
+        $stations=Station::all();
+        $customer_location = CustomerLocation::with('customer')->find($id);
+        return view('customerLocation/edit',compact('customer_location','stations','provinces'));
     }
 
     public function update($id)
     {
         try {
-            DB::BeginTransaction();
-
             $customer_location=CustomerLocation::find($id);
 
             if(!$customer_location) {
-                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+                return $this->fail('Customer Location not found', 200);
             }
-            $customer_location->update(Request()->only('direction_id','latitude', 'longitude', 'village','commune','district','province','home_number'));
-
-            DB::commit();
-
-            return redirect()->to('customers/' . $customer_location->customer_id . '/edit' );
+            $image=Request()->logo;
+            $customer_location->update([
+                        'location_code'=>Request()->location_code,
+                        'customer_id'=>Request()->customer_id,
+                        'client_no'=>Request()->client_no,
+                        'number_of_location'=>Request()->number_of_location,
+                        'client_no_shortcut'=>Request()->client_no_shortcut,
+                        'station_id'=>Request()->station_id,
+                        'province_id'=>Request()->province_id,
+                        'delivery_location_no'=>Request()->delivery_location_no,
+                        'sub_client'=>Request()->sub_client,
+                        'street_no'=>Request()->street_no,
+                        'village'=>Request()->village,
+                        'district'=>Request()->district,
+                        'commune'=>Request()->commune,
+                        'km'=>Request()->km,
+                        'contact_no'=>Request()->contact_no,
+                        'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
+                        'address'=>Request()->address,
+                        'logo'=>MediaLib::generateImageBase64($image),
+                        'longitude'=>Request()->longitude,
+                        'latitude'=>Request()->latitude
+                ]);
+            return $this->ok();
         } catch (Exception $e) {
-            DB::rollback();
-            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+            report($e);
+            return $this->fail($e->getMessage(), 500);
         }
     }
 

@@ -7,7 +7,7 @@
 
 <div class="row">
 <div class="col-md-12">
-<div class="card card-info">
+<div class="card card-success">
 <div class="card-header">
 <h3 class="card-title">@lang('fleet.income') @lang('fleet.report')
 </h3>
@@ -49,7 +49,7 @@
 
 <div class="row">
 <div class="col-md-12">
-<div class="card card-info">
+<div class="card card-success">
 <div class="card-header">
 <h3 class="card-title">
 @lang('fleet.report')
