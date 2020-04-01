@@ -156,12 +156,6 @@
                                             {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}
                                         </div>
                                     </div>
-                                    <div class="form-group">
-                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="col-xs-6">
-                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
-                                        </div>
-                                    </div>
 
                                     <div class="form-group">
                                         {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
@@ -173,6 +167,21 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="form-group">
+                                        <label>Capacity</label>
+                                        <div class="col-xs-6">
+                                            {!! Form::text('capacity', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
+                                        <div class="col-xs-6">
+                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
+                                        </div>
+                                    </div>
+
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-md-6">
@@ -251,7 +260,6 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <hr>
                                     <div class="form-group">
                                         {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
                                         <div class="row">

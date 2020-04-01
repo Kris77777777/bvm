@@ -168,18 +168,6 @@
                                             {!! Form::text('int_mileage', $vehicle->int_mileage,['class' => 'form-control','required']) !!}
                                         </div>
                                     </div>
-                                    <div class="form-group">
-
-                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
-                                        @if($vehicle->vehicle_image != null)
-                                            <a href="{{ asset('uploads/'.$vehicle->vehicle_image) }}" target="_blank"
-                                               class="col-xs-3 control-label">View</a>
-                                        @endif
-                                        <br>
-
-                                        {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
-
-                                    </div>
 
                                     <div class="form-group">
                                         {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
@@ -191,6 +179,26 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="form-group">
+                                        <label>Capacity</label>
+                                        <div class="col-xs-6">
+                                            <input type="text" name="capacity" class="form-control" value="{{$vehicle->capacity}}" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
+                                        @if($vehicle->vehicle_image != null)
+                                            <a href="{{ asset('uploads/'.$vehicle->vehicle_image) }}" target="_blank"
+                                               class="col-xs-3 control-label">View</a>
+                                        @endif
+                                        <br>
+
+                                        {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
+
+                                    </div>
+
 
                                     <div class="form-group">
                                         <div class="row">
