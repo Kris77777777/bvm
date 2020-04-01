@@ -37,6 +37,21 @@ class VehicleReviewModel extends Model {
 		'oil_chk',
 		'suspension',
 		'tool_box',
+        'road_system',
+        'card',
+        'business_clearing',
+        'import_system',
+        'shipping_permit',
+        'water_tank',
+        'engine_oil',
+        'fuel_pump_system',
+        'engine_oil_drainage_system',
+        'engine_air_duct_system',
+        'dynamo',
+        'sewing',
+        'the_burner_had_problems',
+        'air',
+        'gearbox'
 	];
 
 	function user() {

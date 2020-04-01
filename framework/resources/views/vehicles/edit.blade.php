@@ -65,8 +65,8 @@
 
         .custom .nav-link.active {
 
-            background-color: #f4bc4b !important;
-            color: inherit;
+            background-color:#00B33C !important;
+            color: white;
         }
     </style>
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
