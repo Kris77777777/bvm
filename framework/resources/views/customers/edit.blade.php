@@ -162,7 +162,7 @@
                                             <td>{{$location->client_no}}</td>
                                             <td>{{$location->client_no_shortcut}}</td>
                                             <td>{{$location->sub_client ?? null }}</td>
-                                            <td>{{$location->province->name}}</td>
+                                            <td>{{$location->province->name ?? null}}</td>
                                             <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                     <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                                 <i>|</i>&nbsp;

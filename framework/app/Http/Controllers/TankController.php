@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Model\Tank;
 class TankController extends Controller
 {
     public function index(){
         $tanks=Tank::all();
-        return view('province.index',compact('tank'));
+        return view('tank.index',compact('tanks'));
     }
     public function create(){
         try {
@@ -18,7 +18,13 @@ class TankController extends Controller
         }
     }
     public function store(Request $request){
-        Tank::create($request->only(['code','name','noted']));
+        Tank::create($request->only(['product_by_airbag',
+            'maximum_oil_height',
+            'maximum_storage_capacity',
+            'non_recoverable_amount',
+            'the_amount_of_oil_in_the_air',
+            'mt']));
+        return redirect('/tank');
     }
     public function edit($id){
         try {
@@ -34,7 +40,12 @@ class TankController extends Controller
         try{
             $tank=Tank::find($request->id);
             if($tank) {
-                $tank->update($request->only(['code','name','noted']));
+                $tank->update($request->only(['product_by_airbag',
+                    'maximum_oil_height',
+                    'maximum_storage_capacity',
+                    'non_recoverable_amount',
+                    'the_amount_of_oil_in_the_air',
+                    'mt']));
                 return redirect('/tank');
             }
         }catch (Exception $exception){

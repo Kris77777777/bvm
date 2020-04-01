@@ -24,19 +24,20 @@
                             <th>Non-recoverable amount(air)</th>
                             <th>The amount of oil in the air(L)</th>
                             <th>MT(MT)</th>
+                            <th></th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
                         <tbody>
-{{--                        @foreach($stations as $index => $station)--}}
+                        @foreach($tanks as $index => $tank)
                             <tr>
-{{--                                <td>{{$index+1}}</td>--}}
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{$index+1}}</td>
+                                <td>{{$tank->product_by_airbag}}mm</td>
+                                <td>{{$tank->maximum_oil_height}}L</td>
+                                <td>{{$tank->maximum_storage_capacity}}L</td>
+                                <td>{{$tank->non_recoverable_amount}}L</td>
+                                <td>{{$tank->the_amount_of_oil_in_the_air}}L</td>
+                                <td>{{$tank->mt}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
@@ -45,20 +46,18 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             <a class="dropdown-item"
-                                               href="{{ url("/tank/".$station->id."/edit")}}"><span aria-hidden="true"
+                                               href="{{ url("/tank/".$tank->id."/edit")}}"><span aria-hidden="true"
                                                                                                        class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
-                                            <a class="dropdown-item" data-id="{{$station->id}}" data-toggle="modal"
+                                            <a class="dropdown-item" data-id="{{$tank->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
-
                                         </div>
                                     </div>
+                                    {!! Form::open(['url' => 'tank/'.$tank->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$tank->id]) !!}
 
-                                    {!! Form::open(['url' => 'station/'.$station->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$station->id]) !!}
-
-                                    {!! Form::hidden("id",$station->id) !!}
+                                    {!! Form::hidden("id",$tank->id) !!}
 
                                     {!! Form::close() !!}
                                 </td>

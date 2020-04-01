@@ -928,6 +928,23 @@
                     </a>
                 </li>
 
+                @if(Request::is('tank*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('tank')}}" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-cubes"></i>
+                        <p>
+                            @lang('Tank Management')
+                        </p>
+                    </a>
+                </li>
+
                 {{--@if(Request::is('province*'))--}}
                 {{--@php($class="menu-open")--}}
                 {{--@php($active="active")--}}
