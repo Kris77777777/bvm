@@ -36,7 +36,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Noted</label>
-                                            <textarea type="number" class="form-control" name="noted" rows="5" required >{{$province->noted}}</textarea>
+                                            <textarea type="number" class="form-control" name="noted" rows="5">{{$province->noted}}</textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">

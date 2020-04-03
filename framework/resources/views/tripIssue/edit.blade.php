@@ -28,7 +28,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Noted</label>
-                                            <textarea class="form-control" name="noted" rows="5" required >{{$trip_issue->noted}}</textarea>
+                                            <textarea class="form-control" name="noted" rows="5">{{$trip_issue->noted}}</textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">

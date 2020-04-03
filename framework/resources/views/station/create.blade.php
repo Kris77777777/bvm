@@ -20,7 +20,7 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Code</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="code" required class="form-control" placeholder="enter station code">
+                                                <input type="text" value="{{old('code')}}" name="code" required class="form-control" placeholder="enter station code">
                                             </div>
                                         </div>
                                     </div>
@@ -28,14 +28,17 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Name</label>
                                             <div class="col-xs-6">
-                                                <input type="text" name="name" class="form-control" placeholder="enter station name" required >
+                                                <input type="text" name="name" value="{{old('name')}}" class="form-control" placeholder="enter station name" required >
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Maximum Storage capacity (L)</label>
-                                            <input type="number" class="form-control" name="maximum_storage_capacity" required >
+                                            <input type="text" value="{{old('maximum_storage_capacity')}}" id="maximum_storage_capacity" class="form-control" name="maximum_storage_capacity" required >
+                                            @error('maximum_storage_capacity')
+                                            <p style="color: red">*{{ $message }}(This field can input only number)</p>
+                                            @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-12">

@@ -36,7 +36,10 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Maximum Storage capacity (L)</label>
-                                            <input type="number" class="form-control" value="{{$station->maximum_storage_capacity}}" name="maximum_storage_capacity" required >
+                                            <input type="text" id="maximum_storage_capacity" class="form-control" name="maximum_storage_capacity"  value="{{$station->maximum_storage_capacity}}" required >
+                                            @error('maximum_storage_capacity')
+                                            <p style="color: red">*{{ $message }}(This field can input only number)</p>
+                                            @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-12">

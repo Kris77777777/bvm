@@ -358,6 +358,7 @@ class VehiclesController extends Controller {
             'engine_oil'=>serialize($engine_oil),
             'fuel_pump_system'=>serialize($fuel_pump_system),
             'engine_oil_drainage_system'=>serialize($engine_oil_drainage_system),
+            'engine_air_duct_system'=>serialize($engine_air_duct_system),
             'dynamo'=>serialize($dynamo),
             'sewing'=>serialize($sewing),
             'the_burner_had_problems'=>serialize($the_burner_had_problems),

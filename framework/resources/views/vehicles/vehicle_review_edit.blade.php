@@ -64,7 +64,7 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <b>I.the parperwork section</b>
+                            <b>I.the paperwork section</b>
                             <hr>
                         </div>
 
@@ -267,7 +267,7 @@
                                        @if($gearbox['flag'] == 1) checked @endif> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="gearbox" class="flat-red" value="0"
                                        @if($gearbox['flag'] == 0 && $gearbox['flag'] != null) checked @endif> No &nbsp; &nbsp; &nbsp;
-                                <input type="text" name="gearbox_text" style="width: 300px; margin-top:5px;" value="{{$$gearbox['text']}}">
+                                <input type="text" name="gearbox_text" style="width: 300px; margin-top:5px;" value="{{$gearbox['text']}}">
                             </div>
                         </div>
 {{--                        <div class="col-md-6">--}}

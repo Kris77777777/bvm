@@ -52,6 +52,7 @@
             <input type="file" name="product_image" class="form-control">
         <div class="col-md-12">
             <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
+            <a href="{{url('product')}}"><button type="button" class="btn">Cancel</button></a>
         </div>
     </div>
 

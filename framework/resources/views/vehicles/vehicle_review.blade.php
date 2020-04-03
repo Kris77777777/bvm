@@ -69,9 +69,7 @@
                                 <label>1.Road System</label>
                                 <br>
                                 <input type="radio" name="road_system" class="flat-red" value="1"> Yes &nbsp; &nbsp;
-                                &nbsp;
                                 <input type="radio" name="road_system" class="flat-red" value="0"> No &nbsp; &nbsp;
-                                &nbsp;
                                 <input type="text" name="road_system_text" style="width: 300px; margin-top:5px;">
                             </div>
                         </div>
