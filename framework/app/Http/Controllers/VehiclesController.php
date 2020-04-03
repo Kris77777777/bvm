@@ -305,8 +305,22 @@ class VehiclesController extends Controller {
 		$oil_chk = array('flag' => $request->get('oil_chk'), 'text' => $request->get('oil_chk_text'));
 		$suspension = array('flag' => $request->get('suspension'), 'text' => $request->get('suspension_text'));
 		$tool_box = array('flag' => $request->get('tool_box'), 'text' => $request->get('tool_box_text'));
-
-		VehicleReviewModel::create([
+        $road_system = array('flag' => $request->get('road_system'), 'text' => $request->get('road_system_text'));
+        $card = array('flag' => $request->get('card'), 'text' => $request->get('card_text'));
+        $business_clearing = array('flag' => $request->get('business_clearing'), 'text' => $request->get('business_clearing_text'));
+        $import_system = array('flag' => $request->get('import_system'), 'text' => $request->get('import_system_text'));
+        $shipping_permit = array('flag' => $request->get('shipping_permit'), 'text' => $request->get('shipping_permit_text'));
+        $water_tank = array('flag' => $request->get('water_tank'), 'text' => $request->get('water_tank_text'));
+        $engine_oil = array('flag' => $request->get('engine_oil'), 'text' => $request->get('engine_oil_text'));
+        $fuel_pump_system = array('flag' => $request->get('fuel_pump_system'), 'text' => $request->get('fuel_pump_system_text'));
+        $engine_oil_drainage_system = array('flag' => $request->get('engine_oil_drainage_system'), 'text' => $request->get('engine_oil_drainage_system_text'));
+        $engine_air_duct_system = array('flag' => $request->get('engine_air_duct_system'), 'text' => $request->get('engine_air_duct_system_text'));
+        $dynamo= array('flag' => $request->get('dynamo'), 'text' => $request->get('dynamo_text'));
+        $sewing= array('flag' => $request->get('sewing'), 'text' => $request->get('sewing_text'));
+        $the_burner_had_problems= array('flag' => $request->get('the_burner_had_problems'), 'text' => $request->get('the_burner_had_problems_text'));
+        $air= array('flag' => $request->get('air'), 'text' => $request->get('air_text'));
+        $gearbox= array('flag' => $request->get('gearbox'), 'text' => $request->get('gearbox_text'));
+        VehicleReviewModel::create([
 			'user_id' => $request->get('user_id'),
 			'vehicle_id' => $request->get('vehicle_id'),
 			'reg_no' => $request->get('reg_no'),
@@ -335,6 +349,21 @@ class VehiclesController extends Controller {
 			'oil_chk' => serialize($oil_chk),
 			'suspension' => serialize($suspension),
 			'tool_box' => serialize($tool_box),
+            'road_system ' => serialize($road_system ),
+            'card'=>serialize($card),
+            'business_clearing'=>serialize($business_clearing),
+            'import_system'=>serialize($import_system ),
+            'shipping_permit'=>serialize($shipping_permit),
+            'water_tank'=>serialize($water_tank),
+            'engine_oil'=>serialize($engine_oil),
+            'fuel_pump_system'=>serialize($fuel_pump_system),
+            'engine_oil_drainage_system'=>serialize($engine_oil_drainage_system),
+            'engine_air_duct_system'=>serialize($engine_air_duct_system),
+            'dynamo'=>serialize($dynamo),
+            'sewing'=>serialize($sewing),
+            'the_burner_had_problems'=>serialize($the_burner_had_problems),
+            'air'=>serialize($air),
+            'gearbox'=>serialize($gearbox),
 		]);
 
 		return redirect()->route('vehicle_reviews');
@@ -375,6 +404,21 @@ class VehiclesController extends Controller {
 		$oil_chk = array('flag' => $request->get('oil_chk'), 'text' => $request->get('oil_chk_text'));
 		$suspension = array('flag' => $request->get('suspension'), 'text' => $request->get('suspension_text'));
 		$tool_box = array('flag' => $request->get('tool_box'), 'text' => $request->get('tool_box_text'));
+        $road_system = array('flag' => $request->get('road_system'), 'text' => $request->get('road_system_text'));
+        $card = array('flag' => $request->get('card'), 'text' => $request->get('card_text'));
+        $business_clearing = array('flag' => $request->get('business_clearing'), 'text' => $request->get('business_clearing_text'));
+        $import_system = array('flag' => $request->get('import_system'), 'text' => $request->get('import_system_text'));
+        $shipping_permit = array('flag' => $request->get('shipping_permit'), 'text' => $request->get('shipping_permit_text'));
+        $water_tank = array('flag' => $request->get('water_tank'), 'text' => $request->get('water_tank_text'));
+        $engine_oil = array('flag' => $request->get('engine_oil'), 'text' => $request->get('engine_oil_text'));
+        $fuel_pump_system = array('flag' => $request->get('fuel_pump_system'), 'text' => $request->get('fuel_pump_system_text'));
+        $engine_oil_drainage_system = array('flag' => $request->get('engine_oil_drainage_system'), 'text' => $request->get('engine_oil_drainage_system_text'));
+        $engine_air_duct_system = array('flag' => $request->get('engine_air_duct_system'), 'text' => $request->get('engine_air_duct_system_text'));
+        $dynamo= array('flag' => $request->get('dynamo'), 'text' => $request->get('dynamo_text'));
+        $sewing= array('flag' => $request->get('sewing'), 'text' => $request->get('sewing_text'));
+        $the_burner_had_problems= array('flag' => $request->get('the_burner_had_problems'), 'text' => $request->get('the_burner_had_problems_text'));
+        $air= array('flag' => $request->get('air'), 'text' => $request->get('air_text'));
+        $gearbox= array('flag' => $request->get('gearbox'), 'text' => $request->get('gearbox_text'));
 
 		$review = VehicleReviewModel::find($request->get('id'));
 		$review->user_id = $request->get('user_id');
@@ -405,6 +449,20 @@ class VehiclesController extends Controller {
 		$review->oil_chk = serialize($oil_chk);
 		$review->suspension = serialize($suspension);
 		$review->tool_box = serialize($tool_box);
+        $review->road_system = serialize($road_system );
+        $review->card=serialize($card);
+        $review->business_clearing=serialize($business_clearing);
+        $review->import_system=serialize($import_system );
+        $review->shipping_permit=serialize($shipping_permit);
+        $review->water_tank=serialize($water_tank);
+        $review->engine_oil=serialize($engine_oil);
+        $review->fuel_pump_system=serialize($fuel_pump_system);
+        $review->engine_oil_drainage_system=serialize($engine_oil_drainage_system);
+        $review->dynamo=serialize($dynamo);
+        $review->sewing=serialize($sewing);
+        $review->the_burner_had_problems=serialize($the_burner_had_problems);
+        $review->air=serialize($air);
+        $review->gearbox=serialize($gearbox);
 		$review->save();
 
 		return redirect()->route('vehicle_reviews');

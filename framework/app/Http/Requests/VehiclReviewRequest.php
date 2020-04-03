@@ -25,8 +25,8 @@ class VehiclReviewRequest extends FormRequest {
 			'reg_no' => 'required',
 			'kms_out' => 'required',
 			'kms_in' => 'required',
-			'datetime_out' => 'required',
-			'datetime_in' => 'required',
+//			'datetime_out' => 'required',
+//			'datetime_in' => 'required',
 		];
 	}
 }

@@ -65,8 +65,8 @@
 
         .custom .nav-link.active {
 
-            background-color: #f4bc4b !important;
-            color: inherit;
+            background-color:#00B33C !important;
+            color: white;
         }
     </style>
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
@@ -547,11 +547,12 @@
                                                             <i class="fa fa-edit"></i>
                                                         </a>
                                                         <i>|</i>&nbsp;
-                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal"  >
+                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal{{$compartment->id}}"  >
                                                             <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                                         </a>
                                                     </td>
-                                                    <div id="myModal" class="modal fade" role="dialog">
+
+                                                    <div id="myModal{{$compartment->id}}" class="modal fade" role="dialog">
                                                         <div class="modal-dialog">
                                                             <!-- Modal content-->
                                                             <div class="modal-content">
@@ -707,8 +708,8 @@
 
         });
         $('#delete_btn').on('click', function(){
-            $("#myModal").hide();
             var recordID = $(this).data('recordid');
+            $("#myModal"+ recordID).hide();
             var token = $(this).data('token');
             $.ajax({
                 headers:{

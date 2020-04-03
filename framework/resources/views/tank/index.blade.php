@@ -32,8 +32,8 @@
                         @foreach($tanks as $index => $tank)
                             <tr>
                                 <td>{{$index+1}}</td>
-                                <td>{{$tank->product_by_airbag}}mm</td>
-                                <td>{{$tank->maximum_oil_height}}L</td>
+                                <td>{{$tank->product_by_airbag}}(Do)</td>
+                                <td>{{$tank->maximum_oil_height}}mm</td>
                                 <td>{{$tank->maximum_storage_capacity}}L</td>
                                 <td>{{$tank->non_recoverable_amount}}L</td>
                                 <td>{{$tank->the_amount_of_oil_in_the_air}}L</td>

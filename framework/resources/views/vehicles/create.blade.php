@@ -129,7 +129,6 @@
                                             {!! Form::text('model', null,['class' => 'form-control','required']) !!}
                                         </div>
                                     </div>
-
                                     <div class="form-group">
                                         {!! Form::label('type_id', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}
 

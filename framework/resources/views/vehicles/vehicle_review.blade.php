@@ -69,9 +69,7 @@
                                 <label>1.Road System</label>
                                 <br>
                                 <input type="radio" name="road_system" class="flat-red" value="1"> Yes &nbsp; &nbsp;
-                                &nbsp;
                                 <input type="radio" name="road_system" class="flat-red" value="0"> No &nbsp; &nbsp;
-                                &nbsp;
                                 <input type="text" name="road_system_text" style="width: 300px; margin-top:5px;">
                             </div>
                         </div>
@@ -89,11 +87,11 @@
                             <div class="form-group">
                                 <label>3.Business Clearing(Expiration Date)</label>
                                 <br>
-                                <input type="radio" name="business" class="flat-red" value="1"> Yes &nbsp; &nbsp;
+                                <input type="radio" name="business_clearing" class="flat-red" value="1"> Yes &nbsp; &nbsp;
                                 &nbsp;
-                                <input type="radio" name="business" class="flat-red" value="0"> No &nbsp; &nbsp;
+                                <input type="radio" name="business_clearing" class="flat-red" value="0"> No &nbsp; &nbsp;
                                 &nbsp;
-                                <input type="text" name="business_text" style="width: 300px; margin-top:5px;">
+                                <input type="text" name="business_clearing_text" style="width: 300px; margin-top:5px;">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -494,7 +492,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
+                            {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
                             <a href="{{url('/vehicle-reviews')}}"><input type="button" class="btn" value="cancel"></a>
                         </div>
                     </div>
