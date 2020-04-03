@@ -30,23 +30,33 @@ new Vue({
 
         submit(){
             this.expected_at= $('#expected_at').val();
-            if(!this.expected_at || !this.customer_id || !this.product_compartments.length) {
-                alert('Please fill all field and Sale Order to submit booking');
+            // if(!this.expected_at || !this.customer_id || !this.product_compartments.length) {
+            //     alert('Please fill all field and Sale Order to submit booking');
+            //     return false;
+            // }
+            if(!this.expected_at){
+                alert('Please fill expected delivery field');
                 return false;
             }
-            axios.post(url+"/booking/store",{
-                'customer_id':this.customer_id,
-                'expected_at':this.expected_at,
-                'product_compartments':this.product_compartments,
-                'is_confirm': this.is_confirm
-            }).then(res => {
-                if(res.data.success) {
-                    window.location.replace(url + '/booking');
-                } else {
+            this.$validator.validateAll().then((result) => {
+                if(result) {
+                axios.post(url+"/booking/store",{
+                    'customer_id':this.customer_id,
+                    'expected_at':this.expected_at,
+                    'product_compartments':this.product_compartments,
+                    'is_confirm': this.is_confirm
+                }).then(res => {
+                    if(res.data.success) {
+                        window.location.replace(url + '/booking');
+                    } else {
+                        alert('Can not create booking');
+                    }
+                }).catch(err => {
                     alert('Can not create booking');
+                })
+                } else {
+                    window.scrollTo(0, 0);
                 }
-            }).catch(err => {
-                alert('Can not create booking');
             })
         },
 

@@ -8,6 +8,8 @@
 @endsection
 @section('content')
     <div id="createCompartment" v-cloak>
+        <form action="#" method="post" @submit.prevent="submit">
+            @csrf
         <div class="row">
             <div class="col-md-12">
                 <div class="card card-success">
@@ -35,11 +37,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                    <select id="customer_id" name="customer_id" class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()' required>
+                                    <select id="customer_id" name="customer_id" data-vv-as="customer"  v-validate="'required'" class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()'>
                                         @foreach($customers as $customer)
                                             <option value='{{$customer->id}}'>{{ $customer->name }}</option>
                                         @endforeach
                                     </select>
+                                    <span class="help-block" style="color:red">@{{ errors.first('customer_id') }}</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -100,24 +103,26 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id">
+                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id" data-vv-as="customer location" v-validate="'required'">
                                                         <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}</option>
                                                     </select>
+                                                    <span class="help-block" style="color:red">@{{ errors.first('location_id') }}</span>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id">
+                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id" data-vv-as="product" v-validate="'required'">
                                                         <option v-for="product in products" :value="product.id">@{{ product.name }}</option>
                                                     </select>
-
+                                                    <span class="help-block" style="color:red">@{{ errors.first('product_id') }}</span>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id">
+                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" data-vv-as="compartment" name="compartment_id" v-validate="'required'">
                                                         <option v-for="compartment in filtered_compartments" :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount }}</option>
                                                     </select>
+                                                    <span class="help-block" style="color:red">@{{ errors.first('compartment_id') }}</span>
                                                 </div>
                                             </td>
                                             <td>
@@ -131,14 +136,15 @@
                         <br>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
-                            <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
+                            <button type="submit" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
+                            <button type="submit" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
                             <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        </form>
     </div>
 
 @endsection
