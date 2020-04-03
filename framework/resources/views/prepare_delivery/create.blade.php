@@ -27,28 +27,31 @@
                                 </ul>
                             </div>
                         @endif
+                            <form action="#" method="post" @submit.prevent="submit">
+                                @csrf
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Direction</label>
-                                    <select v-model="data.direction_id" v-select2 class="form-control direction-select2"
-                                            required>
+                                    <select name="direction_id" v-model="data.direction_id" v-select2 class="form-control direction-select2" data-vv-as="direction"  v-validate="'required'">
                                         @foreach($directions as $direction)
                                             <option value="{{ $direction['id'] }}">{{ $direction['name'] }}</option>
                                         @endforeach
                                     </select>
+                                    <span class="help-block" style="color:red">@{{ errors.first('direction_id') }}</span>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Truck</label>
-                                    <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2"
-                                            required :readonly="selected_booking_compartments.length">
+                                    <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2" name="vehicle_id"
+                                            data-vv-as="truck"  v-validate="'required'" :readonly="selected_booking_compartments.length">
                                         @foreach($vehicles as $vehicle)
                                             <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
                                         @endforeach
                                     </select>
+                                    <span class="help-block" style="color:red">@{{ errors.first('vehicle_id') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -193,11 +196,12 @@
                         </div>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="button" @click="submit()" class="btn btn-success">Submit</button>
+                            <button type="submit" class="btn btn-success">Submit</button>
                             <a href="{{ url('prepare_delivery')}}">
                                 <button type="button" class="btn btn-secondary">Cancel</button>
                             </a>
                         </div>
+                            </form>
                     </div>
                 </div>
             </div>

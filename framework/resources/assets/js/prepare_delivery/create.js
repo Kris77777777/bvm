@@ -46,25 +46,30 @@ createPrepareDeliver = new Vue({
             const delivery_date =  $('#deliveryDate').val();
             const expected_date =  $('#expectedDate').val();
 
-            if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
-                alert('Please fill all field and Sale Order to prepare delivery');
-                return false;
-            }
-
-            axios.post(url+"/prepare_delivery/store",{
-                'vehicle_id':this.data.vehicle_id,
-                'delivery_date':delivery_date,
-                'expected_date':expected_date,
-                'description': this.data.description,
-                'selected_booking_compartments': this.selected_booking_compartments.map(booking_compartment => { return {'booking_id': booking_compartment.booking_id, 'compartment_id' : booking_compartment.compartment_id}}),
-            }).then(res => {
-                if(res.data.success) {
-                    window.location.replace(url + '/prepare_delivery');
+            // if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
+                // alert('Please fill all field and Sale Order to prepare delivery');
+             //   return false;
+            // }
+            this.$validator.validateAll().then((result) => {
+                if(result) {
+                    axios.post(url+"/prepare_delivery/store",{
+                        'vehicle_id':this.data.vehicle_id,
+                        'delivery_date':delivery_date,
+                        'expected_date':expected_date,
+                        'description': this.data.description,
+                        'selected_booking_compartments': this.selected_booking_compartments.map(booking_compartment => { return {'booking_id': booking_compartment.booking_id, 'compartment_id' : booking_compartment.compartment_id}}),
+                    }).then(res => {
+                        if(res.data.success) {
+                            window.location.replace(url + '/prepare_delivery');
+                        } else {
+                            alert('Can not prepare delivery');
+                        }
+                    }).catch(err => {
+                        alert('Can not prepare delivery');
+                    })
                 } else {
-                    alert('Can not prepare delivery');
+                    window.scrollTo(0, 0);
                 }
-            }).catch(err => {
-                alert('Can not prepare delivery');
             })
         }
     },
