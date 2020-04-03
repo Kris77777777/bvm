@@ -480,7 +480,7 @@
                 @endif
 
                 {{--    Daily Transaction                --}}
-                @if(Request::is('prepare_delivery*'))
+                @if(Request::is('prepare_delivery*') || Request::is('trip_issue*'))
                     @php($class="menu-open")
                     @php($active="active")
                 @else
