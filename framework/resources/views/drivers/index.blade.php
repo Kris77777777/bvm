@@ -21,7 +21,6 @@
                         <a href="{{ route('drivers.create')}}" class="btn btn-warning">@lang('fleet.addDriver')</a>
                     </h3>
                 </div>
-            </div>
             <div class="card-body table-responsive">
                 <table class="table" id="data_table" style="padding-bottom: 15px">
                     <thead class="thead-inverse">
@@ -110,6 +109,7 @@
                     </tbody>
                 </table>
             </div>
+        </div>
         </div>
     </div>
     <!-- Modal -->
