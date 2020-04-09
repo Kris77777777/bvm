@@ -191,7 +191,7 @@
                                                     class="btn btn-success">Confirm
                                             </button>
                                             <a href="{{ url('booking') }}" type="button"
-                                               class="btn btn-danger">Cancel</a>
+                                               class="btn btn-cancel">Back</a>
                                         </div>
                                     @endif
                                 </div>

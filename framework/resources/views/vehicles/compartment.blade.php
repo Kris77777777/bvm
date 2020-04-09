@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("direction/add")}}">@lang('fleet.customers')</a></li>
+    <li class="breadcrumb-item"><a href="{{ url("vehicles")}}">vehicle</a></li>
     <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
 @endsection
 @section('content')
@@ -56,6 +56,7 @@
                     </div>
                     <div class="col-md-12">
                         {!! Form::submit(__('Add'), ['class' => 'btn btn-success']) !!}
+                        <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
                     </div>
                     {!! Form::close() !!}
                 </div>

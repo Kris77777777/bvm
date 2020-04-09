@@ -61,9 +61,11 @@
                                             @endif
                                         </td>
                                     </div>
+                                    <div class="col-md-12"></div>
+                                    <br>
                                     <div class="col-md-12">
                                         <button type="submit" class="btn btn-success" id="submit">@lang(('fleet.saveProduct'))</button>
-                                        <a href="{{url('product')}}"><button type="button" class="btn">Cancel</button></a>
+                                        <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                                     </div>
                                 </div>
                             </form>

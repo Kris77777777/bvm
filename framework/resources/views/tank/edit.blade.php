@@ -75,7 +75,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <button type="submit" class="btn btn-success">Update</button>
-                                        <a href="{{url('tank')}}"><button type="button" class="btn">Cancel</button></a>
+                                        <a href="{{url('tank')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                                     </div>
                                 </div>
                             </form>

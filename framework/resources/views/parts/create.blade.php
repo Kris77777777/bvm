@@ -134,6 +134,9 @@
         </div>
         <div class="col-md-12">
           {!! Form::submit(__('fleet.savePart'), ['class' => 'btn btn-success']) !!}
+          <a href="{{route("parts.index")}}">
+            <button type="button" class="btn btn-secondary">Back</button>
+          </a>
         </div>
         {!! Form::close() !!}
 

@@ -502,7 +502,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                            <a href="{{url('/vehicle-reviews')}}"><input type="button" class="btn btn-cancel" value="cancel"></a>
+                            <a href="{{url('/vehicle-reviews')}}"><input type="button" class="btn btn-secondary" value="Back"></a>
                         </div>
                     </div>
                 </div>

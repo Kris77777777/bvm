@@ -40,7 +40,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('province')}}"><button type="button" class="btn">Cancel</button></a>
+                                        <a href="{{url('province')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
                                     </div>
                                 </div>
                             </form>

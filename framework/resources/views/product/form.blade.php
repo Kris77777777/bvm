@@ -49,10 +49,14 @@
 {{--            </div>--}}
 {{--        </div>--}}
 
+        <div class="col-md-12">
             <input type="file" name="product_image" class="form-control">
+        </div>
+            <div class="col-md-12"></div>
+        <br>
         <div class="col-md-12">
             <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
-            <a href="{{url('product')}}"><button type="button" class="btn">Cancel</button></a>
+            <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
         </div>
     </div>
 

@@ -138,6 +138,10 @@
                                 </div>
                             </div>
                             {!! Form::submit(__('Update'), ['class' => 'btn btn-success','id'=>'submit']) !!}
+
+                            <a href="{{url('customers')}}">
+                                <button type="button" class="btn btn-secondary">Back</button>
+                            </a>
                             {!! Form::close() !!}
                         </div>
 

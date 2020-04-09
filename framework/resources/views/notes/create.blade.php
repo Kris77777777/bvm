@@ -85,6 +85,9 @@
 <div class="row">
 <div class="col-md-12">
 {!! Form::submit(__('fleet.add_note'), ['class' => 'btn btn-success']) !!}
+    <a href="{{route("notes.index")}}">
+        <button type="button" class="btn btn-secondary">Back</button>
+    </a>
 </div>
 </div>
 </div>
