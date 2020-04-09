@@ -26,7 +26,7 @@ class ProvinceController extends Controller
     public function store(Request $request){
         try {
             Province::create($request->only(['code', 'name', 'noted']));
-
+            return redirect('/province');
         }catch (Exception $exception){
             report($exception);
         }
