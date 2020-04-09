@@ -329,7 +329,7 @@
                 {{--                            </ul>--}}
                 {{--                        </li>--}}
                 {{--vehicles--}}
-                @if((Request::is('driver-logs')) || (Request::is('vehicle-types*')) || (Request::is('vehicles*')) || (Request::is('vehicle_group*')) || (Request::is('vehicle-reviews'))||(Request::is('vehicle-compartment*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')))
+                @if((Request::is('driver-logs')) || (Request::is('vehicle-types*')) || (Request::is('vehicles*')) || (Request::is('vehicle_group*')) || (Request::is('vehicle-reviews'))||(Request::is('vehicle-compartment*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')) ||  (Request::is('vehicle/vehicle-reviews-create')))
                     @php($class="menu-open")
                     @php($active="active")
 
@@ -377,7 +377,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="{{ url('vehicle-reviews')}}"
-                                   class="nav-link @if((Request::is('vehicle-reviews*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*'))) active @endif">
+                                   class="nav-link @if((Request::is('vehicle-reviews*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')) || (Request::is('vehicle/vehicle-reviews-create'))) active @endif">
                                     <i class="fa fa-briefcase nav-icon"></i>
                                     <p>@lang('fleet.vehicle_inspection')</p>
                                 </a>

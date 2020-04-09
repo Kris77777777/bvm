@@ -51,6 +51,8 @@ new Vue({
                     alert('Could not get station')
                 }
             });
+        Vue.set(this.data, 'station_id', customer_location.station_id);
+        $('.station_select2').val(customer_location.station_id).trigger('change');
     },
 
     methods: {
@@ -103,7 +105,7 @@ new Vue({
                 'old_image' : this.oldImage
             }).then(res => {
                 if(res.data.success) {
-                    // window.location.replace(url + '/customers');
+                     window.location.replace(url + '/customers');
                 } else {
                     alert('Can not create customer');
                 }
@@ -130,7 +132,7 @@ new Vue({
             if(this.data.client_no_shortcut && this.data.province_code && this.data.station_code && this.data.delivery_location_no){
                 this.data.location_code=this.data.client_no_shortcut+'-'+this.data.province_code+'.'+this.data.station_code+'.'+this.data.delivery_location_no
             }
-        }
+        },
     },
 
     watch: {

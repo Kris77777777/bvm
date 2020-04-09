@@ -4,11 +4,9 @@
     <li class="breadcrumb-item active">Edit Customer Location</li>
 @endsection
 @section('content')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/js/select2.min.js"
-            integrity="sha256-wfVTTtJ2oeqlexBsfa3MmUoB77wDNRPqT1Q1WA2MMn4=" crossorigin="anonymous"></script>
     <link href="{{asset('assets/plugins/leaflet/leaflet.css')}}" rel="stylesheet" type="text/css"/>
     <script src="{{asset('assets/plugins/leaflet/leaflet.js')}}"></script>
-    <div class="row" id="editCustomerLocation">
+    <div class="row" id="editCustomerLocation" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
@@ -61,7 +59,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Station Code</label>
-                                    <select class="form-control station_select2" v-select2 data-vv-as="Station Code" v-validate="'required'" v-model="data.station_id"
+                                    <select class="form-control station_select2" v-select2 data-vv-as="Station Code"
+                                            v-validate="'required'" v-model="data.station_id"
                                             data-drop-right="true"
                                             data-label="left"
                                             data-width="100%" id="station_id" name="station_id" @change="getStation">
@@ -77,6 +76,7 @@
                                             data-drop-right="true"
                                             data-label="left"
                                             data-width="100%" id="province_id" name="province_id" @change="getProvince">
+                                        <option value=""></option>
                                         <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}</option>
                                     </select>
                                     <span class="help-block" style="color:red">@{{ errors.first('province_id') }}</span>
@@ -169,7 +169,7 @@
                                 <div class="form-group">
                                     <label>Logo</label>
                                     <div class="custom-file">
-                                        <input type="file" @change="uploadImageLogo" id="logo" value="{{$customer_location->logo}}"
+                                        <input type="file" @change="uploadImageLogo" id="logo"
                                                name="logo" class="form-control" onchange='openFile(event)'>
                                     </div>
                                     @if($customer_location->logo != null)
@@ -298,7 +298,6 @@
     <script src="{{ url('framework/public'.mix('dist/js/customer_location/edit.js')) }}"></script>
     <script src="{{asset('assets/js/map.js')}}"></script>
     <script type="text/javascript">
-        const url = '{{url('')}}';
         //Flat red color scheme for iCheck
         $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
             checkboxClass: 'icheckbox_flat-green',
@@ -314,11 +313,7 @@
                 setLatLng();
             });
         });
-        $("#station_id").select2({
-            placeholder: " Select Station",
-        });
-        $("#province_id").select2({
-            placeholder: " Select Province",
-        });
+        $(".station_select2").select2();
+        $(".province_select2").select2();
     </script>
 @endsection
