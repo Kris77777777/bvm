@@ -8,8 +8,6 @@
             integrity="sha256-wfVTTtJ2oeqlexBsfa3MmUoB77wDNRPqT1Q1WA2MMn4=" crossorigin="anonymous"></script>
     <link href="{{asset('assets/plugins/leaflet/leaflet.css')}}" rel="stylesheet" type="text/css"/>
     <script src="{{asset('assets/plugins/leaflet/leaflet.js')}}"></script>
-    {{--    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css" />--}}
-    {{--    <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>--}}
     <div class="row" id="editCustomerLocation">
         <div class="col-md-12">
             <div class="card card-success">
@@ -63,14 +61,11 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Station Code</label>
-                                    <select class="form-control " data-vv-as="Station Code" v-validate="'required'" v-model="data.station_id"
+                                    <select class="form-control station_select2" v-select2 data-vv-as="Station Code" v-validate="'required'" v-model="data.station_id"
                                             data-drop-right="true"
                                             data-label="left"
-                                            data-width="100%" id="station_id" name="station_id">
-                                        <option disabled>choose station code</option>
-                                        @foreach($stations as $station)
-                                            <option value="{{$station->id}}">{{$station->code}}</option>
-                                        @endforeach
+                                            data-width="100%" id="station_id" name="station_id" @change="getStation">
+                                        <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}</option>
                                     </select>
                                     <span class="help-block" style="color:red">@{{ errors.first('station_id') }}</span>
                                 </div>
@@ -78,13 +73,11 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Province Code</label><br>
-                                    <select class="form-control " data-vv-as="Province Code" v-validate="'required'" v-model="data.province_id"
+                                    <select class="form-control province_select2" v-select2 data-vv-as="Province Code" v-validate="'required'" v-model="data.province_id"
                                             data-drop-right="true"
                                             data-label="left"
-                                            data-width="100%" id="province_id" name="province_id">
-                                        @foreach($provinces as $province)
-                                            <option value="{{$province->id}}">{{$province->code}}</option>
-                                        @endforeach
+                                            data-width="100%" id="province_id" name="province_id" @change="getProvince">
+                                        <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}</option>
                                     </select>
                                     <span class="help-block" style="color:red">@{{ errors.first('province_id') }}</span>
                                 </div>
@@ -176,12 +169,12 @@
                                 <div class="form-group">
                                     <label>Logo</label>
                                     <div class="custom-file">
-                                        <input type="file" @change="uploadImageLogo" id="logo" value="{{$customer_location->logo}}" name="logo" class="form-control" data-vv-as="Logo" v-validate="'required'" onchange='openFile(event)'>
-                                        <span class="help-block" style="color:red">@{{ errors.first('logo') }}</span>
+                                        <input type="file" @change="uploadImageLogo" id="logo" value="{{$customer_location->logo}}"
+                                               name="logo" class="form-control" onchange='openFile(event)'>
                                     </div>
                                     @if($customer_location->logo != null)
                                         <img src="{{URL::to('./uploads')}}/{{$customer_location->logo}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
-                                        <input type="hidden" name="image_hidden" value="{{$customer_location->logo}}" id='hidden'>
+                                        <input type="hidden" name="image_hidden" v-model="oldImage">
                                     @else
                                         <img src="{{ asset("img/no-user.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
                                     @endif
@@ -259,18 +252,18 @@
                                 <div class="form-group">
                                     <label>Longitude</label>
                                     <div class="input-group mb-3">
-                                        <input type="text" class="form-control" id="longitude" value="{{$customer_location->longitude}}" name="longitude" data-vv-as="Longitude">
+                                        <input type="text" class="form-control" id="longitude" value="{{$customer_location->longitude}}" name="longitude" data-vv-as="Longitude" v-validate="'required'">
                                     </div>
-                                    {{--                                        <span class="help-block" style="color:red">@{{ errors.first('longitude') }}</span>--}}
+                                    <span class="help-block" style="color:red">@{{ errors.first('longitude') }}</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Latitude</label>
                                     <div class="input-group mb-3">
-                                        <input type="text" class="form-control" id="latitude" value="{{$customer_location->latitude}}" name="latitude" data-vv-as="Latitude">
+                                        <input type="text" class="form-control" id="latitude" value="{{$customer_location->latitude}}" name="latitude" data-vv-as="Latitude" v-validate="'required'">
                                     </div>
-                                    {{--                                        <span class="help-block" style="color:red">@{{ errors.first('latitude') }}</span>--}}
+                                    <span class="help-block" style="color:red">@{{ errors.first('latitude') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -297,6 +290,7 @@
             };
             reader.readAsDataURL(input.files[0]);
         };
+
         const url = '{{url('')}}';
         const customer_location = <?php echo json_encode($customer_location) ?>;
     </script>
@@ -319,7 +313,12 @@
             lng.on('input', function (e) {
                 setLatLng();
             });
-
+        });
+        $("#station_id").select2({
+            placeholder: " Select Station",
+        });
+        $("#province_id").select2({
+            placeholder: " Select Province",
         });
     </script>
 @endsection

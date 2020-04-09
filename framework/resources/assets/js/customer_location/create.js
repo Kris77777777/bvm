@@ -7,7 +7,9 @@ new Vue({
             number_of_location:null,
             client_no_shortcut:null,
             station_id:null,
+            station_code:'',
             province_id:null,
+            province_code:'',
             delivery_location_no:null,
             sub_client:null,
             street_no:null,
@@ -22,10 +24,41 @@ new Vue({
             longitude:'',
             latitude:'',
             customer_id:'',
+            provinces:'',
+            stations:'',
+            station_no:''
         },
     },
-
+    mounted() {
+        axios
+            .get(url+'/customers/location/list_province')
+            .then(response=>{
+                if(response.data.success){
+                    this.data.provinces=response.data.data;
+                }else {
+                    alert('Could not get province')
+                }
+            });
+        axios
+            .get(url+'/customers/location/list_station')
+            .then(response=>{
+                if(response.data.success){
+                    this.data.stations=response.data.data;
+                }else {
+                    alert('Could not get station')
+                }
+            });
+    },
     methods: {
+        getStation() {
+            let sta = this.data.stations.find(x=>x.id == this.data.station_id);
+            this.data.station_code=sta.code
+            this.data.station_no=sta.name
+        },
+        getProvince() {
+            let pro = this.data.provinces.find(x=>x.id == this.data.province_id);
+            this.data.province_code=pro.code
+        },
         uploadImageLogo(event) {
             let image = event.target.files[0];
             let reader = new FileReader();
@@ -81,14 +114,13 @@ new Vue({
             })
         },
         getAddress(){
-            if(this.data.location_code && this.data.sub_client && this.data.village && this.data.commune && this.data.province_id) {
-                this.data.address = this.data.location_code+':,'+ this.data.sub_client +',,'+this.data.village+','+ this.data.commune +','+ this.data.province_id
+            if(this.data.location_code && this.data.sub_client && this.data.station_no && this.data.street_no && this.data.village && this.data.commune && this.data.province_code) {
+                this.data.address = this.data.location_code+':,'+ this.data.sub_client +','+this.data.station_no+','+this.data.street_no+','+this.data.village+','+ this.data.commune +','+ this.data.province_code
             }
             },
         getLocationCode(){
-            this.data.client_no=$('#client_no').val();
-            if(this.data.client_no && this.data.province_id && this.data.station_id && this.data.delivery_location_no){
-                this.data.location_code=this.data.client_no+'-'+this.data.province_id+'.'+this.data.station_id+'.'+this.data.delivery_location_no
+            if(this.data.client_no_shortcut && this.data.province_code && this.data.station_code && this.data.delivery_location_no){
+                this.data.location_code=this.data.client_no_shortcut+'-'+this.data.province_code+'.'+this.data.station_code+'.'+this.data.delivery_location_no
             }
         }
     },
@@ -97,19 +129,28 @@ new Vue({
         'data.sub_client' (){
           this.getAddress();
         },
+        'data.station_no'(){
+            this.getAddress()
+        },
+        'data.street_no'(){
+            this.getAddress()
+        },
         'data.village' (){
             this.getAddress();
         },
         'data.commune' (){
             this.getAddress();
         },
-        'data.province_id' (){
+        'data.province_code' (){
             this.getAddress();
         },
-        'data.province_id' (){
+        'data.client_no_shortcut'(){
             this.getLocationCode()
         },
-        'data.station_id' (){
+        'data.province_code' (){
+            this.getLocationCode()
+        },
+        'data.station_code' (){
             this.getLocationCode()
         },
         'data.delivery_location_no' (){

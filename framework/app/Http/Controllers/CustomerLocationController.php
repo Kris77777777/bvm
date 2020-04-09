@@ -11,6 +11,7 @@ use App\Model\CustomerLocationDirection;
 use App\Model\Province;
 use App\Model\Station;
 use DB;
+use Exception;
 use Illuminate\Http\Request;
 
 class CustomerLocationController extends Controller
@@ -26,7 +27,7 @@ class CustomerLocationController extends Controller
     public function store()
     {
         try{
-            $image=Request()->logo;
+            $image=MediaLib::generateImageBase64(Request()->logo);
             $customerLocation=CustomerLocation::create(['location_code'=>Request()->location_code,
                 'customer_id'=>Request()->customer_id,
                 'client_no'=>Request()->client_no,
@@ -44,7 +45,7 @@ class CustomerLocationController extends Controller
                 'contact_no'=>Request()->contact_no,
                 'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
                 'address'=>Request()->address,
-                'logo'=>MediaLib::generateImageBase64($image),
+                'logo'=>$image,
                 'longitude'=>Request()->longitude,
                 'latitude'=>Request()->latitude]);
 
@@ -86,7 +87,12 @@ class CustomerLocationController extends Controller
             if(!$customer_location) {
                 return $this->fail('Customer Location not found', 200);
             }
-            $image=Request()->logo;
+            if(Request()->new_image == null){
+                $image=Request()->old_image;
+            }
+            else{
+                $image=MediaLib::generateImageBase64(Request()->new_image);
+            }
             $customer_location->update([
                         'location_code'=>Request()->location_code,
                         'customer_id'=>Request()->customer_id,
@@ -105,7 +111,7 @@ class CustomerLocationController extends Controller
                         'contact_no'=>Request()->contact_no,
                         'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
                         'address'=>Request()->address,
-                        'logo'=>MediaLib::generateImageBase64($image),
+                        'logo'=>$image,
                         'longitude'=>Request()->longitude,
                         'latitude'=>Request()->latitude
                 ]);
@@ -142,5 +148,22 @@ class CustomerLocationController extends Controller
                                         ->where('customer_id', request('customer_id'))
                                         ->get()
                         );
+    }
+    public function listProvince(){
+        try{
+        return $this->ok(Province::all());
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+    public function listStation(){
+        try {
+            return $this->ok(Station::all());
+        }  catch (Exception $e) {
+         report($e);
+
+         return $this->fail($e->getMessage(), 500);
+        }
     }
 }
