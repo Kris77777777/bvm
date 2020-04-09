@@ -38,6 +38,7 @@
                     </div>
                     <div class="col-md-12">
                         {!! Form::submit(__('Update'), ['class' => 'btn btn-success']) !!}
+                        <a href="{{url("direction")}}"><button type="button" class="btn btn-secondary">Back</button></a>
                     </div>
                     {!! Form::close() !!}
                 </div>

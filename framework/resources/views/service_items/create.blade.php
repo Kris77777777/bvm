@@ -217,6 +217,9 @@ input:checked + .slider:before {
                   </div>
                 <div class="col-md-12">
                   {!! Form::submit(__('fleet.save'), ['class' => 'btn btn-success']) !!}
+                    <a href="{{route("service-item.index")}}">
+                        <button type="button" class="btn btn-secondary">Back</button>
+                    </a>
                 </div>
                 </div>
 

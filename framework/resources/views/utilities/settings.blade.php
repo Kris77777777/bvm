@@ -139,16 +139,14 @@ Hyvikk::get('tax_no'),['class'=>"form-control",'required']) !!}
 Hyvikk::get('invoice_text'),['class'=>"form-control",'size'=>'30x3']) !!}
 </div>
 </div>
-</div>
-<div class="card-footer">
+
 <div class="col-md-2">
 <div class="form-group">
 <input type="submit"  class="form-control btn btn-success"  value="@lang('fleet.save')" />
 </div>
 </div>
-</div>
 {!! Form::close()!!}
-
+</div>
 </div>
 </div>
 </div>

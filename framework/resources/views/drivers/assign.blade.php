@@ -34,6 +34,9 @@
                         </tbody>
                     </table>
                     {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-info']) !!}
+                    <a href="{{url('drivers')}}">
+                        <button type="button" class="btn btn-secondary">Back</button>
+                    </a>
                     {!! Form::close() !!}
                 </div>
             </div>

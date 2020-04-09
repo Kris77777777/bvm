@@ -35,7 +35,7 @@
 </div>
 <div class="form-group">
 {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
-
+    <a href="{{route("vehicle-types.index")}}"><button type="button" class="btn btn-secondary">Back</button></a>
 </div>
 {!! Form::close() !!}
 

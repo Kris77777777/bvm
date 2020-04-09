@@ -270,6 +270,9 @@
                         <div class="col-md-12">
                             {{--                            <input type="button" class="btn btn-success" value="save"  @click="test">--}}
                             <button type="submit" class="btn btn-success">Update</button>
+                            <a href="{{ url('customers/'.$customer_location->customer_id.'/edit')}}">
+                                <button type="button" class="btn btn-secondary">Back</button>
+                            </a>
                         </div>
                     </form>
                 </div>

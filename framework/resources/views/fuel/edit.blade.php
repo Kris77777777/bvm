@@ -206,6 +206,9 @@ input:checked + .slider:before {
 <div class="row">
 <div class="col-md-12">
 {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
+    <a href="{{ route("fuel.index")}}">
+        <button type="button" class="btn btn-secondary">Back</button>
+    </a>
 
 </div>
 </div>

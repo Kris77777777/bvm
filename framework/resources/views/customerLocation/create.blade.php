@@ -6,7 +6,7 @@
 @section('content')
     <link href="{{asset('assets/plugins/leaflet/leaflet.css')}}" rel="stylesheet" type="text/css"/>
     <script src="{{asset('assets/plugins/leaflet/leaflet.js')}}"></script>
-        <div class="row" id="createCustomerLocation">
+        <div class="row" id="createCustomerLocation" v-cloak>
             <div class="col-md-12">
                 <div class="card card-success">
                     <div class="card-header">
@@ -253,6 +253,9 @@
                         <div class="col-md-12">
 {{--                            <input type="button" class="btn btn-success" value="save"  @click="test">--}}
                             <button type="submit" class="btn btn-success">Save</button>
+                            <a href="{{ url('customers/'.$customer->id.'/edit')}}">
+                                <button type="button" class="btn btn-secondary">Back</button>
+                            </a>
                         </div>
                         </form>
                     </div>

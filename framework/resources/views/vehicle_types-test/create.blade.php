@@ -31,14 +31,22 @@
  {!! Form::text('type', null,['class' => 'form-control','required']) !!}
  </div>
 
+
 </div>
+    <div class="row">
+        <div class="form-group col-md-4">
+            {!! Form::submit(__('fleet.save'), ['class' => 'btn btn-success']) !!}
+            <a href="{{route("vehicle-types.index")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+        </div>
+    </div>
 </div>
 <div class="card-footer">
-<div class="row">
-<div class="form-group col-md-4">
-{!! Form::submit(__('fleet.save'), ['class' => 'btn btn-success']) !!}
-</div>
-</div>
+{{--<div class="row">--}}
+{{--<div class="form-group col-md-4">--}}
+{{--{!! Form::submit(__('fleet.save'), ['class' => 'btn btn-success']) !!}--}}
+{{--    <a href="{{route("vehicle-types.index")}}"><button type="button" class="btn btn-cancel">Back</button></a>--}}
+{{--</div>--}}
+{{--</div>--}}
 </div>
 {!! Form::close() !!}
 

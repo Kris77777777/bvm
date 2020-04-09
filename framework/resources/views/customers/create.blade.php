@@ -103,7 +103,7 @@
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-success">Save</button>&nbsp;
                             <a href="{{url('customers')}}">
-                                <button type="button" class="btn btn-info">Cancel</button>
+                                <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
                 </div>

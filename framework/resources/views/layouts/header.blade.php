@@ -50,9 +50,4 @@
     <script type="text/javascript" src="{{asset('assets/push_notification/app.js')}}"></script>
     <link href="{{ asset('assets/css/pnotify.custom.min.css')}}" media="all" rel="stylesheet" type="text/css"/>
     <link href="{{ url('framework/public'. mix('dist/css/app.css')) }}">
-    <style>
-        .btn-cancel{
-            background-color: #dddddd;
-        }
-    </style>
 </head>

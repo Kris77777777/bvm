@@ -37,7 +37,7 @@
 <div class="card-footer">
 <div class="form-group">
 {!! Form::submit(__('fleet.save'), ['class' => 'btn btn-success']) !!}
-
+    <a href="{{url('incomecategories')}}"><button type="button" class="btn btn-secondary">Back</button></a>
 </div>
 {!! Form::close() !!}
 

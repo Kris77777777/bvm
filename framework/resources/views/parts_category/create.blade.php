@@ -37,6 +37,9 @@
 <div class="row">
     <div class="col-md-12">
      {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
+        <a href="{{route("parts-category.index")}}">
+            <button type="button" class="btn btn-secondary">Back</button>
+        </a>
     </div>
 </div>
 </div>

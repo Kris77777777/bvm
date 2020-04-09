@@ -101,6 +101,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             {!! Form::submit(__('fleet.add_maintenance'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{url("work_order")}}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>
                     </div>
                 </div>

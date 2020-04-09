@@ -138,7 +138,7 @@
                         <div class="col-md-12">
                             <button type="submit" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
                             <button type="submit" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
-                            <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
+                            <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
                         </div>
                     </div>
                 </div>

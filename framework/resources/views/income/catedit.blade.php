@@ -33,7 +33,7 @@
 </div>
 <div class="form-group">
 {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-warning']) !!}
-
+    <a href="{{url('incomecategories')}}"><button type="button" class="btn btn-secondary">Back</button></a>
 </div>
 {!! Form::close() !!}
 
