@@ -61,23 +61,22 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <b>I.the parperwork section</b>
+                            <b>I. The parperwork section</b>
                             <hr>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>1.Road System</label>
-                                <br>
-                                <input type="radio" name="road_system" class="flat-red" value="1"> Yes &nbsp; &nbsp;
-                                <input type="radio" name="road_system" class="flat-red" value="0"> No &nbsp; &nbsp;
+                                <p>1.Road System</p>
+
+                                <input type="radio" name="road_system" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
+                                <input type="radio" name="road_system" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="road_system_text" style="width: 300px; margin-top:5px;">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>2.Card</label>
-                                <br>
+                                <p>2.Card</p>
                                 <input type="radio" name="card" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="card" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="card_text" style="width: 300px; margin-top:5px;">
@@ -85,8 +84,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>3.Business Clearing(Expiration Date)</label>
-                                <br>
+                                <p>3.Business Clearing(Expiration Date)</p>
                                 <input type="radio" name="business_clearing" class="flat-red" value="1"> Yes &nbsp; &nbsp;
                                 &nbsp;
                                 <input type="radio" name="business_clearing" class="flat-red" value="0"> No &nbsp; &nbsp;
@@ -96,8 +94,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>4.Import System</label>
-                                <br>
+                                <p>4.Import System</p>
                                 <input type="radio" name="import_system" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="import_system" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="import_system_text" style="width: 300px; margin-top:5px;">
@@ -105,8 +102,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>5.Shipping Permit (customer card)</label>
-                                <br>
+                                <p>5.Shipping Permit (customer card)</p>
                                 <input type="radio" name="shipping_permit" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="shipping_permit" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="shipping_permit_text" style="width: 300px; margin-top:5px;">
@@ -118,8 +114,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>1.Water tank</label>
-                                <br>
+                                <p>1.Water tank</p>
                                 <input type="radio" name="water_tank" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="water_tank" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="water_tank_text" style="width: 300px; margin-top:5px;">
@@ -127,8 +122,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>2.Engine oil</label>
-                                <br>
+                                <p>2.Engine oil</p>
                                 <input type="radio" name="engine_oil" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="engine_oil" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="engine_oil_text" style="width: 300px; margin-top:5px;">
@@ -136,8 +130,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>3.Fuel pump system</label>
-                                <br>
+                                <p>3.Fuel pump system</p>
                                 <input type="radio" name="fuel_pump_system" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="fuel_pump_system" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="fuel_pump_system_text" style="width: 300px; margin-top:5px;">
@@ -145,8 +138,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>4.Engine oil drainage system</label>
-                                <br>
+                                <p>4.Engine oil drainage system</p>
+
                                 <input type="radio" name="engine_oil_drainage_system" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="engine_oil_drainage_system" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="engine_oil_drainage_system_text" style="width: 300px; margin-top:5px;">
@@ -154,8 +147,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>5.Engine air duct system</label>
-                                <br>
+                                <p>5.Engine air duct system</p>
                                 <input type="radio" name="engine_air_duct_system" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="engine_air_duct_system" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="engine_air_duct_system_text" style="width: 300px; margin-top:5px;">
@@ -163,8 +155,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>6.Dynamo</label>
-                                <br>
+                                <p>6.Dynamo</p>
                                 <input type="radio" name="dynamo" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="dynamo" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="dynamo_text" style="width: 300px; margin-top:5px;">
@@ -172,8 +163,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>7.Sewing, Marriages</label>
-                                <br>
+                                <p>7.Sewing, Marriages</p>
+
                                 <input type="radio" name="sewing" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="sewing" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="sewing_text" style="width: 300px; margin-top:5px;">
@@ -181,8 +172,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>8.The burner had problems</label>
-                                <br>
+                                <p>8.The burner had problems</p>
                                 <input type="radio" name="the_burner_had_problems" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="the_burner_had_problems" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="the_burner_had_problems_text" style="width: 300px; margin-top:5px;">
@@ -190,8 +180,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>9.Air</label>
-                                <br>
+                                <p>9.Air</p>
                                 <input type="radio" name="air" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="air" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="air_text" style="width: 300px; margin-top:5px;">
@@ -199,11 +188,30 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>10.Gearbox</label>
-                                <br>
+                                <p>10.Gearbox</p>
                                 <input type="radio" name="gearbox" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
                                 <input type="radio" name="gearbox" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
                                 <input type="text" name="gearbox_text" style="width: 300px; margin-top:5px;">
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <b>III. Under part of truck</b>
+                            <hr>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <p>tire</p>
+                                <input type="radio" name="tire" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
+                                <input type="radio" name="tire" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
+                                <input type="text" name="tire_text" style="width: 300px; margin-top:5px;">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <p>tire</p>
+                                <input type="radio" name="tire" class="flat-red" value="1"> Yes &nbsp; &nbsp; &nbsp;
+                                <input type="radio" name="tire" class="flat-red" value="0"> No &nbsp; &nbsp; &nbsp;
+                                <input type="text" name="tire_text" style="width: 300px; margin-top:5px;">
                             </div>
                         </div>
 
@@ -211,7 +219,8 @@
 
 
 
-{{--                                                <div class="col-md-6">--}}
+
+                        {{--                                                <div class="col-md-6">--}}
 {{--                                                    <div class="form-group">--}}
 {{--                                                        {!! Form::label('datetime_out',__('fleet.datetime_out'), ['class' => 'form-label']) !!}--}}
 {{--                                                        <div class='input-group'>--}}
@@ -493,7 +502,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                            <a href="{{url('/vehicle-reviews')}}"><input type="button" class="btn" value="cancel"></a>
+                            <a href="{{url('/vehicle-reviews')}}"><input type="button" class="btn btn-cancel" value="cancel"></a>
                         </div>
                     </div>
                 </div>
