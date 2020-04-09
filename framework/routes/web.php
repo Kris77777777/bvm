@@ -159,6 +159,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::post('/{id}/delete', 'CustomerLocationController@destroy');
             Route::post('/add', 'CustomerLocationController@store');
             Route::get('/list_by_customer', 'CustomerLocationController@listLocationByCustomer');
+            Route::get('/list_province','CustomerLocationController@listProvince');
+            Route::get('/list_station','CustomerLocationController@listStation');
         });
 
         Route::get('/listAll', 'CustomersController@listAll');
