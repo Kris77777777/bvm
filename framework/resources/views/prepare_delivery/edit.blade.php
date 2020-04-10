@@ -91,7 +91,7 @@
                                                         <span class="input-group-text"> <span
                                                                     class="fa fa-calendar"></span></span>
                                                 </div>
-                                                {!! Form::text('deliveryDate', $data->delivery_date,['class'=>'form-control','required']) !!}
+                                                {!! Form::text('deliveryDate', $data->delivery_date,['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}
                                             </div>
                                         </div>
                                     </div>
@@ -103,12 +103,14 @@
                                                         <span class="input-group-text"> <span
                                                                     class="fa fa-calendar"></span></span>
                                                 </div>
-                                                {!! Form::text('expectedDate', $data->expected_date,['class'=>'form-control','required']) !!}
+                                                {!! Form::text('expectedDate', $data->expected_date,['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">
+
+                                @if($data->status == 'preparation')
+                                    <div class="row">
                                     <h3>- Add Compartments to Truck</h3>
                                     <div class="col-md-12">
                                         <table class="table table-bordered">
@@ -138,7 +140,7 @@
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
                                                 <td>
-                                                    <button class="btn btn-success"
+                                                    <button class="btn btn-success" type="button"
                                                             @click="selectCompartment(index)"
                                                             v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">
                                                         Select
@@ -153,6 +155,8 @@
                                         </table>
                                     </div>
                                 </div>
+                                @endif
+
                                 <div class="row" v-if="data.vehicle_id">
                                     <h3>- Compartments Availability - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12">
@@ -191,7 +195,9 @@
                                                 <th>Customer</th>
                                                 <th>Booking Date</th>
                                                 <th>Expected Delivery Date</th>
-                                                <th>Action</th>
+                                                @if($data->status == 'preparation')
+                                                    <th>Action</th>
+                                                @endif
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -206,11 +212,13 @@
                                                 <td>@{{ booking_compartment.customer_name }}</td>
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                                <td>
-                                                    <button class="btn btn-danger"
-                                                            @click="removeSelectCompartment(index)">Remove
-                                                    </button>
-                                                </td>
+                                                @if($data->status == 'preparation')
+                                                    <td>
+                                                        <button class="btn btn-danger"
+                                                                @click="removeSelectCompartment(index)">Remove
+                                                        </button>
+                                                    </td>
+                                                @endif
                                             </tr>
                                             </tbody>
                                         </table>
@@ -222,13 +230,16 @@
                                             {!! Form::label('note', __('fleet.description'), ['class' => 'form-label']) !!}
                                             <textarea class="form-control" name="description"
                                                       v-model="data.description" rows="5"
-                                                      style="resize: vertical"></textarea>
+                                                      style="resize: vertical" {{$data->status == 'preparation' ? '' : 'disabled'}}></textarea>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="blank"></div>
                                 <div class="col-md-12">
-                                    <button type="button" @click="submit()" class="btn btn-success">Submit</button>
+                                    @if($data->status == 'preparation')
+                                        <button type="button" @click="submit()" class="btn btn-success">Submit</button>
+                                    @endif
+
                                     <a href="{{ url('prepare_delivery')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>

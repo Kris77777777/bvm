@@ -86,7 +86,7 @@
                                                 @endif
 
                                                 @if($booking->status == 'pending')
-                                                    <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#deleteModal">
+                                                    <a class="dropdown-item" data-toggle="modal" data-target="#deleteModal-{{$booking->id}}">
                                                         <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
                                                         @lang('fleet.cancel')
                                                     </a>
@@ -95,6 +95,7 @@
                                         </div>
                                     </td>
                                 </tr>
+
                                 @if($booking->status == 'pending' || $booking->can_confirm != 1)
                                     <div id="myModal-{{$booking->id}}" class="modal fade" role="dialog">
                                         <div class="modal-dialog">
@@ -117,7 +118,7 @@
                                 @endif
 
                                 @if($booking->status == 'pending')
-                                    <div id="deleteModal" class="modal fade" role="dialog">
+                                    <div id="deleteModal-{{$booking->id}}" class="modal fade" role="dialog">
                                         <div class="modal-dialog">
                                             <!-- Modal content-->
                                             <div class="modal-content">
@@ -129,9 +130,7 @@
                                                     <p>@lang('fleet.confirm_cancel')</p>
                                                 </div>
                                                 <div class="modal-footer">
-                                                    <button id="del_btn" class="btn btn-danger" type="button"
-                                                            data-id="{{$booking->id}}"
-                                                            data-recordid="{{$booking->id}}">@lang('fleet.cancel')
+                                                    <button id="del_btn" class="btn btn-danger" type="button" onclick="cancel_booking({{$booking->id}})">@lang('fleet.confirm')
                                                     </button>
                                                     <button type="button" class="btn btn-default"
                                                             data-dismiss="modal">@lang('fleet.close')</button>
@@ -174,24 +173,22 @@
             });
         }
 
-        $('#del_btn').on('click', function () {
-            var bookingID = $(this).data('recordid');
-            var token = $(this).data('token');
-            $('#deleteModal').hide();
+        function cancel_booking(id)
+        {
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '{{url("")}}' + '/booking/' + bookingID + '/cancel',
+                url: '{{url("")}}' + '/booking/' + id + '/cancel',
                 type: 'POST',
-                data: {id: bookingID},
+                data: {id: id},
                 dataType: 'json',
             }).done(function () {
-                alert("Success.");
+                alert('Cancel booking successfully.');
                 location.reload();
             }).fail(function () {
-                location.reload();
+                // location.reload();
             });
-        });
+        }
     </script>
 @endsection

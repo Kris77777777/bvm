@@ -25,6 +25,16 @@ class PrepareDelivery extends Model
         return $this->belongsToMany(Compartment::class, 'booking_compartments', 'prepare_delivery_id', 'prepare_delivery_compartment_id');
     }
 
+    public function canceled_bookings()
+    {
+        return $this->belongsToMany(Booking::class, 'canceled_prepare_delivery_bookings')->withPivot('product_id', 'customer_location_id', 'compartment_id');
+    }
+
+    public function canceled_compartments()
+    {
+        return $this->belongsToMany(Compartment::class, 'canceled_prepare_delivery_bookings');
+    }
+
     public function vehicle()
     {
         return $this->belongsTo(VehicleModel::class)->withTrashed();
@@ -37,7 +47,7 @@ class PrepareDelivery extends Model
 
     public static function listAdmin($params)
     {
-        return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer')
+        return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer', 'canceled_bookings.customer', 'canceled_compartments')
                     ->orderBy($params['order'], $params['sort'])
                     ->paginate(15);
     }

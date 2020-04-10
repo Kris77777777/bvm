@@ -108,7 +108,7 @@
                                         <td>@{{ booking_compartment.booking_date }}</td>
                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
                                         <td>
-                                            <button class="btn btn-success" @click="selectCompartment(index)"
+                                            <button class="btn btn-success" type="button" @click="selectCompartment(index)"
                                                     v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">
                                                 Select
                                             </button>

@@ -32,14 +32,16 @@
                         <tbody>
                         @foreach($data as $key => $list)
                             <tr class="breakrow">
-                                <td class="btn_detail"></td>
+                                <td class="btn_detail">
+                                    <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                </td>
                                 <td>{{ $data->firstItem() + $key }}</td>
                                 <td>{{ $list->id }}</td>
                                 <td>{{ $list->vehicle->license_plate }}</td>
                                 <td>{{ $list->direction->name }}</td>
                                 <td>{{ formatDateTime($list->delivery_date) }}</td>
                                 <td>{{ formatDateTime($list->expected_date) }}</td>
-                                <td>{{ $list->bookings->count() }}</td>
+                                <td>{{ $list->status == 'canceled' ? $list->canceled_bookings->count() : $list->bookings->count() }}</td>
                                 <td style="text-transform: capitalize;
                                 @switch ($list->status)
                                 @case('preparation')
@@ -53,7 +55,7 @@
                                 @case('start_delivery')
                                         color:#3674B3;
                                 @break
-                                @case('cancelled')
+                                @case('canceled')
                                         color:#FA8072;
                                 @break
                                 @case('completed')
@@ -70,8 +72,13 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             <a href="{{url('prepare_delivery/'.$list->id.'/edit')}}"
                                                class="dropdown-item">
-                                                <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                @lang('fleet.edit')
+                                                @if($list->status == 'preparation')
+                                                    <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                    @lang('fleet.edit')
+                                                @else
+                                                    <span class="fa fa-info-circle" aria-hidden="true"style="color:#275380"></span>
+                                                    @lang('fleet.detail')
+                                                @endif
                                             </a>
                                             @if($list->status == 'preparation')
                                                 <a class="dropdown-item" data-toggle="modal"
@@ -80,9 +87,8 @@
                                                           style="font-size:18px"></span>
                                                     @lang('fleet.confirm')
                                                 </a>
-                                                <a class="dropdown-item" data-id="{{$list->id}}" data-toggle="modal"
-                                                   data-target="#cancel-{{$list->id}}">
-                                                    <span class="fa fa-ban text-danger" aria-hidden="true"></span>
+                                                <a class="dropdown-item"data-toggle="modal" data-target="#deleteModal-{{$list->id}}">
+                                                    <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
                                                     @lang('fleet.cancel')
                                                 </a>
                                             @endif
@@ -93,17 +99,12 @@
                                                           style="font-size:18px"></span>
                                                     @lang('fleet.approve')
                                                 </a>
-                                                <a class="dropdown-item" data-id="{{$list->id}}" data-toggle="modal"
-                                                   data-target="#cancel-{{$list->id}}">
-                                                    <span class="fa fa-ban text-danger" aria-hidden="true"></span>
-                                                    @lang('fleet.cancel')
-                                                </a>
                                             @endif
                                         </div>
                                     </div>
                                 </td>
                             </tr>
-                            <tr class="datarow">
+                            <tr class="datarow" style="display: none;">
                                 <td colspan="9">
                                     <table class="table table-striped">
                                         <thead>
@@ -120,13 +121,13 @@
                                         <tbody>
                                         @php($product_ids = [])
                                         @php($compartment_ids = [])
-                                        @foreach($list->bookings as $booking)
+                                        @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
                                             @php($product_ids[] = $booking->pivot->product_id)
-                                            @php($compartment_ids[] = $booking->pivot->prepare_delivery_compartment_id)
+                                            @php($compartment_ids[] = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->prepare_delivery_compartment_id)
                                         @endforeach
                                         @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
                                         @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
-                                        @foreach($list->bookings as $booking)
+                                        @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
                                             <tr>
                                                 <td>
                                                     {{ $loop->iteration }}
@@ -139,7 +140,8 @@
                                                 </td>
                                                 <td>
                                                     @if (filled($compartments))
-                                                        {{ optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->name . ' - ' . optional(optional($compartments[$booking->pivot->prepare_delivery_compartment_id])->first())->amount }}
+                                                        @php($compartment_id = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->prepare_delivery_compartment_id)
+                                                        {{ optional(optional($compartments[$compartment_id])->first())->name . ' - ' . optional(optional($compartments[$compartment_id])->first())->amount }}
                                                     @endif
                                                 </td>
                                                 <td>
@@ -179,12 +181,32 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <div id="deleteModal-{{$list->id}}" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <!-- Modal content-->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Cancel Delivery</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Are sure to cancel Delivery?</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button class="btn btn-danger" type="button" onclick="cancel_delivery({{$list->id}})">@lang('fleet.cancel')
+                                                </button>
+                                                <button type="button" class="btn btn-default"
+                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             @endif
 
                             @if($list->status == 'confirmed')
                                 @include('prepare_delivery.approve')
                             @endif
-                            @include('prepare_delivery.cancel')
                         @endforeach
                         </tbody>
                     </table>
@@ -198,28 +220,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Modal -->
-    <div id="deleteModal" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-            <!-- Modal content-->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">@lang('fleet.delete')</h4>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete')</p>
-                </div>
-                <div class="modal-footer">
-                    <button id="del_btn" class="btn btn-danger" type="button"
-                            data-submit="">@lang('fleet.delete')</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Modal -->
 @endsection
 
 @section("script")
@@ -246,20 +246,34 @@
             });
         }
 
-        $("#del_btn").on("click", function () {
-            var id = $(this).data("submit");
-            $("#form_" + id).submit();
-        });
-        $('#deleteModal').on('show.bs.modal', function (e) {
-            var id = e.relatedTarget.dataset.id;
-            $("#del_btn").attr("data-submit", id);
-        });
+        function cancel_delivery(id)
+        {
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/prepare_delivery/' + id + '/cancel',
+                type: 'POST',
+                data: {id: id},
+                dataType: 'json',
+            }).done(function () {
+                alert('Cancel Delivery successfully.');
+                location.reload();
+            }).fail(function (e) {
+                console.log(e);
+                alert("Someting weng wrong");
+            });
+        }
 
         $(document).ready(function () {
-            $(".datarow").hide();
-            $(".btn_detail").html("<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>");
-            $(".btn_detail").click(function () {
-                $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+            $(".btn_detail").click(async function () {
+                await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+                if($(this).hasClass('active')) {
+                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
+                } else {
+                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);
+                }
+                $(this).toggleClass('active');
             });
         });
     </script>
