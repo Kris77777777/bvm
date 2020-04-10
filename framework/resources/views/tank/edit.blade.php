@@ -2,7 +2,7 @@
 @extends('layouts.app')
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('station')}}">Tanks</a></li>
-    <li class="breadcrumb-item active">New Tank</li>
+    <li class="breadcrumb-item active">Edit Tank</li>
 @endsection
 @section('content')
     <div class="row">

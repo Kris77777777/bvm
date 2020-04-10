@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProductRequest;
 use App\Model\Province;
-use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 
 class ProvinceController extends Controller
@@ -23,7 +23,7 @@ class ProvinceController extends Controller
         }
     }
 
-    public function store(Request $request){
+    public function store(ProductRequest $request){
         try {
             Province::create($request->only(['code', 'name', 'noted']));
             return redirect('/province');
@@ -44,7 +44,7 @@ class ProvinceController extends Controller
         }
     }
 
-    public function update(Request $request){
+    public function update(ProductRequest $request){
         try{
             $province=Province::find($request->id);
             if($province) {

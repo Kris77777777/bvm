@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Model\Station;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
-
+use App\Http\Requests\StationRequest;
 class StationController extends Controller
 {
     public function index(){
@@ -19,11 +19,8 @@ class StationController extends Controller
         return view('station.create');
     }
 
-    public function store(Request $request){
+    public function store(StationRequest $request){
         try{
-            $request->validate([
-                'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/'
-            ]);
 
             Station::create($request->only(['code','name','maximum_storage_capacity']));
 
@@ -45,12 +42,8 @@ class StationController extends Controller
         }
     }
 
-    public function update(Request $request){
+    public function update(StationRequest $request){
         try{
-            $request->validate([
-                'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/'
-            ]);
-
            $station=Station::find($request->id);
            if($station){
                $station->update($request->only(['code','name','maximum_storage_capacity']));

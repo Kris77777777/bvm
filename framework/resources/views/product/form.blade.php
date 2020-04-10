@@ -21,7 +21,7 @@
         <div class="col-md-12">
             <div class="form-group">
                 <label class="col-xs-5 control-label">@lang('fleet.description')</label>
-                <textarea class="form-control" name="product_description" rows="5" v-model="product.description" required ></textarea>
+                <textarea class="form-control" name="product_description" rows="5" v-model="product.description" ></textarea>
             </div>
         </div>
 {{--        <div class="form-group form-md-line-input">--}}

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url("/product")}}">@lang('fleet.products')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.addProducts')</li>
+    <li class="breadcrumb-item active">Edit Product</li>
 @endsection
 @section('content')
     <div class="row">
@@ -17,17 +17,17 @@
             @endif
             <div class="card card-success" id="creatProduct">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.addVehicle')</h3>
+                    <h3 class="card-title">Edit Product</h3>
                 </div>
                 <div class="card-body">
                     <div class="tab-content">
+                        <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="info-tab">
                             <form method="post" class="form-horizontal" action="{{url('product\update')}}"
                                   enctype="multipart/form-data">
                                 {{ csrf_field() }}
                                 <input type="hidden" name="id" value="{{$product->id}}" required>
                                 <div class="row card-body">
-                                    <p>The<b style="color:red;">*</b> field are required</p>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>

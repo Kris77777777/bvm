@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 use App\Model\Direction;
 use Illuminate\Http\Request;
+use App\Http\Requests\DirectionRequest;
 use Exception;
 use DB;
 
@@ -21,7 +22,7 @@ class DirectionController extends Controller
         return view('direction.create');
     }
 
-    public function store(Request $request){
+    public function store(DirectionRequest $request){
         try{
             Direction::create(['name'=>$request->name,'description'=>$request->description]);
             return redirect('direction');
@@ -36,7 +37,7 @@ class DirectionController extends Controller
         return view('direction.edit',compact('direction'));
     }
 
-    public function update(Request $request)
+    public function update(DirectionRequest $request)
     {
         try {
             DB::BeginTransaction();
@@ -58,7 +59,7 @@ class DirectionController extends Controller
         }
     }
 
-    public function destroy(Request $request)
+    public function destroy(DirectionRequest $request)
     {
         Direction::where('id',$request->id)->delete();
 

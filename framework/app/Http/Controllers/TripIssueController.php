@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TripIssueRequest;
 use App\Model\TripIssue;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
@@ -17,7 +18,7 @@ class TripIssueController extends Controller
         return view('tripIssue.create');
     }
 
-    public function store(Request $request)
+    public function store(TripIssueRequest $request)
     {
          try {
              TripIssue::create($request->only(['name', 'noted']));
@@ -34,7 +35,7 @@ class TripIssueController extends Controller
         return view('tripIssue.edit', ['trip_issue' => $trip_issue]);
     }
 
-    public function update(Request $request){
+    public function update(TripIssueRequest $request){
         try{
             $trip_issue=TripIssue::find($request->id);
             if($trip_issue) {
