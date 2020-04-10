@@ -37,7 +37,7 @@ class CustomerAuthForgetToken extends Model
      * @param $customer
      * @return array
      */
-    public static function generateForgetCode($user){
+    public static function generateForgetCode($customer){
         $code = '';
         for ($i = 0; $i < 4; $i++) {
             $code .= rand(0, 9);
@@ -46,7 +46,7 @@ class CustomerAuthForgetToken extends Model
         $now = DateLib::getNow();
         $expire_minute = 15;
         $authForgetToken = self::create([
-            'email' => $user->email,
+            'email' => $customer->email,
             'verify_code' => $code,
             'expire_at' => $now->addMinutes($expire_minute)
         ]);
@@ -54,15 +54,15 @@ class CustomerAuthForgetToken extends Model
         // send verification code here
         $data = [
             'code' => $code,
-            'name'  => $user->user_name
+            'name'  => $customer->name
         ];
-        $user = [
+        $customer = [
             [
-                'email' => $user->email,
-                'name'  => $user->user_name
+                'email' => $customer->email,
+                'name'  => $customer->name
             ]
         ];
-        MailLib::sendMailUsers('api.mail.verifycode', 'Verify Code', $data, $user);
+        MailLib::sendMailUsers('api.mail.verifycode', 'Verify Code', $data, $customer);
 
         return $authForgetToken;
     }

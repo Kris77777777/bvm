@@ -105,6 +105,12 @@ Route::namespace ('Api')->group(function () {
             Route::post('login', 'DriverAuthController@login');
             Route::post('logout', 'DriverAuthController@logout')->middleware('driver.auth');
 
+            Route::group(['prefix' => 'forget'], function () {
+                Route::post('/', 'DriverAuthController@generateForgetCode');
+                Route::post('/verify', 'DriverAuthController@verifyForgetCode');
+                Route::post('/reset', 'DriverAuthController@resetPassword');
+            });
+
             Route::group(['prefix' => 'profile', 'middleware' => 'driver.auth'], function () {
                 Route::get('', 'DriverController@getProfile');
                 Route::post('', 'DriverController@updateProfile');

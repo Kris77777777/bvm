@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\Api\Driver\Auth\DriverGenerateForgetCodeRequest;
+use App\Http\Requests\Api\Driver\Auth\DriverResetPasswordRequest;
+use App\Http\Requests\Api\Driver\Auth\DriverVerifyForgetCodeRequest;
 use App\Http\Requests\Api\Driver\Auth\DriverLoginRequest;
+use App\Model\DriverAuthForgetToken;
 use App\Model\Driver;
 use App\Model\DriverLoginAccess;
 use Illuminate\Http\Request;
@@ -11,30 +15,6 @@ use Exception;
 
 class DriverAuthController extends ApiController
 {
-//    public function verifyCode(DriverVerifyForgetCodeRequest $request) {
-//        DB::beginTransaction();
-//        try {
-//            $request->merge(['phone_number' => phone($request->phone_number, 'kh')]);
-//            $driver = Driver::verifyCode($request);
-//
-//            if(!$driver || $driver === -1) {
-//                return self::fail(__('messages.validation.invalid_verify_code'));
-//            }
-//
-//            DB::commit();
-//            return $this->ok($driver);
-//        } catch (Exception $e) {
-//            DB::rollback();
-//            return $this->fail($e->getMessage(), 500);
-//        }
-//    }
-
-    /**
-     * User Login
-     *
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function login(DriverLoginRequest $request)
     {
         DB::beginTransaction();
@@ -54,12 +34,6 @@ class DriverAuthController extends ApiController
         }
     }
 
-    /**
-     * User Logout
-     *
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function logout(Request $request)
     {
         DB::beginTransaction();
@@ -74,26 +48,60 @@ class DriverAuthController extends ApiController
         }
     }
 
-//    /**
-//     * Add Push Token
-//     *
-//     * @param DriverAddPushTokenRequest $request
-//     * @return \Illuminate\Http\JsonResponse
-//     */
-//    public function addPushToken(DriverAddPushTokenRequest $request) {
-//        DB::beginTransaction();
-//        try{
-//            AuthorizeToken::where('push_token', $request->push_token)
-//                ->update(['push_token' => null]);
-//
-//            AuthorizeToken::where('token', $request['authorize_token'])
-//                ->update(['push_token' => $request->push_token]);
-//
-//            DB::commit();
-//            return self::ok("Adding push token successfully!");
-//        }catch (Exception $ex) {
-//            DB::rollback();
-//            return self::fail($ex->getMessage(), 500);
-//        }
-//    }
+    public function generateForgetCode(DriverGenerateForgetCodeRequest $request)
+    {
+        try {
+            $driver = Driver::where('email', $request->email)->first();
+
+            if (empty($driver)) {
+                return $this->fail('Invalid email address');
+            }
+
+            $response = DriverAuthForgetToken::generateForgetCode($driver);
+            return self::ok($response);
+        } catch (Exception $e) {
+            DB::rollback();
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function verifyForgetCode(DriverVerifyForgetCodeRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $verify_code = DriverAuthForgetToken::verifyCode($request->email, $request->code);
+            DB::commit();
+            if(!empty($verify_code)) {
+                return self::ok([
+                    'token' => $verify_code
+                ]);
+            } else {
+                return self::fail('Verify code is invalid');
+            }
+        } catch (Exception $ex) {
+            DB::rollback();
+            return self::fail($ex->getMessage(), 500);
+        }
+    }
+
+    public function resetPassword(DriverResetPasswordRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $verify_code = DriverAuthForgetToken::verifyForgetToken($request->token, $request->email);
+            if(!empty($verify_code)) {
+                $driver = Driver::where('email', $request->email)->first();
+                $driver->password = bcrypt($request->password);
+                $driver->save();
+                DB::commit();
+                return self::ok('Reset password successfully');
+            } else {
+                DB::rollback();
+                return self::fail('Expired token');
+            }
+        } catch (Exception $ex) {
+            DB::rollback();
+            return self::fail($ex->getMessage(), 500);
+        }
+    }
 }
