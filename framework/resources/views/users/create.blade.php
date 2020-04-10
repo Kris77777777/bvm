@@ -106,15 +106,16 @@
                             </ul>
                         </div>
                     @endif
+                        <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['route' => 'users.store','files'=>true,'method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}
+                                {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::text('first_name', null,['class' => 'form-control','required']) !!}
                             </div>
                             <div class="form-group">
-                                {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}
+                                {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::text('last_name', null,['class' => 'form-control','required']) !!}
                             </div>
                             <div class="form-group">
@@ -138,7 +139,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
+                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
@@ -147,7 +148,7 @@
 
                             </div>
                             <div class="form-group">
-                                {!! Form::label('password', __('fleet.password'), ['class' => 'form-label']) !!}
+                                {!! Form::label('password', __('fleet.password'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span></div>

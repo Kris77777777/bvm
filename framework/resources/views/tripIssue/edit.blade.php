@@ -11,14 +11,24 @@
                     <h3 class="card-title">Edit Trip Issue</h3>
                 </div>
                 <div class="card-body">
+                    @if (count($errors) > 0)
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <div class="tab-content">
                         <div class="tab-pane active" id="info-tab">
+                            <p>The<b style="color:red;">*</b> field are required</p>
                             <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
                                 {{ csrf_field() }}
                                 <div class="row card-body">
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Trip Issue Name</label>
+                                            <label class="col-xs-5 control-label">Trip Issue Name</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="name" value="{{$trip_issue->name}}" required class="form-control" placeholder="enter trip issue name">
                                                 <input type="hidden" name="id" value="{{$trip_issue->id}}">

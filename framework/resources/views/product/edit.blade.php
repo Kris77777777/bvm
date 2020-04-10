@@ -27,9 +27,10 @@
                                 {{ csrf_field() }}
                                 <input type="hidden" name="id" value="{{$product->id}}" required>
                                 <div class="row card-body">
+                                    <p>The<b style="color:red;">*</b> field are required</p>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">@lang('fleet.product_name')</label>
+                                            <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" class="form-control" name="product_name" value="{{$product->name}}" placeholder="Name" required>
                                             </div>
@@ -37,7 +38,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">@lang('fleet.product_code')</label>
+                                            <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" class="form-control" name="product_code"
                                                        placeholder="Code" value="{{$product->code}}" required>
@@ -46,7 +47,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">@lang('fleet.description')</label>
+                                            <label class="col-xs-5 control-label">@lang('fleet.description')</label><b style="color: red">*</b>
                                             <textarea class="form-control" name="product_description"required>{{$product->description}}</textarea>
                                         </div>
                                     </div>

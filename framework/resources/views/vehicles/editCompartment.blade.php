@@ -26,24 +26,25 @@
                             </ul>
                         </div>
                     @endif
+                        <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => 'vehicle/compartment/'.$compartment->id.'/update','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('name', __('Name'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="name" value="{{$compartment->name}}">
+                                {!! Form::label('name', __('Name'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                <input type="text" class="form-control" name="name" value="{{$compartment->name}}" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('na', __('License Plate'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" value="{{$vehicleModel->license_plate}}"  disabled>
+                                {!! Form::label('na', __('License Plate'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
+                                <input type="text" class="form-control" value="{{$vehicleModel->license_plate}}"  disabled required>
                                 <input type="hidden" value="{{$compartment->vehicle_id}}" name="vehicle_id">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('id', __('Amount'), ['class' => 'form-label']) !!}
+                                {!! Form::label('id', __('Amount'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <input type="text" class="form-control" name="amount" value="{{$compartment->amount}}" required>
                             </div>
                         </div>

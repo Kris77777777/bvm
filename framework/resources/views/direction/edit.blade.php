@@ -20,11 +20,12 @@
                             </ul>
                         </div>
                     @endif
+                        <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => 'direction/update','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('name', __('fleet.direction_name'), ['class' => 'form-label']) !!}
+                                <label>Direction<h style="color:red">*</h></label>
                                 <input type="hidden" value="{{$direction->id}}" name="id">
                                 <input type="text" class="form-control" name="name" value="{{$direction->name}}" required>
                             </div>
@@ -32,7 +33,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('descript', __('fleet.description'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="description" value="{{$direction->description}}" required>
+                                <input type="text" class="form-control" name="description" value="{{$direction->description}}">
                             </div>
                         </div>
                     </div>

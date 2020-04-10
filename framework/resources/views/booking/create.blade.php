@@ -33,21 +33,22 @@
                             <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
                             <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                         </div>
+                            <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
-                                    <select id="customer_id" name="customer_id" data-vv-as="customer"  v-validate="'required'" class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()'>
+{{--                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
+                                    <label>Select Customer<h style="color: red">*</h></label>
+                                    <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()'>
                                         @foreach($customers as $customer)
                                             <option value='{{$customer->id}}'>{{ $customer->name }}</option>
                                         @endforeach
                                     </select>
-                                    <span class="help-block" style="color:red">@{{ errors.first('customer_id') }}</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Tel</label>
+                                    <label>Tel<h style="color: red">*</h></label>
                                     {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-if' => '!customer_id']) !!}
                                     @foreach($customers as $customer)
                                         {!! Form::text('customer_tel', $customer->mobno, ['class'=>'form-control', 'readonly', 'required', 'v-else-if' => 'customer_id == ' . $customer->id]) !!}
@@ -59,7 +60,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
+                                    <label>Expected Delivery<h style="color: red">*</h></label>
+{{--                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
@@ -71,7 +73,8 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}
+{{--                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}--}}
+                                    <label>Status<h style="color: red">*</h></label>
                                     <input type="text" id="status" name="status" value="Pending" class="form-control" readonly>
                                 </div>
                             </div>
@@ -83,9 +86,9 @@
                                     <thead class="table-info">
                                         <tr>
                                             <th>No</th>
-                                            <th>Direction - Location</th>
-                                            <th>Product</th>
-                                            <th>Truck - Compartment - Amount</th>
+                                            <th>Direction - Location<h style="color: red">*</h></th>
+                                            <th>Product<h style="color: red">*</h></th>
+                                            <th>Truck - Compartment - Amount<h style="color: red">*</h></th>
                                             <th width="125px">Action</th>
                                         </tr>
                                     </thead>
@@ -103,26 +106,23 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id" data-vv-as="customer location" v-validate="'required'">
+                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id">
                                                         <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}</option>
                                                     </select>
-                                                    <span class="help-block" style="color:red">@{{ errors.first('location_id') }}</span>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id" data-vv-as="product" v-validate="'required'">
+                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id">
                                                         <option v-for="product in products" :value="product.id">@{{ product.name }}</option>
                                                     </select>
-                                                    <span class="help-block" style="color:red">@{{ errors.first('product_id') }}</span>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" data-vv-as="compartment" name="compartment_id" v-validate="'required'">
+                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" name="compartment_id">
                                                         <option v-for="compartment in filtered_compartments" :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount }}</option>
                                                     </select>
-                                                    <span class="help-block" style="color:red">@{{ errors.first('compartment_id') }}</span>
                                                 </div>
                                             </td>
                                             <td>

@@ -22,7 +22,7 @@
                 </div>
               @endif
 			    <div class="form-group">
-					 {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}
+					 {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 					   	<select id="vehicle_id" name="vehicle_id" class="form-control" required>
 							<option value="">-</option>
 							@foreach($vehicles as $vehicle)

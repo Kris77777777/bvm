@@ -26,14 +26,14 @@
                             </ul>
                         </div>
                     @endif
-
+                        <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['route' => 'work_order.store','method'=>'post']) !!}
                     {!! Form::hidden('user_id',Auth::user()->id)!!}
                     {!! Form::hidden('type','Created')!!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('vehicle_id',__('fleet.vehicle'), ['class' => 'form-label']) !!}
+                                {!! Form::label('vehicle_id',__('fleet.vehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <select id="vehicle_id" name="vehicle_id" class="form-control" required>
                                     <option value="">-</option>
                                     @foreach($vehicles as $vehicle)
@@ -44,7 +44,7 @@
 
                             </div>
                             <div class="form-group">
-                                {!! Form::label('required_by', __('fleet.required_by'), ['class' => 'form-label']) !!}
+                                {!! Form::label('required_by', __('fleet.required_by'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><span
                                                     class="fa fa-calendar"></span></div>
@@ -68,7 +68,7 @@
 
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('vendor_id',__('fleet.vendor'), ['class' => 'form-label']) !!}
+                                {!! Form::label('vendor_id',__('fleet.vendor'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <select id="vendor_id" name="vendor_id" class="form-control" required>
                                     <option value="">-</option>
                                     @foreach($vendors as $vendor)
@@ -79,12 +79,12 @@
 
 
                             <div class="form-group">
-                                {!! Form::label('status',__('fleet.status'), ['class' => 'form-label']) !!}
+                                {!! Form::label('status',__('fleet.status'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::select('status',["Pending"=>"Pending", "Processing"=>"Processing", "Completed"=>"Completed","Hold"=>"Hold"],null,['class' => 'form-control','required']) !!}
                             </div>
 
                             <div class="form-group">
-                                {!! Form::label('price',__('fleet.price'), ['class' => 'form-label']) !!}
+                                {!! Form::label('price',__('fleet.price'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">{{Hyvikk::get('currency')}}</span></div>

@@ -20,6 +20,7 @@
                     <h3 class="card-title">@lang('menu.addProduct')</h3>
                 </div>
                 <div class="card-body">
+                    <p>The<b style="color:red;">*</b> field are required</p>
                     <div class="tab-content">
                         <div class="tab-pane active" id="info-tab">
                             <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">

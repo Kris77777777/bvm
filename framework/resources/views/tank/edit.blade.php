@@ -12,14 +12,24 @@
                     <h3 class="card-title">Edit Tank</h3>
                 </div>
                 <div class="card-body">
+                    @if (count($errors) > 0)
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <div class="tab-content">
                         <div class="tab-pane active" id="info-tab">
+                            <p>The<b style="color:red;">*</b> field are required</p>
                             <form  method="post" class="form-horizontal" action="{{url('tank\update')}}" enctype="multipart/form-data">
                                 {{ csrf_field() }}
                                 <div class="row card-body">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Product by airbag</label>
+                                            <label class="col-xs-5 control-label">Product by airbag</label><b style="color: red;">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="product_by_airbag" value="{{$tank->product_by_airbag}}" required class="form-control" placeholder="enter product by airbag">
                                                 <input type="hidden" name="id" value="{{$tank->id}}">
@@ -28,49 +38,35 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Maximum oil height</label>
+                                            <label class="col-xs-5 control-label">Maximum oil height</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
-                                                <input type="text" id="maximum_oil_height" name="maximum_oil_height" value="{{$tank->maximum_oil_height}}" class="form-control" placeholder="enter maximum oil height" required >
-                                                @error('maximum_oil_height')
-                                                <p style="color: red">*{{ $message }}(This field can input only number)</p>
-                                                @enderror
+                                                <input type="number" id="maximum_oil_height" name="maximum_oil_height" value="{{$tank->maximum_oil_height}}" class="form-control" placeholder="enter maximum oil height" required  min="0" step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Maximum storage capacity (L)</label>
-                                            <input type="text" class="form-control" value="{{$tank->maximum_storage_capacity}}" id="maximum_storage_capacity" name="maximum_storage_capacity" required >
-                                            @error('maximum_storage_capacity')
-                                            <p style="color: red">*{{ $message }}(This field can input only number)</p>
-                                            @enderror
+                                            <label class="col-xs-5 control-label">Maximum storage capacity (L)</label><b style="color: red"></b>
+                                            <input type="number" class="form-control" value="{{$tank->maximum_storage_capacity}}" id="maximum_storage_capacity" name="maximum_storage_capacity" required  min="0" step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Non recoverable amount (air)</label>
-                                            <input type="text" id="non_recoverable_amount" class="form-control" name="non_recoverable_amount" value="{{$tank->non_recoverable_amount}}" required >
-                                            @error('non_recoverable_amount')
-                                            <p style="color: red">*{{ $message }}(This field can input only number)</p>
-                                            @enderror
+                                            <label class="col-xs-5 control-label">Non recoverable amount (air)</label><b style="color: red">*</b>
+                                            <input type="number" id="non_recoverable_amount" class="form-control" name="non_recoverable_amount" value="{{$tank->non_recoverable_amount}}" required  min="0" step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">the amount of oil in the air (L)</label>
-                                            <input type="text" id="the_amount_of_oil_in_the_air" class="form-control" name="the_amount_of_oil_in_the_air" required value="{{$tank->the_amount_of_oil_in_the_air}}">
-                                            @error('the_amount_of_oil_in_the_air')
-                                            <p style="color: red">*{{ $message }}(This field can input only number)</p>
-                                            @enderror
+                                            <label class="col-xs-5 control-label">the amount of oil in the air (L)</label><b style="color: red">*</b>
+                                            <input type="number" id="the_amount_of_oil_in_the_air" class="form-control" name="the_amount_of_oil_in_the_air" required value="{{$tank->the_amount_of_oil_in_the_air}}"  min="0" step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
+
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">MT (MT)</label>
-                                            <input type="text" id="mt" class="form-control" name="mt" required value="{{$tank->mt}}">
-                                            @error('mt')
-                                            <p style="color: red">*{{ $message }}(This field can input only number)</p>
-                                            @enderror
+                                            <label class="col-xs-5 control-label">MT (MT)</label><b style="color: red">*</b>
+                                            <input type="number" id="mt" class="form-control" name="mt" required value="{{$tank->mt}}"  min="0" step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                         </div>
                                     </div>
                                     <div class="col-md-12">

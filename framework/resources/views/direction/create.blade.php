@@ -20,18 +20,20 @@
                             </ul>
                         </div>
                     @endif
+                        <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => 'direction/add','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('name', __('fleet.direction_name'), ['class' => 'form-label']) !!}
+{{--                                {!! Form::label('name', __('fleet.direction_name'), ['class' => 'form-label']) !!}--}}
+                                <label>Direction<h style="color:red">*</h></label>
                                 <input type="text" class="form-control" name="name" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('descript', __('fleet.description'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="description" required>
+                                <input type="text" class="form-control" name="description">
                             </div>
                         </div>
                     </div>

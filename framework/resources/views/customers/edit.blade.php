@@ -45,13 +45,15 @@
                     </div>
 
                     <div class="tab-content">
+                        <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="info-tab">
                             {!! Form::open(['route' => ['customers.update',$data->id],'method'=>'PATCH'])  !!}
                             {!! Form::hidden('id',$data->id) !!}
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}--}}
+                                        <label>First Name<h style="color: red">*</h></label>
                                         <input type="text" name="first_name" value="{{$data->getMeta('first_name')}}"
                                                class="form-control" required>
                                         {{--                                {!! Form::text('first_name', $data->getMeta('first_name'),['class' => 'form-control','required']) !!}--}}
@@ -59,14 +61,16 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}--}}
+                                        <label>Last Name<h style="color: red">*</h></label>
                                         <input type="text" name="last_name" value="{{$data->getMeta('last_name')}}"
                                                class="form-control" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}--}}
+                                        <label>Phone<h style="color: red">*</h></label>
                                         <div class=" input-group mb-3">
                                             <div class="input-group-prepend date">
                                                 <span class="input-group-text"><i class="fa fa-phone"></i></span>
@@ -80,7 +84,8 @@
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}--}}
+                                        <label>Email<h style="color: red">*</h></label>
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fa fa-envelope"></i></span>
@@ -93,18 +98,19 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('password',__('fleet.password'), ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('password',__('fleet.password'), ['class' => 'form-label']) !!}--}}
+                                        <label>Password<h style="color: red">*</h></label>
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fa fa-lock"></i></span>
                                             </div>
-                                            <input type="password" name="password" class="form-control" value="{{$data->password}}">
+                                            <input type="password" name="password" class="form-control" value="{{$data->password}}" required>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Customer No</label>
+                                        <label>Customer No<h style="color: red">*</h></label>
                                         <div class="input-group">
                                             <input type="text" name="customer_no" class="form-control" value="{{$data->customer_no}}" required>
                                         </div>
@@ -112,7 +118,8 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('address', __('fleet.address'), ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('address', __('fleet.address'), ['class' => 'form-label']) !!}--}}
+                                        <label>Address<h style="color: red">*</h></label>
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i
@@ -127,7 +134,8 @@
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}
+{{--                                        {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}--}}
+                                        <label>Gender<h style="color: red">*</h></label>
                                         <br>
                                         <input type="radio" name="gender" class="flat-red gender" value="1"
                                                @if($data->gender == 1) checked @endif required> @lang('fleet.male')<br>

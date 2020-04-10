@@ -22,19 +22,20 @@
                             </ul>
                         </div>
                     @endif
+                    <p>The<b style="color:red;">*</b> field are required</p>
                     <form action="#" method="post" @submit.prevent="submit">
                         @csrf
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Location Code</label>
-                                    <input type="text" class="form-control" v-model="data.location_code"  disabled>
+                                    <label>Location Code<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.location_code" required disabled>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Client No</label>
-                                    <input type="text" class="form-control" id="client_no" name="client_no" value="{{$customer_location->customer->getMeta('customer_no')}}" disabled>
+                                    <label>Client No<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" id="client_no" name="client_no" value="{{$customer_location->customer->getMeta('customer_no')}}" required disabled>
                                     <input type="hidden" value="{{$customer_location->customer_id}}" id="customer_id">
                                 </div>
                             </div>
@@ -42,108 +43,97 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Number of Location</label>
-                                    <input type="number" class="form-control" name="number_of_location" data-vv-as="Number of Location" v-model="data.number_of_location"  placeholder="Enter Number of Location" v-validate="'required'">
-                                    <span class="help-block" style="color:red">@{{ errors.first('number_of_location') }}</span>
+                                    <label>Number of Location<h style="color: red">*</h></label>
+                                    <input type="number" class="form-control" name="number_of_location" v-model="data.number_of_location"  placeholder="Enter Number of Location" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Client No Shortcut</label>
-                                    <input type="text" class="form-control" name="client_no_shortcut" data-vv-as="Client No Shortcut" v-validate="'required'" v-model="data.client_no_shortcut"  placeholder="Enter Client No Shortcut">
-                                    <span class="help-block" style="color:red">@{{ errors.first('client_no_shortcut') }}</span>
+                                    <label>Client No Shortcut<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" name="client_no_shortcut" required v-model="data.client_no_shortcut"  placeholder="Enter Client No Shortcut">
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Station Code</label>
-                                    <select class="form-control station_select2" v-select2 data-vv-as="Station Code"
-                                            v-validate="'required'" v-model="data.station_id"
+                                    <label>Station Code<h style="color: red">*</h></label>
+                                    <select class="form-control station_select2" v-select2
+                                            required v-model="data.station_id"
                                             data-drop-right="true"
                                             data-label="left"
                                             data-width="100%" id="station_id" name="station_id" @change="getStation">
                                         <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}</option>
                                     </select>
-                                    <span class="help-block" style="color:red">@{{ errors.first('station_id') }}</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Province Code</label><br>
-                                    <select class="form-control province_select2" v-select2 data-vv-as="Province Code" v-validate="'required'" v-model="data.province_id"
+                                    <label>Province Code<h style="color: red">*</h></label><br>
+                                    <select class="form-control province_select2" v-select2 required v-model="data.province_id"
                                             data-drop-right="true"
                                             data-label="left"
                                             data-width="100%" id="province_id" name="province_id" @change="getProvince">
                                         <option value=""></option>
                                         <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}</option>
                                     </select>
-                                    <span class="help-block" style="color:red">@{{ errors.first('province_id') }}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Delivery Location No</label>
-                                    <input type="text" class="form-control"  name="delivery_location_no" data-vv-as="Delivery Location No" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" v-validate="'required'">
-                                    <span class="help-block" style="color:red">@{{ errors.first('delivery_location_no') }}</span>
+                                    <label>Delivery Location No<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Sub Client</label>
-                                    <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" data-vv-as="Sub Client" v-validate="'required'"  placeholder="Enter Client No Shortcut">
-                                    <span class="help-block" style="color:red">@{{ errors.first('sub_client') }}</span>
+                                    <label>Sub Client<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required placeholder="Enter Client No Shortcut">
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Street No</label>
-                                    <input type="text" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location">
+                                    <label>Street No<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Village</label>
-                                    <input type="text" class="form-control" v-model="data.village" name="village" data-vv-as="Village" v-validate="'required'" placeholder="Village">
-                                    <span class="help-block" style="color:red">@{{ errors.first('village') }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>District</label>
-                                    <input type="text" class="form-control" v-model="data.district" data-vv-as="District" name="district" placeholder="Enter District" v-validate="'required'">
-                                    <span class="help-block" style="color:red">@{{ errors.first('district') }}</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Commune</label>
-                                    <input type="text" class="form-control" v-model="data.commune" name="commune" data-vv-as="Commune" v-validate="'required'"  placeholder="Enter Commune">
-                                    <span class="help-block" style="color:red">@{{ errors.first('commune') }}</span>
+                                    <label>Village<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.village" name="village" required placeholder="Village">
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>KM</label>
-                                    <input type="number" class="form-control" v-model="data.km" data-vv-as="KM" v-validate="'required'" name="km" placeholder="Enter KM">
-                                    <span class="help-block" style="color:red">@{{ errors.first('km') }}</span>
+                                    <label>District<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.district" name="district" placeholder="Enter District" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Contact No</label>
-                                    <input type="number" class="form-control" v-model="data.contact_no" name="contact_no" data-vv-as="Contact No" v-validate="'required'" placeholder="Enter Contact No">
-                                    <span class="help-block" style="color:red">@{{ errors.first('contact_no') }}</span>
+                                    <label>Commune<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.commune" name="commune" required  placeholder="Enter Commune">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>KM<h style="color: red">*</h></label>
+                                    <input type="number" class="form-control" v-model="data.km" required name="km" placeholder="Enter KM">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Contact No<h style="color: red">*</h></label>
+                                    <input type="number" class="form-control" v-model="data.contact_no" name="contact_no" required placeholder="Enter Contact No">
                                 </div>
                             </div>
                         </div>
@@ -151,16 +141,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nature of Truck Delivery</label>
-                                    <input type="text" class="form-control" v-model="data.nature_of_truck_delivery" name="nature_of_truck_delivery" data-vv-as="Nature of Truck Delivery" v-validate="'required'"  placeholder="Enter Natuer of Truck Delivery">
-                                    <span class="help-block" style="color:red">@{{ errors.first('nature_of_truck_delivery') }}</span>
+                                    <label>Nature of Truck Delivery<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.nature_of_truck_delivery" name="nature_of_truck_delivery" required placeholder="Enter Natuer of Truck Delivery">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Address</label>
-                                    <input type="text" class="form-control" v-model="data.address" name="address" data-vv-as="Address" v-validate="'required'" disabled>
-                                    <span class="help-block" style="color:red">@{{ errors.first('address') }}</span>
+                                    <label>Address<h style="color: red">*</h></label>
+                                    <input type="text" class="form-control" v-model="data.address" name="address" required disabled>
                                 </div>
                             </div>
                         </div>
@@ -242,7 +230,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <i class="icon-map font-red"></i>
-                                    <label>Customer Location Address</label><br>
+                                    <label>Customer Location Address<h style="color: red">*</h></label><br>
                                     <div id="leaflet_map" class="rounded-lg" style="width: 80%; height: 500px;"></div>
                                 </div>
                             </div>
@@ -250,20 +238,18 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Longitude</label>
+                                    <label>Longitude<h style="color: red">*</h></label>
                                     <div class="input-group mb-3">
-                                        <input type="text" class="form-control" id="longitude" value="{{$customer_location->longitude}}" name="longitude" data-vv-as="Longitude" v-validate="'required'">
+                                        <input type="text" class="form-control" id="longitude" value="{{$customer_location->longitude}}" name="longitude" required>
                                     </div>
-                                    <span class="help-block" style="color:red">@{{ errors.first('longitude') }}</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Latitude</label>
+                                    <label>Latitude<h style="color: red">*</h></label>
                                     <div class="input-group mb-3">
                                         <input type="text" class="form-control" id="latitude" value="{{$customer_location->latitude}}" name="latitude" data-vv-as="Latitude" v-validate="'required'">
                                     </div>
-                                    <span class="help-block" style="color:red">@{{ errors.first('latitude') }}</span>
                                 </div>
                             </div>
                         </div>
