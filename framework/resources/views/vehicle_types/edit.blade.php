@@ -87,18 +87,18 @@ input:checked + .slider:before {
 </ul>
 </div>
 @endif
-
+    <p>The<b style="color:red;">*</b> field are required</p>
 {!! Form::open(['route' => ['vehicle-types.update',$vehicle_type->id],'method'=>'PATCH','files'=>true]) !!}
 {!! Form::hidden('id',$vehicle_type->id) !!}
 {!! Form::hidden('old_type',strtolower(str_replace(' ','',$vehicle_type->vehicletype))) !!}
 <div class="row">
  <div class="form-group col-md-6">
- {!! Form::label('vehicletype', __('fleet.vehicle_type'), ['class' => 'form-label']) !!}
+ {!! Form::label('vehicletype', __('fleet.vehicle_type'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
  {!! Form::text('vehicletype', $vehicle_type->vehicletype,['class' => 'form-control','required']) !!}
  </div>
 
   <div class="form-group col-md-6">
- {!! Form::label('displayname', __('fleet.displayname'), ['class' => 'form-label']) !!}
+ {!! Form::label('displayname', __('fleet.displayname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
  {!! Form::text('displayname', $vehicle_type->displayname,['class' => 'form-control','required']) !!}
  </div>
 <div class="form-group col-md-4">
@@ -110,7 +110,7 @@ input:checked + .slider:before {
  {!! Form::file('icon',null,['class' => 'form-control']) !!}
 </div>
  <div class="form-group col-md-4">
- {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}
+ {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
  {!! Form::number('seats', $vehicle_type->seats,['class' => 'form-control','required','min'=>1]) !!}
  </div>
  <div class="form-group col-md-4" style="margin-top: 30px">

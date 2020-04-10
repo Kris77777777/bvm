@@ -56,10 +56,11 @@
 
                         <div class="tab-content">
                             <div class="tab-pane active" id="info-tab">
+                                <p>The<b style="color:red;">*</b> field are required</p>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Direction</label>
+                                            <label>Direction</label><b style="color: red">*</b>
                                             <select v-model="data.direction_id" v-select2
                                                     class="form-control direction-select2" required>
                                                 @foreach($directions as $direction)
@@ -71,7 +72,7 @@
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Truck</label>
+                                            <label>Truck</label><b style="color: red">*</b>
                                             <select v-model="data.vehicle_id" v-select2
                                                     class="form-control truck-select2" required
                                                     :readonly="selected_booking_compartments.length">
@@ -85,7 +86,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}
+                                            {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                             <div class='input-group mb-3 date'>
                                                 <div class="input-group-prepend">
                                                         <span class="input-group-text"> <span
@@ -97,7 +98,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}
+                                            {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                             <div class='input-group mb-3 date'>
                                                 <div class="input-group-prepend">
                                                         <span class="input-group-text"> <span

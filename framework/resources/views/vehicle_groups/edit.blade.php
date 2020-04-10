@@ -22,7 +22,7 @@
 </ul>
 </div>
 @endif
-
+    <p>The<b style="color:red;">*</b> field are required</p>
 {!! Form::open(['route' => ['vehicle_group.update',$data->id],'method'=>'PATCH']) !!}
 {!! Form::hidden('user_id',Auth::user()->id)!!}
 {!! Form::hidden('id',$data->id)!!}
@@ -32,7 +32,7 @@
 
 
     <div class="form-group">
-     {!! Form::label('name',__('fleet.groupName'), ['class' => 'form-label']) !!}
+     {!! Form::label('name',__('fleet.groupName'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
      {!! Form::text('name',$data->name,['class'=>'form-control','required']) !!}
 
     </div>

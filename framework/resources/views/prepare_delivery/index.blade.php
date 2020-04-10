@@ -73,7 +73,7 @@
                                                 <span class="fa fa-edit" style="color:#f0ad4e"></span>
                                                 @lang('fleet.edit')
                                             </a>
-                                            @if($list->status == 'preparation')
+                                            @if($list->status == 'preparation' || $list->status == 'Preparation')
                                                 <a class="dropdown-item" data-toggle="modal"
                                                    data-target="#myModal-{{$list->id}}">
                                                     <span class="fa fa-check-square-o text-primary" aria-hidden="true"
@@ -86,7 +86,7 @@
                                                     @lang('fleet.cancel')
                                                 </a>
                                             @endif
-                                            @if($list->status == 'confirmed')
+                                            @if($list->status == 'confirmed' || $list->status == 'Confirmed')
                                                 <a class="dropdown-item" data-toggle="modal"
                                                    data-target="#comfirm-{{$list->id}}">
                                                     <span class="fa fa-check-square-o text-primary" aria-hidden="true"
@@ -157,7 +157,7 @@
                                     </table>
                                 </td>
                             </tr>
-                            @if($list->status == 'preparation')
+                            @if($list->status == 'preparation' || $list->status =='Preparation')
                                 <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
@@ -181,7 +181,7 @@
                                 </div>
                             @endif
 
-                            @if($list->status == 'confirmed')
+                            @if($list->status == 'confirmed' || $list->status == 'Confirmed')
                                 @include('prepare_delivery.approve')
                             @endif
                             @include('prepare_delivery.cancel')

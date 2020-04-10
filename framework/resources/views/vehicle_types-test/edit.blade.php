@@ -23,13 +23,13 @@
 </ul>
 </div>
 @endif
-
+    <p>The<b style="color:red;">*</b> field are required</p>
 {!! Form::open(['route' => ['vehicle-types.update',$vehicle_type->id],'method'=>'PATCH']) !!}
 {!! Form::hidden('id',$vehicle_type->id) !!}
 {!! Form::hidden('old_type',strtolower(str_replace(' ','',$vehicle_type->type))) !!}
 <div class="row">
  <div class="form-group col-md-4">
- {!! Form::label('type',  __('fleet.vehicle_type'), ['class' => 'form-label']) !!}
+ {!! Form::label('type',  __('fleet.vehicle_type'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
  {!! Form::text('type', $vehicle_type->type,['class' => 'form-control','required']) !!}
  </div>
 </div>

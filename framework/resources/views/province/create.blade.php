@@ -11,14 +11,22 @@
                     <h3 class="card-title">Add Province</h3>
                 </div>
                 <div class="card-body">
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab">
+                    @if (count($errors) > 0)
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                            <p>The<b style="color:red;">*</b> field are required</p>
                             <form  method="post" class="form-horizontal" action="{{url('province\store')}}" enctype="multipart/form-data">
                                 {{ csrf_field() }}
                                 <div class="row card-body">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Province Code</label>
+                                            <label class="col-xs-5 control-label">Province Code</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="code" required class="form-control" placeholder="enter province code">
                                             </div>
@@ -26,7 +34,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">Province Name</label>
+                                            <label class="col-xs-5 control-label">Province Name</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="name" required class="form-control" placeholder="enter province name" >
                                             </div>
@@ -44,8 +52,6 @@
                                     </div>
                                 </div>
                             </form>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

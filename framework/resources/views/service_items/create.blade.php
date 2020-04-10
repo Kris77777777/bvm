@@ -89,10 +89,11 @@ input:checked + .slider:before {
                     </ul>
                     </div>
                   @endif
+                      <p>The<b style="color:red;">*</b> field are required</p>
                   <div class="row">
                     <div class="col-md-12">
-                      {!! Form::label('description', __('fleet.description'), ['class' => 'col-md-2 control-label']) !!}
-
+{{--                      {!! Form::label('description', __('fleet.description'), ['class' => 'col-md-2 control-label']) !!}<b style="color: red">*</b>--}}
+                      <label>Description<h style="color:red;">*</h></label>
                       <div class="col-md-10">
                           {!! Form::textarea('description', null,['class' => 'form-control','required','rows'=>'3']) !!}
                           <br/>
@@ -109,7 +110,7 @@ input:checked + .slider:before {
                         </div>
                         <div class="card-body">
 
-                            @lang('fleet.time_interval')
+                            @lang('fleet.time_interval')<b style="color: red">*</b>
 
                               <div class="row" style="margin-top: 10px;">
                                 <div class="col-md-3 col-xs-4">
@@ -167,7 +168,7 @@ input:checked + .slider:before {
                         </div>
                         <div class="card-body">
 
-                             @lang('fleet.show_reminder_time')
+                             @lang('fleet.show_reminder_time')<b style="color: red">*</b>
                              <div class="row" style="margin-top: 10px;">
                                 <div class="col-md-3">
                                   <label class="switch">

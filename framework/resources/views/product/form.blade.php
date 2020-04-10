@@ -4,7 +4,7 @@
     <div class="row card-body">
         <div class="col-md-6">
             <div class="form-group">
-                <label class="col-xs-5 control-label">@lang('fleet.product_name')</label>
+                <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
                 <div class="col-xs-6">
                     <input type="text" name="product_name" required class="form-control" placeholder="Name">
                 </div>
@@ -12,9 +12,9 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                <label class="col-xs-5 control-label">@lang('fleet.product_code')</label>
+                <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
                 <div class="col-xs-6">
-                    <input type="text" name="product_code" v-validate="required" class="form-control" placeholder="Code" required >
+                    <input type="text" name="product_code" required class="form-control" placeholder="Code" required >
                 </div>
             </div>
         </div>
@@ -50,7 +50,8 @@
 {{--        </div>--}}
 
         <div class="col-md-12">
-            <input type="file" name="product_image" class="form-control">
+            <label>Image</label><b style="color: red">*</b>
+            <input type="file" name="product_image" class="form-control" required>
         </div>
             <div class="col-md-12"></div>
         <br>

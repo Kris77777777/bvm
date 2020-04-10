@@ -27,38 +27,37 @@
                                 </ul>
                             </div>
                         @endif
+                            <p>The<b style="color:red;">*</b> field are required</p>
                             <form action="#" method="post" @submit.prevent="submit">
                                 @csrf
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Direction</label>
-                                    <select name="direction_id" v-model="data.direction_id" v-select2 class="form-control direction-select2" data-vv-as="direction"  v-validate="'required'">
+                                    <label>Direction</label><b style="color: red">*</b>
+                                    <select name="direction_id" v-model="data.direction_id" v-select2 class="form-control direction-select2" required>
                                         @foreach($directions as $direction)
                                             <option value="{{ $direction['id'] }}">{{ $direction['name'] }}</option>
                                         @endforeach
                                     </select>
-                                    <span class="help-block" style="color:red">@{{ errors.first('direction_id') }}</span>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Truck</label>
+                                    <label>Truck</label><b style="color: red">*</b>
                                     <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2" name="vehicle_id"
-                                            data-vv-as="truck"  v-validate="'required'" :readonly="selected_booking_compartments.length">
+                                           required :readonly="selected_booking_compartments.length">
                                         @foreach($vehicles as $vehicle)
                                             <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
                                         @endforeach
                                     </select>
-                                    <span class="help-block" style="color:red">@{{ errors.first('vehicle_id') }}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}
+                                    {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
@@ -69,7 +68,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}
+                                    {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>

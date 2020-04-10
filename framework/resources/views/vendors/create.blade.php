@@ -21,13 +21,13 @@
 </ul>
 </div>
 @endif
-
+    <p>The<b style="color:red;">*</b> field are required</p>
 {!! Form::open(['route' => 'vendors.store','files'=>true,'method'=>'post']) !!}
 {!! Form::hidden('user_id',Auth::user()->id)!!}
 <div class="row">
   <div class="col-md-6">
 <div class="form-group">
- {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}
+ {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 <br>
  {!! Form::file('photo',null,['class' => 'form-control','required']) !!}
 </div>
@@ -35,14 +35,14 @@
 
 <div class="col-md-6">
   <div class="form-group">
- {!! Form::label('name',__('fleet.name'), ['class' => 'form-label']) !!}
+ {!! Form::label('name',__('fleet.name'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
  {!! Form::text('name',null,['class'=>'form-control','required']) !!}
 </div>
 </div>
 
 <div class="col-md-6">
   <div class="form-group">
-   {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}
+   {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
    <div class="input-group mb-3">
   <div class="input-group-prepend">
   <span class="input-group-text"><i class="fa fa-phone"></i></span></div>
@@ -54,7 +54,7 @@
 
 <div class="col-md-6">
   <div class="form-group">
-     {!! Form::label('email',__('fleet.email'), ['class' => 'form-label']) !!}
+     {!! Form::label('email',__('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
      <div class="input-group mb-3">
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
@@ -66,7 +66,7 @@
 
 <div class="col-md-6">
       <div class="form-group">
-        {!! Form::label('type', __('fleet.vendor_type'), ['class' => 'form-label']) !!}
+        {!! Form::label('type', __('fleet.vendor_type'), ['class' => 'form-label']) !!}<b style="color:red;;">*</b>
         <div id="nothing">
           <select class="form-control" required onchange="select_type()" id="type" name="type">
             @foreach($vendor_types as $type)
@@ -79,7 +79,7 @@
 
 <div class="col-md-6">
       <div class="form-group">
-     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}
+     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
      {!! Form::text('website',null,['class'=>'form-control','required']) !!}
 
     </div>
@@ -87,7 +87,7 @@
 
 <div class="col-md-6">
    <div class="form-group">
-   {!! Form::label('address1',__('fleet.address1'), ['class' => 'form-label']) !!}
+   {!! Form::label('address1',__('fleet.address1'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
    <div class="input-group mb-3">
   <div class="input-group-prepend">
   <span class="input-group-text"><i class="fa fa-address-book-o" aria-hidden="true"></i></span></div>
@@ -112,7 +112,7 @@
 <div class="col-md-6">
 
           <div class="form-group">
-           {!! Form::label('city',__('fleet.city'), ['class' => 'form-label']) !!}
+           {!! Form::label('city',__('fleet.city'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
            {!! Form::text('city',null,['class'=>'form-control','required']) !!}
          </div>
          <div class="form-group">

@@ -27,7 +27,7 @@
 {!! Form::open(['route' => ['vendors.update',$data->id],'files'=>true,'method'=>'PATCH']) !!}
 {!! Form::hidden('user_id',Auth::user()->id)!!}
 {!! Form::hidden('id',$data->id) !!}
-
+    <p>The<b style="color:red;">*</b> field are required</p>
 <div class="row">
   <div class="col-md-6">
   	<div class="form-group">
@@ -42,14 +42,14 @@
 
 <div class="col-md-6">
   <div class="form-group">
-   {!! Form::label('name',__('fleet.name'), ['class' => 'form-label']) !!}
+   {!! Form::label('name',__('fleet.name'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
    {!! Form::text('name',$data->name,['class'=>'form-control','required']) !!}
   </div>
 </div>
 
 <div class="col-md-6">
             <div class="form-group">
-           {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}
+           {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
           <div class="input-group mb-3">
           <div class="input-group-prepend">
           <span class="input-group-text"><i class="fa fa-phone"></i></span></div>
@@ -60,7 +60,7 @@
 
 <div class="col-md-6">
    <div class="form-group">
-   {!! Form::label('email',__('fleet.email'), ['class' => 'form-label']) !!}
+   {!! Form::label('email',__('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
   <div class="input-group mb-3">
   <div class="input-group-prepend">
   <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
@@ -87,14 +87,14 @@
 
 <div class="col-md-6">
       <div class="form-group">
-     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}
+     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
      {!! Form::text('website',$data->website,['class'=>'form-control','required']) !!}
 
     </div>
 </div>
 <div class="col-md-6">
    <div class="form-group">
-   {!! Form::label('address1',__('fleet.address1'), ['class' => 'form-label']) !!}
+   {!! Form::label('address1',__('fleet.address1'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
   <div class="input-group mb-3">
   <div class="input-group-prepend">
   <span class="input-group-text"><i class="fa fa-address-book-o"></i></span></div>
@@ -118,7 +118,7 @@
 
 <div class="col-md-6">
           <div class="form-group">
-           {!! Form::label('city',__('fleet.city'), ['class' => 'form-label']) !!}
+           {!! Form::label('city',__('fleet.city'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
            {!! Form::text('city',$data->city,['class'=>'form-control','required']) !!}
          </div>
          <div class="form-group">

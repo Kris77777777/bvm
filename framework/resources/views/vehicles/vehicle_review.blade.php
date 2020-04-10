@@ -28,11 +28,11 @@
 
                     {!! Form::open(['url' => 'vehicle/store-vehicle-review','method'=>'post']) !!}
                     {!! Form::hidden('user_id',Auth::user()->id)!!}
-
+                        <p>The<b style="color:red;">*</b> field are required</p>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}
+                                {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <select id="vehicle_id" name="vehicle_id" class="form-control" required>
                                     <option value=""></option>
                                     @foreach($vehicles as $vehicle)
@@ -44,19 +44,19 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('reg_no',__('fleet.reg_no'), ['class' => 'form-label']) !!}
+                                {!! Form::label('reg_no',__('fleet.reg_no'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::text('reg_no',null,['class'=>'form-control','required']) !!}
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('kms_out',__('fleet.kms_out')." (".Hyvikk::get('dis_format').")", ['class' => 'form-label']) !!}
+                                {!! Form::label('kms_out',__('fleet.kms_out')." (".Hyvikk::get('dis_format').")", ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::number('kms_out',null,['class'=>'form-control','required']) !!}
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('kms_in',__('fleet.kms_in')." (".Hyvikk::get('dis_format').")", ['class' => 'form-label']) !!}
+                                {!! Form::label('kms_in',__('fleet.kms_in')." (".Hyvikk::get('dis_format').")", ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::number('kms_in',null,['class'=>'form-control','required']) !!}
                             </div>
                         </div>

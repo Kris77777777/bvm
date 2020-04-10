@@ -22,14 +22,14 @@
 </ul>
 </div>
 @endif
-
+    <p>The<b style="color:red;">*</b> field are required</p>
 {!! Form::open(['route' => 'vehicle_group.store','method'=>'post']) !!}
 {!! Form::hidden('user_id',Auth::user()->id)!!}
 
 <div class="row">
   <div class="col-md-6">
     <div class="form-group">
-     {!! Form::label('name',__('fleet.groupName'), ['class' => 'form-label']) !!}
+     {!! Form::label('name',__('fleet.groupName'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
      {!! Form::text('name',null,['class'=>'form-control','required']) !!}
     </div>
 

@@ -35,7 +35,7 @@
                             <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
                             <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                         </div>
-
+                            <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="nav-tabs-custom">
                             <ul class="nav nav-pills custom">
                                 <li class="nav-item"><a class="nav-link active" href="#info-tab"
@@ -56,7 +56,8 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
+{{--                                                {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
+                                              <label>Select Customer<h style="color: red">*</h></label>
                                                 <input type="text" class="form-control"
                                                        value='{{$booking->customer->name ?? null}}'
                                                        readonly>
@@ -64,7 +65,7 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label>Tel</label>
+                                                <label>Tel<h style="color: red">*</h></label>
                                                 {!! Form::text('customer_tel', $booking->customer->mobno ?? null, ['class'=>'form-control', 'readonly', 'required']) !!}
                                             </div>
                                         </div>
@@ -72,7 +73,8 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
+{{--                                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
+                                                Expected Delivery<h style="color: red">*</h>
                                                 <div class='input-group mb-3 date'>
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"> <span
@@ -87,7 +89,8 @@
 
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}
+{{--                                                {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}--}}
+                                                <label>Status<h style="color: red">*</h></label>
                                                 <input type="text" id="status" name="status"
                                                        value="{{ ucwords($booking->status) }}" class="form-control"
                                                        readonly>
@@ -102,9 +105,9 @@
                                                 <thead class="table-info">
                                                 <tr>
                                                     <th>No</th>
-                                                    <th>Direction - Location</th>
-                                                    <th>Product</th>
-                                                    <th>Truck - Compartment - Amount</th>
+                                                    <th>Direction - Location<h style="color: red">*</h></th>
+                                                    <th>Product<h style="color: red">*</h></th>
+                                                    <th>Truck - Compartment - Amount<h style="color: red">*</h></th>
                                                     @if($booking->status == 'pending')
                                                         <th width="125px">Action</th>
                                                     @endif

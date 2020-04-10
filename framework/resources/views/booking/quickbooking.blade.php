@@ -31,17 +31,19 @@
                             <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
                             <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                         </div>
+                            <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}
+{{--                                    {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
+                                   <label>Select Customer<h style="color: red">*</h></label>
                                     <input type="text" class="form-control" value='{{$booking->customer->name ?? null}}'
                                            readonly>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Tel</label>
+                                    <label>Tel<h style="color: red">*</h></label>
                                     {!! Form::text('customer_tel', $booking->customer->mobno ?? null, ['class'=>'form-control', 'readonly', 'required']) !!}
                                 </div>
                             </div>
@@ -49,7 +51,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}
+{{--                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
+                                    <label>Expected Delivery<h style="color: red">*</h></label>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
@@ -62,7 +65,8 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}
+{{--                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}--}}
+                                    <label>Status<h style="color: red">*</h></label>
                                     <input type="text" id="status" name="status" value="{{ ucwords($booking->status) }}" class="form-control" readonly>
                                 </div>
                             </div>
@@ -99,9 +103,9 @@
                                     <thead class="table-success">
                                     <tr>
                                         <th>No</th>
-                                        <th>Direction - Location</th>
-                                        <th>Product</th>
-                                        <th>Truck - Compartment - Amount</th>
+                                        <th>Direction - Location<h style="color: red">*</h></th>
+                                        <th>Product<h style="color: red">*</h></th>
+                                        <th>Truck - Compartment - Amount<h style="color: red">*</h></th>
                                         @if($booking->status == 'pending')
                                             <th width="125px">Action</th>
                                         @endif
@@ -127,7 +131,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <select class="form-control location-select2" style="width: 100%;"
-                                                            v-select2 v-model="temp_product_compartment.location_id">
+                                                            v-select2 v-model="temp_product_compartment.location_id" required>
                                                         <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}
                                                         </option>
                                                     </select>
@@ -136,7 +140,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <select class="form-control product-select2" style="width: 100%;"
-                                                            v-select2 v-model="temp_product_compartment.product_id">
+                                                            v-select2 v-model="temp_product_compartment.product_id" required>
                                                         <option v-for="product in products" :value="product.id">@{{
                                                             product.name }}
                                                         </option>
@@ -147,7 +151,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <select class="form-control compartment-select2" style="width: 100%;"
-                                                            v-select2 v-model="temp_product_compartment.compartment_id">
+                                                            v-select2 v-model="temp_product_compartment.compartment_id" required>
                                                         <option v-for="compartment in filtered_compartments"
                                                                 :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' + compartment.amount }}
                                                         </option>

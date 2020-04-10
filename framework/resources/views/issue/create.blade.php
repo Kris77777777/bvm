@@ -100,6 +100,7 @@
                 </div>
 
                 <div class="card-body">
+                    <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
                     {!! Form::hidden('user_id',Auth::user()->id) !!}
                     <div class="row card-body">
@@ -117,7 +118,7 @@
                         <div class="form-group" style="margin-top: 15px;">
                             <div class="col-xs-6 col-xs-offset-3">
                                 {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
-                                <a href="{{  url("/prepare_delivery/$delivery_id/edit"))}}">
+                                <a href="{{  url('/prepare_delivery/'.$delivery_id.'/edit'))}}">
                                     <button type="button" class="btn btn-secondary">Back</button>
                                 </a>
                             </div>
