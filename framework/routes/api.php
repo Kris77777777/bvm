@@ -129,5 +129,10 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'PrepareDeliveryController@listDriver');
             Route::get('/show/{id}', 'PrepareDeliveryController@showDriver');
         });
+
+        Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){
+            Route::get('/list', 'NotificationController@listDriver');
+            Route::get('/read/{id}', 'NotificationController@readDriver');
+        });
     });
 });

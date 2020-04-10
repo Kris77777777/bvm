@@ -54,15 +54,16 @@ return [
         ],
 
     ],
+
     'onesignal' => [
         'app_url'   => 'https://onesignal.com/api/v1/notifications',
-        'app_id'    => '164f6dd1-c409-4f9a-a5cd-fdb1c803dd65',
-        'app_key'   => 'MzRmZjhlYWQtMjFjNy00YWJiLTgxODMtZDJiNzc4YWQ3MmVh'
+        'app_id'    => env('ONE_SIGNAL_APP_ID', '164f6dd1-c409-4f9a-a5cd-fdb1c803dd65'),
+        'app_key'   => env('ONE_SIGNAL_APP_KEY', 'MzRmZjhlYWQtMjFjNy00YWJiLTgxODMtZDJiNzc4YWQ3MmVh')
     ],
 
     'onesignal_customer' => [
         'app_url'   => 'https://onesignal.com/api/v1/notifications',
-        'app_id'    => '8e6d880f-f750-44dd-ba75-3ca7ea33aea4',
-        'app_key'   => 'MzZiMTQ4MzYtYjY3OC00NmIyLWFmYzQtMmZkNjg2ZjY1ZDNi'
+        'app_id'    => env('ONE_SIGNAL_CUSTOMER_APP_ID', '8e6d880f-f750-44dd-ba75-3ca7ea33aea4'),
+        'app_key'   => env('ONE_SIGNAL_CUSTOMER_APP_KEY', 'MzZiMTQ4MzYtYjY3OC00NmIyLWFmYzQtMmZkNjg2ZjY1ZDNi')
     ]
 ];
