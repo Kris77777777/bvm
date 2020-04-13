@@ -10,7 +10,7 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Prepare Delivery
-                        <a href="{{url("prepare_delivery/create")}}" class="btn btn-warning">Add New</a>
+                        <a href="{{url("prepare_delivery/create")}}" class="btn btn-warning">Add Prepare delivery</a>
                     </h3>
                 </div>
                 <div class="card-body table-responsive">

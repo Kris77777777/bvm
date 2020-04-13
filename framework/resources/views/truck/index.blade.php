@@ -13,10 +13,9 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div style="float: left"><h3 class="card-title">@lang('fleet.manage_trucks')</h3></div>
-                            <div class="pull-right" style="float: right">
+                            <div>
                                 <a href="{{route("truck.create")}}">
                                     <button class="btn btn-warning">
-                                        <i class="fa fa-plus"></i>
                                         @lang('fleet.new_truck')
                                     </button>
                                 </a>

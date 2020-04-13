@@ -145,7 +145,7 @@
   <div class="blank"></div>
 <div class="row">
 <div class="col-md-12">
-{!! Form::submit(__('fleet.add_vendor'), ['class' => 'btn btn-success']) !!}
+{!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
     <a href="{{url("vendors")}}"><button type="button" class="btn btn-secondary">Back</button></a>
 
 </div>

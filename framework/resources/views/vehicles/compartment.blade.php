@@ -49,7 +49,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('id', __('Amount'), ['class' => 'form-label']) !!}
+                                {!! Form::label('id', __('Capacity'), ['class' => 'form-label']) !!}
                                 <input type="number" class="form-control" name="amount" required>
                             </div>
                         </div>
