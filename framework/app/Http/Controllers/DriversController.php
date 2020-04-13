@@ -943,11 +943,18 @@ class DriversController extends Controller {
 
 	public function markers()
     {
-		// $data = Firebase::get('/Driver_Locations/');
-		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-		$details = json_decode($data, true);
-		// dd($details);
 		$markers = array();
+
+        $details = Driver::all()->map(function ($driver) {
+            return [
+                'latitude' => $driver->getMeta('latitude') ?? 11.5770115,
+                'longitude' => $driver->getMeta('longitude') ?? 104.9044791,
+                'user_name' => $driver->name,
+                'user_id' => $driver->id,
+                'availability' => random_int(0, 1)
+            ];
+        });
+
 		foreach ($details as $d) {
 			if (isset($d['latitude']) && isset($d['longitude'])) {
 				if ($d['latitude'] != null || $d['longitude'] != null) {
@@ -1071,21 +1078,29 @@ class DriversController extends Controller {
 	}
 
 	public function single_driver($id) {
-		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
-		$details = json_decode($data, true);
-		foreach ($details as $d) {
-			if ($d['user_id'] == $id) {
-				if ($d['availability'] == "1") {
-					$icon = "online.png";
-					$status = "Online";
-				} else {
-					$icon = "offline.png";
-					$status = "Offline";
-				}
-				$driver = [array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status)];
-			}
-		}
-		return json_encode($driver);
+        $driver = Driver::find($id);
+
+        if(!$driver) {
+            return json_encode($driver);
+        }
+
+        $d = [
+            'latitude' => $driver->getMeta('latitude') ?? 11.5770115,
+            'longitude' => $driver->getMeta('longitude') ?? 104.9044791,
+            'user_name' => $driver->name,
+            'user_id' => $driver->id,
+            'availability' => random_int(0, 1)
+        ];
+
+        if ($d['availability'] == "1") {
+            $icon = "online.png";
+            $status = "Online";
+        } else {
+            $icon = "offline.png";
+            $status = "Offline";
+        }
+
+		return json_encode([array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status)]);
 	}
 
 	// sample marker data
