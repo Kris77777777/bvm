@@ -2,6 +2,8 @@ const map = L.map('leaflet_map'); // setView([ lat, lng ], zoomLevel)
 let theMarker = null;
 const lat = $('#latitude');
 const lng = $('#longitude');
+theMarker = L.marker([lat.val(), lng.val()]).addTo(map).bindPopup("<b>You are here</b>");
+map.panTo(new L.LatLng(lat.val(), lng.val()));
 function setLatLng() {
     if (lat.val() && lng.val()) {
         if (theMarker) {
