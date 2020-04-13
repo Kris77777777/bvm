@@ -47,12 +47,15 @@ new Vue({
             .then(response=>{
                 if(response.data.success){
                     this.data.stations=response.data.data;
+                    const station_select2 = $('.station_select2');
+                    station_select2.val(null).trigger('change');
+                    this.resetSelect2Options(station_select2);
                 }else {
                     alert('Could not get station')
                 }
             });
-        Vue.set(this.data, 'station_id', customer_location.station_id);
-        $('.station_select2').val(customer_location.station_id).trigger('change');
+        // Vue.set(this.data, 'station_id', customer_location.station_id);
+        // $('.station_select2').val(customer_location.station_id).trigger('change');
     },
 
     methods: {
