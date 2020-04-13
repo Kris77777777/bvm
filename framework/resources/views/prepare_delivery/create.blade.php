@@ -195,7 +195,7 @@
                         </div>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="submit" class="btn btn-success">Submit</button>
+                            <button type="submit" class="btn btn-success">Save</button>
                             <a href="{{ url('prepare_delivery')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>

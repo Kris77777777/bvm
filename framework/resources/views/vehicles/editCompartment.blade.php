@@ -44,7 +44,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('id', __('Amount'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::label('id', __(' Capacity'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <input type="text" class="form-control" name="amount" value="{{$compartment->amount}}" required>
                             </div>
                         </div>

@@ -9,7 +9,7 @@
                 <div class="card-header">
                     <h3 class="card-title">Trip Issue
                         <a href="{{url("trip_issue/create")}}" class="btn btn-warning">
-                            New Trip Issue
+                            Add Trip Issue
                         </a>
                     </h3>
                 </div>

@@ -9,7 +9,7 @@
                 <div class="card-header">
                     <h3 class="card-title">Province
                         <a href="{{url("province/create")}}" class="btn btn-warning">
-                            New Province
+                            Add Province
                         </a>
                     </h3>
                 </div>

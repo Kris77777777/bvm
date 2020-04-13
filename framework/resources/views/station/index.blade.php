@@ -9,7 +9,7 @@
                 <div class="card-header">
                     <h3 class="card-title">Station
                         <a href="{{url("station/create")}}" class="btn btn-warning">
-                            New Station
+                            Add Station
                         </a>
                     </h3>
                 </div>
