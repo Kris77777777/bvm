@@ -6,6 +6,7 @@ use App\Core\MediaLib;
 use App\Model\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Http\Requests\ProductRequest;
 use League\Flysystem\Exception;
 
 class ProductController extends Controller
@@ -21,7 +22,7 @@ class ProductController extends Controller
         return view('product.create');
     }
 
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
         try {
             if ($request->product_image != null) {
@@ -63,7 +64,7 @@ class ProductController extends Controller
         return view('product.edit', ['product' => $product]);
     }
 
-    public function update(Request $request)
+    public function update(ProductRequest $request)
     {
         try {
             if ($request->product_image != null) {

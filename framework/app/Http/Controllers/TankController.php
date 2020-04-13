@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Model\Tank;
+use App\Http\Requests\TankRequest;
 class TankController extends Controller
 {
     public function index(){
@@ -21,15 +22,7 @@ class TankController extends Controller
         }
     }
 
-    public function store(Request $request){
-        $request->validate([
-            'maximum_oil_height' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'non_recoverable_amount' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'the_amount_of_oil_in_the_air' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'mt' => 'required|regex:/^\d*(\.\d{2})?$/',
-        ]);
+    public function store(TankRequest $request){
 
         Tank::create($request->only(['product_by_airbag',
             'maximum_oil_height',
@@ -53,16 +46,7 @@ class TankController extends Controller
         }
     }
 
-    public function update(Request $request){
-        $request->validate([
-            'maximum_oil_height' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'non_recoverable_amount' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'the_amount_of_oil_in_the_air' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'mt' => 'required|regex:/^\d*(\.\d{2})?$/',
-        ]);
-
+    public function update(TankRequest $request){
         try{
             $tank=Tank::find($request->id);
             if($tank) {
