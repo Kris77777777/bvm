@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Api\Driver\Auth;
+namespace App\Http\Requests\Api\Driver\Profile;
 
 use App\Http\Requests\Api\DefaultFormRequest;
 
-class DriverVerifyForgetCodeRequest extends DefaultFormRequest
+class DriverUpdateLocationRequest extends DefaultFormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,8 +14,8 @@ class DriverVerifyForgetCodeRequest extends DefaultFormRequest
     public function rules()
     {
         return [
-            'email' => 'required|email|max:255',
-            'code' => 'required',
+            'latitude' => 'required',
+            'longitude' => 'required'
         ];
     }
 }

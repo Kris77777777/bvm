@@ -64,3 +64,30 @@
     }
 }
  */
+
+/**
+ * @api {post} /api/driver/auth/profile/location Update Location
+ * @apiVersion 1.0.0
+ * @apiName UpdateLocation
+ * @apiGroup Profile
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {decimal} latitude
+ * @apiParam {decimal} longitude
+ *
+ * @apiExample {curl} Example usage:
+{
+	"latitude" : 15.123456789,
+	"longitude" : 104.234567891
+}
+ *
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": null
+}
+ */

@@ -114,6 +114,7 @@ Route::namespace ('Api')->group(function () {
             Route::group(['prefix' => 'profile', 'middleware' => 'driver.auth'], function () {
                 Route::get('', 'DriverController@getProfile');
                 Route::post('', 'DriverController@updateProfile');
+                Route::post('/location', 'DriverController@updateLocation');
             });
         });
 
