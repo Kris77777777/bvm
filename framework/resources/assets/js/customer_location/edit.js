@@ -22,8 +22,8 @@ new Vue({
             longitude:customer_location.longitude,
             latitude:customer_location.latitude,
             customer_id:'',
-            provinces:'',
-            stations:'',
+            provinces:provinces,
+            stations:stations,
             station_code:'',
             province_code:'',
             station_no:'',
@@ -32,36 +32,9 @@ new Vue({
         oldImage: customer_location.logo,
 
     },
-    mounted() {
-        axios
-            .get(url+'/customers/location/list_province')
-            .then(response=>{
-                if(response.data.success){
-                    this.data.provinces=response.data.data;
-                }else {
-                    alert('Could not get province')
-                }
-            });
-        axios
-            .get(url+'/customers/location/list_station')
-            .then(response=>{
-                if(response.data.success){
-                    this.data.stations=response.data.data;
-                    const station_select2 = $('.station_select2');
-                    station_select2.val(null).trigger('change');
-                    this.resetSelect2Options(station_select2);
-                }else {
-                    alert('Could not get station')
-                }
-            });
-        // Vue.set(this.data, 'station_id', customer_location.station_id);
-        // $('.station_select2').val(customer_location.station_id).trigger('change');
-    },
-
     methods: {
-
         getStation() {
-            let sta = this.data.stations.find(x=>x.id == this.data.station_id);
+            let sta = this.data.stations.find(station=>station.id == this.data.station_id);
             this.data.station_code=sta.code
             this.data.station_no=sta.name
         },

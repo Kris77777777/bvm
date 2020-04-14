@@ -38,7 +38,7 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Name</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
-                                                <input type="number" name="name" value="{{old('name')}}" class="form-control" placeholder="enter station name" required >
+                                                <input type="text" name="name" value="{{old('name')}}" class="form-control" placeholder="enter station name" required >
                                             </div>
                                         </div>
                                     </div>
