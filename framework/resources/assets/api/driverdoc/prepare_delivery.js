@@ -82,3 +82,20 @@
     }
 }
  */
+
+/**
+ * @api {post} /api/driver/prepare_delivery/start/{id} Start Prepare Delivery
+ * @apiVersion 1.0.0
+ * @apiName StartPrepareDelivery
+ * @apiGroup PrepareDelivery
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": ""
+}
+ */

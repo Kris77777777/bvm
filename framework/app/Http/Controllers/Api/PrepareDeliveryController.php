@@ -38,4 +38,20 @@ class PrepareDeliveryController extends ApiController
             return $this->fail($e->getMessage(), 500);
         }
     }
+
+    public function startDriver($id)
+    {
+        try {
+            $prepare_delivery = PrepareDelivery::startDriver($id);
+
+            if(!$prepare_delivery) {
+                return $this->fail('Prepare Delivery not found');
+            }
+
+            return $this->ok();
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
 }
