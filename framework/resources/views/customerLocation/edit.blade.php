@@ -62,8 +62,10 @@
                                             required v-model="data.station_id"
                                             data-drop-right="true"
                                             data-label="left"
-                                            data-width="100%" id="station_id" name="station_id" @change="getStation">
-                                        <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}</option>
+                                            data-width="100%" id="station_id" name="station_id"  @change="getStation">
+                                        @foreach($stations as $station)
+                                        <option value="{{$station->id}}">{{$station->code}}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -74,8 +76,9 @@
                                             data-drop-right="true"
                                             data-label="left"
                                             data-width="100%" id="province_id" name="province_id" @change="getProvince">
-                                        <option value=""></option>
-                                        <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}</option>
+                                        @foreach($provinces as $province)
+                                        <option value="{{$province->id}}">{{$province->code}}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -282,6 +285,8 @@
 
         const url = '{{url('')}}';
         const customer_location = <?php echo json_encode($customer_location) ?>;
+        const stations = <?php echo json_encode($stations) ?>;
+        const provinces = <?php echo json_encode($provinces) ?>;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer_location/edit.js')) }}"></script>
