@@ -32,7 +32,9 @@
                             <strong>Hurray!</strong> Customer added successfully. Check Dropdown.
                         </div>
                             <p>The<b style="color:red;">*</b> field are required</p>
-                        <div class="row">
+                            <form action="#" method="post" @submit.prevent="submit">
+                                @csrf
+                            <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
 {{--                                    {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
@@ -51,8 +53,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-{{--                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
-                                    <label>Expected Delivery<h style="color: red">*</h></label>
+                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
@@ -172,11 +173,12 @@
                             <br>
                             <div class="blank"></div>
                             <div class="col-md-12">
-                                <button type="button" @click="is_confirm = false; submit()" class="btn btn-info">Update</button>
-                                <button type="button" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
+                                <button type="submit" @click="is_confirm = false;" class="btn btn-info">Update</button>
+                                <button type="submit" @click="is_confirm = true;" class="btn btn-success">Confirm</button>
                                 <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
                             </div>
                         @endif
+                            </form>
                     </div>
                 </div>
             </div>

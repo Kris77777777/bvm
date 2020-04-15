@@ -38,7 +38,7 @@
                             <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="nav-tabs-custom">
                             <ul class="nav nav-pills custom">
-                                <li class="nav-item"><a class="nav-link active" href="#info-tab"
+                                <li class="nav-item"><a class="nav-link active" href="#edit"
                                                         data-toggle="tab"> @lang('fleet.general_info') <i
                                                 class="fa"></i></a></li>
                                 <li class="nav-item"><a class="nav-link" href="#issue-tab"
@@ -53,6 +53,8 @@
                             <br>
                             <div class="tab-content">
                                 <div class="tab-pane active" id="edit">
+                                    <form action="#" method="post" @submit.prevent="submit">
+                                        @csrf
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
@@ -73,8 +75,7 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
-{{--                                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
-                                                Expected Delivery<h style="color: red">*</h>
+                                                {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                                 <div class='input-group mb-3 date'>
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"> <span
@@ -138,7 +139,7 @@
                                                                 <select class="form-control location-select2"
                                                                         style="width: 100%;"
                                                                         v-select2
-                                                                        v-model="temp_product_compartment.location_id">
+                                                                        v-model="temp_product_compartment.location_id" required>
                                                                     <option v-for="location in locations"
                                                                             :value="location.id">@{{ location.direction_name + ' - ' + location.village }}
                                                                     </option>
@@ -150,7 +151,7 @@
                                                                 <select class="form-control product-select2"
                                                                         style="width: 100%;"
                                                                         v-select2
-                                                                        v-model="temp_product_compartment.product_id">
+                                                                        v-model="temp_product_compartment.product_id" required>
                                                                     <option v-for="product in products"
                                                                             :value="product.id">@{{
                                                                         product.name }}
@@ -163,7 +164,7 @@
                                                                 <select class="form-control compartment-select2"
                                                                         style="width: 100%;"
                                                                         v-select2
-                                                                        v-model="temp_product_compartment.compartment_id">
+                                                                        v-model="temp_product_compartment.compartment_id" required>
                                                                     <option v-for="compartment in filtered_compartments"
                                                                             :value="compartment.id">@{{
                                                                         compartment.license_plate + ' - ' +
@@ -187,18 +188,17 @@
                                         <br>
                                         <div class="blank"></div>
                                         <div class="col-md-12">
-                                            <button type="button" @click="is_confirm = false; submit()"
+                                            <button type="submit" @click="is_confirm = false;"
                                                     class="btn btn-info">Save
                                             </button>
-                                            <button type="button" @click="is_confirm = true; submit()"
+                                            <button type="submit" @click="is_confirm = true;"
                                                     class="btn btn-success">Confirm
                                             </button>
-                                            <a href="{{ url('booking') }}" type="button"
-                                               class="btn btn-cancel">Back</a>
+                                            <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
                                         </div>
                                     @endif
+                                    </form>
                                 </div>
-
                                 <div class="tab-pane" id="issue-tab">
                                     <div class="row card-body">
                                         <div class="col-md-12">

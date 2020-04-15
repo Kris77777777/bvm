@@ -17,8 +17,8 @@ new Vue({
     methods:{
         submit(){
             this.expected_at= $('#expected_at').val();
-            if(!this.expected_at || !this.product_compartments.length) {
-                alert('Please fill all field and Sale Order to submit booking');
+            if(!this.expected_at) {
+                alert('Please fill expected delivery field.');
                 return false;
             }
             axios.post(`${url}/booking/${booking.id}/update`,{
