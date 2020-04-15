@@ -265,7 +265,7 @@
                         </a>
                         <ul class="nav nav-treeview">
                             @if(checkUserPermission($user_per, 'driver-view'))
-                                <li class="nav-item" >
+                                <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('drivers.index')}}"
                                        class="nav-link @if(Request::is('drivers*')) active @endif">
                                         <i class="fa fa-id-card nav-icon"></i>
@@ -274,7 +274,7 @@
                                 </li>
                             @endif
                             @if(checkUserPermission($user_per, 'user-view'))
-                                <li class="nav-item" >
+                                <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('users.index')}}"
                                        class="nav-link @if(Request::is('users*')) active @endif">
                                         <i class="fa fa-user nav-icon"></i>
@@ -283,7 +283,7 @@
                                 </li>
                             @endif
                             @if(checkUserPermission($user_per, 'customer-view'))
-                                <li class="nav-item" >
+                                <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('customers.index')}}"
                                        class="nav-link @if(Request::is('customers*')) active @endif">
                                         <i class="fa fa-address-card nav-icon"></i>
@@ -346,7 +346,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview"  >
+                        <ul class="nav nav-treeview"  style="padding-left: 10px;">
                             <li class="nav-item" >
                                 <a href="{{ route('vehicles.index')}}"
                                    class="nav-link @if(Request::is('vehicles*')) active @endif">
@@ -449,7 +449,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview"  >
+                        <ul class="nav nav-treeview"  style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ url('booking')}}"
                                    class="nav-link @if(Request::is('booking') || Request::is('booking/*')) active @endif">
@@ -497,7 +497,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview"  >
+                        <ul class="nav nav-treeview"  style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ url('prepare_delivery')}}"
                                    class="nav-link @if(Request::is('prepare_delivery*')) active @endif">
@@ -536,7 +536,7 @@
                             <i class="right fa fa-angle-left"></i>
                         </p>
                     </a>
-                    <ul class="nav nav-treeview"  >
+                    <ul class="nav nav-treeview"  style="padding-left: 10px;">
                         <li class="nav-item has-treeview">
                             <a href="{{url('province')}}" class="nav-link  @if(Request::is('province*')) active @endif">
                                 <i class="nav-icon fa fa-cubes"></i>
@@ -585,7 +585,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview"  >
+                        <ul class="nav nav-treeview"  style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ route('work_order.create') }}"
                                    class="nav-link @if(Request::is('work_order/create')) active @endif">
@@ -629,7 +629,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ route('fuel.create') }}"
                                    class="nav-link @if(Request::is('fuel/create')) active @endif">
@@ -666,7 +666,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ route('vendors.create') }}"
                                    class="nav-link @if(Request::is('vendors/create')) active @endif">
@@ -703,7 +703,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ route('parts.create') }}"
                                    class="nav-link @if(Request::is('parts/create')) active @endif">
@@ -783,7 +783,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ route('service-reminder.index') }}"
                                    class="nav-link @if(Request::is('service-reminder')) active @endif">
@@ -828,7 +828,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ url('reports/income') }}"
                                    class="nav-link @if(Request::is('reports/income')) active @endif">
@@ -1038,7 +1038,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{ route('settings.index') }}"
                                    class="nav-link @if(Request::is('settings')) active @endif">
@@ -1141,7 +1141,7 @@
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" >
+                        <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
                                 <a href="{{route('truck.index')}}" class="nav-link">
                                     <i class='nav-icon fa fa-truck' style='font-size:24px'></i>
