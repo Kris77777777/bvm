@@ -180,7 +180,7 @@
                             <div class="col-md-12">
                                 <button type="submit" @click="is_confirm = false;" class="btn btn-info">Update</button>
                                 <button type="submit" @click="is_confirm = true;" class="btn btn-success">Confirm</button>
-                                <a href="{{ url('booking') }}" type="button" class="btn btn-danger">Cancel</a>
+                                <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
                             </div>
                         @endif
                             </form>
