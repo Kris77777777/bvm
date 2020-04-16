@@ -131,32 +131,37 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
                                                     <select class="form-control location-select2" style="width: 100%;"
                                                             v-select2 v-model="temp_product_compartment.location_id" required>
                                                         <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}
                                                         </option>
                                                     </select>
+                                                    </div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
                                                     <select class="form-control product-select2" style="width: 100%;"
                                                             v-select2 v-model="temp_product_compartment.product_id" required>
                                                         <option v-for="product in products" :value="product.id">@{{
                                                             product.name }}
                                                         </option>
                                                     </select>
-
+                                                    </div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
                                                     <select class="form-control compartment-select2" style="width: 100%;"
                                                             v-select2 v-model="temp_product_compartment.compartment_id" required>
                                                         <option v-for="compartment in filtered_compartments"
                                                                 :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' + compartment.amount }}
                                                         </option>
                                                     </select>
+                                                    </div>
                                                 </div>
                                             </td>
                                             <td>
