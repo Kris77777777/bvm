@@ -1,17 +1,9 @@
 @extends('layouts.app')
-<style>
-    .btn-circle.btn-sm {
-        width: 30px;
-        height: 30px;
-        padding: 6px 0px;
-        border-radius: 15px;
-        font-size: 8px;
-        text-align: center;
-    }
-</style>
+
 @section("breadcrumb")
     <li class="breadcrumb-item active">@lang('menu.bookings')</li>
 @endsection
+
 @section('content')
     <div class="row">
         <div class="col-md-12">
@@ -24,122 +16,122 @@
                 <div class="card-body table-responsive">
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
-                            <tr>
-                                <th>No</th>
-                                <th>Booking ID</th>
-                                <th>Customer Name</th>
-                                <th>Booking Date & Time</th>
-                                <th>Expected Delivery Date & Time</th>
-                                <th>Type</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
+                        <tr>
+                            <th>No</th>
+                            <th>Booking ID</th>
+                            <th>Customer Name</th>
+                            <th>Booking Date & Time</th>
+                            <th>Expected Delivery Date & Time</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            @foreach($bookings as $index => $booking)
-                                <tr>
-                                    <td>{{$index+1}}</td>
-                                    <td>{{$booking->id}}</td>
-                                    <td>{{$booking->customer->name ?? null}}</td>
-                                    <td>{{$booking->created_at}}</td>
-                                    <td>{{$booking->expected_at}}</td>
-                                    <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>
-                                    <td style="text-transform: capitalize;
-                                        @switch ($booking->status)
-                                            @case('pending')
-                                                @break
-                                            @case('confirmed')
-                                                color:#3674B3;
-                                                @break
-                                            @case('canceled')
-                                                color:#FA8072;
-                                                @break
-                                            @case('completed')
-                                                color:#00ad4e;
-                                        @endswitch
-                                    ">{{ str_replace('_', ' ', $booking->status) }}</td>
-                                    <td>
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-info dropdown-toggle"
-                                                    data-toggle="dropdown">
-                                                <span class="fa fa-gear"></span>
-                                                <span class="sr-only">Toggle Dropdown</span>
-                                            </button>
-                                            <div class="dropdown-menu custom" role="menu">
-                                                <a href="{{url($booking->is_quick_booking ? 'booking/'.$booking->id.'/quickbooking' : 'booking/'.$booking->id.'/edit')}}" class="dropdown-item">
-                                                    @if($booking->status == 'pending')
-                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                        @lang('fleet.edit')
-                                                    @else
-                                                        <span class="fa fa-info-circle" aria-hidden="true"style="color:#275380"></span>
-                                                        @lang('fleet.detail')
-                                                    @endif
-                                                </a>
-                                                @if($booking->status == 'confirmed')
-                                                    <a class="dropdown-item" href="{{url('booking/print_booking/')}}" title="@lang('fleet.print')" style="margin-bottom: 5px;"><i class="fa fa-print"></i> @lang('fleet.print')</a>
-                                                @endif
-                                                @if($booking->status == 'pending' || $booking->can_confirm != 1)
-                                                    <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal-{{$booking->id}}">
-                                                        <span class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></span>
-                                                        @lang('fleet.confirm')
-                                                    </a>
-                                                @endif
-
+                        @foreach($bookings as $index => $booking)
+                            <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{$booking->id}}</td>
+                                <td>{{$booking->customer->name ?? null}}</td>
+                                <td>{{$booking->created_at}}</td>
+                                <td>{{$booking->expected_at}}</td>
+                                <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>
+                                <td style="text-transform: capitalize;
+                                @switch ($booking->status)
+                                @case('pending')
+                                @break
+                                @case('confirmed')
+                                        color:#3674B3;
+                                @break
+                                @case('canceled')
+                                        color:#FA8072;
+                                @break
+                                @case('completed')
+                                        color:#00ad4e;
+                                @endswitch
+                                        ">{{ str_replace('_', ' ', $booking->status) }}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
+                                            <a href="{{url($booking->is_quick_booking ? 'booking/'.$booking->id.'/quickbooking' : 'booking/'.$booking->id.'/edit')}}" class="dropdown-item">
                                                 @if($booking->status == 'pending')
-                                                    <a class="dropdown-item" data-toggle="modal" data-target="#deleteModal-{{$booking->id}}">
-                                                        <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
-                                                        @lang('fleet.cancel')
-                                                    </a>
+                                                    <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                    @lang('fleet.edit')
+                                                @else
+                                                    <span class="fa fa-info-circle" aria-hidden="true"style="color:#275380"></span>
+                                                    @lang('fleet.detail')
                                                 @endif
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
+                                            </a>
+                                            @if($booking->status == 'confirmed')
+                                                <a class="dropdown-item" href="{{url('booking/print_booking/')}}" title="@lang('fleet.print')" style="margin-bottom: 5px;"><i class="fa fa-print"></i> @lang('fleet.print')</a>
+                                            @endif
+                                            @if($booking->status == 'pending' || $booking->can_confirm != 1)
+                                                <a class="dropdown-item" data-id="{{$booking->id}}" data-toggle="modal" data-target="#myModal-{{$booking->id}}">
+                                                    <span class="fa fa-check-square-o" aria-hidden="true" style="color: DodgerBlue;font-size:18px"></span>
+                                                    @lang('fleet.confirm')
+                                                </a>
+                                            @endif
 
-                                @if($booking->status == 'pending' || $booking->can_confirm != 1)
-                                    <div id="myModal-{{$booking->id}}" class="modal fade" role="dialog">
-                                        <div class="modal-dialog">
-                                            <!-- Modal content-->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title">Confirm Booking</h4>
-                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <p>Do you want to confirm Booking?</p>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button id="confirm_booking" class="btn btn-danger" type="button" onclick="confirm_booking({{$booking->id}})">Yes</button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                                </div>
+                                            @if($booking->status == 'pending')
+                                                <a class="dropdown-item" data-toggle="modal" data-target="#deleteModal-{{$booking->id}}">
+                                                    <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
+                                                    @lang('fleet.cancel')
+                                                </a>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            @if($booking->status == 'pending' || $booking->can_confirm != 1)
+                                <div id="myModal-{{$booking->id}}" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <!-- Modal content-->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Confirm Booking</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Do you want to confirm Booking?</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button id="confirm_booking" class="btn btn-danger" type="button" onclick="confirm_booking({{$booking->id}})">Yes</button>
+                                                <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                             </div>
                                         </div>
                                     </div>
-                                @endif
+                                </div>
+                            @endif
 
-                                @if($booking->status == 'pending')
-                                    <div id="deleteModal-{{$booking->id}}" class="modal fade" role="dialog">
-                                        <div class="modal-dialog">
-                                            <!-- Modal content-->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title">@lang('fleet.cancel_booking')</h4>
-                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <p>@lang('fleet.confirm_cancel')</p>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button id="del_btn" class="btn btn-danger" type="button" onclick="cancel_booking({{$booking->id}})">@lang('fleet.confirm')
-                                                    </button>
-                                                    <button type="button" class="btn btn-default"
-                                                            data-dismiss="modal">@lang('fleet.close')</button>
-                                                </div>
+                            @if($booking->status == 'pending')
+                                <div id="deleteModal-{{$booking->id}}" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <!-- Modal content-->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">@lang('fleet.cancel_booking')</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>@lang('fleet.confirm_cancel')</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button id="del_btn" class="btn btn-danger" type="button" onclick="cancel_booking({{$booking->id}})">@lang('fleet.confirm')
+                                                </button>
+                                                <button type="button" class="btn btn-default"
+                                                        data-dismiss="modal">@lang('fleet.close')</button>
                                             </div>
                                         </div>
                                     </div>
-                                @endif
-                            @endforeach
+                                </div>
+                            @endif
+                        @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -147,6 +139,7 @@
         </div>
     </div>
 @endsection
+
 @section("script")
     <script type="text/javascript">
         const url = '{{url('')}}';

@@ -32,6 +32,13 @@ new Vue({
         oldImage: customer_location.logo,
 
     },
+    mounted(){
+        let sta = this.data.stations.find(station=>station.id == this.data.station_id);
+        this.data.station_code=sta.code
+        this.data.station_no=sta.name
+        let pro = this.data.provinces.find(x=>x.id == this.data.province_id);
+        this.data.province_code=pro.code
+    },
     methods: {
         getStation() {
             let sta = this.data.stations.find(station=>station.id == this.data.station_id);
@@ -105,7 +112,7 @@ new Vue({
             }
         },
         getLocationCode(){
-            if(this.data.client_no_shortcut && this.data.province_code && this.data.station_code && this.data.delivery_location_no){
+            if(this.data.client_no_shortcut && this.data.station_code && this.data.province_code && this.data.delivery_location_no){
                 this.data.location_code=this.data.client_no_shortcut+'-'+this.data.province_code+'.'+this.data.station_code+'.'+this.data.delivery_location_no
             }
         },

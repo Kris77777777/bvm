@@ -39,11 +39,13 @@
                                 <div class="form-group">
 {{--                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
                                     <label>Select Customer<h style="color: red">*</h></label>
+                                    <div class="col-xs-6">
                                     <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()'>
                                         @foreach($customers as $customer)
                                             <option value='{{$customer->id}}'>{{ $customer->name }}</option>
                                         @endforeach
                                     </select>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -60,8 +62,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Expected Delivery<h style="color: red">*</h></label>
-{{--                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}--}}
+                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
@@ -73,17 +74,16 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-{{--                                    {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}--}}
                                     <label>Status<h style="color: red">*</h></label>
                                     <input type="text" id="status" name="status" value="Pending" class="form-control" readonly>
                                 </div>
                             </div>
                         </div>
                         <h3>- Sale Orders</h3>
-                        <div class="row">
-                            <div class="col-md-12">
+                            <div class="row">
+                            <div class=" col-md-12 table-responsive">
                                 <table class="table table-bordered">
-                                    <thead class="table-info">
+                                    <thead class="table-success">
                                         <tr>
                                             <th>No</th>
                                             <th>Direction - Location<h style="color: red">*</h></th>
@@ -106,23 +106,29 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
+                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id" required>
                                                         <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}</option>
                                                     </select>
+                                                    </div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
+                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id" required>
                                                         <option v-for="product in products" :value="product.id">@{{ product.name }}</option>
                                                     </select>
+                                                    </div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" name="compartment_id">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
+                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" name="compartment_id" required>
                                                         <option v-for="compartment in filtered_compartments" :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount }}</option>
                                                     </select>
+                                                    </div>
                                                 </div>
                                             </td>
                                             <td>
@@ -132,12 +138,12 @@
                                     </tbody>
                                 </table>
                             </div>
-                        </div>
+                            </div>
                         <br>
                         <div class="blank"></div>
                         <div class="col-md-12">
-                            <button type="submit" @click="is_confirm = false; submit()" class="btn btn-info">Save</button>
-                            <button type="submit" @click="is_confirm = true; submit()" class="btn btn-success">Confirm</button>
+                            <button type="submit" @click="is_confirm = false;" class="btn btn-info">Save</button>
+                            <button type="submit" @click="is_confirm = true;" class="btn btn-success">Confirm</button>
                             <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
                         </div>
                     </div>
