@@ -530,7 +530,7 @@
                 @endif
                 <li class="nav-item has-treeview {{$class}}">
                     <a href="#" class="nav-link {{$active}}">
-                        <i class="nav-icon fa fa-shopping-cart"></i>
+                        <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
                         <p>
                             @lang('fleet.location_management')
                             <i class="right fa fa-angle-left"></i>
@@ -579,7 +579,7 @@
                 @if(true || in_array(7,$modules))
                     <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-shopping-cart"></i>
+                            <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
                             <p>
                                 @lang('fleet.maintenance_management')
                                 <i class="right fa fa-angle-left"></i>
@@ -623,7 +623,7 @@
                 @if(true || in_array(5,$modules))
                     <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-filter"></i>
+                            <i class="nav-icon fa fa-filter" style='font-size:24px'></i>
                             <p>
                                 @lang('fleet.fuel_management')
                                 <i class="right fa fa-angle-left"></i>
