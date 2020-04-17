@@ -113,7 +113,7 @@
                                 @if($data->status == 'preparation')
                                     <div class="row">
                                     <h3>- Add Compartments to Truck</h3>
-                                    <div class="col-md-12">
+                                    <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
                                             <tr>
@@ -160,7 +160,7 @@
 
                                 <div class="row" v-if="data.vehicle_id">
                                     <h3>- Compartments Availability - @{{ selected_track_info.license_plate }}</h3>
-                                    <div class="col-md-12">
+                                    <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
                                             <tr>
@@ -184,7 +184,7 @@
                                 </div>
                                 <div class="row" v-if="selected_booking_compartments.length">
                                     <h3>- Remove Compartments from Truck</h3>
-                                    <div class="col-md-12">
+                                    <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
                                             <tr>

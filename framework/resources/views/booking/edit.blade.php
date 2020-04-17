@@ -2,7 +2,7 @@
 @section('extra_css')
     <style type="text/css">
         .custom .nav-link.active {
-            background-color: #f4bc4b !important;
+            background-color: #3CB371 !important;
             color: inherit;
         }
     </style>
@@ -16,7 +16,7 @@
     <div id="editBooking" v-cloak>
         <div class="row">
             <div class="col-md-12">
-                <div class="card card-warning">
+                <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">Edit Booking</h3>
                     </div>
@@ -101,7 +101,7 @@
 
                                     <h3>- Sale Orders</h3>
                                     <div class="row">
-                                        <div class="col-md-12">
+                                        <div class="col-md-12 table-responsive">
                                             <table class="table table-bordered">
                                                 <thead class="table-success">
                                                 <tr>
