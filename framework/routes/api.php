@@ -123,6 +123,7 @@ Route::namespace ('Api')->group(function () {
         });
 
         Route::group(['prefix' => 'issue', 'middleware' => 'driver.auth'], function() {
+            Route::get('/list_available', 'IssueController@listDriver');
             Route::post('/create', 'IssueController@createDriver');
         });
 
