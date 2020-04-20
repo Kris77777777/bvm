@@ -5,18 +5,21 @@ namespace App\Model;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Maintenance extends Model {
-	use SoftDeletes;
-	protected $dates = ['deleted_at'];
-	protected $table = "maintenance";
-	protected $fillable = [
-		'service_id', 'vehicle_id', 'user_id', 'cost', 'receipt', 'delete_reason',
-	];
+class Maintenance extends Model
+{
+    use SoftDeletes;
 
-	public function vehicle() {
-		return $this->hasOne("App\Model\VehicleModel", "id", "vehicle_id")->withTrashed();
-	}
-	public function service() {
-		return $this->hasOne("App\Model\Services", "id", "service_id")->withTrashed();
-	}
+    protected $fillable = [
+        'vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note'
+    ];
+
+    public function vehicle()
+    {
+        return $this->belongsTo(VehicleModel::class);
+    }
+
+    public function maintenance_vendors()
+    {
+        return $this->hasMany(MaintenanceVendor::class);
+    }
 }

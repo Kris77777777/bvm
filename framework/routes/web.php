@@ -408,16 +408,22 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
 
     Route::get('/addresses', 'AddressController@index');
     Route::resource('/cancel-reason', 'ReasonController')->middleware('userpermission:3');
-});
 
-Route::group(['middleware' => ['lang_check', 'auth']], function () {
     Route::group(['prefix' => 'users'], function () {
         Route::get('/', 'UsersController@index')->middleware('permission:user-read')->name('users.index');
-        Route::post('/', 'UsersController@store')->middleware('permission:user-read')->name('users.store');
-        Route::get('/create', 'UsersController@create')->middleware('permission:user-read')->name('users.create');
-        Route::get('/{user}', 'UsersController@show')->middleware('permission:user-read')->name('users.show');
-        Route::patch('/{user}', 'UsersController@update')->middleware('permission:user-read')->name('users.update');
-        Route::delete('/{user}', 'UsersController@destroy')->middleware('permission:user-read')->name('users.destroy');
-        Route::get('/{user}/edit', 'UsersController@edit')->middleware('permission:user-read')->name('users.edit');
+        Route::post('/', 'UsersController@store')->middleware('permission:user-create')->name('users.store');
+        Route::get('/create', 'UsersController@create')->middleware('permission:user-create')->name('users.create');
+        Route::patch('/{user}', 'UsersController@update')->middleware('permission:user-update')->name('users.update');
+        Route::delete('/{user}', 'UsersController@destroy')->middleware('permission:user-delete')->name('users.destroy');
+        Route::get('/{user}/edit', 'UsersController@edit')->middleware('permission:user-update')->name('users.edit');
+    });
+
+    Route::group(['prefix' => 'maintenance'], function () {
+        Route::get('/', 'MaintenanceController@index');
+        Route::post('/', 'MaintenanceController@store');
+        Route::get('/create', 'MaintenanceController@create');
+        Route::patch('/{user}', 'MaintenanceController@update');
+        Route::delete('/{user}', 'MaintenanceController@destroy');
+        Route::get('/{user}/edit', 'MaintenanceController@edit');
     });
 });

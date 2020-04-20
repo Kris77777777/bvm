@@ -576,7 +576,7 @@
                     </ul>
                 </li>
 
-                @if(Request::is('work_order*'))
+                @if(Request::is('maintenance*') || request()->is('work_order*'))
                     @php($class="menu-open")
                     @php($active="active")
 
@@ -596,22 +596,22 @@
                         </a>
                         <ul class="nav nav-treeview"  style="padding-left: 10px;">
                             <li class="nav-item">
-                                <a href="{{ route('work_order.create') }}"
-                                   class="nav-link @if(Request::is('work_order/create')) active @endif">
+                                <a href="{{ url('maintenance/create') }}"
+                                   class="nav-link @if(Request::is('maintenance/create')) active @endif">
                                     <i class="fa fa-plus-square nav-icon"></i>
                                     <p> @lang('fleet.add_maintenance')</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('work_order.index') }}"
-                                   class="nav-link @if((Request::is('work_order*')) && !(Request::is('work_order/create')) && !(Request::is('work_order/logs'))) active @endif">
+                                <a href="{{ url('maintenance') }}"
+                                   class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance/create')) && !(Request::is('maintenance/logs'))) active @endif">
                                     <i class="fa fa-inbox nav-icon"></i>
                                     <p>@lang('fleet.manage_maintenance')</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ url('work_order/logs') }}"
-                                   class="nav-link @if(Request::is('work_order/logs')) active @endif">
+                                   class="nav-link @if(Request::is('maintenance/logs')) active @endif">
                                     <i class="fa fa-history nav-icon"></i>
                                     <p>@lang('fleet.maintenance_logs')</p>
                                 </a>
