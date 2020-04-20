@@ -1,6 +1,21 @@
 @extends('layouts.app')
 @section('extra_css')
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
+    <style>
+        .select2-container--default .select2-selection--multiple .select2-selection__choice {
+            background-color: #007bff00;
+            border-color: black;
+            padding: 1px 10px;
+            color: black;
+        }
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+            margin-right: 5px;
+            color: black;
+        }
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+            color: gray;
+        }
+    </style>
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("work_order.index")}}">Maintenance</a></li>
@@ -125,7 +140,7 @@
                                 <textarea class="form-control" rows="5" name="noted"></textarea>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                    </div>
                             <table class="table table-striped">
                                 <thead>
                                 <tr>
@@ -144,7 +159,8 @@
                                 <td>vendor</td>
                                 <td>100$</td>
                                 <td>This is content</td>
-                                <td><select id="reference" name="reference" multiple="multiple" required
+                                <td>
+                                    <select style="width: 100%" id="reference" name="reference" multiple="multiple" required
                                             class="form-control reference-select2" v-select2>
                                         <option style="border-color: black;background-color: white">test</option>
                                         <option>test1</option>
@@ -154,30 +170,47 @@
                                     <div style="height:0px;overflow:hidden;width: 0px">
                                         <input type="file" id="fileInput" name="fileInput"/>
                                     </div>
-                                    <button type="button" class="btn" onclick="chooseFile();"><i class="fa fa-upload"
-                                                                                                 style="font-size: 24px"> </i>
+                                    <button type="button" class="btn" onclick="chooseFile();">
+                                        <i class="fa fa-upload" style="font-size: 24px"> </i>
                                     </button>
                                 </td>
                                 <td>
                                     <select required class="form-control">
                                         <option>pending</option>
-                                        <option>Partial Approved</option>
-                                        <option>Approved</option>
+                                        <option>Completed</option>
                                     </select>
                                 </td>
                                 <td>
                                     <a data-toggle="modal" data-target="#deleteModal">
-                                        <i class="fa fa-trash" aria-hidden="true" style="font-size: 24px"></i>
+                                      <button class="btn btn-danger">Remove</button>
                                     </a>
                                 </td>
+                                <div id="deleteModal" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <!-- Modal content-->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Delete</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Are sure to delete Vendor?</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button class="btn btn-danger" type="button" onclick="cancel_delivery">@lang('fleet.cancel')
+                                                </button>
+                                                <button type="button" class="btn btn-default"
+                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 </tbody>
                             </table>
-                        </div>
-                    </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit(__('fleet.add_fuel'), ['class' => 'btn btn-success']) !!}
-                            <a href="{{ route("fuel.index")}}">
+                            {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{ route("work_order.index")}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
@@ -193,11 +226,31 @@
             <!-- bootstrap datepicker -->
             <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
             <script type="text/javascript">
+                function new_vendor(id)
+                {
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: '{{url("")}}' + '/prepare_delivery/' + id + '/cancel',
+                        type: 'POST',
+                        data: {id: id},
+                        dataType: 'json',
+                    }).done(function () {
+                        alert('Create vendor successfully.');
+                        location.reload();
+                    }).fail(function (e) {
+                        console.log(e);
+                        alert("Someting weng wrong");
+                    });
+                }
+                function chooseFile() {
+                    $("#fileInput").click();
+                }
                 $(document).ready(function () {
-                    function chooseFile() {
-                        $("#fileInput").click();
-                    }
-
+                    $(".reference-select2").select2({
+                        placeholder: "Select Reference"
+                    });
                     $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
                     $('#date').datepicker({
                         autoclose: true,

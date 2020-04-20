@@ -148,28 +148,36 @@
                                     </table>
                                 </td>
                             </tr>
-                                <div id="deleteModal" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <!-- Modal content-->
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Delete</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Are sure to cancel Delivery?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button" onclick="cancel_delivery">@lang('fleet.cancel')
-                                                </button>
-                                                <button type="button" class="btn btn-default"
-                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+
+                                {!! Form::open(['url' => 'work_order/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
+
+                                {!! Form::hidden("id") !!}
+
+                                {!! Form::close() !!}
+
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Delete</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Are sure to delete?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" type="button" id="del_btn">Delete
+                    </button>
+                    <button type="button" class="btn btn-default"
+                            data-dismiss="modal">@lang('fleet.close')</button>
                 </div>
             </div>
         </div>
@@ -178,35 +186,19 @@
 
 @section("script")
     <script type="text/javascript">
+
+        $("#del_btn").on("click", function () {
+            var id = $(this).data("submit");
+            $("#form_" + id).submit();
+        });
+
         $(".reference-select2").select2({
             placeholder: " Select Customer"
         });
         function chooseFile() {
             $("#fileInput").click();
         }
-        function confirm_delivery(id) {
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: '{{url("")}}' + '/prepare_delivery/' + id + '/confirm',
-                type: 'POST',
-                data: {id: id},
-                dataType: 'json',
-            }).done(function (data) {
-                if (data.success) {
-                    alert('Confirm delivery successfully.');
-                    location.reload();
-                } else {
-                    alert(data.message)
-                }
-            }).fail(function (e) {
-                console.log(e);
-                alert("Someting weng wrong");
-            });
-        }
-
-        function cancel_delivery(id)
+        function delete_maintenance(id)
         {
             $.ajax({
                 headers: {
