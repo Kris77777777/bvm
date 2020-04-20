@@ -244,7 +244,7 @@
             <!-- driver -->
 
                 <!-- sidebar menus for office-admin and super-admin -->
-                @if(checkUserPermissionOr($user_per, ['user-view', 'driver-view', 'customer-view']))
+                @if(checkUserPermissionOr($user_per, ['user-read', 'driver-read', 'customer-read']))
                     @if((Request::is('drivers*')) || (Request::is('users*')) || Request::is('customers*'))
                         {{--                        ||(Request::is('customers*'))--}}
                         @php($class="menu-open")
@@ -264,7 +264,7 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview">
-                            @if(checkUserPermission($user_per, 'driver-view'))
+                            @if(checkUserPermission($user_per, 'driver-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('drivers.index')}}"
                                        class="nav-link @if(Request::is('drivers*')) active @endif">
@@ -273,7 +273,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per, 'user-view'))
+                            @if(checkUserPermission($user_per, 'user-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('users.index')}}"
                                        class="nav-link @if(Request::is('users*')) active @endif">
@@ -282,7 +282,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per, 'customer-view'))
+                            @if(checkUserPermission($user_per, 'customer-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('customers.index')}}"
                                        class="nav-link @if(Request::is('customers*')) active @endif">
@@ -294,6 +294,15 @@
                         </ul>
                     </li>
                 @endif
+
+                <li class="nav-item has-treeview @if(request()->is('roles*')) menu-open @endif">
+                    <a href="{{url('roles')}}" class="nav-link @if(request()->is('roles*')) active @endif">
+                        <i class="nav-icon fa fa-key"></i>
+                        <p>
+                            Roles Management
+                        </p>
+                    </a>
+                </li>
                 {{--customer management--}}
                 {{--                        @if((Request::is('customers'))|| (Request::is('customers/location*')))--}}
                 {{--                            @php($class="menu-open")--}}

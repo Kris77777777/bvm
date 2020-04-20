@@ -49,4 +49,9 @@ class User extends Authenticatable {
     {
         return $this->morphMany(NotificationUser::class, 'user')->where(function ($q) {$q->where('read', 0)->orWhereNull('read'); });
     }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class, 'user_roles');
+    }
 }
