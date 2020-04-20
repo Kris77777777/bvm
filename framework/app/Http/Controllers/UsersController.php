@@ -4,29 +4,30 @@ namespace App\Http\Controllers;
 use App\Http\Requests\EditUserRequest;
 use App\Http\Requests\UserRequest;
 use App\Model\Module;
+use App\Model\Role;
 use App\Model\User;
 use App\Model\UserPermission;
 use App\Model\VehicleGroupModel;
 use App\Model\Permission;
 use Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Input;
 use Redirect;
 
 class UsersController extends Controller {
 	public function index() {
-		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->get();
-//		$p =User::find(1)->permissions()->get()->pluck('id');
+		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->get();
 		return view("users.index", $index);
 	}
 
 	public function create() {
 		$groups = VehicleGroupModel::all();
 
-		$modules = Module::with('actions')->get();
+		$roles = Role::all();
 
-		return view("users.create", compact('groups', 'modules'));
+		return view("users.create", compact('groups', 'roles'));
 	}
 
 	public function destroy(Request $request) {
@@ -44,72 +45,69 @@ class UsersController extends Controller {
 		$user->save();
 	}
 
-	public function store(UserRequest $request) {
-		if ($request->get('is_admin') == '1') {
-			$user_type = 'S';
-		} else {
-			$user_type = 'O';
-		}
+	public function store(UserRequest $request)
+    {
+        try {
+            DB::beginTransaction();
+            $user = User::create([
+                "name" => $request->get("first_name") . " " . $request->get("last_name"),
+                "email" => $request->get("email"),
+                "password" => bcrypt($request->get("password")),
+                "user_type" => 'O',
+                "group_id" => $request->get("group_id"),
+                'api_token' => Str::random(60),
+            ]);
 
-        $user = User::create([
-            "name" => $request->get("first_name") . " " . $request->get("last_name"),
-            "email" => $request->get("email"),
-            "password" => bcrypt($request->get("password")),
-            "user_type" => $user_type,
-            "group_id" => $request->get("group_id"),
-            'api_token' => Str::random(60),
-        ]);
+            $user->language = 'English-en';
+            $user->save();
 
-		$user->language = 'English-en';
-		$user->save();
+            if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
+                $this->upload_file(Input::file('profile_image'), "profile_image", $user->id);
+            }
 
-		if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
-			$this->upload_file(Input::file('profile_image'), "profile_image", $user->id);
-		}
-
-		$user->permissions()->sync(array_keys($request->permission));
-
-		return Redirect::route("users.index");
+            $user->roles()->sync($request->roles);
+            DB::commit();
+            return redirect()->route("users.index");
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withInput()->withErrors($e->getMessage());
+        }
 	}
 
 	public function edit(User $user)
     {
 		$groups= VehicleGroupModel::all();
 
-		$user->load('permissions');
+		$user->load('roles');
 
-        $modules = Module::with('actions')->get();
+        $roles = Role::all();
 
-        return view("users.edit", compact("user", 'groups', 'modules'));
+        return view("users.edit", compact("user", 'groups', 'roles'));
 	}
 
 	public function update(EditUserRequest $request)
     {
-		$user = User::whereId($request->get("id"))->first();
-		$user->name = $request->get("first_name") . " " . $request->get("last_name");
-		$user->email = $request->get("email");
-		$user->group_id = $request->get("group_id");
-		$user->module = serialize($request->get('module'));
+        try {
+            DB::beginTransaction();
+            $user = User::whereId($request->get("id"))->first();
+            $user->name = $request->get("first_name") . " " . $request->get("last_name");
+            $user->email = $request->get("email");
+            $user->group_id = $request->get("group_id");
+            $user->module = serialize($request->get('module'));
+            $user->save();
 
-		if ($request->get('is_admin') == '1') {
-			$user->user_type = 'S';
-		} else {
-			$user->user_type = 'O';
-		}
+            if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
+                $this->upload_file(Input::file('profile_image'), "profile_image", $user->id);
+            }
 
-		if (Auth::user()->user_type == "S" && $user->id == Auth::user()->id) {
-			$user->user_type = 'S';
-		}
+            $user->roles()->sync($request->roles);
 
-		$user->save();
-
-		if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
-			$this->upload_file(Input::file('profile_image'), "profile_image", $user->id);
-		}
-
-        $user->permissions()->sync(array_keys($request->permission));
-
-		return Redirect::route("users.index");
+            DB::commit();
+            return redirect()->route("users.index");
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withInput()->withErrors($e->getMessage());
+        }
 	}
 
 }

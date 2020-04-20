@@ -194,6 +194,16 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::delete('/{id}', 'TankController@destroy');
     });
 
+    //role
+    Route::group(['prefix' => 'roles'], function () {
+        Route::get('/', 'RoleController@index');
+        Route::get('/create', 'RoleController@create');
+        Route::post('/', 'RoleController@store');
+        Route::get('/{id}/edit', 'RoleController@show');
+        Route::put('/{id}', 'RoleController@update');
+        Route::delete('/{id}', 'RoleController@destroy');
+        Route::post('/{id}/status', 'RoleController@updateStatus');
+    });
 
     Route::prefix('province')->group(function () {
         Route::get('/', 'ProvinceController@index');
@@ -400,6 +410,14 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     Route::resource('/cancel-reason', 'ReasonController')->middleware('userpermission:3');
 });
 
-Route::group(['middleware' => ['lang_check', 'auth', 'superadmin']], function () {
-    Route::resource('/users', 'UsersController')->middleware('userpermission:0');
+Route::group(['middleware' => ['lang_check', 'auth']], function () {
+    Route::group(['prefix' => 'users'], function () {
+        Route::get('/', 'UsersController@index')->middleware('permission:user-read')->name('users.index');
+        Route::post('/', 'UsersController@store')->middleware('permission:user-read')->name('users.store');
+        Route::get('/create', 'UsersController@create')->middleware('permission:user-read')->name('users.create');
+        Route::get('/{user}', 'UsersController@show')->middleware('permission:user-read')->name('users.show');
+        Route::patch('/{user}', 'UsersController@update')->middleware('permission:user-read')->name('users.update');
+        Route::delete('/{user}', 'UsersController@destroy')->middleware('permission:user-read')->name('users.destroy');
+        Route::get('/{user}/edit', 'UsersController@edit')->middleware('permission:user-read')->name('users.edit');
+    });
 });

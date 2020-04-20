@@ -118,25 +118,24 @@
                                 {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::text('last_name', null,['class' => 'form-control','required']) !!}
                             </div>
+
+                            <div class="form-group">
+                                {!! Form::label('roles', 'roles', ['class' => 'form-label']) !!}
+
+                                <select id="roles" name="roles[]" class="form-control" multiple>
+                                    <option value="">Select Roles</option>
+                                    @foreach($roles as $role)
+                                        <option value="{{$role->id}}">{{$role->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
                             <div class="form-group">
                                 {!! Form::label('profile_image', __('fleet.profile_photo'), ['class' => 'form-label']) !!}
                                 {!! Form::file('profile_image',null,['class' => 'form-control']) !!}
                             </div>
-                            <div class="form-group" style="margin-top: 30px">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <label class="switch">
-                                            <input type="checkbox" name="is_admin" value="1">
-                                            <span class="slider round"></span>
-                                        </label>
-                                    </div>
-                                    <div class="col-md-3" style="margin-top: 5px">
-                                        <h4>@lang('fleet.is_admin')</h4>
-                                    </div>
-                                </div>
-                            </div>
-
                         </div>
+
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -156,43 +155,21 @@
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                {!! Form::label('group_id',__('fleet.selectGroup'), ['class' => 'form-label']) !!}
+{{--                            <div class="form-group">--}}
+{{--                                {!! Form::label('group_id',__('fleet.selectGroup'), ['class' => 'form-label']) !!}--}}
 
-                                <select id="group_id" name="group_id" class="form-control">
-                                    <option value="">@lang('fleet.vehicleGroup')</option>
-                                    @foreach($groups as $group)
-                                        @if($group->id == 1)
-                                            <option value="{{$group->id}}" selected>{{$group->name}}</option>
-                                        @else
-                                            <option value="{{$group->id}}">{{$group->name}}</option>
-                                        @endif
-                                    @endforeach
-                                </select>
-                            </div>
+{{--                                <select id="group_id" name="group_id" class="form-control">--}}
+{{--                                    <option value="">@lang('fleet.vehicleGroup')</option>--}}
+{{--                                    @foreach($groups as $group)--}}
+{{--                                        @if($group->id == 1)--}}
+{{--                                            <option value="{{$group->id}}" selected>{{$group->name}}</option>--}}
+{{--                                        @else--}}
+{{--                                            <option value="{{$group->id}}">{{$group->name}}</option>--}}
+{{--                                        @endif--}}
+{{--                                    @endforeach--}}
+{{--                                </select>--}}
+{{--                            </div>--}}
                         </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Select Permission</label>
-                        <ul id="permission_list" class="list-unstyled">
-                            @foreach($modules as $module)
-                                <li>
-                                    <span class="text-success">{{$module->name}}:</span>
-                                    <span class="text-warning">{{ implode(', ', $module->actions->pluck('name')->toArray()) }}</span>
-                                    <ul class="list-unstyled list-permission-actions">
-                                        @foreach($module->actions as $action)
-                                            <li>
-                                                <input type="checkbox" name="permission[{{$action->pivot->id}}]"
-                                                       id="permissions_{{$action->pivot->id}}">
-                                                <label for="permissions_{{$action->pivot->id}}"><span></span></label>
-                                                <span class="text-info">{{ $action->name }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </li>
-                            @endforeach
-                        </ul>
                     </div>
 
                     <div class="col-md-12">
@@ -208,7 +185,8 @@
 @section('script')
     <script type="text/javascript">
         $(document).ready(function () {
-            $('#group_id').select2({placeholder: "Vehicle Group"});
+            // $('#group_id').select2({placeholder: "Vehicle Group"});
+            $('#roles').select2({placeholder: "Roles"});
             //Flat green color scheme for iCheck
             $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
                 checkboxClass: 'icheckbox_flat-green',

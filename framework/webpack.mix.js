@@ -14,6 +14,10 @@ const mix = require('laravel-mix');
 mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/axios.js', 'dist/js')
 
+    //Roles
+    .js('resources/assets/js/roles/create.js','dist/js/roles')
+    .js('resources/assets/js/roles/edit.js','dist/js/roles')
+
     //Driver
     .js('resources/assets/js/driver/create.js', 'dist/js/driver')
     // .js('resources/assets/js/driver/edit.js', 'dist/js/driver')
