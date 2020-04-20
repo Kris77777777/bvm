@@ -18,14 +18,16 @@ class WorkOrdersController extends Controller {
 
 	public function index() {
 		$index['data'] = WorkOrders::get();
-		return view('work_orders.index', $index);
+//		return view('work_orders.index', $index);
+        return view('maintenance.index',$index);
 	}
 
 	public function create() {
 		// $data['technician'] = Technician::get();
 		$data['vehicles'] = VehicleModel::whereIn_service("1")->get();
 		$data['vendors'] = Vendor::get();
-		return view('work_orders.create', $data);
+//		return view('work_orders.create', $data);
+        return view('maintenance.create',$data);
 	}
 
 	public function store(WorkOrderRequest $request) {
