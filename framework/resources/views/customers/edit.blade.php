@@ -215,8 +215,9 @@
                                 </tbody>
                             </table>
 
-                            <a href="{{ url('main/'.$data->id.'/location')}}" class="btn btn-success">
-                                <i class="fa fa-plus-square" style="font-size:18px;"></i> Add New
+{{--                            <a href="{{ url('main/'.$data->id.'/location')}}" class="btn btn-success">--}}
+                            <a href="{{ url('customers/'.$data->id.'/location')}}" class="btn btn-success">
+                            <i class="fa fa-plus-square" style="font-size:18px;"></i> Add New
                             </a>
                         </div>
                     </div>

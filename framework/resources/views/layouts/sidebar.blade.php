@@ -622,6 +622,34 @@
                     </li>
                 @endif
 
+                @if(Request::is('maintenance_type*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="#" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
+                        <p>
+                            Maintenance Type
+                            <i class="right fa fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview"  style="padding-left: 10px;">
+                        <li class="nav-item has-treeview">
+                            <a href="{{url('maintenance_type')}}" class="nav-link  @if(Request::is('maintenance_type*')) active @endif">
+                                <i class="nav-icon fa fa-cubes"></i>
+                                <p>
+                                    Maintenance Type
+                                </p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
                 @if(Request::is('fuel*'))
                     @php($class="menu-open")
                     @php($active="active")

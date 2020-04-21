@@ -102,9 +102,9 @@
                             <li class="nav-item"><a class="nav-link" href="#insurance"
                                                     data-toggle="tab"> @lang('fleet.insurance') <i class="fa"></i></a>
                             </li>
-                            <li class="nav-item"><a class="nav-link" href="#acq-tab"
-                                                    data-toggle="tab"> @lang('fleet.purchase_info') <i
-                                            class="fa"></i></a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="#acq-tab"--}}
+{{--                                                    data-toggle="tab"> @lang('fleet.purchase_info') <i--}}
+{{--                                            class="fa"></i></a></li>--}}
                             <li class="nav-item"><a class="nav-link" href="#driver"
                                                     data-toggle="tab"> @lang('fleet.assign_driver') <i
                                             class="fa"></i></a></li>
@@ -376,115 +376,115 @@
                             {!! Form::close() !!}
 
                         </div>
-                        <div class="tab-pane " id="acq-tab">
-                            <div class="alert alert-success hide fade in alert-dismissable" id="msg_acq">
-                                <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+{{--                        <div class="tab-pane " id="acq-tab">--}}
+{{--                            <div class="alert alert-success hide fade in alert-dismissable" id="msg_acq">--}}
+{{--                                <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>--}}
 
-                                <strong>Hurray!</strong> Expense added successfully.
-                            </div>
-                            <div class="row card-body">
-                                <div class="col-md-12">
-                                    <div class="card card-success">
-                                        <div class="card-header">
-                                            <h3 class="card-title">@lang('fleet.acquisition') @lang('fleet.add')</h3>
-                                        </div>
-                                        <div class="card-body">
+{{--                                <strong>Hurray!</strong> Expense added successfully.--}}
+{{--                            </div>--}}
+{{--                            <div class="row card-body">--}}
+{{--                                <div class="col-md-12">--}}
+{{--                                    <div class="card card-success">--}}
+{{--                                        <div class="card-header">--}}
+{{--                                            <h3 class="card-title">@lang('fleet.acquisition') @lang('fleet.add')</h3>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="card-body">--}}
 
-                                            {!! Form::open(['route' => 'acquisition.store','method'=>'post','class'=>'form-inline','id'=>'add_form']) !!}
-                                            {!! Form::hidden('user_id',Auth::user()->id) !!}
-                                            {!! Form::hidden('vehicle_id',$vehicle->id)  !!}
-                                            <div class="form-group" style="margin-right: 10px;">
-                                                {!! Form::label('exp_name', __('fleet.expenseType'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
-                                                {!! Form::text('exp_name',  null,['class'=>'form-control','required']); !!}
-                                            </div>
-                                            <div class="form-group"></div>
-                                            <div class="form-group" style="margin-right: 10px;">
-                                                {!! Form::label('exp_amount', __('fleet.expenseAmount'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                                <div class="input-group" style="margin-right: 10px;">
-                                                    <div class="input-group-prepend">
-                                                        <span class="input-group-text">{{Hyvikk::get('currency')}}</span>
-                                                    </div>
-                                                    {!! Form::number('exp_amount',null,['class'=>'form-control','required']); !!}
-                                                </div>
-                                            </div>
-                                            <div class="form-group"></div>
-                                            <button type="submit" class="btn btn-success">@lang('fleet.add')</button>
-                                            {!! Form::close() !!}
+{{--                                            {!! Form::open(['route' => 'acquisition.store','method'=>'post','class'=>'form-inline','id'=>'add_form']) !!}--}}
+{{--                                            {!! Form::hidden('user_id',Auth::user()->id) !!}--}}
+{{--                                            {!! Form::hidden('vehicle_id',$vehicle->id)  !!}--}}
+{{--                                            <div class="form-group" style="margin-right: 10px;">--}}
+{{--                                                {!! Form::label('exp_name', __('fleet.expenseType'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>--}}
+{{--                                                {!! Form::text('exp_name',  null,['class'=>'form-control','required']); !!}--}}
+{{--                                            </div>--}}
+{{--                                            <div class="form-group"></div>--}}
+{{--                                            <div class="form-group" style="margin-right: 10px;">--}}
+{{--                                                {!! Form::label('exp_amount', __('fleet.expenseAmount'), ['class' => 'form-label']) !!}<b style="color: red">*</b>--}}
+{{--                                                <div class="input-group" style="margin-right: 10px;">--}}
+{{--                                                    <div class="input-group-prepend">--}}
+{{--                                                        <span class="input-group-text">{{Hyvikk::get('currency')}}</span>--}}
+{{--                                                    </div>--}}
+{{--                                                    {!! Form::number('exp_amount',null,['class'=>'form-control','required']); !!}--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                            <div class="form-group"></div>--}}
+{{--                                            <button type="submit" class="btn btn-success">@lang('fleet.add')</button>--}}
+{{--                                            {!! Form::close() !!}--}}
 
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row card-body">
-                                <div class="col-md-12">
-                                    <div class="card card-info">
-                                        <div class="card-header">
-                                            <h3 class="card-title">@lang('fleet.acquisition')
-                                                :<strong>{{ $vehicle->make }} {{ $vehicle->model }} {{ $vehicle->license_plate }}</strong>
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="row card-body">--}}
+{{--                                <div class="col-md-12">--}}
+{{--                                    <div class="card card-info">--}}
+{{--                                        <div class="card-header">--}}
+{{--                                            <h3 class="card-title">@lang('fleet.acquisition')--}}
+{{--                                                :<strong>{{ $vehicle->make }} {{ $vehicle->model }} {{ $vehicle->license_plate }}</strong>--}}
 
-                                            </h3>
-                                        </div>
-                                        <div class="card-body" id="acq_table">
-                                            <div class="row">
-                                                <div class="col-md-12 table-responsive">
+{{--                                            </h3>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="card-body" id="acq_table">--}}
+{{--                                            <div class="row">--}}
+{{--                                                <div class="col-md-12 table-responsive">--}}
 
-                                                    @php($value = unserialize($vehicle->getMeta('purchase_info')))
+{{--                                                    @php($value = unserialize($vehicle->getMeta('purchase_info')))--}}
 
 
-                                                    <table class="table">
-                                                        <thead>
-                                                        <th>@lang('fleet.expenseType')</th>
-                                                        <th>@lang('fleet.expenseAmount')</th>
-                                                        <th>@lang('fleet.action')</th>
+{{--                                                    <table class="table">--}}
+{{--                                                        <thead>--}}
+{{--                                                        <th>@lang('fleet.expenseType')</th>--}}
+{{--                                                        <th>@lang('fleet.expenseAmount')</th>--}}
+{{--                                                        <th>@lang('fleet.action')</th>--}}
 
-                                                        </thead>
+{{--                                                        </thead>--}}
 
-                                                        <tbody id="hvk">
-                                                        @if($value != null)
-                                                            @php($i=0)
-                                                            @foreach($value as $key=>$row)
+{{--                                                        <tbody id="hvk">--}}
+{{--                                                        @if($value != null)--}}
+{{--                                                            @php($i=0)--}}
+{{--                                                            @foreach($value as $key=>$row)--}}
 
-                                                                <tr>
+{{--                                                                <tr>--}}
 
-                                                                    @php($i+=$row['exp_amount'])
+{{--                                                                    @php($i+=$row['exp_amount'])--}}
 
-                                                                    <td>{{$row['exp_name']}}</td>
-                                                                    <td>{{$row['exp_amount']}}</td>
-                                                                    <td>
-                                                                        {!! Form::open(['route' =>['acquisition.destroy',$vehicle->id],'method'=>'DELETE','class'=>'form-horizontal']) !!}
-                                                                        {!! Form::hidden("vid",$vehicle->id) !!}
-                                                                        {!! Form::hidden("key",$key) !!}
-                                                                        <button type="button"
-                                                                                class="btn btn-danger del_info"
-                                                                                data-vehicle="{{$vehicle->id}}"
-                                                                                data-key="{{$key}}">
-                                                                            <span class="fa fa-times"></span>
-                                                                        </button>
-                                                                        {!! Form::close() !!}
+{{--                                                                    <td>{{$row['exp_name']}}</td>--}}
+{{--                                                                    <td>{{$row['exp_amount']}}</td>--}}
+{{--                                                                    <td>--}}
+{{--                                                                        {!! Form::open(['route' =>['acquisition.destroy',$vehicle->id],'method'=>'DELETE','class'=>'form-horizontal']) !!}--}}
+{{--                                                                        {!! Form::hidden("vid",$vehicle->id) !!}--}}
+{{--                                                                        {!! Form::hidden("key",$key) !!}--}}
+{{--                                                                        <button type="button"--}}
+{{--                                                                                class="btn btn-danger del_info"--}}
+{{--                                                                                data-vehicle="{{$vehicle->id}}"--}}
+{{--                                                                                data-key="{{$key}}">--}}
+{{--                                                                            <span class="fa fa-times"></span>--}}
+{{--                                                                        </button>--}}
+{{--                                                                        {!! Form::close() !!}--}}
 
-                                                                    </td>
+{{--                                                                    </td>--}}
 
-                                                                </tr>
-                                                            @endforeach
+{{--                                                                </tr>--}}
+{{--                                                            @endforeach--}}
 
-                                                            <tr>
-                                                                <td><strong>@lang('fleet.total')</strong></td>
-                                                                <td><strong>{{$i}}</strong></td>
-                                                                <td></td>
-                                                            </tr>
-                                                        @endif
-                                                        </tbody>
-                                                    </table>
-                                                </div>
+{{--                                                            <tr>--}}
+{{--                                                                <td><strong>@lang('fleet.total')</strong></td>--}}
+{{--                                                                <td><strong>{{$i}}</strong></td>--}}
+{{--                                                                <td></td>--}}
+{{--                                                            </tr>--}}
+{{--                                                        @endif--}}
+{{--                                                        </tbody>--}}
+{{--                                                    </table>--}}
+{{--                                                </div>--}}
 
-                                            </div>
+{{--                                            </div>--}}
 
-                                        </div>
-                                    </div>
-                                </div>
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 
-                            </div>
-                        </div>
+{{--                            </div>--}}
+{{--                        </div>--}}
 
                         <div class="tab-pane " id="driver">
                             <div class="card-body">

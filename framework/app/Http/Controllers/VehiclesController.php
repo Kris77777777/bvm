@@ -6,6 +6,7 @@ use App\Http\Requests\VehicleRequest;
 use App\Http\Requests\VehiclReviewRequest;
 // use App\Model\AcquisitionModel;
 use App\Model\Compartment;
+use App\Model\Driver;
 use App\Model\DriverLogsModel;
 // use App\Model\InsuranceModel;
 use App\Model\DriverVehicleModel;
@@ -86,8 +87,9 @@ class VehiclesController extends Controller {
 			$except = array_diff($did, array($data->driver_id));
 		} else { $except = $did;}
 
-		$drivers = User::whereUser_type("D")->whereNotIn('id', $except)->get();
-		$groups = VehicleGroupModel::all();
+		//$drivers = User::whereUser_type("D")->whereNotIn('id', $except)->get();
+		$drivers=Driver::all();
+        $groups = VehicleGroupModel::all();
 		$vehicle = VehicleModel::where('id', $id)->get()->first();
 		$udfs = unserialize($vehicle->getMeta('udf'));
 

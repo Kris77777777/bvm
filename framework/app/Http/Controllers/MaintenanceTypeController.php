@@ -12,11 +12,11 @@ use League\Flysystem\Exception;
 class MaintenanceTypeController extends Controller
 {
     public function index(){
-       dd(MaintenanceType::all());
+       $maintenance_types=MaintenanceType::all();
+       return view('maintenance_type.index',compact('maintenance_types'));
     }
-    public function create($id)
+    public function create()
     {
-        $maintenance = Maintenance::find($id);
         return view('maintenance_type.create',compact('maintenance'));
     }
 
@@ -33,13 +33,9 @@ class MaintenanceTypeController extends Controller
                 'icon' => MediaLib::getFileNameFromInput('icon'),
                 'description' => $request->description
             ]);
-//            SelectedMaintenanceType::create([
-//                'maintenance_id' =>$request->maintenance_id,
-//                'maintenance_type_id'=>$maintenance
-//            ]);
         DB::commit();
 
-        return redirect()->to('/maintenance/'.$request->maintenance_id.'/edit');
+        return redirect()->to('/maintenance_type');
 
     }
     public function edit($id)
@@ -70,7 +66,7 @@ class MaintenanceTypeController extends Controller
                         'description' =>$request->description
                     ]);
                 }
-                return redirect('/trip_issue');
+                return redirect('/maintenance_type');
             }
         }catch (Exception $exception){
             report($exception);
@@ -79,6 +75,11 @@ class MaintenanceTypeController extends Controller
 
     public function destroy($id)
     {
-
+        try {
+            MaintenanceType::where('id', $id)->delete();
+            return redirect('/maintenance_type');
+        } catch (Exception $exception) {
+            report($exception);
+        }
     }
 }
