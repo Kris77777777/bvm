@@ -61,46 +61,52 @@
                                     <td>{{ $list->maintenance_vendors->sum('amount') }}</td>
                                     <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
                                     <td>
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-info dropdown-toggle"
-                                                    data-toggle="dropdown">
-                                                <span class="fa fa-gear"></span>
-                                                <span class="sr-only">Toggle Dropdown</span>
-                                            </button>
-                                            <div class="dropdown-menu custom" role="menu">
-                                                <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
-                                                            aria-hidden="true" class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-                                                <a class="dropdown-item" data-toggle="modal"
-                                                   data-target="#myModal-{{$list->id}}"><span aria-hidden="true" class="fa fa-trash"
-                                                                                              style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                </a>
-                                            </div>
-                                        </div>
-
-                                        <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                            <div class="modal-dialog">
-                                                <!-- Modal content-->
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <p>@lang('fleet.confirm_delete')</p>
-                                                    </div>
-                                                    <div class="modal-footer">
-                                                        <form action="{{ url('maintenance/' . $list->id) }}" method="post">
-                                                            @csrf
-                                                            {{ method_field('delete') }}
-                                                            <button class="btn btn-danger" type="sumit"
-                                                                    data-submit="">@lang('fleet.delete')</button>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                                        </form>
-                                                    </div>
+                                        @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-info dropdown-toggle"
+                                                        data-toggle="dropdown">
+                                                    <span class="fa fa-gear"></span>
+                                                    <span class="sr-only">Toggle Dropdown</span>
+                                                </button>
+                                                <div class="dropdown-menu custom" role="menu">
+                                                    <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
+                                                                aria-hidden="true" class="fa fa-edit"
+                                                                style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                                    @if(checkUserPermission($user_per, 'maintenance-delete'))
+                                                        <a class="dropdown-item" data-toggle="modal"
+                                                           data-target="#myModal-{{$list->id}}"><span aria-hidden="true" class="fa fa-trash"
+                                                                                                      style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                        </a>
+                                                    @endif
                                                 </div>
                                             </div>
-                                        </div>
+
+                                            @if(checkUserPermission($user_per, 'maintenance-delete'))
+                                                <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
+                                                    <div class="modal-dialog">
+                                                        <!-- Modal content-->
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <p>@lang('fleet.confirm_delete')</p>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <form action="{{ url('maintenance/' . $list->id) }}" method="post">
+                                                                    @csrf
+                                                                    {{ method_field('delete') }}
+                                                                    <button class="btn btn-danger" type="sumit"
+                                                                            data-submit="">@lang('fleet.delete')</button>
+                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        @endif
                                     </td>
                                 </tr>
                                 <tr class="datarow" style="display: none;">

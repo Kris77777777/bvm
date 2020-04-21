@@ -184,11 +184,15 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td>
-                                        <select class="form-control" v-model="item.status">
-                                            <option value="pending">Pending</option>
-                                            <option value="approved">Approved</option>
-                                        </select>
+                                    <td style="text-transform:capitalize;">
+                                        @if(checkUserPermission($user_per, 'maintenance-approve'))
+                                            <select class="form-control" v-model="item.status">
+                                                <option value="pending">Pending</option>
+                                                <option value="approved">Approved</option>
+                                            </select>
+                                        @else
+                                            @{{ item.status }}
+                                        @endif
                                     </td>
                                     <td>
                                         <button class="btn btn-success" type="button" @click="button_add_new = false; saveMaintenanceVendor(id);" :disabled="!button_add_new">Save</button>
@@ -243,7 +247,9 @@
                                     <td>
                                         <select class="form-control" v-model="temp.status">
                                             <option value="pending">Pending</option>
-                                            <option value="approved">Approved</option>
+                                            @if(checkUserPermission($user_per, 'maintenance-ap1prove'))
+                                                <option value="approved">Approved</option>
+                                            @endif
                                         </select>
                                     </td>
                                     <td>

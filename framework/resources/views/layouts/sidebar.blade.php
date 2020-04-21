@@ -118,7 +118,7 @@
             <!-- customer -->
 
                 <!-- Dashboard -->
-                @if(checkUserPermission($user_per, 'dashboard-view'))
+                @if(checkUserPermission($user_per, 'dashboard-read'))
                     <li class="nav-item">
                         <a href="{{ url('/')}}" class="nav-link @if(Request::is('/')) active @endif">
                             <i class="nav-icon fa fa-dashboard"></i>
@@ -576,16 +576,16 @@
                     </ul>
                 </li>
 
-                @if(Request::is('maintenance*') || request()->is('work_order*'))
-                    @php($class="menu-open")
-                    @php($active="active")
+                @if(checkUserPermission($user_per, 'maintenance-read'))
+                    @if(Request::is('maintenance*') || request()->is('work_order*'))
+                        @php($class="menu-open")
+                        @php($active="active")
 
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
+                    @else
+                        @php($class="")
+                        @php($active="")
+                    @endif
 
-                @if(true || in_array(7,$modules))
                     <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
@@ -595,13 +595,15 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview"  style="padding-left: 10px;">
-                            <li class="nav-item">
-                                <a href="{{ url('maintenance/create') }}"
-                                   class="nav-link @if(Request::is('maintenance/create')) active @endif">
-                                    <i class="fa fa-plus-square nav-icon"></i>
-                                    <p> @lang('fleet.add_maintenance')</p>
-                                </a>
-                            </li>
+                            @if(checkUserPermission($user_per, 'maintenance-create'))
+                                <li class="nav-item">
+                                    <a href="{{ url('maintenance/create') }}"
+                                       class="nav-link @if(Request::is('maintenance/create')) active @endif">
+                                        <i class="fa fa-plus-square nav-icon"></i>
+                                        <p> @lang('fleet.add_maintenance')</p>
+                                    </a>
+                                </li>
+                            @endif
                             <li class="nav-item">
                                 <a href="{{ url('maintenance') }}"
                                    class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance/create')) && !(Request::is('maintenance/logs'))) active @endif">
@@ -609,13 +611,13 @@
                                     <p>@lang('fleet.manage_maintenance')</p>
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a href="{{ url('work_order/logs') }}"
-                                   class="nav-link @if(Request::is('maintenance/logs')) active @endif">
-                                    <i class="fa fa-history nav-icon"></i>
-                                    <p>@lang('fleet.maintenance_logs')</p>
-                                </a>
-                            </li>
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ url('work_order/logs') }}"--}}
+{{--                                   class="nav-link @if(Request::is('maintenance/logs')) active @endif">--}}
+{{--                                    <i class="fa fa-history nav-icon"></i>--}}
+{{--                                    <p>@lang('fleet.maintenance_logs')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
                         </ul>
                     </li>
                 @endif
