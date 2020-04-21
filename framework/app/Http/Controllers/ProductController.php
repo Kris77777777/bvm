@@ -64,9 +64,13 @@ class ProductController extends Controller
         return view('product.edit', ['product' => $product]);
     }
 
-    public function update(ProductRequest $request)
+    public function update(Request $request)
     {
         try {
+            $validatedData = $request->validate([
+                'product_name' => 'required',
+                'product_code' => 'required',
+            ]);
             if ($request->product_image != null) {
                 $image = MediaLib::getFileNameFromInput('product_image');
             } else {

@@ -28,7 +28,8 @@ class TripIssueRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required'
+            'name' => 'required',
+            'icon' =>'required'
         ];
     }
 }

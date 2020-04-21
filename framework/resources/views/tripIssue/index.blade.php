@@ -18,6 +18,7 @@
                         <thead class="thead-inverse">
                         <tr>
                             <th>No</th>
+                            <th>Icon</th>
                             <th>Trip Issue Name</th>
                             <th>Noted</th>
                             <th>@lang('fleet.action')</th>
@@ -27,6 +28,13 @@
                         @foreach($trip_issues as $index => $trip_issue)
                             <tr>
                                 <td>{{$index+1}}</td>
+                                <td>
+                                    @if($trip_issue->icon != null)
+                                        <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" style='width: 70px;height: 70px;'>
+                                    @else
+                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
+                                    @endif
+                                </td>
                                 <td>{{$trip_issue->name}}</td>
                                 <td>{{$trip_issue->noted}}</td>
                                 <td>
