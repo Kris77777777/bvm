@@ -422,8 +422,14 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::get('/', 'MaintenanceController@index');
         Route::post('/', 'MaintenanceController@store');
         Route::get('/create', 'MaintenanceController@create');
-        Route::patch('/{user}', 'MaintenanceController@update');
-        Route::delete('/{user}', 'MaintenanceController@destroy');
+        Route::patch('/{id}', 'MaintenanceController@update');
+        Route::delete('/{id}', 'MaintenanceController@destroy');
         Route::get('/{user}/edit', 'MaintenanceController@edit');
+    });
+
+    Route::group(['prefix' => 'maintenance_vendor'], function () {
+        Route::post('/', 'MaintenanceVendorController@store');
+        Route::patch('/{id}', 'MaintenanceVendorController@update');
+        Route::delete('/{id}', 'MaintenanceVendorController@destroy');
     });
 });

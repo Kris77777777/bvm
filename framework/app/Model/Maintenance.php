@@ -22,4 +22,14 @@ class Maintenance extends Model
     {
         return $this->hasMany(MaintenanceVendor::class);
     }
+
+    public static function checkStatus($id)
+    {
+        $true = self::where('id', $id)
+            ->whereDoesntHave('maintenance_vendors', function ($q) {
+                $q->where('status', '<>', 'approved');
+            })->count();
+
+        self::where('id', $id)->update(['status' => $true ? 'completed' : 'pending']);
+    }
 }

@@ -244,8 +244,8 @@
             <!-- driver -->
 
                 <!-- sidebar menus for office-admin and super-admin -->
-                @if(checkUserPermissionOr($user_per, ['user-read', 'driver-read', 'customer-read']))
-                    @if((Request::is('drivers*')) || (Request::is('users*')) || Request::is('customers*'))
+                @if(checkUserPermissionOr($user_per, ['user-read', 'role-read']))
+                    @if(Request::is('users*', 'roles*'))
                         {{--                        ||(Request::is('customers*'))--}}
                         @php($class="menu-open")
                         @php($active="active")
@@ -264,15 +264,6 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview">
-                            @if(checkUserPermission($user_per, 'driver-read'))
-                                <li class="nav-item" style="padding-left: 10px;">
-                                    <a href="{{ route('drivers.index')}}"
-                                       class="nav-link @if(Request::is('drivers*')) active @endif">
-                                        <i class="fa fa-id-card nav-icon"></i>
-                                        <p>@lang('menu.drivers')</p>
-                                    </a>
-                                </li>
-                            @endif
                             @if(checkUserPermission($user_per, 'user-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('users.index')}}"
@@ -282,12 +273,12 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per, 'customer-read'))
+                            @if(checkUserPermission($user_per, 'role-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
-                                    <a href="{{ route('customers.index')}}"
-                                       class="nav-link @if(Request::is('customers*')) active @endif">
-                                        <i class="fa fa-address-card nav-icon"></i>
-                                        <p>@lang('fleet.customers')</p>
+                                    <a href="{{ url('roles') }}"
+                                       class="nav-link @if(request()->is('roles*')) active @endif">
+                                        <i class="fa fa-key nav-icon"></i>
+                                        <p>Roles</p>
                                     </a>
                                 </li>
                             @endif
@@ -295,11 +286,20 @@
                     </li>
                 @endif
 
-                <li class="nav-item has-treeview @if(request()->is('roles*')) menu-open @endif">
-                    <a href="{{url('roles')}}" class="nav-link @if(request()->is('roles*')) active @endif">
-                        <i class="nav-icon fa fa-key"></i>
+                <li class="nav-item has-treeview @if(request()->is('customers*')) menu-open @endif">
+                    <a href="{{ route('customers.index') }}" class="nav-link @if(request()->is('customers*')) active @endif">
+                        <i class="nav-icon fa fa-address-card"></i>
                         <p>
-                            Roles Management
+                            Customers Management
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item has-treeview @if(request()->is('drivers*')) menu-open @endif">
+                    <a href="{{ route('drivers.index') }}" class="nav-link @if(request()->is('drivers*')) active @endif">
+                        <i class="nav-icon fa fa-address-card"></i>
+                        <p>
+                            Drivers Management
                         </p>
                     </a>
                 </li>

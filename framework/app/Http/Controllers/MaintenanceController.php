@@ -40,7 +40,7 @@ class MaintenanceController extends Controller
         ]);
 
         DB::beginTransaction();
-        $maintenance = Maintenance::create($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note'));
+        $maintenance = Maintenance::create($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note'));
         DB::commit();
 
         return redirect()->to('/maintenance/'.$maintenance->id.'/edit');
@@ -50,7 +50,9 @@ class MaintenanceController extends Controller
     {
         $data = Maintenance::findOrFail($id);
 
-        $maintenance_vendors = MaintenanceVendor::where('maintenance_id', $id)->get(['id', 'vendor_id', 'amount', 'note', 'status']);
+        $maintenance_vendors = MaintenanceVendor::with('maintenance_vendor_files')
+                                ->where('maintenance_id', $id)
+                                ->get(['id', 'vendor_id', 'amount', 'note', 'status']);
 
         $vendors = Vendor::all('id', 'name');
 
@@ -76,7 +78,7 @@ class MaintenanceController extends Controller
 
         if(!$maintenance) back()->withInput()->withErrors('Maintenance not found');
 
-        $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note'));
+        $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note'));
         DB::commit();
 
         return redirect()->to('/maintenance');

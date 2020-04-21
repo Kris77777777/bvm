@@ -3,27 +3,138 @@ new Vue({
     data: {
         maintenance_vendors: maintenance_vendors,
         temp: {
+            maintenance_id: id,
             vendor_id: null,
-            amount: 0,
+            amount: null,
             note: null,
-            files: [],
+            maintenance_vendor_files: [],
             status: 'pending'
-        }
+        },
+        file_id: null,
+        file_index: null,
+        button_add_new: true,
+        remove_mintenance_vendor_index: null
     },
 
     methods: {
+        uploadFile(index, event)
+        {
+            const input = event.target;
+
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+
+                const extension = file.name.substr(file.name.lastIndexOf('.') + 1);
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    if(index == -1 ) {
+                        this.temp.maintenance_vendor_files.push({
+                            url: e.target.result,
+                            file_name: file.name,
+                            file_ext: extension
+                        });
+                    } else {
+                        this.maintenance_vendors[index].maintenance_vendor_files.push({
+                            url: e.target.result,
+                            file_name: file.name,
+                            file_ext: extension
+                        });
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        },
+
+        removeFile()
+        {
+            if(this.file_id == -1) {
+                this.temp.maintenance_vendor_files.splice(this.file_index, 1);
+            } else {
+                this.maintenance_vendors[this.file_id].maintenance_vendor_files.splice(this.file_index, 1);
+            }
+        },
+
         addMaintenanceVendor()
         {
+            if(!this.temp.vendor_id || !this.temp.amount) {
+                alert('Please fill vendor or amount field');
+                this.button_add_new = true;
+                return;
+            }
+
             axios.post('/maintenance_vendor', this.temp)
                 .then(res => {
-                    if(res.data.success) {
-                        this.maintenance_vendors.push(res.data.data);
+                    if(res.data.success)
+                    {
+                        this.temp.id = res.data.data;
+                        this.maintenance_vendors.push(Object.assign({}, this.temp));
+                        this.temp = {
+                            maintenance_id: id,
+                            vendor_id: null,
+                            amount: null,
+                            note: null,
+                            maintenance_vendor_files: [],
+                            status: 'pending'
+                        };
+                        setTimeout(function () {
+                            $(".select2-vendor").select2({placeholder: 'Select Vehicle'});
+                        })
                     } else {
-                        alert(res.data.message);
+                        alert('Something went wrong');
+                    }
+                    this.button_add_new = true;
+                }).catch(err => {
+                  this.button_add_new = true;
+                    alert('Something went wrong');
+                });
+        },
+
+        saveMaintenanceVendor(id)
+        {
+            if(!this.maintenance_vendors[id] || !this.maintenance_vendors[id].vendor_id || !this.maintenance_vendors[id].amount) {
+                alert('Please fill vendor or amount field');
+                this.button_add_new = true;
+                return;
+            }
+
+            axios.patch('/maintenance_vendor/' + this.maintenance_vendors[id].id , this.maintenance_vendors[id])
+                .then(res => {
+                    if(res.data.success)
+                    {
+                        alert('Update successfully');
+                    } else {
+                        alert('Something went wrong');
+                    }
+                    this.button_add_new = true;
+                }).catch(err => {
+                    this.button_add_new = true;
+                    alert('Something went wrong');
+                });
+        },
+
+        removeMaintenanceVendor()
+        {
+            axios.delete('/maintenance_vendor/' + this.maintenance_vendors[this.remove_mintenance_vendor_index].id)
+                .then(res => {
+                    if(res.data.success)
+                    {
+                        this.maintenance_vendors.splice(this.remove_mintenance_vendor_index, 1);
+                        alert('Delete successfully');
+                    } else {
+                        alert('Something went wrong');
                     }
                 }).catch(err => {
-                    console.log(err);
-                });
+                this.button_add_new = true;
+                alert('Something went wrong');
+            });
+        }
+    },
+
+    computed: {
+        total_amount()
+        {
+            return _.sumBy(this.maintenance_vendors, function(o) { return parseFloat(o.amount); });
         }
     }
 });

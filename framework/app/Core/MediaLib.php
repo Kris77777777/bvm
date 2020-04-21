@@ -22,6 +22,20 @@ class MediaLib
         }
     }
 
+    public static function generateFileBase64($data, $ext)
+    {
+        try {
+            $filename  = Str::uuid() . '.' . $ext;
+
+            file_put_contents('./uploads/'.$filename, base64_decode(explode(',', $data)[1]));
+
+            return $filename;
+        }catch (Exception $e) {
+            report($e);
+            return '';
+        }
+    }
+
     public static function getFileNameFromInput($key)
     {
         $fileName1 = null;

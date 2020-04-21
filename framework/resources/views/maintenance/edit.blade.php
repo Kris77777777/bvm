@@ -102,7 +102,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('',__('Status'), ['class' => 'form-label']) !!}
-                                <select id="status" name="status" class="form-control">
+                                <select id="status" name="status" class="form-control" readonly>
                                     <option value="pending"
                                             @if(old('status') ?? $data->status == 'pending') selected @endif>Pending
                                     </option>
@@ -115,7 +115,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Total Amount</label>
-                                <input type="text" class="form-control" name="amount" readonly>
+                                <input type="text" class="form-control" v-model="total_amount" readonly>
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -130,51 +130,20 @@
                         <table class="table table-striped">
                             <thead>
                             <tr>
-                                <th>No</th>
-                                <th>Vendor</th>
-                                <th width="115px">Amount ($)</th>
+                                <th width="30px">No</th>
+                                <th width="250px">Vendor</th>
+                                <th width="125px">Amount ($)</th>
                                 <th>Note</th>
                                 <th>Reference</th>
-                                <th>Upload</th>
-                                <th>Status</th>
-                                <th>Action</th>
+                                <th width="185px">Status</th>
+                                <th width="170px">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>vendor</td>
-                                    <td>100</td>
-                                    <td>This is content</td>
-                                    <td><select id="reference" name="reference" multiple="multiple"
-                                                class="form-control reference-select2" v-select2>
-                                            <option style="border-color: black;background-color: white">test</option>
-                                            <option>test1</option>
-                                        </select>
-                                    </td>
+                                <tr v-for="(item, id) in maintenance_vendors">
+                                    <td>@{{ id + 1 }}</td>
                                     <td>
-                                        <div style="height:0px;overflow:hidden;width: 0px">
-                                            <input type="file" id="fileInput" name="fileInput"/>
-                                        </div>
-                                        <button type="button" class="btn" onclick="chooseFile();"><i class="fa fa-upload"
-                                                                                                     style="font-size: 24px"> </i>
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <select class="form-control">
-                                            <option>pending</option>
-                                            <option>Partial Approved</option>
-                                            <option>Approved</option>
-                                        </select>
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-danger">Remove</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>@{{ maintenance_vendors.length + 1 }}</td>
-                                    <td>
-                                        <select id="vendor_id" v-model="temp.vendor_id" v-select2 class="form-control">
+                                        <select v-model="item.vendor_id" v-select2 class="form-control select2-vendor">
                                             <option></option>
                                             @foreach($vendors as $vendor)
                                                 <option value="{{$vendor->id}}">{{$vendor->name}}</option>
@@ -182,38 +151,147 @@
                                         </select>
                                     </td>
                                     <td>
-                                        <input class="form-control" type="text" v-model="temp.amount">
+                                        <input class="form-control" type="number" min="0" v-model="item.amount">
+                                    </td><td>
+                                        <textarea class="form-control" v-model="item.note" rows="1" style="resize: vertical">
+                                        </textarea>
+                                    </td>
+                                    <td>
+                                        <div class="form-control" style="overflow-wrap: break-word; min-height: 55px; color: #999;">
+                                            <div class="row" style="position: relative">
+                                                <template v-if="item.maintenance_vendor_files && item.maintenance_vendor_files.length">
+                                                    <div v-for="(file, index) in item.maintenance_vendor_files" style="background: rgb(67, 212, 86); margin-right: 2px; margin-top: 2px;  position: relative; z-index: 1;">
+                                                        <a :href="file.url" :download="file.file_name" :title="file.file_name">
+                                                            @{{ file.file_name }}
+                                                        </a>
+                                                        &nbsp;
+                                                        <span data-toggle="modal" data-target="#myModalRemoveFile" @click="file_id = id; file_index = index" title="Remove File" style="color: red; cursor: pointer;">X</span>
+                                                        &nbsp;
+                                                    </div>
+                                                </template>
+                                                <template v-else>
+                                                    Select Files
+                                                </template>
+                                                <div class="btn default btn-file m-0 p-0" style="position: absolute;right: 0;">
+                                                    <button type="button" class="btn">
+                                                        <i class="fa fa-upload"> </i>
+                                                    </button>
+                                                    <input type="file"
+                                                           name="image"
+                                                           :value="null"
+                                                           @change="uploadFile(id, $event)">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select class="form-control" v-model="item.status">
+                                            <option value="pending">Pending</option>
+                                            <option value="partial_approved">Partial Approved</option>
+                                            <option value="approved">Approved</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-success" type="button" @click="button_add_new = false; saveMaintenanceVendor(id);" :disabled="!button_add_new">Save</button>
+                                        <button class="btn btn-danger" type="button" data-toggle="modal" data-target="#myModalRemoveMaintenanceVendor" @click="remove_mintenance_vendor_index = id">Remove</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>@{{ maintenance_vendors.length + 1 }}</td>
+                                    <td>
+                                        <select v-model="temp.vendor_id" v-select2 class="form-control select2-vendor">
+                                            <option></option>
+                                            @foreach($vendors as $vendor)
+                                                <option value="{{$vendor->id}}">{{$vendor->name}}</option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input class="form-control" type="number" min="0" v-model="temp.amount">
                                     </td>
                                     <td>
                                         <textarea class="form-control" v-model="temp.note" rows="1" style="resize: vertical">
                                         </textarea>
                                     </td>
                                     <td>
-                                        <div class="form-control" style="overflow-wrap: break-word;" :style="{color: !temp.files.length ? '#999' : '#495057'}">
-                                            @{{ !temp.files.length ? 'Select files' : 'Files' }}
+                                        <div class="form-control" style="overflow-wrap: break-word; min-height: 55px;" :style="{color: !temp.maintenance_vendor_files.length ? '#999' : '#495057'}">
+                                            <div class="row" style="position: relative">
+                                                <template v-if="temp.maintenance_vendor_files.length">
+                                                    <div v-for="(file, index) in temp.maintenance_vendor_files" style="background: rgb(67, 212, 86); margin-right: 2px; margin-top: 2px; position: relative; z-index: 1;">
+                                                        <a :href="file.url" :download="file.file_name" :title="file.file_name">
+                                                            @{{ file.file_name }}
+                                                        </a>
+                                                        &nbsp;
+                                                        <span data-toggle="modal" data-target="#myModalRemoveFile" @click="file_id = -1; file_index = index" title="Remove File" style="color: red; cursor: pointer;">X</span>
+                                                        &nbsp;
+                                                    </div>
+                                                </template>
+                                                <template v-else>
+                                                    Select Files
+                                                </template>
+                                                <div class="btn default btn-file m-0 p-0" style="position: absolute;right: 0;">
+                                                    <button type="button" class="btn">
+                                                        <i class="fa fa-upload"> </i>
+                                                    </button>
+                                                    <input type="file"
+                                                           name="image"
+                                                           :value="null"
+                                                           @change="uploadFile(-1, $event)">
+                                                </div>
+                                            </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <div style="height:0px;overflow:hidden;width: 0px">
-                                            <input type="file" id="fileInput" name="fileInput"/>
-                                        </div>
-                                        <button type="button" class="btn" onclick="chooseFile();"><i class="fa fa-upload"
-                                                                                                     style="font-size: 24px"> </i>
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <select class="form-control">
-                                            <option>pending</option>
-                                            <option>Partial Approved</option>
-                                            <option>Approved</option>
+                                        <select class="form-control" v-model="temp.status">
+                                            <option value="pending">Pending</option>
+                                            <option value="partial_approved">Partial Approved</option>
+                                            <option value="approved">Approved</option>
                                         </select>
                                     </td>
                                     <td>
-                                        <button class="btn btn-success">Add New</button>
+                                        <button class="btn btn-success" type="button" @click="button_add_new = false; addMaintenanceVendor();" :disabled="!button_add_new">Add New</button>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
+
+                        <div id="myModalRemoveFile" class="modal fade" role="dialog">
+                            <div class="modal-dialog">
+                                <!-- Modal content-->
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Remove File</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Are you sure you want to Remove File?</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="btn btn-danger" @click="removeFile" data-dismiss="modal">Remove File</button>
+                                        <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="myModalRemoveMaintenanceVendor" class="modal fade" role="dialog">
+                            <div class="modal-dialog">
+                                <!-- Modal content-->
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Remove</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Are you sure you want to Remove?</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="btn btn-danger" @click="removeMaintenanceVendor" data-dismiss="modal">Remove</button>
+                                        <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
@@ -246,7 +324,7 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-            $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
+            $(".select2-vendor").select2({placeholder: 'Select Vehicle'});
             $('#request_date').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'
