@@ -37,7 +37,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Icon</label>
-                                            <input type="file" id="icon" name="icon" class="form-control" required>
+                                            <input type="file" onchange="uploadImage(event)" data-width="100" data-height="100"  id="icon" name="icon" class="form-control" required>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -58,4 +58,35 @@
             </div>
         </div>
     </div>
+@endsection
+@section("script")
+    <script type="text/javascript">
+       function uploadImage(event){
+            var defaultSize =  $(event.target).data('size')
+            var width =  $(event.target).data('width')
+            var height =  $(event.target).data('height')
+            let input = event.target
+            var that = this;
+            if (input.files && input.files[0]) {
+                var img = new Image();
+                var size= input.files[0].size/1024/1024
+                img.onload = function(e) {
+                    if (this.width == width && this.height == height && size < defaultSize) {
+                        var reader = new FileReader()
+                        reader.onload = (e) => {
+                            that.data.image = e.target.result
+                            that.error.file = ''
+                        };
+                        reader.readAsDataURL(input.files[0])
+                    }else {
+                        $.dialog({
+                            title: 'Image Size and Dimensions',
+                            content: 'Image size must be less than '+ defaultSize +' MB <br>And Dimensions: ' + width + 'x' + height + ' px'
+                        })
+                    }
+                };
+                img.src = _URL.createObjectURL(input.files[0]);
+            }
+        }
+    </script>
 @endsection

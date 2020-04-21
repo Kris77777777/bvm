@@ -43,7 +43,7 @@
                                                 <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
                                                 <input type="hidden" name="old_icon" value="{{$trip_issue->icon}}" id='old_icon'>
                                             @else
-                                                <img src="{{ asset("img/no-user.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
+                                                <img src="{{ asset("img/issue_image.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
                                             @endif
                                         </div>
                                     </div>

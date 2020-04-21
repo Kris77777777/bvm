@@ -1,5 +1,11 @@
 @extends('layouts.app')
 @section('extra_css')
+    <style type="text/css">
+        .custom .nav-link.active {
+            background-color:#3CB371 !important;
+            color: inherit;
+        }
+    </style>
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
@@ -9,7 +15,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-warning">
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.edit_maintenance')</h3>
                 </div>
