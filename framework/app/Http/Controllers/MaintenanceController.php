@@ -14,7 +14,7 @@ class MaintenanceController extends Controller
 {
     public function index()
     {
-        $data = Maintenance::with('vehicle')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+        $data = Maintenance::with('vehicle', 'maintenance_vendors.maintenance_vendor_files')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
                             ->paginate(request('limit') ?? 15);
 
         return view('maintenance.index', compact('data'));

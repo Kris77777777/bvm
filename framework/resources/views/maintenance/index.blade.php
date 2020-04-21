@@ -41,6 +41,7 @@
                             <th>Requested Date</th>
                             <th>Completed Date</th>
                             <th>Full Payment Date</th>
+                            <th width="125px">Amount ($)</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -57,7 +58,8 @@
                                     <td>{{ $list->request_date }}</td>
                                     <td>{{ $list->completed_date }}</td>
                                     <td>{{ $list->full_payment_date }}</td>
-                                    <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">pending</td>
+                                    <td>{{ $list->maintenance_vendors->sum('amount') }}</td>
+                                    <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
                                     <td>
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-info dropdown-toggle"
@@ -105,45 +107,40 @@
                                     <td colspan="9">
                                         <table class="table table-striped">
                                             <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Vendor</th>
-                                                <th>Amount</th>
-                                                <th>Note</th>
-                                                <th>Reference</th>
-                                                <th>Upload</th>
-                                                <th>Status</th>
-                                                <th>Action</th>
-                                            </tr>
+                                                <tr>
+                                                    <th width="30px">No</th>
+                                                    <th width="250px">Vendor</th>
+                                                    <th width="125px">Amount ($)</th>
+                                                    <th width="350px">Note</th>
+                                                    <th>Reference</th>
+                                                    <th width="185px">Status</th>
+                                                </tr>
                                             </thead>
                                             <tbody>
-                                                <td>1</td>
-                                                <td>vendor</td>
-                                                <td>100$</td>
-                                                <td>This is content</td>
-                                                <td><select id="reference" name="reference"  multiple="multiple" required class="form-control reference-select2" v-select2 >
-                                                      <option style="border-color: black;background-color: white">test</option>
-                                                        <option>test1</option>
-                                                    </select>
-                                                </td>
-                                                <td>
-                                                    <div style="height:0px;overflow:hidden;width: 0px">
-                                                        <input type="file" id="fileInput" name="fileInput" />
-                                                    </div>
-                                                    <button type="button" class="btn" onclick="chooseFile();">   <i class="fa fa-upload" style="font-size: 24px"> </i></button>
-                                                </td>
-                                                <td>
-                                                    <select required class="form-control">
-                                                        <option>pending</option>
-                                                        <option>Partial Approved</option>
-                                                        <option>Approved</option>
-                                                    </select>
-                                                </td>
-                                                <td>
-                                                    <a data-toggle="modal" data-target="#deleteModal">
-                                                        <i class="fa fa-trash" aria-hidden="true" style="font-size: 24px"></i>
-                                                    </a>
-                                                </td>
+                                                @forelse ($list->maintenance_vendors as $maintenance_vendor)
+                                                    <tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
+                                                        <td>{{ $maintenance_vendor->amount }}</td>
+                                                        <td>{{ $maintenance_vendor->note }}</td>
+                                                        <td>
+                                                            <div class="row">
+                                                                @foreach($maintenance_vendor->maintenance_vendor_files as $file)
+                                                                    <div style="background: rgb(67, 212, 86); margin-right: 2px; margin-top: 2px;">
+                                                                        <a href="{{ $file->url }}" style="margin: 0 2px" download="{{ $file->file_name }}" title="{{ $file->file_name }}">
+                                                                            {{ $file->file_name }}
+                                                                        </a>
+                                                                    </div>
+                                                                @endforeach
+                                                            </div>
+                                                        </td>
+                                                        <td>{{ $maintenance_vendor->status }}</td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="999" class="text-center">No Record</td>
+                                                    </tr>
+                                                @endforelse
                                             </tbody>
                                         </table>
                                     </td>

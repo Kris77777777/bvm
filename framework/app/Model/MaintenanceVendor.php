@@ -17,4 +17,9 @@ class MaintenanceVendor extends Model
     {
         return $this->hasMany(MaintenanceVendorFile::class);
     }
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
 }

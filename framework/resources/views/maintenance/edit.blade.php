@@ -134,7 +134,7 @@
                                 <th width="250px">Vendor</th>
                                 <th width="125px">Amount ($)</th>
                                 <th>Note</th>
-                                <th>Reference</th>
+                                <th width="250px">Reference</th>
                                 <th width="185px">Status</th>
                                 <th width="170px">Action</th>
                             </tr>
