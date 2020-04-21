@@ -22,4 +22,8 @@ class Maintenance extends Model
     {
         return $this->hasMany(MaintenanceVendor::class);
     }
+    public function maintenance_types()
+    {
+        return $this->belongsToMany(MaintenanceType::class, 'selected_maintenance_type');
+    }
 }

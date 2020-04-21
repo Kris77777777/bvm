@@ -425,5 +425,14 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::patch('/{user}', 'MaintenanceController@update');
         Route::delete('/{user}', 'MaintenanceController@destroy');
         Route::get('/{user}/edit', 'MaintenanceController@edit');
+        Route::get('{id}/type','MaintenanceTypeController@create');
+    });
+
+    Route::group(['prefix' => 'maintenance_type'], function () {
+        Route::get('/', 'MaintenanceTypeController@index');
+        Route::post('/', 'MaintenanceTypeController@store');
+        Route::post('/update', 'MaintenanceTypeController@update');
+        Route::delete('/{id}', 'MaintenanceTypeController@destroy');
+        Route::get('/{id}/edit', 'MaintenanceTypeController@edit');
     });
 });

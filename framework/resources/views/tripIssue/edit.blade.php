@@ -21,25 +21,6 @@
                         </div>
                     @endif
                     <div class="tab-content">
-                        <div class="nav-tabs-custom">
-                            <ul class="nav nav-pills custom">
-                                <li class="nav-item"><a class="nav-link active" href="#info-tab"
-                                                        data-toggle="tab"> @lang('fleet.general_info') <i
-                                                class="fa"></i></a></li>
-                                <li class="nav-item"><a class="nav-link" href="#tracking-tab"
-                                                        data-toggle="tab"> Tracking <i
-                                                class="fa"></i></a>
-                                </li>
-                                <li class="nav-item"><a class="nav-link" href="#issue-tab"
-                                                        data-toggle="tab"> Issues <i
-                                                class="fa"></i></a>
-                                </li>
-                                <li class="nav-item"><a class="nav-link" href="#feedback-tab"
-                                                        data-toggle="tab"> Feedback <i
-                                                class="fa"></i></a>
-                                </li>
-                            </ul>
-                        </div>
                         <div class="tab-pane active" id="info-tab">
                             <p>The<b style="color:red;">*</b> field are required</p>
                             <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
