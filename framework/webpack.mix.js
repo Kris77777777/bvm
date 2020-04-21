@@ -20,6 +20,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
 
     //Maintenance
     .js('resources/assets/js/maintenance/edit.js','dist/js/maintenance')
+    .js('resources/assets/js/maintenance/create.js','dist/js/maintenance')
 
     //Driver
     .js('resources/assets/js/driver/create.js', 'dist/js/driver')

@@ -70,7 +70,7 @@ Route::get("/clear_cache", function () {
     Artisan::call('view:clear');
 });
 
-Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth', 'permission:dashboard-view']);
+Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth', 'permission:dashboard-read']);
 Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
     Route::prefix('reports')->group(function () {
         Route::prefix('income')->group(function () {
@@ -422,8 +422,8 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::get('/', 'MaintenanceController@index');
         Route::post('/', 'MaintenanceController@store');
         Route::get('/create', 'MaintenanceController@create');
-        Route::patch('/{user}', 'MaintenanceController@update');
-        Route::delete('/{user}', 'MaintenanceController@destroy');
+        Route::patch('/{id}', 'MaintenanceController@update');
+        Route::delete('/{id}', 'MaintenanceController@destroy');
         Route::get('/{user}/edit', 'MaintenanceController@edit');
         Route::get('{id}/type','MaintenanceTypeController@create');
     });
@@ -434,5 +434,11 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::post('/update', 'MaintenanceTypeController@update');
         Route::delete('/{id}', 'MaintenanceTypeController@destroy');
         Route::get('/{id}/edit', 'MaintenanceTypeController@edit');
+    });
+
+    Route::group(['prefix' => 'maintenance_vendor'], function () {
+        Route::post('/', 'MaintenanceVendorController@store');
+        Route::patch('/{id}', 'MaintenanceVendorController@update');
+        Route::delete('/{id}', 'MaintenanceVendorController@destroy');
     });
 });

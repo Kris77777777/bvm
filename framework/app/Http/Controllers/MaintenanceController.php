@@ -14,7 +14,7 @@ class MaintenanceController extends Controller
 {
     public function index()
     {
-        $data = Maintenance::with('vehicle')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+        $data = Maintenance::with('vehicle', 'maintenance_vendors.maintenance_vendor_files')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
                             ->paginate(request('limit') ?? 15);
 
         return view('maintenance.index', compact('data'));
@@ -24,33 +24,32 @@ class MaintenanceController extends Controller
     {
         $vehicles = VehicleModel::get(['id', 'license_plate']);
 
+        $vendors = Vendor::all('id', 'name');
+
         return view('maintenance.create', compact('vendors', 'vehicles'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'vehicle_id' => 'required',
-            'km_reading' => 'required|numeric',
-            'request_date' => 'nullable|date_format:Y-m-d',
-            'truck_broken_date' => 'nullable|date_format:Y-m-d',
-            'full_payment_date' => 'nullable|date_format:Y-m-d',
-            'completed_date' => 'nullable|date_format:Y-m-d',
-            'status' => 'nullable|in:pending,completed'
-        ]);
-
         DB::beginTransaction();
-        $maintenance = Maintenance::create($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note'));
+        if($maintenance = Maintenance::withTrashed()->where('id', $request->maintenance_id)->whereDate('deleted_at', now()->format('Y-m-d'))->first()) {
+            $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note') + ['deleted_at' => null]);
+        } else {
+            Maintenance::create($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note'));
+        }
+
         DB::commit();
 
-        return redirect()->to('/maintenance/'.$maintenance->id.'/edit');
+        return redirect()->to('/maintenance');
     }
 
     public function edit($id)
     {
         $data = Maintenance::findOrFail($id);
 
-        $maintenance_vendors = MaintenanceVendor::where('maintenance_id', $id)->get(['id', 'vendor_id', 'amount', 'note', 'status']);
+        $maintenance_vendors = MaintenanceVendor::with('maintenance_vendor_files')
+                                ->where('maintenance_id', $id)
+                                ->get(['id', 'vendor_id', 'amount', 'note', 'status']);
 
         $vendors = Vendor::all('id', 'name');
 
@@ -61,22 +60,12 @@ class MaintenanceController extends Controller
 
     public function update($id, Request $request)
     {
-        $request->validate([
-            'vehicle_id' => 'required',
-            'km_reading' => 'required',
-            'request_date' => 'nullable|date_format:Y-m-d',
-            'truck_broken_date' => 'nullable|date_format:Y-m-d',
-            'full_payment_date' => 'nullable|date_format:Y-m-d',
-            'completed_date' => 'nullable|date_format:Y-m-d',
-            'status' => 'nullable|in:pending,completed'
-        ]);
-
         DB::beginTransaction();
         $maintenance = Maintenance::find($id);
 
         if(!$maintenance) back()->withInput()->withErrors('Maintenance not found');
 
-        $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note'));
+        $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note'));
         DB::commit();
 
         return redirect()->to('/maintenance');

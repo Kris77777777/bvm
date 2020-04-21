@@ -19,7 +19,6 @@ function formatDate($date){
 
 function checkUserPermissionOr($user_per, $modules)
 {
-    return true;
     foreach($modules as $module){
         if(checkUserPermission($user_per, $module)){
             return true;
@@ -31,7 +30,6 @@ function checkUserPermissionOr($user_per, $modules)
 
 function checkUserPermission($user_per, $module)
 {
-    return true;
     if(isset($user_per[$module])){
         return $user_per[$module];
     }
@@ -41,7 +39,6 @@ function checkUserPermission($user_per, $module)
 
 function checkUserPermissionAnd($user_per, $modules)
 {
-    return true;
     foreach ($modules as $module)
     {
         if(!checkUserPermission($user_per, $module))

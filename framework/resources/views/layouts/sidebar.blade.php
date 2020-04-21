@@ -118,7 +118,7 @@
             <!-- customer -->
 
                 <!-- Dashboard -->
-                @if(checkUserPermission($user_per, 'dashboard-view'))
+                @if(checkUserPermission($user_per, 'dashboard-read'))
                     <li class="nav-item">
                         <a href="{{ url('/')}}" class="nav-link @if(Request::is('/')) active @endif">
                             <i class="nav-icon fa fa-dashboard"></i>
@@ -244,8 +244,8 @@
             <!-- driver -->
 
                 <!-- sidebar menus for office-admin and super-admin -->
-                @if(checkUserPermissionOr($user_per, ['user-read', 'driver-read', 'customer-read']))
-                    @if((Request::is('drivers*')) || (Request::is('users*')) || Request::is('customers*'))
+                @if(checkUserPermissionOr($user_per, ['user-read', 'role-read']))
+                    @if(Request::is('users*', 'roles*'))
                         {{--                        ||(Request::is('customers*'))--}}
                         @php($class="menu-open")
                         @php($active="active")
@@ -264,15 +264,6 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview">
-                            @if(checkUserPermission($user_per, 'driver-read'))
-                                <li class="nav-item" style="padding-left: 10px;">
-                                    <a href="{{ route('drivers.index')}}"
-                                       class="nav-link @if(Request::is('drivers*')) active @endif">
-                                        <i class="fa fa-id-card nav-icon"></i>
-                                        <p>@lang('menu.drivers')</p>
-                                    </a>
-                                </li>
-                            @endif
                             @if(checkUserPermission($user_per, 'user-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
                                     <a href="{{ route('users.index')}}"
@@ -282,12 +273,12 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per, 'customer-read'))
+                            @if(checkUserPermission($user_per, 'role-read'))
                                 <li class="nav-item" style="padding-left: 10px;">
-                                    <a href="{{ route('customers.index')}}"
-                                       class="nav-link @if(Request::is('customers*')) active @endif">
-                                        <i class="fa fa-address-card nav-icon"></i>
-                                        <p>@lang('fleet.customers')</p>
+                                    <a href="{{ url('roles') }}"
+                                       class="nav-link @if(request()->is('roles*')) active @endif">
+                                        <i class="fa fa-key nav-icon"></i>
+                                        <p>Roles</p>
                                     </a>
                                 </li>
                             @endif
@@ -295,11 +286,20 @@
                     </li>
                 @endif
 
-                <li class="nav-item has-treeview @if(request()->is('roles*')) menu-open @endif">
-                    <a href="{{url('roles')}}" class="nav-link @if(request()->is('roles*')) active @endif">
-                        <i class="nav-icon fa fa-key"></i>
+                <li class="nav-item has-treeview @if(request()->is('customers*')) menu-open @endif">
+                    <a href="{{ route('customers.index') }}" class="nav-link @if(request()->is('customers*')) active @endif">
+                        <i class="nav-icon fa fa-address-card"></i>
                         <p>
-                            Roles Management
+                            Customers Management
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item has-treeview @if(request()->is('drivers*')) menu-open @endif">
+                    <a href="{{ route('drivers.index') }}" class="nav-link @if(request()->is('drivers*')) active @endif">
+                        <i class="nav-icon fa fa-address-card"></i>
+                        <p>
+                            Drivers Management
                         </p>
                     </a>
                 </li>
@@ -576,16 +576,16 @@
                     </ul>
                 </li>
 
-                @if(Request::is('maintenance*') || request()->is('work_order*'))
-                    @php($class="menu-open")
-                    @php($active="active")
+                @if(checkUserPermission($user_per, 'maintenance-read'))
+                    @if(Request::is('maintenance*') || request()->is('work_order*'))
+                        @php($class="menu-open")
+                        @php($active="active")
 
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
+                    @else
+                        @php($class="")
+                        @php($active="")
+                    @endif
 
-                @if(true || in_array(7,$modules))
                     <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
@@ -595,13 +595,15 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview"  style="padding-left: 10px;">
-                            <li class="nav-item">
-                                <a href="{{ url('maintenance/create') }}"
-                                   class="nav-link @if(Request::is('maintenance/create')) active @endif">
-                                    <i class="fa fa-plus-square nav-icon"></i>
-                                    <p> @lang('fleet.add_maintenance')</p>
-                                </a>
-                            </li>
+                            @if(checkUserPermission($user_per, 'maintenance-create'))
+                                <li class="nav-item">
+                                    <a href="{{ url('maintenance/create') }}"
+                                       class="nav-link @if(Request::is('maintenance/create')) active @endif">
+                                        <i class="fa fa-plus-square nav-icon"></i>
+                                        <p> @lang('fleet.add_maintenance')</p>
+                                    </a>
+                                </li>
+                            @endif
                             <li class="nav-item">
                                 <a href="{{ url('maintenance') }}"
                                    class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance/create')) && !(Request::is('maintenance/logs'))) active @endif">
@@ -609,13 +611,13 @@
                                     <p>@lang('fleet.manage_maintenance')</p>
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a href="{{ url('work_order/logs') }}"
-                                   class="nav-link @if(Request::is('maintenance/logs')) active @endif">
-                                    <i class="fa fa-history nav-icon"></i>
-                                    <p>@lang('fleet.maintenance_logs')</p>
-                                </a>
-                            </li>
+{{--                            <li class="nav-item">--}}
+{{--                                <a href="{{ url('work_order/logs') }}"--}}
+{{--                                   class="nav-link @if(Request::is('maintenance/logs')) active @endif">--}}
+{{--                                    <i class="fa fa-history nav-icon"></i>--}}
+{{--                                    <p>@lang('fleet.maintenance_logs')</p>--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
                         </ul>
                     </li>
                 @endif

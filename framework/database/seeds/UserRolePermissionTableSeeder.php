@@ -33,6 +33,10 @@ class UserRolePermissionTableSeeder extends Seeder
                 'sort' => 3,
                 'category' => 'User Management',
                 'slug' => 'role'
+            ], [
+                'sort' => 4,
+                'category' => 'Maintenance Management',
+                'slug' => 'maintenance'
             ]
         ]);
 
@@ -47,7 +51,8 @@ class UserRolePermissionTableSeeder extends Seeder
             ['slug' => 'delete'],
             ['slug' => 'active'],
             ['slug' => 'export'],
-            ['slug' => 'import']
+            ['slug' => 'import'],
+            ['slug' => 'approve'],
         ]);
 
         /**
@@ -57,6 +62,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(1)->actions()->sync([1]);
         Module::find(2)->actions()->sync([1,2,3,4,5]);
         Module::find(3)->actions()->sync([1,2,3,4,5]);
+        Module::find(4)->actions()->sync([1,2,3,4,8]);
 
         /**
          *  Admin Role
