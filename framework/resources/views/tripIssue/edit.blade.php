@@ -37,6 +37,18 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
+                                            <label>Logo</label>
+                                            <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)'>
+                                            @if($trip_issue->icon != null)
+                                                <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
+                                                <input type="hidden" name="old_icon" value="{{$trip_issue->icon}}" id='old_icon'>
+                                            @else
+                                                <img src="{{ asset("img/no-user.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
                                             <label class="col-xs-5 control-label">Noted</label>
                                             <textarea class="form-control" name="noted" rows="5">{{$trip_issue->noted}}</textarea>
                                         </div>
@@ -53,4 +65,18 @@
             </div>
         </div>
     </div>
+@endsection
+@section("script")
+    <script type="text/javascript">
+        var openFile = function(event) {
+        var input = event.target;
+        var reader = new FileReader();
+        reader.onload = function(){
+        var dataURL = reader.result;
+        var output = document.getElementById('show');
+        output.src = dataURL;
+        };
+        reader.readAsDataURL(input.files[0]);
+        };
+    </script>
 @endsection

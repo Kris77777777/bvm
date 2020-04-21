@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Core\MediaLib;
 use App\Http\Requests\TripIssueRequest;
 use App\Model\TripIssue;
 use Illuminate\Http\Request;
@@ -21,7 +22,11 @@ class TripIssueController extends Controller
     public function store(TripIssueRequest $request)
     {
          try {
-             TripIssue::create($request->only(['name', 'noted']));
+                 TripIssue::create([
+                     'name' => $request->name,
+                     'noted' => $request->noted,
+                     'icon' => MediaLib::getFileNameFromInput('icon')
+                 ]);
              return redirect('/trip_issue');
          }catch (Exception $exception){
              report($exception);
@@ -35,11 +40,27 @@ class TripIssueController extends Controller
         return view('tripIssue.edit', ['trip_issue' => $trip_issue]);
     }
 
-    public function update(TripIssueRequest $request){
+    public function update(Request $request){
         try{
+            $validatedData = $request->validate([
+                'name' => 'required',
+            ]);
             $trip_issue=TripIssue::find($request->id);
             if($trip_issue) {
-                $trip_issue->update($request->only(['name','noted']));
+                if($request->icon !=null) {
+                    $trip_issue->update([
+                        'name' => $request->name,
+                        'icon' => MediaLib::getFileNameFromInput('icon'),
+                        'noted' => $request->noted
+                    ]);
+                }
+                else{
+                    $trip_issue->update([
+                        'name' =>$request->name,
+                        'icon' => $request->old_icon,
+                        'noted' =>$request->noted
+                    ]);
+                }
                 return redirect('/trip_issue');
             }
         }catch (Exception $exception){
