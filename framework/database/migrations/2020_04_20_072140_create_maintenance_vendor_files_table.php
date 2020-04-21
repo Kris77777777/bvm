@@ -16,7 +16,8 @@ class CreateMaintenanceVendorFilesTable extends Migration
         Schema::create('maintenance_vendor_files', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('maintenance_vendor_id');
-            $table->string('file');
+            $table->string('url');
+            $table->string('file_name');
             $table->softDeletes();
             $table->timestamps();
         });
