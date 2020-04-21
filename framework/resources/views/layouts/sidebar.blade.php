@@ -488,6 +488,23 @@
                     </li>
                 @endif
 
+                @if(Request::is('product*'))
+                    @php($class="menu-open")
+                    @php($active="active")
+
+                @else
+                    @php($class="")
+                    @php($active="")
+                @endif
+                <li class="nav-item has-treeview {{$class}}">
+                    <a href="{{url('product')}}" class="nav-link {{$active}}">
+                        <i class="nav-icon fa fa-cubes"></i>
+                        <p>
+                            @lang('menu.productManagement')
+                        </p>
+                    </a>
+                </li>
+
                 {{--    Daily Transaction                --}}
                 @if(Request::is('prepare_delivery*') || Request::is('trip_issue*'))
                     @php($class="menu-open")
@@ -928,24 +945,6 @@
                         </ul>
                     </li>
                 @endif
-
-
-                @if(Request::is('product*'))
-                    @php($class="menu-open")
-                    @php($active="active")
-
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
-                <li class="nav-item has-treeview {{$class}}">
-                    <a href="{{url('product')}}" class="nav-link {{$active}}">
-                        <i class="nav-icon fa fa-cubes"></i>
-                        <p>
-                            @lang('menu.productManagement')
-                        </p>
-                    </a>
-                </li>
 
                 @if(Request::is('tank*'))
                     @php($class="menu-open")

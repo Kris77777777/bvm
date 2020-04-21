@@ -39,8 +39,8 @@
                             <th>Vehicle</th>
                             <th>Broken Date</th>
                             <th>Requested Date</th>
+                            <th>Requested By</th>
                             <th>Completed Date</th>
-                            <th>Full Payment Date</th>
                             <th width="125px">Amount ($)</th>
                             <th>Status</th>
                             <th>Action</th>
@@ -54,10 +54,10 @@
                                     </td>
                                     <td>{{ $data->firstItem() + $key }}</td>
                                     <td>{{ $list->vehicle->license_plate ?? 'N/A' }}</td>
-                                    <td>{{ $list->truck_broken_date }}</td>
-                                    <td>{{ $list->request_date }}</td>
-                                    <td>{{ $list->completed_date }}</td>
-                                    <td>{{ $list->full_payment_date }}</td>
+                                    <td>{{ $list->truck_broken_date == '0000-00-00' ? null : $list->truck_broken_date }}</td>
+                                    <td>{{ $list->request_date == '0000-00-00' ? null : $list->request_date }}</td>
+                                    <td style="text-transform: capitalize;">{{ $list->request_by }}</td>
+                                    <td>{{ $list->completed_date == '0000-00-00' ? null : $list->completed_date }}</td>
                                     <td>{{ $list->maintenance_vendors->sum('amount') }}</td>
                                     <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
                                     <td>

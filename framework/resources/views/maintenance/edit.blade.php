@@ -63,7 +63,7 @@
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>
                                      </span>
                                     </div>
-                                    {!! Form::text('request_date', $data->request_date,['class'=>'form-control','required']) !!}
+                                    {!! Form::text('request_date', $data->request_date == '0000-00-00' ? null : $data->request_date,['class'=>'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -75,7 +75,7 @@
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>
                                      </span>
                                     </div>
-                                    {!! Form::text('truck_broken_date', $data->truck_broken_date,['class'=>'form-control']) !!}
+                                    {!! Form::text('truck_broken_date', $data->truck_broken_date == '0000-00-00' ? null : $data->truck_broken_date,['class'=>'form-control']) !!}
                                 </div>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>
                                      </span>
                                     </div>
-                                    {!! Form::text('full_payment_date', $data->full_payment_date,['class'=>'form-control']) !!}
+                                    {!! Form::text('full_payment_date', $data->full_payment_date == '0000-00-00' ? null : $data->full_payment_date,['class'=>'form-control']) !!}
                                 </div>
                             </div>
                         </div>
@@ -99,7 +99,7 @@
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>
                                      </span>
                                     </div>
-                                    {!! Form::text('completed_date', $data->completed_date,['class'=>'form-control']) !!}
+                                    {!! Form::text('completed_date', $data->completed_date == '0000-00-00' ? null : $data->completed_date,['class'=>'form-control']) !!}
                                 </div>
                             </div>
                         </div>
