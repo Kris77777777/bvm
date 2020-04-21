@@ -10,7 +10,7 @@ class Maintenance extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note'
+        'vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note', 'deleted_at'
     ];
 
     public function vehicle()

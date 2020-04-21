@@ -32,6 +32,12 @@ class MaintenanceVendorController extends Controller
         }
 
         DB::beginTransaction();
+        if($request->maintenance_id == -1) {
+            $maintenance = Maintenance::create([]);
+            $request->merge(['maintenance_id' => $maintenance->id]);
+            $maintenance->delete();
+        }
+
         $maintenance_vendor = MaintenanceVendor::create($request->only('maintenance_id', 'vendor_id', 'amount', 'note', 'status'));
 
         foreach ($request->maintenance_vendor_files as $file)
@@ -46,7 +52,10 @@ class MaintenanceVendorController extends Controller
         Maintenance::checkStatus($maintenance_vendor->maintenance_id);
         DB::commit();
 
-        return $this->ok($maintenance_vendor->id);
+        return $this->ok([
+            'maintenance_id' => $request->maintenance_id,
+            'id' => $maintenance_vendor->id
+        ]);
     }
 
     public function update($id, Request $request)

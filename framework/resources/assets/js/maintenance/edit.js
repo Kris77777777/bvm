@@ -13,7 +13,7 @@ new Vue({
         file_id: null,
         file_index: null,
         button_add_new: true,
-        remove_mintenance_vendor_index: null
+        remove_maintenance_vendor_index: null
     },
 
     methods: {
@@ -67,7 +67,8 @@ new Vue({
                 .then(res => {
                     if(res.data.success)
                     {
-                        this.temp.id = res.data.data;
+                        this.temp.maintenance_id = res.data.data.maintenance_id;
+                        this.temp.id = res.data.data.id;
                         this.maintenance_vendors.push(Object.assign({}, this.temp));
                         this.temp = {
                             maintenance_id: id,
@@ -115,11 +116,11 @@ new Vue({
 
         removeMaintenanceVendor()
         {
-            axios.delete('/maintenance_vendor/' + this.maintenance_vendors[this.remove_mintenance_vendor_index].id)
+            axios.delete('/maintenance_vendor/' + this.maintenance_vendors[this.remove_maintenance_vendor_index].id)
                 .then(res => {
                     if(res.data.success)
                     {
-                        this.maintenance_vendors.splice(this.remove_mintenance_vendor_index, 1);
+                        this.maintenance_vendors.splice(this.remove_maintenance_vendor_index, 1);
                         alert('Delete successfully');
                     } else {
                         alert('Something went wrong');

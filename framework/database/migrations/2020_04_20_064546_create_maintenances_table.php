@@ -15,8 +15,8 @@ class CreateMaintenancesTable extends Migration
     {
         Schema::create('maintenances', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('vehicle_id');
-            $table->integer('km_reading');
+            $table->unsignedBigInteger('vehicle_id')->nullable();
+            $table->integer('km_reading')->nullable();
             $table->date('request_date')->nullable();
             $table->date('full_payment_date')->nullable();
             $table->date('truck_broken_date')->nullable();

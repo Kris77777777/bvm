@@ -44,7 +44,7 @@
                             <div class="form-group">
                                 <label>KM Reading</label><b style="color: red">*</b>
                                 <div class="input-group">
-                                    {!! Form::number('km_reading', $data->km_reading, ['class'=>'form-control']) !!}
+                                    {!! Form::number('km_reading', $data->km_reading, ['class'=>'form-control', 'required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -187,13 +187,12 @@
                                     <td>
                                         <select class="form-control" v-model="item.status">
                                             <option value="pending">Pending</option>
-                                            <option value="partial_approved">Partial Approved</option>
                                             <option value="approved">Approved</option>
                                         </select>
                                     </td>
                                     <td>
                                         <button class="btn btn-success" type="button" @click="button_add_new = false; saveMaintenanceVendor(id);" :disabled="!button_add_new">Save</button>
-                                        <button class="btn btn-danger" type="button" data-toggle="modal" data-target="#myModalRemoveMaintenanceVendor" @click="remove_mintenance_vendor_index = id">Remove</button>
+                                        <button class="btn btn-danger" type="button" data-toggle="modal" data-target="#myModalRemoveMaintenanceVendor" @click="remove_maintenance_vendor_index = id">Remove</button>
                                     </td>
                                 </tr>
                                 <tr>
@@ -244,7 +243,6 @@
                                     <td>
                                         <select class="form-control" v-model="temp.status">
                                             <option value="pending">Pending</option>
-                                            <option value="partial_approved">Partial Approved</option>
                                             <option value="approved">Approved</option>
                                         </select>
                                     </td>
