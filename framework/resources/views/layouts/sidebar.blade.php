@@ -290,7 +290,7 @@
                     <a href="{{ route('customers.index') }}" class="nav-link @if(request()->is('customers*')) active @endif">
                         <i class="nav-icon fa fa-address-card"></i>
                         <p>
-                            Customers Management
+                            Customers
                         </p>
                     </a>
                 </li>
@@ -299,7 +299,7 @@
                     <a href="{{ route('drivers.index') }}" class="nav-link @if(request()->is('drivers*')) active @endif">
                         <i class="nav-icon fa fa-address-card"></i>
                         <p>
-                            Drivers Management
+                            Drivers
                         </p>
                     </a>
                 </li>
@@ -502,7 +502,7 @@
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fas fa-truck"></i>
                             <p>
-                                Delivery Management
+                                Delivery
                                 <i class="right fa fa-angle-left"></i>
                             </p>
                         </a>
@@ -577,7 +577,7 @@
                 </li>
 
                 @if(checkUserPermission($user_per, 'maintenance-read'))
-                    @if(Request::is('maintenance*') || request()->is('work_order*'))
+                    @if(Request::is('maintenance*'))
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -588,7 +588,7 @@
 
                     <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
+                            <i class="nav-icon fa fa-cogs" style='font-size:24px'></i>
                             <p>
                                 @lang('fleet.maintenance_management')
                                 <i class="right fa fa-angle-left"></i>
@@ -599,16 +599,24 @@
                                 <li class="nav-item">
                                     <a href="{{ url('maintenance/create') }}"
                                        class="nav-link @if(Request::is('maintenance/create')) active @endif">
-                                        <i class="fa fa-plus-square nav-icon"></i>
+                                        <i class="fa fa-cogs nav-icon"></i>
                                         <p> @lang('fleet.add_maintenance')</p>
                                     </a>
                                 </li>
                             @endif
                             <li class="nav-item">
                                 <a href="{{ url('maintenance') }}"
-                                   class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance/create')) && !(Request::is('maintenance/logs'))) active @endif">
-                                    <i class="fa fa-inbox nav-icon"></i>
+                                   class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance/create')) && !(Request::is('maintenance_type*'))) active @endif">
+                                    <i class="fa fa-cogs nav-icon"></i>
                                     <p>@lang('fleet.manage_maintenance')</p>
+                                </a>
+                            </li>
+                            <li class="nav-item has-treeview">
+                                <a href="{{url('maintenance_type')}}" class="nav-link  @if(Request::is('maintenance_type*')) active @endif">
+                                    <i class="nav-icon fa fa-cubes"></i>
+                                    <p>
+                                        Maintenance Type
+                                    </p>
                                 </a>
                             </li>
 {{--                            <li class="nav-item">--}}
@@ -621,34 +629,6 @@
                         </ul>
                     </li>
                 @endif
-
-                @if(Request::is('maintenance_type*'))
-                    @php($class="menu-open")
-                    @php($active="active")
-
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
-                <li class="nav-item has-treeview {{$class}}">
-                    <a href="#" class="nav-link {{$active}}">
-                        <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
-                        <p>
-                            Maintenance Type
-                            <i class="right fa fa-angle-left"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview"  style="padding-left: 10px;">
-                        <li class="nav-item has-treeview">
-                            <a href="{{url('maintenance_type')}}" class="nav-link  @if(Request::is('maintenance_type*')) active @endif">
-                                <i class="nav-icon fa fa-cubes"></i>
-                                <p>
-                                    Maintenance Type
-                                </p>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
 
                 @if(Request::is('fuel*'))
                     @php($class="menu-open")
@@ -979,7 +959,7 @@
                     <a href="{{url('tank')}}" class="nav-link {{$active}}">
                         <i class="nav-icon fa fa-cubes"></i>
                         <p>
-                            @lang('Tank Management')
+                            Tank
                         </p>
                     </a>
                 </li>
@@ -1012,7 +992,7 @@
                 {{--<a href="{{url('station')}}" class="nav-link {{$active}}">--}}
                 {{--<i class="nav-icon fa fa-fire" aria-hidden="true"></i>--}}
                 {{--<p>--}}
-                {{--Station Management--}}
+                {{--Station--}}
                 {{--</p>--}}
                 {{--</a>--}}
                 {{--</li>--}}

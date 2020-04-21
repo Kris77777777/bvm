@@ -27,7 +27,7 @@ class Maintenance extends Model
     {
         $true = self::where('id', $id)
             ->whereDoesntHave('maintenance_vendors', function ($q) {
-                $q->where('status', '<>', 'approved');
+                $q->where('status', 'pending');
             })->count();
 
         self::where('id', $id)->update(['status' => $true ? 'completed' : 'pending']);

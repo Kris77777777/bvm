@@ -8,7 +8,7 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Maintenance Type
-                        <a href="{{url("maintenance/create")}}" class="btn btn-warning">
+                        <a href="{{url("maintenance_type/create")}}" class="btn btn-warning">
                             Add Maintenance Type
                         </a>
                     </h3>

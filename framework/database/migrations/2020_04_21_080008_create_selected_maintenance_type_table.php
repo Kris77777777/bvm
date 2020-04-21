@@ -14,10 +14,8 @@ class CreateSelectedMaintenanceTypeTable extends Migration
     public function up()
     {
         Schema::create('selected_maintenance_type', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->integer('maintenance_id')->nullable();
-            $table->integer('maintenance_type_id')->nullable();
-            $table->timestamps();
+            $table->unsignedBigInteger('maintenance_id');
+            $table->unsignedBigInteger('maintenance_type_id');
         });
     }
 
