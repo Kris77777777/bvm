@@ -21,6 +21,25 @@
                         </div>
                     @endif
                     <div class="tab-content">
+                        <div class="nav-tabs-custom">
+                            <ul class="nav nav-pills custom">
+                                <li class="nav-item"><a class="nav-link active" href="#info-tab"
+                                                        data-toggle="tab"> @lang('fleet.general_info') <i
+                                                class="fa"></i></a></li>
+                                <li class="nav-item"><a class="nav-link" href="#tracking-tab"
+                                                        data-toggle="tab"> Tracking <i
+                                                class="fa"></i></a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="#issue-tab"
+                                                        data-toggle="tab"> Issues <i
+                                                class="fa"></i></a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="#feedback-tab"
+                                                        data-toggle="tab"> Feedback <i
+                                                class="fa"></i></a>
+                                </li>
+                            </ul>
+                        </div>
                         <div class="tab-pane active" id="info-tab">
                             <p>The<b style="color:red;">*</b> field are required</p>
                             <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
@@ -43,7 +62,7 @@
                                                 <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
                                                 <input type="hidden" name="old_icon" value="{{$trip_issue->icon}}" id='old_icon'>
                                             @else
-                                                <img src="{{ asset("img/no-user.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
+                                                <img src="{{ asset("img/issue_image.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
                                             @endif
                                         </div>
                                     </div>
