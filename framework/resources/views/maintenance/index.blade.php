@@ -132,7 +132,7 @@
                                                         <td>
                                                             <div class="row">
                                                                 @foreach($maintenance_vendor->maintenance_vendor_files as $file)
-                                                                    <div style="background: rgb(67, 212, 86); margin-right: 2px; margin-top: 2px;">
+                                                                    <div class="rounded-left rounded-right" style="background: rgb(233, 236, 239); margin-right: 2px; margin-top: 2px;">
                                                                         <a href="{{ $file->url }}" style="margin: 0 2px" download="{{ $file->file_name }}" title="{{ $file->file_name }}">
                                                                             {{ $file->file_name }}
                                                                         </a>

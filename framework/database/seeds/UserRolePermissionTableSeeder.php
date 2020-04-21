@@ -53,6 +53,7 @@ class UserRolePermissionTableSeeder extends Seeder
             ['slug' => 'export'],
             ['slug' => 'import'],
             ['slug' => 'approve'],
+            ['slug' => 'reject'],
         ]);
 
         /**
@@ -62,7 +63,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(1)->actions()->sync([1]);
         Module::find(2)->actions()->sync([1,2,3,4,5]);
         Module::find(3)->actions()->sync([1,2,3,4,5]);
-        Module::find(4)->actions()->sync([1,2,3,4,8]);
+        Module::find(4)->actions()->sync([1,2,3,4,8,9]);
 
         /**
          *  Admin Role

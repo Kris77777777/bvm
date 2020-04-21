@@ -70,14 +70,12 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('truck_broken_date',__('Truck Broken Date'), ['class' => 'form-label']) !!}
-                                <b
-                                        style="color:red;">*</b>
                                 <div class='input-group'>
                                     <div class="input-group-prepend">
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>
                                      </span>
                                     </div>
-                                    {!! Form::text('truck_broken_date', $data->truck_broken_date,['class'=>'form-control','required']) !!}
+                                    {!! Form::text('truck_broken_date', $data->truck_broken_date,['class'=>'form-control']) !!}
                                 </div>
                             </div>
                         </div>
@@ -166,7 +164,7 @@
                                         <div class="form-control" style="overflow-wrap: break-word; min-height: 55px; color: #999;">
                                             <div class="row" style="position: relative">
                                                 <template v-if="item.maintenance_vendor_files && item.maintenance_vendor_files.length">
-                                                    <div v-for="(file, index) in item.maintenance_vendor_files" style="background: rgb(67, 212, 86); margin-right: 2px; margin-top: 2px;  position: relative; z-index: 1;">
+                                                    <div v-for="(file, index) in item.maintenance_vendor_files" class="rounded-left rounded-right" style="background: rgb(233, 236, 239); margin-right: 2px; margin-top: 2px;  position: relative; z-index: 1;">
                                                         <a :href="file.url" :download="file.file_name" :title="file.file_name">
                                                             @{{ file.file_name }}
                                                         </a>
@@ -191,14 +189,11 @@
                                         </div>
                                     </td>
                                     <td style="text-transform:capitalize;">
-                                        @if(checkUserPermission($user_per, 'maintenance-approve'))
-                                            <select class="form-control" v-model="item.status">
-                                                <option value="pending">Pending</option>
-                                                <option value="approved">Approved</option>
-                                            </select>
-                                        @else
-                                            @{{ item.status }}
-                                        @endif
+                                        <select class="form-control" v-model="item.status">
+                                            <option value="pending">Pending</option>
+                                            <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-approve') ? 'true' : 'false' }}">Approved</option>
+                                            <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
+                                        </select>
                                     </td>
                                     <td>
                                         <button class="btn btn-success" type="button" @click="button_add_new = false; saveMaintenanceVendor(id);" :disabled="!button_add_new">Save</button>
@@ -226,7 +221,7 @@
                                         <div class="form-control" style="overflow-wrap: break-word; min-height: 55px;" :style="{color: !temp.maintenance_vendor_files.length ? '#999' : '#495057'}">
                                             <div class="row" style="position: relative">
                                                 <template v-if="temp.maintenance_vendor_files.length">
-                                                    <div v-for="(file, index) in temp.maintenance_vendor_files" style="background: rgb(67, 212, 86); margin-right: 2px; margin-top: 2px; position: relative; z-index: 1;">
+                                                    <div v-for="(file, index) in temp.maintenance_vendor_files" class="rounded-left rounded-right" style="background: rgb(233, 236, 239); margin-right: 2px; margin-top: 2px; position: relative; z-index: 1;">
                                                         <a :href="file.url" :download="file.file_name" :title="file.file_name">
                                                             @{{ file.file_name }}
                                                         </a>
@@ -253,9 +248,8 @@
                                     <td>
                                         <select class="form-control" v-model="temp.status">
                                             <option value="pending">Pending</option>
-                                            @if(checkUserPermission($user_per, 'maintenance-ap1prove'))
-                                                <option value="approved">Approved</option>
-                                            @endif
+                                            <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-approve') ? 'true' : 'false' }}">Approved</option>
+                                            <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
                                         </select>
                                     </td>
                                     <td>
