@@ -49,6 +49,8 @@ class MaintenanceVendorController extends Controller
             ]);
         }
 
+        $maintenance_vendor->maintenance_types()->sync($request->maintenance_type_ids);
+
         Maintenance::checkStatus($maintenance_vendor->maintenance_id);
         DB::commit();
 
@@ -97,6 +99,8 @@ class MaintenanceVendorController extends Controller
         }
 
         MaintenanceVendorFile::where('maintenance_vendor_id', $maintenance_vendor->id)->whereNotIn('id', $ids)->delete();
+
+        $maintenance_vendor->maintenance_types()->sync($request->maintenance_type_ids);
 
         Maintenance::checkStatus($maintenance_vendor->maintenance_id);
 

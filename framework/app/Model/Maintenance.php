@@ -32,9 +32,4 @@ class Maintenance extends Model
 
         self::where('id', $id)->update(['status' => $true ? 'completed' : 'pending']);
     }
-
-    public function maintenance_types()
-    {
-        return $this->belongsToMany(MaintenanceType::class, 'selected_maintenance_type');
-    }
 }

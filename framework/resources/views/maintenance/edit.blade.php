@@ -138,6 +138,7 @@
                                 <th width="250px">Vendor</th>
                                 <th width="125px">Amount ($)</th>
                                 <th>Note</th>
+                                <th width="250px">Maintenance Types</th>
                                 <th width="250px">Reference</th>
                                 <th width="185px">Status</th>
                                 <th width="170px">Action</th>
@@ -159,6 +160,14 @@
                                     </td><td>
                                         <textarea class="form-control" v-model="item.note" rows="1" style="resize: vertical">
                                         </textarea>
+                                    </td>
+                                    <td>
+                                        <select v-model="item.maintenance_type_ids" v-select2 multiple class="form-control select2-maintenance_type" :data-id="id">
+                                            <option></option>
+                                            @foreach($maintenance_types as $maintenance_type)
+                                                <option value="{{$maintenance_type->id}}">{{$maintenance_type->name}}</option>
+                                            @endforeach
+                                        </select>
                                     </td>
                                     <td>
                                         <div class="form-control" style="overflow-wrap: break-word; min-height: 55px; color: #999;">
@@ -216,6 +225,14 @@
                                     <td>
                                         <textarea class="form-control" v-model="temp.note" rows="1" style="resize: vertical">
                                         </textarea>
+                                    </td>
+                                    <td>
+                                        <select v-model="temp.maintenance_type_ids" v-select2 multiple class="form-control select2-maintenance_type" data-id="-1">
+                                            <option></option>
+                                            @foreach($maintenance_types as $maintenance_type)
+                                                <option value="{{$maintenance_type->id}}">{{$maintenance_type->name}}</option>
+                                            @endforeach
+                                        </select>
                                     </td>
                                     <td>
                                         <div class="form-control" style="overflow-wrap: break-word; min-height: 55px;" :style="{color: !temp.maintenance_vendor_files.length ? '#999' : '#495057'}">
@@ -321,6 +338,7 @@
     <script>
         const id = {{$data->id}};
         const maintenance_vendors = @json($maintenance_vendors);
+        let maintenance_vue;
     </script>
 
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
@@ -329,6 +347,13 @@
     <script type="text/javascript">
         $(document).ready(function () {
             $(".select2-vendor").select2({placeholder: 'Select Vehicle'});
+
+            $(".select2-maintenance_type").select2({placeholder: 'Select Maintenance Types'})
+                .select2({placeholder: 'Select Maintenance Types'})
+                .on('select2:unselect', function (e) {
+                    maintenance_vue.removeMaintenanceType($(this).data('id'), e.params.data.id);
+                });
+
             $('#request_date').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'

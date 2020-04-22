@@ -22,4 +22,9 @@ class MaintenanceVendor extends Model
     {
         return $this->belongsTo(Vendor::class);
     }
+
+    public function maintenance_types()
+    {
+        return $this->belongsToMany(MaintenanceType::class, 'maintenance_vendor_types');
+    }
 }

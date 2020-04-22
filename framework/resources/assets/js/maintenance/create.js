@@ -1,4 +1,4 @@
-new Vue({
+maintenance_vue = new Vue({
     el: '#CreateMaintenance',
     data: {
         maintenance_vendors: [],
@@ -7,6 +7,7 @@ new Vue({
             vendor_id: null,
             amount: null,
             note: null,
+            maintenance_type_ids: [],
             maintenance_vendor_files: [],
             status: 'pending'
         },
@@ -76,12 +77,14 @@ new Vue({
                             vendor_id: null,
                             amount: null,
                             note: null,
+                            maintenance_type_ids: [],
                             maintenance_vendor_files: [],
                             status: 'pending'
                         };
                         setTimeout(function () {
                             $(".select2-vendor").select2({placeholder: 'Select Vehicle'});
-                        })
+                            $(".select2-maintenance_type").select2({placeholder: 'Select Maintenance Types'});
+                        });
                     } else {
                         alert('Something went wrong');
                     }
@@ -130,6 +133,23 @@ new Vue({
                 this.button_add_new = true;
                 alert('Something went wrong');
             });
+        },
+
+        removeMaintenanceType(id, value)
+        {
+            if(id == -1) {
+                const index = this.temp.maintenance_type_ids.findIndex(type_id => type_id == value);
+
+                if(index != -1) {
+                    this.temp.maintenance_type_ids.splice(index, 1);
+                }
+            } else {
+                const index = this.maintenance_vendors[id].maintenance_type_ids.findIndex(type_id => type_id == value);
+
+                if(index != -1) {
+                    this.maintenance_vendors[id].maintenance_type_ids.splice(index, 1);
+                }
+            }
         }
     },
 
@@ -138,5 +158,5 @@ new Vue({
         {
             return _.sumBy(this.maintenance_vendors, function(o) { return parseFloat(o.amount); });
         }
-    }
+    },
 });

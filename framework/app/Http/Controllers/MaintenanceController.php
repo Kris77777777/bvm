@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Model\Maintenance;
+use App\Model\MaintenanceType;
 use App\Model\MaintenanceVendor;
 use App\Model\VehicleModel;
 use App\Model\Vendor;
@@ -22,11 +23,13 @@ class MaintenanceController extends Controller
 
     public function create()
     {
-        $vehicles = VehicleModel::get(['id', 'license_plate']);
+        $vehicles = VehicleModel::all('id', 'license_plate');
 
         $vendors = Vendor::all('id', 'name');
 
-        return view('maintenance.create', compact('vendors', 'vehicles'));
+        $maintenance_types = MaintenanceType::all('id', 'name');
+
+        return view('maintenance.create', compact('vendors', 'vehicles', 'maintenance_types'));
     }
 
     public function store(Request $request)
@@ -47,15 +50,23 @@ class MaintenanceController extends Controller
     {
         $data = Maintenance::findOrFail($id);
 
-        $maintenance_vendors = MaintenanceVendor::with('maintenance_vendor_files')
+        $maintenance_vendors = MaintenanceVendor::with(['maintenance_vendor_files', 'maintenance_types'])
                                 ->where('maintenance_id', $id)
-                                ->get(['id', 'vendor_id', 'amount', 'note', 'status']);
+                                ->get(['id', 'vendor_id', 'amount', 'note', 'status'])
+                                ->map(function ($item) {
+                                    $item->maintenance_type_ids = $item->maintenance_types->pluck('id');
+                                    unset($item->maintenance_types);
+                                    return $item;
+                                });
+
 
         $vendors = Vendor::all('id', 'name');
 
-        $vehicles = VehicleModel::get(['id', 'license_plate']);
+        $maintenance_types = MaintenanceType::all('id', 'name');
 
-        return view('maintenance.edit', compact('data', 'maintenance_vendors', 'vendors', 'vehicles'));
+        $vehicles = VehicleModel::all('id', 'license_plate');
+
+        return view('maintenance.edit', compact('data', 'maintenance_vendors', 'vendors', 'vehicles', 'maintenance_types'));
     }
 
     public function update($id, Request $request)

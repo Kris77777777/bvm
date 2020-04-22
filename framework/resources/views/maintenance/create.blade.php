@@ -1,24 +1,5 @@
 @extends('layouts.app')
 
-@section('extra_css')
-    <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
-    <style>
-        .select2-container--default .select2-selection--multiple .select2-selection__choice {
-            background-color: #007bff00;
-            border-color: black;
-            padding: 1px 10px;
-            color: black;
-        }
-        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-            margin-right: 5px;
-            color: black;
-        }
-        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-            color: gray;
-        }
-    </style>
-@endsection
-
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('/maintenance') }}">Maintenance</a></li>
     <li class="breadcrumb-item active">Add Maintenance</li>
@@ -146,6 +127,7 @@
                                     <th width="250px">Vendor</th>
                                     <th width="125px">Amount ($)</th>
                                     <th>Note</th>
+                                    <th width="250px">Maintenance Types</th>
                                     <th width="250px">Reference</th>
                                     <th width="185px">Status</th>
                                     <th width="170px">Action</th>
@@ -167,6 +149,14 @@
                                     </td><td>
                                         <textarea class="form-control" v-model="item.note" rows="1" style="resize: vertical">
                                         </textarea>
+                                    </td>
+                                    <td>
+                                        <select v-model="item.maintenance_type_ids" v-select2 multiple :data-id="id" class="form-control select2-maintenance_type">
+                                            <option></option>
+                                            @foreach($maintenance_types as $maintenance_type)
+                                                <option value="{{$maintenance_type->id}}">{{$maintenance_type->name}}</option>
+                                            @endforeach
+                                        </select>
                                     </td>
                                     <td>
                                         <div class="form-control" style="overflow-wrap: break-word; min-height: 55px; color: #999;">
@@ -224,6 +214,14 @@
                                     <td>
                                         <textarea class="form-control" v-model="temp.note" rows="1" style="resize: vertical">
                                         </textarea>
+                                    </td>
+                                    <td>
+                                        <select v-model="temp.maintenance_type_ids" v-select2 multiple class="form-control select2-maintenance_type" data-id="-1">
+                                            <option></option>
+                                            @foreach($maintenance_types as $maintenance_type)
+                                                <option value="{{$maintenance_type->id}}">{{$maintenance_type->name}}</option>
+                                            @endforeach
+                                        </select>
                                     </td>
                                     <td>
                                         <div class="form-control" style="overflow-wrap: break-word; min-height: 55px;" :style="{color: !temp.maintenance_vendor_files.length ? '#999' : '#495057'}">
@@ -326,12 +324,21 @@
     <!-- bootstrap datepicker -->
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
 
+    <script>
+        let maintenance_vue;
+    </script>
+
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/maintenance/create.js')) }}"></script>
 
     <script type="text/javascript">
         $(document).ready(function () {
             $(".select2-vendor").select2({placeholder: 'Select Vehicle'});
+            $(".select2-maintenance_type")
+                .select2({placeholder: 'Select Maintenance Types'})
+                .on('select2:unselect', function (e) {
+                    maintenance_vue.removeMaintenanceType($(this).data('id'), e.params.data.id);
+                });
             $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
             $('#request_date').datepicker({
                 autoclose: true,

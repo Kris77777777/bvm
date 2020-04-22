@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSelectedMaintenanceTypeTable extends Migration
+class CreateMaintenanceVendorTypesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class CreateSelectedMaintenanceTypeTable extends Migration
      */
     public function up()
     {
-        Schema::create('selected_maintenance_type', function (Blueprint $table) {
-            $table->unsignedBigInteger('maintenance_id');
+        Schema::create('maintenance_vendor_types', function (Blueprint $table) {
+            $table->unsignedBigInteger('maintenance_vendor_id');
             $table->unsignedBigInteger('maintenance_type_id');
         });
     }
@@ -26,6 +26,6 @@ class CreateSelectedMaintenanceTypeTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('selected_maintenance_type');
+        Schema::dropIfExists('maintenance_vendor_types');
     }
 }

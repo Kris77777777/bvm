@@ -441,7 +441,7 @@
                 {{--@endif--}}
                 {{--                    Booking for addmin--}}
 
-                @if((Request::is('booking*'))  || (Request::is('bookings_calendar')))
+                @if((Request::is('booking*', 'product*'))  || (Request::is('bookings_calendar')))
                     @php($class="menu-open")
                     @php($active="active")
                 @else
@@ -484,26 +484,17 @@
                             {{--@lang('menu.calendar')</p>--}}
                             {{--</a>--}}
                             {{--</li>--}}
+                            <li class="nav-item has-treeview @if(request()->is('product*')) active @endif">
+                                <a href="{{url('product')}}" class="nav-link @if(request()->is('product*')) active @endif">
+                                    <i class="nav-icon fa fa-cubes"></i>
+                                    <p>
+                                        @lang('menu.productManagement')
+                                    </p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endif
-
-                @if(Request::is('product*'))
-                    @php($class="menu-open")
-                    @php($active="active")
-
-                @else
-                    @php($class="")
-                    @php($active="")
-                @endif
-                <li class="nav-item has-treeview {{$class}}">
-                    <a href="{{url('product')}}" class="nav-link {{$active}}">
-                        <i class="nav-icon fa fa-cubes"></i>
-                        <p>
-                            @lang('menu.productManagement')
-                        </p>
-                    </a>
-                </li>
 
                 {{--    Daily Transaction                --}}
                 @if(Request::is('prepare_delivery*') || Request::is('trip_issue*'))
