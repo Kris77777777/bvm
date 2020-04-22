@@ -12,12 +12,11 @@ use League\Flysystem\Exception;
 class MaintenanceTypeController extends Controller
 {
     public function index(){
-       $maintenance_types=MaintenanceType::all();
-       return view('maintenance_type.index',compact('maintenance_types'));
+       return view('maintenance_type.index');
     }
     public function create()
     {
-        return view('maintenance_type.create',compact('maintenance'));
+        return view('maintenance_type.create');
     }
 
     public function store(Request $request)
