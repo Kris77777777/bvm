@@ -64,7 +64,7 @@
                                             data-label="left"
                                             data-width="100%" id="station_id" name="station_id"  @change="getStation">
                                         @foreach($stations as $station)
-                                        <option value="{{$station->id}}">{{$station->code}}</option>
+                                        <option value="{{$station->id}}">{{$station->code}}-{{$station->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -77,7 +77,7 @@
                                             data-label="left"
                                             data-width="100%" id="province_id" name="province_id" @change="getProvince">
                                         @foreach($provinces as $province)
-                                        <option value="{{$province->id}}">{{$province->code}}</option>
+                                        <option value="{{$province->id}}">{{$province->code}}-{{$province->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -87,7 +87,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Delivery Location No<h style="color: red">*</h></label>
-                                    <input type="text" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
+                                    <input type="number" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
                                 </div>
                             </div>
 
@@ -102,7 +102,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Street No<h style="color: red">*</h></label>
-                                    <input type="text" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
+                                    <input type="number" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
