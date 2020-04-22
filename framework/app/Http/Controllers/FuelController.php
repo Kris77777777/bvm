@@ -24,8 +24,6 @@ class FuelController extends Controller {
 	}
 
 	public function store(FuelRequest $request) {
-		// dd($request->all());
-
 		$fuel = new FuelModel();
 		$fuel->vehicle_id = $request->get('vehicle_id');
 		$fuel->user_id = $request->get('user_id');

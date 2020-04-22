@@ -1,0 +1,137 @@
+@extends('layouts.app')
+@section("breadcrumb")
+    <li class="breadcrumb-item"><a href="{{ route("fuel.index")}}">@lang('fleet.fuel')</a></li>
+    <li class="breadcrumb-item active"> @lang('fleet.edit_fuel')</li>
+@endsection
+@section('content')
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success">
+                <div class="card-header">
+                    <h3 class="card-title">  @lang('fleet.edit_fuel')</h3>
+                </div>
+                <div class="card-body">
+                    @if (count($errors) > 0)
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <p>The<b style="color:red;">*</b> field are required</p>
+                    <form method="PATCH" action="{{route('fuel.update',$data->id)}}">
+                        {!! Form::hidden('user_id',Auth::user()->id)!!}
+                        {{ csrf_field() }}
+                        <div class="row card-body">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b
+                                            style="color: red">*</b>
+                                    <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                                        @foreach($vehicles as $vehicle )
+                                            <option value="">-</option>
+                                            <option value="{{$vehicle->id}}">{{$vehicle->license_plate}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Start Meter</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="number" name="start_meter" required class="form-control" placeholder="Enter Start Meter" >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
+                                            style="color: red">*</b>
+                                    <select id="delivery_id" name="delivery_id" class="form-control" required>
+                                        @foreach($prepare_deliveries as $prepare_delivery)
+                                            <option value="">-</option>
+                                            <option value="{{$prepare_delivery->id}}">{{$prepare_delivery->id}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Distance</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="distance" disabled required class="form-control" placeholder="Enter Distance" >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('check_by',__('Checked By'), ['class' => 'form-label']) !!}<b
+                                            style="color: red">*</b>
+                                    <select id="check_by" name="checked_by" class="form-control" required>
+                                        @foreach($users as $user)
+                                            <option value="">-</option>
+                                            @foreach($user->roles as $role)
+                                                @if($role->name == 'Fleet Officer' || $role->name == 'Fleet Associated')
+                                                    <option value="{{$user->id}}">
+                                                        {{$user->name}}
+                                                    </option>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('approved_by',__('Approved By'), ['class' => 'form-label']) !!}<b
+                                            style="color: red">*</b>
+                                    <select id="approved_by" name="approved_by" class="form-control" required>
+                                        <option value="">-</option>
+                                        @foreach($users as $user)
+                                            <option value="">-</option>
+                                            @foreach($user->roles as $role)
+                                                @if($role->name == 'Operation Management')
+                                                    <option value="{{$user->id}}">
+                                                        {{$user->name}}
+                                                    </option>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Reference</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="reference" required class="form-control" placeholder="Enter Reference" >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Noted</label>
+                                    <textarea class="form-control" name="noted" rows="5"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="{{route('fuel.index')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section("script")
+    <script type="text/javascript">
+        $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
+        $("#delivery_id").select2({placeholder: 'Select Delivery ID'});
+        $("#check_by").select2({placeholder: 'Select Check By'});
+        $("#approved_by").select2({placeholder: 'Select Approved By'});
+    </script>
+@endsection

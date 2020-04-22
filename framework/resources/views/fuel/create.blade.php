@@ -67,9 +67,9 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('check_by',__('Check By'), ['class' => 'form-label']) !!}<b
+                                    {!! Form::label('check_by',__('Checked By'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
-                                    <select id="check_by" name="check_by" class="form-control" required>
+                                    <select id="check_by" name="checked_by" class="form-control" required>
                                         @foreach($users as $user)
                                         <option value="">-</option>
                                             @foreach($user->roles as $role)

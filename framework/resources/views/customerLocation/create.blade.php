@@ -62,7 +62,7 @@
                                                 data-drop-right="true"
                                                 data-label="left"
                                                 data-width="100%" id="station_id" name="station_id" @change="getStation()">
-                                            <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}-@{{station->name }}</option>
+                                            <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}-@{{station.name }}</option>
                                         </select>
                                     </div>
                                 </div>
