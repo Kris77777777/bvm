@@ -31,7 +31,7 @@
                             <div class="form-group">
                                 {{--     {!! Form::label('reason',__('fleet.addReason'), ['class' => 'form-label']) !!}--}}
                                 <label>Add Reason
-                                    <h style="color: red">*</h>
+                                    <span style="color: red">*</span>
                                 </label>
                                 {!! Form::text('reason',null,['class'=>'form-control','required']) !!}
 

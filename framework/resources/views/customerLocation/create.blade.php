@@ -28,13 +28,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Location Code <h style="color: red">*</h></label>
+                                        <label>Location Code <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.location_code" required disabled>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Client No<h style="color: red">*</h></label>
+                                        <label>Client No<span style="color: red">*</span></label>
                                         <input type="text" class="form-control" id="client_no" name="client_no" value="{{$customer->getMeta('customer_no')}}" disabled>
                                         <input type="hidden" value="{{$customer->id}}" id="customer_id">
                                     </div>
@@ -43,13 +43,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Number of Location <h style="color: red">*</h></label>
+                                        <label>Number of Location <span style="color: red">*</span></label>
                                         <input type="number" class="form-control" name="number_of_location" v-model="data.number_of_location"  placeholder="Enter Number of Location" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Client No Shortcut <h style="color: red">*</h></label>
+                                        <label>Client No Shortcut <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" name="client_no_shortcut" required v-model="data.client_no_shortcut"  placeholder="Enter Client No Shortcut">
                                     </div>
                                 </div>
@@ -57,7 +57,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Station Code <h style="color: red">*</h></label>
+                                        <label>Station Code <span style="color: red">*</span></label>
                                         <select class="form-control station_select2" v-select2 required v-model="data.station_id"
                                                 data-drop-right="true"
                                                 data-label="left"
@@ -68,7 +68,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Province Code <h style="color: red">*</h></label><br>
+                                        <label>Province Code <span style="color: red">*</span></label><br>
                                         <select class="form-control province_select2" v-select2 required v-model="data.province_id"
                                                 data-drop-right="true"
                                                 data-label="left"
@@ -81,14 +81,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Delivery Location No <h style="color: red">*</h></label>
+                                        <label>Delivery Location No <span style="color: red">*</span></label>
                                         <input type="number" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Sub Client <h style="color: red">*</h></label>
+                                        <label>Sub Client <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required  placeholder="Enter Client No Shortcut">
                                     </div>
                                 </div>
@@ -96,13 +96,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Street No <h style="color: red">*</h></label>
+                                        <label>Street No <span style="color: red">*</span></label>
                                         <input type="number" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Village <h style="color: red">*</h></label>
+                                        <label>Village <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.village" name="village" required placeholder="Village">
                                     </div>
                                 </div>
@@ -110,13 +110,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>District <h style="color: red">*</h></label>
+                                        <label>District <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.district" name="district" placeholder="Enter District" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Commune <h style="color: red">*</h></label>
+                                        <label>Commune <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.commune" name="commune" required placeholder="Enter Commune">
                                     </div>
                                 </div>
@@ -124,13 +124,13 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>KM <h style="color: red">*</h></label>
+                                            <label>KM <span style="color: red">*</span></label>
                                             <input type="number" class="form-control" v-model="data.km" required name="km" placeholder="Enter KM">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Contact No <h style="color: red">*</h></label>
+                                            <label>Contact No <span style="color: red">*</span></label>
                                             <input type="number" class="form-control" v-model="data.contact_no" name="contact_no" required placeholder="Enter Contact No">
                                         </div>
                                     </div>
@@ -139,13 +139,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Nature of Truck Delivery <h style="color: red">*</h></label>
+                                        <label>Nature of Truck Delivery <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.nature_of_truck_delivery" name="nature_of_truck_delivery" required  placeholder="Enter Natuer of Truck Delivery">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Address <h style="color: red">*</h></label>
+                                        <label>Address <span style="color: red">*</span></label>
                                         <input type="text" class="form-control" v-model="data.address" name="address" required disabled>
                                     </div>
                                 </div>
@@ -153,7 +153,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label>Logo <h style="color: red">*</h></label>
+                                        <label>Logo <span style="color: red">*</span></label>
                                         <div class="custom-file">
                                             <input type="file" @change="uploadImageLogo" id="logo" name="logo" class="form-control" required>
                                         </div>
@@ -220,7 +220,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <i class="icon-map font-red"></i>
-                                    <label>Customer Location Address <h style="color: red">*</h></label><br>
+                                    <label>Customer Location Address <span style="color: red">*</span></label><br>
                                     <div id="leaflet_map" class="rounded-lg" style="width: 80%; height: 500px;"></div>
                                 </div>
                             </div>
@@ -228,7 +228,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Longitude <h style="color: red">*</h></label>
+                                        <label>Longitude <span style="color: red">*</span></label>
                                         <div class="input-group mb-3">
                                             <input type="text" class="form-control" id="longitude" name="longitude" required>
                                         </div>
@@ -236,7 +236,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Latitude <h style="color: red">*</h></label>
+                                        <label>Latitude <span style="color: red">*</span></label>
                                         <div class="input-group mb-3">
                                             <input type="text" class="form-control" id="latitude" name="latitude" required>
                                         </div>

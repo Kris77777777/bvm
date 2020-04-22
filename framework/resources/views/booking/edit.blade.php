@@ -59,7 +59,7 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
 {{--                                                {!! Form::label('customer',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
-                                              <label>Select Customer<h style="color: red">*</h></label>
+                                              <label>Select Customer<span style="color: red">*</span></label>
                                                 <input type="text" class="form-control"
                                                        value='{{$booking->customer->name ?? null}}'
                                                        readonly>
@@ -67,7 +67,7 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label>Tel<h style="color: red">*</h></label>
+                                                <label>Tel<span style="color: red">*</span></label>
                                                 {!! Form::text('customer_tel', $booking->customer->mobno ?? null, ['class'=>'form-control', 'readonly', 'required']) !!}
                                             </div>
                                         </div>
@@ -91,7 +91,7 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
 {{--                                                {!! Form::label('status', 'Status', ['class' => 'form-label']) !!}--}}
-                                                <label>Status<h style="color: red">*</h></label>
+                                                <label>Status<span style="color: red">*</span></label>
                                                 <input type="text" id="status" name="status"
                                                        value="{{ ucwords($booking->status) }}" class="form-control"
                                                        readonly>
@@ -106,9 +106,9 @@
                                                 <thead class="table-success">
                                                 <tr>
                                                     <th>No</th>
-                                                    <th>Direction - Location<h style="color: red">*</h></th>
-                                                    <th>Product<h style="color: red">*</h></th>
-                                                    <th>Truck - Compartment - Amount<h style="color: red">*</h></th>
+                                                    <th>Direction - Customer Location<span style="color: red">*</span></th>
+                                                    <th>Product<span style="color: red">*</span></th>
+                                                    <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
                                                     @if($booking->status == 'pending')
                                                         <th width="125px">Action</th>
                                                     @endif
@@ -140,7 +140,7 @@
                                                                 <select class="form-control location-select2"
                                                                         style="width: 100%;"
                                                                         v-select2
-                                                                        v-model="temp_product_compartment.location_id" required>
+                                                                        v-model="temp_product_compartment.location_id">
                                                                     <option v-for="location in locations"
                                                                             :value="location.id">@{{ location.direction_name + ' - ' + location.village }}
                                                                     </option>
@@ -154,7 +154,7 @@
                                                                 <select class="form-control product-select2"
                                                                         style="width: 100%;"
                                                                         v-select2
-                                                                        v-model="temp_product_compartment.product_id" required>
+                                                                        v-model="temp_product_compartment.product_id">
                                                                     <option v-for="product in products"
                                                                             :value="product.id">@{{
                                                                         product.name }}
@@ -169,7 +169,7 @@
                                                                 <select class="form-control compartment-select2"
                                                                         style="width: 100%;"
                                                                         v-select2
-                                                                        v-model="temp_product_compartment.compartment_id" required>
+                                                                        v-model="temp_product_compartment.compartment_id">
                                                                     <option v-for="compartment in filtered_compartments"
                                                                             :value="compartment.id">@{{
                                                                         compartment.license_plate + ' - ' +

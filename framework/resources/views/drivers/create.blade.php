@@ -37,7 +37,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
 {{--                                {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label required','autofocus']) !!}--}}
-                                <label>First Name<h style="color: red">*</h></label>
+                                <label>First Name<span style="color: red">*</span></label>
                                 {!! Form::text('first_name', null,['class' => 'form-control','required','autofocus']) !!}
                             </div>
                         </div>

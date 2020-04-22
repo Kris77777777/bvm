@@ -17,6 +17,7 @@
                     <table class="table" id="data_table" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
+                            <th>#</th>
                             <th>No</th>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
@@ -29,7 +30,10 @@
                         </thead>
                         <tbody>
                         @foreach($bookings as $index => $booking)
-                            <tr>
+                            <tr class="breakrow">
+                                <td class="btn_detail">
+                                    <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                </td>
                                 <td>{{$index+1}}</td>
                                 <td>{{$booking->id}}</td>
                                 <td>{{$booking->customer->name ?? null}}</td>
@@ -85,6 +89,37 @@
                                             @endif
                                         </div>
                                     </div>
+                                </td>
+                            </tr>
+
+                            <tr class="datarow" style="display: none;">
+                                <td colspan="9">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Direction</th>
+                                                <th>Customer Location Code</th>
+                                                <th>Product</th>
+                                                <th>Compartment - Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($booking->compartments as $compartment)
+                                                @php($customer_location = \App\Model\CustomerLocation::with('direction')->find($compartment->pivot->customer_location_id))
+                                                @php($product = \App\Model\Product::find($compartment->pivot->product_id))
+                                                <tr>
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td>{{ $customer_location->direction->name ?? null }}</td>
+                                                    <td>{{ $customer_location->location_code ?? null }}</td>
+                                                    <td>{{ $product->name ?? null }}</td>
+                                                    <td>{{ $compartment->name . ' - ' . $compartment->amount }}</td>
+                                                    <td></td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
                                 </td>
                             </tr>
 
@@ -183,5 +218,17 @@
                 // location.reload();
             });
         }
+
+        $(document).ready(function () {
+            $(".btn_detail").click(async function () {
+                await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+                if($(this).hasClass('active')) {
+                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
+                } else {
+                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);
+                }
+                $(this).toggleClass('active');
+            });
+        });
     </script>
 @endsection

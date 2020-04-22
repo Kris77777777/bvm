@@ -338,7 +338,7 @@
                 {{--                            </ul>--}}
                 {{--                        </li>--}}
                 {{--vehicles--}}
-                @if((Request::is('driver-logs')) || (Request::is('vehicle-types*')) || (Request::is('vehicles*')) || (Request::is('vehicle_group*')) || (Request::is('vehicle-reviews'))||(Request::is('vehicle-compartment*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')) ||  (Request::is('vehicle/vehicle-reviews-create')))
+                @if((Request::is('driver-logs')) || (Request::is('vehicle-types*')) || (Request::is('vehicles*')) || (Request::is('vehicle_group*')) || (Request::is('vehicle-compartment*')))
                     @php($class="menu-open")
                     @php($active="active")
 
@@ -382,13 +382,6 @@
                                    class="nav-link @if(Request::is('vehicle_group*')) active @endif">
                                     <i class="fa fa-inbox nav-icon"></i>
                                     <p>@lang('fleet.manageGroup')</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ url('vehicle-reviews')}}"
-                                   class="nav-link @if((Request::is('vehicle-reviews*')) || (Request::is('view-vehicle-review*')) || (Request::is('vehicle-review*')) || (Request::is('vehicle/vehicle-reviews-create'))) active @endif">
-                                    <i class="fa fa-briefcase nav-icon"></i>
-                                    <p>@lang('fleet.vehicle_inspection')</p>
                                 </a>
                             </li>
                             {{--                                                        <li class="nav-item">--}}
@@ -537,7 +530,7 @@
                     </li>
                 @endif
 
-                @if(Request::is('province*') || Request::is('station*') || Request::is('direction*') )
+                @if(Request::is('province*') || Request::is('station*') || Request::is('direction*'))
                     @php($class="menu-open")
                     @php($active="active")
 
@@ -585,7 +578,7 @@
                 </li>
 
                 @if(checkUserPermission($user_per, 'maintenance-read'))
-                    @if(Request::is('maintenance*'))
+                    @if(Request::is('maintenance*') || Request::is('view-vehicle-review*') || (Request::is('vehicle-review*')) ||  Request::is('vehicle/vehicle-reviews-create'))
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -625,6 +618,13 @@
                                     <p>
                                         Maintenance Type
                                     </p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ url('vehicle-reviews')}}"
+                                   class="nav-link @if(Request::is('view-vehicle-review*') || Request::is('vehicle-review*') || Request::is('vehicle/vehicle-reviews-create')) active @endif">
+                                    <i class="fa fa-briefcase nav-icon"></i>
+                                    <p>@lang('fleet.vehicle_inspection')</p>
                                 </a>
                             </li>
 {{--                            <li class="nav-item">--}}

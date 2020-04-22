@@ -38,7 +38,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
 {{--                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
-                                    <label>Select Customer<h style="color: red">*</h></label>
+                                    <label>Select Customer<span style="color: red">*</span></label>
                                     <div class="col-xs-6">
                                     <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()'>
                                         @foreach($customers as $customer)
@@ -50,7 +50,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Tel<h style="color: red">*</h></label>
+                                    <label>Tel<span style="color: red">*</span></label>
                                     {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-if' => '!customer_id']) !!}
                                     @foreach($customers as $customer)
                                         {!! Form::text('customer_tel', $customer->mobno, ['class'=>'form-control', 'readonly', 'required', 'v-else-if' => 'customer_id == ' . $customer->id]) !!}
@@ -74,7 +74,7 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Status<h style="color: red">*</h></label>
+                                    <label>Status<span style="color: red">*</span></label>
                                     <input type="text" id="status" name="status" value="Pending" class="form-control" readonly>
                                 </div>
                             </div>
@@ -86,9 +86,9 @@
                                     <thead class="table-success">
                                         <tr>
                                             <th>No</th>
-                                            <th>Direction - Location<h style="color: red">*</h></th>
-                                            <th>Product<h style="color: red">*</h></th>
-                                            <th>Truck - Compartment - Amount<h style="color: red">*</h></th>
+                                            <th>Direction - Location<span style="color: red">*</span></th>
+                                            <th>Product<span style="color: red">*</span></th>
+                                            <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
                                             <th width="125px">Action</th>
                                         </tr>
                                     </thead>
@@ -107,7 +107,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id" required>
+                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id">
                                                         <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}</option>
                                                     </select>
                                                     </div>
@@ -116,7 +116,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id" required>
+                                                    <select class="form-control product-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.product_id" name="product_id">
                                                         <option v-for="product in products" :value="product.id">@{{ product.name }}</option>
                                                     </select>
                                                     </div>
@@ -125,7 +125,7 @@
                                             <td>
                                                 <div class="form-group">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" name="compartment_id" required>
+                                                    <select class="form-control compartment-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.compartment_id" name="compartment_id">
                                                         <option v-for="compartment in filtered_compartments" :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount }}</option>
                                                     </select>
                                                     </div>
