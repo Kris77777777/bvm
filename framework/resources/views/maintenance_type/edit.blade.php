@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('#')}}">Maintenance Edit</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('maintenance_type')}}">Maintenance Edit</a></li>
     <li class="breadcrumb-item active">Edit Maintenance</li>
 @endsection
 @section('content')

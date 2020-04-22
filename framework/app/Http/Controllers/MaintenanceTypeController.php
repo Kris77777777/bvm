@@ -12,7 +12,8 @@ use League\Flysystem\Exception;
 class MaintenanceTypeController extends Controller
 {
     public function index(){
-       return view('maintenance_type.index');
+        $maintenance_types=MaintenanceType::orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')->get();
+        return view('maintenance_type.index',compact('maintenance_types'));
     }
     public function create()
     {

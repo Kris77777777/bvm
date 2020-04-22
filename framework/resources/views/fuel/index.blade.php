@@ -7,7 +7,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Province
+                    <h3 class="card-title">Fuel
                         <a href="{{url("fuel/create")}}" class="btn btn-warning">
                             Add Fuel
                         </a>
@@ -28,6 +28,7 @@
                         </tr>
                         </thead>
                         <tbody>
+                        @foreach($data as $row)
                             <tr>
                                 <td>
 
@@ -37,10 +38,10 @@
 {{--                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">--}}
 {{--                                    @endif--}}
                                 </td>
-                                <td>2015 3A983-Jazz</td>
-                                <td>CLT0000000001</td>
-                                <td>2019-4-30</td>
-                                <td>Thida Young</td>
+                                <td>1</td>
+                                <td>str1</td>
+                                <td>{{$row->created_at}}</td>
+                                <td>Thida</td>
                                 <td>Saorin Phan</td>
                                 <td>Lacey Hammond</td>
                                 <td>
@@ -51,7 +52,7 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             <a class="dropdown-item"
-                                               href="{{ url("/province/"."/edit")}}"><span aria-hidden="true"
+                                               href="{{ url("fuel/".$row->id."/edit")}}"><span aria-hidden="true"
                                                                                                          class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
                                             <a class="dropdown-item" data-id="" data-toggle="modal"
@@ -69,6 +70,7 @@
                                     {!! Form::close() !!}
                                 </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

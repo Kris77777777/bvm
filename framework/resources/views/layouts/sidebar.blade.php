@@ -557,10 +557,19 @@
                         </li>
 
                         <li class="nav-item has-treeview">
-                            <a href="{{url('station')}}" class="nav-link @if(Request::is('station*')) active @endif">
+                            <a href="{{url('station')}}" class="nav-link @if(Request::is('station') || Request::is('station/create')) active @endif">
                                 <i class="nav-icon fa fa-fire" aria-hidden="true"></i>
                                 <p>
                                     Stations
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="{{url('station_type')}}" class="nav-link @if(Request::is('station_type*')) active @endif">
+                                <i class="nav-icon fa fa-fire" aria-hidden="true"></i>
+                                <p>
+                                    Station Type
                                 </p>
                             </a>
                         </li>

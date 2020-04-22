@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('')}}">Maintenance Type</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('maintenance_type')}}">Maintenance Type</a></li>
     <li class="breadcrumb-item active">New Maintenance Type</li>
 @endsection
 @section('content')
@@ -49,7 +49,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('maintenance')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                                        <a href="{{url('maintenance_type')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                                     </div>
                                 </div>
                             </form>
