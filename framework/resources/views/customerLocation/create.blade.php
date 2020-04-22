@@ -62,7 +62,7 @@
                                                 data-drop-right="true"
                                                 data-label="left"
                                                 data-width="100%" id="station_id" name="station_id" @change="getStation()">
-                                            <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}</option>
+                                            <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}-@{{station->name }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -73,7 +73,7 @@
                                                 data-drop-right="true"
                                                 data-label="left"
                                                 data-width="100%" id="province_id" name="province_id" @change="getProvince">
-                                            <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}</option>
+                                            <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}-@{{province.name}}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Delivery Location No <h style="color: red">*</h></label>
-                                        <input type="text" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
+                                        <input type="number" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
                                     </div>
                                 </div>
 
@@ -97,7 +97,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Street No <h style="color: red">*</h></label>
-                                        <input type="text" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
+                                        <input type="number" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">

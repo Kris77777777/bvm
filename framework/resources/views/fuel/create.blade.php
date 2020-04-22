@@ -30,8 +30,10 @@
                                     {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
                                     <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                                       @foreach($vehicles as $vehicle )
                                         <option value="">-</option>
-                                        <option>0001</option>
+                                        <option value="{{$vehicle->id}}">{{$vehicle->license_plate}}</option>
+                                       @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -39,7 +41,7 @@
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Start Meter</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="start_meter" required class="form-control" placeholder="Enter Start Meter" >
+                                        <input type="number" name="start_meter" required class="form-control" placeholder="Enter Start Meter" >
                                     </div>
                                 </div>
                             </div>
@@ -48,8 +50,10 @@
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
                                     <select id="delivery_id" name="delivery_id" class="form-control" required>
+                                        @foreach($prepare_deliveries as $prepare_delivery)
                                         <option value="">-</option>
-                                        <option>01</option>
+                                        <option value="{{$prepare_delivery->id}}">{{$prepare_delivery->id}}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -66,8 +70,16 @@
                                     {!! Form::label('check_by',__('Check By'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
                                     <select id="check_by" name="check_by" class="form-control" required>
+                                        @foreach($users as $user)
                                         <option value="">-</option>
-                                        <option>Saorin Phan</option>
+                                            @foreach($user->roles as $role)
+                                                @if($role->name == 'Fleet Officer' || $role->name == 'Fleet Associated')
+                                        <option value="{{$user->id}}">
+                                            {{$user->name}}
+                                        </option>
+                                                @endif
+                                                @endforeach
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -77,7 +89,16 @@
                                             style="color: red">*</b>
                                     <select id="approved_by" name="approved_by" class="form-control" required>
                                         <option value="">-</option>
-                                        <option>Lacey Hammond</option>
+                                        @foreach($users as $user)
+                                            <option value="">-</option>
+                                            @foreach($user->roles as $role)
+                                                @if($role->name == 'Operation Management')
+                                                    <option value="{{$user->id}}">
+                                                        {{$user->name}}
+                                                    </option>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
