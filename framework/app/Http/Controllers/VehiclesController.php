@@ -88,7 +88,7 @@ class VehiclesController extends Controller {
 		} else { $except = $did;}
 
 		//$drivers = User::whereUser_type("D")->whereNotIn('id', $except)->get();
-		$drivers=Driver::all();
+		$drivers=Driver::whereNotIn('id',$except)->get();
         $groups = VehicleGroupModel::all();
 		$vehicle = VehicleModel::where('id', $id)->get()->first();
 		$udfs = unserialize($vehicle->getMeta('udf'));
