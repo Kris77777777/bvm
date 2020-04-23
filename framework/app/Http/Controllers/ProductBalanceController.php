@@ -31,52 +31,40 @@ class ProductBalanceController extends Controller
 
     public function destroy($id)
     {
-        try {
-            DB::beginTransaction();
+        DB::beginTransaction();
 
-            $product_inventory_tracking = ProductInventoryTracking::findOrFail($id);
+        $product_inventory_tracking = ProductInventoryTracking::where('status', '<>', 'confirmed')->findOrFail($id);
 
-            $product_inventory_tracking->delete();
+        $product_inventory_tracking->delete();
 
-            DB::commit();
-            return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit');
-        } catch (Exception $exception) {
-            DB::rollBack();
-            report($exception);
-            return redirect()->back()->withErrors('Can not delete inventory tracking');
-        }
+        DB::commit();
+        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit');
     }
 
     public function updateStatus($id)
     {
-        try {
-            DB::beginTransaction();
+        DB::beginTransaction();
 
-            $status = request('status');
-            if($status == 'rejected' || $status == 'confirmed') {
-                $product_inventory_tracking = ProductInventoryTracking::where('status', 'pending')->findOrFail($id);
+        $status = request('status');
+        if($status == 'rejected' || $status == 'confirmed') {
+            $product_inventory_tracking = ProductInventoryTracking::where('status', 'pending')->findOrFail($id);
 
-                if($status == 'confirmed') {
-                    $product = $product_inventory_tracking->product;
+            if($status == 'confirmed') {
+                $product = $product_inventory_tracking->product;
 
-                    if($product) {
-                        $product->update([
-                            'qty' => $product->qty + $product_inventory_tracking->qty
-                        ]);
-                    }
+                if($product) {
+                    $product->update([
+                        'qty' => $product->qty + $product_inventory_tracking->qty
+                    ]);
                 }
-
-                $product_inventory_tracking->update(['status' => request('status')]);
-            } else {
-                return redirect()->back()->withErrors('Can not update inventory tracking');
             }
 
-            DB::commit();
-            return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit');
-        } catch (Exception $exception) {
-            DB::rollBack();
-            report($exception);
+            $product_inventory_tracking->update(['status' => request('status')]);
+        } else {
             return redirect()->back()->withErrors('Can not update inventory tracking');
         }
+
+        DB::commit();
+        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit');
     }
 }
