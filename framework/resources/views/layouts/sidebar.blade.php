@@ -897,7 +897,7 @@
                                         </a>
                                     </li>
                                 @endif
-                                @if(checkUserPermissionOr($user_per,'service-item-read'))
+                                @if(checkUserPermission($user_per,'service-item-read'))
                                     <li class="nav-item">
                                         <a href="{{ route('service-item.index') }}"
                                            class="nav-link @if(Request::is('service-item*')) active @endif">
