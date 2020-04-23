@@ -8,7 +8,7 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Tank
-                        @if(checkUserPermission($user_per, 'tank'))
+                        @if(checkUserPermission($user_per, 'tank-create'))
                             <a href="{{url("tank/create")}}" class="btn btn-warning pull-right">
                                 New Tank
                             </a>
@@ -50,9 +50,8 @@
                                         <div class="dropdown-menu custom" role="menu">
                                             @if(checkUserPermission($user_per, 'tank-update'))
                                                 <a class="dropdown-item"
-                                                   href="{{ url("/tank/".$tank->id."/edit")}}"><span aria-hidden="true"
-                                                                                                     class="fa fa-edit"
-                                                                                                     style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                   href="{{ url("/tank/".$tank->id."/edit")}}">
+                                                    <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                                 </a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'tank-delete'))

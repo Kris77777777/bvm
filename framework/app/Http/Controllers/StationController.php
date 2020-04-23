@@ -10,7 +10,7 @@ use App\Http\Requests\StationRequest;
 class StationController extends Controller
 {
     public function index(){
-        $stations=Station::with('station_types')->get();
+        $stations=Station::with('station_types')->orderBy('created_at', 'desc')->get();
         return view('station.index',compact('stations'));
     }
 

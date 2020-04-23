@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class PartsCategoryController extends Controller {
 	public function index() {
-		$records = PartsCategoryModel::get();
+		$records = PartsCategoryModel::orderBy('created_at', 'desc')->get();
 		return view('parts_category.index', compact('records'));
 	}
 

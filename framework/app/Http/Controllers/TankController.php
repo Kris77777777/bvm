@@ -8,7 +8,7 @@ use App\Http\Requests\TankRequest;
 class TankController extends Controller
 {
     public function index(){
-        $tanks=Tank::all();
+        $tanks=Tank::orderBy('created_at', 'desc')->get();
 
         return view('tank.index',compact('tanks'));
     }

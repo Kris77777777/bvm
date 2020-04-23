@@ -9,7 +9,7 @@ use League\Flysystem\Exception;
 class ProvinceController extends Controller
 {
     public function index(){
-        $provinces=Province::all();
+        $provinces=Province::orderBy('created_at', 'desc')->get();
 
         return view('province.index',compact('provinces'));
     }

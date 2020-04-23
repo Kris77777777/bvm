@@ -55,7 +55,7 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, 'fuel-create'))
+                                            @if(checkUserPermission($user_per, 'fuel-update'))
                                                 <a class="dropdown-item"
                                                    href="{{ url("fuel/".$row->id."/edit")}}"><span aria-hidden="true"
                                                                                                    class="fa fa-edit"

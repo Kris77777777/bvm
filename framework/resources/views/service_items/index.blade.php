@@ -9,11 +9,13 @@
                 <div class="card-header">
                     <h3 class="card-title">
                         @lang('fleet.serviceItems')
-                        &nbsp;@if(checkUserPermission($user_per, 'service-item-create'))
+                        &nbsp;
+                        @if(checkUserPermission($user_per, 'service-item-create'))
                             <a href="{{ route('service-item.create')}}"
-                               class="btn btn-warning pull-right">@lang('fleet.add_service_item')</a></h3>
-
-                    @endif</div>
+                               class="btn btn-warning pull-right">@lang('fleet.add_service_item')</a>
+                        @endif
+                    </h3>
+                </div>
 
                 <div class="card-body table-responsive">
                     <table class="table" id="data_table">

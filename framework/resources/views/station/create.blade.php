@@ -30,7 +30,7 @@
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Code</label><b style="color: red">*</b>
                                             <div class="col-xs-6">
-                                                <input type="text" value="{{old('code')}}" name="code" class="form-control" placeholder="enter station code">
+                                                <input type="text" value="{{old('code')}}" name="code" class="form-control" placeholder="enter station code" required>
                                             </div>
                                         </div>
                                     </div>
@@ -51,7 +51,7 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Station Type</label>
-                                        <select v-select2 multiple :data-id="id" name="station_type_id" class="form-control select2-station_type">
+                                        <select v-select2 multiple :data-id="id" name="station_type_id[]" class="form-control select2-station_type" required>
                                             @foreach($station_types as $station_type)
                                                 <option value="{{$station_type->id}}">{{$station_type->name}}</option>
                                             @endforeach

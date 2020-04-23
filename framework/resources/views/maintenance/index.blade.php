@@ -5,19 +5,21 @@
 @endsection
 @section('extra_css')
     <style>
-    .select2-container--default .select2-selection--multiple .select2-selection__choice {
-    background-color: #007bff00;
-    border-color: black;
-    padding: 1px 10px;
-    color: black;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-        margin-right: 5px;
-        color: black;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-        color: gray;
-    }
+        .select2-container--default .select2-selection--multiple .select2-selection__choice {
+            background-color: #007bff00;
+            border-color: black;
+            padding: 1px 10px;
+            color: black;
+        }
+
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+            margin-right: 5px;
+            color: black;
+        }
+
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+            color: gray;
+        }
     </style>
 @endsection
 
@@ -28,8 +30,9 @@
                 <div class="card-header">
                     <h3 class="card-title">Manage Maintenance
                         @if(checkUserPermission($user_per, 'maintenance-create'))
-                        <a href="{{url("maintenance/create")}}" class="btn btn-warning pull-right">Add Maintenance</a>
-                    @endif
+                            <a href="{{url("maintenance/create")}}" class="btn btn-warning pull-right">Add
+                                Maintenance</a>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -49,117 +52,125 @@
                         </tr>
                         </thead>
                         <tbody>
-                            @forelse($data as $key => $list)
-                                <tr class="breakrow">
-                                    <td class="btn_detail">
-                                        <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
-                                    </td>
-                                    <td>{{ $data->firstItem() + $key }}</td>
-                                    <td>{{ $list->vehicle->license_plate ?? 'N/A' }}</td>
-                                    <td>{{ $list->truck_broken_date == '0000-00-00' ? null : $list->truck_broken_date }}</td>
-                                    <td>{{ $list->request_date == '0000-00-00' ? null : $list->request_date }}</td>
-                                    <td style="text-transform: capitalize;">{{ $list->request_by }}</td>
-                                    <td>{{ $list->completed_date == '0000-00-00' ? null : $list->completed_date }}</td>
-                                    <td>{{ $list->maintenance_vendors->sum('amount') }}</td>
-                                    <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
-                                    <td>
-                                        @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
-                                            <div class="btn-group">
-                                                <button type="button" class="btn btn-info dropdown-toggle"
-                                                        data-toggle="dropdown">
-                                                    <span class="fa fa-gear"></span>
-                                                    <span class="sr-only">Toggle Dropdown</span>
-                                                </button>
-                                                <div class="dropdown-menu custom" role="menu">
-                                                    @if(checkUserPermission($user_per, 'maintenance-update'))
-                                                    <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
+                        @forelse($data as $key => $list)
+                            <tr class="breakrow">
+                                <td class="btn_detail">
+                                    <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                </td>
+                                <td>{{ $data->firstItem() + $key }}</td>
+                                <td>{{ $list->vehicle->license_plate ?? 'N/A' }}</td>
+                                <td>{{ $list->truck_broken_date == '0000-00-00' ? null : $list->truck_broken_date }}</td>
+                                <td>{{ $list->request_date == '0000-00-00' ? null : $list->request_date }}</td>
+                                <td style="text-transform: capitalize;">{{ $list->request_by }}</td>
+                                <td>{{ $list->completed_date == '0000-00-00' ? null : $list->completed_date }}</td>
+                                <td>{{ $list->maintenance_vendors->sum('amount') }}</td>
+                                <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
+                                <td>
+                                    @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-info dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                                @if(checkUserPermission($user_per, 'maintenance-update'))
+                                                    <a class="dropdown-item"
+                                                       href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
                                                                 aria-hidden="true" class="fa fa-edit"
                                                                 style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-                                                    @endif
-                                                    @if(checkUserPermission($user_per, 'maintenance-delete'))
-                                                        <a class="dropdown-item" data-toggle="modal"
-                                                           data-target="#myModal-{{$list->id}}"><span aria-hidden="true" class="fa fa-trash"
-                                                                                                      style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                        </a>
-                                                    @endif
-                                                </div>
+                                                @endif
+                                                @if(checkUserPermission($user_per, 'maintenance-delete'))
+                                                    <a class="dropdown-item" data-toggle="modal"
+                                                       data-target="#myModal-{{$list->id}}">
+                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                    </a>
+                                                @endif
                                             </div>
+                                        </div>
 
-                                            @if(checkUserPermission($user_per, 'maintenance-delete'))
-                                                <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                                    <div class="modal-dialog">
-                                                        <!-- Modal content-->
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                <p>@lang('fleet.confirm_delete')</p>
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <form action="{{ url('maintenance/' . $list->id) }}" method="post">
-                                                                    @csrf
-                                                                    {{ method_field('delete') }}
-                                                                    <button class="btn btn-danger" type="sumit"
-                                                                            data-submit="">@lang('fleet.delete')</button>
-                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                                                </form>
-                                                            </div>
+                                        @if(checkUserPermission($user_per, 'maintenance-delete'))
+                                            <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
+                                                <div class="modal-dialog">
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                            <button type="button" class="close" data-dismiss="modal">
+                                                                &times;
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>@lang('fleet.confirm_delete')</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <form action="{{ url('maintenance/' . $list->id) }}"
+                                                                  method="post">
+                                                                @csrf
+                                                                {{ method_field('delete') }}
+                                                                <button class="btn btn-danger" type="sumit"
+                                                                        data-submit="">@lang('fleet.delete')</button>
+                                                                <button type="button" class="btn btn-default"
+                                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                                            </form>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            @endif
+                                            </div>
                                         @endif
-                                    </td>
-                                </tr>
-                                <tr class="datarow" style="display: none;">
-                                    <td colspan="9">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th width="30px">No</th>
-                                                    <th width="250px">Vendor</th>
-                                                    <th width="125px">Amount ($)</th>
-                                                    <th width="350px">Note</th>
-                                                    <th>Reference</th>
-                                                    <th width="185px">Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @forelse ($list->maintenance_vendors as $maintenance_vendor)
-                                                    <tr>
-                                                        <td>{{ $loop->iteration }}</td>
-                                                        <td>{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
-                                                        <td>{{ $maintenance_vendor->amount }}</td>
-                                                        <td>{{ $maintenance_vendor->note }}</td>
-                                                        <td>
-                                                            <div class="row">
-                                                                @foreach($maintenance_vendor->maintenance_vendor_files as $file)
-                                                                    <div class="rounded-left rounded-right" style="background: rgb(233, 236, 239); margin-right: 2px; margin-top: 2px;">
-                                                                        <a href="{{ $file->url }}" style="margin: 0 2px" download="{{ $file->file_name }}" title="{{ $file->file_name }}">
-                                                                            {{ $file->file_name }}
-                                                                        </a>
-                                                                    </div>
-                                                                @endforeach
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr class="datarow" style="display: none;">
+                                <td colspan="9">
+                                    <table class="table table-striped">
+                                        <thead>
+                                        <tr>
+                                            <th width="30px">No</th>
+                                            <th width="250px">Vendor</th>
+                                            <th width="125px">Amount ($)</th>
+                                            <th width="350px">Note</th>
+                                            <th>Reference</th>
+                                            <th width="185px">Status</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @forelse ($list->maintenance_vendors as $maintenance_vendor)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
+                                                <td>{{ $maintenance_vendor->amount }}</td>
+                                                <td>{{ $maintenance_vendor->note }}</td>
+                                                <td>
+                                                    <div class="row">
+                                                        @foreach($maintenance_vendor->maintenance_vendor_files as $file)
+                                                            <div class="rounded-left rounded-right"
+                                                                 style="background: rgb(233, 236, 239); margin-right: 2px; margin-top: 2px;">
+                                                                <a href="{{ $file->url }}" style="margin: 0 2px"
+                                                                   download="{{ $file->file_name }}"
+                                                                   title="{{ $file->file_name }}">
+                                                                    {{ $file->file_name }}
+                                                                </a>
                                                             </div>
-                                                        </td>
-                                                        <td>{{ $maintenance_vendor->status }}</td>
-                                                    </tr>
-                                                @empty
-                                                    <tr>
-                                                        <td colspan="999" class="text-center">No Record</td>
-                                                    </tr>
-                                                @endforelse
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="999" class="text-center">No Record</td>
-                                </tr>
-                            @endforelse
+                                                        @endforeach
+                                                    </div>
+                                                </td>
+                                                <td>{{ $maintenance_vendor->status }}</td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="999" class="text-center">No Record</td>
+                                            </tr>
+                                        @endforelse
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -173,7 +184,7 @@
         $(document).ready(function () {
             $(".btn_detail").click(async function () {
                 await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
-                if($(this).hasClass('active')) {
+                if ($(this).hasClass('active')) {
                     $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
                 } else {
                     $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);
