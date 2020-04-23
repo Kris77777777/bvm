@@ -8,7 +8,9 @@
               <div class="card card-success">
                  <div class="card-header">
               <h3 class="card-title">@lang('menu.manageParts')
-                <a href="{{ route('parts.create')}}" class="btn btn-warning">@lang('fleet.addParts')</a>
+                  @if(checkUserPermission($user_per, 'part-create'))
+                <a href="{{ route('parts.create')}}" class="btn btn-warning pull-right">@lang('fleet.addParts')</a>
+              @endif
               </h3>
                 </div>
 
@@ -69,8 +71,12 @@
             <span class="sr-only">Toggle Dropdown</span>
           </button>
           <div class="dropdown-menu custom" role="menu">
+              @if(checkUserPermission($user_per, 'part-update'))
             <a class="dropdown-item" href="{{ url("parts/".$row->id."/edit")}}"> <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-            <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')</a>
+            @endif
+                  @if(checkUserPermission($user_per, 'part-delete'))
+                  <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')</a>
+          @endif
           </div>
         </div>
         {!! Form::open(['url' => 'parts/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}

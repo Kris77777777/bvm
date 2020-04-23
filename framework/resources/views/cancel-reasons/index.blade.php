@@ -11,7 +11,7 @@
                   <h3 class="card-title">
                   @lang('fleet.cancellation')
                   &nbsp;
-                  <a href="{{ route('cancel-reason.create')}}" class="btn btn-warning">Add Cancellation</a></h3>
+                  <a href="{{ route('cancel-reason.create')}}" class="btn btn-warning pull-right">Add Cancellation</a></h3>
                 </div>
 
                 <div class="card-body table-responsive">

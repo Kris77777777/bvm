@@ -8,9 +8,11 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Station
-                        <a href="{{url("station/create")}}" class="btn btn-warning">
-                            Add Station
-                        </a>
+                        @if(checkUserPermission($user_per, 'station-create'))
+                            <a href="{{url("station/create")}}" class="btn btn-warning pull-right">
+                                Add Station
+                            </a>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -26,37 +28,43 @@
                         </thead>
                         <tbody>
                         @foreach($stations as $index => $station)
-                        <tr>
-                            <td>{{$index+1}}</td>
-                            <td>{{$station->code}}</td>
-                            <td>{{$station->name}}</td>
-                            <td>{{$station->maximum_storage_capacity}}</td>
-                            <td>
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
-                                        <span class="fa fa-gear"></span>
-                                        <span class="sr-only">Toggle Dropdown</span>
-                                    </button>
-                                    <div class="dropdown-menu custom" role="menu">
-                                        <a class="dropdown-item"
-                                           href="{{ url("/station/".$station->id."/edit")}}"><span aria-hidden="true"
-                                                                                               class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                        </a>
-                                        <a class="dropdown-item" data-id="{{$station->id}}" data-toggle="modal"
-                                           data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                        style="color: #dd4b39"></span> @lang('fleet.delete')
-                                        </a>
-
+                            <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{$station->code}}</td>
+                                <td>{{$station->name}}</td>
+                                <td>{{$station->maximum_storage_capacity}}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermission($user_per, 'station-update'))
+                                                <a class="dropdown-item"
+                                                   href="{{ url("/station/".$station->id."/edit")}}"><span
+                                                            aria-hidden="true"
+                                                            class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'station-delete'))
+                                                <a class="dropdown-item" data-id="{{$station->id}}" data-toggle="modal"
+                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                </a>
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
 
-                                {!! Form::open(['url' => 'station/'.$station->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$station->id]) !!}
+                                    {!! Form::open(['url' => 'station/'.$station->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$station->id]) !!}
 
-                                {!! Form::hidden("id",$station->id) !!}
+                                    {!! Form::hidden("id",$station->id) !!}
 
-                                {!! Form::close() !!}
-                            </td>
-                        </tr>
+                                    {!! Form::close() !!}
+                                </td>
+                            </tr>
                         @endforeach
                         </tbody>
                     </table>

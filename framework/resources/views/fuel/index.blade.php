@@ -8,9 +8,11 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Fuel
-                        <a href="{{url("fuel/create")}}" class="btn btn-warning">
-                            Add Fuel
-                        </a>
+                        @if(checkUserPermission($user_per, 'fuel-create'))
+                            <a href="{{url("fuel/create")}}" class="btn btn-warning pull-right">
+                                Add Fuel
+                            </a>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -32,11 +34,12 @@
                             <tr>
                                 <td>
 
-{{--                                    @if($row->image != null)--}}
-                                        <img src="{{URL::to('./uploads')}}/f1f0f86e-a465-4a79-8a53-1ffe6baa2c5b.png" style='width: 70px;height: 70px;'>
-{{--                                    @else--}}
-{{--                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">--}}
-{{--                                    @endif--}}
+                                    {{--                                    @if($row->image != null)--}}
+                                    <img src="{{URL::to('./uploads')}}/f1f0f86e-a465-4a79-8a53-1ffe6baa2c5b.png"
+                                         style='width: 70px;height: 70px;'>
+                                    {{--                                    @else--}}
+                                    {{--                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">--}}
+                                    {{--                                    @endif--}}
                                 </td>
                                 <td>1</td>
                                 <td>str1</td>
@@ -46,20 +49,25 @@
                                 <td>Lacey Hammond</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                                data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            <a class="dropdown-item"
-                                               href="{{ url("fuel/".$row->id."/edit")}}"><span aria-hidden="true"
-                                                                                                         class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                            </a>
-                                            <a class="dropdown-item" data-id="" data-toggle="modal"
-                                               data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                            style="color: #dd4b39"></span> @lang('fleet.delete')
-                                            </a>
-
+                                            @if(checkUserPermission($user_per, 'fuel-create'))
+                                                <a class="dropdown-item"
+                                                   href="{{ url("fuel/".$row->id."/edit")}}"><span aria-hidden="true"
+                                                                                                   class="fa fa-edit"
+                                                                                                   style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'fuel-delete'))
+                                                <a class="dropdown-item" data-id="" data-toggle="modal"
+                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                </a>
+                                            @endif
                                         </div>
                                     </div>
 
@@ -70,7 +78,7 @@
                                     {!! Form::close() !!}
                                 </td>
                             </tr>
-                            @endforeach
+                        @endforeach
                         </tbody>
                     </table>
                 </div>

@@ -10,7 +10,9 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Prepare Delivery
-                        <a href="{{url("prepare_delivery/create")}}" class="btn btn-warning">Add Prepare delivery</a>
+                        @if(checkUserPermission($user_per, 'prepare-delivery-create'))
+                        <a href="{{url("prepare_delivery/create")}}" class="btn btn-warning pull-right">Add Prepare delivery</a>
+                    @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -70,6 +72,7 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermission($user_per, 'prepare-delivery-update'))
                                             <a href="{{url('prepare_delivery/'.$list->id.'/edit')}}"
                                                class="dropdown-item">
                                                 @if($list->status == 'preparation')
@@ -80,18 +83,24 @@
                                                     @lang('fleet.detail')
                                                 @endif
                                             </a>
-                                            @if($list->status == 'preparation' || $list->status == 'Preparation')
+                                            @endif
+                                                @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                                @if($list->status == 'preparation' || $list->status == 'Preparation')
                                                 <a class="dropdown-item" data-toggle="modal"
                                                    data-target="#myModal-{{$list->id}}">
                                                     <span class="fa fa-check-square-o text-primary" aria-hidden="true"
                                                           style="font-size:18px"></span>
                                                     @lang('fleet.confirm')
                                                 </a>
+                                                    @endif
+                                                    @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
                                                 <a class="dropdown-item"data-toggle="modal" data-target="#deleteModal-{{$list->id}}">
                                                     <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
                                                     @lang('fleet.cancel')
                                                 </a>
+                                                        @endif
                                             @endif
+                                                @if(checkUserPermission($user_per, 'prepare-delivery-approve'))
                                             @if($list->status == 'confirmed' || $list->status == 'Confirmed')
                                                 <a class="dropdown-item" data-toggle="modal"
                                                    data-target="#comfirm-{{$list->id}}">
@@ -100,6 +109,7 @@
                                                     @lang('fleet.approve')
                                                 </a>
                                             @endif
+                                                    @endif
                                         </div>
                                     </div>
                                 </td>

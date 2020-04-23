@@ -18,7 +18,9 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manage_drivers') &nbsp;
-                        <a href="{{ route('drivers.create')}}" class="btn btn-warning">@lang('fleet.addDriver')</a>
+                        @if(checkUserPermission($user_per, 'driver-create'))
+                        <a href="{{ route('drivers.create')}}" class="btn btn-warning pull-right">@lang('fleet.addDriver')</a>
+                        @endif
                     </h3>
                 </div>
             <div class="card-body table-responsive">
@@ -76,14 +78,18 @@
                                             <i class="fa fa-key" aria-hidden="true"
                                                style="color:#269abc;"></i> @lang('fleet.change_password')
                                         </a>
+                                        @if(checkUserPermission($user_per, 'driver-update'))
                                         <a class="dropdown-item" href="{{ url("drivers/".$row->id."/edit")}}">
                                             <span aria-hidden="true" class="fa fa-edit"
                                                   style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                        @endif
+                                        @if(checkUserPermission($user_per, 'driver-delete'))
                                         <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
                                            data-target="#myModal">
                                             <span aria-hidden="true" class="fa fa-trash"
                                                   style="color: #dd4b39"></span> @lang('fleet.delete')
                                         </a>
+                                        @endif
                                         @if($row->getMeta('is_active'))
                                             <a class="dropdown-item" href="{{ url("drivers/disable/".$row->id)}}"
                                                class="mybtn" data-toggle="tooltip"

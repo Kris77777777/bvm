@@ -8,9 +8,11 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Trip Issue
-                        <a href="{{url("trip_issue/create")}}" class="btn btn-warning">
-                            Add Trip Issue
-                        </a>
+                        @if(checkUserPermission($user_per, 'trip-issue-create'))
+                            <a href="{{url("trip_issue/create")}}" class="btn btn-warning pull-right">
+                                Add Trip Issue
+                            </a>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -30,7 +32,8 @@
                                 <td>{{$index+1}}</td>
                                 <td>
                                     @if($trip_issue->icon != null)
-                                        <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" style='width: 70px;height: 70px;'>
+                                        <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}"
+                                             style='width: 70px;height: 70px;'>
                                     @else
                                         <img src="{{ asset("img/issue_image.jpg")}}" height="70px" width="70px">
                                     @endif
@@ -39,20 +42,27 @@
                                 <td>{{$trip_issue->noted}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                                data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            <a class="dropdown-item"
-                                               href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span aria-hidden="true"
-                                                                                                       class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                            </a>
-                                            <a class="dropdown-item" data-id="{{$trip_issue->id}}" data-toggle="modal"
-                                               data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                            style="color: #dd4b39"></span> @lang('fleet.delete')
-                                            </a>
-
+                                            @if(checkUserPermission($user_per, '$trip_issue-issue-update'))
+                                                <a class="dropdown-item"
+                                                   href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span
+                                                            aria-hidden="true"
+                                                            class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, '$trip_issue-delete'))
+                                                <a class="dropdown-item" data-id="{{$trip_issue->id}}"
+                                                   data-toggle="modal"
+                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                </a>
+                                            @endif
                                         </div>
                                     </div>
 

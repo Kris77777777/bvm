@@ -10,7 +10,7 @@
             <div class="card card-success">
                  <div class="card-header">
               <h3 class="card-title">@lang('fleet.expenseCategories') &nbsp;
-                <a href="{{ route('expensecategories.create')}}" class="btn btn-warning">@lang('fleet.addNew')</a></h3>
+                <a href="{{ route('expensecategories.create')}}" class="btn btn-warning pull-right">@lang('fleet.addNew')</a></h3>
                 </div>
 
                 <div class="card-body table-responsive">
