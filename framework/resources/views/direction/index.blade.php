@@ -9,7 +9,9 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('Customer Location Direction')
-                        <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right">Add Direction</a>
+                        @if(checkUserPermission($user_per, 'direction-create'))
+                            <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right">Add Direction</a>
+                        @endif
                     </h3>
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
                     {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
@@ -33,19 +35,26 @@
                                 <td>{{$direction->description}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                                data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            <a class="dropdown-item"
-                                               href="{{ url("direction/".$direction->id."/edit")}}"><span aria-hidden="true"
-                                                                                                          class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                            </a>
-                                            <a class="dropdown-item" data-id="{{$direction->id}}" data-toggle="modal"
-                                               data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                            style="color: #dd4b39"></span> @lang('fleet.delete')
-                                            </a>
+                                            @if(checkUserPermission($user_per, 'direction-update'))
+                                                <a class="dropdown-item"
+                                                   href="{{ url("direction/".$direction->id."/edit")}}"><span
+                                                            aria-hidden="true"
+                                                            class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'direction->delete'))
+                                                <a class="dropdown-item" data-id="{{$direction->id}}"
+                                                   data-toggle="modal"
+                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                </a>
 
                                         </div>
                                     </div>

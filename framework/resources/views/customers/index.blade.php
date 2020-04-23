@@ -53,9 +53,8 @@
                                             </a>
                                             @if(checkUserPermission($user_per, 'customer-update'))
                                             <a class="dropdown-item"
-                                               href="{{ url("/customers/".$row->id."/edit")}}"><span aria-hidden="true"
-                                                                                                     class="fa fa-edit"
-                                                                                                     style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                               href="{{ url("/customers/".$row->id."/edit")}}">
+                                                <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'customer-delete'))
