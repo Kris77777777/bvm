@@ -25,18 +25,146 @@ class UserRolePermissionTableSeeder extends Seeder
                 'sort' => 1,
                 'category' => 'Dashboard',
                 'slug' => 'dashboard'
-            ], [
-                'sort' => 2,
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Driver Map',
+                'slug' => 'driver-map'
+            ],
+            [
+                'sort' => 1,
                 'category' => 'User Management',
                 'slug' => 'user'
-            ], [
-                'sort' => 3,
+            ],
+            [
+                'sort' => 1,
                 'category' => 'User Management',
                 'slug' => 'role'
-            ], [
-                'sort' => 4,
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Customer Management',
+                'slug' => 'customer'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Driver Management',
+                'slug' => 'driver'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Vehicle Management',
+                'slug' => 'vehicle'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Vehicle Management',
+                'slug' => 'vehicle-type'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Vehicle Management',
+                'slug' => 'driver-log'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Vehicle Management',
+                'slug' => 'vehicle-group'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Booking Management',
+                'slug' => 'booking'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Booking Management',
+                'slug' => 'product'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Delivery Management',
+                'slug' => 'prepare-delivery'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Delivery Management',
+                'slug' => 'trip-issue'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Location Management',
+                'slug' => 'province'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Location Management',
+                'slug' => 'station'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Location Management',
+                'slug' => 'direction'
+            ],
+            [
+                'sort' => 1,
                 'category' => 'Maintenance Management',
                 'slug' => 'maintenance'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Maintenance Management',
+                'slug' => 'maintenance-type'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Maintenance Management',
+                'slug' => 'vehicle-inspection'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Fuel Management',
+                'slug' => 'fuel'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Vendor Management',
+                'slug' => 'vendor'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Part Management',
+                'slug' => 'part'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Part Management',
+                'slug' => 'part-category'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Service Management',
+                'slug' => 'service'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Service Management',
+                'slug' => 'service-item'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Report Management',
+                'slug' => 'report'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Tank Management',
+                'slug' => 'tank'
+            ],
+            [
+                'sort' => 1,
+                'category' => 'Setting Management',
+                'slug' => 'setting'
             ]
         ]);
 
@@ -52,8 +180,10 @@ class UserRolePermissionTableSeeder extends Seeder
             ['slug' => 'active'],
             ['slug' => 'export'],
             ['slug' => 'import'],
+            ['slug' => 'confirm'],
             ['slug' => 'approve'],
             ['slug' => 'reject'],
+            ['slug' => 'view'],
         ]);
 
         /**
@@ -61,9 +191,34 @@ class UserRolePermissionTableSeeder extends Seeder
          */
         Permission::truncate();
         Module::find(1)->actions()->sync([1]);
-        Module::find(2)->actions()->sync([1,2,3,4,5]);
-        Module::find(3)->actions()->sync([1,2,3,4,5]);
-        Module::find(4)->actions()->sync([1,2,3,4,8,9]);
+        Module::find(2)->actions()->sync([1]);
+        Module::find(3)->actions()->sync([1,2,3,4]);
+        Module::find(4)->actions()->sync([1,2,3,4]);
+        Module::find(5)->actions()->sync([1,2,3,4]);
+        Module::find(6)->actions()->sync([1,2,3,4]);
+        Module::find(7)->actions()->sync([1,2,3,4]);
+        Module::find(8)->actions()->sync([1,2,3,4]);
+        Module::find(9)->actions()->sync([1]); // Driver Log
+        Module::find(10)->actions()->sync([1,2,3,4]);
+        Module::find(11)->actions()->sync([1,2,3,4,8]);
+        Module::find(12)->actions()->sync([1,2,3,4]);
+        Module::find(13)->actions()->sync([1,2,3,4,8,9]);
+        Module::find(14)->actions()->sync([1,2,3,4]);
+        Module::find(15)->actions()->sync([1,2,3,4]);
+        Module::find(16)->actions()->sync([1,2,3,4]);
+        Module::find(17)->actions()->sync([1,2,3,4]);
+        Module::find(18)->actions()->sync([1,2,3,4,9,10]);
+        Module::find(19)->actions()->sync([1,2,3,4]);
+        Module::find(20)->actions()->sync([1,2,3,4,11]);
+        Module::find(21)->actions()->sync([1,2,3,4]);
+        Module::find(22)->actions()->sync([1,2,3,4]);
+        Module::find(23)->actions()->sync([1,2,3,4]);
+        Module::find(24)->actions()->sync([1,2,3,4]);
+        Module::find(25)->actions()->sync([1,2,3,4]);
+        Module::find(26)->actions()->sync([1,2,3,4]);
+        Module::find(27)->actions()->sync([11]);
+        Module::find(28)->actions()->sync([1,2,3,4]);
+        Module::find(29)->actions()->sync([3]);
 
         /**
          *  Admin Role

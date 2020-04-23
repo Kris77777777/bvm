@@ -140,14 +140,14 @@
                                     <li style="margin-top: 10px">
                                         <input type="checkbox" class="main-module-permission" data-main-module="{{$key}}" id="module{{$key}}" @click="checkModule('{{$key}}')" value="{{$key}}">
                                         <label for="module{{$key}}"><span></span></label>
-                                        <span class="text-success" style="text-transform: capitalize">{{str_replace('_', ' ', $key)}}:</span>
+                                        <span class="text-success" style="text-transform: capitalize">{{str_replace('-', ' ', $key)}}:</span>
                                         {{--                <span class="text-warning" style="text-transform: capitalize">{{ implode(', ', array_column($permission, 'action')) }}</span>--}}
                                         <ul class="list-unstyled list-permission-actions">
                                             @foreach($items as $item)
                                                 <li class="checkbox-inline">
                                                     <input type="checkbox" data-module="{{$key}}" @click="checkAction" id="permission{{$item->id}}" v-model="data.permissions" value="{{$item->id}}">
                                                     <label for="permission{{$item->id}}"><span></span></label>
-                                                    <span class="text-info" style="text-transform: capitalize">{{str_replace('_', ' ', $item->action->slug)}}</span>
+                                                    <span class="text-info" style="text-transform: capitalize">{{str_replace('-', ' ', $item->action->slug)}}</span>
                                                 </li>
                                             @endforeach
                                         </ul>
