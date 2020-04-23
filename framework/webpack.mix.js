@@ -34,6 +34,6 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Prepare Delivery
     .js('resources/assets/js/prepare_delivery/create','dist/js/prepare_delivery')
     .js('resources/assets/js/prepare_delivery/edit','dist/js/prepare_delivery')
-
+    .js('resources/assets/js/station/edit','dist/js/station')
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

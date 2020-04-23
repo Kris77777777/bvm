@@ -11,4 +11,8 @@ class Station extends Model
     public  function customer_locations(){
         return $this->hasMany("App\Model\CustomerLocation");
     }
+
+    public function station_types(){
+        return $this->belongsToMany(StationType::class, 'selected_station_types');
+    }
 }

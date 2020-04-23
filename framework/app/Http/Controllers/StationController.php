@@ -3,27 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Model\Station;
+use App\Model\StationType;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 use App\Http\Requests\StationRequest;
 class StationController extends Controller
 {
     public function index(){
-        $stations=Station::all();
-
+        $stations=Station::with('station_types')->get();
         return view('station.index',compact('stations'));
     }
 
     public function create(){
-
-        return view('station.create');
+        $station_types=StationType::all();
+        return view('station.create',compact('station_types'));
     }
 
     public function store(StationRequest $request){
         try{
-
-            Station::create($request->only(['code','name','maximum_storage_capacity']));
-
+            $station=Station::create($request->only(['code','name','maximum_storage_capacity']));
+            $station->station_types()->sync($request->station_type_id);
             return redirect('station');
         }catch (Exception $exception){
             report($exception);
@@ -32,10 +31,11 @@ class StationController extends Controller
 
     public function edit($id){
         try {
-            $station = Station::find($id);
+            $station = Station::with('station_types')->find($id);
+            $station_types=StationType::all();
             if($station) {
 
-                return view('station.edit', compact('station'));
+                return view('station.edit', compact('station','station_types'));
             }
         }catch (Exception $exception){
             report($exception);
@@ -47,7 +47,7 @@ class StationController extends Controller
            $station=Station::find($request->id);
            if($station){
                $station->update($request->only(['code','name','maximum_storage_capacity']));
-
+               $station->station_types()->sync($request->station_type_id);
                return redirect('station');
            }
         }catch (Exception $exception){

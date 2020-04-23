@@ -42,10 +42,20 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Maximum Storage capacity (L)</label><b style="color: red">*</b>
                                             <input type="number" value="{{old('maximum_storage_capacity')}}" id="maximum_storage_capacity" class="form-control" name="maximum_storage_capacity" required >
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Station Type</label>
+                                        <select v-select2 multiple :data-id="id" name="station_type_id" class="form-control select2-station_type">
+                                            @foreach($station_types as $station_type)
+                                                <option value="{{$station_type->id}}">{{$station_type->name}}</option>
+                                            @endforeach
+                                        </select>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -61,3 +71,12 @@
         </div>
     </div>
 @endsection
+@section('script')
+    <script>
+$(".select2-station_type")
+.select2({placeholder: 'Select Maintenance Types'})
+.on('select2:unselect', function (e) {
+maintenance_vue.removeMaintenanceType($(this).data('id'), e.params.data.id);
+});
+</script>
+    @endsection
