@@ -10,8 +10,8 @@
             <h3 class="card-title">
             @lang('fleet.serviceReminders')
             &nbsp;
-            <a href="{{ route('service-reminder.create')}}" class="btn btn-warning" style="margin-bottom: 5px">@lang('fleet.add_service_reminder')</a> &nbsp;
-            <a href="{{ route('service-item.create')}}" class="btn btn-warning" style="margin-bottom: 5px">@lang('fleet.add_service_item')</a></h3>
+            <a href="{{ route('service-reminder.create')}}" class="btn btn-warning pull-right" style="margin-bottom: 5px">@lang('fleet.add_service_reminder')</a> &nbsp;
+            <a href="{{ route('service-item.create')}}" class="btn btn-warning pull-right" style="margin-bottom: 5px">@lang('fleet.add_service_item')</a></h3>
           </div>
 
           <div class="card-body table-responsive">

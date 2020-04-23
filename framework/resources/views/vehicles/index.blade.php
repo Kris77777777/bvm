@@ -21,7 +21,9 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manageVehicles') &nbsp;
-                        <a href="{{ route('vehicles.create')}}" class="btn btn-warning">@lang('fleet.addNew')</a>
+                        @if(checkUserPermission($user_per, 'vehicle-create'))
+                        <a href="{{ route('vehicles.create')}}" class="btn btn-warning pull-right">@lang('fleet.addNew')</a>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -71,16 +73,18 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-
+                                            @if(checkUserPermission($user_per, 'vehicle-update'))
                                             <a class="dropdown-item" href="{{ url("vehicles/".$row->id."/edit") }}">
                                                 <span aria-hidden="true" class="fa fa-edit"
                                                       style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                            @endif
                                             {!! Form::hidden("id",$row->id) !!}
-
+                                                @if(checkUserPermission($user_per, 'vehicle-delete'))
                                             <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
                                                data-target="#myModal"><span aria-hidden="true" class="fa fa-trash"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
+                                                @endif
                                             <a class="dropdown-item openBtn" data-id="{{$row->id}}" data-toggle="modal"
                                                data-target="#myModal2" id="openBtn">
                                                 <span class="fa fa-eye" aria-hidden="true"

@@ -8,7 +8,9 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manageUsers')
-                        <a href="{{ route('users.create')}}" class="btn btn-warning">@lang('fleet.addUser')</a>
+                        @if(checkUserPermission($user_per, 'user-create'))
+                        <a href="{{ route('users.create')}}" class="btn btn-warning pull-right">@lang('fleet.addUser')</a>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -52,13 +54,17 @@
                                                                                          aria-hidden="true"
                                                                                          style="color:#269abc;"></i> @lang('fleet.change_password')
                                             </a>
+                                            @if(checkUserPermission($user_per, 'user-update'))
                                             <a class="dropdown-item" href="{{ url("/users/".$row->id."/edit") }}"> <span
                                                         aria-hidden="true" class="fa fa-edit"
                                                         style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'user-delete'))
                                             <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
                                                data-target="#myModal"><span aria-hidden="true" class="fa fa-trash"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
+                                                @endif
                                         </div>
                                     </div>
                                     {!! Form::open(['url' => 'users/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}

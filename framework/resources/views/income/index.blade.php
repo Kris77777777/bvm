@@ -55,7 +55,7 @@
 </div>
 </div>
 <div class="col-md-2" style=" margin-top: 5px;">
-  <button type="submit" class="btn btn-warning">@lang('fleet.add')</button>
+  <button type="submit" class="btn btn-warning pull-right">@lang('fleet.add')</button>
 </div>
 {!!Form::close()!!}
                   </div>

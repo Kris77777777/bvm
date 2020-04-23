@@ -11,7 +11,7 @@
                         @lang('fleet.maintenance')
                         &nbsp;
                         <a href="{{ route('work_order.create')}}"
-                           class="btn btn-warning">@lang('fleet.add_maintenance')</a></h3>
+                           class="btn btn-warning pull-right">@lang('fleet.add_maintenance')</a></h3>
                 </div>
 
                 <div class="card-body table-responsive">

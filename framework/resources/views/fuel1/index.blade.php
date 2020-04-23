@@ -11,7 +11,7 @@
                   <h3 class="card-title">
                   @lang('fleet.manageFuel')
                 &nbsp;
-                <a href="{{ route('fuel.create')}}" class="btn btn-warning">@lang('fleet.addNew')</a>
+                <a href="{{ route('fuel.create')}}" class="btn btn-warning pull-right">@lang('fleet.addNew')</a>
                 </h3>
 
                 </div>

@@ -27,7 +27,9 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Manage Maintenance
-                        <a href="{{url("maintenance/create")}}" class="btn btn-warning">Add Maintenance</a>
+                        @if(checkUserPermission($user_per, 'maintenance-create'))
+                        <a href="{{url("maintenance/create")}}" class="btn btn-warning pull-right">Add Maintenance</a>
+                    @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
@@ -69,9 +71,11 @@
                                                     <span class="sr-only">Toggle Dropdown</span>
                                                 </button>
                                                 <div class="dropdown-menu custom" role="menu">
+                                                    @if(checkUserPermission($user_per, 'maintenance-update'))
                                                     <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
                                                                 aria-hidden="true" class="fa fa-edit"
                                                                 style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                                    @endif
                                                     @if(checkUserPermission($user_per, 'maintenance-delete'))
                                                         <a class="dropdown-item" data-toggle="modal"
                                                            data-target="#myModal-{{$list->id}}"><span aria-hidden="true" class="fa fa-trash"

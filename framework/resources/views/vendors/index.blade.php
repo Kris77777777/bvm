@@ -9,8 +9,9 @@
                 <div class="card-header">
                   <h3 class="card-title">
                   @lang('fleet.vendors')
-                  &nbsp;
-                <a href="{{ route('vendors.create')}}" class="btn btn-warning">@lang('Add Vendor')</a></h3>
+                  &nbsp;@if(checkUserPermission($user_per, 'vendor-create'))
+                <a href="{{ route('vendors.create')}}" class="btn btn-warning pull-right">@lang('Add Vendor')</a></h3>
+                @endif
                 </div>
 
                 <div class="card-body table-responsive">
@@ -59,12 +60,13 @@
             <span class="sr-only">Toggle Dropdown</span>
           </button>
           <div class="dropdown-menu custom" role="menu">
-
+              @if(checkUserPermission($user_per, 'vendor-update'))
             <a class="dropdown-item" href="{{url("vendors/".$row->id."/edit") }}"><span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-            {!! Form::hidden("id",$row->id) !!}
-
+            @endif
+                  {!! Form::hidden("id",$row->id) !!}
+                  @if(checkUserPermission($user_per, 'vendor-delete'))
             <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" data-target="#myModal"><span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')</a>
-
+@endif
 
           </div>
         </div>

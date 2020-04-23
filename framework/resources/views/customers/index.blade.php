@@ -8,8 +8,11 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manage_customers')
-                        <a href="{{ route('customers.create')}}" class="btn btn-warning">@lang('fleet.addCustomer')</a>
+                        @if(checkUserPermission($user_per, 'customer-create'))
+                        <a href="{{ route('customers.create')}}" class="btn btn-warning pull-right">@lang('fleet.addCustomer')</a>
+                        @endif
                     </h3>
+
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
                     {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
                     {{--                  </h3>--}}
@@ -48,16 +51,19 @@
                                                                                          aria-hidden="true"
                                                                                          style="color:#269abc;"></i> @lang('fleet.change_password')
                                             </a>
+                                            @if(checkUserPermission($user_per, 'customer-update'))
                                             <a class="dropdown-item"
                                                href="{{ url("/customers/".$row->id."/edit")}}"><span aria-hidden="true"
                                                                                                      class="fa fa-edit"
                                                                                                      style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'customer-delete'))
                                             <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
-
+                                             @endif
                                         </div>
                                     </div>
                                     {!! Form::open(['url' => 'customers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
