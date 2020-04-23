@@ -60,7 +60,8 @@ class ProductController extends Controller
 
     public function edit($id)
     {
-        $product = Product::where('id', $id)->first();
+        $product = Product::with('inventory_trackings.created_user')->where('id', $id)->first();
+
         return view('product.edit', ['product' => $product]);
     }
 

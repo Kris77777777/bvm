@@ -20,11 +20,12 @@
                         <thead class="thead-inverse">
                         <tr>
                             <th>No</th>
-                            <th style="width:20% !important;">@lang('fleet.product_image')</th>
-                            <th style="width:20% !important;">@lang('fleet.product_name')</th>
-                            <th style="width:20% !important;">@lang('fleet.product_code')</th>
-                            <th style="width:20% !important;">@lang('fleet.description')</th>
-                            <th style="width:20% !important;">@lang('fleet.action')</th>
+                            <th>@lang('fleet.product_image')</th>
+                            <th>@lang('fleet.product_name')</th>
+                            <th>@lang('fleet.product_code')</th>
+                            <th>QTY</th>
+                            <th>@lang('fleet.description')</th>
+                            <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -41,6 +42,7 @@
                                 </td>
                                 <td>{{$row->name}}</td>
                                 <td>{{$row->code}}</td>
+                                <td>{{$row->qty}}</td>
                                 <td>{{$row->description}}</td>
                                 <td>
                                     <div class="btn-group">

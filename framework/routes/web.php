@@ -183,6 +183,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/update', 'ProductController@update');
         Route::delete('/{id}', 'ProductController@destroy');
         Route::get('/list', 'ProductController@list');
+
+        Route::prefix('balance')->group(function () {
+            Route::post('/store', 'ProductBalanceController@store');
+            Route::post('/status/{id}', 'ProductBalanceController@updateStatus');
+            Route::delete('/{id}', 'ProductBalanceController@destroy');
+        });
     });
 
     Route::prefix('tank')->group(function () {

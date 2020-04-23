@@ -13,6 +13,11 @@ class Product extends Model
     protected  $dates=['deleted_at'];
 
     protected $fillable = [
-        'name', 'code', 'description','status','image'
+        'name', 'code', 'description','status','image', 'qty'
     ];
+
+    public function inventory_trackings()
+    {
+        return $this->hasMany(ProductInventoryTracking::class);
+    }
 }
