@@ -171,7 +171,7 @@
                                     <div class="form-group">
                                         <label>Capacity</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            {!! Form::text('capacity', null,['class' => 'form-control','required']) !!}
+                                            {!! Form::text('capacity', 0,['class' => 'form-control','readonly']) !!}
                                         </div>
                                     </div>
 

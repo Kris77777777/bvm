@@ -184,7 +184,7 @@
                                     <div class="form-group">
                                         <label>Capacity</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            <input type="text" name="capacity" class="form-control" value="{{$vehicle->capacity}}" required>
+                                            <input type="text" name="capacity" class="form-control" value="{{ optional($vehicle->compartments)->sum('amount') }}" readonly>
                                         </div>
                                     </div>
 
@@ -550,7 +550,7 @@
                                                             <i class="fa fa-edit"></i>
                                                         </a>
                                                         <i>|</i>&nbsp;
-                                                        <a data-id="{{$compartment->id}}" data-toggle="modal" data-target="#myModal{{$compartment->id}}"  >
+                                                        <a data-id="{{$compartment->id}}" style="cursor: pointer;" data-toggle="modal" data-target="#myModal{{$compartment->id}}"  >
                                                             <i class="fa fa-trash" aria-hidden="true" style="color: #dd4b39;font-size:18px" ></i>
                                                         </a>
                                                     </td>
@@ -567,8 +567,8 @@
                                                                     <p>@lang('fleet.confirm_delete')</p>
                                                                 </div>
                                                                 <div class="modal-footer">
-                                                                    <button id="delete_btn" class="btn btn-danger delete-btn" type="button"
-                                                                            data-id="{{$compartment->id}}" data-recordid ="{{$compartment->id}}" >@lang('fleet.delete')
+                                                                    <button id="delete_btn" class="btn btn-danger delete-btn" type="button" onclick="deleteCompartment({{$compartment->id}})" data-dismiss="modal">
+                                                                        @lang('fleet.delete')
                                                                     </button>
                                                                     <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
                                                                 </div>
@@ -710,17 +710,16 @@
             });
 
         });
-        $('#delete_btn').on('click', function(){
-            var recordID = $(this).data('recordid');
-            $("#myModal"+ recordID).hide();
-            var token = $(this).data('token');
+
+        function deleteCompartment(id)
+        {
             $.ajax({
                 headers:{
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '{{url("")}}'+'/vehicle/compartment/'+ recordID + '/delete',
+                url: '{{url("")}}'+'/vehicle/compartment/'+ id + '/delete',
                 type: 'POST',
-                data: {id : recordID},
+                data: {id : id},
                 dataType: 'json',
 
             }).done(function() {
@@ -728,6 +727,6 @@
             }).fail(function() {
                 location.reload();
             });
-        });
+        }
     </script>
 @endsection

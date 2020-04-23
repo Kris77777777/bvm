@@ -166,7 +166,6 @@ class VehiclesController extends Controller {
 		$user->lic_exp_date = $request->get('lic_exp_date');
 		$user->reg_exp_date = $request->get('reg_exp_date');
 		$user->udf = serialize($request->get('udf'));
-		$user->capacity=$request->get('capacity');
 		$user->save();
 
 		return Redirect::route("vehicles.index");
@@ -192,7 +191,6 @@ class VehiclesController extends Controller {
 			'reg_exp_date' => $request->get('reg_exp_date'),
 			'in_service' => $request->get("in_service"),
 			'type_id' => $request->get('type_id'),
-			'capacity'=>$request->get('capacity')
 			// 'vehicle_image' => $request->get('vehicle_image'),
 		])->id;
 
@@ -503,7 +501,7 @@ class VehiclesController extends Controller {
 	    try{
             Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->amount]);
 
-            return redirect()->route('vehicles.index');
+            return redirect('vehicles/'.$request->vehicleId.'/edit');
 	    }catch (Exception $e){
 	        report($e);
         }
