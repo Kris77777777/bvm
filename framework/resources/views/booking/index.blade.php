@@ -7,6 +7,37 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+            <div class="card card-success collapsed-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        Products Stock Qty
+                        <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
+                            <i class="fa fa-chevron-down"></i></span>
+                    </h3>
+                </div>
+                <div class="card-body table-responsive" style="display: none;">
+                    <div class="row">
+                        @foreach($products as $product)
+                            <div class="col-lg-4 col-xs-6">
+                                <a href="{{ url('product/'. $product->id . '/edit') }}" style="color:black">
+                                    <div class="info-box" style="background: #ebecec">
+                                        <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 86px; height: 82px">
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">{{ $product->name }}</span>
+                                            <span class="info-box-text">Qty: <b>{{ $product->qty }}</b><br>Unconfirmed Qty: <b>{{$product->inventory_trackings->sum('qty')}}</b></span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manage_bookings')
@@ -26,7 +57,7 @@
                             <th>Customer Name</th>
                             <th>Booking Date & Time</th>
                             <th>Expected Delivery Date & Time</th>
-                            <th>Type</th>
+{{--                            <th>Type</th>--}}
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -42,7 +73,7 @@
                                 <td>{{$booking->customer->name ?? null}}</td>
                                 <td>{{$booking->created_at}}</td>
                                 <td>{{$booking->expected_at}}</td>
-                                <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>
+{{--                                <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>--}}
                                 <td style="text-transform: capitalize;
                                 @switch ($booking->status)
                                 @case('pending')
