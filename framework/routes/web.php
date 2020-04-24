@@ -71,50 +71,50 @@ Route::get("/clear_cache", function () {
 });
 
 Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth', 'permission:dashboard-read']);
-Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
+Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:report-view']], function () {
     Route::prefix('reports')->group(function () {
         Route::prefix('income')->group(function () {
-            Route::get('/', 'ReportsController@income')->middleware('userpermission:4');
-            Route::post('/', 'ReportsController@income_post')->middleware('userpermission:4');
+            Route::get('/', 'ReportsController@income');
+            Route::post('/', 'ReportsController@income_post');
         });
 
         Route::prefix('expense')->group(function () {
-            Route::get('/', 'ReportsController@expense')->middleware('userpermission:4');
-            Route::post('/', 'ReportsController@expense_post')->middleware('userpermission:4');
+            Route::get('/', 'ReportsController@expense');
+            Route::post('/', 'ReportsController@expense_post');
         });
 
         Route::prefix('vendors')->group(function () {
-            Route::get("/", "ReportsController@vendors")->name("reports.vendors")->middleware('userpermission:4');
-            Route::post("/", "ReportsController@vendors_post")->name("reports.vendors")->middleware('userpermission:4');
+            Route::get("/", "ReportsController@vendors")->name("reports.vendors");
+            Route::post("/", "ReportsController@vendors_post")->name("reports.vendors");
         });
 
         Route::prefix('drivers')->group(function () {
-            Route::get("/", "ReportsController@drivers")->name("reports.drivers")->middleware('userpermission:4');
-            Route::post("/", "ReportsController@drivers_post")->name("reports.drivers")->middleware('userpermission:4');
+            Route::get("/", "ReportsController@drivers")->name("reports.drivers");
+            Route::post("/", "ReportsController@drivers_post")->name("reports.drivers");
         });
 
         Route::prefix('customers')->group(function () {
-            Route::get("/", "ReportsController@customers")->name("reports.customers")->middleware('userpermission:4');
-            Route::post("/", "ReportsController@customers_post")->name("reports.customers")->middleware('userpermission:4');
+            Route::get("/", "ReportsController@customers")->name("reports.customers");
+            Route::post("/", "ReportsController@customers_post")->name("reports.customers");
         });
 
         Route::prefix('users')->group(function () {
-            Route::get("/", "ReportsController@users")->name("reports.users")->middleware('userpermission:4');
-            Route::post("/", "ReportsController@users_post")->name("reports.users")->middleware('userpermission:4');
+            Route::get("/", "ReportsController@users")->name("reports.users");
+            Route::post("/", "ReportsController@users_post")->name("reports.users");
         });
 
         Route::prefix('yearly')->group(function () {
-            Route::get("/", "ReportsController@yearly")->name("reports.yearly")->middleware('userpermission:4');
-            Route::post("/", "ReportsController@yearly_post")->name("reports.yearly")->middleware('userpermission:4');
+            Route::get("/", "ReportsController@yearly")->name("reports.yearly");
+            Route::post("/", "ReportsController@yearly_post")->name("reports.yearly");
         });
 
         Route::get("vehicle", "ReportsController@vehicle")->name("reports.vehicle");
-        Route::post("booking", "ReportsController@booking_post")->name("reports.booking")->middleware('userpermission:4');
-        Route::post("fuel", "ReportsController@fuel_post")->name("reports.fuel")->middleware('userpermission:4');
-        Route::get("fuel", "ReportsController@fuel")->name("reports.fuel")->middleware('userpermission:4');
+        Route::post("booking", "ReportsController@booking_post")->name("reports.booking");
+        Route::post("fuel", "ReportsController@fuel_post")->name("reports.fuel");
+        Route::get("fuel", "ReportsController@fuel")->name("reports.fuel");
         // Route::get("parts", "ReportsController@parts")->name("reports.parts");
-        Route::get("booking", "ReportsController@booking")->name("reports.booking")->middleware('userpermission:4');
-        Route::get("delinquent", "ReportsController@delinquent")->name("reports.delinquent")->middleware('userpermission:4');
+        Route::get("booking", "ReportsController@booking")->name("reports.booking");
+        Route::get("delinquent", "ReportsController@delinquent")->name("reports.delinquent");
 
         Route::post('print-income', 'ReportsController@income_print');
         Route::post('print-expense', 'ReportsController@expense_print');
@@ -127,19 +127,19 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('print-booking-report', 'ReportsController@print_booking');
         Route::post('print-deliquent-report', 'ReportsController@print_deliquent');
         Route::post('print-monthly-report', 'ReportsController@print_monthly');
-        Route::get("monthly", "ReportsController@monthly")->name("reports.monthly")->middleware('userpermission:4');
-        Route::post("monthly", "ReportsController@monthly_post")->name("reports.monthly")->middleware('userpermission:4');
+        Route::get("monthly", "ReportsController@monthly")->name("reports.monthly");
+        Route::post("monthly", "ReportsController@monthly_post")->name("reports.monthly");
         // Route::post("parts", "ReportsController@parts_post")->name("reports.parts");
-        Route::post("delinquent", "ReportsController@delinquent_post")->name("reports.delinquent")->middleware('userpermission:4');
+        Route::post("delinquent", "ReportsController@delinquent_post")->name("reports.delinquent");
     });
 
     Route::prefix('vehicle')->group(function () {
-        Route::get('print-vehicle-review/{id}', 'VehiclesController@print_vehicle_review')->middleware('userpermission:1');
-        Route::get('view-vehicle-review/{id}', 'VehiclesController@view_vehicle_review')->middleware('userpermission:1');
-        Route::get('vehicle-reviews-create', 'VehiclesController@vehicle_review')->middleware('userpermission:1');
-        Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('userpermission:1');
-        Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('userpermission:1');
-        Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('userpermission:1');
+        Route::get('print-vehicle-review/{id}', 'VehiclesController@print_vehicle_review')->middleware('permission:vehicle-inspection-read');
+        Route::get('view-vehicle-review/{id}', 'VehiclesController@view_vehicle_review')->middleware('permission:vehicle-inspection-read');
+        Route::get('vehicle-reviews-create', 'VehiclesController@vehicle_review')->middleware('permission:vehicle-inspection-create');
+        Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('permission:vehicle-inspection-update');
+        Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('permission:vehicle-inspection-create');
+        Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('permission:vehicle-inspection-delete');
         Route::get('/{id}/compartment', 'VehiclesController@compartment');
         Route::post('vehicle-compartment/add', 'VehiclesController@createCompartment');
 
@@ -149,6 +149,16 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::post('/{id}/delete', 'VehiclesController@destroyCompartment');
         });
     });
+
+    Route::group(['prefix' => 'vehicles'], function () {
+        Route::get('/', 'VehiclesController@index')->middleware('permission:vehicle-read')->name('vehicles.index');
+        Route::post('/', 'VehiclesController@store')->middleware('permission:vehicle-create')->name('vehicles.store');
+        Route::get('/create', 'VehiclesController@create')->middleware('permission:vehicle-create')->name('vehicles.create');
+        Route::patch('/{id}', 'VehiclesController@update')->middleware('permission:vehicle-update')->name('vehicles.update');
+        Route::delete('/{id}', 'VehiclesController@destroy')->middleware('permission:vehicle-delete')->name('vehicles.destroy');
+        Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
+    });
+
 
     Route::prefix('customers')->group(function () {
         Route::get('/{id}/location','CustomerLocationController@create');
@@ -167,12 +177,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('direction')->group(function () {
-        Route::get('/', 'DirectionController@index');
-        Route::get('/create', 'DirectionController@create');
-        Route::post('/add', 'DirectionController@store');
-        Route::get('/{id}/edit', 'DirectionController@edit');
-        Route::post('/update', 'DirectionController@update');
-        Route::delete('/{id}', 'DirectionController@destroy');
+        Route::get('/', 'DirectionController@index')->middleware('permission:direction-read');
+        Route::get('/create', 'DirectionController@create')->middleware('permission:direction-create');
+        Route::post('/add', 'DirectionController@store')->middleware('permission:direction-create');
+        Route::get('/{id}/edit', 'DirectionController@edit')->middleware('permission:direction-update');
+        Route::post('/update', 'DirectionController@update')->middleware('permission:direction-update');
+        Route::delete('/{id}', 'DirectionController@destroy')->middleware('permission:direction-delete');
     });
 
     Route::prefix('product')->group(function () {
@@ -192,64 +202,64 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('tank')->group(function () {
-        Route::get('/', 'TankController@index');
-        Route::get('/create', 'TankController@create');
-        Route::post('/store', 'TankController@store');
-        Route::get('/{id}/edit', 'TankController@edit');
-        Route::post('/update', 'TankController@update');
-        Route::delete('/{id}', 'TankController@destroy');
+        Route::get('/', 'TankController@index')->middleware('permission:tank-read');
+        Route::get('/create', 'TankController@create')->middleware('permission:tank-create');
+        Route::post('/store', 'TankController@store')->middleware('permission:tank-create');
+        Route::get('/{id}/edit', 'TankController@edit')->middleware('permission:tank-update');
+        Route::post('/update', 'TankController@update')->middleware('permission:tank-update');
+        Route::delete('/{id}', 'TankController@destroy')->middleware('permission:tank-delete');
     });
 
     //role
     Route::group(['prefix' => 'roles'], function () {
-        Route::get('/', 'RoleController@index');
-        Route::get('/create', 'RoleController@create');
-        Route::post('/', 'RoleController@store');
-        Route::get('/{id}/edit', 'RoleController@show');
-        Route::put('/{id}', 'RoleController@update');
-        Route::delete('/{id}', 'RoleController@destroy');
+        Route::get('/', 'RoleController@index')->middleware('permission:role-read');
+        Route::get('/create', 'RoleController@create')->middleware('permission:role-create');
+        Route::post('/', 'RoleController@store')->middleware('permission:role-create');
+        Route::get('/{id}/edit', 'RoleController@show')->middleware('permission:role-update');
+        Route::put('/{id}', 'RoleController@update')->middleware('permission:role-update');
+        Route::delete('/{id}', 'RoleController@destroy')->middleware('permission:role-delete');
         Route::post('/{id}/status', 'RoleController@updateStatus');
     });
 
     Route::prefix('province')->group(function () {
-        Route::get('/', 'ProvinceController@index');
-        Route::get('/create', 'ProvinceController@create');
-        Route::post('/store', 'ProvinceController@store');
-        Route::get('/{id}/edit', 'ProvinceController@edit');
-        Route::post('/update', 'ProvinceController@update');
-        Route::delete('/{id}', 'ProvinceController@destroy');
+        Route::get('/', 'ProvinceController@index')->middleware('permission:province-read');
+        Route::get('/create', 'ProvinceController@create')->middleware('permission:province-create');
+        Route::post('/store', 'ProvinceController@store')->middleware('permission:province-create');
+        Route::get('/{id}/edit', 'ProvinceController@edit')->middleware('permission:province-update');
+        Route::post('/update', 'ProvinceController@update')->middleware('permission:province-update');
+        Route::delete('/{id}', 'ProvinceController@destroy')->middleware('permission:province-delete');
     });
 
     Route::prefix('trip_issue')->group(function () {
-        Route::get('/', 'TripIssueController@index');
-        Route::get('/create', 'TripIssueController@create');
-        Route::post('/store', 'TripIssueController@store');
-        Route::get('/{id}/edit', 'TripIssueController@edit');
-        Route::post('/update', 'TripIssueController@update');
-        Route::delete('/{id}', 'TripIssueController@destroy');
+        Route::get('/', 'TripIssueController@index')->middleware('permission:trip-issue-read');
+        Route::get('/create', 'TripIssueController@create')->middleware('permission:trip-issue-create');
+        Route::post('/store', 'TripIssueController@store')->middleware('permission:trip-issue-create');
+        Route::get('/{id}/edit', 'TripIssueController@edit')->middleware('permission:trip-issue-update');
+        Route::post('/update', 'TripIssueController@update')->middleware('permission:trip-issue-update');;
+        Route::delete('/{id}', 'TripIssueController@destroy')->middleware('permission:trip-issue-delete');;
     });
 
     Route::prefix('station')->group(function () {
-        Route::get('/', 'StationController@index');
-        Route::get('/create', 'StationController@create');
-        Route::post('/store', 'StationController@store');
-        Route::get('/{id}/edit', 'StationController@edit');
-        Route::post('/update', 'StationController@update');
-        Route::delete('/{id}', 'StationController@destroy');
+        Route::get('/', 'StationController@index')->middleware('permission:station-read');
+        Route::get('/create', 'StationController@create')->middleware('permission:station-create');
+        Route::post('/store', 'StationController@store')->middleware('permission:station-create');
+        Route::get('/{id}/edit', 'StationController@edit')->middleware('permission:station-update');
+        Route::post('/update', 'StationController@update')->middleware('permission:station-update');
+        Route::delete('/{id}', 'StationController@destroy')->middleware('permission:station-delete');
     });
 
     Route::prefix('booking')->group(function () {
-        Route::get('/', 'BookingController@index');
-        Route::get('/{id}/edit', 'BookingController@edit');
-        Route::post('{id}/update', 'BookingController@update');
-        Route::get('/create', 'BookingController@create');
-        Route::post('/store', 'BookingController@store');
-        Route::delete('/{id}', 'BookingController@destroy');
+        Route::get('/', 'BookingController@index')->middleware('permission:booking-read');
+        Route::get('/{id}/edit', 'BookingController@edit')->middleware('permission:booking-update');
+        Route::post('{id}/update', 'BookingController@update')->middleware('permission:booking-update');
+        Route::get('/create', 'BookingController@create')->middleware('permission:booking-create');
+        Route::post('/store', 'BookingController@store')->middleware('permission:booking-create');
+        Route::delete('/{id}', 'BookingController@destroy')->middleware('permission:booking-delete');
         Route::post('/{id}/cancel', 'BookingController@cancelBooking');
-        Route::post('/{id}/confirm', 'BookingController@confirmBooking');
-        Route::get('/{id}/quickbooking', 'BookingController@quickBooking');
-        Route::get('/list_quick_booking_info', 'BookingController@listQuickBooking');
-        Route::get('/{id}/detail', 'BookingController@detail');
+        Route::post('/{id}/confirm', 'BookingController@confirmBooking')->middleware('permission:booking-confirm');
+        Route::get('/{id}/quickbooking', 'BookingController@quickBooking')->middleware('permission:booking-create');
+        Route::get('/list_quick_booking_info', 'BookingController@listQuickBooking')->middleware('permission:booking-read');
+        Route::get('/{id}/detail', 'BookingController@detail')->middleware('permission:booking-read');
         Route::get('/print_booking', 'BookingController@printBooking');
         Route::get('/print_booking/{id}','BookingController@print');
 
@@ -260,13 +270,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('bookings')->group(function () {
-        Route::get('/receipt/{id}', 'BookingsController@receipt')->middleware('userpermission:3');
-        Route::get('/payment/{id}', 'BookingsController@payment')->middleware('userpermission:3');
+        Route::get('/receipt/{id}', 'BookingsController@receipt');
+        Route::get('/payment/{id}', 'BookingsController@payment');
 
         Route::prefix('complete')->group(function () {
             Route::post('/', 'BookingsController@complete_post')->name("bookings.complete");
-            Route::get('/', 'BookingsController@complete_post')->name("bookings.complete")->middleware('userpermission:3');
-            Route::get('/{id}', 'BookingsController@complete')->middleware('userpermission:3');
+            Route::get('/', 'BookingsController@complete_post')->name("bookings.complete");
+            Route::get('/{id}', 'BookingsController@complete');
         });
     });
 
@@ -277,8 +287,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('api-settings')->group(function () {
-        Route::get('/', 'SettingsController@api_settings')->middleware('userpermission:S');
-        Route::post('/', 'SettingsController@store_settings')->middleware('userpermission:S');
+        Route::get('/', 'SettingsController@api_settings');
+        Route::post('/', 'SettingsController@store_settings');
     });
 
     Route::prefix('calendar')->group(function () {
@@ -292,68 +302,143 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('fare-settings')->group(function () {
-        Route::get('/', 'SettingsController@fare_settings')->middleware('userpermission:S');
-        Route::post('/', 'SettingsController@store_fareSettings')->middleware('userpermission:S');
+        Route::get('/', 'SettingsController@fare_settings');
+        Route::post('/', 'SettingsController@store_fareSettings');
     });
 
-    Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('userpermission:1');
-    Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('userpermission:1');
-    Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('userpermission:1');
-    Route::get('work_order/logs', 'WorkOrdersController@logs')->middleware('userpermission:7');
+    Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('permission:vehicle-inspection-read');
+    Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('permission:vehicle-inspection-update');
+    Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('permission:driver-log-read');
+    Route::get('work_order/logs', 'WorkOrdersController@logs');
     //maps
     Route::get('single-driver/{id}', 'DriversController@single_driver');
-    Route::get('driver-maps/', 'DriversController@driver_maps')->middleware('userpermission:12');
+    Route::get('driver-maps/', 'DriversController@driver_maps');
     Route::get('markers/', 'DriversController@markers');
     Route::get('track-driver/{id}', 'DriversController@track_driver');
     // Route::get('print-bookings', 'BookingsController@print_bookings');
-    Route::get('reviews', 'ReviewRatings@index')->middleware('userpermission:10');
-    Route::get('contact-us', 'ContactUs@index')->middleware('userpermission:11');
+    Route::get('reviews', 'ReviewRatings@index');
+    Route::get('contact-us', 'ContactUs@index');
     Route::get('fb', 'SettingsController@fb_create')->name('fb');
-    Route::post('firebase-settings', 'SettingsController@firebase')->middleware('userpermission:S');
-    Route::post('store-key', 'SettingsController@store_key')->middleware('userpermission:S');
-    Route::get('test-key', 'SettingsController@test_key')->middleware('userpermission:S');
-    Route::post('store-api', 'SettingsController@store_api')->middleware('userpermission:S');
-    Route::post('/income_records', 'Income@income_records')->middleware('userpermission:2');
-    Route::post('/expense_records', 'ExpenseController@expense_records')->middleware('userpermission:2');
+    Route::post('firebase-settings', 'SettingsController@firebase');
+    Route::post('store-key', 'SettingsController@store_key');
+    Route::get('test-key', 'SettingsController@test_key');
+    Route::post('store-api', 'SettingsController@store_api');
+    Route::post('/income_records', 'Income@income_records');
+    Route::post('/expense_records', 'ExpenseController@expense_records');
     Route::post('/store_insurance', 'VehiclesController@store_insurance');
-    Route::get('vehicle/event/{id}', 'VehiclesController@view_event')->middleware('userpermission:1');
+    Route::get('vehicle/event/{id}', 'VehiclesController@view_event');
     Route::post('assignDriver', 'VehiclesController@assign_driver');
     Route::post('/prev-address', 'BookingsController@prev_address');
-    Route::get('print/{id}', 'BookingsController@print')->middleware('userpermission:3');
+    Route::get('print/{id}', 'BookingsController@print');
     // Route::get('/stock/add/{id}', 'StockController@add');
     Route::post('/customer/ajax_save', 'CustomersController@ajax_store')->name('customers.ajax_store');
-    Route::get("/bookings_calendar", 'BookingsController@calendar_view')->name("bookings.calendar")->middleware('userpermission:3');
+    Route::get("/bookings_calendar", 'BookingsController@calendar_view')->name("bookings.calendar");
     Route::post('/searchvehicles/search', 'SearchvehiclesController@search');
     Route::post('/searchdrivers/search', 'SearchdriversController@search');
     Route::post('/get_driver', 'BookingsController@get_driver');
     Route::post('/get_vehicle', 'BookingsController@get_vehicle');
-    Route::get("/send-email", "SettingsController@send_email")->middleware('userpermission:S');
-    Route::post("/email-settings", "SettingsController@email_settings")->middleware('userpermission:S');
-    Route::get("/set-email", "SettingsController@set_email")->middleware('userpermission:S');
-    Route::post("/set-content/{type}", "SettingsController@set_content")->middleware('userpermission:S');
-    Route::post('enable-mail', 'SettingsController@enable_mail')->middleware('userpermission:S  ');
+    Route::get("/send-email", "SettingsController@send_email");
+    Route::post("/email-settings", "SettingsController@email_settings");
+    Route::get("/set-email", "SettingsController@set_email");
+    Route::post("/set-content/{type}", "SettingsController@set_content");
+    Route::post('enable-mail', 'SettingsController@enable_mail');
 
-    //resource route
-    Route::resource('service-reminder', 'ServiceReminderController')->middleware('userpermission:9');
-    Route::resource('service-item', 'ServiceItemsController')->middleware('userpermission:9');
-    Route::resource('/vehicle_group', 'VehicleGroupController')->middleware('userpermission:1');
+    Route::group(['prefix' => 'service-reminder'], function () {
+        Route::get('/', 'ServiceReminderController@index')->middleware('permission:service-read')->name('service-reminder.index');
+        Route::post('/', 'ServiceReminderController@store')->middleware('permission:service-create')->name('service-reminder.store');
+        Route::get('/create', 'ServiceReminderController@create')->middleware('permission:service-create')->name('service-reminder.create');
+        Route::patch('/{id}', 'ServiceReminderController@update')->middleware('permission:service-update')->name('service-reminder.update');
+        Route::delete('/{id}', 'ServiceReminderController@destroy')->middleware('permission:service-delete')->name('service-reminder.destroy');
+        Route::get('/{id}/edit', 'ServiceReminderController@edit')->middleware('permission:service-update')->name('service-reminder.edit');
+    });
+
+//    Route::resource('service-item', 'ServiceItemsController');
+    Route::group(['prefix' => 'service-item'], function () {
+        Route::get('/', 'ServiceItemsController@index')->middleware('permission:service-item-read')->name('service-item.index');
+        Route::post('/', 'ServiceItemsController@store')->middleware('permission:service-item-create')->name('service-item.store');
+        Route::get('/create', 'ServiceItemsController@create')->middleware('permission:service-item-create')->name('service-item.create');
+        Route::patch('/{id}', 'ServiceItemsController@update')->middleware('permission:service-item-update')->name('service-item.update');
+        Route::delete('/{id}', 'ServiceItemsController@destroy')->middleware('permission:service-item-delete')->name('service-item.destroy');
+        Route::get('/{id}/edit', 'ServiceItemsController@edit')->middleware('permission:service-item-update')->name('service-item.edit');
+    });
+
+//    Route::resource('/vehicle_group', 'VehicleGroupController');
+    Route::group(['prefix' => 'vehicle_group'], function () {
+        Route::get('/', 'ServiceItemsController@index')->middleware('permission:vehicle-group-read')->name('vehicle_group.index');
+        Route::post('/', 'ServiceItemsController@store')->middleware('permission:vehicle-group-create')->name('vehicle_group.store');
+        Route::get('/create', 'ServiceItemsController@create')->middleware('permission:vehicle-group-create')->name('vehicle_group.create');
+        Route::patch('/{id}', 'ServiceItemsController@update')->middleware('permission:vehicle-group-update')->name('vehicle_group.update');
+        Route::delete('/{id}', 'ServiceItemsController@destroy')->middleware('permission:vehicle-group-delete')->name('vehicle_group.destroy');
+        Route::get('/{id}/edit', 'ServiceItemsController@edit')->middleware('permission:vehicle-group-update')->name('vehicle_group.edit');
+    });
+
     Route::resource('/acquisition', 'AcquisitionController');
-    Route::resource('/income', 'Income')->middleware('userpermission:2');
-    Route::resource('/settings', 'SettingsController')->middleware('userpermission:S');
+    Route::resource('/income', 'Income');
+//    Route::resource('/settings', 'SettingsController');
+    Route::group(['prefix' => 'settings'], function () {
+        Route::get('/', 'SettingsController@index');
+        Route::post('/', 'SettingsController@store');
+        Route::get('/create', 'SettingsController@create');
+        Route::patch('/{id}', 'SettingsController@update')->middleware('permission:setting-update')->name('settings.update');
+        Route::delete('/{id}', 'SettingsController@destroy');
+        Route::get('/{id}/edit', 'SettingsController@edit')->middleware('permission:setting-update')->name('settings.edit');
+    });
+
     Route::resource('/truck', 'TruckController');
-    Route::resource('parts-category', 'PartsCategoryController')->middleware('userpermission:14');
-    Route::resource('/vehicles', 'VehiclesController')->middleware('userpermission:1');
-    Route::resource('/vehicle-types', 'VehicleTypeController')->middleware('userpermission:1');
-    Route::resource('/work_order', 'WorkOrdersController')->middleware('userpermission:7');
-    Route::resource('/vendors', 'VendorController')->middleware('userpermission:6');
-    Route::resource('/fuel', 'FuelController')->middleware('userpermission:5');
-    Route::resource('/drivers', 'DriversController')->middleware('userpermission:0');
-    Route::resource('/parts', 'PartsController')->middleware('userpermission:14');
-    Route::resource('/bookings', 'BookingsController')->middleware('userpermission:3');
-    Route::resource('/customers', 'CustomersController')->middleware('userpermission:0');
-    Route::resource('/expense', 'ExpenseController')->middleware('userpermission:2');
-    Route::resource('/expensecategories', 'ExpenseCategories')->middleware('userpermission:S');
-    Route::resource('/incomecategories', 'IncomeCategories')->middleware('userpermission:S');
+//    Route::resource('parts-category', 'PartsCategoryController');
+    Route::group(['prefix' => 'parts-category'], function () {
+        Route::get('/', 'PartsCategoryController@index')->middleware('permission:part-category-read')->name('parts-category.index');
+        Route::post('/', 'PartsCategoryController@store')->middleware('permission:part-category-create')->name('parts-category.store');
+        Route::get('/create', 'PartsCategoryController@create')->middleware('permission:part-category-create')->name('parts-category.create');
+        Route::patch('/{id}', 'PartsCategoryController@update')->middleware('permission:part-category-update')->name('parts-category.update');
+        Route::delete('/{id}', 'PartsCategoryController@destroy')->middleware('permission:part-category-delete')->name('parts-category.destroy');
+        Route::get('/{id}/edit', 'PartsCategoryController@edit')->middleware('permission:part-category-update')->name('parts-category.edit');
+    });
+
+//    Route::resource('/vehicle-types', 'VehicleTypeController');
+    Route::group(['prefix' => 'vehicle-types'], function () {
+        Route::get('/', 'VehicleTypeController@index')->middleware('permission:vehicle-type-read')->name('vehicle-types.index');
+        Route::post('/', 'VehicleTypeController@store')->middleware('permission:vehicle-type-create')->name('vehicle-types.store');
+        Route::get('/create', 'VehicleTypeController@create')->middleware('permission:vehicle-type-create')->name('vehicle-types.create');
+        Route::patch('/{id}', 'VehicleTypeController@update')->middleware('permission:vehicle-type-update')->name('vehicle-types.update');
+        Route::delete('/{id}', 'VehicleTypeController@destroy')->middleware('permission:vehicle-type-delete')->name('vehicle-types.destroy');
+        Route::get('/{id}/edit', 'VehicleTypeController@edit')->middleware('permission:vehicle-type-update')->name('vehicle-types.edit');
+    });
+//    Route::resource('/customers', 'CustomersController');
+    Route::group(['prefix' => 'customers'], function () {
+        Route::get('/', 'CustomersController@index')->middleware('permission:customer-read')->name('customers.index');
+        Route::post('/', 'CustomersController@store')->middleware('permission:customer-create')->name('customers.store');
+        Route::get('/create', 'CustomersController@create')->middleware('permission:customer-create')->name('customers.create');
+        Route::patch('/{id}', 'CustomersController@update')->middleware('permission:customer-update')->name('customers.update');
+        Route::delete('/{id}', 'CustomersController@destroy')->middleware('permission:customer-delete')->name('customers.destroy');
+        Route::get('/{id}/edit', 'CustomersController@edit')->middleware('permission:customer-update')->name('customers.edit');
+    });
+//    Route::resource('/drivers', 'DriversController');
+    Route::group(['prefix' => 'drivers'], function () {
+        Route::get('/', 'DriversController@index')->middleware('permission:driver-read')->name('drivers.index');
+        Route::post('/', 'DriversController@store')->middleware('permission:driver-create')->name('drivers.store');
+        Route::get('/create', 'DriversController@create')->middleware('permission:driver-create')->name('drivers.create');
+        Route::patch('/{id}', 'DriversController@update')->middleware('permission:driver-update')->name('drivers.update');
+        Route::delete('/{id}', 'DriversController@destroy')->middleware('permission:driver-delete')->name('drivers.destroy');
+        Route::get('/{id}/edit', 'DriversController@edit')->middleware('permission:driver-update')->name('drivers.edit');
+    });
+//    Route::resource('/parts', 'PartsController');
+    Route::group(['prefix' => 'parts'], function () {
+        Route::get('/', 'PartsController@index')->middleware('permission:part-read')->name('parts.index');
+        Route::post('/', 'PartsController@store')->middleware('permission:part-create')->name('parts.store');
+        Route::get('/create', 'PartsController@create')->middleware('permission:part-create')->name('parts.create');
+        Route::patch('/{id}', 'PartsController@update')->middleware('permission:part-update')->name('parts.update');
+        Route::delete('/{id}', 'PartsController@destroy')->middleware('permission:part-delete')->name('parts.destroy');
+        Route::get('/{id}/edit', 'PartsController@edit')->middleware('permission:part-update')->name('parts.edit');
+    });
+
+    Route::resource('/work_order', 'WorkOrdersController');
+    Route::resource('/vendors', 'VendorController');
+    Route::resource('/fuel', 'FuelController');
+    Route::resource('/bookings', 'BookingsController');
+    Route::resource('/expense', 'ExpenseController');
+    Route::resource('/expensecategories', 'ExpenseCategories');
+    Route::resource('/incomecategories', 'IncomeCategories');
     Route::resource('/searchdrivers', 'SearchdriversController');
     Route::resource('/searchvehicles', 'SearchvehiclesController');
     // Route::get('/parts-used', 'CompletedServiceController@parts_used');
@@ -363,17 +448,17 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     // Route::get('/completed-services', 'WorkOrdersController@completed_service');
 
     Route::prefix('prepare_delivery')->group(function () {
-        Route::get('/', 'PrepareDeliveryController@index');
-        Route::get('/create', 'PrepareDeliveryController@create');
-        Route::post('/store', 'PrepareDeliveryController@store');
-        Route::get('/detail','PrepareDeliveryController@detail');
-        Route::get('/{id}/edit', 'PrepareDeliveryController@edit');
-        Route::post('{id}/update', 'PrepareDeliveryController@update');
-        Route::post('/{id}/confirm', 'PrepareDeliveryController@confirmDelivery');
-        Route::post('/{id}/approve', 'PrepareDeliveryController@approveDelivery');
-        Route::post('/{id}/cancel', 'PrepareDeliveryController@cancelDelivery');
-        Route::delete('/{id}', 'PrepareDeliveryController@destroy');
-        Route::get('/list', 'PrepareDeliveryController@list');
+        Route::get('/', 'PrepareDeliveryController@index')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.index');
+        Route::get('/create', 'PrepareDeliveryController@create')->middleware('permission:prepare-delivery-create')->name('prepare_delivery.create');
+        Route::post('/store', 'PrepareDeliveryController@store')->middleware('permission:prepare-delivery-create')->name('prepare_delivery.store');
+        Route::get('/detail','PrepareDeliveryController@detail')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.detail');
+        Route::get('/{id}/edit', 'PrepareDeliveryController@edit')->middleware('permission:prepare-delivery-update')->name('prepare_delivery.edit');
+        Route::post('{id}/update', 'PrepareDeliveryController@update')->middleware('permission:prepare-delivery-update')->name('prepare_delivery.update');
+        Route::post('/{id}/confirm', 'PrepareDeliveryController@confirmDelivery')->middleware('permission:prepare-delivery-confirm')->name('prepare_delivery.confirm');
+        Route::post('/{id}/approve', 'PrepareDeliveryController@approveDelivery')->middleware('permission:prepare-delivery-approve')->name('prepare_delivery.approve');
+        Route::post('/{id}/cancel', 'PrepareDeliveryController@cancelDelivery')->middleware('permission:prepare-delivery-delete')->name('prepare_delivery.cancel');
+        Route::delete('/{id}', 'PrepareDeliveryController@destroy')->middleware('permission:prepare-delivery-delete')->name('prepare_delivery.delete');
+        Route::get('/list', 'PrepareDeliveryController@list')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.list');
 
         Route::prefix('issue')->group(function () {
             Route::get('/{delivery_id}', 'IssueController@create');
@@ -397,7 +482,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::post('/change_password', 'UtilityController@password_change');
-    Route::resource('/notes', 'NotesController')->middleware('userpermission:8');
+    Route::resource('/notes', 'NotesController');
     Route::get('/my_bookings', 'DriversController@my_bookings')->name('my_bookings');
 
     // driver reports
@@ -413,7 +498,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::get('/addresses', 'AddressController@index');
-    Route::resource('/cancel-reason', 'ReasonController')->middleware('userpermission:3');
+    Route::resource('/cancel-reason', 'ReasonController');
 
     Route::group(['prefix' => 'users'], function () {
         Route::get('/', 'UsersController@index')->middleware('permission:user-read')->name('users.index');
@@ -425,35 +510,44 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::group(['prefix' => 'maintenance'], function () {
-        Route::get('/', 'MaintenanceController@index');
-        Route::post('/', 'MaintenanceController@store');
-        Route::get('/create', 'MaintenanceController@create');
-        Route::patch('/{id}', 'MaintenanceController@update');
-        Route::delete('/{id}', 'MaintenanceController@destroy');
-        Route::get('/{user}/edit', 'MaintenanceController@edit');
+        Route::get('/', 'MaintenanceController@index')->middleware('permission:maintenance-read')->name('maintenance.index');
+        Route::post('/', 'MaintenanceController@store')->middleware('permission:maintenance-create')->name('maintenance.store');
+        Route::get('/create', 'MaintenanceController@create')->middleware('permission:maintenance-create')->name('maintenance.create');
+        Route::patch('/{id}', 'MaintenanceController@update')->middleware('permission:maintenance-update')->name('maintenance.update');
+        Route::delete('/{id}', 'MaintenanceController@destroy')->middleware('permission:maintenance-delete')->name('maintenance.destroy');
+        Route::get('/{user}/edit', 'MaintenanceController@edit')->middleware('permission:maintenance-update')->name('maintenance.edit');
     });
 
     Route::group(['prefix' => 'maintenance_type'], function () {
-        Route::get('/', 'MaintenanceTypeController@index');
-        Route::get('/create','MaintenanceTypeController@create');
-        Route::post('/', 'MaintenanceTypeController@store');
-        Route::post('/update', 'MaintenanceTypeController@update');
-        Route::delete('/{id}', 'MaintenanceTypeController@destroy');
-        Route::get('/{id}/edit', 'MaintenanceTypeController@edit');
+        Route::get('/', 'MaintenanceTypeController@index')->middleware('permission:maintenance-type-read')->name('maintenance_type.index');
+        Route::get('/create','MaintenanceTypeController@create')->middleware('permission:maintenance-type-create')->name('maintenance_type.create');
+        Route::post('/', 'MaintenanceTypeController@store')->middleware('permission:maintenance-type-create')->name('maintenance_type.store');
+        Route::post('/update', 'MaintenanceTypeController@update')->middleware('permission:maintenance-type-update')->name('maintenance_type.update');
+        Route::delete('/{id}', 'MaintenanceTypeController@destroy')->middleware('permission:maintenance-type-delete')->name('maintenance_type.destroy');
+        Route::get('/{id}/edit', 'MaintenanceTypeController@edit')->middleware('permission:maintenance-type-update')->name('maintenance_type.edit');
     });
 
+//    Route::group(['prefix' => 'station_type'], function () {
+//        Route::get('/', 'StationTypeController@index')->middleware('permission:station-type-read')->name('station_type.index');
+//        Route::get('/create','StationTypeController@create')->middleware('permission:station-type-read')->name('station_type.create');;
+//        Route::post('/', 'StationTypeController@store')->middleware('permission:station-type-create')->name('station_type.store');
+//        Route::post('/update', 'StationTypeController@update')->middleware('permission:station-type-update')->name('station_type.update');
+//        Route::delete('/{id}', 'StationTypeController@destroy')->middleware('permission:station-type-delete')->name('station_type.destroy');
+//        Route::get('/{id}/edit', 'StationTypeController@edit')->middleware('permission:station-type-update')->name('station_type.edit');
+//    });
+
     Route::group(['prefix' => 'station_type'], function () {
-        Route::get('/', 'StationTypeController@index');
-        Route::get('/create','StationTypeController@create');
-        Route::post('/', 'StationTypeController@store');
-        Route::post('/update', 'StationTypeController@update');
-        Route::delete('/{id}', 'StationTypeController@destroy');
-        Route::get('/{id}/edit', 'StationTypeController@edit');
+        Route::get('/', 'StationTypeController@index')->name('station_type.index');
+        Route::get('/create','StationTypeController@create')->name('station_type.create');;
+        Route::post('/', 'StationTypeController@store')->name('station_type.store');
+        Route::post('/update', 'StationTypeController@update')->name('station_type.update');
+        Route::delete('/{id}', 'StationTypeController@destroy')->name('station_type.destroy');
+        Route::get('/{id}/edit', 'StationTypeController@edit')->name('station_type.edit');
     });
 
     Route::group(['prefix' => 'maintenance_vendor'], function () {
-        Route::post('/', 'MaintenanceVendorController@store');
-        Route::patch('/{id}', 'MaintenanceVendorController@update');
-        Route::delete('/{id}', 'MaintenanceVendorController@destroy');
+        Route::post('/', 'MaintenanceVendorController@store')->middleware('permission:maintenance-vendor-create')->name('maintenance_vendor.store');
+        Route::patch('/{id}', 'MaintenanceVendorController@update')->middleware('permission:maintenance-vendor-update')->name('maintenance_vendor.update');;
+        Route::delete('/{id}', 'MaintenanceVendorController@destroy')->middleware('permission:station-vendor-delete')->name('maintenance_vendor.destroy');
     });
 });
