@@ -25,8 +25,10 @@
     'csrfToken' => csrf_token(),
     ]) !!};
   </script>
+
 </head>
-<body class="hold-transition login-page">
+<body class="hold-transition login-page"  style="background-image: url('{{asset('files/background_img.jpg')}}'); background-repeat: no-repeat;
+        background-size: 100%;">
 <div class="login-box">
   <div class="login-logo">
     <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}" style="height: 75px;"/> </center>
