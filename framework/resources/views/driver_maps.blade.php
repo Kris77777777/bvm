@@ -30,21 +30,24 @@
                     </tr>
                   </thead>
                   <tbody id="details">
-                    @foreach($details as $d)
-                    <tr>
-                      <td>{{$d["user_name"]}}</td>
-                      <td>
-                        @if($d['availability'] == "1")
-                          <span class="text-success">@lang('fleet.online')</span>
-                        @else
-                          <span class="text-danger">@lang('fleet.offline')</span>
-                        @endif
-                      </td>
-                      <td>
-                        <a class="btn btn-info" href="{{url('track-driver/'.$d['user_id'])}}">@lang('fleet.track')</a>
-                      </td>
-                    </tr>
-                    @endforeach
+{{--                    @foreach($details as $d)--}}
+{{--                    <tr>--}}
+{{--                      <td>{{$d["user_name"]}}</td>--}}
+{{--                      <td>--}}
+{{--                        @if($d['availability'] == "1")--}}
+{{--                          <span class="text-success">@lang('fleet.online')</span>--}}
+{{--                        @else--}}
+{{--                          <span class="text-danger">@lang('fleet.offline')</span>--}}
+{{--                        @endif--}}
+{{--                      </td>--}}
+{{--                      <td>--}}
+{{--                          <a class="btn btn-info" href="{{url('track-driver/'.$d['user_id'])}}">@lang('fleet.track')</a>--}}
+{{--                          @if(isset($d['current_delivery_id']))--}}
+{{--                              <a class="btn btn-info" href="{{ url('prepare_delivery/'. $d['current_delivery_id'] .'/edit') }}">Current Delivery</a>--}}
+{{--                          @endif--}}
+{{--                      </td>--}}
+{{--                    </tr>--}}
+{{--                    @endforeach--}}
                   </tbody>
                 </table>
               </div>
@@ -127,7 +130,13 @@
               }
               var d_id = res[i].id;
               // alert(d_id);
-              $('#details').append("<tr><td>"+res[i].name+"</td><td><span class='"+color+"'>"+active_status+"</span></td><td><a class='btn btn-info' href={{url('track-driver/')}}/"+d_id+">@lang('fleet.track')</a></td></tr>");
+                let html = "<tr><td>"+res[i].name+"</td><td><span class='"+color+"'>"+active_status+"</span></td><td><a class='btn btn-info' href={{url('track-driver/')}}/"+d_id+">@lang('fleet.track')</a>"
+
+                if(res[i].current_delivery_id) {
+                    html += "<a style='margin-left: 5px' class='btn btn-info' href='{{ url('prepare_delivery') }}/"+res[i].current_delivery_id+"/edit'>Current Delivery</a>"
+                }
+
+              $('#details').append(html + "</td></tr>");
             }
             var bounds = new google.maps.LatLngBounds();
             var infowindow = new google.maps.InfoWindow();

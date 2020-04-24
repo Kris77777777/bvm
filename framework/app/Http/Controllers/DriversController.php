@@ -926,13 +926,14 @@ class DriversController extends Controller {
 
 	public function driver_maps()
     {
-		$drivers = Driver::all()->map(function ($driver) {
+		$drivers = Driver::with('driver_vehicle.vehicle.current_delivery')->get()->map(function ($driver) {
 		    return [
                 'latitude' => $driver->getMeta('latitude') ?? 11.5770115,
                 'longitude' => $driver->getMeta('longitude') ?? 104.9044791,
                 'user_name' => $driver->name,
                 'user_id' => $driver->id,
-                'availability' => random_int(0, 1)
+                'availability' => random_int(0, 1),
+                'current_delivery_id' => $driver->driver_vehicle->vehicle->current_delivery->id ?? null
             ];
         });
 
@@ -945,13 +946,14 @@ class DriversController extends Controller {
     {
 		$markers = array();
 
-        $details = Driver::all()->map(function ($driver) {
+        $details = Driver::with('driver_vehicle.vehicle.current_delivery')->get()->map(function ($driver) {
             return [
                 'latitude' => $driver->getMeta('latitude') ?? 11.5770115,
                 'longitude' => $driver->getMeta('longitude') ?? 104.9044791,
                 'user_name' => $driver->name,
                 'user_id' => $driver->id,
-                'availability' => random_int(0, 1)
+                'availability' => random_int(0, 1),
+                'current_delivery_id' => $driver->driver_vehicle->vehicle->current_delivery->id ?? null
             ];
         });
 
@@ -965,7 +967,7 @@ class DriversController extends Controller {
 						$icon = "offline.png";
 						$status = "Offline";
 					}
-					$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status);
+					$markers[] = array("id" => $d["user_id"], "name" => $d["user_name"], "position" => ["lat" => $d['latitude'], "long" => $d['longitude']], "icon" => $icon, 'status' => $status, 'current_delivery_id' => $d['current_delivery_id']);
 				}
 			}
 		}

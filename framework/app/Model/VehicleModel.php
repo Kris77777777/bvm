@@ -57,4 +57,8 @@ class VehicleModel extends Model
         return $this->hasMany(Compartment::class, 'vehicle_id');
     }
 
+    public function current_delivery()
+    {
+        return $this->hasOne(PrepareDelivery::class, 'vehicle_id')->whereIn('status', ['start_delivery'])->orderBy('delivery_date', 'desc');
+    }
 }
