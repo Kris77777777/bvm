@@ -17,7 +17,7 @@ class Compartment extends Model
 
     public function pending_bookings()
     {
-        return $this->belongsToMany(Booking::class, 'booking_compartments')->whereIn('status', ['pending'])->withPivot(['customer_location_id', 'product_id']);
+        return $this->belongsToMany(Booking::class, 'booking_compartments')->whereIn('bookings.status', ['pending'])->withPivot(['customer_location_id', 'product_id']);
     }
 
     public function vehicle()
@@ -27,7 +27,7 @@ class Compartment extends Model
 
     public function prepare_deliveries()
     {
-        return $this->belongsToMany(PrepareDelivery::class, 'booking_compartments', 'prepare_delivery_compartment_id', 'prepare_delivery_id')->where('status', '<>', 'completed');
+        return $this->belongsToMany(PrepareDelivery::class, 'booking_compartments', 'prepare_delivery_compartment_id', 'prepare_delivery_id')->where('prepare_deliveries.status', '<>', 'completed');
     }
 
     public static function getDirectionOfVehicle($compartment)

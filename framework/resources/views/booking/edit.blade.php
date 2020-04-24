@@ -140,6 +140,7 @@
                                                     <th>Direction - Customer Location<span style="color: red">*</span></th>
                                                     <th>Product<span style="color: red">*</span></th>
                                                     <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
+                                                    <th>Status</th>
                                                     @if($booking->status == 'pending')
                                                         <th width="125px">Action</th>
                                                     @endif
@@ -152,8 +153,8 @@
                                                     <th>@{{ products.find(product => product.id ==
                                                         product_compartment.product_id).name }}
                                                     </th>
-                                                    <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}
-                                                    </th>
+                                                    <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
+                                                    <th style="text-transform: capitalize;">@{{ product_compartment.status || 'Pending' }}</th>
                                                     @if($booking->status == 'pending')
                                                         <th><input type="button" class="btn btn-danger" value="Remove"
                                                                    style="width: 85px"
@@ -210,6 +211,7 @@
                                                                 </div>
                                                             </div>
                                                         </td>
+                                                        <td>Pending</td>
                                                         <td>
                                                             <input type="button" @click="addProductCompartment"
                                                                    form="add-product-compartment" style="width: 85px"

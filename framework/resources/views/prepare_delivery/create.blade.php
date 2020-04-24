@@ -91,6 +91,7 @@
                                         <th>Customer</th>
                                         <th>Booking Date</th>
                                         <th>Expected Delivery Date</th>
+                                        <th>Status</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -106,6 +107,7 @@
                                         <td>@{{ booking_compartment.customer_name }}</td>
                                         <td>@{{ booking_compartment.booking_date }}</td>
                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                        <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
                                         <td>
                                             <button class="btn btn-success" type="button" @click="selectCompartment(index)"
                                                     v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">
@@ -122,7 +124,7 @@
                             </div>
                         </div>
                         <div class="row" v-if="data.vehicle_id">
-                            <h3>- Selected Truck - @{{ selected_track_info.license_plate }}</h3>
+                            <h3>- Compartments - @{{ selected_track_info.license_plate }}</h3>
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">
                                     <thead class="table-success">
@@ -134,8 +136,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <tr v-for="(compartment, index) in selected_track_info.compartments"
-                                        :class="{'table-secondary': compartment.is_selected}">
+                                    <tr v-for="(compartment, index) in selected_track_info.compartments">
                                         <td>@{{ index + 1 }}</td>
                                         <td>@{{ compartment.name }}</td>
                                         <td>@{{ compartment.amount }}</td>
@@ -159,6 +160,7 @@
                                         <th>Customer</th>
                                         <th>Booking Date</th>
                                         <th>Expected Delivery Date</th>
+                                        <th>Status</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -174,6 +176,7 @@
                                         <td>@{{ booking_compartment.customer_name }}</td>
                                         <td>@{{ booking_compartment.booking_date }}</td>
                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                        <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
                                         <td>
                                             <button class="btn btn-danger" @click="removeSelectCompartment(index)">
                                                 Remove

@@ -126,6 +126,7 @@
                                             <th>Customer</th>
                                             <th>Booking</th>
                                             <th>Expected Delivery Date</th>
+                                            <th>Status</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -163,6 +164,11 @@
                                                 <td>
                                                     {{ $booking->expected_at }}
                                                 </td>
+                                                @if($list->status == 'canceled')
+                                                    <td style="color: #FA8072">Canceled</td>
+                                                @else
+                                                    <td style="text-transform: capitalize">{{ str_replace('_', ' ', $booking->pivot->status) }}</td>
+                                                @endif
                                             </tr>
                                         @endforeach
                                         </tbody>

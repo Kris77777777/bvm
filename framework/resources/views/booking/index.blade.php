@@ -164,7 +164,7 @@
                                                 <td>{{ $customer_location->location_code ?? null }}</td>
                                                 <td>{{ $product->name ?? null }}</td>
                                                 <td>{{ $compartment->name . ' - ' . $compartment->amount }}</td>
-                                                <td></td>
+                                                <td style="text-transform: capitalize">{{ str_replace('_', ' ', $compartment->pivot->status) }}</td>
                                             </tr>
                                         @endforeach
                                         </tbody>
