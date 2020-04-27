@@ -65,7 +65,7 @@
                                     <th>Vehicle</th>
                                     <th>Driver</th>
                                     <th>capacity</th>
-                                    @foreach($vehicles->first()->compartments as $compartment)
+                                    @foreach($vehicles->first()->compartments ?? [] as $compartment)
                                         <th>Compartment {{ $loop->iteration }}</th>
                                     @endforeach
                                     <th>Availability</th>

@@ -34,20 +34,20 @@
                                     <th>Vehicle</th>
                                     <th>Driver</th>
                                     <th>capacity</th>
-                                    @foreach($vehicles->first()->compartments as $compartment)
+                                    @foreach($vehicles_availability->first()->compartments ?? [] as $compartment)
                                         <th>Compartment {{ $loop->iteration }}</th>
                                     @endforeach
                                     <th>Availability</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($vehicles as $vehicle)
+                                @foreach($vehicles_availability as $vehicle)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $vehicle->license_plate }}</td>
                                         <td>{{ $vehicle->driver->driver->name ?? null }}</td>
                                         <td>{{ $vehicle->compartments->sum('amount') }}</td>
-                                        @foreach($vehicles->first()->compartments as $index => $compartment)
+                                        @foreach($vehicles_availability->first()->compartments as $index => $compartment)
                                             <th>
                                                 @if(isset($vehicle->compartments[$index]))
                                                     @if($vehicle->compartments[$index]->is_booked)

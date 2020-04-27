@@ -32,7 +32,7 @@
                                     <th>Vehicle</th>
                                     <th>Driver</th>
                                     <th>capacity</th>
-                                    @foreach($vehicles->first()->compartments as $compartment)
+                                    @foreach($vehicles->first()->compartments ?? [] as $compartment)
                                         <th>Compartment {{ $loop->iteration }}</th>
                                     @endforeach
                                     <th>Availability</th>
@@ -107,8 +107,8 @@
                                 </td>
                                 <td>{{ $data->firstItem() + $key }}</td>
                                 <td>{{ $list->id }}</td>
-                                <td>{{ $list->vehicle->license_plate }}</td>
-                                <td>{{ $list->direction->name }}</td>
+                                <td>{{ $list->vehicle->license_plate ?? null }}</td>
+                                <td>{{ $list->direction->name ?? null }}</td>
                                 <td>{{ formatDateTime($list->delivery_date) }}</td>
                                 <td>{{ formatDateTime($list->expected_date) }}</td>
                                 <td>{{ $list->status == 'canceled' ? $list->canceled_bookings->count() : $list->bookings->count() }}</td>
