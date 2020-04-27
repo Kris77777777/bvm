@@ -494,7 +494,7 @@ class VehiclesController extends Controller {
 	    try{
             Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->amount]);
 
-            return redirect('vehicles/'.$request->vehicleId.'/edit');
+            return redirect('vehicles/'.$request->vehicleId.'/edit#compartment');
 	    }catch (Exception $e){
 	        report($e);
         }
@@ -519,7 +519,7 @@ class VehiclesController extends Controller {
             }
             $vehicle_compartment->update($request->only('name', 'vehicle_id', 'amount'));
             DB::commit();
-            return redirect('vehicles/'.$request->vehicle_id.'/edit');
+            return redirect('vehicles/'.$request->vehicle_id.'/edit#compartment');
         } catch (Exception $e) {
             DB::rollback();
 

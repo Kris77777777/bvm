@@ -98,7 +98,7 @@ new Vue({
                 'direction_id':this.data.direction_id
             }).then(res => {
                 if(res.data.success) {
-                    window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit');
+                    window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {
                     alert('Can not create customer');
                 }
