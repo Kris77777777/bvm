@@ -21,7 +21,8 @@ class CustomerLocationController extends Controller
         $customer =Customer::find($id);
         $provinces=Province::all();
         $stations=Station::all();
-          return view('customerLocation.create',compact('customer','provinces','stations'));
+        $directions=Direction::all();
+          return view('customerLocation.create',compact('customer','provinces','stations','directions'));
     }
 
     public function store()
@@ -35,6 +36,7 @@ class CustomerLocationController extends Controller
                 'client_no_shortcut'=>Request()->client_no_shortcut,
                 'station_id'=>Request()->station_id,
                 'province_id'=>Request()->province_id,
+                'direction_id'=>Request()->direction_id,
                 'delivery_location_no'=>Request()->delivery_location_no,
                 'sub_client'=>Request()->sub_client,
                 'street_no'=>Request()->street_no,
@@ -75,8 +77,9 @@ class CustomerLocationController extends Controller
     {
         $provinces=Province::all();
         $stations=Station::all();
+        $directions=Direction::all();
         $customer_location = CustomerLocation::with('customer')->find($id);
-        return view('customerLocation/edit',compact('customer_location','stations','provinces'));
+        return view('customerLocation/edit',compact('customer_location','stations','provinces','directions'));
     }
 
     public function update($id)
@@ -101,6 +104,7 @@ class CustomerLocationController extends Controller
                         'client_no_shortcut'=>Request()->client_no_shortcut,
                         'station_id'=>Request()->station_id,
                         'province_id'=>Request()->province_id,
+                        'direction_id'=>Request()->direction_id,
                         'delivery_location_no'=>Request()->delivery_location_no,
                         'sub_client'=>Request()->sub_client,
                         'street_no'=>Request()->street_no,

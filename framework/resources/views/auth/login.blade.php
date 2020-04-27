@@ -27,7 +27,7 @@
   </script>
 
 </head>
-<body class="hold-transition login-page"  style="background-image: url('{{asset('files/background_img.jpg')}}'); background-repeat: no-repeat;
+<body class="hold-transition login-page"  style="background-image: url('{{asset('filegs/background_img.jpg')}}'); background-repeat: no-repeat;
         background-size: 100%;">
 <div class="login-box">
   <div class="login-logo">

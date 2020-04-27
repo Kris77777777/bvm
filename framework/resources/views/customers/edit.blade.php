@@ -45,6 +45,7 @@
                     </div>
 
                     <div class="tab-content">
+                        <br>
                         <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="info-tab">
                             {!! Form::open(['route' => ['customers.update',$data->id],'method'=>'PATCH'])  !!}
@@ -210,7 +211,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <br>
                                     @endforeach
                                 </tbody>
                             </table>

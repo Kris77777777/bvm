@@ -116,8 +116,9 @@
                     </div>
 
                     <div class="tab-content">
+                        <br>
+                        <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="info-tab">
-                            <p>The<b style="color:red;">*</b> field are required</p>
                             {!! Form::open(['route' =>['vehicles.update',$vehicle->id],'files'=>true, 'method'=>'PATCH','class'=>'form-horizontal','id'=>'accountForm1']) !!}
                             {!! Form::hidden('user_id',Auth::user()->id) !!}
                             {!! Form::hidden('id',$vehicle->id) !!}
@@ -312,7 +313,6 @@
                         </div>
 
                         <div class="tab-pane " id="insurance">
-                            <p>The<b style="color:red;">*</b> field are required</p>
                             {!! Form::open(['url' => 'store_insurance','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
                             {!! Form::hidden('user_id',Auth::user()->id) !!}
                             {!! Form::hidden('vehicle_id',$vehicle->id) !!}
@@ -471,7 +471,6 @@
 {{--                        </div>--}}
 
                         <div class="tab-pane " id="driver">
-                            <p>The<b style="color:red;">*</b> field are required</p>
                             <div class="card-body">
                                 {!! Form::open(['url' => 'assignDriver', 'method'=>'post','class'=>'form-horizontal','id'=>'driverForm']) !!}
 
@@ -521,7 +520,8 @@
                                             <thead>
                                             <tr>
                                                 <th>No</th>
-                                                <th>Amount</th>
+                                                <th>Compartment Name</th>
+                                                <th>Capacity</th>
                                                 <th>Booking Status</th>
                                                 <th>Action</th>
                                             </tr>
@@ -530,6 +530,7 @@
                                                 @foreach($compartments->compartments as $index => $compartment)
                                                     <tr>
                                                         <td>{{$index+1}}</td>
+                                                        <td>{{$compartment->name}}</td>
                                                         <td>{{$compartment->amount}} Lite &nbsp</td>
                                                         <td>{{$compartment->is_booked ? 'Booked' : 'Free'}}</td>
                                                         <td>
