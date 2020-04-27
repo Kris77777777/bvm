@@ -60,11 +60,12 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Vehicle</th>
+                                        <th>Driver</th>
                                         <th>Amount</th>
                                         @foreach($vehicles->first()->compartments as $compartment)
                                             <th>Compartment {{ $loop->iteration }}</th>
                                         @endforeach
-                                        <th>Is booked?</th>
+                                        <th>Avalialbe</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -72,12 +73,13 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $vehicle->license_plate }}</td>
+                                            <td>{{ $vehicle->driver->driver->name ?? null }}</td>
                                             <td>{{ $vehicle->compartments->sum('amount') }}</td>
                                             @foreach($vehicles->first()->compartments as $index => $compartment)
                                                 <th>
                                                     @if(isset($vehicle->compartments[$index]))
                                                         @if($vehicle->compartments[$index]->is_booked)
-                                                            <i class="fa fa-check" style="color: green"></i>
+                                                            <i class="fa fa-times" style="color: red"></i>
                                                         @endif
                                                         {{$vehicle->compartments[$index]->amount}}
                                                     @endif
@@ -85,9 +87,9 @@
                                             @endforeach
                                             <th>
                                                 @if($vehicle->compartments->where('is_booked', 1)->count() && $vehicle->compartments->count() === $vehicle->compartments->where('is_booked', 1)->count())
-                                                    <i class="fa fa-lg fa-check" style="color: green"></i>
-                                                @else
                                                     <i class="fa fa-lg fa-times" style="color: red"></i>
+                                                @else
+                                                    <i class="fa fa-lg fa-check" style="color: green"></i>
                                                 @endif
                                             </th>
                                         </tr>
