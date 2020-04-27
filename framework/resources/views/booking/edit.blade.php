@@ -140,7 +140,7 @@
                                                     <th>Direction - Customer Location<span style="color: red">*</span></th>
                                                     <th>Product<span style="color: red">*</span></th>
                                                     <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
-                                                    <th>Status</th>
+                                                    <th>Delivery Status</th>
                                                     @if($booking->status == 'pending')
                                                         <th width="125px">Action</th>
                                                     @endif
