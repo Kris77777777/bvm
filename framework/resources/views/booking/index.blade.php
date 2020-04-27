@@ -163,7 +163,7 @@
                                                 <td>{{ $customer_location->direction->name ?? null }}</td>
                                                 <td>
                                                     @if(isset($customer_location))
-                                                        <a href="{{url('customers/location/' . $customer_location->id . '/edit')}}">
+                                                        <a target="_blank" href="{{url('customers/location/' . $customer_location->id . '/edit')}}">
                                                             {{ $customer_location->location_code }}
                                                         </a>
                                                     @endif
