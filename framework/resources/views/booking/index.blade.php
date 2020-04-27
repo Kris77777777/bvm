@@ -10,7 +10,7 @@
             <div class="card card-success collapsed-card">
                 <div class="card-header">
                     <h3 class="card-title">
-                        Products Stock Qty
+                        Products Stock Qty Status
                         <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
                             <i class="fa fa-chevron-down"></i></span>
                     </h3>
@@ -40,7 +40,7 @@
             <div class="card card-success collapsed-card">
                 <div class="card-header">
                     <h3 class="card-title">
-                        Vehicles & Compartments
+                        Vehicles & Compartments Availability Status
 
                         @if(!request('show_all_vehicles'))
                             <a href="{{url()->current() . '?show_all_vehicles=true'}}" class="mr-5 btn btn-info">Show Free</a>
@@ -61,11 +61,11 @@
                                         <th>No</th>
                                         <th>Vehicle</th>
                                         <th>Driver</th>
-                                        <th>Amount</th>
+                                        <th>capacity</th>
                                         @foreach($vehicles->first()->compartments as $compartment)
                                             <th>Compartment {{ $loop->iteration }}</th>
                                         @endforeach
-                                        <th>Avalialbe</th>
+                                        <th>Availability</th>
                                     </tr>
                                 </thead>
                                 <tbody>
