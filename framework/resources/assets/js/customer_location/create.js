@@ -26,7 +26,9 @@ new Vue({
             customer_id:'',
             provinces:'',
             stations:'',
-            station_no:''
+            station_no:'',
+            direction_id:'',
+            directions:directions,
         },
     },
     mounted() {
@@ -92,10 +94,11 @@ new Vue({
                 'address':this.data.address,
                 'logo':this.data.logo,
                 'longitude':this.data.longitude,
-                'latitude':this.data.latitude
+                'latitude':this.data.latitude,
+                'direction_id':this.data.direction_id
             }).then(res => {
                 if(res.data.success) {
-                    window.location.replace(url + '/customers');
+                    window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit');
                 } else {
                     alert('Can not create customer');
                 }

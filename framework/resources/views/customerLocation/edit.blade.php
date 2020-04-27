@@ -156,7 +156,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Logo</label>
                                     <div class="custom-file">
@@ -171,6 +171,17 @@
                                     @endif
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Direction</label><br>
+                                    <select style="color:black;" class="form-control direction-select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
+                                        <option value="">Select Direction</option>
+                                        @foreach($directions as $direction)
+                                            <option value="{{$direction->id}}"  @if(in_array($customer_location->direction_id,$directions->pluck('id')->toArray())) selected @endif>{{$direction->name}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                         </div>
 
                         {{--                        <div class="row">--}}
@@ -179,17 +190,6 @@
                         {{--                                    {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}--}}
                         {{--                                    <input type="text" value="{{$customers->name}}" class="form-control" disabled>--}}
                         {{--                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">--}}
-                        {{--                                </div>--}}
-                        {{--                            </div>--}}
-                        {{--                            <div class="col-md-6">--}}
-                        {{--                                <div class="form-group">--}}
-                        {{--                                    <label>Direction</label><br>--}}
-                        {{--                                    <select style="color:black;" class="form-control" name="direction_id" id="direction_id" required>--}}
-                        {{--                                        <option value="">Select Direction</option>--}}
-                        {{--                                        @foreach($directions as $direction)--}}
-                        {{--                                            <option value="{{$direction->id}}">{{$direction->name}}</option>--}}
-                        {{--                                        @endforeach--}}
-                        {{--                                    </select>--}}
                         {{--                                </div>--}}
                         {{--                            </div>--}}
                         {{--                        </div>--}}
@@ -287,6 +287,7 @@
         const customer_location = <?php echo json_encode($customer_location) ?>;
         const stations = <?php echo json_encode($stations) ?>;
         const provinces = <?php echo json_encode($provinces) ?>;
+        const directions=<?php echo json_encode($directions) ?>;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer_location/edit.js')) }}"></script>
@@ -309,5 +310,6 @@
         });
         $(".station_select2").select2();
         $(".province_select2").select2();
+        $(".direction-select2").select2();
     </script>
 @endsection

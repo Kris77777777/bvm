@@ -151,12 +151,21 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-12">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Logo <span style="color: red">*</span></label>
                                         <div class="custom-file">
                                             <input type="file" @change="uploadImageLogo" id="logo" name="logo" class="form-control" required>
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Direction</label><br>
+                                        <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" @change="getDirection" name="direction_id" id="direction_id" required>
+                                            <option value="">Select Direction</option>
+                                            <option  v-for="(direction, index) in data.directions" :value="direction.id">@{{direction.code}}-@{{direction.name}}</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -168,18 +177,7 @@
 {{--                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
-{{--                            <div class="col-md-6">--}}
-{{--                                <div class="form-group">--}}
-{{--                                    <label>Direction</label><br>--}}
-{{--                                    <select style="color:black;" class="form-control" name="direction_id" id="direction_id" required>--}}
-{{--                                        <option value="">Select Direction</option>--}}
-{{--                                        @foreach($directions as $direction)--}}
-{{--                                            <option value="{{$direction->id}}">{{$direction->name}}</option>--}}
-{{--                                        @endforeach--}}
-{{--                                    </select>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
+
 {{--                            <div class="row">--}}
 {{--                                <div class="col-md-6">--}}
 {{--                                    <div class="form-group">--}}
@@ -259,6 +257,7 @@
 @section('script')
 <script>
     const url = '{{url('')}}';
+    const directions = <?php echo json_encode($directions) ?>;
 </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer_location/create.js')) }}"></script>
@@ -285,6 +284,9 @@
         });
         $(".province_select2").select2({
             placeholder: " Select Province",
+        });
+        $(".direction_select2").select2({
+            placeholder: " Select Direction",
         });
     </script>
 @endsection

@@ -213,7 +213,7 @@
                     </div>
                     <div class="col-md-12">
                         {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
-                        <a href="{{route("drivers.index")}}" class="btn btn-secondary" style="color:black">@lang('fleet.back')</a>
+                        <a href="{{route("drivers.index")}}" class="btn btn-secondary">@lang('fleet.back')</a>
                     </div>
                     {!! Form::close() !!}
                 </div>
