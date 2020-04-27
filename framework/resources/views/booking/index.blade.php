@@ -161,7 +161,13 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $customer_location->direction->name ?? null }}</td>
-                                                <td>{{ $customer_location->location_code ?? null }}</td>
+                                                <td>
+                                                    @if(isset($customer_location))
+                                                        <a href="{{url('customers/location/' . $customer_location->id . '/edit')}}">
+                                                            {{ $customer_location->location_code }}
+                                                        </a>
+                                                    @endif
+                                                </td>
                                                 <td>{{ $product->name ?? null }}</td>
                                                 <td>{{ $compartment->name . ' - ' . $compartment->amount }}</td>
                                                 <td style="text-transform: capitalize">{{ str_replace('_', ' ', $compartment->pivot->status) }}</td>
