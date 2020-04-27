@@ -21,10 +21,10 @@
                             <div class="col-lg-4 col-xs-6">
                                 <a href="{{ url('product/'. $product->id . '/edit') }}" style="color:black">
                                     <div class="info-box" style="background: #ebecec">
-                                        <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 86px; height: 82px">
+                                        <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 110px; height: 106px">
                                         <div class="info-box-content">
                                             <span class="info-box-text">{{ $product->name }}</span>
-                                            <span class="info-box-text">Qty: <b>{{ $product->qty }}</b><br>Unconfirmed Qty: <b>{{$product->inventory_trackings->sum('qty')}}</b></span>
+                                            <span class="info-box-text">Physical stock: <b>{{ $product->qty }}</b><br>Actual stock: <b>{{ $product->qty + $product->inventory_trackings->sum('qty') }}</b><br>Unconfirmed stock: <b>{{$product->inventory_trackings->sum('qty')}}</b></span>
                                         </div>
                                     </div>
                                 </a>
