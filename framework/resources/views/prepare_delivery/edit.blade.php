@@ -13,6 +13,74 @@
     <li class="breadcrumb-item active">Edit</li>
 @endsection
 @section('content')
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success collapsed-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        Vehicles & Compartments Availability Status
+
+                        @if(!request('show_all_vehicles'))
+                            <a href="{{url()->current() . '?show_all_vehicles=true'}}" class="mr-5 btn btn-info">Show Free</a>
+                        @else
+                            <a href="{{url()->current()}}" class="mr-5 btn btn-info">Show All</a>
+                        @endif
+
+                        <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
+                            <i class="fa fa-chevron-down"></i></span>
+                    </h3>
+                </div>
+                <div class="card-body table-responsive" style="display: none;">
+                    <div class="row">
+                        <div class="card-body table-responsive">
+                            <table class="table" style="padding-bottom: 25px">
+                                <thead class="thead-inverse">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Vehicle</th>
+                                    <th>Driver</th>
+                                    <th>capacity</th>
+                                    @foreach($vehicles_availability->first()->compartments as $compartment)
+                                        <th>Compartment {{ $loop->iteration }}</th>
+                                    @endforeach
+                                    <th>Availability</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($vehicles_availability as $vehicle)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $vehicle->license_plate }}</td>
+                                        <td>{{ $vehicle->driver->driver->name ?? null }}</td>
+                                        <td>{{ $vehicle->compartments->sum('amount') }}</td>
+                                        @foreach($vehicles_availability->first()->compartments as $index => $compartment)
+                                            <th>
+                                                @if(isset($vehicle->compartments[$index]))
+                                                    @if($vehicle->compartments[$index]->is_booked)
+                                                        <i class="fa fa-times" style="color: red"></i>
+                                                    @endif
+                                                    {{$vehicle->compartments[$index]->amount}}
+                                                @endif
+                                            </th>
+                                        @endforeach
+                                        <th>
+                                            @if($vehicle->compartments->where('is_booked', 1)->count() && $vehicle->compartments->count() === $vehicle->compartments->where('is_booked', 1)->count())
+                                                <i class="fa fa-lg fa-times" style="color: red"></i>
+                                            @else
+                                                <i class="fa fa-lg fa-check" style="color: green"></i>
+                                            @endif
+                                        </th>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="EditPrepareDelivery" v-cloak>
         <div class="row">
             <div class="col-md-12">
@@ -125,6 +193,7 @@
                                                 <th>Customer</th>
                                                 <th>Booking Date</th>
                                                 <th>Expected Delivery Date</th>
+                                                <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
                                             </thead>
@@ -140,6 +209,7 @@
                                                 <td>@{{ booking_compartment.customer_name }}</td>
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                                <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
                                                 <td>
                                                     <button class="btn btn-success" type="button"
                                                             @click="selectCompartment(index)"
@@ -159,7 +229,7 @@
                                 @endif
 
                                 <div class="row" v-if="data.vehicle_id">
-                                    <h3>- Compartments Availability - @{{ selected_track_info.license_plate }}</h3>
+                                    <h3>- Compartments - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -171,8 +241,7 @@
                                             </tr>
                                             </thead>
                                             <tbody>
-                                            <tr v-for="(compartment, index) in selected_track_info.compartments"
-                                                :class="{'table-secondary': compartment.is_selected}">
+                                            <tr v-for="(compartment, index) in selected_track_info.compartments">
                                                 <td>@{{ index + 1 }}</td>
                                                 <td>@{{ compartment.name }}</td>
                                                 <td>@{{ compartment.amount }}</td>
@@ -183,7 +252,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="selected_booking_compartments.length">
-                                    <h3>- Remove Compartments from Truck</h3>
+                                    <h3>- Selected Orders</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -196,6 +265,7 @@
                                                 <th>Customer</th>
                                                 <th>Booking Date</th>
                                                 <th>Expected Delivery Date</th>
+                                                <th>Status</th>
                                                 @if($data->status == 'preparation')
                                                     <th>Action</th>
                                                 @endif
@@ -213,6 +283,7 @@
                                                 <td>@{{ booking_compartment.customer_name }}</td>
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                                <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
                                                 @if($data->status == 'preparation')
                                                     <td>
                                                         <button class="btn btn-danger"

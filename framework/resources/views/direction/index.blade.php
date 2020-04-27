@@ -55,7 +55,7 @@
                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')
                                                 </a>
-
+                                            @endif
                                         </div>
                                     </div>
                                     {!! Form::open(['url' => 'direction/'.$direction->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$direction->id]) !!}

@@ -12,4 +12,8 @@ class DriverVehicleModel extends Model {
 	function vehicle() {
 		return $this->hasOne("App\Model\VehicleModel", "id", "vehicle_id")->withTrashed();
 	}
+
+    function driver() {
+        return $this->belongsTo(Driver::class);
+    }
 }

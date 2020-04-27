@@ -38,7 +38,7 @@
                             <th>@lang('fleet.color')</th>
                             <th>@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.group')</th>
-                            <th>@lang('fleet.service')</th>
+                            <th>Booking Status</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -63,7 +63,15 @@
                                     {{$row->group['name']}}
                                 </td>
 
-                                <td>{{($row->in_service)?"YES":"NO"}}</td>
+                                <td>
+                                    @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
+                                        Booked
+                                    @elseif($row->compartments->where('is_booked', 1)->count())
+                                        Booking
+                                    @else
+                                        Free
+                                    @endif
+                                </td>
                                 <td>
                                     <div class="btn-group">
 

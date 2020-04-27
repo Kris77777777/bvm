@@ -200,22 +200,6 @@
                                         {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
 
                                     </div>
-
-
-                                    <div class="form-group">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}
-                                            </div>
-                                            <div class="col-ms-6" style="margin-left: -140px">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="in_service" value="1"
-                                                           @if($vehicle->in_service == '1') checked @endif>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-6">
@@ -538,6 +522,7 @@
                                                 <th>No</th>
                                                 <th>Compartment Name</th>
                                                 <th>Capacity</th>
+                                                <th>Booking Status</th>
                                                 <th>Action</th>
                                             </tr>
                                             </thead>
@@ -547,6 +532,7 @@
                                                         <td>{{$index+1}}</td>
                                                         <td>{{$compartment->name}}</td>
                                                         <td>{{$compartment->amount}} Lite &nbsp</td>
+                                                        <td>{{$compartment->is_booked ? 'Booked' : 'Free'}}</td>
                                                         <td>
                                                             <div class="btn-group">
                                                                 <button type="button" class="btn btn-info dropdown-toggle"

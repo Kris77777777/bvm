@@ -13,6 +13,104 @@
     <li class="breadcrumb-item active">Edit Booking</li>
 @endsection
 @section('content')
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success collapsed-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        Products Stock Qty Status
+                        <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
+                            <i class="fa fa-chevron-down"></i></span>
+                    </h3>
+                </div>
+                <div class="card-body table-responsive" style="display: none;">
+                    <div class="row">
+                        @foreach($products as $product)
+                            <div class="col-lg-4 col-xs-6">
+                                <a href="{{ url('product/'. $product->id . '/edit') }}" style="color:black">
+                                    <div class="info-box" style="background: #ebecec">
+                                        <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 110px; height: 106px">
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">{{ $product->name }}</span>
+                                            <span class="info-box-text">Physical stock: <b>{{ $product->qty }}</b><br>Actual stock: <b>{{ $product->qty + $product->inventory_trackings->sum('qty') }}</b><br>Unconfirmed stock: <b>{{$product->inventory_trackings->sum('qty')}}</b></span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success collapsed-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        Vehicles & Compartments Availability Status
+
+                        @if(!request('show_all_vehicles'))
+                            <a href="{{url()->current() . '?show_all_vehicles=true'}}" class="mr-5 btn btn-info">Show Free</a>
+                        @else
+                            <a href="{{url()->current()}}" class="mr-5 btn btn-info">Show All</a>
+                        @endif
+
+                        <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
+                            <i class="fa fa-chevron-down"></i></span>
+                    </h3>
+                </div>
+                <div class="card-body table-responsive" style="display: none;">
+                    <div class="row">
+                        <div class="card-body table-responsive">
+                            <table class="table" style="padding-bottom: 25px">
+                                <thead class="thead-inverse">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Vehicle</th>
+                                    <th>Driver</th>
+                                    <th>capacity</th>
+                                    @foreach($vehicles->first()->compartments as $compartment)
+                                        <th>Compartment {{ $loop->iteration }}</th>
+                                    @endforeach
+                                    <th>Availability</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($vehicles as $vehicle)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $vehicle->license_plate }}</td>
+                                        <td>{{ $vehicle->driver->driver->name ?? null }}</td>
+                                        <td>{{ $vehicle->compartments->sum('amount') }}</td>
+                                        @foreach($vehicles->first()->compartments as $index => $compartment)
+                                            <th>
+                                                @if(isset($vehicle->compartments[$index]))
+                                                    @if($vehicle->compartments[$index]->is_booked)
+                                                        <i class="fa fa-times" style="color: red"></i>
+                                                    @endif
+                                                    {{$vehicle->compartments[$index]->amount}}
+                                                @endif
+                                            </th>
+                                        @endforeach
+                                        <th>
+                                            @if($vehicle->compartments->where('is_booked', 1)->count() && $vehicle->compartments->count() === $vehicle->compartments->where('is_booked', 1)->count())
+                                                <i class="fa fa-lg fa-times" style="color: red"></i>
+                                            @else
+                                                <i class="fa fa-lg fa-check" style="color: green"></i>
+                                            @endif
+                                        </th>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="editBooking" v-cloak>
         <div class="row">
             <div class="col-md-12">
@@ -109,6 +207,7 @@
                                                     <th>Direction - Customer Location<span style="color: red">*</span></th>
                                                     <th>Product<span style="color: red">*</span></th>
                                                     <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
+                                                    <th>Delivery Status</th>
                                                     @if($booking->status == 'pending')
                                                         <th width="125px">Action</th>
                                                     @endif
@@ -121,8 +220,8 @@
                                                     <th>@{{ products.find(product => product.id ==
                                                         product_compartment.product_id).name }}
                                                     </th>
-                                                    <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}
-                                                    </th>
+                                                    <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
+                                                    <th style="text-transform: capitalize;">@{{ product_compartment.status || 'Pending' }}</th>
                                                     @if($booking->status == 'pending')
                                                         <th><input type="button" class="btn btn-danger" value="Remove"
                                                                    style="width: 85px"
@@ -179,6 +278,7 @@
                                                                 </div>
                                                             </div>
                                                         </td>
+                                                        <td>Pending</td>
                                                         <td>
                                                             <input type="button" @click="addProductCompartment"
                                                                    form="add-product-compartment" style="width: 85px"

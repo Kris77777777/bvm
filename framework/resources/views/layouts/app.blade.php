@@ -189,5 +189,16 @@
         <!-- ./wrapper -->
 
         @include('layouts.javascript')
+        <script>
+            $(function () {
+                const hash = window.location.hash;
+                hash && $('.nav a.nav-link[href="' + hash + '"]').tab('show');
+                $('.nav a.nav-link').click(function (e) {
+                    $(this).tab('show');
+                    $('body').scrollTop();
+                    window.location.hash = this.hash;
+                });
+            })
+        </script>
     </body>
 </html>

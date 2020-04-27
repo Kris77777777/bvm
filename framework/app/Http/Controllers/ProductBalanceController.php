@@ -26,7 +26,7 @@ class ProductBalanceController extends Controller
         ]);
 
         DB::commit();
-        return redirect()->to('product/'. $request->product_id . '/edit');
+        return redirect()->to('product/'. $request->product_id . '/edit#inventory-tracking-tab');
     }
 
     public function destroy($id)
@@ -38,7 +38,7 @@ class ProductBalanceController extends Controller
         $product_inventory_tracking->delete();
 
         DB::commit();
-        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit');
+        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit#inventory-tracking-tab');
     }
 
     public function updateStatus($id)
@@ -65,6 +65,6 @@ class ProductBalanceController extends Controller
         }
 
         DB::commit();
-        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit');
+        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit#inventory-tracking-tab');
     }
 }

@@ -118,7 +118,7 @@
                         <div class="form-group" style="margin-top: 15px;">
                             <div class="col-xs-6 col-xs-offset-3">
                                 {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
-                                <a href="{{  url('/prepare_delivery/'.$delivery_id.'/edit'))}}">
+                                <a href="{{  url('/prepare_delivery/'.$delivery_id.'/edit') }}">
                                     <button type="button" class="btn btn-secondary">Back</button>
                                 </a>
                             </div>
