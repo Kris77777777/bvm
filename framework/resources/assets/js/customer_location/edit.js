@@ -90,7 +90,7 @@ new Vue({
                 'old_image' : this.oldImage
             }).then(res => {
                 if(res.data.success) {
-                     window.location.replace(url + '/customers');
+                    window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {
                     alert('Can not create customer');
                 }
