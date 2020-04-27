@@ -7,22 +7,22 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-success collapsed-card">
+            <div class="card card-success @if(!request('show_collapsed_vehicle')) collapsed-card @endif">
                 <div class="card-header">
                     <h3 class="card-title">
                         Vehicles & Compartments Availability Status
 
                         @if(!request('show_all_vehicles'))
-                            <a href="{{url()->current() . '?show_all_vehicles=true'}}" class="mr-5 btn btn-info">Show Free</a>
+                            <a href="{{url()->current() . '?show_collapsed_vehicle=true&show_all_vehicles=true'}}" class="mr-5 btn btn-info">Show Free</a>
                         @else
-                            <a href="{{url()->current()}}" class="mr-5 btn btn-info">Show All</a>
+                            <a href="{{url()->current() . '?show_collapsed_vehicle=true'}}" class="mr-5 btn btn-info">Show All</a>
                         @endif
 
                         <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
                             <i class="fa fa-chevron-down"></i></span>
                     </h3>
                 </div>
-                <div class="card-body table-responsive" style="display: none;">
+                <div class="card-body table-responsive" style="@if(!request('show_collapsed_vehicle')) display: none; @endif">
                     <div class="row">
                         <div class="card-body table-responsive">
                             <table class="table" style="padding-bottom: 25px">
