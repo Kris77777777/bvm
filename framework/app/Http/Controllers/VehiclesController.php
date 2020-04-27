@@ -30,14 +30,7 @@ class VehiclesController extends Controller {
 
     public function index()
     {
-		$user = Auth::user();
-
-		if ($user->group_id == null || $user->user_type == "S")
-		{
-			$index['data'] = VehicleModel::get();
-		} else {
-			$index['data'] = VehicleModel::where('group_id', $user->group_id)->get();
-		}
+        $index['data'] = VehicleModel::with('compartments')->get();
 
 		return view("vehicles.index", $index);
 	}
@@ -156,12 +149,12 @@ class VehiclesController extends Controller {
 		unset($form_data['udf']);
 		$user->update($form_data);
 
-		if ($request->get("in_service"))
-		{
-			$user->in_service = 1;
-		} else {
-			$user->in_service = 0;
-		}
+//		if ($request->get("in_service"))
+//		{
+//			$user->in_service = 1;
+//		} else {
+//			$user->in_service = 0;
+//		}
 		$user->int_mileage = $request->get("int_mileage");
 		$user->lic_exp_date = $request->get('lic_exp_date');
 		$user->reg_exp_date = $request->get('reg_exp_date');
