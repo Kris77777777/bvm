@@ -102,8 +102,12 @@
                                                 <table class="table">
                                                     <tbody>
                                                     <tr>
-                                                        <th width="350px">Current Qty</th>
+                                                        <th width="350px">Physical Stock</th>
                                                         <td>{{ $product->qty }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th width="350px">Actual Stock</th>
+                                                        <td>{{ $product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty') }}</td>
                                                     </tr>
                                                     <tr>
                                                         <th width="350px">Unconfirmed Inventory Qty</th>

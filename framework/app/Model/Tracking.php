@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Model;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Tracking extends Model
+{
+    protected $fillable = [
+        'user_id', 'user_type', 'trackingable_id', 'trackingable_type', 'message', 'note'
+    ];
+
+    public function tracking()
+    {
+        return $this->morphTo('trackingable');
+    }
+
+    public function user()
+    {
+        return $this->morphTo('user');
+    }
+}

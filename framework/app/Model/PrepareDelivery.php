@@ -45,6 +45,11 @@ class PrepareDelivery extends Model
         return $this->belongsTo(Direction::class)->withTrashed();
     }
 
+    public function trackings()
+    {
+        return $this->morphMany(Tracking::class, 'trackingable');
+    }
+
     public static function listAdmin($params)
     {
         return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer', 'canceled_bookings.customer', 'canceled_compartments')
