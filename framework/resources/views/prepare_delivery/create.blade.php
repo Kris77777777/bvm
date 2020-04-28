@@ -192,7 +192,7 @@
                             </div>
                         </div>
                         <div class="row" v-if="data.vehicle_id">
-                            <h3>- Compartments - @{{ selected_track_info.license_plate }}</h3>
+                            <h3> Compartments - @{{ selected_track_info.license_plate }}</h3>
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">
                                     <thead class="table-success">
@@ -215,7 +215,7 @@
                             </div>
                         </div>
                         <div class="row" v-if="selected_booking_compartments.length">
-                            <h3>- Selected Orders</h3>
+                            <h3> Selected Orders</h3>
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">
                                     <thead class="table-success">

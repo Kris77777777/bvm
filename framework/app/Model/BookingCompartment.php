@@ -9,7 +9,7 @@ class BookingCompartment extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'booking_id', 'compartment_id', 'product_id', 'customer_location_id'
+        'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status'
     ];
 
     public function booking()

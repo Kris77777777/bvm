@@ -73,7 +73,7 @@
                             </div>
                         </div>
 
-                        <h3>- Quick Booking Products</h3>
+                        <h3> Quick Booking Products</h3>
                         <div class="row mb-2">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
@@ -97,7 +97,7 @@
                             </div>
                         </div>
 
-                        <h3>- Sale Orders</h3>
+                        <h3> Sale Orders</h3>
                         <div class="row">
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">

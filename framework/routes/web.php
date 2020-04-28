@@ -457,7 +457,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::post('/{id}/confirm', 'PrepareDeliveryController@confirmDelivery')->middleware('permission:prepare-delivery-confirm')->name('prepare_delivery.confirm');
         Route::post('/{id}/approve', 'PrepareDeliveryController@approveDelivery')->middleware('permission:prepare-delivery-approve')->name('prepare_delivery.approve');
         Route::post('/{id}/cancel', 'PrepareDeliveryController@cancelDelivery')->middleware('permission:prepare-delivery-delete')->name('prepare_delivery.cancel');
-        Route::post('/{id}/start_delivery', 'PrepareDeliveryController@startDelivery')->middleware('permission:prepare-delivery-approve')->name('prepare_delivery.approve');
+        Route::post('/{id}/start_delivery', 'PrepareDeliveryController@startDelivery')->middleware('permission:prepare-delivery-approve');
         Route::delete('/{id}', 'PrepareDeliveryController@destroy')->middleware('permission:prepare-delivery-delete')->name('prepare_delivery.delete');
         Route::get('/list', 'PrepareDeliveryController@list')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.list');
 
@@ -468,6 +468,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 
     Route::prefix('notifications')->group(function () {
         Route::get('', 'NotificationController@index');
+    });
+
+    Route::prefix('sale_orders')->group(function () {
+        Route::post('/{id}/arrive', 'SaleOrderController@arrive');
     });
 });
 

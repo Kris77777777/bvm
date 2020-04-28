@@ -180,7 +180,7 @@
 
                                 @if($data->status == 'preparation')
                                     <div class="row">
-                                    <h3>- Add Compartments to Truck</h3>
+                                    <h3> Add Compartments to Truck</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -229,7 +229,7 @@
                                 @endif
 
                                 <div class="row" v-if="data.vehicle_id">
-                                    <h3>- Compartments - @{{ selected_track_info.license_plate }}</h3>
+                                    <h3> Compartments - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -252,7 +252,7 @@
                                     </div>
                                 </div>
                                 <div class="row" v-if="selected_booking_compartments.length">
-                                    <h3>- Selected Orders</h3>
+                                    <h3> Selected Orders</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
@@ -266,9 +266,7 @@
                                                 <th>Booking Date</th>
                                                 <th>Expected Delivery Date</th>
                                                 <th>Status</th>
-                                                @if($data->status == 'preparation')
-                                                    <th>Action</th>
-                                                @endif
+                                                <th>Action</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -283,14 +281,53 @@
                                                 <td>@{{ booking_compartment.customer_name }}</td>
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                                <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
-                                                @if($data->status == 'preparation')
-                                                    <td>
+                                                <td :style="{'text-transform': 'capitalize', 'color': booking_compartment.status == 'arrived' || booking_compartment.status == 'in_progress' ? '#3674B3' : '#212529'}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
+                                                <td>
+                                                    @if($data->status == 'preparation')
                                                         <button class="btn btn-danger"
                                                                 @click="removeSelectCompartment(index)">Remove
                                                         </button>
-                                                    </td>
-                                                @endif
+                                                    @else
+                                                        <div class="btn-group" v-if="booking_compartment.status == 'in_progress'">
+                                                            <button type="button" class="btn btn-info dropdown-toggle"
+                                                                    data-toggle="dropdown">
+                                                                <span class="fa fa-gear"></span>
+                                                                <span class="sr-only">Toggle Dropdown</span>
+                                                            </button>
+                                                            <div class="dropdown-menu custom" role="menu">
+                                                                <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#arrive-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'in_progress'">
+                                                                    <span class="fa fa-flag-checkered" style="color: #269abc"></span>
+                                                                        Arrive
+                                                                </a>
+                                                            </div>
+                                                        </div>
+
+                                                        <div :id="'arrive-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+                                                            <div class="modal-dialog">
+                                                                <!-- Modal content-->
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h4 class="modal-title">Sale Order Arrive</h4>
+                                                                        <button type="button" class="close" data-dismiss="modal">&times;
+                                                                        </button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <p>Are sure sale order arrived at customer location?</p>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/arrive'" method="POST">
+                                                                        @csrf
+                                                                            <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
+                                                                            </button>
+                                                                            <button type="button" class="btn btn-default"
+                                                                                    data-dismiss="modal">@lang('fleet.close')</button>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                </td>
                                             </tr>
                                             </tbody>
                                         </table>
