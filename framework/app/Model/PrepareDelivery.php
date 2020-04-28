@@ -17,7 +17,7 @@ class PrepareDelivery extends Model
 
     public function bookings()
     {
-        return $this->belongsToMany(Booking::class, 'booking_compartments')->withPivot('status', 'product_id', 'customer_location_id', 'prepare_delivery_compartment_id', 'compartment_id');
+        return $this->belongsToMany(Booking::class, 'booking_compartments')->withPivot('id', 'status', 'product_id', 'customer_location_id', 'prepare_delivery_compartment_id', 'compartment_id');
     }
 
     public function compartments()

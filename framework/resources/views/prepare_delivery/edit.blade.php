@@ -209,7 +209,7 @@
                                                 <td>@{{ booking_compartment.customer_name }}</td>
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                                <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
+                                                <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                                 <td>
                                                     <button class="btn btn-success" type="button"
                                                             @click="selectCompartment(index)"
@@ -283,7 +283,7 @@
                                                 <td>@{{ booking_compartment.customer_name }}</td>
                                                 <td>@{{ booking_compartment.booking_date }}</td>
                                                 <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                                <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
+                                                <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                                 @if($data->status == 'preparation')
                                                     <td>
                                                         <button class="btn btn-danger"

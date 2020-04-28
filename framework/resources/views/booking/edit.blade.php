@@ -222,7 +222,7 @@
                                                         product_compartment.product_id).name }}
                                                     </th>
                                                     <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
-                                                    <th style="text-transform: capitalize;">@{{ product_compartment.status || 'Pending' }}</th>
+                                                    <th style="text-transform: capitalize;">@{{ _.replace(product_compartment.status, '_', ' ') || 'Pending' }}</th>
                                                     @if($booking->status == 'pending')
                                                         <th><input type="button" class="btn btn-danger" value="Remove"
                                                                    style="width: 85px"

@@ -175,7 +175,7 @@
                                         <td>@{{ booking_compartment.customer_name }}</td>
                                         <td>@{{ booking_compartment.booking_date }}</td>
                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                        <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
+                                        <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                         <td>
                                             <button class="btn btn-success" type="button" @click="selectCompartment(index)"
                                                     v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">
@@ -244,7 +244,7 @@
                                         <td>@{{ booking_compartment.customer_name }}</td>
                                         <td>@{{ booking_compartment.booking_date }}</td>
                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                        <td style="text-transform: capitalize">@{{ booking_compartment.status }}</td>
+                                        <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                         <td>
                                             <button class="btn btn-danger" @click="removeSelectCompartment(index)">
                                                 Remove

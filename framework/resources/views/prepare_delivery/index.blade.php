@@ -141,43 +141,55 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             @if(checkUserPermission($user_per, 'prepare-delivery-update'))
-                                            <a href="{{url('prepare_delivery/'.$list->id.'/edit')}}"
-                                               class="dropdown-item">
+                                                <a href="{{url('prepare_delivery/'.$list->id.'/edit')}}"
+                                                   class="dropdown-item">
+                                                    @if($list->status == 'preparation')
+                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                        @lang('fleet.edit')
+                                                    @else
+                                                        <span class="fa fa-info-circle" aria-hidden="true"
+                                                              style="color:#275380"></span>
+                                                        @lang('fleet.detail')
+                                                    @endif
+                                                </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
                                                 @if($list->status == 'preparation')
-                                                    <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                    @lang('fleet.edit')
-                                                @else
-                                                    <span class="fa fa-info-circle" aria-hidden="true"style="color:#275380"></span>
-                                                    @lang('fleet.detail')
+                                                    <a class="dropdown-item" data-toggle="modal"
+                                                       data-target="#myModal-{{$list->id}}">
+                                                    <span class="fa fa-check-square-o text-primary" aria-hidden="true"
+                                                          style="font-size:18px"></span>
+                                                        @lang('fleet.confirm')
+                                                    </a>
                                                 @endif
-                                            </a>
+                                                @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
+                                                    <a class="dropdown-item" data-toggle="modal"
+                                                       data-target="#deleteModal-{{$list->id}}">
+                                                        <span class="fa fa-ban" aria-hidden="true"
+                                                              style="color: #dd4b39"></span>
+                                                        @lang('fleet.cancel')
+                                                    </a>
+                                                @endif
                                             @endif
-                                                @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
-                                                @if($list->status == 'preparation' || $list->status == 'Preparation')
-                                                <a class="dropdown-item" data-toggle="modal"
-                                                   data-target="#myModal-{{$list->id}}">
+                                            @if(checkUserPermission($user_per, 'prepare-delivery-approve'))
+                                                @if($list->status == 'confirmed')
+                                                    <a class="dropdown-item" data-toggle="modal"
+                                                       data-target="#approve-{{$list->id}}">
                                                     <span class="fa fa-check-square-o text-primary" aria-hidden="true"
                                                           style="font-size:18px"></span>
-                                                    @lang('fleet.confirm')
-                                                </a>
-                                                    @endif
-                                                    @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
-                                                <a class="dropdown-item"data-toggle="modal" data-target="#deleteModal-{{$list->id}}">
-                                                    <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
-                                                    @lang('fleet.cancel')
-                                                </a>
-                                                        @endif
-                                            @endif
-                                                @if(checkUserPermission($user_per, 'prepare-delivery-approve'))
-                                            @if($list->status == 'confirmed' || $list->status == 'Confirmed')
-                                                <a class="dropdown-item" data-toggle="modal"
-                                                   data-target="#comfirm-{{$list->id}}">
-                                                    <span class="fa fa-check-square-o text-primary" aria-hidden="true"
+                                                        @lang('fleet.approve')
+                                                    </a>
+                                                @endif
+
+                                                @if($list->status == 'confirmed' || $list->status == 'approved')
+                                                        <a class="dropdown-item" data-toggle="modal"
+                                                           data-target="#start-delivery-{{$list->id}}">
+                                                    <span class="fa fa-forward text-primary" aria-hidden="true"
                                                           style="font-size:18px"></span>
-                                                    @lang('fleet.approve')
-                                                </a>
+                                                            Start Delivery
+                                                        </a>
+                                                @endif
                                             @endif
-                                                    @endif
                                         </div>
                                     </div>
                                 </td>
@@ -243,7 +255,7 @@
                                     </table>
                                 </td>
                             </tr>
-                            @if($list->status == 'preparation' || $list->status =='Preparation')
+                            @if($list->status == 'preparation')
                                 <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
@@ -272,13 +284,15 @@
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4 class="modal-title">Cancel Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
                                             </div>
                                             <div class="modal-body">
                                                 <p>Are sure to cancel Delivery?</p>
                                             </div>
                                             <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button" onclick="cancel_delivery({{$list->id}})">@lang('fleet.cancel')
+                                                <button class="btn btn-danger" type="button"
+                                                        onclick="cancel_delivery({{$list->id}})">@lang('fleet.cancel')
                                                 </button>
                                                 <button type="button" class="btn btn-default"
                                                         data-dismiss="modal">@lang('fleet.close')</button>
@@ -288,8 +302,32 @@
                                 </div>
                             @endif
 
-                            @if($list->status == 'confirmed' || $list->status == 'Confirmed')
+                            @if($list->status == 'confirmed')
                                 @include('prepare_delivery.approve')
+                            @endif
+
+                            @if($list->status == 'confirmed' || $list->status == 'approved')
+                                <div id="start-delivery-{{$list->id}}" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Start Delivery</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Are you sure you want to start Delivery?</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <form action="{{ url('prepare_delivery/' . $list->id) . '/start_delivery' }}" method="post">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
+                                                    <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             @endif
                         @endforeach
                         </tbody>
@@ -330,8 +368,7 @@
             });
         }
 
-        function cancel_delivery(id)
-        {
+        function cancel_delivery(id) {
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -352,7 +389,7 @@
         $(document).ready(function () {
             $(".btn_detail").click(async function () {
                 await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
-                if($(this).hasClass('active')) {
+                if ($(this).hasClass('active')) {
                     $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
                 } else {
                     $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);

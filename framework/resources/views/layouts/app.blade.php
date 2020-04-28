@@ -200,5 +200,32 @@
                 });
             })
         </script>
+
+        @if (session()->has('alert_message'))
+            <script>
+                window.addEventListener('pageshow', function (event) {
+                    if (!(event.persisted || window.performance && window.performance.navigation.type == 2))
+                    {
+                        <?php
+                        $message = $alert_message = session()->get('alert_message');
+                        if(!is_string($alert_message)){
+                            $message = '';
+                            foreach ($alert_message as $value){
+                                if(!is_string($value)){
+                                    foreach ($value as $moreValue){
+                                        $message .= $moreValue . '\n';
+                                    }
+                                } else {
+                                    $message .= $value . '\n';
+                                }
+                            }
+                        }
+                        ?>
+                        alert('{{ $message }}');
+                    }
+                },false);
+            </script>
+            @php(session()->forget('alert_message'))
+        @endif
     </body>
 </html>
