@@ -377,10 +377,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 //    Route::resource('/settings', 'SettingsController');
     Route::group(['prefix' => 'settings'], function () {
         Route::get('/', 'SettingsController@index')->name('settings.index');
-        Route::post('/', 'SettingsController@store')->name('settings.create');
+        Route::post('/', 'SettingsController@store')->name('settings.store');
         Route::get('/create', 'SettingsController@create')->name('settings.create');
         Route::patch('/{id}', 'SettingsController@update')->middleware('permission:setting-update')->name('settings.update');
-        Route::delete('/{id}', 'SettingsController@destroy')->name('settings.delete');
+        Route::delete('/{id}', 'SettingsController@destroy')->name('settings.destroy');
         Route::get('/{id}/edit', 'SettingsController@edit')->middleware('permission:setting-update')->name('settings.edit');
     });
 
