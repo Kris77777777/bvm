@@ -354,11 +354,19 @@
                                                                         <tbody>
                                                                             <tr v-for="tracking in booking_compartment.trackings">
                                                                                 <th width="300px">@{{ tracking.created_at }}</th>
-                                                                                <td>
+                                                                                <td width="400px">
                                                                                     <b>
                                                                                         @{{  tracking.user ? tracking.user : 'N/A'}}
                                                                                     </b>
                                                                                     <span v-html="tracking.message"></span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div class="row">
+                                                                                        <div class="col-1">
+                                                                                            <b v-if="tracking.note">Note:</b>
+                                                                                        </div>
+                                                                                        <span style="white-space: pre-line;" v-if="tracking.note">@{{ tracking.note }}</span>
+                                                                                    </div>
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
