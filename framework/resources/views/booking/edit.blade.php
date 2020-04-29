@@ -140,6 +140,10 @@
                                 <li class="nav-item"><a class="nav-link active" href="#edit"
                                                         data-toggle="tab"> @lang('fleet.general_info') <i
                                                 class="fa"></i></a></li>
+                                <li class="nav-item"><a class="nav-link" href="#tracking-tab"
+                                                        data-toggle="tab"> Tracking <i
+                                                class="fa"></i></a>
+                                </li>
                                 <li class="nav-item"><a class="nav-link" href="#issue-tab"
                                                         data-toggle="tab"> Issues <i
                                                 class="fa"></i></a>
@@ -306,6 +310,32 @@
                                     @endif
                                     </form>
                                 </div>
+
+                                <div class="tab-pane" id="tracking-tab">
+                                    <div class="row card-body">
+                                        <div class="col-md-12">
+                                            <h4>Booking Tracking</h4>
+                                            <div class="table-responsive">
+                                                <table class="table">
+                                                    <tbody>
+                                                        @foreach($trackings as $tracking)
+                                                            <tr>
+                                                                <th width="300px">{{ $tracking->created_at }}</th>
+                                                                <td>
+                                                                    <b>
+                                                                        {{$tracking->user->name ?? 'N/A'}}
+                                                                    </b>
+                                                                    {!!   $tracking->message !!}
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="tab-pane" id="issue-tab">
                                     <div class="row card-body">
                                         <div class="col-md-12">

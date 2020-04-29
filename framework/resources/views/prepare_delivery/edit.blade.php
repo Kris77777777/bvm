@@ -257,6 +257,9 @@
                                         <table class="table table-bordered">
                                             <thead class="table-success">
                                             <tr>
+                                                @if($data->status != 'preparation')
+                                                    <th>#</th>
+                                                @endif
                                                 <th>No</th>
                                                 <th>OrderID</th>
                                                 <th>Direction</th>
@@ -270,65 +273,101 @@
                                             </tr>
                                             </thead>
                                             <tbody>
-                                            <tr v-for="(booking_compartment, index) in selected_booking_compartments">
-                                                <td>@{{ index + 1 }}</td>
-                                                <td>@{{ booking_compartment.booking_id }}</td>
-                                                <td>@{{ booking_compartment.direction }}</td>
-                                                <td>@{{ booking_compartment.product_name }}</td>
-                                                <td>@{{ booking_compartment.compartment_name + ' - ' +
-                                                    booking_compartment.compartment_amount }}
-                                                </td>
-                                                <td>@{{ booking_compartment.customer_name }}</td>
-                                                <td>@{{ booking_compartment.booking_date }}</td>
-                                                <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                                <td :style="{'text-transform': 'capitalize', 'color': booking_compartment.status == 'arrived' || booking_compartment.status == 'in_progress' ? '#3674B3' : '#212529'}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
-                                                <td>
-                                                    @if($data->status == 'preparation')
-                                                        <button class="btn btn-danger"
-                                                                @click="removeSelectCompartment(index)">Remove
-                                                        </button>
-                                                    @else
-                                                        <div class="btn-group" v-if="booking_compartment.status == 'in_progress'">
-                                                            <button type="button" class="btn btn-info dropdown-toggle"
-                                                                    data-toggle="dropdown">
-                                                                <span class="fa fa-gear"></span>
-                                                                <span class="sr-only">Toggle Dropdown</span>
-                                                            </button>
-                                                            <div class="dropdown-menu custom" role="menu">
-                                                                <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#arrive-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'in_progress'">
-                                                                    <span class="fa fa-flag-checkered" style="color: #269abc"></span>
-                                                                        Arrive
-                                                                </a>
-                                                            </div>
-                                                        </div>
-
-                                                        <div :id="'arrive-modal-' + booking_compartment.id" class="modal fade" role="dialog">
-                                                            <div class="modal-dialog">
-                                                                <!-- Modal content-->
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h4 class="modal-title">Sale Order Arrive</h4>
-                                                                        <button type="button" class="close" data-dismiss="modal">&times;
-                                                                        </button>
-                                                                    </div>
-                                                                    <div class="modal-body">
-                                                                        <p>Are sure sale order arrived at customer location?</p>
-                                                                    </div>
-                                                                    <div class="modal-footer">
-                                                                        <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/arrive'" method="POST">
-                                                                        @csrf
-                                                                            <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
-                                                                            </button>
-                                                                            <button type="button" class="btn btn-default"
-                                                                                    data-dismiss="modal">@lang('fleet.close')</button>
-                                                                        </form>
+                                                <template v-for="(booking_compartment, index) in selected_booking_compartments">
+                                                    <tr class="breakrow">
+                                                        @if($data->status != 'preparation')
+                                                            <td class="btn_detail">
+                                                                <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                                            </td>
+                                                        @endif
+                                                        <td>@{{ index + 1 }}</td>
+                                                        <td>@{{ booking_compartment.booking_id }}</td>
+                                                        <td>@{{ booking_compartment.direction }}</td>
+                                                        <td>@{{ booking_compartment.product_name }}</td>
+                                                        <td>@{{ booking_compartment.compartment_name + ' - ' +
+                                                            booking_compartment.compartment_amount }}
+                                                        </td>
+                                                        <td>@{{ booking_compartment.customer_name }}</td>
+                                                        <td>@{{ booking_compartment.booking_date }}</td>
+                                                        <td>@{{ booking_compartment.booking_expected_at }}</td>
+                                                        <td :style="{'text-transform': 'capitalize', 'color': booking_compartment.status == 'arrived' || booking_compartment.status == 'in_progress' ? '#3674B3' : '#212529'}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
+                                                        <td>
+                                                            @if($data->status == 'preparation')
+                                                                <button class="btn btn-danger"
+                                                                        @click="removeSelectCompartment(index)">Remove
+                                                                </button>
+                                                            @else
+                                                                <div class="btn-group" v-if="booking_compartment.status == 'in_progress'">
+                                                                    <button type="button" class="btn btn-info dropdown-toggle"
+                                                                            data-toggle="dropdown">
+                                                                        <span class="fa fa-gear"></span>
+                                                                        <span class="sr-only">Toggle Dropdown</span>
+                                                                    </button>
+                                                                    <div class="dropdown-menu custom" role="menu">
+                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#arrive-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'in_progress'">
+                                                                            <span class="fa fa-flag-checkered" style="color: #269abc"></span>
+                                                                            Arrive
+                                                                        </a>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-                                                        </div>
+
+                                                                <div :id="'arrive-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+                                                                    <div class="modal-dialog">
+                                                                        <!-- Modal content-->
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h4 class="modal-title">Sale Order Arrive</h4>
+                                                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                                                </button>
+                                                                            </div>
+                                                                            <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/arrive'" method="POST">
+                                                                                <div class="modal-body">
+                                                                                    <p>Are sure sale order arrived at customer location?</p>
+                                                                                    <div class="form-group">
+                                                                                        <div class="row">
+                                                                                            <label class="col-md-2" for="">Note</label>
+                                                                                            <textarea class="form-control col-md-10" name="note" row="3" style="resize: vertical;" placholder="Note"></textarea>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="modal-footer">
+                                                                                    @csrf
+                                                                                    <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
+                                                                                    </button>
+                                                                                    <button type="button" class="btn btn-default"
+                                                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                                                </div>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                    @if($data->status != 'preparation')
+                                                        <tr class="datarow" style="display: none;">
+                                                            <td colspan="20">
+                                                                <h4>Sale Order Tracking</h4>
+                                                                <hr>
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-borderless">
+                                                                        <tbody>
+                                                                            <tr v-for="tracking in booking_compartment.trackings">
+                                                                                <th width="300px">@{{ tracking.created_at }}</th>
+                                                                                <td>
+                                                                                    <b>
+                                                                                        @{{  tracking.user ? tracking.user : 'N/A'}}
+                                                                                    </b>
+                                                                                    <span v-html="tracking.message"></span>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
                                                     @endif
-                                                </td>
-                                            </tr>
+                                                </template>
                                             </tbody>
                                         </table>
                                     </div>
@@ -362,16 +401,17 @@
                                         <div class="table-responsive">
                                             <table class="table">
                                                 <tbody>
-                                                <tr>
-                                                    <th width="300px">2020-03-19 14:44:33</th>
-                                                    <td>
-                                                        <b>
-                                                            Admin
-                                                        </b>
-                                                        update status
-                                                        to <b style="text-transform: capitalize">confirm order</b>
-                                                    </td>
-                                                </tr>
+                                                @foreach($trackings as $tracking)
+                                                    <tr>
+                                                        <th width="300px">{{ $tracking->created_at }}</th>
+                                                        <td>
+                                                            <b>
+                                                                {{$tracking->user->name ?? 'N/A'}}
+                                                            </b>
+                                                            {!!   $tracking->message !!}
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
                                                 </tbody>
                                             </table>
                                         </div>
@@ -491,6 +531,18 @@
             allowClear: true
         }).on('select2:unselect', function (e) {
             editPrepareDeliver.data.direction_id = null;
+        });
+
+        $(document).ready(function () {
+            $(".btn_detail").click(async function () {
+                await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+                if ($(this).hasClass('active')) {
+                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
+                } else {
+                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);
+                }
+                $(this).toggleClass('active');
+            });
         });
     </script>
 @endsection

@@ -3,9 +3,12 @@
 namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Compartment extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'name', 'vehicle_id', 'amount', 'is_booked'
     ];

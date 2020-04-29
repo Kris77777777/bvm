@@ -31,4 +31,9 @@ class BookingCompartment extends Model
     {
         return $this->belongsTo(CustomerLocation::class)->withTrashed();
     }
+
+    public function trackings()
+    {
+        return $this->morphMany(Tracking::class, 'trackingable');
+    }
 }

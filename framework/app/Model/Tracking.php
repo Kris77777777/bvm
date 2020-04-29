@@ -12,11 +12,11 @@ class Tracking extends Model
 
     public function tracking()
     {
-        return $this->morphTo('trackingable');
+        return $this->morphTo('trackingable')->withTrashed();
     }
 
     public function user()
     {
-        return $this->morphTo('user');
+        return $this->morphTo('user')->withTrashed();
     }
 }

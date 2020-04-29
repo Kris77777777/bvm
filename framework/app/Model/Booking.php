@@ -49,6 +49,11 @@ class Booking extends Model
         return $this->belongsTo(Driver::class);
     }
 
+    public function trackings()
+    {
+        return $this->morphMany(Tracking::class, 'trackingable');
+    }
+
     public function getCanConfirmAttribute()
     {
         return !!$this->compartments->count();
