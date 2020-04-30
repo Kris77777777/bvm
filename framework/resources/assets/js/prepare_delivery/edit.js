@@ -68,6 +68,16 @@ editPrepareDeliver = new Vue({
             }).catch(err => {
                 alert('Can not update prepare delivery');
             })
+        },
+
+        getSaleOrderColor(status) {
+            if(status.includes('arrived', 'in_progress')) {
+                return '#3674B3';
+            } else if(status == 'discharged') {
+                return '#00ad4e';
+            }
+
+            return '#212529';
         }
     },
 

@@ -290,23 +290,29 @@
                                                         <td>@{{ booking_compartment.customer_name }}</td>
                                                         <td>@{{ booking_compartment.booking_date }}</td>
                                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                                        <td :style="{'text-transform': 'capitalize', 'color': booking_compartment.status == 'arrived' || booking_compartment.status == 'in_progress' ? '#3674B3' : '#212529'}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
+                                                        <td :style="{'text-transform': 'capitalize', 'color': getSaleOrderColor(booking_compartment.status)}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                                         <td>
                                                             @if($data->status == 'preparation')
                                                                 <button class="btn btn-danger"
                                                                         @click="removeSelectCompartment(index)">Remove
                                                                 </button>
                                                             @else
-                                                                <div class="btn-group" v-if="booking_compartment.status == 'in_progress'">
+                                                                <div class="btn-group" v-if="booking_compartment.status.includes('arrived', 'in_progress')">
                                                                     <button type="button" class="btn btn-info dropdown-toggle"
                                                                             data-toggle="dropdown">
                                                                         <span class="fa fa-gear"></span>
                                                                         <span class="sr-only">Toggle Dropdown</span>
                                                                     </button>
-                                                                    <div class="dropdown-menu custom" role="menu">
-                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#arrive-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'in_progress'">
+                                                                    <div class="dropdown-menu custom" role="menu" v-if="booking_compartment.status == 'in_progress'">
+                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#arrive-modal-' + booking_compartment.id">
                                                                             <span class="fa fa-flag-checkered" style="color: #269abc"></span>
                                                                             Arrive
+                                                                        </a>
+                                                                    </div>
+                                                                    <div class="dropdown-menu custom" role="menu" v-if="booking_compartment.status == 'arrived'">
+                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#discharge-modal-' + booking_compartment.id">
+                                                                            <span class="fa fa-mail-forward" style="color: #00ad4e"></span>
+                                                                            Discharge
                                                                         </a>
                                                                     </div>
                                                                 </div>
@@ -323,6 +329,37 @@
                                                                             <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/arrive'" method="POST">
                                                                                 <div class="modal-body">
                                                                                     <p>Are sure sale order arrived at customer location?</p>
+                                                                                    <div class="form-group">
+                                                                                        <div class="row">
+                                                                                            <label class="col-md-2" for="">Note</label>
+                                                                                            <textarea class="form-control col-md-10" name="note" row="3" style="resize: vertical;" placholder="Note"></textarea>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="modal-footer">
+                                                                                    @csrf
+                                                                                    <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
+                                                                                    </button>
+                                                                                    <button type="button" class="btn btn-default"
+                                                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                                                </div>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div :id="'discharge-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+                                                                    <div class="modal-dialog">
+                                                                        <!-- Modal content-->
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h4 class="modal-title">Vehicle Discharge</h4>
+                                                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                                                </button>
+                                                                            </div>
+                                                                            <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/discharge'" method="POST">
+                                                                                <div class="modal-body">
+                                                                                    <p>Are sure vehicle discharge from customer location?</p>
                                                                                     <div class="form-group">
                                                                                         <div class="row">
                                                                                             <label class="col-md-2" for="">Note</label>

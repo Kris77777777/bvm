@@ -19,4 +19,9 @@ class Tracking extends Model
     {
         return $this->morphTo('user')->withTrashed();
     }
+
+    public function getMessageAttribute($value)
+    {
+        return __('status.tracking.' . $value) == 'status.tracking.' . $value ? $value : __('status.tracking.' . $value);
+    }
 }

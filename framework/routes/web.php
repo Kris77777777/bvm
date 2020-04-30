@@ -472,6 +472,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 
     Route::prefix('sale_orders')->group(function () {
         Route::post('/{id}/arrive', 'SaleOrderController@arrive');
+        Route::post('/{id}/discharge', 'SaleOrderController@discharge');
     });
 });
 

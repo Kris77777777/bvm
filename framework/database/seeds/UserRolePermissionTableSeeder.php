@@ -236,7 +236,7 @@ class UserRolePermissionTableSeeder extends Seeder
          */
         $user = User::updateOrCreate(['id' => 1], [
             'id' => 1,
-            'name' => 'Admin',
+            'name' => 'Master Admin',
             'email' => 'master@admin.com',
             'password' => bcrypt('password')
         ]);
