@@ -287,7 +287,7 @@ class DriversController extends Controller {
 //        if ($driver->user_type != "D") {
 //			return redirect("drivers");
 //		}
-        $driver=Driver::find($id);
+        $driver=Driver::findOrFail($id);
         $vehicles=VehicleModel::all();
 //        $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
 //        $vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
