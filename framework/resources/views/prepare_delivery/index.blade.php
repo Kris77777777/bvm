@@ -128,7 +128,8 @@
                                 @case('canceled')
                                         color:#FA8072;
                                 @break
-                                @case('completed')
+                                @case('return')
+                                @case('arrived_in_parking')
                                         color:#00ad4e;
                                 @endswitch
                                         ">{{ str_replace('_', ' ', $list->status) }}</td>
@@ -188,6 +189,17 @@
                                                           style="font-size:18px"></span>
                                                             Start Delivery
                                                         </a>
+                                                @endif
+                                            @endif
+
+                                            @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                                @if($list->status == 'return')
+                                                    <a class="dropdown-item" data-toggle="modal"
+                                                       data-target="#arrived-in-parking-{{$list->id}}">
+                                                <span class="fa fa-flag-checkered text-success" aria-hidden="true"
+                                                      style="font-size:18px"></span>
+                                                        Arrived in Parking
+                                                    </a>
                                                 @endif
                                             @endif
                                         </div>
@@ -329,6 +341,30 @@
                                     </div>
                                 </div>
                             @endif
+
+                            @if($list->status == 'return')
+                                <div id="arrived-in-parking-{{$list->id}}" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Arrived in Parking</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Are you sure you vehicle arrived in parking?</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <form action="{{ url('prepare_delivery/' . $list->id) . '/arrived_in_parking' }}" method="post">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
+                                                    <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                         @endforeach
                         </tbody>
                     </table>
@@ -387,14 +423,14 @@
         }
 
         $(document).ready(function () {
-            $(".btn_detail").click(async function () {
-                await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
-                if ($(this).hasClass('active')) {
-                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
+            $(".btn_detail button").click(async function () {
+                await $(this).parent('.btn_detail').parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+                if ($(this).parent('.btn_detail').hasClass('active')) {
+                    $(this).html(`<i class='fa fa-plus'></i>`);
                 } else {
-                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);
+                    $(this).html(`<i class='fa fa-minus'></i>`);
                 }
-                $(this).toggleClass('active');
+                $(this).parent('.btn_detail').toggleClass('active');
             });
         });
     </script>

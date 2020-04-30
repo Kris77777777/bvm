@@ -323,7 +323,7 @@
                                                                 <th width="300px">{{ $tracking->created_at }}</th>
                                                                 <td>
                                                                     <b>
-                                                                        {{$tracking->user->name ?? 'N/A'}}
+                                                                        {{$tracking->user->name ?? 'System'}}
                                                                     </b>
                                                                     {!!   $tracking->message !!}
                                                                 </td>

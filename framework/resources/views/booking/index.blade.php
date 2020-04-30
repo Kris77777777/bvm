@@ -349,14 +349,14 @@
         }
 
         $(document).ready(function () {
-            $(".btn_detail").click(async function () {
-                await $(this).parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
-                if ($(this).hasClass('active')) {
-                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>`);
+            $(".btn_detail button").click(async function () {
+                await $(this).parent('.btn_detail').parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+                if ($(this).parent('.btn_detail').hasClass('active')) {
+                    $(this).html(`<i class='fa fa-plus'></i>`);
                 } else {
-                    $(this).html(`<button class='btn btn-sm btn-info'><i class='fa fa-minus'></i></button>`);
+                    $(this).html(`<i class='fa fa-minus'></i>`);
                 }
-                $(this).toggleClass('active');
+                $(this).parent('.btn_detail').toggleClass('active');
             });
         });
     </script>

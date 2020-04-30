@@ -17,6 +17,8 @@ return [
             'confirmed' => 'has <b>confirmed</b> the delivery',
             'approved' => 'has <b>approved</b> the delivery',
             'start' => 'has <b>start</b> the delivery',
+            'return' => 'has confirmed the delivery is <b>returning</b>',
+            'arrived_in_parking' => 'has confirmed the delivery is <b>arrived in parking</b>',
         ]
     ],
 ];
