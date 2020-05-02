@@ -39,7 +39,7 @@
                                 </td>
                                 <td>{{$row->name}}</td>
                                 <td>{{$row->email}}</td>
-                                <td>{{$row->created_at}}</td>
+                                <td>{{$row->created_at->format('d/m/Y H:i:s')}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"

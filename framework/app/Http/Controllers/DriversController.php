@@ -282,13 +282,15 @@ class DriversController extends Controller {
 			'+263' => '+263');
 		return view("drivers.create", $data);
 	}
-	public function edit(Driver $driver)
+	public function edit($id)
     {
 //        if ($driver->user_type != "D") {
 //			return redirect("drivers");
 //		}
-        $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
-		$vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
+        $driver=Driver::findOrFail($id);
+        $vehicles=VehicleModel::all();
+//        $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
+//        $vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
 		$phone_code = array('+93' => '+93',
 			'+358' => '+358',
 			'+355' => '+355',
@@ -530,7 +532,6 @@ class DriversController extends Controller {
 			'+967' => '+967',
 			'+260' => '+260',
 			'+263' => '+263');
-
 		NotificationUser::where('user_id', auth()->user()->id)
                         ->where('user_type', User::class)
                         ->where(function ($q) {

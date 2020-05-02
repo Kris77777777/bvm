@@ -9,7 +9,7 @@ class FuelModel extends Model {
 	use SoftDeletes;
 	protected $dates = ['deleted_at'];
 	protected $table = "fuel";
-	protected $fillable = ['vehicle_id', 'user_id', 'start_meter', 'reference', 'provience', 'note', 'qty', 'fuel_from', 'cost_per_unit', 'complete', 'date', 'vendor_name', 'mileage_type','checked_by','approved_by','delivery_id','start_meter','reference','noted'];
+	protected $fillable = ['vehicle_id', 'user_id', 'start_meter', 'reference', 'province', 'note', 'qty', 'fuel_from', 'cost_per_unit', 'complete', 'date', 'vendor_name', 'mileage_type','checked_by','approved_by','delivery_id','start_meter','reference','noted'];
 
 	function vehicle_data() {
 
