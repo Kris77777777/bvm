@@ -35,11 +35,11 @@
                             <tr>
                                 <td>{{$index+1}}</td>
                                 <td>{{$tank->product_by_airbag}}(Do)</td>
-                                <td>{{$tank->maximum_oil_height}}mm</td>
-                                <td>{{$tank->maximum_storage_capacity}}L</td>
-                                <td>{{$tank->non_recoverable_amount}}L</td>
-                                <td>{{$tank->the_amount_of_oil_in_the_air}}L</td>
-                                <td>{{$tank->mt}}</td>
+                                <td>{{ number_format($tank->maximum_oil_height, 2, '.', ',')}}mm</td>
+                                <td>{{number_format($tank->maximum_storage_capacity,2,'.',',')}}L</td>
+                                <td>{{number_format($tank->non_recoverable_amount,2,'.',',')}}L</td>
+                                <td>{{number_format($tank->the_amount_of_oil_in_the_air,2,'.',',')}}L</td>
+                                <td>{{number_format($tank->mt,2,'.',',')}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"

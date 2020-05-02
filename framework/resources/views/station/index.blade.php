@@ -32,7 +32,7 @@
                                 <td>{{$index+1}}</td>
                                 <td>{{$station->code}}</td>
                                 <td>{{$station->name}}</td>
-                                <td>{{$station->maximum_storage_capacity}}</td>
+                                <td>{{number_format($station->maximum_storage_capacity,2,'.',',')}}</td>
                                 <td>
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-info dropdown-toggle"

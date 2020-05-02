@@ -43,7 +43,7 @@
                                 </td>
                                 <td>1</td>
                                 <td>str1</td>
-                                <td>{{$row->created_at}}</td>
+                                <td>{{$row->created_at->format('d/m/Y H:i:s')}}</td>
                                 <td>Thida</td>
                                 <td>Saorin Phan</td>
                                 <td>Lacey Hammond</td>
