@@ -5,7 +5,8 @@ return [
         'sale_order' => [
             'approaching' => 'has update status to <b>approaching</b>',
             'arrived' => 'has update status to <b>arrived</b>',
-            'discharged' => 'has update status to <b>discharged</b>'
+            'discharged' => 'has update status to <b>discharged</b>',
+            'completed' => 'has update status to <b>completed</b>'
         ],
         'booking' => [
             'created' => 'has <b>created</b> the booking',
