@@ -118,10 +118,8 @@
                                 @break
                                 @case('confirmed')
                                         color:#3674B3;
-                                @break
                                 @case('approved')
                                         color:#3674B3;
-                                @break
                                 @case('start_delivery')
                                         color:#3674B3;
                                 @break

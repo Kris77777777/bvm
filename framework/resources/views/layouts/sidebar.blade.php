@@ -622,7 +622,7 @@
                 @endif
 
                 @if(checkUserPermissionOr($user_per, ['maintenance-read','maintenance-type-read','vehicle-inspection-read','maintenance-create']))
-                    @if(Request::is('maintenance*') || Request::is('view-vehicle-review*') || (Request::is('vehicle-review*')) ||  Request::is('vehicle/vehicle-reviews-create'))
+                    @if(Request::is('maintenance*') || Request::is('vehicle-inspection*'))
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -671,8 +671,8 @@
                             @endif
                             @if(checkUserPermission($user_per, 'vehicle-inspection-read'))
                                 <li class="nav-item">
-                                    <a href="{{ url('vehicle-reviews')}}"
-                                       class="nav-link @if(Request::is('view-vehicle-review*') || Request::is('vehicle-review*') || Request::is('vehicle/vehicle-reviews-create')) active @endif">
+                                    <a href="{{ url('vehicle-inspection')}}"
+                                       class="nav-link @if(Request::is('vehicle-inspection*')) active @endif">
                                         <i class="fa fa-briefcase nav-icon"></i>
                                         <p>@lang('fleet.vehicle_inspection')</p>
                                     </a>
@@ -688,7 +688,36 @@
                         </ul>
                     </li>
                 @endif
-                @if(checkUserPermissionOr($user_per, ['fuel-read','fuel-create']))
+
+            @if(checkUserPermission($user_per, 'vehicle-inspection-read'))
+                <li class="nav-item has-treeview @if(request()->is('inspection-question*')) menu-open @endif">
+                    <a href="#" class="nav-link @if(request()->is('inspection-question*')) active @endif">
+                        <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
+                        <p>
+                            Inspection Question
+                            <i class="right fa fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview" style="padding-left: 10px;">
+                        <li class="nav-item">
+                            <a href="{{ url('inspection-question')}}"
+                               class="nav-link @if(request()->is('inspection-question*') && !request()->is('inspection-question-group*')) active @endif">
+                                <i class="fa fa-briefcase nav-icon"></i>
+                                Inspection Question
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url('inspection-question-group')}}"
+                               class="nav-link @if(request()->is('inspection-question-group*')) active @endif">
+                                <i class="fa fa-briefcase nav-icon"></i>
+                                Inspection Question Group
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            @endif
+
+            @if(checkUserPermissionOr($user_per, ['fuel-read','fuel-create']))
                     @if(Request::is('fuel*'))
                         @php($class="menu-open")
                         @php($active="active")

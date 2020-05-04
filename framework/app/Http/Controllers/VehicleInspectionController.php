@@ -1,0 +1,167 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Model\VehicleInspection;
+use App\Model\InspectionQuestionGroup;
+use App\Model\VehicleInspectionQuestion;
+use App\Model\VehicleModel;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class VehicleInspectionController extends Controller
+{
+    public function index()
+    {
+        $data = VehicleInspection::with('vehicle', 'creator', 'checker', 'approver')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+                                    ->paginate(request('limit') ?? 15);
+
+        return view('vehicle-inspection.index', compact('data'));
+    }
+
+    public function create()
+    {
+        $vehicles = VehicleModel::get(['license_plate', 'id']);
+
+        $groups = InspectionQuestionGroup::with(['questions' => function($q) {$q->orderBy('sort');}])->orderBy('sort')->get();
+
+        return view('vehicle-inspection.create', compact('vehicles', 'groups'));
+    }
+
+    public function show($id)
+    {
+        $data = VehicleInspection::findOrFail($id);
+
+        $vehicle_inspection_questions = VehicleInspectionQuestion::where('vehicle_inspection_id', $id)->get();
+
+        $vehicles = VehicleModel::get(['license_plate', 'id']);
+
+        $groups = InspectionQuestionGroup::with(['questions' => function($q) {$q->orderBy('sort');}])->orderBy('sort')->get();
+
+        return view('vehicle-inspection.edit', compact('vehicles', 'data', 'groups', 'vehicle_inspection_questions'));
+    }
+
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
+        $request->validate([
+            'vehicle_id' => 'required',
+            'registration_number' => 'required',
+            'meter_reading_outgoing' => 'required|numeric',
+            'meter_reading_incoming' => 'required|numeric',
+        ], [
+            'vehicle_id.required' => 'The vehicle field is required.'
+        ]);
+
+        $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming') + ['created_by' => auth()->user()->id]);
+
+        $data= [];
+        foreach ($request->question_ids as $key => $question_id)
+        {
+            $data[$key] = [
+                'answer' => $question_id,
+                'note' => $request->question_notes[$key]
+            ];
+        }
+
+        $vehicle_inspection->questions()->sync($data);
+
+        DB::commit();
+        return redirect()->to('/vehicle-inspection');
+    }
+
+    public function update($id, Request $request)
+    {
+        DB::beginTransaction();
+        $request->validate([
+            'vehicle_id' => 'required',
+            'registration_number' => 'required',
+            'meter_reading_outgoing' => 'required|numeric',
+            'meter_reading_incoming' => 'required|numeric',
+        ], [
+            'vehicle_id.required' => 'The vehicle field is required.'
+        ]);
+
+        $vehicle_inspection = VehicleInspection::findOrFail($id);
+
+        $vehicle_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming'));
+
+        $data= [];
+        foreach ($request->question_ids as $key => $question_id)
+        {
+            $data[$key] = [
+                'answer' => $question_id,
+                'note' => $request->question_notes[$key]
+            ];
+        }
+
+        $vehicle_inspection->questions()->sync($data);
+
+        DB::commit();
+        return redirect()->to('/vehicle-inspection');
+    }
+
+    public function destroy($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = VehicleInspection::find($id);
+
+            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+
+            $data->delete();
+
+            DB::commit();
+            return redirect()->to('/vehicle-inspection');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
+        }
+    }
+
+    public function checked($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = VehicleInspection::whereNull('checked_by')->find($id);
+
+            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+
+            $data->update([
+                'checked_by' => auth()->user()->id,
+                'checked_at' => now()
+            ]);
+
+            DB::commit();
+            return redirect()->to('/vehicle-inspection');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
+        }
+    }
+
+    public function approve($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = VehicleInspection::whereNull('approved_by')->find($id);
+
+            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+
+            $data->update([
+                'approved_by' => auth()->user()->id,
+                'approved_at' => now()
+            ]);
+
+            DB::commit();
+            return redirect()->to('/vehicle-inspection');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
+        }
+    }
+}

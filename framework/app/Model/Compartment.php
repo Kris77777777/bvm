@@ -30,7 +30,7 @@ class Compartment extends Model
 
     public function prepare_deliveries()
     {
-        return $this->belongsToMany(PrepareDelivery::class, 'booking_compartments', 'prepare_delivery_compartment_id', 'prepare_delivery_id')->where('prepare_deliveries.status', '<>', 'completed');
+        return $this->belongsToMany(PrepareDelivery::class, 'booking_compartments', 'prepare_delivery_compartment_id', 'prepare_delivery_id')->whereNotIN('prepare_deliveries.status', ['completed', 'arrived_in_parking']);
     }
 
     public static function getDirectionOfVehicle($compartment)

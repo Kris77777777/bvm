@@ -159,6 +159,37 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
     });
 
+    //vehicle inspection
+    Route::group(['prefix' => 'vehicle-inspection'], function () {
+        Route::get('/', 'VehicleInspectionController@index');
+        Route::get('/create', 'VehicleInspectionController@create');
+        Route::post('/', 'VehicleInspectionController@store');
+        Route::get('/{id}/edit', 'VehicleInspectionController@show');
+        Route::patch('/{id}', 'VehicleInspectionController@update');
+        Route::delete('/{id}', 'VehicleInspectionController@destroy');
+        Route::post('/checked/{id}', 'VehicleInspectionController@checked');
+        Route::post('/approve/{id}', 'VehicleInspectionController@approve');
+    });
+
+    //inspection question
+    Route::group(['prefix' => 'inspection-question'], function () {
+        Route::get('/', 'InspectionQuestionController@index');
+        Route::get('/create', 'InspectionQuestionController@create');
+        Route::post('/', 'InspectionQuestionController@store');
+        Route::get('/{id}/edit', 'InspectionQuestionController@show');
+        Route::patch('/{id}', 'InspectionQuestionController@update');
+        Route::delete('/{id}', 'InspectionQuestionController@destroy');
+    });
+
+    //inspection question group
+    Route::group(['prefix' => 'inspection-question-group'], function () {
+        Route::get('/', 'InspectionQuestionGroupController@index');
+        Route::get('/create', 'InspectionQuestionGroupController@create');
+        Route::post('/', 'InspectionQuestionGroupController@store');
+        Route::get('/{id}/edit', 'InspectionQuestionGroupController@show');
+        Route::patch('/{id}', 'InspectionQuestionGroupController@update');
+        Route::delete('/{id}', 'InspectionQuestionGroupController@destroy');
+    });
 
     Route::prefix('customers')->group(function () {
         Route::get('/{id}/location','CustomerLocationController@create');

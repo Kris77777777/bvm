@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Model\InspectionQuestion;
+use App\Model\InspectionQuestionGroup;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class InspectionQuestionGroupController extends Controller
+{
+    public function index()
+    {
+        $data = InspectionQuestionGroup::whenSearch(request('search'))
+                                    ->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+                                    ->paginate(request('limit') ?? 15);
+
+        return view('inspection-question-groups.index', compact('data'));
+    }
+
+    public function create()
+    {
+        return view('inspection-question-groups.create');
+    }
+
+    public function show($id)
+    {
+        $data = InspectionQuestionGroup::findOrFail($id);
+
+        return view('inspection-question-groups.edit', compact('data'));
+    }
+
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
+        $request->validate([
+            'name' => 'required',
+            'sort' => 'numeric'
+        ]);
+
+        InspectionQuestionGroup::create($request->only('name', 'sort'));
+
+        DB::commit();
+        return redirect()->to('/inspection-question-group');
+    }
+
+    public function update($id, Request $request)
+    {
+        DB::beginTransaction();
+        $request->validate([
+            'name' => 'required',
+            'sort' => 'numeric'
+        ]);
+
+        $data = InspectionQuestionGroup::findOrFail($id);
+
+        $data->update($request->only('name', 'sort'));
+
+        DB::commit();
+        return redirect()->to('/inspection-question-group');
+    }
+
+    public function destroy($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = InspectionQuestionGroup::find($id);
+
+            if(!$data) return back()->with(['alert_message' => 'Can not delete inspection question group']);
+
+            if(InspectionQuestion::where('group_id', $data->id)->count()) {
+                return back()->with(['alert_message' => 'Inspection Question Group has been use, can not delete']);
+            }
+
+            $data->delete();
+
+            DB::commit();
+            return redirect()->to('/inspection-question-group');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['alert_message' => 'Can not delete inspection question group']);
+        }
+    }
+}

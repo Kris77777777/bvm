@@ -110,19 +110,25 @@
                                                         <td>{{ $product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty') }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <th width="350px">Unconfirmed Inventory Qty</th>
+                                                        <th width="350px">Unassigned Stock For Delivery</th>
                                                         <td>{{ $product->inventory_trackings->where('status', 'pending')->sum('qty') }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <th width="350px">Inventory To Add/Subtract</th>
+                                                        <th width="350px">Reserve Stock<b style="color:red;">*</b></th>
+                                                        <td>
+                                                            <input type="number" class="form-control" name="qty" value="" required>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th width="350px">Inventory To Add/Subtract<b style="color:red;">*</b></th>
                                                         <td>
                                                             <input type="number" class="form-control" name="qty" value="{{old('qty')}}" required>
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <th width="350px">Note</th>
+                                                        <th width="350px">Note<b style="color:red;">*</b></th>
                                                         <td>
-                                                            <textarea rows="3" class="form-control" value="{{old('note')}}" name="note"></textarea>
+                                                            <textarea rows="3" class="form-control" value="{{old('note')}}" name="note" required></textarea>
                                                         </td>
                                                     </tr>
                                                     </tbody>

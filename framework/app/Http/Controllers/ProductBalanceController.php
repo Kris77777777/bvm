@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Model\ProductInventoryTracking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Exception;
 
 class ProductBalanceController extends Controller
 {

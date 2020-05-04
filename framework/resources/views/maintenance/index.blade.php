@@ -174,6 +174,7 @@
                         </tbody>
                     </table>
                 </div>
+                @include('layouts.paginate')
             </div>
         </div>
     </div>

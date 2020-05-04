@@ -297,7 +297,7 @@
                                                                         @click="removeSelectCompartment(index)">Remove
                                                                 </button>
                                                             @else
-                                                                <div class="btn-group" v-if="booking_compartment.status.includes('arrived', 'in_progress')">
+                                                                <div class="btn-group" v-if="booking_compartment.status == 'arrived' || booking_compartment.status == 'in_progress'">
                                                                     <button type="button" class="btn btn-info dropdown-toggle"
                                                                             data-toggle="dropdown">
                                                                         <span class="fa fa-gear"></span>
