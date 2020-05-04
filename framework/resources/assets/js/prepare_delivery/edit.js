@@ -71,7 +71,7 @@ editPrepareDeliver = new Vue({
         },
 
         getSaleOrderColor(status) {
-            if(status == 'arrived' || status == 'in_progress') {
+            if(status == 'arrived' || status == 'in_progress' || status == 'approaching') {
                 return '#3674B3';
             } else if(status == 'discharged') {
                 return '#00ad4e';

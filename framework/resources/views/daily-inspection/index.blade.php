@@ -68,7 +68,7 @@
                                 <td>{{ $list->approver->name ?? 'N/A' }}</td>
                                 <td>{{ $list->approved_at ?? 'N/A' }}</td>
                                 <td>
-                                    @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete']))
+                                    @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete', 'daily-inspection-checked', 'daily-inspection-approve']))
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-info dropdown-toggle"
                                                     data-toggle="dropdown">
@@ -93,13 +93,13 @@
                                                         <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
                                                     </a>
                                                 @endif
-                                                @if(!$list->checked_by)
+                                                @if(!$list->checked_by && checkUserPermission($user_per, 'daily-inspection-checked'))
                                                     <a class="dropdown-item" data-toggle="modal"
                                                        data-target="#checkModal-{{$list->id}}">
                                                         <span aria-hidden="true" class="fa fa-check" style="color: #00ad4e"></span>Checked
                                                     </a>
                                                 @endif
-                                                @if(!$list->approved_by)
+                                                @if(!$list->approved_by && checkUserPermission($user_per, 'daily-inspection-approve'))
                                                     <a class="dropdown-item" data-toggle="modal"
                                                        data-target="#approveModal-{{$list->id}}">
                                                         <span aria-hidden="true" class="fa fa-check-square-o" style="color: #00ad4e"></span>Approve

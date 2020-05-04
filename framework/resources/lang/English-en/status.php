@@ -3,8 +3,9 @@
 return [
     'tracking' => [
         'sale_order' => [
+            'approaching' => 'has update status to <b>approaching</b>',
             'arrived' => 'has update status to <b>arrived</b>',
-            'discharged' => 'has confirmed vehicle <b>discharged</b> from customer location'
+            'discharged' => 'has update status to <b>discharged</b>'
         ],
         'booking' => [
             'created' => 'has <b>created</b> the booking',
