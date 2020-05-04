@@ -63,7 +63,7 @@
                             <td>@if($row->vehicle_id != null && $row->driver_vehicle && $row->driver_vehicle->vehicle) {{$row->driver_vehicle->vehicle->make}}
                                 -{{$row->driver_vehicle->vehicle->model}}
                                 -{{$row->driver_vehicle->vehicle->license_plate}} @endif</td>
-                            <td>{{$row->getMeta('start_date')}}</td>
+                            <td>{{formatDate($row->getMeta('start_date'))}}</td>
                             <td>
                                 <div class="btn-group">
                                     <button type="button" class="btn btn-info dropdown-toggle"

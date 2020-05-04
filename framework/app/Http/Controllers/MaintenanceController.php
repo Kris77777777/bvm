@@ -36,9 +36,24 @@ class MaintenanceController extends Controller
     {
         DB::beginTransaction();
         if($maintenance = Maintenance::withTrashed()->where('id', $request->maintenance_id)->whereDate('deleted_at', now()->format('Y-m-d'))->first()) {
-            $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note') + ['deleted_at' => null]);
+            $maintenance->update([
+                'vehicle_id' => $request->vehicle_id,
+                'km_reading'=> $request->km_reading,
+                'request_date'=>$request->request_date->format('Y-m-d'),
+                'truck_broken_date' => $request->truck_broken_date->format('Y-m-d'),
+                'full_payment_date'=>$request->full_payment_date->format('Y-m-d'),
+                'completed_date' =>$request->completed_date->format('Y-m-d'),
+                'note'=>$request->note,
+                'deleted_at' => null]);
         } else {
-            Maintenance::create($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note'));
+            Maintenance::create([
+                'vehicle_id'=>$request->vehicle_id,
+                'km_reading'=>$request->km_reading,
+                'request_date'=>$request->request_date->format('Y-m-d'),
+                'truck_broken_date'=>$request->truck_broken_date->format('Y-m-d'),
+                'full_payment_date'=>$request->full_payment_date->format('Y-m-d'),
+                'completed_date'=>$request->completed_date->format('Y-m-d'),
+                'note'=>$request->note]);
         }
 
         DB::commit();
@@ -76,7 +91,15 @@ class MaintenanceController extends Controller
 
         if(!$maintenance) back()->withInput()->withErrors('Maintenance not found');
 
-        $maintenance->update($request->only('vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'note'));
+        $maintenance->update([
+                'vehicle_id'=>$request->vehicle_id,
+                'km_reading'=>$request->km_reading,
+                'request_date'=>$request->request_date->format('Y-m-d'),
+                'truck_broken_date'=>$request->truck_broken_date->format('Y-m-d'),
+                'full_payment_date'=>$request->full_payment_date->format('Y-m-d'),
+                'completed_date'=>$request->completed_date->format('Y-m-d'),
+                'note'=>$request->note
+        ]);
         DB::commit();
 
         return redirect()->to('/maintenance');
