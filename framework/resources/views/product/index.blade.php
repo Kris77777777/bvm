@@ -42,7 +42,7 @@
                                 </td>
                                 <td>{{$row->name}}</td>
                                 <td>{{$row->code}}</td>
-                                <td>{{$row->qty}}</td>
+                                <td>{{number_format($row->qty,'2','.',',')}}</td>
                                 <td>{{$row->description}}</td>
                                 <td>
                                     <div class="btn-group">
