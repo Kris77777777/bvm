@@ -76,12 +76,17 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermission($user_per, 'vehicle-inspection-update') && !$list->checked_by && !$list->approved_by)
-                                                    <a class="dropdown-item"
-                                                       href="{{ url("/vehicle-inspection/".$list->id."/edit") }}"> <span
-                                                                aria-hidden="true" class="fa fa-edit"
-                                                                style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-                                                @endif
+                                                <a href="{{url('vehicle-inspection/'.$list->id.'/edit')}}"
+                                                   class="dropdown-item">
+                                                    @if(checkUserPermission($user_per, 'vehicle-inspection-update') && !$list->checked_by && !$list->approved_by)
+                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                        @lang('fleet.edit')
+                                                    @else
+                                                        <span class="fa fa-info-circle" aria-hidden="true"
+                                                              style="color:#275380"></span>
+                                                        @lang('fleet.detail')
+                                                    @endif
+                                                </a>
                                                 @if(checkUserPermission($user_per, 'vehicle-inspection-delete'))
                                                     <a class="dropdown-item" data-toggle="modal"
                                                        data-target="#myModal-{{$list->id}}">

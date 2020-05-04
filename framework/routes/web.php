@@ -191,6 +191,28 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::delete('/{id}', 'InspectionQuestionGroupController@destroy');
     });
 
+    //daily inspection
+    Route::group(['prefix' => 'daily-inspection'], function () {
+        Route::get('/', 'DailyInspectionController@index');
+        Route::get('/create', 'DailyInspectionController@create');
+        Route::post('/', 'DailyInspectionController@store');
+        Route::get('/{id}/edit', 'DailyInspectionController@show');
+        Route::patch('/{id}', 'DailyInspectionController@update');
+        Route::delete('/{id}', 'DailyInspectionController@destroy');
+        Route::post('/checked/{id}', 'DailyInspectionController@checked');
+        Route::post('/approve/{id}', 'DailyInspectionController@approve');
+    });
+
+    //daily inspection question
+    Route::group(['prefix' => 'daily-inspection-question'], function () {
+        Route::get('/', 'DailyInspectionQuestionController@index');
+        Route::get('/create', 'DailyInspectionQuestionController@create');
+        Route::post('/', 'DailyInspectionQuestionController@store');
+        Route::get('/{id}/edit', 'DailyInspectionQuestionController@show');
+        Route::patch('/{id}', 'DailyInspectionQuestionController@update');
+        Route::delete('/{id}', 'DailyInspectionQuestionController@destroy');
+    });
+
     Route::prefix('customers')->group(function () {
         Route::get('/{id}/location','CustomerLocationController@create');
 

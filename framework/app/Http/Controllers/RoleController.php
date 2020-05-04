@@ -24,7 +24,12 @@ class RoleController extends Controller
 
     public function create()
     {
-        $permissions = Permission::with('module', 'action')->get()->groupBy('module.slug');
+        $permissions = Permission::with( 'module', 'action')
+                                ->get()
+                                ->sortBy(function ($permission) {
+                                    return [$permission->module->sort, $permission->id];
+                                })
+                                ->groupBy('module.slug');
 
         return view('roles.create', compact('permissions'));
     }
@@ -35,7 +40,12 @@ class RoleController extends Controller
 
         $data->permissions = $data->permissions()->pluck('id');
 
-        $permissions = Permission::with('module', 'action')->get()->groupBy('module.slug');
+        $permissions = Permission::with( 'module', 'action')
+                                ->get()
+                                ->sortBy(function ($permission) {
+                                    return [$permission->module->sort, $permission->id];
+                                })
+                                ->groupBy('module.slug');
 
         return view('roles.edit', compact('permissions', 'data'));
     }

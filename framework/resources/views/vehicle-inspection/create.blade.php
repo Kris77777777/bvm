@@ -62,6 +62,14 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Note</label>
+                                <div class="input-group">
+                                    {!! Form::textarea('note',null,['class'=>'form-control', 'rows' => 5, 'style' => 'resize: vertical;']) !!}
+                                </div>
+                            </div>
+                        </div>
 
                         @foreach($groups as $group)
                             <div class="col-md-12">

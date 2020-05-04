@@ -3,11 +3,14 @@
 namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class VehicleInspection extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
-        'vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'created_by', 'approved_by', 'checked_by', 'approved_at', 'checked_at'
+        'vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'created_by', 'approved_by', 'checked_by', 'approved_at', 'checked_at', 'note'
     ];
 
     public function questions()

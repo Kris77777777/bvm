@@ -25,6 +25,8 @@ class CreateVehicleInspectionsTable extends Migration
             $table->dateTime('checked_at')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
             $table->dateTime('approved_at')->nullable();
+            $table->text('note')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

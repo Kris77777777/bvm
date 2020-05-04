@@ -29,7 +29,7 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Manage Inspection Question Group
-                        @if(checkUserPermission($user_per, 'vehicle-inspection-create'))
+                        @if(checkUserPermission($user_per, 'inspection-question-group-create'))
                             <a href="{{url("inspection-question-group/create")}}" class="btn btn-warning pull-right">Add
                                 Inspection Question Group</a>
                         @endif
@@ -52,7 +52,7 @@
                                 <td>{{ $list->name }}</td>
                                 <td>{{ $list->sort }}</td>
                                 <td>
-                                    @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
+                                    @if(checkUserPermissionOr($user_per, ['inspection-question-group-update', 'inspection-question-group-delete']))
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-info dropdown-toggle"
                                                     data-toggle="dropdown">
@@ -60,13 +60,13 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermission($user_per, 'vehicle-inspection-update'))
+                                                @if(checkUserPermission($user_per, 'inspection-question-group-update'))
                                                     <a class="dropdown-item"
                                                        href="{{ url("/inspection-question-group/".$list->id."/edit") }}"> <span
                                                                 aria-hidden="true" class="fa fa-edit"
                                                                 style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
                                                 @endif
-                                                @if(checkUserPermission($user_per, 'vehicle-inspection-delete'))
+                                                @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
                                                     <a class="dropdown-item" data-toggle="modal"
                                                        data-target="#myModal-{{$list->id}}">
                                                         <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
@@ -75,7 +75,7 @@
                                             </div>
                                         </div>
 
-                                        @if(checkUserPermission($user_per, 'vehicle-inspection-delete'))
+                                        @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
                                             <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
                                                     <!-- Modal content-->

@@ -689,7 +689,7 @@
                     </li>
                 @endif
 
-            @if(checkUserPermission($user_per, 'vehicle-inspection-read'))
+            @if(checkUserPermissionOr($user_per, ['inspection-question-read', 'inspection-question-group-read']))
                 <li class="nav-item has-treeview @if(request()->is('inspection-question*')) menu-open @endif">
                     <a href="#" class="nav-link @if(request()->is('inspection-question*')) active @endif">
                         <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
@@ -699,20 +699,56 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview" style="padding-left: 10px;">
-                        <li class="nav-item">
-                            <a href="{{ url('inspection-question')}}"
-                               class="nav-link @if(request()->is('inspection-question*') && !request()->is('inspection-question-group*')) active @endif">
-                                <i class="fa fa-briefcase nav-icon"></i>
-                                Inspection Question
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ url('inspection-question-group')}}"
-                               class="nav-link @if(request()->is('inspection-question-group*')) active @endif">
-                                <i class="fa fa-briefcase nav-icon"></i>
-                                Inspection Question Group
-                            </a>
-                        </li>
+                        @if(checkUserPermission($user_per, 'inspection-question-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('inspection-question')}}"
+                                   class="nav-link @if(request()->is('inspection-question*') && !request()->is('inspection-question-group*')) active @endif">
+                                    <i class="fa fa-briefcase nav-icon"></i>
+                                    Inspection Question
+                                </a>
+                            </li>
+                        @endif
+                        @if(checkUserPermission($user_per, 'inspection-question-group-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('inspection-question-group')}}"
+                                   class="nav-link @if(request()->is('inspection-question-group*')) active @endif">
+                                    <i class="fa fa-briefcase nav-icon"></i>
+                                    Inspection Question Group
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </li>
+            @endif
+
+            @if(checkUserPermissionOr($user_per, ['daily-inspection-read', 'daily-inspection-question-read']))
+                <li class="nav-item has-treeview @if(request()->is('daily-inspection*')) menu-open @endif">
+                    <a href="#" class="nav-link @if(request()->is('daily-inspection*')) active @endif">
+                        <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
+                        <p>
+                            Daily Inspection
+                            <i class="right fa fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview" style="padding-left: 10px;">
+                        @if(checkUserPermission($user_per, 'daily-inspection-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('daily-inspection')}}"
+                                   class="nav-link @if(request()->is('daily-inspection*') && !request()->is('daily-inspection-question*')) active @endif">
+                                    <i class="fa fa-briefcase nav-icon"></i>
+                                    Daily Inspection
+                                </a>
+                            </li>
+                        @endif
+                        @if(checkUserPermission($user_per, 'daily-inspection-question-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('daily-inspection-question')}}"
+                                   class="nav-link @if(request()->is('daily-inspection-question*')) active @endif">
+                                    <i class="fa fa-briefcase nav-icon"></i>
+                                    Daily Inspection Question
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </li>
             @endif

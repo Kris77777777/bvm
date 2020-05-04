@@ -54,7 +54,7 @@ class VehicleInspectionController extends Controller
             'vehicle_id.required' => 'The vehicle field is required.'
         ]);
 
-        $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming') + ['created_by' => auth()->user()->id]);
+        $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note') + ['created_by' => auth()->user()->id]);
 
         $data= [];
         foreach ($request->question_ids as $key => $question_id)
@@ -83,9 +83,9 @@ class VehicleInspectionController extends Controller
             'vehicle_id.required' => 'The vehicle field is required.'
         ]);
 
-        $vehicle_inspection = VehicleInspection::findOrFail($id);
+        $vehicle_inspection = VehicleInspection::whereNull('checked_by')->whereNull('approved_by')->findOrFail($id);
 
-        $vehicle_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming'));
+        $vehicle_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note'));
 
         $data= [];
         foreach ($request->question_ids as $key => $question_id)

@@ -17,7 +17,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Eidt Inspection Question Group</h3>
+                    <h3 class="card-title">Edit Inspection Question Group</h3>
                 </div>
 
                 <div class="card-body">
