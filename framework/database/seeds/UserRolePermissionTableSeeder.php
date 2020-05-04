@@ -185,6 +185,11 @@ class UserRolePermissionTableSeeder extends Seeder
                 'sort' => 194,
                 'category' => 'Daily Inspection Management',
                 'slug' => 'daily-inspection-question'
+            ],
+            [
+                'sort' => 111,
+                'category' => 'Product Management',
+                'slug' => 'product-inventory'
             ]
         ]);
 
@@ -205,6 +210,7 @@ class UserRolePermissionTableSeeder extends Seeder
             ['slug' => 'reject'],//10
             ['slug' => 'view'],//11
             ['slug' => 'checked'],//12
+            ['slug' => 'reserve'],//13
         ]);
 
         /**
@@ -244,6 +250,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(31)->actions()->sync([1,2,3,4]);//inspection question group
         Module::find(32)->actions()->sync([1,2,3,4,12,9]);//daily inspection
         Module::find(33)->actions()->sync([1,2,3,4]);//daily inspection question
+        Module::find(34)->actions()->sync([1,2,4,8,10,13]);//daily inspection question
 
         /**
          *  Admin Role

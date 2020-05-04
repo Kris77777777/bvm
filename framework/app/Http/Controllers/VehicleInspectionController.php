@@ -135,8 +135,9 @@ class VehicleInspectionController extends Controller
                 'checked_at' => now()
             ]);
 
+            session()->put('alert_message', 'Vehicle inspection update status successfully');
             DB::commit();
-            return redirect()->to('/vehicle-inspection');
+            return redirect()->to('/vehicle-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
@@ -157,8 +158,9 @@ class VehicleInspectionController extends Controller
                 'approved_at' => now()
             ]);
 
+            session()->put('alert_message', 'Vehicle inspection update status successfully');
             DB::commit();
-            return redirect()->to('/vehicle-inspection');
+            return redirect()->to('/vehicle-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['alert_message' => 'Can not delete vehicle inspection']);

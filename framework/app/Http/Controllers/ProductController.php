@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Core\MediaLib;
 use App\Model\Product;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use App\Http\Requests\ProductRequest;
 use League\Flysystem\Exception;
 
@@ -82,8 +81,8 @@ class ProductController extends Controller
 
             return redirect('/product');
         } catch (Exception $exception) {
+            report($exception);
         }
-        report($exception);
     }
 
     public function list()

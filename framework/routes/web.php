@@ -161,56 +161,56 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 
     //vehicle inspection
     Route::group(['prefix' => 'vehicle-inspection'], function () {
-        Route::get('/', 'VehicleInspectionController@index');
-        Route::get('/create', 'VehicleInspectionController@create');
-        Route::post('/', 'VehicleInspectionController@store');
-        Route::get('/{id}/edit', 'VehicleInspectionController@show');
-        Route::patch('/{id}', 'VehicleInspectionController@update');
-        Route::delete('/{id}', 'VehicleInspectionController@destroy');
-        Route::post('/checked/{id}', 'VehicleInspectionController@checked');
-        Route::post('/approve/{id}', 'VehicleInspectionController@approve');
+        Route::get('/', 'VehicleInspectionController@index')->middleware('permission:vehicle-inspection-read');
+        Route::get('/create', 'VehicleInspectionController@create')->middleware('permission:vehicle-inspection-create');
+        Route::post('/', 'VehicleInspectionController@store')->middleware('permission:vehicle-inspection-create');
+        Route::get('/{id}/edit', 'VehicleInspectionController@show')->middleware('permission:vehicle-inspection-read');
+        Route::patch('/{id}', 'VehicleInspectionController@update')->middleware('permission:vehicle-inspection-update');
+        Route::delete('/{id}', 'VehicleInspectionController@destroy')->middleware('permission:vehicle-inspection-delete');
+        Route::post('/checked/{id}', 'VehicleInspectionController@checked')->middleware('permission:vehicle-inspection-checked');
+        Route::post('/approve/{id}', 'VehicleInspectionController@approve')->middleware('permission:vehicle-inspection-approve');
     });
 
     //inspection question
     Route::group(['prefix' => 'inspection-question'], function () {
-        Route::get('/', 'InspectionQuestionController@index');
-        Route::get('/create', 'InspectionQuestionController@create');
-        Route::post('/', 'InspectionQuestionController@store');
-        Route::get('/{id}/edit', 'InspectionQuestionController@show');
-        Route::patch('/{id}', 'InspectionQuestionController@update');
-        Route::delete('/{id}', 'InspectionQuestionController@destroy');
+        Route::get('/', 'InspectionQuestionController@index')->middleware('permission:inspection-question-read');
+        Route::get('/create', 'InspectionQuestionController@create')->middleware('permission:inspection-question-create');
+        Route::post('/', 'InspectionQuestionController@store')->middleware('permission:inspection-question-create');
+        Route::get('/{id}/edit', 'InspectionQuestionController@show')->middleware('permission:inspection-question-update');
+        Route::patch('/{id}', 'InspectionQuestionController@update')->middleware('permission:inspection-question-update');
+        Route::delete('/{id}', 'InspectionQuestionController@destroy')->middleware('permission:inspection-question-delete');
     });
 
     //inspection question group
     Route::group(['prefix' => 'inspection-question-group'], function () {
-        Route::get('/', 'InspectionQuestionGroupController@index');
-        Route::get('/create', 'InspectionQuestionGroupController@create');
-        Route::post('/', 'InspectionQuestionGroupController@store');
-        Route::get('/{id}/edit', 'InspectionQuestionGroupController@show');
-        Route::patch('/{id}', 'InspectionQuestionGroupController@update');
-        Route::delete('/{id}', 'InspectionQuestionGroupController@destroy');
+        Route::get('/', 'InspectionQuestionGroupController@index')->middleware('permission:inspection-question-group-read');
+        Route::get('/create', 'InspectionQuestionGroupController@create')->middleware('permission:inspection-question-group-create');
+        Route::post('/', 'InspectionQuestionGroupController@store')->middleware('permission:inspection-question-group-create');
+        Route::get('/{id}/edit', 'InspectionQuestionGroupController@show')->middleware('permission:inspection-question-group-update');
+        Route::patch('/{id}', 'InspectionQuestionGroupController@update')->middleware('permission:inspection-question-group-update');
+        Route::delete('/{id}', 'InspectionQuestionGroupController@destroy')->middleware('permission:inspection-question-group-delete');
     });
 
     //daily inspection
     Route::group(['prefix' => 'daily-inspection'], function () {
-        Route::get('/', 'DailyInspectionController@index');
-        Route::get('/create', 'DailyInspectionController@create');
-        Route::post('/', 'DailyInspectionController@store');
-        Route::get('/{id}/edit', 'DailyInspectionController@show');
-        Route::patch('/{id}', 'DailyInspectionController@update');
-        Route::delete('/{id}', 'DailyInspectionController@destroy');
-        Route::post('/checked/{id}', 'DailyInspectionController@checked');
-        Route::post('/approve/{id}', 'DailyInspectionController@approve');
+        Route::get('/', 'DailyInspectionController@index')->middleware('permission:daily-inspection-read');
+        Route::get('/create', 'DailyInspectionController@create')->middleware('permission:daily-inspection-create');
+        Route::post('/', 'DailyInspectionController@store')->middleware('permission:daily-inspection-create');
+        Route::get('/{id}/edit', 'DailyInspectionController@show')->middleware('permission:daily-inspection-read');
+        Route::patch('/{id}', 'DailyInspectionController@update')->middleware('permission:daily-inspection-update');
+        Route::delete('/{id}', 'DailyInspectionController@destroy')->middleware('permission:daily-inspection-delete');
+        Route::post('/checked/{id}', 'DailyInspectionController@checked')->middleware('permission:daily-inspection-checked');
+        Route::post('/approve/{id}', 'DailyInspectionController@approve')->middleware('permission:daily-inspection-approve');
     });
 
     //daily inspection question
     Route::group(['prefix' => 'daily-inspection-question'], function () {
-        Route::get('/', 'DailyInspectionQuestionController@index');
-        Route::get('/create', 'DailyInspectionQuestionController@create');
-        Route::post('/', 'DailyInspectionQuestionController@store');
-        Route::get('/{id}/edit', 'DailyInspectionQuestionController@show');
-        Route::patch('/{id}', 'DailyInspectionQuestionController@update');
-        Route::delete('/{id}', 'DailyInspectionQuestionController@destroy');
+        Route::get('/', 'DailyInspectionQuestionController@index')->middleware('permission:daily-inspection-question-read');
+        Route::get('/create', 'DailyInspectionQuestionController@create')->middleware('permission:daily-inspection-question-create');
+        Route::post('/', 'DailyInspectionQuestionController@store')->middleware('permission:daily-inspection-question-create');
+        Route::get('/{id}/edit', 'DailyInspectionQuestionController@show')->middleware('permission:daily-inspection-question-update');
+        Route::patch('/{id}', 'DailyInspectionQuestionController@update')->middleware('permission:daily-inspection-question-update');
+        Route::delete('/{id}', 'DailyInspectionQuestionController@destroy')->middleware('permission:daily-inspection-question-delete');
     });
 
     Route::prefix('customers')->group(function () {
@@ -248,9 +248,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::get('/list', 'ProductController@list');
 
         Route::prefix('balance')->group(function () {
-            Route::post('/store', 'ProductBalanceController@store');
+            Route::post('/store', 'ProductBalanceController@store')->middleware('permission:product-inventory-create');
             Route::post('/status/{id}', 'ProductBalanceController@updateStatus');
-            Route::delete('/{id}', 'ProductBalanceController@destroy');
+            Route::delete('/{id}', 'ProductBalanceController@destroy')->middleware('permission:product-inventory-delete');
+            Route::post('/reserve/{id}', 'ProductBalanceController@updateReserve')->middleware('permission:product-inventory-reserve');
         });
     });
 

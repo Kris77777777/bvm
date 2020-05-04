@@ -621,8 +621,8 @@
                     </li>
                 @endif
 
-                @if(checkUserPermissionOr($user_per, ['maintenance-read','maintenance-type-read','vehicle-inspection-read','maintenance-create']))
-                    @if(Request::is('maintenance*') || Request::is('vehicle-inspection*'))
+                @if(checkUserPermissionOr($user_per, ['maintenance-read','maintenance-type-read','maintenance-create']))
+                    @if(Request::is('maintenance*'))
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -669,15 +669,6 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per, 'vehicle-inspection-read'))
-                                <li class="nav-item">
-                                    <a href="{{ url('vehicle-inspection')}}"
-                                       class="nav-link @if(Request::is('vehicle-inspection*')) active @endif">
-                                        <i class="fa fa-briefcase nav-icon"></i>
-                                        <p>@lang('fleet.vehicle_inspection')</p>
-                                    </a>
-                                </li>
-                            @endif
                             {{--                            <li class="nav-item">--}}
                             {{--                                <a href="{{ url('work_order/logs') }}"--}}
                             {{--                                   class="nav-link @if(Request::is('maintenance/logs')) active @endif">--}}
@@ -689,16 +680,25 @@
                     </li>
                 @endif
 
-            @if(checkUserPermissionOr($user_per, ['inspection-question-read', 'inspection-question-group-read']))
-                <li class="nav-item has-treeview @if(request()->is('inspection-question*')) menu-open @endif">
-                    <a href="#" class="nav-link @if(request()->is('inspection-question*')) active @endif">
+            @if(checkUserPermissionOr($user_per, ['inspection-question-read', 'inspection-question-group-read', 'vehicle-inspection-read', 'daily-inspection-read', 'daily-inspection-question-read']))
+                <li class="nav-item has-treeview @if(request()->is('inspection-question*', 'vehicle-inspection*', 'daily-inspection*')) menu-open @endif">
+                    <a href="#" class="nav-link @if(request()->is('inspection-question*', 'vehicle-inspection*', 'daily-inspection*')) active @endif">
                         <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
                         <p>
-                            Inspection Question
+                            Inspection
                             <i class="right fa fa-angle-left"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview" style="padding-left: 10px;">
+                        @if(checkUserPermission($user_per, 'vehicle-inspection-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('vehicle-inspection')}}"
+                                   class="nav-link @if(Request::is('vehicle-inspection*')) active @endif">
+                                    <i class="fa fa-briefcase nav-icon"></i>
+                                    <p>@lang('fleet.vehicle_inspection')</p>
+                                </a>
+                            </li>
+                        @endif
                         @if(checkUserPermission($user_per, 'inspection-question-read'))
                             <li class="nav-item">
                                 <a href="{{ url('inspection-question')}}"
@@ -717,20 +717,6 @@
                                 </a>
                             </li>
                         @endif
-                    </ul>
-                </li>
-            @endif
-
-            @if(checkUserPermissionOr($user_per, ['daily-inspection-read', 'daily-inspection-question-read']))
-                <li class="nav-item has-treeview @if(request()->is('daily-inspection*')) menu-open @endif">
-                    <a href="#" class="nav-link @if(request()->is('daily-inspection*')) active @endif">
-                        <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
-                        <p>
-                            Daily Inspection
-                            <i class="right fa fa-angle-left"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview" style="padding-left: 10px;">
                         @if(checkUserPermission($user_per, 'daily-inspection-read'))
                             <li class="nav-item">
                                 <a href="{{ url('daily-inspection')}}"

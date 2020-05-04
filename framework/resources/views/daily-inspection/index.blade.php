@@ -50,6 +50,7 @@
                             <th>Checked Date</th>
                             <th>Approved By</th>
                             <th>Approved Date</th>
+                            <th>Status</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -67,8 +68,15 @@
                                 <td>{{ $list->checked_at ?? 'N/A' }}</td>
                                 <td>{{ $list->approver->name ?? 'N/A' }}</td>
                                 <td>{{ $list->approved_at ?? 'N/A' }}</td>
+                                <td style="color:
+                                @if($list->approved_by)
+                                        #00ad4e
+                                @elseif($list->checked_by)
+                                        #3674B3
+                                @endif
+                                ">{{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}</th>
                                 <td>
-                                    @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete', 'daily-inspection-checked', 'daily-inspection-approve']))
+                                    @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete']))
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-info dropdown-toggle"
                                                     data-toggle="dropdown">
@@ -91,18 +99,6 @@
                                                     <a class="dropdown-item" data-toggle="modal"
                                                        data-target="#myModal-{{$list->id}}">
                                                         <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                    </a>
-                                                @endif
-                                                @if(!$list->checked_by && checkUserPermission($user_per, 'daily-inspection-checked'))
-                                                    <a class="dropdown-item" data-toggle="modal"
-                                                       data-target="#checkModal-{{$list->id}}">
-                                                        <span aria-hidden="true" class="fa fa-check" style="color: #00ad4e"></span>Checked
-                                                    </a>
-                                                @endif
-                                                @if(!$list->approved_by && checkUserPermission($user_per, 'daily-inspection-approve'))
-                                                    <a class="dropdown-item" data-toggle="modal"
-                                                       data-target="#approveModal-{{$list->id}}">
-                                                        <span aria-hidden="true" class="fa fa-check-square-o" style="color: #00ad4e"></span>Approve
                                                     </a>
                                                 @endif
                                             </div>
@@ -129,60 +125,6 @@
                                                                 {{ method_field('delete') }}
                                                                 <button class="btn btn-danger" type="sumit"
                                                                         data-submit="">@lang('fleet.delete')</button>
-                                                                <button type="button" class="btn btn-default"
-                                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                        @if(!$list->checked_by)
-                                            <div id="checkModal-{{$list->id}}" class="modal fade" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title">Checked</h4>
-                                                            <button type="button" class="close" data-dismiss="modal">
-                                                                &times;
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            <p>Are you sure you have checked this daily inspection?</p>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <form action="{{ url('daily-inspection/checked/' . $list->id) }}"
-                                                                  method="post">
-                                                                @csrf
-                                                                <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
-                                                                <button type="button" class="btn btn-default"
-                                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                        @if(!$list->approved_by)
-                                            <div id="approveModal-{{$list->id}}" class="modal fade" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title">Approve</h4>
-                                                            <button type="button" class="close" data-dismiss="modal">
-                                                                &times;
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            <p>Are you sure you want to approve this daily inspection?</p>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <form action="{{ url('daily-inspection/approve/' . $list->id) }}"
-                                                                  method="post">
-                                                                @csrf
-                                                                <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
                                                                 <button type="button" class="btn btn-default"
                                                                         data-dismiss="modal">@lang('fleet.close')</button>
                                                             </form>

@@ -114,7 +114,7 @@ class DailyInspectionController extends Controller
             $data->delete();
 
             DB::commit();
-            return redirect()->to('/daily-inspection');
+            return redirect()->to('/daily-inspection/');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['alert_message' => 'Can not delete daily inspection']);
@@ -135,8 +135,9 @@ class DailyInspectionController extends Controller
                 'checked_at' => now()
             ]);
 
+            session()->put('alert_message', 'Daily inspection update status successfully');
             DB::commit();
-            return redirect()->to('/daily-inspection');
+            return redirect()->to('/daily-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['alert_message' => 'Can not delete daily inspection']);
@@ -157,8 +158,9 @@ class DailyInspectionController extends Controller
                 'approved_at' => now()
             ]);
 
+            session()->put('alert_message', 'Daily inspection update status successfully');
             DB::commit();
-            return redirect()->to('/daily-inspection');
+            return redirect()->to('/daily-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['alert_message' => 'Can not delete daily inspection']);
