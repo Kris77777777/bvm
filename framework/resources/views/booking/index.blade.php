@@ -320,14 +320,23 @@
                 dataType: 'json',
             }).done(function (data) {
                 if (data.success) {
-                    alert('Confirm booking successfully.');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Confirm booking successfully!',
+                    });
                     location.reload();
                 } else {
-                    alert(data.message)
+                    $.alert({
+                        title: 'Message!',
+                        content: data.message,
+                    });
                 }
             }).fail(function (e) {
                 console.log(e);
-                alert("Someting weng wrong");
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
             });
         }
 
@@ -341,7 +350,10 @@
                 data: {id: id},
                 dataType: 'json',
             }).done(function () {
-                alert('Cancel booking successfully.');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Cancel booking successfully.',
+                });
                 location.reload();
             }).fail(function () {
                 // location.reload();

@@ -38,7 +38,10 @@ new Vue({
                 if(response.data.success){
                     this.quick_booking_info=response.data.data;
                 }else {
-                    alert('Could not get quick booking data')
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Could not get quick booking data!',
+                    });
                 }
             });
 
@@ -49,7 +52,10 @@ new Vue({
                     this.locations = response.data.data;
                     this.getTruck();
                 } else {
-                    alert('Could not location get data');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Could not get location data!',
+                    });
                 }
             });
     },
@@ -64,7 +70,10 @@ new Vue({
                         }
                     }
                     else {
-                        alert('Could not get driver data');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Could not get driver data!',
+                        });
                     }
                 })
         },
@@ -82,10 +91,16 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/booking');
                 } else {
-                    alert('Cannot update booking');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Can not update booking!',
+                    });
                 }
             }).catch(err => {
-                alert('Cannot update booking');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Can not update booking!',
+                });
             })
         },
 
@@ -106,10 +121,16 @@ new Vue({
 
                     $('#myModal').modal('hide');
                 } else {
-                    alert('Compartment already booked.');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Compartment already booked!',
+                    });
                 }
             } else {
-                alert('Please select product and compartment.');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Please select product and compartment!',
+                });
             }
         },
 

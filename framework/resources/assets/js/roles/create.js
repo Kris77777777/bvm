@@ -16,14 +16,20 @@ createRole = new Vue({
                 if (response.data.success) {
                     window.location.href = '/roles';
                 } else {
-                    alert(response.data.message);
+                    $.alert({
+                        title: 'Message!',
+                        content: response.data.message,
+                    });
                     hideLoading()
                 }
                 this.button_submit = true;
             }).catch(error => {
                 this.button_submit = true;
                 hideLoading();
-                alert('Can not add role');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Can not add role!',
+                });
                 console.log(error)
             })
         },

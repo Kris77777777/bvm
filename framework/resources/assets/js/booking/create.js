@@ -23,7 +23,10 @@ new Vue({
                         location_select2.val(null).trigger('change');
                         this.resetSelect2Options(location_select2);
                     } else {
-                        alert('Could not get location data');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Could not get location data!',
+                        });
                     }
                 });
         },
@@ -35,7 +38,10 @@ new Vue({
             //     return false;
             // }
             if(!this.expected_at){
-                alert('Please fill expected delivery field');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Please fill expected delivery field!',
+                });
                 return false;
             }
             this.$validator.validateAll().then((result) => {
@@ -49,10 +55,16 @@ new Vue({
                     if(res.data.success) {
                         window.location.replace(url + '/booking');
                     } else {
-                        alert('Can not create booking');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Can not create booking!',
+                        });
                     }
                 }).catch(err => {
-                    alert('Can not create booking');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Can not create booking!',
+                    });
                 })
                 } else {
                     window.scrollTo(0, 0);
@@ -85,12 +97,18 @@ new Vue({
         addProductCompartment()
         {
             if(!this.temp_product_compartment.location_id || !this.temp_product_compartment.compartment_id || !this.temp_product_compartment.product_id) {
-                alert('Please fill all field to add new sale order.');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Please fill all field to add new sale order!',
+                });
                 return false;
             }
 
             if(this.product_compartments.findIndex(item => item.compartment_id === this.temp_product_compartment.compartment_id) !== -1) {
-                alert('Compartment already added.');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Compartment already added!',
+                });
                 return false;
             }
 

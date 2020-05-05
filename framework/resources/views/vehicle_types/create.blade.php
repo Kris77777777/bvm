@@ -102,7 +102,8 @@ input:checked + .slider:before {
 <div class="form-group col-md-4">
  {!! Form::label('icon', __('fleet.icon_img'), ['class' => 'form-label']) !!}
 <br>
- {!! Form::file('icon',null,['class' => 'form-control']) !!}
+{{-- {!! Form::file('icon',null,['class' => 'form-control']) !!}--}}
+    <input type="file" name="icon" accept=".png, .jpg, .jpeg">
 </div>
  <div class="form-group col-md-4">
  {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}<b style="color: red">*</b>

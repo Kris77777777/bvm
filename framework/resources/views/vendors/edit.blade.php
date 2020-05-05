@@ -36,7 +36,7 @@
         <a href="{{ asset('uploads/'.$data->photo) }}" target="_blank">View</a>
       @endif
       <br>
-     {!! Form::file('photo',null,['class' => 'form-control']) !!}
+        <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg">
    </div>
   </div>
 

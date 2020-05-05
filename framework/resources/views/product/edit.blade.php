@@ -75,7 +75,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <td>
-                                            <input type="file" name="product_image" class="form-control" id="product_image" onchange='openFile(event)'>
+                                            <input type="file" name="product_image" class="form-control" id="product_image" onchange='openFile(event)' accept=".png, .jpg, .jpeg">
                                             @if($product->image != null)
                                                 <img src="{{URL::to('./uploads')}}/{{$product->image}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
                                                 <input type="hidden" name="image_hidden" value="{{$product->image}}" id='hidden'>

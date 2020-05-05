@@ -155,7 +155,7 @@
                                     <div class="form-group">
                                         <label>Logo <span style="color: red">*</span></label>
                                         <div class="custom-file">
-                                            <input type="file" @change="uploadImageLogo" id="logo" name="logo" class="form-control" required>
+                                            <input type="file" @change="uploadImageLogo" id="logo" name="logo" class="form-control" required  accept=".png, .jpg, .jpeg" >
                                         </div>
                                     </div>
                                 </div>

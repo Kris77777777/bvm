@@ -29,7 +29,8 @@
 <div class="form-group">
  {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 <br>
- {!! Form::file('photo',null,['class' => 'form-control','required']) !!}
+{{-- {!! Form::file('photo',null,['class' => 'form-control','required']) !!}--}}
+    <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg">
 </div>
 </div>
 

@@ -92,10 +92,16 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {
-                    alert('Can not create customer');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Can not create customer!',
+                    });
                 }
             }).catch(err => {
-                alert('Can not create customer');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Can not create customer!',
+                });
             });
         },
 

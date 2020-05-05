@@ -19,7 +19,7 @@ class FuelController extends Controller {
 	        $q->where('id', 'LIKE', '%' . $search . '%');
         }
 	    if(filled($sort)){
-	        $q=FuelModel::orderBy('id', $sort);
+	        $q->orderBy('id', $sort);
         }
         $data['data']= $q->paginate(5);
 

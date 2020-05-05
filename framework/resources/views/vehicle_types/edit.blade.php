@@ -107,7 +107,8 @@ input:checked + .slider:before {
  <a href="{{asset('/uploads/'.$vehicle_type->icon)}}" target="blank">@lang('fleet.view')</a>
  @endif
 <br>
- {!! Form::file('icon',null,['class' => 'form-control']) !!}
+{{-- {!! Form::file('icon',null,['class' => 'form-control']) !!}--}}
+    <input type="file" name="icon" accept=".png, .jpg, .jpeg">
 </div>
  <div class="form-group col-md-4">
  {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
