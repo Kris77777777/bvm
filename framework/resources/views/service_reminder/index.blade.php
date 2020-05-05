@@ -63,14 +63,15 @@
 
                                 </td>
                                 <td>
-                                    @lang('fleet.date'): {{$reminder->last_date}}
+                                    @lang('fleet.date'): {{$reminder->last_date ? date("d-m-Y", strtotime($reminder->last_date)) : null}}
                                     <br>
                                     @lang('fleet.meter'): {{$reminder->last_meter}}
                                 </td>
                                 <td>
                                     @php($interval = substr($reminder->services->overdue_unit,0,-3))
                                     @php($int = $reminder->services->overdue_time.$interval)
-                                    {{ $date = date('Y-m-d', strtotime($int, strtotime(date('Y-m-d')))) }}
+                                    @php($date = date('Y-m-d', strtotime($int, strtotime(date('Y-m-d')))))
+                                    {{ date('d-m-Y', strtotime($int, strtotime(date('Y-m-d')))) }}
                                     <br>
                                     @php   ($to = \Carbon\Carbon::now())
 

@@ -12,7 +12,17 @@ use Illuminate\Http\Request;
 
 class FuelController extends Controller {
 	public function index() {
-		$data['data'] = FuelModel::orderBy('id', 'desc')->where('deleted_at', null)->get();
+	    $search = request()->get('search');
+	    $sort=request()->get('sort');
+	    $q = FuelModel::where('deleted_at', null);
+	    if(filled($search)) {
+	        $q->where('id', 'LIKE', '%' . $search . '%');
+        }
+	    if(filled($sort)){
+	        $q=FuelModel::orderBy('id', $sort);
+        }
+        $data['data']= $q->paginate(5);
+
 		return view('fuel.index', $data);
 	}
 	public function create() {

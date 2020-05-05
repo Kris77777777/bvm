@@ -2,123 +2,316 @@
 @section("breadcrumb")
     <li class="breadcrumb-item active">Fuel</li>
 @endsection
+@section('extra_css')
+{{--    <style type="text/css">--}}
+{{--        .table-responsive-stack tr {--}}
+{{--            display: -webkit-box;--}}
+{{--            display: -ms-flexbox;--}}
+{{--            display: flex;--}}
+{{--            -webkit-box-orient: horizontal;--}}
+{{--            -webkit-box-direction: normal;--}}
+{{--            -ms-flex-direction: row;--}}
+{{--            flex-direction: row;--}}
+{{--        }--}}
+
+{{--        .table-responsive-stack td,--}}
+{{--        .table-responsive-stack th {--}}
+{{--            display: block;--}}
+{{--            /*--}}
+{{--               flex-grow | flex-shrink | flex-basis   */--}}
+{{--            -ms-flex: 1 1 auto;--}}
+{{--            flex: 1 1 auto;--}}
+{{--        }--}}
+
+{{--        .table-responsive-stack .table-responsive-stack-thead {--}}
+{{--            font-weight: bold;--}}
+{{--        }--}}
+
+{{--        @media screen and (max-width: 768px) {--}}
+{{--            #search_form{--}}
+{{--                float:left;--}}
+{{--            }--}}
+{{--            .table-responsive-stack tr {--}}
+{{--                -webkit-box-orient: vertical;--}}
+{{--                -webkit-box-direction: normal;--}}
+{{--                -ms-flex-direction: column;--}}
+{{--                flex-direction: column;--}}
+{{--                border-bottom: 3px solid #ccc;--}}
+{{--                display: block;--}}
+
+{{--            }--}}
+
+{{--            /*  IE9 FIX   */--}}
+{{--            .table-responsive-stack td {--}}
+{{--                float: left \9;--}}
+{{--                width: 100%;--}}
+{{--            }--}}
+{{--        }--}}
+{{--    </style>--}}
+<link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">
+@endsection
 @section('content')
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card card-success">
-                <div class="card-header">
-                    <h3 class="card-title">Fuel
-                        @if(checkUserPermission($user_per, 'fuel-create'))
-                            <a href="{{url("fuel/create")}}" class="btn btn-warning pull-right">
-                                Add Fuel
-                            </a>
-                        @endif
-                    </h3>
-                </div>
-                <div class="card-body table-responsive">
-                    <table class="table" id="data_table" style="padding-bottom: 25px">
-                        <thead class="thead-inverse">
-                        <tr>
-                            <th></th>
-                            <th>Vehicle</th>
-                            <th>Location Customer</th>
-                            <th>Created Date</th>
-                            <th>Prepare By</th>
-                            <th>Check By</th>
-                            <th>Approved By</th>
-                            <th>@lang('fleet.action')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($data as $row)
-                            <tr>
-                                <td>
+   <div class="row">
+       <div class="col-md-12">
+           <div class="card card-success">
+               <div class="card-header">
+                   <h3 class="card-title">Fuel
+                       @if(checkUserPermission($user_per, 'fuel-create'))
+                           <a href="{{url("fuel/create")}}" class="btn btn-warning pull-right">
+                               Add Fuel
+                           </a>
+                       @endif
+                   </h3>
+               </div>
+               <div class="card-body">
+                   <div class="row">
+                       <div class="col-md-6">
+                           <form action="{{route('fuel.index')}}" method="get" class="form-inline pull-left">
+                               <div class="form-group">
+                               <label for="sel1">Sort By ID:</label>
+                               <select class="form-control" name="sort" onchange="this.form.submit()">
+                                   <option value="desc">Descending</option>
+                                   <option value="asc">Ascending</option>
+                               </select>
+                               </div>
+                           </form>
+                       </div>
+                       <div class="col-md-6" >
+                           <form action="{{route('fuel.index')}}" method="GET" class="form-inline pull-right" id="search_form">
+                               <div class="input-group">
+                                   <input class="form-control" type="text" name="search"
+                                          value="{{ request()->get('search') }}" placeholder="Search">
+                                   <input type="hidden" name="page" value="1">
+                                   <div class="input-group-append">
+                                       <button class="btn btn-success" type="submit" title="Search">
+                                           <i class="icon-magnifier"></i>
+                                           <span>Search</span>
+                                       </button>
+                                       <button class="btn btn-danger" type="button" name="clear" title="Clear">
+                                           <a href="{{route('fuel.index')}}" style="color: white">
+                                               <i class="icon-refresh"></i>
+                                               <span>Clear</span>
+                                           </a>
+                                       </button>
+                                   </div>
+                               </div>
+                           </form>
+                       </div>
+                   </div>
+                   <br>
+                   <table class="table table-bordered table-striped table-responsive-stack" id="tableOne">
+                       <thead>
+                       <tr>
+                           <th>Vehicle</th>
+                           <th>Color</th>
+                           <th>Taste</th>
+                           <th>Vehicle</th>
+                           <th>Color</th>
+                           <th>Taste</th>
+                           <th>Vehicle</th>
+                           <th>Color</th>
+                       </tr>
+                       </thead>
+                       <tbody>
+                       @if($data !="")
+                           @foreach($data as $row)
+                               <tr>
+                                   <td>
+                                       @if($row->image != null)
+                                           <img src="{{URL::to('./uploads')}}/f1f0f86e-a465-4a79-8a53-1ffe6baa2c5b.png"
+                                                style='width: 70px;height: 70px;'>
+                                       @else
+                                           <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
+                                       @endif
+                                   </td>
+                                   <td>{{$row->id}}</td>
+                                   <td>str1</td>
+                                   <td>{{$row->created_at->format('d/m/Y H:i:s')}}</td>
+                                   <td>{{$row->start_meter}}</td>
+                                   <td>{{$row->fuel_from}}</td>
+                                   <td>{{$row->cost_per_unit}}</td>
+                                   <td>
+                                       <div class="btn-group">
+                                           <button type="button" class="btn btn-info dropdown-toggle"
+                                                   data-toggle="dropdown">
+                                               <span class="fa fa-gear"></span>
+                                               <span class="sr-only">Toggle Dropdown</span>
+                                           </button>
+                                           <div class="dropdown-menu custom" role="menu">
+                                               @if(checkUserPermission($user_per, 'fuel-update'))
+                                                   <a class="dropdown-item"
+                                                      href="{{ url("fuel/".$row->id."/edit")}}"><span
+                                                               aria-hidden="true"
+                                                               class="fa fa-edit"
+                                                               style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                   </a>
+                                               @endif
+                                               @if(checkUserPermission($user_per, 'fuel-delete'))
+                                                   <a class="dropdown-item" data-id="" data-toggle="modal"
+                                                      data-target="#myModal"><span class="fa fa-trash"
+                                                                                   aria-hidden="true"
+                                                                                   style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                   </a>
+                                               @endif
+                                           </div>
+                                       </div>
 
-                                    {{--                                    @if($row->image != null)--}}
-                                    <img src="{{URL::to('./uploads')}}/f1f0f86e-a465-4a79-8a53-1ffe6baa2c5b.png"
-                                         style='width: 70px;height: 70px;'>
-                                    {{--                                    @else--}}
-                                    {{--                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">--}}
-                                    {{--                                    @endif--}}
-                                </td>
-                                <td>1</td>
-                                <td>str1</td>
-                                <td>{{$row->created_at->format('d/m/Y H:i:s')}}</td>
-                                <td>Thida</td>
-                                <td>Saorin Phan</td>
-                                <td>Lacey Hammond</td>
-                                <td>
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, 'fuel-update'))
-                                                <a class="dropdown-item"
-                                                   href="{{ url("fuel/".$row->id."/edit")}}"><span aria-hidden="true"
-                                                                                                   class="fa fa-edit"
-                                                                                                   style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                                </a>
-                                            @endif
-                                            @if(checkUserPermission($user_per, 'fuel-delete'))
-                                                <a class="dropdown-item" data-id="" data-toggle="modal"
-                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </div>
+                                       {!! Form::open(['url' => 'fuel/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_']) !!}
 
-                                    {!! Form::open(['url' => 'fuel/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_']) !!}
+                                       {!! Form::hidden("id") !!}
 
-                                    {!! Form::hidden("id") !!}
+                                       {!! Form::close() !!}
+                                   </td>
+                               </tr>
+                           @endforeach
+                       @else
+                           <tr>
+                               <td style="text-align: center">No Data</td>
+                           </tr>
+                       @endif
+                       </tbody>
+                   </table>
+                   {{--                    <table class="table" id="data_table" style="padding-bottom: 25px">--}}
+                   {{--                        <thead class="thead-inverse">--}}
+                   {{--                        <tr>--}}
+                   {{--                            <th></th>--}}
+                   {{--                            <th>Vehicle</th>--}}
+                   {{--                            <th>Location Customer</th>--}}
+                   {{--                            <th>Created Date</th>--}}
+                   {{--                            <th>Prepare By</th>--}}
+                   {{--                            <th>Check By</th>--}}
+                   {{--                            <th>Approved By</th>--}}
+                   {{--                            <th>@lang('fleet.action')</th>--}}
+                   {{--                        </tr>--}}
+                   {{--                        </thead>--}}
+                   {{--                        <tbody>--}}
+                   {{--                        @foreach($data as $row)--}}
+                   {{--                            <tr>--}}
+                   {{--                                <td>--}}
 
-                                    {!! Form::close() !!}
-                                </td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
+                   {{--                                    --}}{{--                                    @if($row->image != null)--}}
+                   {{--                                    <img src="{{URL::to('./uploads')}}/f1f0f86e-a465-4a79-8a53-1ffe6baa2c5b.png"--}}
+                   {{--                                         style='width: 70px;height: 70px;'>--}}
+                   {{--                                    --}}{{--                                    @else--}}
+                   {{--                                    --}}{{--                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">--}}
+                   {{--                                    --}}{{--                                    @endif--}}
+                   {{--                                </td>--}}
+                   {{--                                <td>1</td>--}}
+                   {{--                                <td>str1</td>--}}
+                   {{--                                <td>{{$row->created_at->format('d/m/Y H:i:s')}}</td>--}}
+                   {{--                                <td>Thida</td>--}}
+                   {{--                                <td>Saorin Phan</td>--}}
+                   {{--                                <td>Lacey Hammond</td>--}}
+                   {{--                                <td>--}}
+                   {{--                                    <div class="btn-group">--}}
+                   {{--                                        <button type="button" class="btn btn-info dropdown-toggle"--}}
+                   {{--                                                data-toggle="dropdown">--}}
+                   {{--                                            <span class="fa fa-gear"></span>--}}
+                   {{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
+                   {{--                                        </button>--}}
+                   {{--                                        <div class="dropdown-menu custom" role="menu">--}}
+                   {{--                                            @if(checkUserPermission($user_per, 'fuel-update'))--}}
+                   {{--                                                <a class="dropdown-item"--}}
+                   {{--                                                   href="{{ url("fuel/".$row->id."/edit")}}"><span aria-hidden="true"--}}
+                   {{--                                                                                                   class="fa fa-edit"--}}
+                   {{--                                                                                                   style="color: #f0ad4e;"></span> @lang('fleet.edit')--}}
+                   {{--                                                </a>--}}
+                   {{--                                            @endif--}}
+                   {{--                                            @if(checkUserPermission($user_per, 'fuel-delete'))--}}
+                   {{--                                                <a class="dropdown-item" data-id="" data-toggle="modal"--}}
+                   {{--                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"--}}
+                   {{--                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+                   {{--                                                </a>--}}
+                   {{--                                            @endif--}}
+                   {{--                                        </div>--}}
+                   {{--                                    </div>--}}
 
-    <!-- Modal -->
-    <div id="myModal" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-            <!-- Modal content-->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">@lang('fleet.delete')</h4>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete')</p>
-                </div>
-                <div class="modal-footer">
-                    <button id="del_btn" class="btn btn-danger" type="button"
-                            data-submit="">@lang('fleet.delete')</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                </div>
-            </div>
-        </div>
-    </div>
+                   {{--                                    {!! Form::open(['url' => 'fuel/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_']) !!}--}}
 
-    <!-- Modal -->
+                   {{--                                    {!! Form::hidden("id") !!}--}}
+
+                   {{--                                    {!! Form::close() !!}--}}
+                   {{--                                </td>--}}
+                   {{--                            </tr>--}}
+                   {{--                        @endforeach--}}
+                   {{--                        </tbody>--}}
+                   {{--                    </table>--}}
+                   <br>
+                   @include('layouts.paginate')
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <!-- Modal -->
+   <div id="myModal" class="modal fade" role="dialog">
+       <div class="modal-dialog">
+           <!-- Modal content-->
+           <div class="modal-content">
+               <div class="modal-header">
+                   <h4 class="modal-title">@lang('fleet.delete')</h4>
+                   <button type="button" class="close" data-dismiss="modal">&times;</button>
+               </div>
+               <div class="modal-body">
+                   <p>@lang('fleet.confirm_delete')</p>
+               </div>
+               <div class="modal-footer">
+                   <button id="del_btn" class="btn btn-danger" type="button"
+                           data-submit="">@lang('fleet.delete')</button>
+                   <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <!-- Modal -->
 @endsection
 @section("script")
-    <script type="text/javascript">
-        $("#del_btn").on("click", function () {
-            var id = $(this).data("submit");
-            $("#form_" + id).submit();
-        });
-        $('#myModal').on('show.bs.modal', function (e) {
-            var id = e.relatedTarget.dataset.id;
-            $("#del_btn").attr("data-submit", id);
-        });
-    </script>
+   <script type="text/javascript">
+       $("#del_btn").on("click", function () {
+           var id = $(this).data("submit");
+           $("#form_" + id).submit();
+       });
+       $('#myModal').on('show.bs.modal', function (e) {
+           var id = e.relatedTarget.dataset.id;
+           $("#del_btn").attr("data-submit", id);
+       });
+   </script>
+   <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
+{{--   <script>--}}
+{{--       $(document).ready(function () {--}}
+{{--           $('.table-responsive-stack').find("th").each(function (i) {--}}
+{{--               $('.table-responsive-stack td:nth-child(' + (i + 1) + ')').prepend('<span class="table-responsive-stack-thead">' + $(this).text() + ':</span> ');--}}
+{{--               $('.table-responsive-stack-thead').hide();--}}
+{{--           });--}}
+{{--           $('.table-responsive-stack').each(function () {--}}
+{{--               var thCount = $(this).find("th").length;--}}
+{{--               var rowGrow = 100 / thCount + '%';--}}
+{{--               //console.log(rowGrow);--}}
+{{--               $(this).find("th, td").css('flex-basis', rowGrow);--}}
+{{--           });--}}
+
+{{--           function flexTable() {--}}
+{{--               if ($(window).width() < 768) {--}}
+{{--                   $(".table-responsive-stack").each(function (i) {--}}
+{{--                       $(this).find(".table-responsive-stack-thead").show();--}}
+{{--                       $(this).find('thead').hide();--}}
+{{--                   });--}}
+{{--               } else {--}}
+
+
+{{--                   $(".table-responsive-stack").each(function (i) {--}}
+{{--                       $(this).find(".table-responsive-stack-thead").hide();--}}
+{{--                       $(this).find('thead').show();--}}
+{{--                   });--}}
+{{--               }--}}
+{{--           }--}}
+
+{{--           flexTable();--}}
+{{--           window.onresize = function (event) {--}}
+{{--               flexTable();--}}
+{{--           };--}}
+{{--       });--}}
+{{--   </script>--}}
 @endsection
 
