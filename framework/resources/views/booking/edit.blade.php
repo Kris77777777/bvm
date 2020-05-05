@@ -209,7 +209,7 @@
                                                 <thead class="table-success">
                                                 <tr>
                                                     <th>No</th>
-                                                    <th>Direction - Customer Location<span style="color: red">*</span></th>
+                                                    <th>Customer Location - Direction<span style="color: red">*</span></th>
                                                     <th>Product<span style="color: red">*</span></th>
                                                     <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
                                                     <th>Delivery Status</th>
@@ -246,7 +246,7 @@
                                                                         v-select2
                                                                         v-model="temp_product_compartment.location_id">
                                                                     <option v-for="location in locations"
-                                                                            :value="location.id">@{{ location.direction_name + ' - ' + location.location_code }}
+                                                                            :value="location.id">@{{ location.location_code + ' - ' + location.direction_name }}
                                                                     </option>
                                                                 </select>
                                                                 </div>

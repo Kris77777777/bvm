@@ -141,7 +141,7 @@ new Vue({
         {
             const location = this.locations.find(location => location.id == location_id);
             if(!location) return null;
-            return location.direction_name + ' - ' + location.location_code;
+            return location.location_code + ' - ' + location.direction_name;
         }
     },
 
