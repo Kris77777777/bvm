@@ -24,7 +24,7 @@
         </div>
         <div class="col-md-12">
             <label>Image</label><b style="color: red">*</b>
-            <input type="file" name="product_image" class="form-control" required>
+            <input type="file" name="product_image" class="form-control" required required  accept=".png, .jpg, .jpeg">
         </div>
             <div class="col-md-12"></div>
         <br>

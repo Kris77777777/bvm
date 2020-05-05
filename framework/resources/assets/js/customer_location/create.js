@@ -38,7 +38,10 @@ new Vue({
                 if(response.data.success){
                     this.data.provinces=response.data.data;
                 }else {
-                    alert('Could not get province')
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Could not get province!',
+                    });
                 }
             });
         axios
@@ -47,7 +50,10 @@ new Vue({
                 if(response.data.success){
                     this.data.stations=response.data.data;
                 }else {
-                    alert('Could not get station')
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Could not get station!',
+                    });
                 }
             });
     },
@@ -100,10 +106,16 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {
-                    alert('Can not create customer');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Can not create customer!',
+                    });
                 }
             }).catch(err => {
-                alert('Can not create customer');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Can not create customer!',
+                });
             });
         },
 

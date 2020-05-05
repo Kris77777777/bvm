@@ -186,7 +186,8 @@
                                 @if($driver->getMeta('driver_image') != null)
                                     <a href="{{ asset('uploads/'.$driver->getMeta('driver_image')) }}" target="_blank">View</a>
                                 @endif
-                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}
+{{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
+                                 <input type="file" name="driver_image" accept=".png, .jpg, .jpeg">
                             </div>
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -201,7 +202,8 @@
                                 @if($driver->getMeta('license_image') != null)
                                     <a href="{{ asset('uploads/'.$driver->getMeta('license_image')) }}" target="_blank">View</a>
                                 @endif
-                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}
+{{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
+                                 <input type="file" name="license_image" accept=".png, .jpg, .jpeg">
                             </div>
                         </div>
                         <div class="col-md-6">

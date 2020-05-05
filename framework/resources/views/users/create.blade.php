@@ -129,11 +129,6 @@
                                     @endforeach
                                 </select>
                             </div>
-
-                            <div class="form-group">
-                                {!! Form::label('profile_image', __('fleet.profile_photo'), ['class' => 'form-label']) !!}
-                                {!! Form::file('profile_image',null,['class' => 'form-control']) !!}
-                            </div>
                         </div>
 
                         <div class="col-md-6">
@@ -153,6 +148,10 @@
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
                                     {!! Form::password('password', ['class' => 'form-control','required']) !!}
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Profile image</label>
+                                <input class="form-control" type="file" name="profile_image"  accept=".png, .jpg, .jpeg">
                             </div>
 
 {{--                            <div class="form-group">--}}

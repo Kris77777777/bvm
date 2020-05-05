@@ -37,7 +37,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Icon</label>
-                                            <input type="file" onchange="uploadImage(event)" data-width="100" data-height="100"  id="icon" name="icon" class="form-control" required>
+                                            <input type="file" onchange="uploadImage(event)" data-width="100" data-height="100"  id="icon" name="icon" class="form-control" required accept=".png, .jpg, .jpeg">
                                         </div>
                                     </div>
                                     <div class="col-md-12">

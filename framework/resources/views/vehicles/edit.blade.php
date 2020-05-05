@@ -196,9 +196,7 @@
                                                class="col-xs-3 control-label">View</a>
                                         @endif
                                         <br>
-
-                                        {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
-
+                                            <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg">
                                     </div>
                                 </div>
 
@@ -605,7 +603,11 @@
             // alert($('#udf').val());
             var field = $('#udf1').val();
             if (field == "" || field == null) {
-                alert('Enter field name');
+                // alert('Enter field name');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Please Enter Field Name!',
+                });
             } else {
                 $(".blank").append('<div class="row"><div class="col-md-8">  <div class="form-group"> <label class="form-label">' + field.toUpperCase() + '</label> <input type="text" name="udf[' + field + ']" class="form-control" placeholder="Enter ' + field + '" required></div></div><div class="col-md-4"> <div class="form-group" style="margin-top: 30px"><button class="btn btn-danger" type="button" onclick="this.parentElement.parentElement.parentElement.remove();">Remove</button> </div></div></div>');
                 $('#udf1').val("");

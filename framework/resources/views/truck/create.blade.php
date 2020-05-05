@@ -146,7 +146,8 @@
                                     <div class="form-group">
                                         {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
                                         <div class="col-xs-6">
-                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}
+{{--                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}--}}
+                                            <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg">
                                         </div>
                                     </div>
 

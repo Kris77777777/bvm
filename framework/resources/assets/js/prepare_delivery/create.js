@@ -62,10 +62,16 @@ createPrepareDeliver = new Vue({
                         if(res.data.success) {
                             window.location.replace(url + '/prepare_delivery');
                         } else {
-                            alert('Can not prepare delivery');
+                            $.alert({
+                                title: 'Message!',
+                                content: 'Can not prepare delivery!',
+                            });
                         }
                     }).catch(err => {
-                        alert('Can not prepare delivery');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Can not prepare delivery!',
+                        });
                     })
                 } else {
                     window.scrollTo(0, 0);

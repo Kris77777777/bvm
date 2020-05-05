@@ -60,7 +60,10 @@ maintenance_vue = new Vue({
         addMaintenanceVendor()
         {
             if(!this.temp.vendor_id || !this.temp.amount) {
-                alert('Please fill vendor or amount field');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Please fill vendor or amount field!',
+                });
                 this.button_add_new = true;
                 return;
             }
@@ -86,19 +89,28 @@ maintenance_vue = new Vue({
                             $(".select2-maintenance_type").select2({placeholder: 'Select Maintenance Types'});
                         });
                     } else {
-                        alert('Something went wrong');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Something went wrong!',
+                        });
                     }
                     this.button_add_new = true;
                 }).catch(err => {
                   this.button_add_new = true;
-                    alert('Something went wrong');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
                 });
         },
 
         saveMaintenanceVendor(id)
         {
             if(!this.maintenance_vendors[id] || !this.maintenance_vendors[id].vendor_id || !this.maintenance_vendors[id].amount) {
-                alert('Please fill vendor or amount field');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Please fill vendor or amount field!',
+                });
                 this.button_add_new = true;
                 return;
             }
@@ -107,14 +119,23 @@ maintenance_vue = new Vue({
                 .then(res => {
                     if(res.data.success)
                     {
-                        alert('Update successfully');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Update successfully!',
+                        });
                     } else {
-                        alert('Something went wrong');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Something went wrong!',
+                        });
                     }
                     this.button_add_new = true;
                 }).catch(err => {
                     this.button_add_new = true;
-                    alert('Something went wrong');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
                 });
         },
 
@@ -125,13 +146,22 @@ maintenance_vue = new Vue({
                     if(res.data.success)
                     {
                         this.maintenance_vendors.splice(this.remove_maintenance_vendor_index, 1);
-                        alert('Delete successfully');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Delete successfully!',
+                        });
                     } else {
-                        alert('Something went wrong');
+                        $.alert({
+                            title: 'Message!',
+                            content: 'Something went wrong!',
+                        });
                     }
                 }).catch(err => {
                 this.button_add_new = true;
-                alert('Something went wrong');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
             });
         },
 

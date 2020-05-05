@@ -22,6 +22,8 @@
 <script src="{{asset('assets/plugins/datatables/dataTables.bootstrap4.min.js')}}"></script>
 <script type="text/javascript" src="{{ asset('assets/js/cdn/dataTables.buttons.min.js')}}"></script>
 <script type="text/javascript" src="{{ asset('assets/js/cdn/buttons.print.min.js')}}"></script>
+<!-- confirm alert-->
+<script src="{{asset('assets/js/cdn/jquery-confirm.min.js')}}"></script>
 <!-- AdminLTE App -->
 <script src="{{asset('assets/js/adminlte.js')}}"></script>
 

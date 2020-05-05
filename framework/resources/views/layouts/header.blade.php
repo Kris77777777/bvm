@@ -19,6 +19,8 @@
     <!-- DataTables -->
     <link rel="stylesheet" href="{{asset('assets/plugins/datatables/dataTables.bootstrap4.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/cdn/buttons.dataTables.min.css')}}">
+   <!-- confirm alert -->
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/cdn/jquery-confirm.min.css')}}">
     <!-- Select2 -->
     <link rel="stylesheet" href="{{asset('assets/plugins/select2/select2.min.css')}}">
     <!-- Theme style -->

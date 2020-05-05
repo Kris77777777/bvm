@@ -391,14 +391,24 @@
                 dataType: 'json',
             }).done(function (data) {
                 if (data.success) {
-                    alert('Confirm delivery successfully.');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Confirm Delivery Successfully!',
+                    });
                     location.reload();
                 } else {
-                    alert(data.message)
+                    $.alert({
+                        title: 'Message!',
+                        content: data.message,
+                    });
+
                 }
             }).fail(function (e) {
                 console.log(e);
-                alert("Someting weng wrong");
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
             });
         }
 
@@ -412,11 +422,17 @@
                 data: {id: id},
                 dataType: 'json',
             }).done(function () {
-                alert('Cancel Delivery successfully.');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Cancel Delivery successfully.',
+                });
                 location.reload();
             }).fail(function (e) {
                 console.log(e);
-                alert("Someting weng wrong");
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
             });
         }
 

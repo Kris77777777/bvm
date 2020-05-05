@@ -20,10 +20,16 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/stations');
                 } else {
-                    alert('Something went wrong');
+                    $.alert({
+                        title: 'Message!',
+                        content: 'Something went wrong!',
+                    });
                 }
             }).catch(err => {
-                alert('Something went wrong');
+                $.alert({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                });
             });
         },
     },
