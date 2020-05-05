@@ -147,7 +147,7 @@ class CustomerLocationController extends Controller
 
     public function listLocationByCustomer()
     {
-        return $this->ok(CustomerLocation::select('customer_locations.id', 'customer_locations.direction_id', 'customer_locations.village', 'directions.name as direction_name')
+        return $this->ok(CustomerLocation::select('customer_locations.id', 'customer_locations.direction_id', 'customer_locations.location_code', 'directions.name as direction_name')
                                         ->join('directions', 'directions.id', '=', 'customer_locations.direction_id', 'left')
                                         ->where('customer_id', request('customer_id'))
                                         ->get()

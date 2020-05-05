@@ -206,9 +206,9 @@
                                             <td>
                                                 <div class="form-group">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                                                    <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id">
-                                                        <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.village }}</option>
-                                                    </select>
+                                                        <select class="form-control location-select2" style="width: 100%;" v-select2 v-model="temp_product_compartment.location_id" name="location_id">
+                                                            <option v-for="location in locations" :value="location.id">@{{ location.direction_name + ' - ' + location.location_code }}</option>
+                                                        </select>
                                                     </div>
                                                 </div>
                                             </td>

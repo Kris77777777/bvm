@@ -246,7 +246,7 @@
                                                                         v-select2
                                                                         v-model="temp_product_compartment.location_id">
                                                                     <option v-for="location in locations"
-                                                                            :value="location.id">@{{ location.direction_name + ' - ' + location.village }}
+                                                                            :value="location.id">@{{ location.direction_name + ' - ' + location.location_code }}
                                                                     </option>
                                                                 </select>
                                                                 </div>

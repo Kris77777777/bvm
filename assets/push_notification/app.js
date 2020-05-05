@@ -1,5 +1,3 @@
-import VeeValidate from "vee-validate";
-Vue.use(VeeValidate);
 document.addEventListener("DOMContentLoaded", () => {
     const applicationServerKey = "BKt+swntut+5W32Psaggm4PVQanqOxsD5PRRt93p+/0c+7AzbWl87hFF184AXo/KlZMazD5eNb1oQVNbK1ti46Y=";
         
@@ -76,28 +74,28 @@ document.addEventListener("DOMContentLoaded", () => {
     function push_subscribe() {
         // console.log("push_subscribe start");
         // console.log(navigator.serviceWorker.ready);
-        
-        navigator.serviceWorker.ready
-        .then(serviceWorkerRegistration => serviceWorkerRegistration.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(applicationServerKey),
-        }))
-        .then(subscription => {
-            // console.log(subscription);
-            return push_sendSubscriptionToServer(subscription, 'POST');
-        })
-        .then(subscription => subscription) // update your UI
-        .catch(e => {            
-            if (Notification.permission === 'denied') {
-                // The user denied the notification permission which means we failed to subscribe and the user 
-                // will need to manually change the notification permission to subscribe to push messages
-                console.warn('Notifications are denied by the user.');
-            } else {
-                // A problem occurred with the subscription; common reasons
-                // include network errors or the user skipped the permission
-                console.error('Impossible to subscribe to push notifications', e);
-            }
-        });
+
+        navigator.serviceWorker && navigator.serviceWorker.ready
+            .then(serviceWorkerRegistration => serviceWorkerRegistration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(applicationServerKey),
+            }))
+            .then(subscription => {
+                // console.log(subscription);
+                return push_sendSubscriptionToServer(subscription, 'POST');
+            })
+            .then(subscription => subscription) // update your UI
+            .catch(e => {
+                if (Notification.permission === 'denied') {
+                    // The user denied the notification permission which means we failed to subscribe and the user
+                    // will need to manually change the notification permission to subscribe to push messages
+                    console.warn('Notifications are denied by the user.');
+                } else {
+                    // A problem occurred with the subscription; common reasons
+                    // include network errors or the user skipped the permission
+                    console.error('Impossible to subscribe to push notifications', e);
+                }
+            });
 
         // console.log("push_subscribe end");
     }
@@ -105,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function push_updateSubscription() {
         // console.log("push_updateSubscription");
         // console.log(window.$("#loggedinuser").val());
-        navigator.serviceWorker.ready.then(serviceWorkerRegistration => serviceWorkerRegistration.pushManager.getSubscription())
+        navigator.serviceWorker && navigator.serviceWorker.ready.then(serviceWorkerRegistration => serviceWorkerRegistration.pushManager.getSubscription())
         .then(subscription => {
 
             if (!subscription) {
@@ -125,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function push_unsubscribe() {
 
         // To unsubscribe from push messaging, you need to get the subscription object
-        navigator.serviceWorker.ready
+        navigator.serviceWorker && navigator.serviceWorker.ready
         .then(serviceWorkerRegistration => serviceWorkerRegistration.pushManager.getSubscription())
         .then(subscription => {
             // Check that we have a subscription to unsubscribe
