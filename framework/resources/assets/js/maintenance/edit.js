@@ -180,9 +180,16 @@ maintenance_vue = new Vue({
                     this.button_add_new = true;
                 }).catch(err => {
                     this.button_add_new = true;
-                $.alert({
+                $.confirm({
                     title: 'Message!',
-                    content: 'Something went wrong!',
+                    content: 'Something when wrong',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close'
+                        }
+                    }
                 });
                 });
         },
@@ -194,21 +201,42 @@ maintenance_vue = new Vue({
                     if(res.data.success)
                     {
                         this.maintenance_vendors.splice(this.remove_maintenance_vendor_index, 1);
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Delete successfully!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close'
+                                }
+                            }
                         });
                     } else {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Something went wrong!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close'
+                                }
+                            }
                         });
                     }
                 }).catch(err => {
                 this.button_add_new = true;
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close'
+                        }
+                    }
                 });
             });
         },

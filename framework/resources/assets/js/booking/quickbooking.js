@@ -84,10 +84,6 @@ new Vue({
                         }
                     }
                     else {
-                        $.alert({
-                            title: 'Message!',
-                            content: 'Could not get driver data!',
-                        });
                         $.confirm({
                             title: 'Message!',
                             content: 'Could not get driver data!',
@@ -160,9 +156,16 @@ new Vue({
 
                     $('#myModal').modal('hide');
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Compartment already booked!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close'
+                            }
+                        }
                     });
                 }
             } else {
