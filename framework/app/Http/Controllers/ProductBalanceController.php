@@ -21,7 +21,7 @@ class ProductBalanceController extends Controller
 
         $product = Product::find($request->product_id);
 
-        if(!$product) return back()->withInput()->with(['alert_message' => 'Can not add new Inventory Tracking']);
+        if(!$product) return back()->withInput()->with(['error' => 'Can not add new Inventory Tracking']);
 
         ProductInventoryTracking::create([
             'product_id' => $request->product_id,
@@ -96,7 +96,7 @@ class ProductBalanceController extends Controller
                 'reserve_qty' => $request->value
             ]);
 
-            session()->put('alert_message', 'Reserve stock update successfully');
+            session()->put('success', 'Reserve stock update successfully');
 
             DB::commit();
             return $this->ok();

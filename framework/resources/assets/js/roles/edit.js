@@ -16,7 +16,7 @@ editRole = new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: response.data.message,
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -33,7 +33,7 @@ editRole = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not edit role!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

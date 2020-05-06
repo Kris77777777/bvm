@@ -23,7 +23,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Something went wrong!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -36,7 +36,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

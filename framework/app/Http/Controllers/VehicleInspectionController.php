@@ -109,7 +109,7 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->delete();
 
@@ -117,7 +117,7 @@ class VehicleInspectionController extends Controller
             return redirect()->to('/vehicle-inspection');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
+            return back()->with(['error' => 'Can not delete vehicle inspection']);
         }
     }
 
@@ -128,19 +128,19 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::whereNull('checked_by')->find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
                 'checked_by' => auth()->user()->id,
                 'checked_at' => now()
             ]);
 
-            session()->put('alert_message', 'Vehicle inspection update status successfully');
+            session()->put('success', 'Vehicle inspection update status successfully');
             DB::commit();
             return redirect()->to('/vehicle-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
+            return back()->with(['error' => 'Can not delete vehicle inspection']);
         }
     }
 
@@ -151,19 +151,19 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::whereNull('approved_by')->find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
                 'approved_by' => auth()->user()->id,
                 'approved_at' => now()
             ]);
 
-            session()->put('alert_message', 'Vehicle inspection update status successfully');
+            session()->put('success', 'Vehicle inspection update status successfully');
             DB::commit();
             return redirect()->to('/vehicle-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete vehicle inspection']);
+            return back()->with(['error' => 'Can not delete vehicle inspection']);
         }
     }
 }

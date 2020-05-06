@@ -52,7 +52,7 @@ editPrepareDeliver = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Please fill all field and Sale Order to prepare delivery!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -76,7 +76,7 @@ editPrepareDeliver = new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Can not update prepare delivery!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -89,7 +89,7 @@ editPrepareDeliver = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not update prepare delivery',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

@@ -68,10 +68,10 @@ class InspectionQuestionGroupController extends Controller
 
             $data = InspectionQuestionGroup::find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Can not delete inspection question group']);
+            if(!$data) return back()->with(['error' => 'Can not delete inspection question group']);
 
             if(InspectionQuestion::where('group_id', $data->id)->count()) {
-                return back()->with(['alert_message' => 'Inspection Question Group has been use, can not delete']);
+                return back()->with(['error' => 'Inspection Question Group has been use, can not delete']);
             }
 
             $data->delete();
@@ -80,7 +80,7 @@ class InspectionQuestionGroupController extends Controller
             return redirect()->to('/inspection-question-group');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete inspection question group']);
+            return back()->with(['error' => 'Can not delete inspection question group']);
         }
     }
 }

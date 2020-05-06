@@ -65,7 +65,7 @@ createPrepareDeliver = new Vue({
                             $.confirm({
                                 title: 'Message!',
                                 content: 'Can not prepare delivery!',
-                                type: 'red',
+                                type: 'orange',
                                 typeAnimated: true,
                                 buttons: {
                                     close: {
@@ -78,7 +78,7 @@ createPrepareDeliver = new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Can not prepare delivery!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {

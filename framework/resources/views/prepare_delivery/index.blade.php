@@ -152,20 +152,20 @@
                                                     @endif
                                                 </a>
                                             @endif
-                                            @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
-                                                @if($list->status == 'preparation')
-                                                    <a class="dropdown-item" data-toggle="modal"
-                                                       data-target="#myModal-{{$list->id}}">
-                                                    <span class="fa fa-check-square-o text-primary" aria-hidden="true"
-                                                          style="font-size:18px"></span>
-                                                        @lang('fleet.confirm')
-                                                    </a>
+                                            @if($list->status == 'preparation')
+                                                @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                                <a class="dropdown-item" data-toggle="modal"
+                                                   data-target="#myModal-{{$list->id}}">
+                                                <span class="fa fa-check-square-o text-primary" aria-hidden="true"
+                                                      style="font-size:18px"></span>
+                                                    @lang('fleet.confirm')
+                                                </a>
                                                 @endif
                                                 @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
                                                     <a class="dropdown-item" data-toggle="modal"
                                                        data-target="#deleteModal-{{$list->id}}">
-                                                        <span class="fa fa-ban" aria-hidden="true"
-                                                              style="color: #dd4b39"></span>
+                                                <span class="fa fa-ban" aria-hidden="true"
+                                                      style="color: #dd4b39"></span>
                                                         @lang('fleet.cancel')
                                                     </a>
                                                 @endif
@@ -266,50 +266,54 @@
                                 </td>
                             </tr>
                             @if($list->status == 'preparation')
-                                <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Confirm Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Do you want to confirm Delivery?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button"
-                                                        onclick="confirm_delivery({{$list->id}})">Yes
-                                                </button>
-                                                <button type="button" class="btn btn-default"
-                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                    <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">Confirm Delivery</h4>
+                                                    <button type="button" class="close" data-dismiss="modal">&times;
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Do you want to confirm Delivery?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button class="btn btn-danger" type="button"
+                                                            onclick="confirm_delivery({{$list->id}})">Yes
+                                                    </button>
+                                                    <button type="button" class="btn btn-default"
+                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                @endif
 
-                                <div id="deleteModal-{{$list->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <!-- Modal content-->
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Cancel Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Are sure to cancel Delivery?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button"
-                                                        onclick="cancel_delivery({{$list->id}})">@lang('fleet.cancel')
-                                                </button>
-                                                <button type="button" class="btn btn-default"
-                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
+                                    <div id="deleteModal-{{$list->id}}" class="modal fade" role="dialog">
+                                        <div class="modal-dialog">
+                                            <!-- Modal content-->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">Cancel Delivery</h4>
+                                                    <button type="button" class="close" data-dismiss="modal">&times;
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Are sure to cancel Delivery?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button class="btn btn-danger" type="button"
+                                                            onclick="cancel_delivery({{$list->id}})">@lang('fleet.cancel')
+                                                    </button>
+                                                    <button type="button" class="btn btn-default"
+                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                @endif
                             @endif
 
                             @if($list->status == 'confirmed')
@@ -380,37 +384,52 @@
 
 @section("script")
     <script type="text/javascript">
-        function confirm_delivery(id) {
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: '{{url("")}}' + '/prepare_delivery/' + id + '/confirm',
-                type: 'POST',
-                data: {id: id},
-                dataType: 'json',
-            }).done(function (data) {
-                if (data.success) {
+        @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+            function confirm_delivery(id) {
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{url("")}}' + '/prepare_delivery/' + id + '/confirm',
+                    type: 'POST',
+                    data: {id: id},
+                    dataType: 'json',
+                }).done(function (data) {
+                    if (data.success) {
+                        $.confirm({
+                            title: 'Message!',
+                            content: 'Confirm delivery successfully!',
+                            type: 'green',
+                            typeAnimated: true,
+                            buttons: {
+                                ok: {
+                                    text: 'OK',
+                                    btnClass: 'btn-green',
+                                    action: function(){
+                                        location.reload();
+                                    }
+                                },
+                            }
+                        });
+                    } else {
+                        $.confirm({
+                            title: 'Message!',
+                            content: data.message,
+                            type: 'orange',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'close',
+                                },
+                            }
+                        });
+                    }
+                }).fail(function (e) {
+                    console.log(e);
                     $.confirm({
                         title: 'Message!',
-                        content: 'Confirm delivery successfully!',
-                        type: 'green',
-                        typeAnimated: true,
-                        buttons: {
-                            ok: {
-                                text: 'OK',
-                                btnClass: 'btn-green',
-                                action: function(){
-                                    location.reload();
-                                }
-                            },
-                        }
-                    });
-                } else {
-                    $.confirm({
-                        title: 'Message!',
-                        content: data.message,
-                        type: 'red',
+                        content: 'Something went wrong!',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -418,63 +437,52 @@
                             },
                         }
                     });
-                }
-            }).fail(function (e) {
-                console.log(e);
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Something went wrong!',
-                    type: 'red',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'close',
-                        },
-                    }
                 });
-            });
-        }
+            }
+        @endif
 
-        function cancel_delivery(id) {
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: '{{url("")}}' + '/prepare_delivery/' + id + '/cancel',
-                type: 'POST',
-                data: {id: id},
-                dataType: 'json',
-            }).done(function () {
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Cancel delivery successfully!',
-                    type: 'green',
-                    typeAnimated: true,
-                    buttons: {
-                        ok: {
-                            text: 'ok',
-                            btnClass: 'btn-green',
-                            action: function(){
-                                location.reload();
-                            }
-                        },
-                    }
+        @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
+            function cancel_delivery(id) {
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{url("")}}' + '/prepare_delivery/' + id + '/cancel',
+                    type: 'POST',
+                    data: {id: id},
+                    dataType: 'json',
+                }).done(function () {
+                    $.confirm({
+                        title: 'Message!',
+                        content: 'Cancel delivery successfully!',
+                        type: 'green',
+                        typeAnimated: true,
+                        buttons: {
+                            ok: {
+                                text: 'ok',
+                                btnClass: 'btn-green',
+                                action: function(){
+                                    location.reload();
+                                }
+                            },
+                        }
+                    });
+                }).fail(function (e) {
+                    console.log(e);
+                    $.confirm({
+                        title: 'Message!',
+                        content: 'Something went wrong!',
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'close',
+                            },
+                        }
+                    });
                 });
-            }).fail(function (e) {
-                console.log(e);
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Something went wrong!',
-                    type: 'red',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'close',
-                        },
-                    }
-                });
-            });
-        }
+            }
+        @endif
 
         $(document).ready(function () {
             $(".btn_detail button").click(async function () {

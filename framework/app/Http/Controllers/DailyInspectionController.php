@@ -109,7 +109,7 @@ class DailyInspectionController extends Controller
 
             $data = DailyInspection::find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->delete();
 
@@ -117,7 +117,7 @@ class DailyInspectionController extends Controller
             return redirect()->to('/daily-inspection/');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete daily inspection']);
+            return back()->with(['error' => 'Can not delete daily inspection']);
         }
     }
 
@@ -128,19 +128,19 @@ class DailyInspectionController extends Controller
 
             $data = DailyInspection::whereNull('checked_by')->find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
                 'checked_by' => auth()->user()->id,
                 'checked_at' => now()
             ]);
 
-            session()->put('alert_message', 'Daily inspection update status successfully');
+            session()->put('success', 'Daily inspection update status successfully');
             DB::commit();
             return redirect()->to('/daily-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete daily inspection']);
+            return back()->with(['error' => 'Can not delete daily inspection']);
         }
     }
 
@@ -151,19 +151,19 @@ class DailyInspectionController extends Controller
 
             $data = DailyInspection::whereNull('approved_by')->find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Vehicle inspection not found.']);
+            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
                 'approved_by' => auth()->user()->id,
                 'approved_at' => now()
             ]);
 
-            session()->put('alert_message', 'Daily inspection update status successfully');
+            session()->put('success', 'Daily inspection update status successfully');
             DB::commit();
             return redirect()->to('/daily-inspection/'.$id.'/edit');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete daily inspection']);
+            return back()->with(['error' => 'Can not delete daily inspection']);
         }
     }
 }

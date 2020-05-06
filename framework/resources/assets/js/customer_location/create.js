@@ -41,7 +41,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Can not get province!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -60,7 +60,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Can not get station!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -123,7 +123,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Can not create customer!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -137,7 +137,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not create customer!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

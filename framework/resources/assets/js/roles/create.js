@@ -19,7 +19,7 @@ createRole = new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: response.data.message,
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -36,7 +36,7 @@ createRole = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not add role!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

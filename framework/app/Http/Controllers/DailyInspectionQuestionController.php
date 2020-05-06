@@ -67,7 +67,7 @@ class DailyInspectionQuestionController extends Controller
 
             $data = DailyInspectionQuestion::find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Can not delete daily inspection question']);
+            if(!$data) return back()->with(['error' => 'Can not delete daily inspection question']);
 
             $data->delete();
 
@@ -75,7 +75,7 @@ class DailyInspectionQuestionController extends Controller
             return redirect()->to('/daily-inspection-question');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete daily inspection question']);
+            return back()->with(['error' => 'Can not delete daily inspection question']);
         }
     }
 }

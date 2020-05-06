@@ -339,7 +339,7 @@
                     $.confirm({
                         title: 'Message!',
                         content: data.message,
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -353,7 +353,7 @@
                 $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -393,7 +393,7 @@
                 $.confirm({
                     title: 'Message!',
                     content:'Could not Cancel booking!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

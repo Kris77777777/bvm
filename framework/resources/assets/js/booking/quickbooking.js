@@ -41,7 +41,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Could not get quick booking data!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -62,7 +62,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Could not get location data!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -87,7 +87,7 @@ new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Could not get driver data!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {
@@ -115,7 +115,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Can not update booking!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -128,7 +128,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not update booking!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -159,7 +159,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Compartment already booked!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -172,7 +172,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Please select product and compartment!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

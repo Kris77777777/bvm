@@ -312,7 +312,7 @@
                 $.confirm({
                     title: 'Message!',
                     content: 'Please Enter Field Name!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

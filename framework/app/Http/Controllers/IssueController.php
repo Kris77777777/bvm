@@ -17,7 +17,7 @@ class IssueController extends Controller
         try{
             DB::beginTransaction();
 
-            if($request->trip_issues_id) return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#issue-tab')->with(['alert_message' => 'Can not add new issue']);
+            if($request->trip_issues_id) return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#issue-tab')->with(['error' => 'Can not add new issue']);
 
             Issue::create([
                 'user_type' => User::class,
@@ -29,11 +29,11 @@ class IssueController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#issue-tab')->with(['alert_message' => 'Add new issues successfully']);
+            return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#issue-tab')->with(['success' => 'Add new issues successfully']);
         }catch (Exception $e) {
             DB::rollBack();
             report($e);
-            return back()->with(['alert_message' => 'Can not add new issue']);
+            return back()->with(['error' => 'Can not add new issue']);
         }
     }
 
@@ -42,7 +42,7 @@ class IssueController extends Controller
         try{
             DB::beginTransaction();
 
-            if($request->trip_issues_id) return redirect()->to('/booking/'. $delivery_id . '/edit#issue-tab')->with(['alert_message' => 'Can not add new issue']);
+            if($request->trip_issues_id) return redirect()->to('/booking/'. $delivery_id . '/edit#issue-tab')->with(['error' => 'Can not add new issue']);
 
             Issue::create([
                 'user_type' => User::class,
@@ -54,11 +54,11 @@ class IssueController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->to('/booking/'. $delivery_id . '/edit#issue-tab')->with(['alert_message' => 'Add new issues successfully']);
+            return redirect()->to('/booking/'. $delivery_id . '/edit#issue-tab')->with(['success' => 'Add new issues successfully']);
         }catch (Exception $e) {
             DB::rollBack();
             report($e);
-            return back()->with(['alert_message' => 'Can not add new issue']);
+            return back()->with(['error' => 'Can not add new issue']);
         }
     }
 }

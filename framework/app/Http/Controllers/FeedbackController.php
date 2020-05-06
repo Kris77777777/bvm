@@ -17,7 +17,7 @@ class FeedbackController extends Controller
         try{
             DB::beginTransaction();
 
-            if(!$request->feedback) return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#feedback-tab')->with(['alert_message' => 'Can not add new feedback']);
+            if(!$request->feedback) return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#feedback-tab')->with(['error' => 'Can not add new feedback']);
 
             Feedback::create([
                 'user_type' => User::class,
@@ -28,11 +28,11 @@ class FeedbackController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#feedback-tab')->with(['alert_message' => 'Add new feedback successfully']);
+            return redirect()->to('/prepare_delivery/'. $delivery_id . '/edit#feedback-tab')->with(['success' => 'Add new feedback successfully']);
         }catch (Exception $e) {
             DB::rollBack();
             report($e);
-            return back()->with(['alert_message' => 'Can not add new feedback']);
+            return back()->with(['error' => 'Can not add new feedback']);
         }
     }
 
@@ -41,7 +41,7 @@ class FeedbackController extends Controller
         try{
             DB::beginTransaction();
 
-            if(!$request->feedback) return redirect()->to('/booking/'. $delivery_id . '/edit#feedback-tab')->with(['alert_message' => 'Can not add new feedback']);
+            if(!$request->feedback) return redirect()->to('/booking/'. $delivery_id . '/edit#feedback-tab')->with(['error' => 'Can not add new feedback']);
 
             Feedback::create([
                 'user_type' => User::class,
@@ -52,11 +52,11 @@ class FeedbackController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->to('/booking/'. $delivery_id . '/edit#feedback-tab')->with(['alert_message' => 'Add new feedback successfully']);
+            return redirect()->to('/booking/'. $delivery_id . '/edit#feedback-tab')->with(['success' => 'Add new feedback successfully']);
         }catch (Exception $e) {
             DB::rollBack();
             report($e);
-            return back()->with(['alert_message' => 'Can not add new feedback']);
+            return back()->with(['error' => 'Can not add new feedback']);
         }
     }
 }

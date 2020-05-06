@@ -78,7 +78,7 @@ class InspectionQuestionController extends Controller
 
             $data = InspectionQuestion::find($id);
 
-            if(!$data) return back()->with(['alert_message' => 'Can not delete inspection question']);
+            if(!$data) return back()->with(['error' => 'Can not delete inspection question']);
 
             $data->delete();
 
@@ -86,7 +86,7 @@ class InspectionQuestionController extends Controller
             return redirect()->to('/inspection-question');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->with(['alert_message' => 'Can not delete inspection question']);
+            return back()->with(['error' => 'Can not delete inspection question']);
         }
     }
 }

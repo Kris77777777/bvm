@@ -62,7 +62,7 @@ maintenance_vue = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Please fill vendor or amount field!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -103,7 +103,7 @@ maintenance_vue = new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Something went wrong!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {
@@ -118,7 +118,7 @@ maintenance_vue = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -135,7 +135,7 @@ maintenance_vue = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Please fill vendor or amount field!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -183,7 +183,7 @@ maintenance_vue = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Something when wrong',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -204,7 +204,7 @@ maintenance_vue = new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Delete successfully!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {
@@ -216,7 +216,7 @@ maintenance_vue = new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Something went wrong!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {
@@ -230,7 +230,7 @@ maintenance_vue = new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

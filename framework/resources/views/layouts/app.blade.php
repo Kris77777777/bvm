@@ -201,31 +201,58 @@
             })
         </script>
 
-        @if (session()->has('alert_message'))
             <script>
-                window.addEventListener('pageshow', function (event) {
-                    if (!(event.persisted || window.performance && window.performance.navigation.type == 2))
-                    {
-                        <?php
-                        $message = $alert_message = session()->get('alert_message');
-                        if(!is_string($alert_message)){
-                            $message = '';
-                            foreach ($alert_message as $value){
-                                if(!is_string($value)){
-                                    foreach ($value as $moreValue){
-                                        $message .= $moreValue . '\n';
+                $(function () {
+                    window.addEventListener('pageshow', function (event) {
+                        if (!(event.persisted || window.performance && window.performance.navigation.type == 2))
+                        {
+                            @if (session()->has('error'))
+                            <?php
+                            $message = $alert_message = session()->get('error');
+                            if(!is_string($alert_message)){
+                                $message = '';
+                                foreach ($alert_message as $value){
+                                    if(!is_string($value)){
+                                        foreach ($value as $moreValue){
+                                            $message .= $moreValue . '\n';
+                                        }
+                                    } else {
+                                        $message .= $value . '\n';
                                     }
-                                } else {
-                                    $message .= $value . '\n';
                                 }
                             }
+                            ?>
+
+                            $.confirm({
+                                title: 'Message!',
+                                content: '{{ $message }}',
+                                type: 'orange',
+                                typeAnimated: true,
+                                buttons: {
+                                    close: {
+                                        text: 'close',
+                                    },
+                                }
+                            });
+                            @php(session()->forget('error'))
+                            @endif
+                            @if(session()->has('success'))
+                            $.confirm({
+                                title: 'Message!',
+                                content: '{{ session()->get('success') }}',
+                                type: 'green',
+                                typeAnimated: true,
+                                buttons: {
+                                    close: {
+                                        text: 'close',
+                                    },
+                                }
+                            });
+                            @php(session()->forget('success'))
+                            @endif
                         }
-                        ?>
-                        alert('{{ $message }}');
-                    }
-                },false);
+                    },false);
+                })
             </script>
-            @php(session()->forget('alert_message'))
-        @endif
     </body>
 </html>

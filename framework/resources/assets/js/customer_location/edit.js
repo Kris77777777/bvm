@@ -93,9 +93,9 @@ new Vue({
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {
                     $.confirm({
-                        title: 'Message!',
+                        title: 'Error!',
                         content: 'Can not create customer!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -108,7 +108,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not create customer!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {

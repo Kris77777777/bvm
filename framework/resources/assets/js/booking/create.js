@@ -26,7 +26,7 @@ new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Could not get location data!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {
@@ -48,7 +48,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Please fill expected delivery field!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -72,7 +72,7 @@ new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Can not create booking!',
-                            type: 'red',
+                            type: 'orange',
                             typeAnimated: true,
                             buttons: {
                                 close: {
@@ -85,7 +85,7 @@ new Vue({
                     $.confirm({
                         title: 'Message!',
                         content: 'Can not create booking!',
-                        type: 'red',
+                        type: 'orange',
                         typeAnimated: true,
                         buttons: {
                             close: {
@@ -128,7 +128,7 @@ new Vue({
                 $.confirm({
                     title: 'Message!',
                     content: 'Please fill all field to add new sale order!',
-                    type: 'red',
+                    type: 'orange',
                     typeAnimated: true,
                     buttons: {
                         close: {
