@@ -515,10 +515,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::post('/{id}/arrived_in_parking', 'PrepareDeliveryController@arrivedInParking')->middleware('permission:prepare-delivery-confirm');
         Route::delete('/{id}', 'PrepareDeliveryController@destroy')->middleware('permission:prepare-delivery-delete')->name('prepare_delivery.delete');
         Route::get('/list', 'PrepareDeliveryController@list')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.list');
+    });
 
-        Route::prefix('issue')->group(function () {
-            Route::get('/{delivery_id}', 'IssueController@create');
-        });
+    Route::prefix('issue')->group(function () {
+        Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery');
     });
 
     Route::prefix('notifications')->group(function () {

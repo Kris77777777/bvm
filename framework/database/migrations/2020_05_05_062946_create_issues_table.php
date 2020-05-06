@@ -13,12 +13,16 @@ class CreateIssuesTable extends Migration
      */
     public function up()
     {
+        Schema::dropIfExists('issues');
         Schema::create('issues', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('customer_id')->nullable();
-            $table->bigInteger('booking_id')->nullable();
-            $table->text('issue')->nullable();
-            $table->boolean('read')->default(0);
+            $table->unsignedBigInteger('user_id');
+            $table->string('user_type');
+            $table->unsignedBigInteger('from_id');
+            $table->string('from_type');
+            $table->unsignedBigInteger('trip_issue_id')->nullable();
+            $table->text('note')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

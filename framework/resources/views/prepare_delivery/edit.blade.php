@@ -112,7 +112,7 @@
                                                 class="fa"></i></a>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#issue-tab"
-                                                        data-toggle="tab"> Issues <i
+                                                        data-toggle="tab"> <span class="badge badge-danger">{{ $data->issues->count() }}</span>  Issues <i
                                                 class="fa"></i></a>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#feedback-tab"
@@ -467,7 +467,7 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <div class="row">
-                                                                                        <div class="col-1">
+                                                                                        <div style="width: 40px">
                                                                                             <b v-if="tracking.note">Note:</b>
                                                                                         </div>
                                                                                         <span style="white-space: pre-line;" v-if="tracking.note">@{{ tracking.note }}</span>
@@ -537,27 +537,71 @@
                                     <div class="col-md-12">
                                         <div class="pb-4">
                                             <h4>Issues
-                                                <a href="{{ url("/prepare_delivery/issue/$data->id") }}" class="btn btn-primary">New Issue</a>
+                                                <a href="#" data-target="#addIssueModal" data-toggle="modal" class="btn btn-primary">New Issue</a>
+                                                <div id="addIssueModal" class="modal fade" role="dialog">
+                                                    <div class="modal-dialog">
+                                                        <!-- Modal content-->
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h4 class="modal-title">New Issues</h4>
+                                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                                </button>
+                                                            </div>
+                                                            <form action="{{ url('issue/prepare_delivery/' . $data->id) }}" method="POST">
+                                                                <div class="modal-body">
+                                                                    <div class="row">
+                                                                        <label class="col-md-12" for="">Select One Trip Issue</label>
+                                                                        @foreach($trip_issues as $trip_issue)
+                                                                            <div class="col-md-6">
+                                                                                <div class="form-group">
+                                                                                    <input type="radio" name="trip_issue_id" class="flat-red" value="{{$trip_issue->id}}" @if($loop->index == 0) required @endif> <img src="{{ url('uploads/' . $trip_issue->icon) }}" style="width: 32px; height: 32px;"> {{ $trip_issue->name }} &nbsp; &nbsp; &nbsp;
+                                                                                </div>
+                                                                            </div>
+                                                                        @endforeach
+                                                                    </div>
+
+                                                                    <div class="form-group mt-2">
+                                                                        <div class="row">
+                                                                            <label class="col-md-12" for="">Note</label>
+                                                                            <textarea class="form-control col-md-12" name="note" row="3" style="resize: vertical;" placholder="Note"></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    @csrf
+                                                                    <button class="btn btn-success" type="submit">@lang('fleet.save')
+                                                                    </button>
+                                                                    <button type="button" class="btn btn-default"
+                                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </h4>
                                         </div>
                                         <div class="table-responsive">
-                                            <table class="table">
+                                            <table class="table" id="data_table">
                                                 <thead>
                                                 <tr>
                                                     <th>#</th>
                                                     <th>Issue</th>
-                                                    <th>Booking</th>
+                                                    <th>Note</th>
                                                     <th>Created By</th>
                                                     <th>Date</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
-                                                @foreach($issues as $index => $issue)
+                                                @foreach($data->issues as $index => $issue)
                                                     <tr>
                                                         <td>{{ $index + 1 }}</td>
-                                                        <td>{{ $issue->issue }}</td>
-                                                        <td></td>
-                                                        <td></td>
+                                                        <td>
+                                                            @if($issue->trip_issue)
+                                                                <img src="{{ url('uploads/' . $issue->trip_issue->icon) }}" style="width: 32px; height: 32px;"> {{ $issue->trip_issue->name }}
+                                                            @endif
+                                                        </td>
+                                                        <td>{{ $issue->note }}</td>
+                                                        <td>{{ $issue->creator->name ?? null }}</td>
                                                         <td>{{ $issue->created_at }}</td>
                                                     </tr>
                                                 @endforeach
@@ -655,6 +699,11 @@
                     $(this).html(`<i class='fa fa-minus'></i>`);
                 }
                 $(this).parent('.btn_detail').toggleClass('active');
+            });
+
+            $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
+                checkboxClass: 'icheckbox_flat-green',
+                radioClass: 'iradio_flat-green'
             });
         });
     </script>

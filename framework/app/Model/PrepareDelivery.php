@@ -50,6 +50,11 @@ class PrepareDelivery extends Model
         return $this->morphMany(Tracking::class, 'trackingable');
     }
 
+    public function issues()
+    {
+        return $this->morphMany(Issue::class, 'from');
+    }
+
     public static function listAdmin($params)
     {
         return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer', 'canceled_bookings.customer', 'canceled_compartments')
