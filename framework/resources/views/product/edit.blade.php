@@ -116,10 +116,10 @@
                                                         <th width="350px">Reserve Stock<b style="color:red;">*</b></th>
                                                         <td>
                                                             <div class="input-group mb-3">
-                                                                <input type="number" class="form-control" id="reserve_stock" onkeydown="if (event.keyCode == 13) {event.preventDefault(); saveReserveStock()}" value="{{ floatval($product->reserve_qty ?? 0 )}}" @if(!checkUserPermission($user_per, 'product-inventory-reserve')) readonly @endif>
+                                                                <input type="number" class="form-control" id="reserve_stock" onkeydown="if (event.keyCode == 13) {event.preventDefault(); saveReserveStock()}" value="{{ floatval($product->reserve_qty ?? 0 )}}" readonly>
                                                                 @if(checkUserPermission($user_per, 'product-inventory-reserve'))
-                                                                    <div class="input-group-prepend">
-                                                                        <button class="btn btn-success" type="button" onclick="saveReserveStock()">Save</button>
+                                                                    <div class="input-group-prepend" id="button_reserve_stock">
+                                                                        <button class="btn btn-warning" type="button" onclick="clickedUpdateReserveStock()">Update</button>
                                                                     </div>
                                                                 @endif
                                                             </div>
@@ -366,6 +366,13 @@
                     console.log(err);
                 })
             }
+
+            function clickedUpdateReserveStock()
+            {
+                $('#reserve_stock').attr("readonly", false);
+                $('#button_reserve_stock').html('<button class="btn btn-success" type="button" onclick="saveReserveStock()">Save</button>')
+            }
+
             $(function () {
                 $('#reserve_stock').keyup(function(event) {
                     if (event.keyCode === 13) {
