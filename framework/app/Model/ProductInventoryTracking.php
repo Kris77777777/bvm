@@ -10,7 +10,7 @@ class ProductInventoryTracking extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'product_id', 'is_can_confirm', 'status', 'qty', 'note', 'created_by', 'able_id', 'able_type'
+        'product_id', 'is_can_confirm', 'status', 'qty', 'note', 'created_by', 'able_id', 'able_type', 'actual_stock', 'physical_stock'
     ];
 
     public function created_user()

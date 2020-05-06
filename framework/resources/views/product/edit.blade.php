@@ -163,6 +163,8 @@
                                                 <th>Created By</th>
                                                 <th>Latest Update</th>
                                                 <th>In/Outs Qty</th>
+                                                <th>Physical Stock</th>
+                                                <th>Actual Stock</th>
                                                 <th>Note</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
@@ -175,6 +177,8 @@
                                                         <td>{{ $list->created_user->name ?? 'System from Order' }}</td>
                                                         <td>{{ $list->created_at == $list->updated_at ? null : $list->updated_at}}</td>
                                                         <td>{{ $list->qty }}</td>
+                                                        <td>{{ $list->physical_stock }}</td>
+                                                        <td>{{ $list->actual_stock }}</td>
                                                         <td>{{ $list->note }}</td>
                                                         <td style="text-transform: capitalize;
                                                         @switch ($list->status)

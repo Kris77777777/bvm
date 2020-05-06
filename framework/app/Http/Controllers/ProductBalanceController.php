@@ -19,11 +19,17 @@ class ProductBalanceController extends Controller
 
         DB::beginTransaction();
 
+        $product = Product::find($request->product_id);
+
+        if(!$product) return back()->withInput()->with(['alert_message' => 'Can not add new Inventory Tracking']);
+
         ProductInventoryTracking::create([
             'product_id' => $request->product_id,
             'qty' => $request->qty,
             'note' => $request->note,
             'created_by' => auth()->user()->id,
+            'physical_stock' => $product->qty,
+            'actual_stock' => $product->qty + ProductInventoryTracking::where('status', 'pending')->where('product_id', $request->product_id)->sum('qty')
         ]);
 
         DB::commit();
