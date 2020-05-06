@@ -14,13 +14,18 @@ class FuelController extends Controller {
 	public function index() {
 	    $search = request()->get('search');
 	    $sort=request()->get('sort');
-	    $q = FuelModel::where('deleted_at', null);
-	    if(filled($search)) {
-	        $q->where('id', 'LIKE', '%' . $search . '%');
-        }
-	    if(filled($sort)){
-	        $q->orderBy('id', $sort);
-        }
+	    $q = FuelModel::where('deleted_at', null)
+            ->when(filled($search), function ($q) {
+                $q->where('id','LIKE', '%' . request()->get('search') . '%');
+            })->when(filled($sort),function ($q){
+                $q->orderBy('id', request()->get('sort'));
+            });
+//	    if(filled($search)) {
+//	        $q->where('id', 'LIKE', '%' . $search . '%');
+//        }
+//	    if(filled($sort)){
+//	        $q->orderBy('id', $sort);
+//        }
         $data['data']= $q->paginate(5);
 
 		return view('fuel.index', $data);
