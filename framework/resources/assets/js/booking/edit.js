@@ -18,9 +18,16 @@ new Vue({
         submit(){
             this.expected_at= $('#expected_at').val();
             if(!this.expected_at) {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Please fill expected delivery field!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 return false;
             }
@@ -33,15 +40,29 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/booking');
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Can not create booking!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             }).catch(err => {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Can not create booking!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             })
         },
@@ -71,17 +92,32 @@ new Vue({
         addProductCompartment()
         {
             if(!this.temp_product_compartment.location_id || !this.temp_product_compartment.compartment_id || !this.temp_product_compartment.product_id) {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Please fill all field to add new sale order!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 return false;
             }
 
             if(this.product_compartments.findIndex(item => item.compartment_id === this.temp_product_compartment.compartment_id) !== -1) {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Compartment already added!',
+                    type: 'green',
+                    typeAnimated: true,
+                    buttons: {
+                        ok: {
+                            text: 'OK',
+                            btnClass: 'btn-green',
+                        },
+                    }
                 });
                 return false;
             }

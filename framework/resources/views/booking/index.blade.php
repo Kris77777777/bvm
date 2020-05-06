@@ -320,22 +320,46 @@
                 dataType: 'json',
             }).done(function (data) {
                 if (data.success) {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Confirm booking successfully!',
+                        type: 'green',
+                        typeAnimated: true,
+                        buttons: {
+                            ok: {
+                                text: 'ok',
+                                btnClass: 'btn-green',
+                                action: function(){
+                                    location.reload();
+                                }
+                            },
+                        }
                     });
-                    location.reload();
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: data.message,
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             }).fail(function (e) {
                 console.log(e);
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             });
         }
@@ -350,13 +374,33 @@
                 data: {id: id},
                 dataType: 'json',
             }).done(function () {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
-                    content: 'Cancel booking successfully.',
+                    content: 'Cancel booking successfully!',
+                    type: 'green',
+                    typeAnimated: true,
+                    buttons: {
+                        ok: {
+                            text: 'ok',
+                            btnClass: 'btn-green',
+                            action: function(){
+                                location.reload();
+                            }
+                        },
+                    }
                 });
-                location.reload();
             }).fail(function () {
-                // location.reload();
+                $.confirm({
+                    title: 'Message!',
+                    content:'Could not Cancel booking!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
+                });
             });
         }
 

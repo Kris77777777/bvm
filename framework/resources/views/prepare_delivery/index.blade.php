@@ -391,23 +391,46 @@
                 dataType: 'json',
             }).done(function (data) {
                 if (data.success) {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
-                        content: 'Confirm Delivery Successfully!',
+                        content: 'Confirm delivery successfully!',
+                        type: 'green',
+                        typeAnimated: true,
+                        buttons: {
+                            ok: {
+                                text: 'OK',
+                                btnClass: 'btn-green',
+                                action: function(){
+                                    location.reload();
+                                }
+                            },
+                        }
                     });
-                    location.reload();
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: data.message,
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'close',
+                            },
+                        }
                     });
-
                 }
             }).fail(function (e) {
                 console.log(e);
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'close',
+                        },
+                    }
                 });
             });
         }
@@ -422,19 +445,33 @@
                 data: {id: id},
                 dataType: 'json',
             }).done(function () {
-                var r = $.alert({
+                $.confirm({
                     title: 'Message!',
-                    content: 'Cancel Delivery successfully.',
+                    content: 'Cancel delivery successfully!',
+                    type: 'green',
+                    typeAnimated: true,
+                    buttons: {
+                        ok: {
+                            text: 'ok',
+                            btnClass: 'btn-green',
+                            action: function(){
+                                location.reload();
+                            }
+                        },
+                    }
                 });
-
-                if (r == true) {
-                    location.reload();
-                }
             }).fail(function (e) {
                 console.log(e);
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'close',
+                        },
+                    }
                 });
             });
         }

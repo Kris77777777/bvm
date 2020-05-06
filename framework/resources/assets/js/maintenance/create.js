@@ -60,9 +60,16 @@ maintenance_vue = new Vue({
         addMaintenanceVendor()
         {
             if(!this.temp.vendor_id || !this.temp.amount) {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Please fill vendor or amount field!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 this.button_add_new = true;
                 return;
@@ -89,17 +96,31 @@ maintenance_vue = new Vue({
                             $(".select2-maintenance_type").select2({placeholder: 'Select Maintenance Types'});
                         });
                     } else {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
-                            content: 'Something went wrong!',
+                            content: 'Something when wrong!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
                         });
                     }
                     this.button_add_new = true;
                 }).catch(err => {
                   this.button_add_new = true;
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 });
         },
@@ -107,9 +128,16 @@ maintenance_vue = new Vue({
         saveMaintenanceVendor(id)
         {
             if(!this.maintenance_vendors[id] || !this.maintenance_vendors[id].vendor_id || !this.maintenance_vendors[id].amount) {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Please fill vendor or amount field!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 this.button_add_new = true;
                 return;
@@ -119,22 +147,43 @@ maintenance_vue = new Vue({
                 .then(res => {
                     if(res.data.success)
                     {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Update successfully!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
                         });
                     } else {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Something went wrong!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
                         });
                     }
                     this.button_add_new = true;
                 }).catch(err => {
                     this.button_add_new = true;
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 });
         },
@@ -146,21 +195,42 @@ maintenance_vue = new Vue({
                     if(res.data.success)
                     {
                         this.maintenance_vendors.splice(this.remove_maintenance_vendor_index, 1);
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Delete successfully!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
                         });
                     } else {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Something went wrong!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
                         });
                     }
                 }).catch(err => {
                 this.button_add_new = true;
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             });
         },

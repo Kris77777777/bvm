@@ -38,9 +38,16 @@ new Vue({
                 if(response.data.success){
                     this.data.provinces=response.data.data;
                 }else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
-                        content: 'Could not get province!',
+                        content: 'Can not get province!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             });
@@ -50,9 +57,16 @@ new Vue({
                 if(response.data.success){
                     this.data.stations=response.data.data;
                 }else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
-                        content: 'Could not get station!',
+                        content: 'Can not get station!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             });
@@ -106,15 +120,30 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Can not create customer!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             }).catch(err => {
-                $.alert({
+
+                $.confirm({
                     title: 'Message!',
                     content: 'Can not create customer!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             });
         },

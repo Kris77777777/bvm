@@ -38,9 +38,16 @@ new Vue({
                 if(response.data.success){
                     this.quick_booking_info=response.data.data;
                 }else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Could not get quick booking data!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'close',
+                            },
+                        }
                     });
                 }
             });
@@ -52,9 +59,16 @@ new Vue({
                     this.locations = response.data.data;
                     this.getTruck();
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Could not get location data!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             });
@@ -70,9 +84,16 @@ new Vue({
                         }
                     }
                     else {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Could not get driver data!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'close',
+                                },
+                            }
                         });
                     }
                 })
@@ -91,15 +112,29 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/booking');
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Can not update booking!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             }).catch(err => {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Can not update booking!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             })
         },
@@ -121,15 +156,29 @@ new Vue({
 
                     $('#myModal').modal('hide');
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Compartment already booked!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close'
+                            }
+                        }
                     });
                 }
             } else {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Please select product and compartment!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             }
         },
