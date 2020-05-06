@@ -211,6 +211,7 @@ class UserRolePermissionTableSeeder extends Seeder
             ['slug' => 'view'],//11
             ['slug' => 'checked'],//12
             ['slug' => 'reserve'],//13
+            ['slug' => 'cancel'],//14
         ]);
 
         /**
@@ -229,7 +230,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(10)->actions()->sync([1,2,3,4]);
         Module::find(11)->actions()->sync([1,2,3,4,8]);
         Module::find(12)->actions()->sync([1,2,3,4]);
-        Module::find(13)->actions()->sync([1,2,3,4,8,9]);
+        Module::find(13)->actions()->sync([1,2,3,14,8,9]);//Prepare Delivery
         Module::find(14)->actions()->sync([1,2,3,4]);
         Module::find(15)->actions()->sync([1,2,3,4]);
         Module::find(16)->actions()->sync([1,2,3,4]);
