@@ -54,6 +54,16 @@ class Booking extends Model
         return $this->morphMany(Tracking::class, 'trackingable');
     }
 
+    public function issues()
+    {
+        return $this->morphMany(Issue::class, 'from');
+    }
+
+    public function feedbacks()
+    {
+        return $this->morphMany(Feedback::class, 'from');
+    }
+
     public function getCanConfirmAttribute()
     {
         return !!$this->compartments->count();

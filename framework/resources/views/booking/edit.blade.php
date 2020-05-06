@@ -31,8 +31,8 @@
                                     <div class="info-box" style="background: #ebecec">
                                         <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 134px; height: 130px">
                                         <div class="info-box-content">
-                                            <span class="info-box-text"><b>{{ $product->name }}</b></span>
-                                            <span class="info-box-text">Physical stock: <b>{{ $product->qty }}</b><br>Actual stock: <b>{{ $product->qty + $product->inventory_trackings->sum('qty') }}</b><br>Reserve stock: <b>{{ $product->reserve_qty }}</b><br>Unassigned Stock For Delivery: <b>{{$product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty}}</b></span>
+                                            <span class="info-box-text" style="white-space: pre-line;"><b>{{ $product->name }}</b></span>
+                                            <span class="info-box-text" style="white-space: pre-line;">Physical stock: <b>{{ $product->qty }}</b><br>Actual stock: <b>{{ $product->qty + $product->inventory_trackings->sum('qty') }}</b><br>Reserve stock: <b>{{ $product->reserve_qty }}</b><br>Unassigned Stock For Delivery: <b>{{$product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty}}</b></span>
                                         </div>
                                     </div>
                                 </a>
@@ -145,11 +145,11 @@
                                                 class="fa"></i></a>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#issue-tab"
-                                                        data-toggle="tab"> Issues <i
+                                                        data-toggle="tab"> <span class="badge badge-danger">{{ $booking->issues->count() }}</span>  Issues <i
                                                 class="fa"></i></a>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#feedback-tab"
-                                                        data-toggle="tab"> Feedback <i
+                                                        data-toggle="tab"> <span class="badge badge-danger">{{ $booking->feedbacks->count() }}</span>  Feedback <i
                                                 class="fa"></i></a>
                                 </li>
                             </ul>
@@ -311,78 +311,11 @@
                                     </form>
                                 </div>
 
-                                <div class="tab-pane" id="tracking-tab">
-                                    <div class="row card-body">
-                                        <div class="col-md-12">
-                                            <h4>Booking Tracking</h4>
-                                            <div class="table-responsive">
-                                                <table class="table">
-                                                    <tbody>
-                                                        @foreach($trackings as $tracking)
-                                                            <tr>
-                                                                <th width="300px">{{ $tracking->created_at }}</th>
-                                                                <td>
-                                                                    <b>
-                                                                        {{$tracking->user->name ?? 'System'}}
-                                                                    </b>
-                                                                    {!!   $tracking->message !!}
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('booking.edit.tracking_tab')
 
-                                <div class="tab-pane" id="issue-tab">
-                                    <div class="row card-body">
-                                        <div class="col-md-12">
-                                            <h4>Issues</h4>
-                                            <div class="table-responsive">
-                                                <table class="table">
-                                                    <tbody>
-                                                    <tr>
-                                                        <th width="300px">2020-03-19 14:44:33</th>
-                                                        <td>
-                                                            <b>
-                                                                Admin
-                                                            </b>
-                                                            update status
-                                                            to <b style="text-transform: capitalize">confirm order</b>
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('booking.edit.issue_tab')
 
-                                <div class="tab-pane" id="feedback-tab">
-                                    <div class="row card-body">
-                                        <div class="col-md-12">
-                                            <h4>Feedback</h4>
-                                            <div class="table-responsive">
-                                                <table class="table">
-                                                    <tbody>
-                                                    <tr>
-                                                        <th width="300px">2020-03-19 14:44:33</th>
-                                                        <td>
-                                                            <b>
-                                                                Admin
-                                                            </b>
-                                                            update status
-                                                            to <b style="text-transform: capitalize">confirm order</b>
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('booking.edit.feedback_tab')
                             </div>
                         </div>
                     </div>

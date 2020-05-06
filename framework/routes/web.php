@@ -519,10 +519,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 
     Route::prefix('issue')->group(function () {
         Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery');
+        Route::post('/booking/{booking_id}', 'IssueController@createBooking');
     });
 
     Route::prefix('feedback')->group(function () {
         Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery');
+        Route::post('/booking/{booking_id}', 'FeedbackController@createBooking');
     });
 
     Route::prefix('notifications')->group(function () {
