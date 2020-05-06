@@ -70,6 +70,7 @@
                                <div class="form-group">
                                <label for="sel1">Sort By ID:</label>
                                <select class="form-control" name="sort" onchange="this.form.submit()">
+                                   <option value="" disabled>Order by</option>
                                    <option value="desc">Descending</option>
                                    <option value="asc">Ascending</option>
                                </select>

@@ -422,11 +422,14 @@
                 data: {id: id},
                 dataType: 'json',
             }).done(function () {
-                $.alert({
+                var r = $.alert({
                     title: 'Message!',
                     content: 'Cancel Delivery successfully.',
                 });
-                location.reload();
+
+                if (r == true) {
+                    location.reload();
+                }
             }).fail(function (e) {
                 console.log(e);
                 $.alert({
