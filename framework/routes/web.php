@@ -521,6 +521,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery');
     });
 
+    Route::prefix('feedback')->group(function () {
+        Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery');
+    });
+
     Route::prefix('notifications')->group(function () {
         Route::get('', 'NotificationController@index');
     });

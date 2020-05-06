@@ -13,14 +13,15 @@ class CreateFeedbackTable extends Migration
      */
     public function up()
     {
+        Schema::dropIfExists('feedback');
         Schema::create('feedback', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('customer_id');
-            $table->bigInteger('booking_id')->nullable();
-            $table->boolean('is_confirmed_off_load')->nullable();
-            $table->string('status')->nullable();
-            $table->text('note')->nullable();
-            $table->boolean('read')->default(0);
+            $table->unsignedBigInteger('user_id');
+            $table->string('user_type');
+            $table->unsignedBigInteger('from_id');
+            $table->string('from_type');
+            $table->text('feedback')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

@@ -20,7 +20,7 @@ class Issue extends Model
         return $this->morphTo();
     }
 
-    public function creator()
+    public function user()
     {
         return $this->morphTo('user');
     }
