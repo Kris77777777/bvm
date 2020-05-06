@@ -13,9 +13,16 @@ editRole = new Vue({
                 if (response.data.success) {
                     window.location.href = '/roles';
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: response.data.message,
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                     hideLoading()
                 }
@@ -23,9 +30,16 @@ editRole = new Vue({
             }).catch(error => {
                 this.button_submit = true;
                 hideLoading();
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Can not edit role!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 console.log(error)
             })

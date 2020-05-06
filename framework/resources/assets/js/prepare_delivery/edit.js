@@ -49,9 +49,16 @@ editPrepareDeliver = new Vue({
 
 
             if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Please fill all field and Sale Order to prepare delivery!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
                 return false;
             }
@@ -66,15 +73,29 @@ editPrepareDeliver = new Vue({
                 if(res.data.success) {
                     window.location.replace(url + '/prepare_delivery');
                 } else {
-                    $.alert({
+                    $.confirm({
                         title: 'Message!',
                         content: 'Can not update prepare delivery!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
                     });
                 }
             }).catch(err => {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
-                    content: 'Can not update prepare delivery!',
+                    content: 'Can not update prepare delivery',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             })
         },

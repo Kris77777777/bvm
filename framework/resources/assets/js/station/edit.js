@@ -24,11 +24,29 @@ new Vue({
                         title: 'Message!',
                         content: 'Something went wrong!',
                     });
+                    $.confirm({
+                        title: 'Message!',
+                        content: 'Something went wrong!',
+                        type: 'red',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
                 }
             }).catch(err => {
-                $.alert({
+                $.confirm({
                     title: 'Message!',
                     content: 'Something went wrong!',
+                    type: 'red',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
                 });
             });
         },

@@ -62,15 +62,29 @@ createPrepareDeliver = new Vue({
                         if(res.data.success) {
                             window.location.replace(url + '/prepare_delivery');
                         } else {
-                            $.alert({
+                            $.confirm({
                                 title: 'Message!',
                                 content: 'Can not prepare delivery!',
+                                type: 'red',
+                                typeAnimated: true,
+                                buttons: {
+                                    close: {
+                                        text: 'Close',
+                                    },
+                                }
                             });
                         }
                     }).catch(err => {
-                        $.alert({
+                        $.confirm({
                             title: 'Message!',
                             content: 'Can not prepare delivery!',
+                            type: 'red',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
                         });
                     })
                 } else {
