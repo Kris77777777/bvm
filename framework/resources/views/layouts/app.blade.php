@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html>
     @include('layouts.header')
+    <style>
+    .lng:hover {
+        webkit-filter: blur(0.8px); /* Chrome, Safari, Opera */
+        filter: blur(0.8px);
+    }
+    </style>
     <body class="hold-transition sidebar-mini">
         @php($user = auth()->user()->load('unread_notification_users.notification'))
 
@@ -17,6 +23,10 @@
                 </ul>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
+                    <li class="nav-item" style="padding-top: 10px">
+                       <a href="#" class="lng"><img src="{{ asset("img/cambodia-flag-medium.png")}}" class="img-thumbnail" id ="show" width="40px"></a>
+                       <a href="#" class="lng"><img src="{{ asset("img/united-states-of-america-flag-large.png")}}" class="img-thumbnail" style="height:30px" width="40px"></a>
+                    </li>
                     <!-- Notifications Dropdown Menu -->
                     @if($user->user_type=="S")
                         @php($r = 0)
