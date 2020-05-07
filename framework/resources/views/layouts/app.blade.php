@@ -225,58 +225,83 @@
             })
         </script>
 
-            <script>
-                $(function () {
-                    window.addEventListener('pageshow', function (event) {
-                        if (!(event.persisted || window.performance && window.performance.navigation.type == 2))
-                        {
-                            @if (session()->has('error'))
-                            <?php
-                            $message = $alert_message = session()->get('error');
-                            if(!is_string($alert_message)){
-                                $message = '';
-                                foreach ($alert_message as $value){
-                                    if(!is_string($value)){
-                                        foreach ($value as $moreValue){
-                                            $message .= $moreValue . '\n';
-                                        }
-                                    } else {
-                                        $message .= $value . '\n';
+        <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+        <script>
+            $(function () {
+                window.addEventListener('pageshow', function (event) {
+                    if (!(event.persisted || window.performance && window.performance.navigation.type == 2))
+                    {
+                        @if (session()->has('error'))
+                        <?php
+                        $message = $alert_message = session()->get('error');
+                        if(!is_string($alert_message)){
+                            $message = '';
+                            foreach ($alert_message as $value){
+                                if(!is_string($value)){
+                                    foreach ($value as $moreValue){
+                                        $message .= $moreValue . '\n';
                                     }
+                                } else {
+                                    $message .= $value . '\n';
                                 }
                             }
-                            ?>
-
-                            $.confirm({
-                                title: 'Message!',
-                                content: '{{ $message }}',
-                                type: 'orange',
-                                typeAnimated: true,
-                                buttons: {
-                                    close: {
-                                        text: 'close',
-                                    },
-                                }
-                            });
-                            @php(session()->forget('error'))
-                            @endif
-                            @if(session()->has('success'))
-                            $.confirm({
-                                title: 'Message!',
-                                content: '{{ session()->get('success') }}',
-                                type: 'green',
-                                typeAnimated: true,
-                                buttons: {
-                                    close: {
-                                        text: 'close',
-                                    },
-                                }
-                            });
-                            @php(session()->forget('success'))
-                            @endif
                         }
-                    },false);
-                })
-            </script>
+                        ?>
+
+                        $.confirm({
+                            title: 'Message!',
+                            content: '{{ $message }}',
+                            type: 'orange',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'close',
+                                },
+                            }
+                        });
+                        @php(session()->forget('error'))
+                        @endif
+                        @if(session()->has('success'))
+                        $.confirm({
+                            title: 'Message!',
+                            content: '{{ session()->get('success') }}',
+                            type: 'green',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'close',
+                                },
+                            }
+                        });
+                        @php(session()->forget('success'))
+                        @endif
+                    }
+                },false);
+
+                var OneSignal = window.OneSignal || [];
+
+                OneSignal.push(["init", {
+                    appId: @json(config('broadcasting.onesignal.user.app_id')),
+                    autoRegister: true, /* Set to true to automatically prompt visitors */
+                    notifyButton: {
+                        enable: false /* Set to false to hide */
+                    }
+                }]);
+                OneSignal.push(function() {
+                    OneSignal.getUserId(function(userId) {
+                        console.log('Push iD: ' + userId);
+                    });
+
+                    <?php if(!empty($user)) { ?>
+                        OneSignal.sendTags({
+                            'id': <?php echo $user->id; ?>
+                        }).then(function(tagsSent) {
+                            // Callback called when tags have finished sending
+                            console.log(tagsSent);
+                        });
+                    <?php } ?>
+                });
+            });
+        </script>
     </body>
 </html>

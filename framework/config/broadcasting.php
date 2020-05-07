@@ -56,14 +56,18 @@ return [
     ],
 
     'onesignal' => [
-        'app_url'   => 'https://onesignal.com/api/v1/notifications',
-        'app_id'    => env('ONE_SIGNAL_APP_ID', '164f6dd1-c409-4f9a-a5cd-fdb1c803dd65'),
-        'app_key'   => env('ONE_SIGNAL_APP_KEY', 'MzRmZjhlYWQtMjFjNy00YWJiLTgxODMtZDJiNzc4YWQ3MmVh')
-    ],
-
-    'onesignal_customer' => [
-        'app_url'   => 'https://onesignal.com/api/v1/notifications',
-        'app_id'    => env('ONE_SIGNAL_CUSTOMER_APP_ID', '8e6d880f-f750-44dd-ba75-3ca7ea33aea4'),
-        'app_key'   => env('ONE_SIGNAL_CUSTOMER_APP_KEY', 'MzZiMTQ4MzYtYjY3OC00NmIyLWFmYzQtMmZkNjg2ZjY1ZDNi')
+        'app_url'   => env('ONESIGNAL_APP_URL', 'https://onesignal.com/api/v1/notifications'),
+        'user' => [
+            'app_id'    => env('ONESIGNAL_USER_APP_ID', '9b2390a7-40bd-4e18-8a52-5bc5c3681f93'),
+            'app_key'   => env('ONESIGNAL_USER_APP_KEY', 'NjQwYWNkYzQtMjQ2Yi00YjliLTk3NmQtNjg1Y2YzZTQ3N2Nm')
+        ],
+        'driver' => [
+            'app_id'    => env('ONESIGNAL_DRIVER_APP_ID', '164f6dd1-c409-4f9a-a5cd-fdb1c803dd65'),
+            'app_key'   => env('ONESIGNAL_DRIVER_APP_KEY', 'MzRmZjhlYWQtMjFjNy00YWJiLTgxODMtZDJiNzc4YWQ3MmVh')
+        ],
+        'customer' => [
+            'app_id'    => env('ONESIGNAL_CUSTOMER_APP_ID', '8e6d880f-f750-44dd-ba75-3ca7ea33aea4'),
+            'app_key'   => env('ONESIGNAL_CUSTOMER_APP_KEY', 'MzZiMTQ4MzYtYjY3OC00NmIyLWFmYzQtMmZkNjg2ZjY1ZDNi')
+        ]
     ]
 ];

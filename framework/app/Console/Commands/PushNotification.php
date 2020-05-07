@@ -26,78 +26,78 @@ class PushNotification extends Command {
 
 	private function push_notification() {
 
-		$auth = array(
-			'VAPID' => array(
-				'subject' => 'Alert about new post',
-				'publicKey' => 'BKt+swntut+5W32Psaggm4PVQanqOxsD5PRRt93p+/0c+7AzbWl87hFF184AXo/KlZMazD5eNb1oQVNbK1ti46Y=',
-				'privateKey' => 'NaMmQJIvddPfwT1rkIMTlgydF+smNzNXIouzRMzc29c=', // in the real world, this would be in a secret file
-			),
-		);
+//		$auth = array(
+//			'VAPID' => array(
+//				'subject' => 'Alert about new post',
+//				'publicKey' => 'BKt+swntut+5W32Psaggm4PVQanqOxsD5PRRt93p+/0c+7AzbWl87hFF184AXo/KlZMazD5eNb1oQVNbK1ti46Y=',
+//				'privateKey' => 'NaMmQJIvddPfwT1rkIMTlgydF+smNzNXIouzRMzc29c=', // in the real world, this would be in a secret file
+//			),
+//		);
+//
+//		$select1 = DB::table('push_notification')->select('*')->get()->toArray();
+//
+//		$webPush = new WebPush($auth);
+//
+//		foreach ($select1 as $fetch) {
+//			$sub = Subscription::create([
+//				'endpoint' => $fetch->endpoint, // Firefox 43+,
+//				'publicKey' => $fetch->publickey, // base 64 encoded, should be 88 chars
+//				'authToken' => $fetch->authtoken, // base 64 encoded, should be 24 chars
+//				'contentEncoding' => $fetch->contentencoding,
+//			]);
+//			$user = User::find($fetch->user_id);
+//			$notifications = $user->unreadNotifications;
+//			foreach ($notifications as $notification) {
+//				if ($notification->type == "App\Notifications\RenewDriverLicence") {
+//					$title = __('fleet.renew_driving_licence');
+//					$body = __('fleet.driver') . ": " . User::find($notification->data['vid'])->name . "\n" . __('fleet.driver_licence_expire') . " " . date('d-m-Y', strtotime($notification->data['msg'])) . ".";
+//					$url = url('driver_notification', ['type' => 'renew-driving-licence']);
+//
+//				} elseif ($notification->type == "App\Notifications\RenewRegistration") {
+//					$vehicle = VehicleModel::find($notification->data['vid']);
+//					$title = __('fleet.renew_registration');
+//					$body = __('fleet.vehicle') . ": " . $vehicle->make . "-" . $vehicle->model . "-" . $vehicle->license_plate . "\n" . __('fleet.reg_certificate') . " " . date('d-m-Y', strtotime($notification->data['msg']));
+//					$url = url('vehicle_notification', ['type' => 'renew-registrations']);
+//
+//				} elseif ($notification->type == "App\Notifications\RenewInsurance") {
+//					$vehicle = VehicleModel::find($notification->data['vid']);
+//					$title = __('fleet.renew_insurance');
+//					$body = __('fleet.vehicle') . ": " . $vehicle->make . "-" . $vehicle->model . "-" . $vehicle->license_plate . "\n" . __('fleet.vehicle_insurance') . " " . date('d-m-Y', strtotime($notification->data['msg']));
+//					$url = url('vehicle_notification', ['type' => 'renew-insurance']);
+//				} elseif ($notification->type == "App\Notifications\RenewVehicleLicence") {
+//					$vehicle = VehicleModel::find($notification->data['vid']);
+//					$title = __('fleet.renew_licence');
+//					$body = __('fleet.vehicle') . ": " . $vehicle->make . "-" . $vehicle->model . "-" . $vehicle->license_plate . "\n" . __('fleet.vehicle_licence') . " " . date('d-m-Y', strtotime($notification->data['msg']));
+//					$url = url('vehicle_notification', ['type' => 'renew-licence']);
+//
+//				} elseif ($notification->type == "App\Notifications\ServiceReminderNotification") {
+//					// dd($notification);
+//					$reminder = ServiceReminderModel::find($notification->data['vid']);
+//
+//					$title = __('fleet.serviceReminders');
+//					$body = __('fleet.vehicle') . ": " . $reminder->vehicle->make . "-" . $reminder->vehicle->model . "-" . $reminder->vehicle->license_plate . "\n" . $notification->data['msg'] . "\n" . __('fleet.date') . ": " . date('d-m-Y', strtotime($notification->data['date']));
+//					$url = url('reminder', ['type' => 'service-reminder']);
+//				}
+//
+//				$array = array(
+//					'title' => $title ?? "",
+//					'body' => $body ?? "",
+//					'img' => url('files/' . Hyvikk::get('icon_img')),
+//					'url' => $url ?? url('/'),
+//				);
+//				$object = json_encode($array);
+//
+//				if ($fetch->user_id == $user->id) {
+//					$test = $webPush->sendNotification($sub, $object);
+//				}
+//				foreach ($webPush->flush() as $report) {
+//
+//					$endpoint = $report->getRequest()->getUri()->__toString();
+//
+//				}
+//			}
 
-		$select1 = DB::table('push_notification')->select('*')->get()->toArray();
-
-		$webPush = new WebPush($auth);
-
-		foreach ($select1 as $fetch) {
-			$sub = Subscription::create([
-				'endpoint' => $fetch->endpoint, // Firefox 43+,
-				'publicKey' => $fetch->publickey, // base 64 encoded, should be 88 chars
-				'authToken' => $fetch->authtoken, // base 64 encoded, should be 24 chars
-				'contentEncoding' => $fetch->contentencoding,
-			]);
-			$user = User::find($fetch->user_id);
-			$notifications = $user->unreadNotifications;
-			foreach ($notifications as $notification) {
-				if ($notification->type == "App\Notifications\RenewDriverLicence") {
-					$title = __('fleet.renew_driving_licence');
-					$body = __('fleet.driver') . ": " . User::find($notification->data['vid'])->name . "\n" . __('fleet.driver_licence_expire') . " " . date('d-m-Y', strtotime($notification->data['msg'])) . ".";
-					$url = url('driver_notification', ['type' => 'renew-driving-licence']);
-
-				} elseif ($notification->type == "App\Notifications\RenewRegistration") {
-					$vehicle = VehicleModel::find($notification->data['vid']);
-					$title = __('fleet.renew_registration');
-					$body = __('fleet.vehicle') . ": " . $vehicle->make . "-" . $vehicle->model . "-" . $vehicle->license_plate . "\n" . __('fleet.reg_certificate') . " " . date('d-m-Y', strtotime($notification->data['msg']));
-					$url = url('vehicle_notification', ['type' => 'renew-registrations']);
-
-				} elseif ($notification->type == "App\Notifications\RenewInsurance") {
-					$vehicle = VehicleModel::find($notification->data['vid']);
-					$title = __('fleet.renew_insurance');
-					$body = __('fleet.vehicle') . ": " . $vehicle->make . "-" . $vehicle->model . "-" . $vehicle->license_plate . "\n" . __('fleet.vehicle_insurance') . " " . date('d-m-Y', strtotime($notification->data['msg']));
-					$url = url('vehicle_notification', ['type' => 'renew-insurance']);
-				} elseif ($notification->type == "App\Notifications\RenewVehicleLicence") {
-					$vehicle = VehicleModel::find($notification->data['vid']);
-					$title = __('fleet.renew_licence');
-					$body = __('fleet.vehicle') . ": " . $vehicle->make . "-" . $vehicle->model . "-" . $vehicle->license_plate . "\n" . __('fleet.vehicle_licence') . " " . date('d-m-Y', strtotime($notification->data['msg']));
-					$url = url('vehicle_notification', ['type' => 'renew-licence']);
-
-				} elseif ($notification->type == "App\Notifications\ServiceReminderNotification") {
-					// dd($notification);
-					$reminder = ServiceReminderModel::find($notification->data['vid']);
-
-					$title = __('fleet.serviceReminders');
-					$body = __('fleet.vehicle') . ": " . $reminder->vehicle->make . "-" . $reminder->vehicle->model . "-" . $reminder->vehicle->license_plate . "\n" . $notification->data['msg'] . "\n" . __('fleet.date') . ": " . date('d-m-Y', strtotime($notification->data['date']));
-					$url = url('reminder', ['type' => 'service-reminder']);
-				}
-
-				$array = array(
-					'title' => $title ?? "",
-					'body' => $body ?? "",
-					'img' => url('files/' . Hyvikk::get('icon_img')),
-					'url' => $url ?? url('/'),
-				);
-				$object = json_encode($array);
-
-				if ($fetch->user_id == $user->id) {
-					$test = $webPush->sendNotification($sub, $object);
-				}
-				foreach ($webPush->flush() as $report) {
-
-					$endpoint = $report->getRequest()->getUri()->__toString();
-
-				}
-			}
-
-		}
+//		}
 
 	}
 

@@ -26,7 +26,7 @@ class NotificationsCommand extends Command {
 	}
 
 	private function driver_notify() {
-		$user_ids = User::where('user_type', 'S')->get()->pluck('id');
+		$user_ids = User::where('user_type', 'S')->get()->pluck('id')->toArray();
 		$d = Driver::get();
 
 		foreach ($d as $data) {
@@ -37,8 +37,12 @@ class NotificationsCommand extends Command {
 
 			if ($diff_in_days <= 20) {
 			    $notification_data = [
-			        'title' => 'Renew Driver Licence',
-			        'message' => 'Your Driving licence expire on ' . $lic_date,
+			        'title' => [
+			            'en' => 'Renew Driver Licence'
+                    ],
+                    'message' =>  [
+                        'en' => 'Your Driving licence expire on ' . $lic_date,
+                    ],
                     'date' => $lic_date
                 ];
 
@@ -48,7 +52,7 @@ class NotificationsCommand extends Command {
 	}
 
 	private function vehicle_notify() {
-        $user_ids = User::where('user_type', 'S')->get()->pluck('id');
+        $user_ids = User::where('user_type', 'S')->get()->pluck('id')->toArray();
 
 		$d = VehicleModel::get();
 		foreach ($d as $data) {
@@ -58,8 +62,12 @@ class NotificationsCommand extends Command {
 			$diff_in_days = $to->diffInDays($from);
 			if ($diff_in_days <= 20) {
                 $notification_data = [
-                    'title' => 'Renew Vehicle Register',
-                    'message' => 'Your vehicle registration certificate expire on ' . $reg_date,
+                    'title' => [
+                        'en' => 'Renew Vehicle Register',
+                    ],
+                    'message' =>  [
+                        'en' => 'Your vehicle registration certificate expire on ' . $reg_date,
+                    ],
                     'date' => $reg_date
                 ];
 
@@ -72,8 +80,12 @@ class NotificationsCommand extends Command {
             $diff_in_days = $to->diffInDays($from);
             if ($diff_in_days <= 20) {
                 $notification_data = [
-                    'title' => 'Renew Vehicle Licence',
-                    'message' => 'Your vehicle licence expire on ' . $lic_date,
+                    'title' => [
+                        'en' => 'Renew Vehicle Licence',
+                    ],
+                    'message' =>  [
+                        'en' => 'Your vehicle licence expire on ' . $lic_date,
+                    ],
                     'date' => $lic_date
                 ];
 
@@ -87,8 +99,12 @@ class NotificationsCommand extends Command {
                 $diff_in_days = $to->diffInDays($from);
                 if ($diff_in_days <= 20) {
                     $notification_data = [
-                        'title' => 'Renew Vehicle Insurance',
-                        'message' => 'Your vehicle insurance certificate expire on ' . $ins_date,
+                        'title' => [
+                            'en' => 'Renew Vehicle Insurance',
+                        ],
+                        'message' =>  [
+                            'en' => 'Your vehicle insurance certificate expire on ' . $ins_date,
+                        ],
                         'date' => $ins_date
                     ];
 
@@ -99,7 +115,7 @@ class NotificationsCommand extends Command {
 	}
 
 	private function service_reminder() {
-		$user_ids = User::where('user_type', 'S')->get()->pluck('id');
+		$user_ids = User::where('user_type', 'S')->get()->pluck('id')->toArray();
 		$d = ServiceReminderModel::get();
 		foreach ($d as $data) {
 			$interval = substr($data->services->overdue_unit, 0, -3);
@@ -121,8 +137,12 @@ class NotificationsCommand extends Command {
 			}
 			if ($diff_in_days <= $condition) {
                 $notification_data = [
-                    'title' => 'Service Reminder',
-                    'message' => $data->services->description,
+                    'title' => [
+                        'en' => 'Service Reminder',
+                    ],
+                    'message' =>  [
+                        'en' => $data->services->description,
+                    ],
                     'date' => $date
                 ];
 
