@@ -3,9 +3,7 @@
 namespace App\Http\Middleware;
 
 use App;
-use Auth;
 use Closure;
-use Hyvikk;
 
 class SetLocale {
 	/**
@@ -16,17 +14,15 @@ class SetLocale {
 	 * @return mixed
 	 */
 	public function handle($request, Closure $next) {
-		if (!$this->alreadyInstalled()) {
-			return redirect('/installation');
-		}
-		if (Auth::user()->getMeta('language') != null) {
-			App::setLocale(Auth::user()->getMeta('language'));
-		} else {
-			App::setLocale(Hyvikk::get('language'));
-		}
+        if(isset($request->lang_check)) {
+            $lang = $request->lang_check == 'km' ? 'km' : 'en';
+        } else {
+            $lang = session()->get('lang_check') == 'km' ? 'km' : 'en';
+        }
+
+        session()->put('lang_check', $lang);
+        app()->setLocale($lang);
+
 		return $next($request);
-	}
-	public function alreadyInstalled() {
-		return (file_exists(storage_path('installed')) && file_get_contents(storage_path('installed')) == "version4");
 	}
 }

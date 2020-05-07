@@ -23,10 +23,24 @@
                 </ul>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item" style="padding-top: 10px">
-                       <a href="#" class="lng"><img src="{{ asset("img/cambodia-flag-medium.png")}}" class="img-thumbnail" id ="show" width="40px"></a>
-                       <a href="#" class="lng"><img src="{{ asset("img/united-states-of-america-flag-large.png")}}" class="img-thumbnail" style="height:30px" width="40px"></a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            @if(app()->getLocale() == 'km')
+                                <img src="{{ asset("img/cambodia-flag-medium.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.khmer')
+                            @else
+                                <img src="{{ asset("img/united-states-of-america-flag-large.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.english')
+                            @endif
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item @if(app()->getLocale() == 'km') active @endif" href="{{ app()->getLocale() == 'km' ? '#' : request()->fullUrlWithQuery(array_merge(request()->query(), ['lang_check' => 'km'])) }}">
+                                <img src="{{ asset("img/cambodia-flag-medium.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.khmer')
+                            </a>
+                            <a class="dropdown-item @if(app()->getLocale() != 'km') active @endif" href="{{ app()->getLocale() != 'km' ? '#' : request()->fullUrlWithQuery(array_merge(request()->query(), ['lang_check' => 'en'])) }}">
+                                <img src="{{ asset("img/united-states-of-america-flag-large.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.english')
+                            </a>
+                        </div>
                     </li>
+
                     <!-- Notifications Dropdown Menu -->
                     @if($user->user_type=="S")
                         @php($r = 0)
