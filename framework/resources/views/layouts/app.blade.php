@@ -225,7 +225,6 @@
             })
         </script>
 
-        <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
         <script>
             $(function () {
                 window.addEventListener('pageshow', function (event) {
@@ -277,31 +276,33 @@
                         @endif
                     }
                 },false);
-
-                var OneSignal = window.OneSignal || [];
-
-                OneSignal.push(["init", {
-                    appId: @json(config('broadcasting.onesignal.user.app_id')),
-                    autoRegister: true, /* Set to true to automatically prompt visitors */
-                    notifyButton: {
-                        enable: false /* Set to false to hide */
-                    }
-                }]);
-                OneSignal.push(function() {
-                    OneSignal.getUserId(function(userId) {
-                        console.log('Push iD: ' + userId);
-                    });
-
-                    <?php if(!empty($user)) { ?>
-                        OneSignal.sendTags({
-                            'id': <?php echo $user->id; ?>
-                        }).then(function(tagsSent) {
-                            // Callback called when tags have finished sending
-                            console.log(tagsSent);
-                        });
-                    <?php } ?>
-                });
             });
         </script>
     </body>
+
+    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+    <script>
+        var OneSignal = window.OneSignal || [];
+        OneSignal.push(["init", {
+            appId: '{{config('broadcasting.onesignal.user.app_id')}}',
+            autoRegister: true, /* Set to true to automatically prompt visitors */
+            notifyButton: {
+                enable: false /* Set to false to hide */
+            }
+        }]);
+        OneSignal.push(function() {
+            OneSignal.getUserId(function(userId) {
+                console.log('Push iD: ' + userId);
+            });
+
+            <?php if(!empty($user)) { ?>
+            OneSignal.sendTags({
+                'id': <?php echo $user->id; ?>
+            }).then(function(tagsSent) {
+                // Callback called when tags have finished sending
+                console.log(tagsSent);
+            });
+            <?php } ?>
+        });
+    </script>
 </html>
