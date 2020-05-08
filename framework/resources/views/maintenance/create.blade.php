@@ -181,7 +181,7 @@
                                                     <input type="file"
                                                            name="image"
                                                            :value="null"
-                                                           @change="uploadFile(id, $event)" required  accept=".png, .jpg, .jpeg">
+                                                           @change="uploadFile(id, $event)" required >
                                                 </div>
                                             </div>
                                         </div>
@@ -246,7 +246,7 @@
                                                     <input type="file"
                                                            name="image"
                                                            :value="null"
-                                                           @change="uploadFile(-1, $event)" required  accept=".png, .jpg, .jpeg">
+                                                           @change="uploadFile(-1, $event)" required>
                                                 </div>
                                             </div>
                                         </div>
