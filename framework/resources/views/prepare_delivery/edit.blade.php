@@ -228,7 +228,7 @@
                                 </div>
                                 @endif
 
-                                <div class="row" v-if="data.vehicle_id">
+                                <div class="row" v-if="data.vehicle_id && selected_track_info">
                                     <h3> Compartments - @{{ selected_track_info.license_plate }}</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
@@ -253,7 +253,7 @@
                                 </div>
                                 <div class="row" v-if="selected_booking_compartments.length">
                                     <h3> Selected Orders</h3>
-                                    <div class="col-md-12 table-responsive">
+                                    <div class="col-md-12">
                                         <table class="table table-bordered">
                                             <thead class="table-success">
                                             <tr>
@@ -292,161 +292,7 @@
                                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
                                                         <td :style="{'text-transform': 'capitalize', 'color': getSaleOrderColor(booking_compartment.status)}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                                         <td>
-                                                            @if($data->status == 'preparation')
-                                                                <button class="btn btn-danger"
-                                                                        @click="removeSelectCompartment(index)">Remove
-                                                                </button>
-                                                            @else
-                                                                <div class="btn-group" v-if="booking_compartment.status == 'arrived' || booking_compartment.status == 'in_progress' || booking_compartment.status == 'approaching'  || booking_compartment.status == 'discharged'">
-                                                                    <button type="button" class="btn btn-info dropdown-toggle"
-                                                                            data-toggle="dropdown">
-                                                                        <span class="fa fa-gear"></span>
-                                                                        <span class="sr-only">Toggle Dropdown</span>
-                                                                    </button>
-                                                                    <div class="dropdown-menu custom" role="menu">
-                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#approaching-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'in_progress'">
-                                                                            <span class="fa fa-crosshairs" style="color: #269abc"></span>
-                                                                            Approaching
-                                                                        </a>
-                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#arrive-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'in_progress' || booking_compartment.status == 'approaching'">
-                                                                            <span class="fa fa-flag-checkered" style="color: #269abc"></span>
-                                                                            Arrive
-                                                                        </a>
-                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#discharge-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'arrived'">
-                                                                            <span class="fa fa-share" style="color: #00ad4e"></span>
-                                                                            Discharge
-                                                                        </a>
-                                                                        <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#complete-modal-' + booking_compartment.id" v-if="booking_compartment.status == 'discharged'">
-                                                                            <span class="fa fa-check" style="color: #00ad4e"></span>
-                                                                            Complete
-                                                                        </a>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div :id="'approaching-modal-' + booking_compartment.id" class="modal fade" role="dialog">
-                                                                    <div class="modal-dialog modal-lg">
-                                                                        <!-- Modal content-->
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-header">
-                                                                                <h4 class="modal-title">Sale Order Approaching customer's location</h4>
-                                                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                                                </button>
-                                                                            </div>
-                                                                            <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/approaching'" method="POST">
-                                                                                <div class="modal-body">
-                                                                                    <p>Are sure sale order Approaching(30min/30km) customer's location?</p>
-                                                                                    <div class="form-group">
-                                                                                        <div class="row">
-                                                                                            <label class="col-md-2" for="">Note</label>
-                                                                                            <textarea class="form-control col-md-10" name="note" row="3" style="resize: vertical;" placeholder="Note"></textarea>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="modal-footer">
-                                                                                    @csrf
-                                                                                    <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
-                                                                                    </button>
-                                                                                    <button type="button" class="btn btn-default"
-                                                                                            data-dismiss="modal">@lang('fleet.close')</button>
-                                                                                </div>
-                                                                            </form>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div :id="'arrive-modal-' + booking_compartment.id" class="modal fade" role="dialog">
-                                                                    <div class="modal-dialog">
-                                                                        <!-- Modal content-->
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-header">
-                                                                                <h4 class="modal-title">Sale Order Arrive</h4>
-                                                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                                                </button>
-                                                                            </div>
-                                                                            <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/arrive'" method="POST">
-                                                                                <div class="modal-body">
-                                                                                    <p>Are sure sale order arrived at customer location?</p>
-                                                                                    <div class="form-group">
-                                                                                        <div class="row">
-                                                                                            <label class="col-md-2" for="">Note</label>
-                                                                                            <textarea class="form-control col-md-10" name="note" row="3" style="resize: vertical;" placeholder="Note"></textarea>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="modal-footer">
-                                                                                    @csrf
-                                                                                    <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
-                                                                                    </button>
-                                                                                    <button type="button" class="btn btn-default"
-                                                                                            data-dismiss="modal">@lang('fleet.close')</button>
-                                                                                </div>
-                                                                            </form>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div :id="'discharge-modal-' + booking_compartment.id" class="modal fade" role="dialog">
-                                                                    <div class="modal-dialog">
-                                                                        <!-- Modal content-->
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-header">
-                                                                                <h4 class="modal-title">Vehicle Discharge</h4>
-                                                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                                                </button>
-                                                                            </div>
-                                                                            <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/discharge'" method="POST">
-                                                                                <div class="modal-body">
-                                                                                    <p>Are sure vehicle discharge from customer location?</p>
-                                                                                    <div class="form-group">
-                                                                                        <div class="row">
-                                                                                            <label class="col-md-2" for="">Note</label>
-                                                                                            <textarea class="form-control col-md-10" name="note" row="3" style="resize: vertical;" placeholder="Note"></textarea>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="modal-footer">
-                                                                                    @csrf
-                                                                                    <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
-                                                                                    </button>
-                                                                                    <button type="button" class="btn btn-default"
-                                                                                            data-dismiss="modal">@lang('fleet.close')</button>
-                                                                                </div>
-                                                                            </form>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div :id="'complete-modal-' + booking_compartment.id" class="modal fade" role="dialog">
-                                                                    <div class="modal-dialog">
-                                                                        <!-- Modal content-->
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-header">
-                                                                                <h4 class="modal-title">Complete</h4>
-                                                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                                                </button>
-                                                                            </div>
-                                                                            <form :action="'{{ url('/sale_orders') }}/' + booking_compartment.id + '/complete'" method="POST">
-                                                                                <div class="modal-body">
-                                                                                    <p>Are sure sale order is completed?</p>
-                                                                                    <div class="form-group">
-                                                                                        <div class="row">
-                                                                                            <label class="col-md-2" for="">Note</label>
-                                                                                            <textarea class="form-control col-md-10" name="note" row="3" style="resize: vertical;" placeholder="Note"></textarea>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="modal-footer">
-                                                                                    @csrf
-                                                                                    <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
-                                                                                    </button>
-                                                                                    <button type="button" class="btn btn-default"
-                                                                                            data-dismiss="modal">@lang('fleet.close')</button>
-                                                                                </div>
-                                                                            </form>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            @endif
+                                                            @include('prepare_delivery.sale_order.action')
                                                         </td>
                                                     </tr>
                                                     @if($data->status != 'preparation')
@@ -498,7 +344,7 @@
                                 <div class="blank"></div>
                                 <div class="col-md-12">
                                     @if($data->status == 'preparation')
-                                        <button type="button" @click="submit()" class="btn btn-success">Submit</button>
+                                        <button type="button" @click="submit()" class="btn btn-warning">Update</button>
                                     @endif
 
                                     <a href="{{ url('prepare_delivery')}}">
@@ -581,6 +427,12 @@
             $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
                 checkboxClass: 'icheckbox_flat-green',
                 radioClass: 'iradio_flat-green'
+            });
+
+            $('#feedback_table').DataTable({
+                "language": {
+                    "url": '{{ __("fleet.datatable_lang") }}',
+                }
             });
         });
     </script>

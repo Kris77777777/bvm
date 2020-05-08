@@ -518,13 +518,17 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
     });
 
     Route::prefix('issue')->group(function () {
-        Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery');
-        Route::post('/booking/{booking_id}', 'IssueController@createBooking');
+        Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery')->middleware('permission:prepare-delivery-update');
+        Route::post('/booking/{booking_id}', 'IssueController@createBooking')->middleware('permission:booking-update');
+        Route::post('/sale_order_delivery/{sale_order_id}', 'IssueController@createSaleOrderDelivery')->middleware('permission:prepare-delivery-update');
+        Route::post('/sale_order_booking/{sale_order_id}', 'IssueController@createSaleOrderBooking')->middleware('permission:booking-update');
     });
 
     Route::prefix('feedback')->group(function () {
-        Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery');
-        Route::post('/booking/{booking_id}', 'FeedbackController@createBooking');
+        Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery')->middleware('permission:prepare-delivery-update');
+        Route::post('/booking/{booking_id}', 'FeedbackController@createBooking')->middleware('permission:booking-update');
+        Route::post('/sale_order_delivery/{sale_order_id}', 'FeedbackController@createSaleOrderDelivery')->middleware('permission:prepare-delivery-update');
+        Route::post('/sale_order_booking/{booking_id}', 'FeedbackController@createSaleOrderBooking')->middleware('permission:booking-update');
     });
 
     Route::prefix('notifications')->group(function () {
