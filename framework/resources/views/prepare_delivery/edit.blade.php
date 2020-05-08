@@ -160,7 +160,7 @@
                                                         <span class="input-group-text"> <span
                                                                     class="fa fa-calendar"></span></span>
                                                 </div>
-                                                {!! Form::text('deliveryDate', $data->delivery_date,['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}
+                                                {!! Form::text('deliveryDate', formatDate($data->delivery_date),['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}
                                             </div>
                                         </div>
                                     </div>
@@ -172,7 +172,7 @@
                                                         <span class="input-group-text"> <span
                                                                     class="fa fa-calendar"></span></span>
                                                 </div>
-                                                {!! Form::text('expectedDate', $data->expected_date,['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}
+                                                {!! Form::text('expectedDate', formatDate($data->expected_date),['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}
                                             </div>
                                         </div>
                                     </div>
