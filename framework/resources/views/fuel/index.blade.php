@@ -70,9 +70,9 @@
                                <div class="form-group">
                                <label for="sel1">Sort By ID:</label>
                                <select class="form-control" name="sort" onchange="this.form.submit()">
-                                   <option value="" disabled>Order by</option>
-                                   <option value="desc">Descending</option>
+                                   <option value="#" selected disabled>Order by</option>
                                    <option value="asc">Ascending</option>
+                                   <option value="desc">Descending</option>
                                </select>
                                </div>
                            </form>
@@ -88,12 +88,10 @@
                                            <i class="icon-magnifier"></i>
                                            <span>Search</span>
                                        </button>
-                                       <button class="btn btn-danger" type="button" name="clear" title="Clear">
-                                           <a href="{{route('fuel.index')}}" style="color: white">
+                                           <a href="{{route('fuel.index')}}" style="color: white" class="btn btn-danger">
                                                <i class="icon-refresh"></i>
                                                <span>Clear</span>
                                            </a>
-                                       </button>
                                    </div>
                                </div>
                            </form>
@@ -167,7 +165,7 @@
                            @endforeach
                        @else
                            <tr>
-                               <td style="text-align: center">No Data</td>
+                               <td style="text-align: center" colspan="8">No data available in table</td>
                            </tr>
                        @endif
                        </tbody>

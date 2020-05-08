@@ -582,7 +582,32 @@ class DriversController extends Controller {
 		$driver->email = $request->get('email');
 		$driver->save();
 		// $driver->driver_image = $request->get('driver_image');
-		$form_data = $request->all();
+        $form_data=[
+            "id" =>$request->id,
+            "edit" => $request->edit,
+            "detail_id" => $request->detail_id,
+            "user_id" => $request->user_id,
+            "first_name"=> $request->first_name,
+            "middle_name" => $request->middle_name,
+            "last_name" => $request->last_name,
+            "vehicle_id" => $request->vehicle_id,
+            "address" => $request->address,
+            "email" => $request->email,
+            "phone_code" => $request->phone_code,
+            "phone" => $request->phone,
+            "emp_id" => $request->emp_id,
+            "contract_number" => $request->contract_number,
+            "license_number" => $request->license_number,
+            "issue_date" => formatDateBack($request->issue_date),
+            "exp_date" => formatDateBack($request->exp_date),
+            "start_date" => formatDateBack($request->start_date),
+            "end_date" => formatDateBack($request->end_date),
+            "gender" => $request->gender,
+            "econtact" => $request->econtact,
+            "driver_image" => $request->driver_image,
+            "documents" =>$request->documents,
+            "license_image"=>$request->license_image
+        ];
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);
@@ -600,8 +625,8 @@ class DriversController extends Controller {
 			'address' => 'required',
 			'phone' => 'required|numeric',
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
-			'exp_date' => 'required|date|date_format:Y-m-d|after:tomorrow',
-			'start_date' => 'date|date_format:Y-m-d',
+			'exp_date' => 'required|date|after:tomorrow',
+			'start_date' => 'date',
             'vehicle_id' => 'required'
 		]);
 		$id = Driver::create([
@@ -623,7 +648,32 @@ class DriversController extends Controller {
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
 		}
-		$form_data = $request->all();
+//		$form_data = $request->all();
+        $form_data=[
+            "is_active" =>$request->is_active,
+            "is_available" => $request->is_available,
+            "first_name"=> $request->first_name,
+            "middle_name" => $request->middle_name,
+            "last_name" => $request->last_name,
+            "vehicle_id" => $request->vehicle_id,
+            "address" => $request->address,
+            "email" => $request->email,
+            "phone_code" => $request->phone_code,
+            "phone" => $request->phone,
+            "emp_id" => $request->emp_id,
+            "contract_number" => $request->contract_number,
+            "license_number" => $request->license_number,
+            "issue_date" => formatDateBack($request->issue_date),
+            "exp_date" => formatDateBack($request->exp_date),
+            "start_date" => formatDateBack($request->start_date),
+            "end_date" => formatDateBack($request->end_date),
+            "password" => $request->password,
+            "gender" => $request->gender,
+            "econtact" => $request->econtact,
+            "driver_image" => $request->driver_image,
+            "documents" =>$request->documents,
+            "license_image"=>$request->license_image
+        ];
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);

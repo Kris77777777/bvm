@@ -19,7 +19,7 @@ class DriverRequest extends FormRequest {
 				'address' => 'required',
 				'phone' => 'required|numeric',
 				'email' => 'required|email|unique:users,email,' . \Request::get("id"),
-				'start_date' => 'date|date_format:Y-m-d',
+				'start_date' => 'date',
 			];
 		} else {
 			return [
@@ -28,8 +28,8 @@ class DriverRequest extends FormRequest {
 				'address' => 'required',
 				'phone' => 'required|numeric',
 				'email' => 'required|email|unique:users,email,' . \Request::get("id"),
-				'exp_date' => 'required|date|date_format:Y-m-d|after:tomorrow',
-				'start_date' => 'date|date_format:Y-m-d',
+				'exp_date' => 'required|date|after:tomorrow',
+				'start_date' => 'date',
 			];
 		}
 	}

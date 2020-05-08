@@ -135,7 +135,7 @@
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('issue_date', $driver->getMeta('issue_date'),['class' => 'form-control','required']) !!}
+                                    {!! Form::text('issue_date', formatDate($driver->getMeta('issue_date')),['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -145,7 +145,7 @@
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('exp_date', $driver->getMeta('exp_date'),['class' => 'form-control','required']) !!}
+                                    {!! Form::text('exp_date', formatDate($driver->getMeta('exp_date')),['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -157,7 +157,7 @@
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('start_date', $driver->getMeta('start_date'),['class' => 'form-control']) !!}
+                                    {!! Form::text('start_date', formatDate($driver->getMeta('start_date')),['class' => 'form-control']) !!}
                                 </div>
                             </div>
                         </div>
@@ -167,7 +167,7 @@
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text">
                                             <i class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('end_date', $driver->getMeta('end_date'),['class' => 'form-control']) !!}
+                                    {!! Form::text('end_date', formatDate($driver->getMeta('end_date')),['class' => 'form-control']) !!}
                                 </div>
                             </div>
                         </div>
