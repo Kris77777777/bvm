@@ -47,7 +47,7 @@ createPrepareDeliver = new Vue({
             const expected_date =  $('#expectedDate').val();
 
             // if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
-                // alert('Please fill all field and Sale Order to prepare delivery');
+                // alert('Please fill all field and Order to prepare delivery');
              //   return false;
             // }
             this.$validator.validateAll().then((result) => {

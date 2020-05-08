@@ -190,7 +190,22 @@ class UserRolePermissionTableSeeder extends Seeder
                 'sort' => 111,
                 'category' => 'Product Management',
                 'slug' => 'product-inventory'
-            ]
+            ],
+            [
+                'sort' => 121,
+                'category' => 'Order Management',
+                'slug' => 'order'
+            ],
+            [
+                'sort' => 122,
+                'category' => 'Issue Management',
+                'slug' => 'issue'
+            ],
+            [
+                'sort' => 123,
+                'category' => 'Feedback Management',
+                'slug' => 'feedback'
+            ],
         ]);
 
         /**
@@ -252,6 +267,8 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(32)->actions()->sync([1,2,3,4,12,9]);//daily inspection
         Module::find(33)->actions()->sync([1,2,3,4]);//daily inspection question
         Module::find(34)->actions()->sync([1,2,4,8,10,13]);//daily inspection question
+        Module::find(35)->actions()->sync([1,2]);//issue
+        Module::find(36)->actions()->sync([1,2]);//feedback
 
         /**
          *  Admin Role

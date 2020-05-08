@@ -1,9 +1,10 @@
 <div class="tab-pane" id="issue-tab">
     <div class="row card-body">
         <div class="col-md-12">
-            <div class="pb-4">
-                <h4>Issues
-                    <a href="#" data-target="#addIssueModal" data-toggle="modal" class="btn btn-primary">New Issue</a>
+            <div class="row mb-2">
+                <h4>Issues</h4>
+                @if(checkUserPermission($user_per, 'issue-create'))
+                    <a href="#" data-target="#addIssueModal" data-toggle="modal" class="btn btn-primary ml-2">New Issue</a>
                     <div id="addIssueModal" class="modal fade" role="dialog">
                         <div class="modal-dialog modal-lg">
                             <!-- Modal content-->
@@ -44,36 +45,39 @@
                             </div>
                         </div>
                     </div>
-                </h4>
+                @endif
             </div>
-            <div class="table-responsive">
-                <table class="table" id="data_table">
-                    <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Issue</th>
-                        <th>Note</th>
-                        <th>Created By</th>
-                        <th>Date</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($data->issues as $index => $issue)
+
+            @if(checkUserPermission($user_per, 'issue-read'))
+                <div class="table-responsive">
+                    <table class="table" id="data_table">
+                        <thead>
                         <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>
-                                @if($issue->trip_issue)
-                                    <img src="{{ url('uploads/' . $issue->trip_issue->icon) }}" style="width: 32px; height: 32px;"> {{ $issue->trip_issue->name }}
-                                @endif
-                            </td>
-                            <td>{{ $issue->note }}</td>
-                            <td>{{ $issue->user->name ?? null }}</td>
-                            <td>{{ $issue->created_at }}</td>
+                            <th>#</th>
+                            <th>Issue</th>
+                            <th>Note</th>
+                            <th>Created By</th>
+                            <th>Date</th>
                         </tr>
-                    @endforeach
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                        @foreach($data->issues as $index => $issue)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @if($issue->trip_issue)
+                                        <img src="{{ url('uploads/' . $issue->trip_issue->icon) }}" style="width: 32px; height: 32px;"> {{ $issue->trip_issue->name }}
+                                    @endif
+                                </td>
+                                <td>{{ $issue->note }}</td>
+                                <td>{{ $issue->user->name ?? null }}</td>
+                                <td>{{ $issue->created_at }}</td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
         </div>
     </div>
 </div>

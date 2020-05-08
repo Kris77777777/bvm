@@ -94,7 +94,7 @@ new Vue({
             if(!this.temp_product_compartment.location_id || !this.temp_product_compartment.compartment_id || !this.temp_product_compartment.product_id) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill all field to add new sale order!',
+                    content: 'Please fill all field to add new order!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -175,7 +175,7 @@ new Vue({
         {
             const location = this.locations.find(location => location.id == location_id);
             if(!location) return null;
-            return location.direction_name + ' - ' + location.village;
+            return location.location_code + '-' + location.direction_name;
         }
     },
 

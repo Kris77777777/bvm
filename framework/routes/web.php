@@ -518,24 +518,24 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
     });
 
     Route::prefix('issue')->group(function () {
-        Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery')->middleware('permission:prepare-delivery-update');
-        Route::post('/booking/{booking_id}', 'IssueController@createBooking')->middleware('permission:booking-update');
-        Route::post('/sale_order_delivery/{sale_order_id}', 'IssueController@createSaleOrderDelivery')->middleware('permission:prepare-delivery-update');
-        Route::post('/sale_order_booking/{sale_order_id}', 'IssueController@createSaleOrderBooking')->middleware('permission:booking-update');
+        Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery')->middleware('permission:issue-create');
+        Route::post('/booking/{booking_id}', 'IssueController@createBooking')->middleware('permission:issue-create');
+        Route::post('/order_delivery/{order_id}', 'IssueController@createSaleOrderDelivery')->middleware('permission:issue-create');
+        Route::post('/order_booking/{order_id}', 'IssueController@createSaleOrderBooking')->middleware('permission:issue-create');
     });
 
     Route::prefix('feedback')->group(function () {
-        Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery')->middleware('permission:prepare-delivery-update');
-        Route::post('/booking/{booking_id}', 'FeedbackController@createBooking')->middleware('permission:booking-update');
-        Route::post('/sale_order_delivery/{sale_order_id}', 'FeedbackController@createSaleOrderDelivery')->middleware('permission:prepare-delivery-update');
-        Route::post('/sale_order_booking/{booking_id}', 'FeedbackController@createSaleOrderBooking')->middleware('permission:booking-update');
+        Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery')->middleware('permission:feedback-create');
+        Route::post('/booking/{booking_id}', 'FeedbackController@createBooking')->middleware('permission:feedback-create');
+        Route::post('/order_delivery/{order_id}', 'FeedbackController@createSaleOrderDelivery')->middleware('permission:feedback-create');
+        Route::post('/order_booking/{booking_id}', 'FeedbackController@createSaleOrderBooking')->middleware('permission:feedback-create');
     });
 
     Route::prefix('notifications')->group(function () {
         Route::get('', 'NotificationController@index');
     });
 
-    Route::prefix('sale_orders')->group(function () {
+    Route::prefix('orders')->group(function () {
         Route::post('/{id}/arrive', 'SaleOrderController@arrive');
         Route::post('/{id}/approaching', 'SaleOrderController@approaching');
         Route::post('/{id}/discharge', 'SaleOrderController@discharge');

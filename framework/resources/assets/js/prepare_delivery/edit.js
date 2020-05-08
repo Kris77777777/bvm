@@ -51,7 +51,7 @@ editPrepareDeliver = new Vue({
             if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill all field and Sale Order to prepare delivery!',
+                    content: 'Please fill all field and Order to prepare delivery!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {

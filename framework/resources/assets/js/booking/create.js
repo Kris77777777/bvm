@@ -41,7 +41,7 @@ new Vue({
         submit(){
             this.expected_at= $('#expected_at').val();
             // if(!this.expected_at || !this.customer_id || !this.product_compartments.length) {
-            //     alert('Please fill all field and Sale Order to submit booking');
+            //     alert('Please fill all field and Order to submit booking');
             //     return false;
             // }
             if(!this.expected_at){
@@ -127,7 +127,7 @@ new Vue({
             if(!this.temp_product_compartment.location_id || !this.temp_product_compartment.compartment_id || !this.temp_product_compartment.product_id) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill all field to add new sale order!',
+                    content: 'Please fill all field to add new order!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {

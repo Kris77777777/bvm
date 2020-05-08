@@ -202,7 +202,7 @@
                                         </div>
                                     </div>
 
-                                    <h3> Sale Orders</h3>
+                                    <h3> Orders</h3>
                                     <div class="row">
                                         <div class="col-md-12 table-responsive">
                                             <table class="table table-bordered">
@@ -371,5 +371,12 @@
                         $(this).siblings('select').select2('open');
                     }
                 });
+
+                $(function () {
+                    $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
+                        checkboxClass: 'icheckbox_flat-green',
+                        radioClass: 'iradio_flat-green'
+                    });
+                })
             </script>
 @endsection

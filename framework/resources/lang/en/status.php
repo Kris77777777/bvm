@@ -2,7 +2,7 @@
 
 return [
     'tracking' => [
-        'sale_order' => [
+        'order' => [
             'approaching' => 'has update status to <b>approaching</b>',
             'arrived' => 'has update status to <b>arrived</b>',
             'discharged' => 'has update status to <b>discharged</b>',

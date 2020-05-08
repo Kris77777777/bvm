@@ -62,7 +62,7 @@ class FeedbackController extends Controller
         }
     }
 
-    public function createSaleOrderDelivery($sale_order_id, Request $request)
+    public function createSaleOrderDelivery($order_id, Request $request)
     {
         try{
             DB::beginTransaction();
@@ -75,7 +75,7 @@ class FeedbackController extends Controller
                 'user_type' => User::class,
                 'user_id' => auth()->user()->id,
                 'from_type' => $delivery->status == 'canceled' ? CanceledPrepareDeliveryBooking::class : BookingCompartment::class,
-                'from_id' => $sale_order_id,
+                'from_id' => $order_id,
                 'feedback' => $request->feedback
             ]);
 
@@ -88,7 +88,7 @@ class FeedbackController extends Controller
         }
     }
 
-    public function createSaleOrderBooking($sale_order_id, Request $request)
+    public function createSaleOrderBooking($order_id, Request $request)
     {
         try{
             DB::beginTransaction();
@@ -99,7 +99,7 @@ class FeedbackController extends Controller
                 'user_type' => User::class,
                 'user_id' => auth()->user()->id,
                 'from_type' => BookingCompartment::class,
-                'from_id' => $sale_order_id,
+                'from_id' => $order_id,
                 'trip_feedback_id' => $request->trip_feedback_id,
                 'note' => $request->note
             ]);

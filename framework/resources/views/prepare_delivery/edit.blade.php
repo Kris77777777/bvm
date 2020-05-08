@@ -111,14 +111,18 @@
                                                         data-toggle="tab"> Tracking <i
                                                 class="fa"></i></a>
                                 </li>
-                                <li class="nav-item"><a class="nav-link" href="#issue-tab"
-                                                        data-toggle="tab"> <span class="badge badge-danger">{{ $data->issues->count() }}</span>  Issues <i
-                                                class="fa"></i></a>
-                                </li>
-                                <li class="nav-item"><a class="nav-link" href="#feedback-tab"
-                                                        data-toggle="tab"> <span class="badge badge-danger">{{ $data->feedbacks->count() }}</span>  Feedback <i
-                                                class="fa"></i></a>
-                                </li>
+                                @if(checkUserPermissionOr($user_per, ['issue-create', 'issue-read']))
+                                    <li class="nav-item"><a class="nav-link" href="#issue-tab"
+                                                            data-toggle="tab"> <span class="badge badge-danger">{{ $data->issues->count() }}</span>  Issues <i
+                                                    class="fa"></i></a>
+                                    </li>
+                                @endif
+                                @if(checkUserPermissionOr($user_per, ['feedback-create', 'feedback-read']))
+                                    <li class="nav-item"><a class="nav-link" href="#feedback-tab"
+                                                            data-toggle="tab"> <span class="badge badge-danger">{{ $data->feedbacks->count() }}</span>  Feedback <i
+                                                    class="fa"></i></a>
+                                    </li>
+                                @endif
                             </ul>
                         </div>
 
@@ -292,13 +296,13 @@
                                                         <td>@{{ booking_compartment.booking_expected_at }}</td>
                                                         <td :style="{'text-transform': 'capitalize', 'color': getSaleOrderColor(booking_compartment.status)}">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
                                                         <td>
-                                                            @include('prepare_delivery.sale_order.action')
+                                                            @include('prepare_delivery.order.action')
                                                         </td>
                                                     </tr>
                                                     @if($data->status != 'preparation')
                                                         <tr class="datarow" style="display: none;">
                                                             <td colspan="20">
-                                                                <h4>Sale Order Tracking</h4>
+                                                                <h4>Order Tracking</h4>
                                                                 <hr>
                                                                 <div class="table-responsive">
                                                                     <table class="table table-borderless">
@@ -355,9 +359,13 @@
 
                             @include('prepare_delivery.edit.tracking_tab')
 
-                            @include('prepare_delivery.edit.issue_tab')
+                            @if(checkUserPermissionOr($user_per, ['issue-create', 'issue-read']))
+                                @include('prepare_delivery.edit.issue_tab')
+                            @endif
 
-                            @include('prepare_delivery.edit.feedback_tab')
+                            @if(checkUserPermissionOr($user_per, ['feedback-create', 'feedback-read']))
+                                @include('prepare_delivery.edit.feedback_tab')
+                            @endif
                         </div>
                     </div>
                 </div>

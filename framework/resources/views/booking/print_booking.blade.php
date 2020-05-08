@@ -61,7 +61,7 @@
         <div class="row">
             <div class="col-md-12 text-center">
                 <h3>ប័ណ្ណបញ្ជាទិញ&nbsp;</h3>
-                <h4>SALE ORDER VOUCHER</h4>
+                <h4>Order VOUCHER</h4>
                 ​​​​​​​​​​​​​​​​​​​​​​​​​​​​
             </div>
         </div>
