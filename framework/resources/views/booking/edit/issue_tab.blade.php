@@ -9,12 +9,12 @@
                             <!-- Modal content-->
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h4 class="modal-title">New Issues</h4>
+                                    <h4 class="modal-title">New Issue</h4>
                                     <button type="button" class="close" data-dismiss="modal">&times;
                                     </button>
                                 </div>
                                 <form action="{{ url('issue/booking/' . $booking->id) }}" method="POST">
-                                    <div class="modal-body">
+                                    <div class="modal-dialog modal-lg">
                                         <div class="row">
                                             <label class="col-md-12" for="">Select One Trip Issue</label>
                                             @foreach($trip_issues as $trip_issue)

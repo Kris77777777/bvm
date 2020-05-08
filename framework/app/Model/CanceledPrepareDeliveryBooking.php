@@ -31,4 +31,19 @@ class CanceledPrepareDeliveryBooking extends Model
     {
         return $this->belongsTo(CustomerLocation::class)->withTrashed();
     }
+
+    public function trackings()
+    {
+        return $this->morphMany(Tracking::class, 'trackingable');
+    }
+
+    public function issues()
+    {
+        return $this->morphMany(Issue::class, 'from');
+    }
+
+    public function feedbacks()
+    {
+        return $this->morphMany(Feedback::class, 'from');
+    }
 }

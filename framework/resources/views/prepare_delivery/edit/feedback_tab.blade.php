@@ -37,7 +37,7 @@
                     <thead>
                     <tr>
                         <th>#</th>
-                        <th>Feeback</th>
+                        <th>Feedback</th>
                         <th>Created By</th>
                         <th>Date</th>
                     </tr>
