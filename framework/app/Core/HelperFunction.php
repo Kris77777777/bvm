@@ -10,6 +10,19 @@ function formatDateTime($date){
     return \Carbon\Carbon::parse($date)->format('d-m-Y H:i');
 }
 
+function formatDateBack($date){
+    if(empty($date)){
+        return "";
+    }
+    return \Carbon\Carbon::parse($date)->format('Y-m-d');
+}
+function formatDateTimeBack($date){
+    if(empty($date)){
+        return "";
+    }
+    return \Carbon\Carbon::parse($date)->format('Y-m-d H:i:s');
+}
+
 function formatDate($date){
     if(empty($date)){
         return '';
