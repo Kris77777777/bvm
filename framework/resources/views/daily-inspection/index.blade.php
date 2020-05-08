@@ -65,9 +65,9 @@
                                 <td>{{ $list->creator->name ?? 'N/A' }}</td>
                                 <td>{{ formatDate($list->created_at) }}</td>
                                 <td>{{ $list->checker->name ?? 'N/A' }}</td>
-                                <td>{{ $list->checked_at ? formatDate($list->checked_at): 'N/A' }}</td>
+                                <td>{{ $list->checked_at ? formatDateTime($list->checked_at): 'N/A' }}</td>
                                 <td>{{ $list->approver->name ?? 'N/A' }}</td>
-                                <td>{{ $list->approved_at ? formatDate($list->approved_at) : 'N/A' }}</td>
+                                <td>{{ $list->approved_at ? formatDateTime($list->approved_at) : 'N/A' }}</td>
                                 <td style="color:
                                 @if($list->approved_by)
                                         #00ad4e
