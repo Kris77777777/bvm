@@ -166,7 +166,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                         </div>
-                                        {!! Form::text('expected_at',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
+                                        {!! Form::text('expected_at',null,['class'=>'form-control','required']) !!}
                                     </div>
                                 </div>
                             </div>
@@ -266,7 +266,7 @@
     <script src="{{ url('framework/public'.mix('dist/js/booking/create.js')) }}"></script>
     <script type="text/javascript">
         $('#expected_at').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",
