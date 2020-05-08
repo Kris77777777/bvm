@@ -130,7 +130,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                         </div>
-                                        {!! Form::text('deliveryDate',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
+                                        {!! Form::text('deliveryDate',null,['class'=>'form-control','required']) !!}
                                     </div>
                                 </div>
                             </div>
@@ -141,7 +141,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                         </div>
-                                        {!! Form::text('expectedDate',date("Y-m-d H:i:s"),['class'=>'form-control','required']) !!}
+                                        {!! Form::text('expectedDate',null,['class'=>'form-control','required']) !!}
                                     </div>
                                 </div>
                             </div>
@@ -294,7 +294,7 @@
     <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/create.js')) }}"></script>
     <script type="text/javascript">
         $('#deliveryDate').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",
@@ -302,7 +302,7 @@
             }
         });
         $('#expectedDate').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",
