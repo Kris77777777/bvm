@@ -185,7 +185,7 @@
                                                                     class="fa fa-calendar"></span></span>
                                                     </div>
                                                     <input type="text" id="expected_at" name="expected_at"
-                                                           value="{{$booking->expected_at}}"
+                                                           value="{{formatDateTime($booking->expected_at)}}"
                                                            class="form-control" {{ $booking->status != 'pending' ? 'readonly' : '' }}>
                                                 </div>
                                             </div>
@@ -341,7 +341,7 @@
             <script src="{{ url('framework/public'. mix('dist/js/booking/edit.js')) }}"></script>
             <script type="text/javascript">
                 $('#expected_at').datetimepicker({
-                    format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+                    format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                         previous: 'fa fa-arrow-left',
                         next: 'fa fa-arrow-right',
                         up: "fa fa-arrow-up",
