@@ -60,8 +60,8 @@
                                 <td>{{ $data->firstItem() + $key }}</td>
                                 <td>{{ $list->vehicle->license_plate ?? null }}</td>
                                 <td>{{ $list->registration_number }}</td>
-                                <td>{{ $list->meter_reading_outgoing }}</td>
-                                <td>{{ $list->meter_reading_incoming }}</td>
+                                <td>{{ number_format($list->meter_reading_outgoing,'2','.',',') }}</td>
+                                <td>{{ number_format($list->meter_reading_incoming,'2','.',',') }}</td>
                                 <td>{{ $list->creator->name ?? 'N/A' }}</td>
                                 <td>{{ formatDateTime($list->created_at) }}</td>
                                 <td>{{ $list->checker->name?? 'N/A' }}</td>

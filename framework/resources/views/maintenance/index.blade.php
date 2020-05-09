@@ -63,7 +63,7 @@
                                 <td>{{ $list->request_date == '0000-00-00' ? null : formatDate($list->request_date) }}</td>
                                 <td style="text-transform: capitalize;">{{ $list->request_by }}</td>
                                 <td>{{ $list->completed_date == '0000-00-00' ? null :formatDate($list->completed_date) }}</td>
-                                <td>{{ $list->maintenance_vendors->sum('amount') }}</td>
+                                <td>{{ number_format($list->maintenance_vendors->sum('amount'),'2','.',',') }}</td>
                                 <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
                                 <td>
                                     @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
@@ -139,7 +139,7 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
-                                                <td>{{ $maintenance_vendor->amount }}</td>
+                                                <td>{{ number_format($maintenance_vendor->amount,'2','.',',') }}</td>
                                                 <td>{{ $maintenance_vendor->note }}</td>
                                                 <td>
                                                     <div class="row">

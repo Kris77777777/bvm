@@ -106,11 +106,11 @@
                                                     <tbody>
                                                     <tr>
                                                         <th width="350px">Physical Stock</th>
-                                                        <td>{{ $product->qty }}</td>
+                                                        <td>{{ number_format($product->qty,'2','.',',') }}</td>
                                                     </tr>
                                                     <tr>
                                                         <th width="350px">Actual Stock</th>
-                                                        <td>{{ $product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty') }}</td>
+                                                        <td>{{ number_format($product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty'),'2','.',',') }}</td>
                                                     </tr>
                                                     <tr>
                                                         <th width="350px">Reserve Stock<b style="color:red;">*</b></th>
@@ -127,7 +127,7 @@
                                                     </tr>
                                                     <tr>
                                                         <th width="350px">Unassigned Stock For Delivery</th>
-                                                        <td>{{ $product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty') - $product->reserve_qty }}</td>
+                                                        <td>{{ number_format($product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty') - $product->reserve_qty,'2','.',',') }}</td>
                                                     </tr>
                                                     @if(checkUserPermission($user_per, 'product-inventory-create'))
                                                         <tr>
@@ -173,12 +173,12 @@
                                                 @forelse($product->inventory_trackings->sortByDesc('created_at') as $list)
                                                     <tr>
                                                         <td>{{ $loop->iteration }}</td>
-                                                        <td>{{ $list->created_at }}</td>
+                                                        <td>{{ formatDateTime($list->created_at) }}</td>
                                                         <td>{{ $list->created_user->name ?? 'System from Order' }}</td>
-                                                        <td>{{ $list->created_at == $list->updated_at ? null : $list->updated_at}}</td>
-                                                        <td>{{ $list->qty }}</td>
-                                                        <td>{{ $list->physical_stock }}</td>
-                                                        <td>{{ $list->actual_stock }}</td>
+                                                        <td>{{ $list->created_at == $list->updated_at ? null : formatDateTime($list->updated_at)}}</td>
+                                                        <td>{{ number_format($list->qty,'2','.',',') }}</td>
+                                                        <td>{{ number_format($list->physical_stock,'2','.',',') }}</td>
+                                                        <td>{{ number_format($list->actual_stock,'2','.',',') }}</td>
                                                         <td>{{ $list->note }}</td>
                                                         <td style="text-transform: capitalize;
                                                         @switch ($list->status)
