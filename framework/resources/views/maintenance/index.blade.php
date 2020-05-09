@@ -21,6 +21,7 @@
             color: gray;
         }
     </style>
+    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">
 @endsection
 
 @section('content')
@@ -35,8 +36,42 @@
                         @endif
                     </h3>
                 </div>
-                <div class="card-body table-responsive">
-                    <table class="table" style="padding-bottom: 25px">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <form action="{{url('maintenance')}}" method="get" class="form-inline pull-left">
+                                <div class="form-group">
+                                    <label for="sel1">Sort By ID:</label>
+                                    <select class="form-control" name="sort" onchange="this.form.submit()">
+                                        <option value="#" selected disabled>Order by</option>
+                                        <option value="asc">Ascending</option>
+                                        <option value="desc">Descending</option>
+                                    </select>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-6" >
+                            <form action="{{url('maintenance')}}" method="GET" class="form-inline pull-right" id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search"
+                                           value="{{ request()->get('search') }}" placeholder="Search">
+                                    <input type="hidden" name="page" value="1">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('maintenance')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
+                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
                             <th>#</th>
@@ -122,7 +157,7 @@
                                 </td>
                             </tr>
                             <tr class="datarow" style="display: none;">
-                                <td colspan="9">
+                                <td colspan="10">
                                     <table class="table table-striped">
                                         <thead>
                                         <tr>
@@ -194,4 +229,5 @@
             });
         });
     </script>
+    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
 @endsection
