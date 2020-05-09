@@ -44,14 +44,14 @@
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $vehicle->license_plate }}</td>
                                         <td>{{ $vehicle->driver->driver->name ?? null }}</td>
-                                        <td>{{ $vehicle->compartments->sum('amount') }}</td>
+                                        <td>{{number_format($vehicle->compartments->sum('amount'),'2','.',',') }}</td>
                                         @foreach($vehicles->first()->compartments as $index => $compartment)
                                             <th>
                                                 @if(isset($vehicle->compartments[$index]))
                                                     @if($vehicle->compartments[$index]->is_booked)
                                                         <i class="fa fa-times" style="color: red"></i>
                                                     @endif
-                                                    {{$vehicle->compartments[$index]->amount}}
+                                                    {{number_format($vehicle->compartments[$index]->amount,'2','.',',')}}
                                                 @endif
                                             </th>
                                         @endforeach
@@ -242,17 +242,17 @@
                                                 <td>
                                                     @if (filled($compartments))
                                                         @php($compartment_id = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->prepare_delivery_compartment_id)
-                                                        {{ optional(optional($compartments[$compartment_id])->first())->name . ' - ' . optional(optional($compartments[$compartment_id])->first())->amount }}
+                                                        {{ optional(optional($compartments[$compartment_id])->first())->name . ' - ' . number_format(optional(optional($compartments[$compartment_id])->first())->amount,'2','.',',') }}
                                                     @endif
                                                 </td>
                                                 <td>
                                                     {{ $booking->customer->name ?? null }}
                                                 </td>
                                                 <td>
-                                                    {{ $booking->created_at }}
+                                                    {{ formatDateTime($booking->created_at) }}
                                                 </td>
                                                 <td>
-                                                    {{ $booking->expected_at }}
+                                                    {{ formatDateTime($booking->expected_at) }}
                                                 </td>
                                                 @if($list->status == 'canceled')
                                                     <td style="color: #FA8072">Canceled</td>

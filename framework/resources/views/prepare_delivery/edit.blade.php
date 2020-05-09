@@ -52,14 +52,14 @@
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $vehicle->license_plate }}</td>
                                         <td>{{ $vehicle->driver->driver->name ?? null }}</td>
-                                        <td>{{ $vehicle->compartments->sum('amount') }}</td>
+                                        <td>{{ number_format($vehicle->compartments->sum('amount'),'2','.',',') }}</td>
                                         @foreach($vehicles_availability->first()->compartments as $index => $compartment)
                                             <th>
                                                 @if(isset($vehicle->compartments[$index]))
                                                     @if($vehicle->compartments[$index]->is_booked)
                                                         <i class="fa fa-times" style="color: red"></i>
                                                     @endif
-                                                    {{$vehicle->compartments[$index]->amount}}
+                                                    {{number_format($vehicle->compartments[$index]->amount,'2','.',',')}}
                                                 @endif
                                             </th>
                                         @endforeach
