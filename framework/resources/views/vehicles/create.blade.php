@@ -101,14 +101,18 @@
                 <div class="card-body">
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-pills custom">
-                            <li class="nav-item"><a class="nav-link active" href="#info-tab"
-                                                    data-toggle="tab"> @lang('fleet.general_info') <i
+                            <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                    data-toggle="tab">English<i
                                             class="fa"></i></a></li>
+                            <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                    data-toggle="tab">Khmer<i
+                                            class="fa"></i></a>
+                            </li>
                         </ul>
                     </div>
                     <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab">
-                            <p>The<b style="color:red;">*</b> field are required</p>
+                        <p>The<b style="color:red;">*</b> field are required</p>
+                        <div class="tab-pane active" id="english-tab">
                             {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
                             {!! Form::hidden('user_id',Auth::user()->id) !!}
                             <div class="row card-body">
@@ -286,6 +290,176 @@
                             </div>
                             {!! Form::close() !!}
                         </div>
+                        <div class="tab-pane" id="khmer-tab">
+                            {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
+                            {!! Form::hidden('user_id',Auth::user()->id) !!}
+                            <div class="row card-body">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {{--                                        fleet.make--}}
+                                        {!! Form::label('make_kh', __('Vehicle Plate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+
+                                        <div class="col-xs-6">
+                                            {!! Form::text('make_kh', null,['class' => 'form-control','required']) !!}
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('model_kh', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+
+                                        <div class="col-xs-6">
+                                            {!! Form::text('model_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        {!! Form::label('type_id_kh', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+
+                                        <div class="col-xs-6">
+                                            <select name="type_id_kh" class="form-control" required id="type_id_kh" style="width: 100%">
+                                                <option></option>
+                                                @foreach($types as $type)
+                                                    <option value="{{$type->id}}">{{$type->displayname}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('year_kh', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::number('year_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::number('int_mileage_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('reg_exp_date_kh',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            <div class="input-group date">
+                                                <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="fa fa-calendar"></i></span></div>
+                                                {!! Form::text('reg_exp_date_kh', null,['class' => 'form-control','required']) !!}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Capacity</label><b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::text('capacity_kh', 0,['class' => 'form-control','readonly']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}
+                                            </div>
+                                            <div class="col-ms-6" style="margin-left: -140px">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="in_service_kh" value="1">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::select('engine_type_kh',["Petrol"=>"Petrol","Diesel"=>"Diesel"],null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::number('horse_power_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::text('color_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::text('vin_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            {!! Form::text('license_plate_kh', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('lic_exp_date_kh',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            <div class="input-group date">
+                                                <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="fa fa-calendar"></i></span></div>
+                                                {!! Form::text('lic_exp_date_kh', null,['class' => 'form-control','required']) !!}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        {!! Form::label('group_id_kh',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}
+                                        <div class="col-xs-6">
+                                            <select id="group_id_kh" name="group_id_kh" class="form-control" style="width: 100%">
+                                                <option value="">@lang('fleet.vehicleGroup')</option>
+                                                @foreach($groups as $group)
+                                                    @if($group->id == 1)
+                                                        <option value="{{$group->id}}"
+                                                                selected>{{$group->name}}</option>
+                                                    @else
+                                                        <option value="{{$group->id}}">{{$group->name}}</option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                {!! Form::text('udf1_kh', null,['class' => 'form-control']) !!}
+                                            </div>
+                                            <div class="col-md-4">
+                                                <button type="button"
+                                                        class="btn btn-info add_udf_kh"> @lang('fleet.add')</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="blank"></div>
+                                </div>
+                            </div>
+                            <div style=" margin-bottom: 20px;">
+                                <div class="form-group" style="margin-top: 15px;">
+                                    <div class="col-xs-6 col-xs-offset-3">
+                                        {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                                        <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                            {!! Form::close() !!}
+                        </div>
 
                     </div>
 
@@ -325,8 +499,30 @@
                 $('#udf1').val("");
             }
         });
+        $(".add_udf_kh").click(function () {
+            // alert($('#udf').val());
+            var field = $('#udf1_kh').val();
+            if (field == "" || field == null) {
+                $.confirm({
+                    title: 'Message!',
+                    content: 'Please Enter Field Name!',
+                    type: 'orange',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'close',
+                        },
+                    }
+                });
+            } else {
+                $(".blank").append('<div class="row"><div class="col-md-8">  <div class="form-group"> <label class="form-label">' + field.toUpperCase() + '</label> <input type="text" name="udf[' + field + ']" class="form-control" placeholder="Enter ' + field + '" required></div></div><div class="col-md-4"> <div class="form-group" style="margin-top: 30px"><button class="btn btn-danger" type="button" onclick="this.parentElement.parentElement.parentElement.remove();">Remove</button> </div></div></div>');
+                $('#udf1_kh').val("");
+            }
+        });
 
         $(document).ready(function () {
+            $('#group_id_kh').select2({placeholder: "Vehicle Group"});
+            $('#type_id_kh').select2({placeholder: "Select Vehicle Type"});
             $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#start_date').datepicker({
@@ -350,6 +546,30 @@
                 format: 'yyyy-mm-dd'
             });
             $('#issue_date').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+            $('#start_date_kh').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+            $('#end_date_kh').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+            $('#exp_date_kh').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+            $('#lic_exp_date_kh').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+            $('#reg_exp_date_kh').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+            $('#issue_date_kh').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
