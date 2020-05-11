@@ -41,11 +41,11 @@
                         </ul>
                     </div>
                     <p>The<b style="color:red;">*</b> field are required</p>
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="english-tab">
-                            <form method="post" class="form-horizontal" action="{{url('station\store')}}"
-                                  enctype="multipart/form-data">
-                                {{ csrf_field() }}
+                    <form method="post" class="form-horizontal" action="{{url('station\store')}}"
+                          enctype="multipart/form-data">
+                        {{ csrf_field() }}
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="english-tab">
                                 <div class="row card-body">
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -75,7 +75,7 @@
                                                 (L)</label><b style="color: red">*</b>
                                             <input type="number" value="{{old('maximum_storage_capacity')}}"
                                                    id="maximum_storage_capacity" class="form-control"
-                                                   name="maximum_storage_capacity" required>
+                                                   name="maximum_storage_capacity" required placeholder="enter maximum storage capacity">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -89,73 +89,63 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('station')}}">
-                                            <button type="button" class="btn btn-secondary">Back</button>
-                                        </a>
-                                    </div>
                                 </div>
-                            </form>
-                        </div>
-                        <div class="tab-pane" id="khmer-tab">
-                            <form method="post" class="form-horizontal" action="{{url('station\store')}}"
-                                  enctype="multipart/form-data">
-                                {{ csrf_field() }}
+                            </div>
+                            <div class="tab-pane" id="khmer-tab">
                                 <div class="row card-body">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Station Code</label><b
-                                                    style="color: red">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" value="{{old('code_kh')}}" name="code_kh"
-                                                       class="form-control" placeholder="enter station code"
-                                                       required>
-                                            </div>
-                                        </div>
-                                    </div>
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label class="col-xs-5 control-label">Station Code</label><b--}}
+{{--                                                    style="color: red">*</b>--}}
+{{--                                            <div class="col-xs-6">--}}
+{{--                                                <input type="text" value="{{old('code_kh')}}" name="code_kh"--}}
+{{--                                                       class="form-control" placeholder="enter station code"--}}
+{{--                                                       required>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="col-xs-5 control-label">Station Name</label><b
                                                     style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="name_kh" value="{{old('name_kh')}}"
-                                                       class="form-control" placeholder="enter station name"
+                                                       class="form-control" placeholder="បញ្ចូលឈ្មោះ"
                                                        required>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Maximum Storage capacity
-                                                (L)</label><b style="color: red">*</b>
-                                            <input type="number" value="{{old('maximum_storage_capacity_kh')}}"
-                                                   id="maximum_storage_capacity" class="form-control"
-                                                   name="maximum_storage_capacity_kh" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>Station Type</label>
-                                            <select v-select2 multiple :data-id="id_kh" name="station_type_id_kh[]"
-                                                    class="form-control select2-station_type_kh" required
-                                                    style="width: 100%">
-                                                @foreach($station_types as $station_type)
-                                                    <option value="{{$station_type->id}}">{{$station_type->name}}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('station')}}">
-                                            <button type="button" class="btn btn-secondary">Back</button>
-                                        </a>
-                                    </div>
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label class="col-xs-5 control-label">Maximum Storage capacity--}}
+{{--                                                (L)</label><b style="color: red">*</b>--}}
+{{--                                            <input type="number" value="{{old('maximum_storage_capacity_kh')}}"--}}
+{{--                                                   id="maximum_storage_capacity" class="form-control"--}}
+{{--                                                   name="maximum_storage_capacity_kh" required>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label>Station Type</label>--}}
+{{--                                            <select v-select2 multiple :data-id="id_kh" name="station_type_id_kh[]"--}}
+{{--                                                    class="form-control select2-station_type_kh" required--}}
+{{--                                                    style="width: 100%">--}}
+{{--                                                @foreach($station_types as $station_type)--}}
+{{--                                                    <option value="{{$station_type->id}}">{{$station_type->name}}</option>--}}
+{{--                                                @endforeach--}}
+{{--                                            </select>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
                                 </div>
-                            </form>
+                            </div>
                         </div>
-                    </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <a href="{{url('station')}}">
+                                <button type="button" class="btn btn-secondary">Back</button>
+                            </a>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

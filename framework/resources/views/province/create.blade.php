@@ -40,11 +40,11 @@
                                 </li>
                             </ul>
                         </div>
+                        <form  method="post" class="form-horizontal" action="{{url('province\store')}}" enctype="multipart/form-data">
+                            {{ csrf_field() }}
                         <div class="tab-content">
                             <p>The<b style="color:red;">*</b> field are required</p>
                             <div class="tab-pane active" id="english-tab">
-                            <form  method="post" class="form-horizontal" action="{{url('province\store')}}" enctype="multipart/form-data">
-                                {{ csrf_field() }}
                                 <div class="row card-body">
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -68,26 +68,11 @@
                                             <textarea class="form-control" name="noted" rows="5"></textarea>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('province')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
-                                    </div>
                                 </div>
-                            </form>
                             </div>
                             <div class="tab-pane" id="khmer-tab">
-                                <form  method="post" class="form-horizontal" action="{{url('province\store')}}" enctype="multipart/form-data">
-                                    {{ csrf_field() }}
                                     <div class="row card-body">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="col-xs-5 control-label">Province Code</label><b style="color: red">*</b>
-                                                <div class="col-xs-6">
-                                                    <input type="text" name="code_kh" required class="form-control" placeholder="enter province code">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-12">
                                             <div class="form-group">
                                                 <label class="col-xs-5 control-label">Province Name</label><b style="color: red">*</b>
                                                 <div class="col-xs-6">
@@ -101,14 +86,14 @@
                                                 <textarea class="form-control" name="noted_kh" rows="5"></textarea>
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
-                                            <button type="submit" class="btn btn-success">Save</button>
-                                            <a href="{{url('province')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
-                                        </div>
                                     </div>
-                                </form>
                             </div>
                         </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="{{url('province')}}"><button type="button" class="btn btn-secondary">Cancel</button></a>
+                            </div>
+                        </form>
                 </div>
             </div>
         </div>

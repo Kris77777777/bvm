@@ -41,32 +41,29 @@
                         </ul>
                     </div>
                     <p>The<b style="color:red;">*</b> field are required</p>
+                    <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
                     <div class="tab-content">
                         <div class="tab-pane active" id="english-tab">
-                            <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
                                 @include('product.form')
-                            </form>
                         </div>
                         <div class="tab-pane" id="khmer-tab">
-                            <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
-                            {{ csrf_field() }}
                             <div class="row card-body">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="Name">
+                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="បញ្ចួលឈ្មោះ">
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <input type="text" name="product_code_kh" required class="form-control" placeholder="Code" required >
-                                        </div>
-                                    </div>
-                                </div>
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            <input type="text" name="product_code_kh" required class="form-control" placeholder="Code" required >--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">@lang('fleet.description')</label>
@@ -77,16 +74,16 @@
 {{--                                    <label>Image</label><b style="color: red">*</b>--}}
 {{--                                    <input type="file" name="product_image" class="form-control" required required  accept=".png, .jpg, .jpeg">--}}
 {{--                                </div>--}}
-                                <div class="col-md-12"></div>
-                                <br>
-                                <div class="col-md-12">
-                                    <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
-                                    <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
-                                </div>
                             </div>
-                            </form>
                         </div>
                     </div>
+                        <div class="col-md-12"></div>
+                        <br>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
+                            <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

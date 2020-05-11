@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class TripIssue extends Model
 {
-    protected $fillable=['name','icon','noted'];
+    protected $fillable=['name','icon','noted','name_kh','noted_kh'];
 }

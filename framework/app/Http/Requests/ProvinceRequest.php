@@ -29,7 +29,8 @@ class ProvinceRequest extends FormRequest
     {
         return [
             'code' => 'required',
-            'name' => 'required'
+            'name' => 'required',
+            'name_kh' => 'required'
         ];
     }
 }

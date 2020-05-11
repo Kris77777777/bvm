@@ -30,7 +30,8 @@ class StationRequest extends FormRequest
         return [
             'code' => 'required',
             'name' => 'required',
-            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/'
+            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
+            'name_kh' => 'required',
         ];
     }
 }

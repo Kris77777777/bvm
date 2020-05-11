@@ -21,7 +21,7 @@ class StationController extends Controller
 
     public function store(StationRequest $request){
         try{
-            $station=Station::create($request->only(['code','name','maximum_storage_capacity']));
+            $station=Station::create($request->only(['code','name','maximum_storage_capacity','name_kh']));
             $station->station_types()->sync($request->station_type_id);
             return redirect('station');
         }catch (Exception $exception){

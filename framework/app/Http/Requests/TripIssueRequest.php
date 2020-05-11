@@ -29,7 +29,8 @@ class TripIssueRequest extends FormRequest
     {
         return [
             'name' => 'required',
-            'icon' =>'required'
+            'icon' =>'required',
+            'name_kh' =>'required'
         ];
     }
 }

@@ -23,12 +23,15 @@ class ProductController extends Controller
 
     public function store(ProductRequest $request)
     {
+
         try {
             if ($request->product_image != null) {
                 Product::create([
                     'name' => $request->product_name,
                     'code' => $request->product_code,
                     'description' => $request->product_description,
+                    'name_kh' => $request->product_name_kh,
+                    'description_kh' => $request->product_description_kh,
                     'status' => '1',
                     'image' => MediaLib::getFileNameFromInput('product_image')
                 ]);
@@ -37,6 +40,8 @@ class ProductController extends Controller
                     'name' => $request->product_name,
                     'code' => $request->product_code,
                     'description' => $request->product_description,
+                    'name_kh' => $request->product_name_kh,
+                    'description_kh' => $request->product_description_kh,
                     'status' => '1',
                     'image' => ""
                 ]);
@@ -70,6 +75,7 @@ class ProductController extends Controller
             $validatedData = $request->validate([
                 'product_name' => 'required',
                 'product_code' => 'required',
+                'product_name_kh' => 'required'
             ]);
             if ($request->product_image != null) {
                 $image = MediaLib::getFileNameFromInput('product_image');
@@ -77,7 +83,7 @@ class ProductController extends Controller
                 $image = $request->image_hidden;
             }
             Product::where('id', $request->id)
-                ->update(['name' => $request->product_name, 'code' => $request->product_code, 'description' => $request->product_description, 'status' => 1, 'image' => $image]);
+                ->update(['name' => $request->product_name, 'code' => $request->product_code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh,'description_kh' => $request->product_description_kh]);
 
             return redirect('/product');
         } catch (Exception $exception) {

@@ -110,11 +110,11 @@
                             </li>
                         </ul>
                     </div>
+                    {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
+                    {!! Form::hidden('user_id',Auth::user()->id) !!}
                     <div class="tab-content">
                         <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="english-tab">
-                            {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
-                            {!! Form::hidden('user_id',Auth::user()->id) !!}
                             <div class="row card-body">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -138,7 +138,7 @@
                                         {!! Form::label('type_id', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
 
                                         <div class="col-xs-6">
-                                            <select name="type_id" class="form-control" required id="type_id">
+                                            <select name="type_id" class="form-control" required id="type_id" style="width: 100%">
                                                 <option></option>
                                                 @foreach($types as $type)
                                                     <option value="{{$type->id}}">{{$type->displayname}}</option>
@@ -280,19 +280,8 @@
                                     <div class="blank"></div>
                                 </div>
                             </div>
-                            <div style=" margin-bottom: 20px;">
-                                <div class="form-group" style="margin-top: 15px;">
-                                    <div class="col-xs-6 col-xs-offset-3">
-                                        {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                                        <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
-                                    </div>
-                                </div>
-                            </div>
-                            {!! Form::close() !!}
                         </div>
                         <div class="tab-pane" id="khmer-tab">
-                            {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
-                            {!! Form::hidden('user_id',Auth::user()->id) !!}
                             <div class="row card-body">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -325,12 +314,12 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
-                                        {!! Form::label('year_kh', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::number('year_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('year_kh', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            {!! Form::number('year_kh', null,['class' => 'form-control','required']) !!}--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     <div class="form-group">
                                         {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
@@ -339,37 +328,37 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
-                                        {!! Form::label('reg_exp_date_kh',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <div class="input-group date">
-                                                <div class="input-group-prepend"><span class="input-group-text"><i
-                                                                class="fa fa-calendar"></i></span></div>
-                                                {!! Form::text('reg_exp_date_kh', null,['class' => 'form-control','required']) !!}
-                                            </div>
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('reg_exp_date_kh',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            <div class="input-group date">--}}
+{{--                                                <div class="input-group-prepend"><span class="input-group-text"><i--}}
+{{--                                                                class="fa fa-calendar"></i></span></div>--}}
+{{--                                                {!! Form::text('reg_exp_date_kh', null,['class' => 'form-control','required']) !!}--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
-                                    <div class="form-group">
-                                        <label>Capacity</label><b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('capacity_kh', 0,['class' => 'form-control','readonly']) !!}
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        <label>Capacity</label><b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            {!! Form::text('capacity_kh', 0,['class' => 'form-control','readonly']) !!}--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
-                                    <div class="form-group">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}
-                                            </div>
-                                            <div class="col-ms-6" style="margin-left: -140px">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="in_service_kh" value="1">
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        <div class="row">--}}
+{{--                                            <div class="col-md-6">--}}
+{{--                                                {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--                                            </div>--}}
+{{--                                            <div class="col-ms-6" style="margin-left: -140px">--}}
+{{--                                                <label class="switch">--}}
+{{--                                                    <input type="checkbox" name="in_service_kh" value="1">--}}
+{{--                                                    <span class="slider round"></span>--}}
+{{--                                                </label>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
                                 </div>
 
                                 <div class="col-md-6">
@@ -380,12 +369,12 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
-                                        {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::number('horse_power_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            {!! Form::number('horse_power_kh', null,['class' => 'form-control','required']) !!}--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     <div class="form-group">
                                         {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
@@ -401,40 +390,40 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
-                                        {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('license_plate_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            {!! Form::text('license_plate_kh', null,['class' => 'form-control','required']) !!}--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
-                                    <div class="form-group">
-                                        {!! Form::label('lic_exp_date_kh',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <div class="input-group date">
-                                                <div class="input-group-prepend"><span class="input-group-text"><i
-                                                                class="fa fa-calendar"></i></span></div>
-                                                {!! Form::text('lic_exp_date_kh', null,['class' => 'form-control','required']) !!}
-                                            </div>
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('lic_exp_date_kh',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            <div class="input-group date">--}}
+{{--                                                <div class="input-group-prepend"><span class="input-group-text"><i--}}
+{{--                                                                class="fa fa-calendar"></i></span></div>--}}
+{{--                                                {!! Form::text('lic_exp_date_kh', null,['class' => 'form-control','required']) !!}--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
-                                    <div class="form-group">
-                                        {!! Form::label('group_id_kh',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="col-xs-6">
-                                            <select id="group_id_kh" name="group_id_kh" class="form-control" style="width: 100%">
-                                                <option value="">@lang('fleet.vehicleGroup')</option>
-                                                @foreach($groups as $group)
-                                                    @if($group->id == 1)
-                                                        <option value="{{$group->id}}"
-                                                                selected>{{$group->name}}</option>
-                                                    @else
-                                                        <option value="{{$group->id}}">{{$group->name}}</option>
-                                                    @endif
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('group_id_kh',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            <select id="group_id_kh" name="group_id_kh" class="form-control" style="width: 100%">--}}
+{{--                                                <option value="">@lang('fleet.vehicleGroup')</option>--}}
+{{--                                                @foreach($groups as $group)--}}
+{{--                                                    @if($group->id == 1)--}}
+{{--                                                        <option value="{{$group->id}}"--}}
+{{--                                                                selected>{{$group->name}}</option>--}}
+{{--                                                    @else--}}
+{{--                                                        <option value="{{$group->id}}">{{$group->name}}</option>--}}
+{{--                                                    @endif--}}
+{{--                                                @endforeach--}}
+{{--                                            </select>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
                                     <div class="form-group">
                                         {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
                                         <div class="row">
@@ -447,29 +436,24 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="blank"></div>
                                 </div>
                             </div>
-                            <div style=" margin-bottom: 20px;">
-                                <div class="form-group" style="margin-top: 15px;">
-                                    <div class="col-xs-6 col-xs-offset-3">
-                                        {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                                        <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
-                                    </div>
-                                </div>
-                            </div>
-                            {!! Form::close() !!}
                         </div>
 
                     </div>
-
+                    <div style=" margin-bottom: 20px;">
+                        <div class="form-group" style="margin-top: 15px;">
+                            <div class="col-xs-6 col-xs-offset-3">
+                                {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                                <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                            </div>
+                        </div>
+                    </div>
+                    {!! Form::close() !!}
                 </div>
-
             </div>
         </div>
     </div>
-
-
 @endsection
 
 @section("script")

@@ -3,6 +3,17 @@
     <li class="breadcrumb-item"><a href="{{ url('trip_issue')}}">Trip Issue</a></li>
     <li class="breadcrumb-item active">Edit Trip Issue</li>
 @endsection
+
+@section('extra_css')
+    <style>
+        .custom .nav-link.active {
+
+            background-color:#3CB371 !important;
+            color: white;
+        }
+    </style>
+@endsection
+
 @section('content')
     <div class="row">
         <div class="col-md-12">
@@ -20,11 +31,22 @@
                             </ul>
                         </div>
                     @endif
+                        <div class="nav-tabs-custom">
+                            <ul class="nav nav-pills custom">
+                                <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                        data-toggle="tab">English<i
+                                                class="fa"></i></a></li>
+                                <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                        data-toggle="tab">Khmer<i
+                                                class="fa"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+                        <p>The<b style="color:red;">*</b> field are required</p>
+                        <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
+                            {{ csrf_field() }}
                     <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab">
-                            <p>The<b style="color:red;">*</b> field are required</p>
-                            <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
-                                {{ csrf_field() }}
+                        <div class="tab-pane active" id="english-tab">
                                 <div class="row card-body">
                                     <div class="col-md-12">
                                         <div class="form-group">
@@ -53,14 +75,32 @@
                                             <textarea class="form-control" name="noted" rows="5">{{$trip_issue->noted}}</textarea>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('/trip_issue')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                                </div>
+                        </div>
+                        <div class="tab-pane" id="khmer-tab">
+                            <div class="row card-body">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-xs-5 control-label">Trip Issue Name</label><b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            <input type="text" name="name_kh" value="{{$trip_issue->name_kh}}" required class="form-control" placeholder="enter trip issue name">
+                                        </div>
                                     </div>
                                 </div>
-                            </form>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-xs-5 control-label">Noted</label>
+                                        <textarea class="form-control" name="noted_kh" rows="5">{{$trip_issue->noted_kh}}</textarea>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="{{url('/trip_issue')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                            </div>
+                        </form>
                 </div>
             </div>
         </div>
