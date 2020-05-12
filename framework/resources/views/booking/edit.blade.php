@@ -32,7 +32,7 @@
                                         <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 134px; height: 130px">
                                         <div class="info-box-content">
                                             <span class="info-box-text" style="white-space: pre-line;"><b>{{ $product->name }}</b></span>
-                                            <span class="info-box-text" style="white-space: pre-line;">Physical stock: <b>{{ $product->qty }}</b><br>Actual stock: <b>{{ $product->qty + $product->inventory_trackings->sum('qty') }}</b><br>Reserve stock: <b>{{ $product->reserve_qty }}</b><br>Unassigned Stock For Delivery: <b>{{$product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty}}</b></span>
+                                            <span class="info-box-text" style="white-space: pre-line;">Physical stock: <b>{{number_format($product->qty,2,'.',',') }}</b><br>Actual stock: <b>{{ number_format($product->qty + $product->inventory_trackings->sum('qty'),2,'.',',') }}</b><br>Reserve stock: <b>{{ number_format($product->reserve_qty,2,'.',',') }}</b><br>Unassigned Stock For Delivery: <b>{{number_format($product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty,2,'.',',')}}</b></span>
                                         </div>
                                     </div>
                                 </a>
@@ -83,14 +83,14 @@
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $vehicle->license_plate }}</td>
                                         <td>{{ $vehicle->driver->driver->name ?? null }}</td>
-                                        <td>{{ $vehicle->compartments->sum('amount') }}</td>
+                                        <td>{{ number_format($vehicle->compartments->sum('amount'),2,'.',',')}}</td>
                                         @foreach($vehicles->first()->compartments as $index => $compartment)
                                             <th>
                                                 @if(isset($vehicle->compartments[$index]))
                                                     @if($vehicle->compartments[$index]->is_booked)
                                                         <i class="fa fa-times" style="color: red"></i>
                                                     @endif
-                                                    {{$vehicle->compartments[$index]->amount}}
+                                                    {{number_format($vehicle->compartments[$index]->amount,2,'.',',')}}
                                                 @endif
                                             </th>
                                         @endforeach

@@ -252,7 +252,7 @@
                                 <td colspan="9">
                                     <table class="table table-striped">
                                         <thead>
-                                        <tr>
+                                        <tr class="table-light">
                                             <th>No</th>
                                             <th>Direction</th>
                                             <th>Customer Location Code</th>

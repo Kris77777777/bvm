@@ -160,7 +160,7 @@
                                 <td colspan="10">
                                     <table class="table table-striped">
                                         <thead>
-                                        <tr>
+                                        <tr class="table-light">
                                             <th width="30px">No</th>
                                             <th width="250px">Vendor</th>
                                             <th width="125px">Amount ($)</th>

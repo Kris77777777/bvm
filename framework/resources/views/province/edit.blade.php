@@ -7,7 +7,7 @@
     <style>
         .custom .nav-link.active {
 
-            background-color:#3CB371 !important;
+            background-color: #3CB371 !important;
             color: white;
         }
     </style>
@@ -29,66 +29,88 @@
                             </ul>
                         </div>
                     @endif
-                        <div class="nav-tabs-custom">
-                            <ul class="nav nav-pills custom">
-                                <li class="nav-item"><a class="nav-link active" href="#english-tab"
-                                                        data-toggle="tab">English<i
-                                                class="fa"></i></a></li>
-                                <li class="nav-item"><a class="nav-link" href="#khmer-tab"
-                                                        data-toggle="tab">Khmer<i
-                                                class="fa"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                        <p>The<b style="color:red;">*</b> field are required</p>
-                        <form  method="post" class="form-horizontal" action="{{url('province\update')}}" enctype="multipart/form-data">
-                            {{ csrf_field() }}
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="english-tab">
-                                <div class="row card-body">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Province Code</label><b style="color:red;">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" name="code" value="{{$province->code}}" class="form-control" placeholder="enter province code" required>
-                                                <input type="hidden" name="id" value="{{$province->id}}">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Province Name</label><b style="color: red">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" name="name" value="{{$province->name}}" class="form-control" placeholder="enter province name" required >
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Noted</label>
-                                            <textarea type="number" class="form-control" name="noted" rows="5">{{$province->noted}}</textarea>
-                                        </div>
-                                    </div>
+                    <form method="post" class="form-horizontal" action="{{url('province\update')}}"
+                          enctype="multipart/form-data">
+                        {{ csrf_field() }}
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="nav-tabs-custom">
+                                    <ul class="nav nav-pills custom">
+                                        <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                                data-toggle="tab">English<i
+                                                        class="fa"></i></a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                                data-toggle="tab">Khmer<i
+                                                        class="fa"></i></a>
+                                        </li>
+                                    </ul>
                                 </div>
-                        </div>
-                        <div class="tab-pane" id="khmer-tab">
-                            <div class="row card-body">
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label class="col-xs-5 control-label">Province Name</label><b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <input type="text" name="name_kh" value="{{$province->name_kh}}" class="form-control" placeholder="enter province name" required >
+                                <p>The<b style="color:red;">*</b> field are required</p>
+                                <div class="tab-content">
+                                    <div class="tab-pane active" id="english-tab">
+                                        <div class="row card-body">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-5 control-label">Province Name</label><b
+                                                            style="color: red">*</b>
+                                                    <div class="col-xs-6">
+                                                        <input type="text" name="name" value="{{$province->name}}"
+                                                               class="form-control" placeholder="enter province name"
+                                                               required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane" id="khmer-tab">
+                                        <div class="row card-body">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-5 control-label">Province Name</label><b
+                                                            style="color: red">*</b>
+                                                    <div class="col-xs-6">
+                                                        <input type="text" name="name_kh" value="{{$province->name_kh}}"
+                                                               class="form-control" placeholder="enter province name"
+                                                               required>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                        <div class="row card-body">
+                            <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-xs-5 control-label">Province Code</label><b
+                                        style="color:red;">*</b>
+                                <div class="col-xs-6">
+                                    <input type="text" name="code" value="{{$province->code}}"
+                                           class="form-control" placeholder="enter province code"
+                                           required>
+                                    <input type="hidden" name="id" value="{{$province->id}}">
+                                </div>
+                            </div>
+                          </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Noted</label>
+                                    <textarea type="number" class="form-control" name="noted"
+                                              rows="5">{{$province->noted}}</textarea>
+                                </div>
+                            </div>
                             <div class="col-md-12">
                                 <button type="submit" class="btn btn-success">Update</button>
-                                <a href="{{url('province')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                                <a href="{{url('province')}}">
+                                    <button type="button" class="btn btn-secondary">Back</button>
+                                </a>
                             </div>
-                        </form>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

@@ -26,7 +26,6 @@
                             <th>Non-recoverable amount(air)</th>
                             <th>The amount of oil in the air(L)</th>
                             <th>MT(MT)</th>
-                            <th></th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>

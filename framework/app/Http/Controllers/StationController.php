@@ -46,7 +46,7 @@ class StationController extends Controller
         try{
            $station=Station::find($request->id);
            if($station){
-               $station->update($request->only(['code','name','maximum_storage_capacity']));
+               $station->update($request->only(['code','name','maximum_storage_capacity','name_kh']));
                $station->station_types()->sync($request->station_type_id);
                return redirect('station');
            }

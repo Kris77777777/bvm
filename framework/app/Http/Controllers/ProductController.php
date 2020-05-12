@@ -12,7 +12,7 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $data['data'] = Product::all();
+        $data['data'] = Product::orderBy('created_at', 'desc')->get();
         return view("product.index", $data);
     }
 
