@@ -15,7 +15,6 @@ class AddColumnNameKhAndNotedKhToProvincesTable extends Migration
     {
         Schema::table('provinces', function (Blueprint $table) {
             $table->string('name_kh');
-            $table->string('noted_kh')->nullable();
         });
     }
 
@@ -28,7 +27,6 @@ class AddColumnNameKhAndNotedKhToProvincesTable extends Migration
     {
         Schema::table('provinces', function (Blueprint $table) {
             $table->dropColumn('name_kh');
-            $table->dropColumn('noted_kh');
         });
     }
 }

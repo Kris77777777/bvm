@@ -15,7 +15,6 @@ class AddColumnNameKhAndNotedKhToTripIsuesTable extends Migration
     {
         Schema::table('trip_issues', function (Blueprint $table) {
             $table->string('name_kh');
-            $table->string('noted_kh');
         });
     }
 
@@ -28,7 +27,6 @@ class AddColumnNameKhAndNotedKhToTripIsuesTable extends Migration
     {
         Schema::table('trip_issues', function (Blueprint $table) {
             $table->dropColumn('name_kh');
-            $table->dropColumn('noted_kh');
         });
     }
 }
