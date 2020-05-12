@@ -30,7 +30,8 @@ class ProductRequest extends FormRequest
         return [
             'product_name' => 'required',
             'product_code' => 'required',
-            'product_image' => 'required'
+            'product_image' => 'required',
+            'product_name_kh' => 'required',
         ];
     }
 }

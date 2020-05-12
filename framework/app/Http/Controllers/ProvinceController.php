@@ -25,7 +25,7 @@ class ProvinceController extends Controller
 
     public function store(ProvinceRequest $request){
         try {
-            Province::create($request->only(['code', 'name', 'noted']));
+            Province::create($request->only(['code', 'name', 'noted','name_kh']));
             return redirect('/province');
         }catch (Exception $exception){
             report($exception);
@@ -48,7 +48,7 @@ class ProvinceController extends Controller
         try{
             $province=Province::find($request->id);
             if($province) {
-                $province->update($request->only(['code','name','noted']));
+                $province->update($request->only(['code','name','noted','name_kh']));
 
                 return redirect('/province');
             }

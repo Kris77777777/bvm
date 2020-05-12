@@ -3,6 +3,15 @@
     <li class="breadcrumb-item"><a href="{{ url('product')}}">@lang('fleet.products')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.newProduct')</li>
 @endsection
+@section('extra_css')
+    <style>
+        .custom .nav-link.active {
+
+            background-color:#3CB371 !important;
+            color: white;
+        }
+    </style>
+    @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
@@ -20,15 +29,61 @@
                     <h3 class="card-title">@lang('menu.addProduct')</h3>
                 </div>
                 <div class="card-body">
+                    <div class="nav-tabs-custom">
+                        <ul class="nav nav-pills custom">
+                            <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                    data-toggle="tab">English<i
+                                            class="fa"></i></a></li>
+                            <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                    data-toggle="tab">Khmer<i
+                                            class="fa"></i></a>
+                            </li>
+                        </ul>
+                    </div>
                     <p>The<b style="color:red;">*</b> field are required</p>
+                    <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
                     <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab">
-                            <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
-                                {{ csrf_field() }}
+                        <div class="tab-pane active" id="english-tab">
                                 @include('product.form')
-                            </form>
+                        </div>
+                        <div class="tab-pane" id="khmer-tab">
+                            <div class="row card-body">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="enter name">
+                                        </div>
+                                    </div>
+                                </div>
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
+{{--                                            <input type="text" name="product_code_kh" required class="form-control" placeholder="Code" required >--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="col-md-12">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label class="col-xs-5 control-label">@lang('fleet.description')</label>--}}
+{{--                                        <textarea class="form-control" name="product_description_kh" rows="5"></textarea>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="col-md-12">--}}
+{{--                                    <label>Image</label><b style="color: red">*</b>--}}
+{{--                                    <input type="file" name="product_image" class="form-control" required required  accept=".png, .jpg, .jpeg">--}}
+{{--                                </div>--}}
+                            </div>
                         </div>
                     </div>
+                        <div class="col-md-12"></div>
+                        <br>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
+                            <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -37,6 +92,4 @@
 @section("script")
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
-    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'. mix('dist/js/product/create.js')) }}"></script>
 @endsection

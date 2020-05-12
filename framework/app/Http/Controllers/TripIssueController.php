@@ -25,7 +25,8 @@ class TripIssueController extends Controller
                  TripIssue::create([
                      'name' => $request->name,
                      'noted' => $request->noted,
-                     'icon' => MediaLib::getFileNameFromInput('icon')
+                     'icon' => MediaLib::getFileNameFromInput('icon'),
+                     'name_kh' => $request->name_kh,
                  ]);
              return redirect('/trip_issue');
          }catch (Exception $exception){
@@ -51,14 +52,16 @@ class TripIssueController extends Controller
                     $trip_issue->update([
                         'name' => $request->name,
                         'icon' => MediaLib::getFileNameFromInput('icon'),
-                        'noted' => $request->noted
+                        'noted' => $request->noted,
+                        'name_kh' =>$request->name_kh,
                     ]);
                 }
                 else{
                     $trip_issue->update([
                         'name' =>$request->name,
                         'icon' => $request->old_icon,
-                        'noted' =>$request->noted
+                        'noted' =>$request->noted,
+                        'name_kh' =>$request->name_kh,
                     ]);
                 }
                 return redirect('/trip_issue');
