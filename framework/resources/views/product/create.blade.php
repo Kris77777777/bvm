@@ -29,6 +29,12 @@
                     <h3 class="card-title">@lang('menu.addProduct')</h3>
                 </div>
                 <div class="card-body">
+                    <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
+                        </div>
+                        <div class="card-body">
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-pills custom">
                             <li class="nav-item"><a class="nav-link active" href="#english-tab"
@@ -41,7 +47,6 @@
                         </ul>
                     </div>
                     <p>The<b style="color:red;">*</b> field are required</p>
-                    <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
                     <div class="tab-content">
                         <div class="tab-pane active" id="english-tab">
                                 @include('product.form')
@@ -52,36 +57,38 @@
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="enter name">
+                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="Enter name">
                                         </div>
                                     </div>
                                 </div>
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            <input type="text" name="product_code_kh" required class="form-control" placeholder="Code" required >--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                                <div class="col-md-12">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        <label class="col-xs-5 control-label">@lang('fleet.description')</label>--}}
-{{--                                        <textarea class="form-control" name="product_description_kh" rows="5"></textarea>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                                <div class="col-md-12">--}}
-{{--                                    <label>Image</label><b style="color: red">*</b>--}}
-{{--                                    <input type="file" name="product_image" class="form-control" required required  accept=".png, .jpg, .jpeg">--}}
-{{--                                </div>--}}
                             </div>
                         </div>
                     </div>
-                        <div class="col-md-12"></div>
-                        <br>
+                        </div>
+                    </div>
+                        <div class="row card-body">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="product_code" required class="form-control" placeholder="Enter code" required >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Image</label><b style="color: red">*</b>
+                                <input type="file" name="product_image" class="form-control" required  accept=".png, .jpg, .jpeg">
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">@lang('fleet.description')</label>
+                                    <textarea class="form-control" name="product_description" rows="5" v-model="product.description" ></textarea>
+                                </div>
+                            </div>
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
                             <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                        </div>
                         </div>
                     </form>
                 </div>

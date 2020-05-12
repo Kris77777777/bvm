@@ -8,7 +8,7 @@
     <style>
         .custom .nav-link.active {
 
-            background-color:#3CB371 !important;
+            background-color: #3CB371 !important;
             color: white;
         }
     </style>
@@ -17,7 +17,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="card card-success" >
+            <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Edit Trip Issue</h3>
                 </div>
@@ -31,70 +31,91 @@
                             </ul>
                         </div>
                     @endif
-                        <div class="nav-tabs-custom">
-                            <ul class="nav nav-pills custom">
-                                <li class="nav-item"><a class="nav-link active" href="#english-tab"
-                                                        data-toggle="tab">English<i
-                                                class="fa"></i></a></li>
-                                <li class="nav-item"><a class="nav-link" href="#khmer-tab"
-                                                        data-toggle="tab">Khmer<i
-                                                class="fa"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                        <p>The<b style="color:red;">*</b> field are required</p>
-                        <form  method="post" class="form-horizontal" action="{{url('trip_issue\update')}}" enctype="multipart/form-data">
-                            {{ csrf_field() }}
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="english-tab">
-                                <div class="row card-body">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Trip Issue Name</label><b style="color: red">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" name="name" value="{{$trip_issue->name}}" required class="form-control" placeholder="enter trip issue name">
-                                                <input type="hidden" name="id" value="{{$trip_issue->id}}">
+                    <form method="post" class="form-horizontal" action="{{url('trip_issue\update')}}"
+                          enctype="multipart/form-data">
+                        {{ csrf_field() }}
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="nav-tabs-custom">
+                                    <ul class="nav nav-pills custom">
+                                        <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                                data-toggle="tab">English<i
+                                                        class="fa"></i></a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                                data-toggle="tab">Khmer<i
+                                                        class="fa"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <p>The<b style="color:red;">*</b> field are required</p>
+                                <div class="tab-content">
+                                    <div class="tab-pane active" id="english-tab">
+                                        <div class="row card-body">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-5 control-label">Trip Issue Name</label><b
+                                                            style="color: red">*</b>
+                                                    <div class="col-xs-6">
+                                                        <input type="text" name="name" value="{{$trip_issue->name}}"
+                                                               required class="form-control"
+                                                               placeholder="enter trip issue name">
+                                                        <input type="hidden" name="id" value="{{$trip_issue->id}}">
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label>Logo</label>
-                                            <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)' accept=".png, .jpg, .jpeg">
-                                            @if($trip_issue->icon != null)
-                                                <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
-                                                <input type="hidden" name="old_icon" value="{{$trip_issue->icon}}" id='old_icon'>
-                                            @else
-                                                <img src="{{ asset("img/issue_image.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Noted</label>
-                                            <textarea class="form-control" name="noted" rows="5">{{$trip_issue->noted}}</textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                        </div>
-                        <div class="tab-pane" id="khmer-tab">
-                            <div class="row card-body">
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label class="col-xs-5 control-label">Trip Issue Name</label><b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <input type="text" name="name_kh" value="{{$trip_issue->name_kh}}" required class="form-control" placeholder="enter trip issue name">
+                                    <div class="tab-pane" id="khmer-tab">
+                                        <div class="row card-body">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-5 control-label">Trip Issue Name</label><b
+                                                            style="color: red">*</b>
+                                                    <div class="col-xs-6">
+                                                        <input type="text" name="name_kh"
+                                                               value="{{$trip_issue->name_kh}}" required
+                                                               class="form-control" placeholder="enter trip issue name">
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                            <div class="col-md-12">
-                                <button type="submit" class="btn btn-success">Save</button>
-                                <a href="{{url('/trip_issue')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Logo</label>
+                                <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)'
+                                       accept=".png, .jpg, .jpeg">
+                                @if($trip_issue->icon != null)
+                                    <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" class="img-thumbnail"
+                                         style='width: 70px;height: 70px;' id="show">
+                                    <input type="hidden" name="old_icon" value="{{$trip_issue->icon}}" id='old_icon'>
+                                @else
+                                    <img src="{{ asset("img/issue_image.jpg")}}" class="img-thumbnail" id="show"
+                                         height="70px" width="70px">
+                                @endif
                             </div>
-                        </form>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-xs-5 control-label">Noted</label>
+                                <textarea class="form-control" name="noted" rows="5">{{$trip_issue->noted}}</textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <a href="{{url('/trip_issue')}}">
+                                <button type="button" class="btn btn-secondary">Back</button>
+                            </a>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -102,15 +123,20 @@
 @endsection
 @section("script")
     <script type="text/javascript">
-        var openFile = function(event) {
-        var input = event.target;
-        var reader = new FileReader();
-        reader.onload = function(){
-        var dataURL = reader.result;
-        var output = document.getElementById('show');
-        output.src = dataURL;
-        };
-        reader.readAsDataURL(input.files[0]);
+        var openFile = function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
         };
     </script>
 @endsection
+
+
+
+
+

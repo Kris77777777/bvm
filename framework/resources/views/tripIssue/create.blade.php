@@ -29,63 +29,70 @@
                             </ul>
                         </div>
                     @endif
-                    <div class="nav-tabs-custom">
-                        <ul class="nav nav-pills custom">
-                            <li class="nav-item"><a class="nav-link active" href="#english-tab"
-                                                    data-toggle="tab">English<i
-                                            class="fa"></i></a></li>
-                            <li class="nav-item"><a class="nav-link" href="#khmer-tab"
-                                                    data-toggle="tab">Khmer<i
-                                            class="fa"></i></a>
-                            </li>
-                        </ul>
-                    </div>
                     <form method="post" class="form-horizontal" action="{{url('trip_issue\store')}}"
                           enctype="multipart/form-data">
                         {{ csrf_field() }}
-                        <div class="tab-content">
-                            <p>The<b style="color:red;">*</b> field are required</p>
-                            <div class="tab-pane active" id="english-tab">
-                                <div class="row card-body">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Trip Issue Name</label><b
-                                                    style="color: red">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" name="name" required class="form-control"
-                                                       placeholder="Enter name">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="nav-tabs-custom">
+                                    <ul class="nav nav-pills custom">
+                                        <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                                data-toggle="tab">English<i
+                                                        class="fa"></i></a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                                data-toggle="tab">Khmer<i
+                                                        class="fa"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-content">
+                                    <p>The<b style="color:red;">*</b> field are required</p>
+                                    <div class="tab-pane active" id="english-tab">
+                                        <div class="row card-body">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-5 control-label">Trip Issue Name</label><b
+                                                            style="color: red">*</b>
+                                                    <div class="col-xs-6">
+                                                        <input type="text" name="name" required class="form-control"
+                                                               placeholder="Enter name">
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label>Icon</label>
-                                            <input type="file" onchange="uploadImage(event)" data-width="100"
-                                                   data-height="100" id="icon" name="icon" class="form-control" required
-                                                   accept=".png, .jpg, .jpeg">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Noted</label>
-                                            <textarea class="form-control" name="noted" rows="5"></textarea>
+                                    <div class="tab-pane" id="khmer-tab">
+                                        <div class="row card-body">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-5 control-label">Trip Issue Name</label><b
+                                                            style="color: red">*</b>
+                                                    <div class="col-xs-6">
+                                                        <input type="text" name="name_kh" required class="form-control"
+                                                               placeholder="enter name">
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane" id="khmer-tab">
-                                <div class="row card-body">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Trip Issue Name</label><b
-                                                    style="color: red">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" name="name_kh" required class="form-control"
-                                                       placeholder="enter name">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Icon</label>
+                                <input type="file" onchange="uploadImage(event)" data-width="100"
+                                       data-height="100" id="icon" name="icon" class="form-control" required
+                                       accept=".png, .jpg, .jpeg">
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-xs-5 control-label">Noted</label>
+                                <textarea class="form-control" name="noted" rows="5"></textarea>
                             </div>
                         </div>
                         <div class="col-md-12">
