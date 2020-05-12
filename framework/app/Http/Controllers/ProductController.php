@@ -31,7 +31,6 @@ class ProductController extends Controller
                     'code' => $request->product_code,
                     'description' => $request->product_description,
                     'name_kh' => $request->product_name_kh,
-                    'description_kh' => $request->product_description_kh,
                     'status' => '1',
                     'image' => MediaLib::getFileNameFromInput('product_image')
                 ]);
@@ -41,7 +40,6 @@ class ProductController extends Controller
                     'code' => $request->product_code,
                     'description' => $request->product_description,
                     'name_kh' => $request->product_name_kh,
-                    'description_kh' => $request->product_description_kh,
                     'status' => '1',
                     'image' => ""
                 ]);
@@ -83,7 +81,7 @@ class ProductController extends Controller
                 $image = $request->image_hidden;
             }
             Product::where('id', $request->id)
-                ->update(['name' => $request->product_name, 'code' => $request->product_code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh,'description_kh' => $request->product_description_kh]);
+                ->update(['name' => $request->product_name, 'code' => $request->product_code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh]);
 
             return redirect('/product');
         } catch (Exception $exception) {

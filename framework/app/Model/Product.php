@@ -13,7 +13,7 @@ class Product extends Model
     protected  $dates=['deleted_at'];
 
     protected $fillable = [
-        'name', 'code', 'description','name_kh', 'code_kh', 'description_kh','status','image', 'qty', 'reserve_qty'
+        'name', 'code', 'description','name_kh','status','image', 'qty', 'reserve_qty'
     ];
 
     public function inventory_trackings()

@@ -80,12 +80,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <label class="col-xs-5 control-label">Noted</label>
-                                                <textarea class="form-control" name="noted_kh" rows="5"></textarea>
-                                            </div>
-                                        </div>
                                     </div>
                             </div>
                         </div>

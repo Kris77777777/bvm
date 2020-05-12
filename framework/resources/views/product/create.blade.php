@@ -48,11 +48,11 @@
                         </div>
                         <div class="tab-pane" id="khmer-tab">
                             <div class="row card-body">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="បញ្ចួលឈ្មោះ">
+                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="enter name">
                                         </div>
                                     </div>
                                 </div>
@@ -64,12 +64,12 @@
 {{--                                        </div>--}}
 {{--                                    </div>--}}
 {{--                                </div>--}}
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label class="col-xs-5 control-label">@lang('fleet.description')</label>
-                                        <textarea class="form-control" name="product_description_kh" rows="5"></textarea>
-                                    </div>
-                                </div>
+{{--                                <div class="col-md-12">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        <label class="col-xs-5 control-label">@lang('fleet.description')</label>--}}
+{{--                                        <textarea class="form-control" name="product_description_kh" rows="5"></textarea>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 {{--                                <div class="col-md-12">--}}
 {{--                                    <label>Image</label><b style="color: red">*</b>--}}
 {{--                                    <input type="file" name="product_image" class="form-control" required required  accept=".png, .jpg, .jpeg">--}}

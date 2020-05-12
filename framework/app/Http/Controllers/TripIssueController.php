@@ -27,7 +27,6 @@ class TripIssueController extends Controller
                      'noted' => $request->noted,
                      'icon' => MediaLib::getFileNameFromInput('icon'),
                      'name_kh' => $request->name_kh,
-                     'noted_kh' =>$request->noted_kh
                  ]);
              return redirect('/trip_issue');
          }catch (Exception $exception){
@@ -55,7 +54,6 @@ class TripIssueController extends Controller
                         'icon' => MediaLib::getFileNameFromInput('icon'),
                         'noted' => $request->noted,
                         'name_kh' =>$request->name_kh,
-                        'noted_kh' => $request->noted_kh
                     ]);
                 }
                 else{
@@ -64,7 +62,6 @@ class TripIssueController extends Controller
                         'icon' => $request->old_icon,
                         'noted' =>$request->noted,
                         'name_kh' =>$request->name_kh,
-                        'noted_kh' => $request->noted_kh
                     ]);
                 }
                 return redirect('/trip_issue');
