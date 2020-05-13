@@ -58,7 +58,7 @@
                                                     style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="name" value="{{old('name')}}"
-                                                       class="form-control" placeholder="enter station name"
+                                                       class="form-control" placeholder="Enter station name"
                                                        required>
                                             </div>
                                         </div>
@@ -73,7 +73,7 @@
                                                     style="color: red">*</b>
                                             <div class="col-xs-6">
                                                 <input type="text" name="name_kh" value="{{old('name_kh')}}"
-                                                       class="form-control" placeholder="enter name"
+                                                       class="form-control" placeholder="Enter name"
                                                        required>
                                             </div>
                                         </div>
@@ -91,7 +91,7 @@
                                             style="color: red">*</b>
                                     <div class="col-xs-6">
                                         <input type="text" value="{{old('code')}}" name="code"
-                                               class="form-control" placeholder="enter station code"
+                                               class="form-control" placeholder="Enter station code"
                                                required>
                                     </div>
                                 </div>
@@ -102,7 +102,7 @@
                                         (L)</label><b style="color: red">*</b>
                                     <input type="number" value="{{old('maximum_storage_capacity')}}"
                                            id="maximum_storage_capacity" class="form-control"
-                                           name="maximum_storage_capacity" required placeholder="enter maximum storage capacity">
+                                           name="maximum_storage_capacity" required placeholder="Enter maximum storage capacity">
                                 </div>
                             </div>
                             </div>

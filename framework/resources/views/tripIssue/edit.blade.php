@@ -61,7 +61,7 @@
                                                     <div class="col-xs-6">
                                                         <input type="text" name="name" value="{{$trip_issue->name}}"
                                                                required class="form-control"
-                                                               placeholder="enter trip issue name">
+                                                               placeholder="Enter trip issue name">
                                                         <input type="hidden" name="id" value="{{$trip_issue->id}}">
                                                     </div>
                                                 </div>
@@ -77,7 +77,7 @@
                                                     <div class="col-xs-6">
                                                         <input type="text" name="name_kh"
                                                                value="{{$trip_issue->name_kh}}" required
-                                                               class="form-control" placeholder="enter trip issue name">
+                                                               class="form-control" placeholder="Enter trip issue name">
                                                     </div>
                                                 </div>
                                             </div>
@@ -86,8 +86,6 @@
                                 </div>
                             </div>
                         </div>
-
-
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Logo</label>

@@ -72,7 +72,7 @@
                                                             style="color: red">*</b>
                                                     <div class="col-xs-6">
                                                         <input type="text" name="name_kh" required class="form-control"
-                                                               placeholder="enter name">
+                                                               placeholder="Enter name">
                                                     </div>
                                                 </div>
                                             </div>

@@ -57,7 +57,7 @@
                                                             style="color: red">*</b>
                                                     <div class="col-xs-6">
                                                         <input type="text" name="name" value="{{$station->name}}"
-                                                               class="form-control" placeholder="enter station name"
+                                                               class="form-control" placeholder="Enter station name"
                                                                required>
                                                     </div>
                                                 </div>
@@ -71,7 +71,7 @@
                                                         style="color: red">*</b>
                                                 <div class="col-xs-6">
                                                     <input type="text" name="name_kh" value="{{$station->name_kh}}"
-                                                           class="form-control" placeholder="enter station name"
+                                                           class="form-control" placeholder="Enter station name"
                                                            required>
                                                 </div>
                                             </div>
@@ -87,7 +87,7 @@
                                 <label class="col-xs-5 control-label">Station Code</label><b style="color: red">*</b>
                                 <div class="col-xs-6">
                                     <input type="text" name="code" value="{{$station->code}}" required
-                                           class="form-control" placeholder="enter station code">
+                                           class="form-control" placeholder="Enter station code">
                                     <input type="hidden" name="id" value="{{$station->id}}">
                                 </div>
                             </div>
