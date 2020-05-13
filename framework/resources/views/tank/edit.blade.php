@@ -60,7 +60,7 @@
                                                         <input type="text" name="product_by_airbag"
                                                                value="{{$tank->product_by_airbag}}" required
                                                                class="form-control"
-                                                               placeholder="enter product by airbag">
+                                                               placeholder="Enter product by airbag">
                                                         <input type="hidden" name="id" value="{{$tank->id}}">
                                                     </div>
                                                 </div>
@@ -77,7 +77,7 @@
                                                         <input type="text" name="product_by_airbag_kh"
                                                                value="{{$tank->product_by_airbag}}" required
                                                                class="form-control"
-                                                               placeholder="enter product by airbag">
+                                                               placeholder="Enter product by airbag">
                                                         <input type="hidden" name="id" value="{{$tank->id}}">
                                                     </div>
                                                 </div>
@@ -97,7 +97,7 @@
                                                name="maximum_oil_height"
                                                value="{{$tank->maximum_oil_height}}"
                                                class="form-control"
-                                               placeholder="enter maximum oil height" required min="0"
+                                               placeholder="Enter maximum oil height" required min="0"
                                                step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                     </div>
                                 </div>

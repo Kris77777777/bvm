@@ -58,7 +58,7 @@
                                                             style="color: red">*</b>
                                                     <div class="col-xs-6">
                                                         <input type="text" name="name" required class="form-control"
-                                                               placeholder="enter province name">
+                                                               placeholder="Enter province name">
                                                     </div>
                                                 </div>
                                             </div>
@@ -72,7 +72,7 @@
                                                             style="color: red">*</b>
                                                     <div class="col-xs-6">
                                                         <input type="text" name="name_kh" required class="form-control"
-                                                               placeholder="enter province name">
+                                                               placeholder="Enter province name">
                                                     </div>
                                                 </div>
                                             </div>
@@ -88,7 +88,7 @@
                                             style="color: red">*</b>
                                     <div class="col-xs-6">
                                         <input type="text" name="code" required class="form-control"
-                                               placeholder="enter province code">
+                                               placeholder="Enter province code">
                                     </div>
                                 </div>
                             </div>

@@ -59,7 +59,7 @@
                                                     <div class="col-xs-6">
                                                         <input type="text" value="{{old('product_by_airbag')}}"
                                                                name="product_by_airbag" required class="form-control"
-                                                               placeholder="enter product by airbag">
+                                                               placeholder="Enter product by airbag">
                                                     </div>
                                                 </div>
                                             </div>
@@ -74,7 +74,7 @@
                                                     <div class="col-xs-6">
                                                         <input type="text" value="{{old('product_by_airbag_kh')}}"
                                                                name="product_by_airbag_kh" required class="form-control"
-                                                               placeholder="enter product by airbag">
+                                                               placeholder="Enter product by airbag">
                                                     </div>
                                                 </div>
                                             </div>
@@ -92,7 +92,7 @@
                                         <div class="col-xs-6">
                                             <input type="number" value="{{old('maximum_oil_height')}}"
                                                    id="maximum_oil_height" name="maximum_oil_height"
-                                                   class="form-control" placeholder="enter maximum oil height"
+                                                   class="form-control" placeholder="Enter maximum oil height"
                                                    required min="0" step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                         </div>
                                     </div>
@@ -104,7 +104,7 @@
                                         <input type="number" value="{{old('maximum_storage_capacity')}}"
                                                id="maximum_storage_capacity" class="form-control"
                                                name="maximum_storage_capacity"
-                                               placeholder="enter maximum storage capacity" required min="0"
+                                               placeholder="Enter maximum storage capacity" required min="0"
                                                step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                     </div>
                                 </div>
@@ -117,7 +117,7 @@
                                         <input type="number" id="non_recoverable_amount"
                                                value="{{old('non_recoverable_amount')}}" class="form-control"
                                                name="non_recoverable_amount"
-                                               placeholder="enter non recoverable amount" required min="0"
+                                               placeholder="Enter non recoverable amount" required min="0"
                                                step="0.01" pattern="^\d+(?:\.\d{1,2})?$">
                                     </div>
                                 </div>
@@ -126,7 +126,7 @@
                                         <label class="col-xs-5 control-label">The amount of oil in the air
                                             (L)</label><b style="color: red">*</b>
                                         {{--                                            <input type="text" value="{{old('the_amount_of_oil_in_the_air')}}" id="the_amount_of_oil_in_the_air" class="form-control" name="the_amount_of_oil_in_the_air" placeholder="enter the amount of oil the air" required >--}}
-                                        <input type="number" placeholder="enter the amount of oil the air" required
+                                        <input type="number" placeholder="Enter the amount of oil the air" required
                                                value="{{old('maximum_storage_capacity')}}"
                                                id="the_amount_of_oil_in_the_air" class="form-control"
                                                name="the_amount_of_oil_in_the_air" min="0" step="0.01"
@@ -140,7 +140,7 @@
                                         <label class="col-xs-5 control-label">MT (MT)</label><b
                                                 style="color: red">*</b>
                                         <input type="number" id="mt" value="{{old('mt')}}" class="form-control"
-                                               name="mt" required placeholder="enter mt" min="0" step="0.01"
+                                               name="mt" required placeholder="Enter mt" min="0" step="0.01"
                                                pattern="^\d+(?:\.\d{1,2})?$">
                                     </div>
                                 </div>
