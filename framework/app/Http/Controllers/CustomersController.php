@@ -16,7 +16,7 @@ use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
 class CustomersController extends Controller {
 	public function index()
     {
-		$data['data'] = Customer::all();
+		$data['data'] = Customer::paginate(request('limit') ?? 15);
 
 		return view("customers.index", $data);
 	}

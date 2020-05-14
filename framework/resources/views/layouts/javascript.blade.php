@@ -69,5 +69,5 @@
 </script>
 
 <script type="text/javascript" src="{{ asset('assets/js/pnotify.custom.min.js')}}"></script>
-
+<script src="{{ asset('assets/js/javascript_table.js') }}"></script>
 @yield('script')

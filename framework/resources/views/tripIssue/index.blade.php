@@ -16,8 +16,8 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table" style="padding-bottom: 25px">
-                        <thead class="thead-inverse">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>Icon</th>
@@ -26,10 +26,10 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        @foreach($trip_issues as $index => $trip_issue)
+                        <tbody id="tbl_body">
+                        @foreach($data as $index => $trip_issue)
                             <tr>
-                                <td>{{$index+1}}</td>
+                                <td>{{$data->firstItem()+$index}}</td>
                                 <td>
                                     @if($trip_issue->icon != null)
                                         <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}"
@@ -42,7 +42,7 @@
                                 <td>{{$trip_issue->noted}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
@@ -76,6 +76,8 @@
                         @endforeach
                         </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

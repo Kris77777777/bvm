@@ -70,9 +70,8 @@
                                <div class="form-group">
                                <label for="sel1">Sort By ID:</label>
                                <select class="form-control" name="sort" onchange="this.form.submit()">
-                                   <option value="#" selected disabled>Order by</option>
-                                   <option value="asc">Ascending</option>
-                                   <option value="desc">Descending</option>
+                                   <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>
+                                   <option value="desc" {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>
                                </select>
                                </div>
                            </form>

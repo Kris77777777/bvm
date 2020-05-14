@@ -12,8 +12,8 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
-                      <thead class="thead-inverse">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
                         <tr>
                           <th>No</th>
                           <th>@lang('fleet.vehicle')</th>
@@ -21,10 +21,10 @@
                           <th>@lang('fleet.assigned_on')</th>
                         </tr>
                       </thead>
-                      <tbody>
-                      @foreach($logs as $index => $row)
+                      <tbody id="tbl_body">
+                      @foreach($data as $index => $row)
                         <tr>
-                          <td>{{$index+1}}</td>
+                          <td>{{$data->firstItem() + $index}}</td>
                           <td>{{$row->vehicle->make ?? ''}} - {{$row->vehicle->model ?? ''}} - {{$row->vehicle->license_plate ?? ''}}</td>
                           <td>{{$row->driver->name ?? '' }}</td>
                           <td>{{date('d-m-Y g:i A',strtotime($row->date))}}</td>
@@ -32,6 +32,8 @@
                       @endforeach
                       </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

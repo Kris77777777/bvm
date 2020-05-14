@@ -11,8 +11,8 @@ use League\Flysystem\Exception;
 class TripIssueController extends Controller
 {
  public function index(){
-     $trip_issues=TripIssue::orderBy('created_at', 'desc')->get();
-     return view('tripIssue.index',compact('trip_issues'));
+     $data=TripIssue::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+     return view('tripIssue.index',compact('data'));
  }
     public function create()
     {

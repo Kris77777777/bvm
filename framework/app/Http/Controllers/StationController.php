@@ -10,8 +10,8 @@ use App\Http\Requests\StationRequest;
 class StationController extends Controller
 {
     public function index(){
-        $stations=Station::with('station_types')->orderBy('created_at', 'desc')->get();
-        return view('station.index',compact('stations'));
+        $data=Station::with('station_types')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+        return view('station.index',compact('data'));
     }
 
     public function create(){

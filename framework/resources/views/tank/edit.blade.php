@@ -75,7 +75,7 @@
                                                             style="color: red;">*</b>
                                                     <div class="col-xs-6">
                                                         <input type="text" name="product_by_airbag_kh"
-                                                               value="{{$tank->product_by_airbag}}" required
+                                                               value="{{$tank->product_by_airbag_kh}}" required
                                                                class="form-control"
                                                                placeholder="Enter product by airbag">
                                                         <input type="hidden" name="id" value="{{$tank->id}}">

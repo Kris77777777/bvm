@@ -18,8 +18,8 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
-                        <thead class="thead-inverse">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>@lang('fleet.description')</th>
                             <th>@lang('fleet.service_interval')</th>
@@ -27,8 +27,8 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        @foreach($services as $service)
+                        <tbody id="tbl_body">
+                        @foreach($data as $service)
                             <tr>
                                 <td>
                                     {{$service->description}}
@@ -45,7 +45,7 @@
                                 <td>
                                     <div class="btn-group">
 
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
@@ -76,7 +76,8 @@
                         @endforeach
                         </tbody>
                     </table>
-
+                    <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

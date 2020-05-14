@@ -9,9 +9,9 @@ use League\Flysystem\Exception;
 class ProvinceController extends Controller
 {
     public function index(){
-        $provinces=Province::orderBy('created_at', 'desc')->get();
+        $data=Province::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 
-        return view('province.index',compact('provinces'));
+        return view('province.index',compact('data'));
     }
 
     public function create(){

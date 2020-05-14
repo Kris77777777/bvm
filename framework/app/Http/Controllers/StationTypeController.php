@@ -8,9 +8,9 @@ use League\Flysystem\Exception;
 class StationTypeController extends Controller
 {
     public function index(){
-        $station_types=StationType::orderBy('id', 'desc')->get();
+        $data=StationType::orderBy('id', 'desc')->paginate(request('limit') ?? 15);
 
-        return view('station_type.index',compact('station_types'));
+        return view('station_type.index',compact('data'));
     }
 
     public function create(){
