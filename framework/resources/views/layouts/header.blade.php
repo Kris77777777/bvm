@@ -52,4 +52,30 @@
     <script type="text/javascript" src="{{asset('assets/push_notification/app.js')}}"></script>
     <link href="{{ asset('assets/css/pnotify.custom.min.css')}}" media="all" rel="stylesheet" type="text/css"/>
     <link href="{{ url('framework/public'. mix('dist/css/app.css')) }}">
+    <style>
+        .sorting {
+            background-image: url('/img/sort_both.png');
+            background-repeat: no-repeat;
+            background-position: center right;
+        }
+
+        .sorting_asc {
+            background-image: url('/img/sort_asc.png');
+            background-repeat: no-repeat;
+            background-position: center right;
+        }
+
+        .sorting_desc {
+            background-image: url('/img/sort_desc.png');
+            background-repeat: no-repeat;
+            background-position: center right;
+        }
+
+        .table th > a
+        {
+            display:block;
+            text-decoration:none;
+            color: #333;
+        }
+    </style>
 </head>
