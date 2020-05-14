@@ -18,7 +18,7 @@ use Redirect;
 
 class UsersController extends Controller {
 	public function index() {
-		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->get();
+		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 		return view("users.index", $index);
 	}
 

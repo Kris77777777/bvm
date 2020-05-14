@@ -30,15 +30,15 @@ class VehiclesController extends Controller {
 
     public function index()
     {
-        $index['data'] = VehicleModel::with('compartments')->get();
+        $index['data'] = VehicleModel::with('compartments')->paginate(request('limit') ?? 15);
 
 		return view("vehicles.index", $index);
 	}
 
 	public function driver_logs() {
-		$data['logs'] = DriverLogsModel::get();
+		$data = DriverLogsModel::paginate(request('limit') ?? 15);
 
-		return view('vehicles.driver_logs', $data);
+		return view('vehicles.driver_logs', compact('data'));
 	}
 
 	public function create()

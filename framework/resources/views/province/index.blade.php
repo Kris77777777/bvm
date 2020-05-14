@@ -16,8 +16,8 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table" style="padding-bottom: 25px">
-                        <thead class="thead-inverse">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>Province Code</th>
@@ -26,16 +26,16 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        @foreach($provinces as $index => $province)
+                        <tbody id="tbl_body">
+                        @foreach($data as $index => $province)
                             <tr>
-                                <td>{{$index+1}}</td>
+                                <td>{{$data->firstItem()+$index}}</td>
                                 <td>{{$province->code}}</td>
                                 <td>{{$province->name}}</td>
                                 <td>{{$province->noted}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
@@ -68,6 +68,8 @@
                         @endforeach
                         </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

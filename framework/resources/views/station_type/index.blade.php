@@ -14,8 +14,8 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table" style="padding-bottom: 25px">
-                        <thead class="thead-inverse">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>Name</th>
@@ -23,15 +23,15 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        @foreach($station_types as $index => $station_type)
+                        <tbody id="tbl_body">
+                        @foreach($data as $index => $station_type)
                             <tr>
-                                <td>{{$index+1}}</td>
+                                <td>{{$data->firstItem()+$index}}</td>
                                 <td>{{$station_type->name}}</td>
                                 <td>{{$station_type->noted}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+                                        <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
@@ -58,6 +58,8 @@
                         @endforeach
                         </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

@@ -9,9 +9,9 @@ use Illuminate\Http\Request;
 class ServiceItemsController extends Controller {
 
 	public function index() {
-		$data['services'] = ServiceItemsModel::get();
+		$data = ServiceItemsModel::paginate(request('limit') ?? 15);
 		// dd($services);
-		return view('service_items.index', $data);
+		return view('service_items.index', compact('data'));
 	}
 
 	public function create() {

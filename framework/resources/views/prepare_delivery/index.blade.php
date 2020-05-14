@@ -141,7 +141,7 @@
                         @foreach($data as $key => $list)
                             <tr class="breakrow">
                                 <td class="btn_detail">
-                                    <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                    <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
                                 <td>{{ $data->firstItem() + $key }}</td>
                                 <td>{{ $list->id }}</td>
@@ -171,7 +171,7 @@
                                         ">{{ str_replace('_', ' ', $list->status) }}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>

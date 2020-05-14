@@ -9,7 +9,7 @@ class VehicleGroupController extends Controller {
 	public function index() {
 		// $index['test'] = DB::table('vehicles')->where('group_id', '1')->count('group_id');
 		// $index['test'] = "select count('group_id') from vehicles where group_id = 1";
-		$index['data'] = VehicleGroupModel::get();
+		$index['data'] = VehicleGroupModel::paginate(request('limit') ?? 15);
 		return view('vehicle_groups.index', $index);
 	}
 

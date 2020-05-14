@@ -39,7 +39,7 @@
     <link href="{{ asset('assets/css/fonts/fonts.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/pnotify.custom.min.css')}}" media="all" rel="stylesheet" type="text/css"/>
     @yield("extra_css")
-
+    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">
     <script>
         window.Laravel = {!! json_encode([
                                   'csrfToken' => csrf_token(),

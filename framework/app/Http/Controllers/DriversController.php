@@ -26,7 +26,7 @@ use Redirect;
 
 class DriversController extends Controller {
 	public function index() {
-		$index['data'] = Driver::all();
+		$index['data'] = Driver::paginate(request('limit') ?? 15);
 		return view("drivers.index", $index);
 	}
 	public function destroy(Request $request)

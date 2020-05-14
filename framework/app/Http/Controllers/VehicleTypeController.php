@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class VehicleTypeController extends Controller {
 
 	public function index() {
-		$index['data'] = VehicleTypeModel::get();
+		$index['data'] = VehicleTypeModel::paginate(request('limit') ?? 15);
 		return view('vehicle_types.index', $index);
 	}
 

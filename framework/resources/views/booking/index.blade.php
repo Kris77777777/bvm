@@ -173,7 +173,7 @@
                         @foreach($bookings as $index => $booking)
                             <tr class="breakrow">
                                 <td class="btn_detail">
-                                    <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                    <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
                                 <td>{{$index+1}}</td>
                                 <td>{{$booking->id}}</td>
@@ -197,7 +197,7 @@
                                         ">{{ str_replace('_', ' ', $booking->status) }}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
@@ -337,6 +337,12 @@
                         @endforeach
                         </tbody>
                     </table>
+                    <br>
+                    <div style="margin-left:auto;" class="pull-right">
+                        <div class="pagination">
+                            {{ $bookings->links() }}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

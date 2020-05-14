@@ -15,8 +15,8 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
-                        <thead class="thead-inverse">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>@lang('fleet.icon_img')</th>
@@ -28,7 +28,7 @@
 
                         </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tbl_body">
 
                         @foreach($data as $index => $row)
                             <tr>
@@ -88,7 +88,8 @@
 
                         </tbody>
                     </table>
-
+                  <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>
