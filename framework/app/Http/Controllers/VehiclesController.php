@@ -156,8 +156,8 @@ class VehiclesController extends Controller {
 //			$user->in_service = 0;
 //		}
 		$user->int_mileage = $request->get("int_mileage");
-		$user->lic_exp_date = $request->get('lic_exp_date');
-		$user->reg_exp_date = $request->get('reg_exp_date');
+		$user->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
+		$user->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
 		$user->udf = serialize($request->get('udf'));
 		$user->save();
 
@@ -170,6 +170,8 @@ class VehiclesController extends Controller {
 		$vehicle = VehicleModel::create([
 			'make' => $request->get("make"),
 			'model' => $request->get("model"),
+			'model_kh' =>$request->get('model_kh'),
+			'color_kh'=>$request->get('color_kh'),
 			// 'type' => $request->get("type"),
 			'year' => $request->get("year"),
 			'engine_type' => $request->get("engine_type"),
@@ -180,8 +182,8 @@ class VehiclesController extends Controller {
 			'int_mileage' => $request->get("int_mileage"),
 			'group_id' => $request->get('group_id'),
 			'user_id' => $request->get('user_id'),
-			'lic_exp_date' => $request->get('lic_exp_date'),
-			'reg_exp_date' => $request->get('reg_exp_date'),
+			'lic_exp_date' => formatDateBack($request->get('lic_exp_date')),
+			'reg_exp_date' => formatDateBack($request->get('reg_exp_date')),
 			'in_service' => $request->get("in_service"),
 			'type_id' => $request->get('type_id'),
 			// 'vehicle_image' => $request->get('vehicle_image'),

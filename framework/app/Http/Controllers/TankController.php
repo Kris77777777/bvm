@@ -25,6 +25,7 @@ class TankController extends Controller
     public function store(TankRequest $request){
 
         Tank::create($request->only(['product_by_airbag',
+            'product_by_airbag_kh',
             'maximum_oil_height',
             'maximum_storage_capacity',
             'non_recoverable_amount',
@@ -51,6 +52,7 @@ class TankController extends Controller
             $tank=Tank::find($request->id);
             if($tank) {
                 $tank->update($request->only(['product_by_airbag',
+                    'product_by_airbag_kh',
                     'maximum_oil_height',
                     'maximum_storage_capacity',
                     'non_recoverable_amount',

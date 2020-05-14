@@ -99,353 +99,257 @@
                 </div>
 
                 <div class="card-body">
-                    <div class="nav-tabs-custom">
-                        <ul class="nav nav-pills custom">
-                            <li class="nav-item"><a class="nav-link active" href="#english-tab"
-                                                    data-toggle="tab">English<i
-                                            class="fa"></i></a></li>
-                            <li class="nav-item"><a class="nav-link" href="#khmer-tab"
-                                                    data-toggle="tab">Khmer<i
-                                            class="fa"></i></a>
-                            </li>
-                        </ul>
-                    </div>
                     {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
                     {!! Form::hidden('user_id',Auth::user()->id) !!}
-                    <div class="tab-content">
-                        <p>The<b style="color:red;">*</b> field are required</p>
-                        <div class="tab-pane active" id="english-tab">
-                            <div class="row card-body">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-{{--                                        fleet.make--}}
-                                        {!! Form::label('make', __('Vehicle Plate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-
-                                        <div class="col-xs-6">
-                                            {!! Form::text('make', null,['class' => 'form-control','required']) !!}
-
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('model', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-
-                                        <div class="col-xs-6">
-                                            {!! Form::text('model', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        {!! Form::label('type_id', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-
-                                        <div class="col-xs-6">
-                                            <select name="type_id" class="form-control" required id="type_id" style="width: 100%">
-                                                <option></option>
-                                                @foreach($types as $type)
-                                                    <option value="{{$type->id}}">{{$type->displayname}}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('year', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::number('year', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <div class="input-group date">
-                                                <div class="input-group-prepend"><span class="input-group-text"><i
-                                                                class="fa fa-calendar"></i></span></div>
-                                                {!! Form::text('reg_exp_date', null,['class' => 'form-control','required']) !!}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label>Capacity</label><b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('capacity', 0,['class' => 'form-control','readonly']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="col-xs-6">
-{{--                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}--}}
-                                            <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}
-                                            </div>
-                                            <div class="col-ms-6" style="margin-left: -140px">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="in_service" value="1">
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::select('engine_type',["Petrol"=>"Petrol","Diesel"=>"Diesel"],null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::number('horse_power', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('color', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('vin', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('license_plate', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('lic_exp_date',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <div class="input-group date">
-                                                <div class="input-group-prepend"><span class="input-group-text"><i
-                                                                class="fa fa-calendar"></i></span></div>
-                                                {!! Form::text('lic_exp_date', null,['class' => 'form-control','required']) !!}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('group_id',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="col-xs-6">
-                                            <select id="group_id" name="group_id" class="form-control">
-                                                <option value="">@lang('fleet.vehicleGroup')</option>
-                                                @foreach($groups as $group)
-                                                    @if($group->id == 1)
-                                                        <option value="{{$group->id}}"
-                                                                selected>{{$group->name}}</option>
-                                                    @else
-                                                        <option value="{{$group->id}}">{{$group->name}}</option>
-                                                    @endif
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="row">
-                                            <div class="col-md-8">
-                                                {!! Form::text('udf1', null,['class' => 'form-control']) !!}
-                                            </div>
-                                            <div class="col-md-4">
-                                                <button type="button"
-                                                        class="btn btn-info add_udf"> @lang('fleet.add')</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="blank"></div>
-                                </div>
-                            </div>
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
                         </div>
-                        <div class="tab-pane" id="khmer-tab">
-                            <div class="row card-body">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        {{--                                        fleet.make--}}
-                                        {!! Form::label('make_kh', __('Vehicle Plate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+                        <div class="card-body">
+                            <div class="nav-tabs-custom">
+                                <ul class="nav nav-pills custom">
+                                    <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                            data-toggle="tab">English<i
+                                                    class="fa"></i></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                            data-toggle="tab">Khmer<i
+                                                    class="fa"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <p>The<b style="color:red;">*</b> field are required</p>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="english-tab">
+                                    <div class="row card-body">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('model', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}
+                                                <b style="color: red">*</b>
 
-                                        <div class="col-xs-6">
-                                            {!! Form::text('make_kh', null,['class' => 'form-control','required']) !!}
-
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('model_kh', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-
-                                        <div class="col-xs-6">
-                                            {!! Form::text('model_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        {!! Form::label('type_id_kh', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-
-                                        <div class="col-xs-6">
-                                            <select name="type_id_kh" class="form-control" required id="type_id_kh" style="width: 100%">
-                                                <option></option>
-                                                @foreach($types as $type)
-                                                    <option value="{{$type->id}}">{{$type->displayname}}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('year_kh', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            {!! Form::number('year_kh', null,['class' => 'form-control','required']) !!}--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-                                    <div class="form-group">
-                                        {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::number('int_mileage_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('reg_exp_date_kh',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            <div class="input-group date">--}}
-{{--                                                <div class="input-group-prepend"><span class="input-group-text"><i--}}
-{{--                                                                class="fa fa-calendar"></i></span></div>--}}
-{{--                                                {!! Form::text('reg_exp_date_kh', null,['class' => 'form-control','required']) !!}--}}
-{{--                                            </div>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="form-group">--}}
-{{--                                        <label>Capacity</label><b style="color: red">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            {!! Form::text('capacity_kh', 0,['class' => 'form-control','readonly']) !!}--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="form-group">--}}
-{{--                                        <div class="row">--}}
-{{--                                            <div class="col-md-6">--}}
-{{--                                                {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}--}}
-{{--                                            </div>--}}
-{{--                                            <div class="col-ms-6" style="margin-left: -140px">--}}
-{{--                                                <label class="switch">--}}
-{{--                                                    <input type="checkbox" name="in_service_kh" value="1">--}}
-{{--                                                    <span class="slider round"></span>--}}
-{{--                                                </label>--}}
-{{--                                            </div>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::select('engine_type_kh',["Petrol"=>"Petrol","Diesel"=>"Diesel"],null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            {!! Form::number('horse_power_kh', null,['class' => 'form-control','required']) !!}--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-                                    <div class="form-group">
-                                        {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('color_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('vin_kh', null,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            {!! Form::text('license_plate_kh', null,['class' => 'form-control','required']) !!}--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('lic_exp_date_kh',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            <div class="input-group date">--}}
-{{--                                                <div class="input-group-prepend"><span class="input-group-text"><i--}}
-{{--                                                                class="fa fa-calendar"></i></span></div>--}}
-{{--                                                {!! Form::text('lic_exp_date_kh', null,['class' => 'form-control','required']) !!}--}}
-{{--                                            </div>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('group_id_kh',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}--}}
-{{--                                        <div class="col-xs-6">--}}
-{{--                                            <select id="group_id_kh" name="group_id_kh" class="form-control" style="width: 100%">--}}
-{{--                                                <option value="">@lang('fleet.vehicleGroup')</option>--}}
-{{--                                                @foreach($groups as $group)--}}
-{{--                                                    @if($group->id == 1)--}}
-{{--                                                        <option value="{{$group->id}}"--}}
-{{--                                                                selected>{{$group->name}}</option>--}}
-{{--                                                    @else--}}
-{{--                                                        <option value="{{$group->id}}">{{$group->name}}</option>--}}
-{{--                                                    @endif--}}
-{{--                                                @endforeach--}}
-{{--                                            </select>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-                                    <div class="form-group">
-                                        {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="row">
-                                            <div class="col-md-8">
-                                                {!! Form::text('udf1_kh', null,['class' => 'form-control']) !!}
+                                                <div class="col-xs-6">
+                                                    {!! Form::text('model', null,['class' => 'form-control','required']) !!}
+                                                </div>
                                             </div>
-                                            <div class="col-md-4">
-                                                <button type="button"
-                                                        class="btn btn-info add_udf_kh"> @lang('fleet.add')</button>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}
+                                                <b style="color: red">*</b>
+                                                <div class="col-xs-6">
+                                                    {!! Form::text('color', null,['class' => 'form-control','required']) !!}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="blank"></div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="khmer-tab">
+                                    <div class="row card-body">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('model_kh', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}
+                                                <b style="color: red">*</b>
+
+                                                <div class="col-xs-6">
+                                                    {!! Form::text('model_kh', null,['class' => 'form-control','required']) !!}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}
+                                                <b style="color: red">*</b>
+                                                <div class="col-xs-6">
+                                                    {!! Form::text('color_kh', null,['class' => 'form-control','required']) !!}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     </div>
-                    <div style=" margin-bottom: 20px;">
-                        <div class="form-group" style="margin-top: 15px;">
-                            <div class="col-xs-6 col-xs-offset-3">
-                                {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                                <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                    <div class="card-body row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{--                                        fleet.make--}}
+                                {!! Form::label('make', __('Vehicle Plate'), ['class' => 'col-xs-5 control-label']) !!}
+                                <b style="color: red">*</b>
+
+                                <div class="col-xs-6">
+                                    {!! Form::text('make', null,['class' => 'form-control','required']) !!}
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('type_id', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}
+                                <b style="color: red">*</b>
+
+                                <div class="col-xs-6">
+                                    <select name="type_id" class="form-control" required id="type_id"
+                                            style="width: 100%">
+                                        <option></option>
+                                        @foreach($types as $type)
+                                            <option value="{{$type->id}}">{{$type->displayname}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('year', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b
+                                        style="color: red">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::number('year', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}
+                                <b style="color: red">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
+                                <b style="color: red">*</b>
+                                <div class="col-xs-6">
+                                    <div class="input-group date">
+                                        <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="fa fa-calendar"></i></span></div>
+                                        {!! Form::text('reg_exp_date', null,['class' => 'form-control','required']) !!}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Capacity</label><b style="color: red">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::text('capacity', 0,['class' => 'form-control','readonly']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
+                                <div class="col-xs-6">
+                                    {{--                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}--}}
+                                    <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}
+                                    </div>
+                                    <div class="col-ms-6" style="margin-left: -140px">
+                                        <label class="switch">
+                                            <input type="checkbox" name="in_service" value="1">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}
+                                <b style="color:red;">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::select('engine_type',["Petrol"=>"Petrol","Diesel"=>"Diesel"],null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}
+                                <b style="color:red;">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::number('horse_power', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b
+                                        style="color:red;">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::text('vin', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}
+                                <b style="color: red">*</b>
+                                <div class="col-xs-6">
+                                    {!! Form::text('license_plate', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('lic_exp_date',__('fleet.lic_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
+                                <b style="color: red">*</b>
+                                <div class="col-xs-6">
+                                    <div class="input-group date">
+                                        <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="fa fa-calendar"></i></span></div>
+                                        {!! Form::text('lic_exp_date', null,['class' => 'form-control','required']) !!}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('group_id',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}
+                                <div class="col-xs-6">
+                                    <select id="group_id" name="group_id" class="form-control">
+                                        <option value="">@lang('fleet.vehicleGroup')</option>
+                                        @foreach($groups as $group)
+                                            @if($group->id == 1)
+                                                <option value="{{$group->id}}"
+                                                        selected>{{$group->name}}</option>
+                                            @else
+                                                <option value="{{$group->id}}">{{$group->name}}</option>
+                                            @endif
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        {!! Form::text('udf1', null,['class' => 'form-control']) !!}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button"
+                                                class="btn btn-info add_udf"> @lang('fleet.add')</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style=" margin-bottom: 20px;" class="col-md-12">
+                            <div class="form-group" style="margin-top: 15px;">
+                                <div class="col-xs-6 col-xs-offset-3">
+                                    {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                                    <a href="{{url("vehicles")}}">
+                                        <button type="button" class="btn btn-secondary">Back</button>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>

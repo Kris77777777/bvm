@@ -122,6 +122,69 @@
                             {!! Form::open(['route' =>['vehicles.update',$vehicle->id],'files'=>true, 'method'=>'PATCH','class'=>'form-horizontal','id'=>'accountForm1']) !!}
                             {!! Form::hidden('user_id',Auth::user()->id) !!}
                             {!! Form::hidden('id',$vehicle->id) !!}
+                            <div class="card card-success">
+                                <div class="card-header">
+                                    <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="nav-tabs-custom">
+                                        <ul class="nav nav-pills custom">
+                                            <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                                    data-toggle="tab">English<i
+                                                            class="fa"></i></a></li>
+                                            <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                                    data-toggle="tab">Khmer<i
+                                                            class="fa"></i></a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <p>The<b style="color:red;">*</b> field are required</p>
+                                    <div class="tab-content">
+                                        <div class="tab-pane active" id="english-tab">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        {!! Form::label('model', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+
+                                                        <div class="col-xs-6">
+                                                            {!! Form::text('model', $vehicle->model,['class' => 'form-control','required']) !!}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                                        <div class="col-xs-6">
+                                                            {!! Form::text('color', $vehicle->color,['class' => 'form-control','required']) !!}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="khmer-tab">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        {!! Form::label('model_kh', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+
+                                                        <div class="col-xs-6">
+                                                            {!! Form::text('model_kh', $vehicle->model_kh,['class' => 'form-control','required']) !!}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        {!! Form::label('color_kh', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                                        <div class="col-xs-6">
+                                                            {!! Form::text('color_kh', $vehicle->color_kh,['class' => 'form-control','required']) !!}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row card-body">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -130,14 +193,6 @@
                                         <div class="col-xs-6">
                                             {!! Form::text('make', $vehicle->make,['class' => 'form-control','required']) !!}
 
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        {!! Form::label('model', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-
-                                        <div class="col-xs-6">
-                                            {!! Form::text('model', $vehicle->model,['class' => 'form-control','required']) !!}
                                         </div>
                                     </div>
 
@@ -177,7 +232,7 @@
                                             <div class="input-group date">
                                                 <div class="input-group-prepend"><span class="input-group-text"><i
                                                                 class="fa fa-calendar"></i></span></div>
-                                                {!! Form::text('reg_exp_date', $vehicle->reg_exp_date,['class' => 'form-control','required']) !!}
+                                                {!! Form::text('reg_exp_date', formatDate($vehicle->reg_exp_date),['class' => 'form-control','required']) !!}
                                             </div>
                                         </div>
                                     </div>
@@ -216,13 +271,6 @@
                                     </div>
 
                                     <div class="form-group">
-                                        {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
-                                        <div class="col-xs-6">
-                                            {!! Form::text('color', $vehicle->color,['class' => 'form-control','required']) !!}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
                                         {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
                                         <div class="col-xs-6">
                                             {!! Form::text('vin', $vehicle->vin,['class' => 'form-control','required']) !!}
@@ -242,7 +290,7 @@
                                             <div class="input-group date">
                                                 <div class="input-group-prepend"><span class="input-group-text"><i
                                                                 class="fa fa-calendar"></i></span></div>
-                                                {!! Form::text('lic_exp_date', $vehicle->lic_exp_date,['class' => 'form-control','required']) !!}
+                                                {!! Form::text('lic_exp_date', formatDate($vehicle->lic_exp_date),['class' => 'form-control','required']) !!}
                                             </div>
                                         </div>
                                     </div>
@@ -634,23 +682,23 @@
             });
             $('#end_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#exp_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#lic_exp_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#reg_exp_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#issue_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $(document).on("click", ".del_info", function (e) {
                 var hvk = confirm("Are you sure?");
