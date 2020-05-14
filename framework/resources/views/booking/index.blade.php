@@ -160,7 +160,11 @@
                         <tr>
                             <th>#</th>
                             <th>No</th>
-                            <th>Booking ID</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('id', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('id', request('order'), request('sort')) }}';">
+                                Booking ID
+                            </th>
                             <th>Customer Name</th>
                             <th>Booking Date & Time</th>
                             <th>Expected Delivery Date & Time</th>
