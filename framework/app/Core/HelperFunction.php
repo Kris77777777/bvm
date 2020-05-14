@@ -62,3 +62,16 @@ function checkUserPermissionAnd($user_per, $modules)
 
     return true;
 }
+
+function getUrlOrderAndSort($name, $order, $sort)
+{
+    return request()->url() .
+        '?search=' . request()->get('search') .
+        '&order=' . $name . '&sort=' . ($order != $name ? 'desc' : ($sort == 'desc' ? 'asc' : 'desc')) .
+        '&page=' . request()->get('page');
+}
+
+function getClassSorting($name, $order, $sort)
+{
+    return $order == $name ? ($sort == 'desc' ? 'sorting_desc' : 'sorting_asc') : 'sorting';
+}
