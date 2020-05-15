@@ -26,7 +26,26 @@ use Redirect;
 
 class DriversController extends Controller {
 	public function index() {
-		$index['data'] = Driver::paginate(request('limit') ?? 15);
+        $only_columns = ['id','name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $search = request()->get('search');
+
+        $sort=request()->get('sort');
+
+        $q =Driver::where('deleted_at', null)
+            ->when(filled($search), function ($q) {
+
+                $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+            })->when(filled($sort),function ($q) use ($order){
+
+                $q->orderBy($order, request()->get('sort'));
+            });
+
+        $index['data']= $q->paginate(request('limit') ?? 15);
+
 		return view("drivers.index", $index);
 	}
 	public function destroy(Request $request)

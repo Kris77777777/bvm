@@ -18,17 +18,57 @@
                 </div>
 
                 <div class="card-body table-responsive">
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('vehicle_group')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5" >
+                            <form action="{{url('vehicle_group')}}" method="GET" class="form-inline pull-right" id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="1">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('vehicle_group')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
-                            <th>@lang('fleet.description')</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('description', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('description', request('order'), request('sort')) }}';">@lang('fleet.description')</th>
                             <th>@lang('fleet.service_interval')</th>
                             <th>@lang('fleet.create_reminder')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
                         <tbody id="tbl_body">
-                        @foreach($data as $service)
+                        @forelse($data as $service)
                             <tr>
                                 <td>
                                     {{$service->description}}
@@ -73,7 +113,11 @@
                                 </td>
 
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                     <br>

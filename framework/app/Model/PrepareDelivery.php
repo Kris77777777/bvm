@@ -63,7 +63,17 @@ class PrepareDelivery extends Model
     public static function listAdmin($params)
     {
         return self::with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer', 'canceled_bookings.customer', 'canceled_compartments')
-                    ->orderBy($params['order'], $params['sort'])
+            ->when(filled(request('search')), function ($q) {
+
+                $q->whereHas('vehicle', function ($query) {
+
+                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
+
+                });
+            })
+            ->orderBy($params['order'], $params['sort'])
                     ->paginate(15);
+
+
     }
 }
