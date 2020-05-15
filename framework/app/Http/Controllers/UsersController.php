@@ -18,7 +18,27 @@ use Redirect;
 
 class UsersController extends Controller {
 	public function index() {
-		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+        $only_columns = ['name','created_at'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $search = request()->get('search');
+
+        $sort=request()->get('sort');
+
+        $q =User::where('deleted_at', null)
+            ->when(filled($search), function ($q) {
+
+                $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+            })->when(filled($sort),function ($q) use ($order){
+
+                $q->orderBy($order, request()->get('sort'));
+            });
+
+        $index['data']= $q->paginate(request('limit') ?? 15);
+
+//		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 		return view("users.index", $index);
 	}
 

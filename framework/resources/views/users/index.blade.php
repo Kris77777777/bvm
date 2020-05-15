@@ -9,24 +9,69 @@
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.manageUsers')
                         @if(checkUserPermission($user_per, 'user-create'))
-                        <a href="{{ route('users.create')}}" class="btn btn-warning pull-right">@lang('fleet.addUser')</a>
+                            <a href="{{ route('users.create')}}"
+                               class="btn btn-warning pull-right">@lang('fleet.addUser')</a>
                         @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('users')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5">
+                            <form action="{{url('users')}}" method="GET" class="form-inline pull-right"
+                                  id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search"
+                                           value="{{ request()->get('search') }}" placeholder="Search name">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('users')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>@lang('fleet.profile_photo')</th>
-                            <th>@lang('fleet.name')</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
                             <th>@lang('fleet.email')</th>
-                            <th>@lang('fleet.created')</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('created_at', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('created_at', request('order'), request('sort')) }}';">@lang('fleet.created')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
                         <tbody id="tbl_body">
-                        @foreach($data as $index => $row)
+                        @forelse($data as $index => $row)
                             <tr>
                                 <td>{{ $data->firstItem() + $index}}</td>
                                 <td>
@@ -55,16 +100,17 @@
                                                                                          style="color:#269abc;"></i> @lang('fleet.change_password')
                                             </a>
                                             @if(checkUserPermission($user_per, 'user-update'))
-                                            <a class="dropdown-item" href="{{ url("/users/".$row->id."/edit") }}"> <span
-                                                        aria-hidden="true" class="fa fa-edit"
-                                                        style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                                <a class="dropdown-item"
+                                                   href="{{ url("/users/".$row->id."/edit") }}"> <span
+                                                            aria-hidden="true" class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'user-delete'))
-                                            <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
-                                               data-target="#myModal"><span aria-hidden="true" class="fa fa-trash"
-                                                                            style="color: #dd4b39"></span> @lang('fleet.delete')
-                                            </a>
-                                                @endif
+                                                <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
+                                                   data-target="#myModal"><span aria-hidden="true" class="fa fa-trash"
+                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                </a>
+                                            @endif
                                         </div>
                                     </div>
                                     {!! Form::open(['url' => 'users/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
@@ -74,7 +120,11 @@
                                     {!! Form::close() !!}
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                     <br>

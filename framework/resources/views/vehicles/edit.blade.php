@@ -65,7 +65,7 @@
 
         .custom .nav-link.active {
 
-            background-color:#00B33C !important;
+            background-color:#00ca6d !important;
             color: white;
         }
     </style>

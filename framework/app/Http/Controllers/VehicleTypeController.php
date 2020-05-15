@@ -9,7 +9,18 @@ use Illuminate\Http\Request;
 class VehicleTypeController extends Controller {
 
 	public function index() {
-		$index['data'] = VehicleTypeModel::paginate(request('limit') ?? 15);
+        $only_columns = ['vehicletype','displayname','seats'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $index['data'] =VehicleTypeModel::when(filled(request('search')), function ($q) {
+
+            $q->where('vehicletype','LIKE', '%' . request()->get('search') . '%');
+        })->orderBy($order, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
+//        $index['data'] = VehicleTypeModel::paginate(request('limit') ?? 15);
 		return view('vehicle_types.index', $index);
 	}
 

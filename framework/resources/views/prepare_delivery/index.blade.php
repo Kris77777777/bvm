@@ -89,23 +89,27 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6">
-                            <form action="{{url('prepare_delivery')}}" method="get" class="form-inline pull-left">
-                                <div class="form-group">
-                                    <label for="sel1">Sort By ID:</label>
-                                    <select class="form-control" name="sort" onchange="this.form.submit()">
-                                        <option value="#" selected disabled>Order by</option>
-                                        <option value="asc">Ascending</option>
-                                        <option value="desc">Descending</option>
-                                    </select>
-                                </div>
-                            </form>
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('prepare_delivery')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
                         </div>
-                        <div class="col-md-6" >
+                        <div class="col-md-5" >
                             <form action="{{url('prepare_delivery')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search"
-                                           value="{{ request()->get('search') }}" placeholder="Search">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search Truck">
+                                    <input type="hidden" name="order" value="{{request('search')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="1">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
@@ -128,8 +132,12 @@
                             <th>#</th>
                             <th>No</th>
                             <th>ID</th>
-                            <th>Truck</th>
-                            <th>Direction</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Truck</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Direction</th>
                             <th>Delivery Date & Time</th>
                             <th>Return Date & Time</th>
                             <th>Total Orders</th>

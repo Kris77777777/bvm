@@ -122,23 +122,27 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-7">
                             <form action="{{url('booking')}}" method="get" class="form-inline pull-left">
                                 <div class="form-group">
                                     <label for="sel1">Sort By ID:</label>
+                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
                                     <select class="form-control" name="sort" onchange="this.form.submit()">
-                                        <option value="#" selected disabled>Order by</option>
-                                        <option value="asc">Ascending</option>
-                                        <option value="desc">Descending</option>
+                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>
+                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>
+
                                     </select>
+                                    <input type="hidden" name="page" value="1">
                                 </div>
                             </form>
                         </div>
-                        <div class="col-md-6" >
+                        <div class="col-md-5" >
                             <form action="{{url('booking')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search"
-                                           value="{{ request()->get('search') }}" placeholder="Search">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search">
+                                    <input type="hidden" name="order" value="{{request('search')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="1">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
@@ -165,7 +169,9 @@
                                 onclick="location.href = '{{ getUrlOrderAndSort('id', request('order'), request('sort')) }}';">
                                 Booking ID
                             </th>
-                            <th>Customer Name</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('customer.name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('customer.name', request('order'), request('sort')) }}';">Customer Name</th>
                             <th>Booking Date & Time</th>
                             <th>Expected Delivery Date & Time</th>
 {{--                            <th>Type</th>--}}
@@ -174,12 +180,12 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($bookings as $index => $booking)
+                        @forelse($bookings as $index => $booking)
                             <tr class="breakrow">
                                 <td class="btn_detail">
                                     <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
-                                <td>{{$index+1}}</td>
+                                <td>{{$bookings->firstItem()+$index}}</td>
                                 <td>{{$booking->id}}</td>
                                 <td>{{$booking->customer->name ?? null}}</td>
                                 <td>{{formatDateTime($booking->created_at)}}</td>
@@ -338,7 +344,11 @@
                                     </div>
                                 </div>
                             @endif
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                     <br>

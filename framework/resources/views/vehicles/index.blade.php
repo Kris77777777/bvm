@@ -27,16 +27,64 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('vehicles')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5" >
+                            <form action="{{url('vehicles')}}" method="GET" class="form-inline pull-right" id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle model">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="1">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('vehicles')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>@lang('fleet.vehicleImage')</th>
-                            <th>@lang('fleet.make')</th>
-                            <th>@lang('fleet.model')</th>
-                            <th>@lang('fleet.type')</th>
-                            <th>@lang('fleet.color')</th>
-                            <th>@lang('fleet.licensePlate')</th>
+                            <th  style="cursor:pointer;"
+                                 class="{{ getClassSorting('make', request('order'), request('sort')) }}"
+                                 onclick="location.href = '{{ getUrlOrderAndSort('make', request('order'), request('sort')) }}';">@lang('fleet.make')</th>
+                            <th  style="cursor:pointer;"
+                                 class="{{ getClassSorting('model', request('order'), request('sort')) }}"
+                                 onclick="location.href = '{{ getUrlOrderAndSort('model', request('order'), request('sort')) }}';">@lang('fleet.model')</th>
+                            <th  style="cursor:pointer;"
+                                 class="{{ getClassSorting('displayname', request('order'), request('sort')) }}"
+                                 onclick="location.href = '{{ getUrlOrderAndSort('displayname', request('order'), request('sort')) }}';">@lang('fleet.type')</th>
+                            <th  style="cursor:pointer;"
+                                 class="{{ getClassSorting('color', request('order'), request('sort')) }}"
+                                 onclick="location.href = '{{ getUrlOrderAndSort('color', request('order'), request('sort')) }}';">@lang('fleet.color')</th>
+                            <th  style="cursor:pointer;"
+                                 class="{{ getClassSorting('license_plate', request('order'), request('sort')) }}"
+                                 onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.group')</th>
                             <th>Booking Status</th>
                             <th>@lang('fleet.action')</th>
@@ -44,7 +92,7 @@
                         </thead>
                         <tbody id="tbl_body">
 
-                        @foreach($data as $index => $row)
+                        @forelse($data as $index => $row)
                             <tr>
                                 <td>{{$data->firstItem() + $index}}</td>
                                 <td>
@@ -110,8 +158,11 @@
                                 </td>
 
                             </tr>
-                        @endforeach
-
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                     <br>

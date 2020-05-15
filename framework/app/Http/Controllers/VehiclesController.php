@@ -30,13 +30,34 @@ class VehiclesController extends Controller {
 
     public function index()
     {
-        $index['data'] = VehicleModel::with('compartments')->paginate(request('limit') ?? 15);
+        $only_columns = ['type.displayname','make','model','color','license_plate'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $search = request()->get('search');
+
+        $sort=request()->get('sort');
+
+        $q =VehicleModel::with('compartments')->where('deleted_at', null)
+            ->when(filled($search), function ($q) {
+
+                $q->where('model','LIKE', '%' . request()->get('search') . '%');
+
+            })->when(filled($sort),function ($q) use ($order){
+
+                $q->orderBy($order ?? 'created_at', request('sort') ?? 'desc');
+            });
+
+        $index['data']= $q->paginate(request('limit') ?? 15);
+
+
+//        $index['data'] = VehicleModel::with('compartments')->paginate(request('limit') ?? 15);
 
 		return view("vehicles.index", $index);
 	}
 
 	public function driver_logs() {
-		$data = DriverLogsModel::paginate(request('limit') ?? 15);
+        $data = DriverLogsModel::paginate(request('limit') ?? 15);
 
 		return view('vehicles.driver_logs', compact('data'));
 	}

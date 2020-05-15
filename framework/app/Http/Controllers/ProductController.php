@@ -12,8 +12,18 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $data['data'] = Product::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15 );
-        return view("product.index", $data);
+        $only_columns = ['name','code'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $index['data'] =Product::when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+//        $data['data'] = Product::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15 );
+        return view("product.index", $index);
     }
 
     public function create()

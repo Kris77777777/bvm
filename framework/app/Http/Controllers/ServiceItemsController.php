@@ -9,8 +9,18 @@ use Illuminate\Http\Request;
 class ServiceItemsController extends Controller {
 
 	public function index() {
-		$data = ServiceItemsModel::paginate(request('limit') ?? 15);
-		// dd($services);
+        $only_columns = ['description'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data =ServiceItemsModel::when(filled(request('search')), function ($q) {
+
+            $q->where('description','LIKE', '%' . request()->get('search') . '%');
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+//		$data = ServiceItemsModel::paginate(request('limit') ?? 15);
+//		 dd($data);
 		return view('service_items.index', compact('data'));
 	}
 
