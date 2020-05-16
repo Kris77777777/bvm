@@ -75,7 +75,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>#</th>
@@ -90,11 +90,11 @@
                             <th>Action</th>
                         </tr>
                         </thead>
-                        <tbody id="tbl_body">
+                        <tbody>
                         @forelse($data as $key => $list)
                             <tr class="breakrow">
                                 <td class="btn_detail">
-                                    <button class='btn btn-sm btn-info'><i class='fa fa-plus'></i></button>
+                                    <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
                                 <td>{{ $data->firstItem() + $key }}</td>
                                 <td>{{ $list->vehicle->license_plate ?? 'N/A' }}</td>
@@ -107,7 +107,7 @@
                                 <td>
                                     @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
                                         <div class="btn-group">
-                                            <button type="button" class="btn btn-info dropdown-toggle"
+                                            <button type="button" class="btn btn-success dropdown-toggle"
                                                     data-toggle="dropdown">
                                                 <span class="fa fa-gear"></span>
                                                 <span class="sr-only">Toggle Dropdown</span>

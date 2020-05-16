@@ -126,7 +126,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
                             <th>#</th>

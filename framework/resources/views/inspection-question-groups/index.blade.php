@@ -94,7 +94,7 @@
                                 <td>
                                     @if(checkUserPermissionOr($user_per, ['inspection-question-group-update', 'inspection-question-group-delete']))
                                         <div class="btn-group">
-                                            <button type="button" class="btn btn-info dropdown-toggle"
+                                            <button type="button" class="btn btn-success dropdown-toggle"
                                                     data-toggle="dropdown">
                                                 <span class="fa fa-gear"></span>
                                                 <span class="sr-only">Toggle Dropdown</span>
