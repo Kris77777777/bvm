@@ -36,9 +36,47 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
-                    <table class="table" style="padding-bottom: 25px">
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('vehicle-inspection')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5" >
+                            <form action="{{url('vehicle-inspection')}}" method="GET" class="form-inline pull-right" id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle">
+                                    <input type="hidden" name="order" value="{{request('search')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('vehicle-inspection')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
-                        <tr>
+                        <tr id="tbl_head">
                             <th>No</th>
                             <th>Vehicle</th>
                             <th>Registration Number</th>
@@ -54,7 +92,7 @@
                             <th>Action</th>
                         </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tbl_body">
                         @forelse($data as $key => $list)
                             <tr>
                                 <td>{{ $data->firstItem() + $key }}</td>

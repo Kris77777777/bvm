@@ -13,8 +13,19 @@ class DirectionController extends Controller
 {
     public function index()
     {
-        $directions=Direction::all();
-        return view('direction.index',compact('directions'));
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data=Direction::when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
+        return view('direction.index',compact('data'));
     }
 
     public function create()

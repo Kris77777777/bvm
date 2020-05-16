@@ -10,7 +10,18 @@ use App\Http\Requests\StationRequest;
 class StationController extends Controller
 {
     public function index(){
-        $data=Station::with('station_types')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+//        $data=Station::with('station_types')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+        $only_columns = ['code','name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data=Station::with('station_types')->when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
         return view('station.index',compact('data'));
     }
 

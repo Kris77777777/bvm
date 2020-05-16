@@ -28,7 +28,7 @@
                             {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
 
                             {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
                             {{--                                </div>--}}
                             {{--                            </form>--}}
                         </div>
@@ -38,7 +38,7 @@
                                     <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <input type="hidden" name="page" value="1">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
                                             <i class="icon-magnifier"></i>

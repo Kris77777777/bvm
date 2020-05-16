@@ -100,7 +100,7 @@
                             {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
 
                             {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
                             {{--                                </div>--}}
                             {{--                            </form>--}}
                         </div>
@@ -110,7 +110,7 @@
                                     <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search Truck">
                                     <input type="hidden" name="order" value="{{request('search')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <input type="hidden" name="page" value="1">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
                                             <i class="icon-magnifier"></i>
@@ -126,7 +126,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
                             <th>#</th>
@@ -146,7 +146,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($data as $key => $list)
+                        @forelse($data as $key => $list)
                             <tr class="breakrow">
                                 <td class="btn_detail">
                                     <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
@@ -413,7 +413,11 @@
                                     </div>
                                 </div>
                             @endif
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                 </div>

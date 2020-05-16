@@ -133,7 +133,7 @@
                                         <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>
 
                                     </select>
-                                    <input type="hidden" name="page" value="1">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
                                 </div>
                             </form>
                         </div>
@@ -143,7 +143,7 @@
                                     <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search">
                                     <input type="hidden" name="order" value="{{request('search')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <input type="hidden" name="page" value="1">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
                                             <i class="icon-magnifier"></i>
@@ -159,7 +159,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
                             <th>#</th>

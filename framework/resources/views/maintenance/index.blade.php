@@ -38,24 +38,28 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6">
-                            <form action="{{url('maintenance')}}" method="get" class="form-inline pull-left">
-                                <div class="form-group">
-                                    <label for="sel1">Sort By ID:</label>
-                                    <select class="form-control" name="sort" onchange="this.form.submit()">
-                                        <option value="#" selected disabled>Order by</option>
-                                        <option value="asc">Ascending</option>
-                                        <option value="desc">Descending</option>
-                                    </select>
-                                </div>
-                            </form>
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('maintenance')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
                         </div>
-                        <div class="col-md-6" >
+                        <div class="col-md-5" >
                             <form action="{{url('maintenance')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search"
-                                           value="{{ request()->get('search') }}" placeholder="Search">
-                                    <input type="hidden" name="page" value="1">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle">
+                                    <input type="hidden" name="order" value="{{request('search')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
                                             <i class="icon-magnifier"></i>
@@ -71,9 +75,9 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
-                        <tr>
+                        <tr id="tbl_head">
                             <th>#</th>
                             <th>No</th>
                             <th>Vehicle</th>
@@ -86,7 +90,7 @@
                             <th>Action</th>
                         </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tbl_body">
                         @forelse($data as $key => $list)
                             <tr class="breakrow">
                                 <td class="btn_detail">
@@ -208,8 +212,9 @@
                         @endforelse
                         </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
-                @include('layouts.paginate')
             </div>
         </div>
     </div>
