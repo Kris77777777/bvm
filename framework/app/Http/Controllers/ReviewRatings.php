@@ -13,15 +13,12 @@ class ReviewRatings extends Controller {
 
         $data =ReviewModel::when(filled(request('search')), function ($q) {
 
-            $q->when(filled(request('search')), function ($q) {
-
-                $q->whereHas('user', function ($query) {
+            $q->whereHas('user', function ($query) {
 
                     $query->where('name', 'LIKE', '%' . request()->get('search') . '%');
 
                 });
 
-            });
         })->orderBy($order ?? created_at, request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15);

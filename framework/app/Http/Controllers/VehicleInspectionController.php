@@ -28,6 +28,7 @@ class VehicleInspectionController extends Controller
                     $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
 
                 });
+
             })->orderBy($order, request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15);

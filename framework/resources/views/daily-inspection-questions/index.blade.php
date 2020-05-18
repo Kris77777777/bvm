@@ -56,7 +56,7 @@
                         <form action="{{url('daily-inspection-question')}}" method="GET" class="form-inline pull-right" id="search_form">
                             <div class="input-group">
                                 <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle">
-                                <input type="hidden" name="order" value="{{request('search')}}">
+                                <input type="hidden" name="order" value="{{request('order')}}">
                                 <input type="hidden" name="sort" value="{{request('sort')}}">
                                 <input type="hidden" name="page" value="{{request('page')}}">
                                 <div class="input-group-append">
