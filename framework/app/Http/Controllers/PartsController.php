@@ -12,7 +12,18 @@ use Input;
 class PartsController extends Controller {
 
 	public function index() {
-		$index['data'] = PartsModel::get();
+        $only_columns = ['title','model'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $index['data'] = PartsModel::when(filled(request('search')), function ($q) {
+
+            $q->where('title','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
 		return view("parts.index", $index);
 	}
 

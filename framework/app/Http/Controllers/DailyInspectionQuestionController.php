@@ -11,8 +11,12 @@ class DailyInspectionQuestionController extends Controller
 {
     public function index()
     {
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
         $data = DailyInspectionQuestion::whenSearch(request('search'))
-                                    ->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+                                    ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
                                     ->paginate(request('limit') ?? 15);
 
         return view('daily-inspection-questions.index', compact('data'));

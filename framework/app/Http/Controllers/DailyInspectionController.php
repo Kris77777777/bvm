@@ -14,8 +14,24 @@ class DailyInspectionController extends Controller
 {
     public function index()
     {
-        $data = DailyInspection::with('vehicle', 'creator', 'checker', 'approver')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
-                                    ->paginate(request('limit') ?? 15);
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data = DailyInspection::with('vehicle', 'creator', 'checker', 'approver')
+            ->when(filled(request('search')), function ($q) {
+
+                $q->whereHas('vehicle', function ($query) {
+
+                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
+
+                });
+            })->orderBy($order, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
+//        $data = DailyInspection::with('vehicle', 'creator', 'checker', 'approver')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+//                                    ->paginate(request('limit') ?? 15);
 
         return view('daily-inspection.index', compact('data'));
     }

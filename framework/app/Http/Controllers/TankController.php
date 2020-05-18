@@ -8,9 +8,20 @@ use App\Http\Requests\TankRequest;
 class TankController extends Controller
 {
     public function index(){
+        $only_columns = ['product_by_airbag'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data =Tank::when(filled(request('search')), function ($q) {
+
+            $q->where('product_by_airbag','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
         $tanks=Tank::orderBy('created_at', 'desc')->get();
 
-        return view('tank.index',compact('tanks'));
+        return view('tank.index',compact('data'));
     }
 
     public function create(){

@@ -12,8 +12,12 @@ class InspectionQuestionGroupController extends Controller
 {
     public function index()
     {
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
         $data = InspectionQuestionGroup::whenSearch(request('search'))
-                                    ->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
+                                    ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
                                     ->paginate(request('limit') ?? 15);
 
         return view('inspection-question-groups.index', compact('data'));

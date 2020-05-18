@@ -9,8 +9,19 @@ use League\Flysystem\Exception;
 class ProvinceController extends Controller
 {
     public function index(){
-        $data=Province::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+//        $data=Province::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 
+        $only_columns = ['code','name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data=Province::when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
         return view('province.index',compact('data'));
     }
 

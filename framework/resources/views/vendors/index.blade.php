@@ -16,21 +16,62 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
-                        <thead class="thead-inverse">
-                        <tr>
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('vendors')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
 
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5" >
+                            <form action="{{url('vendors')}}" method="GET" class="form-inline pull-right" id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search name">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('vendors')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                        <thead class="thead-inverse">
+                        <tr id="tbl_head">
                             <th>@lang('fleet.picture')</th>
-                            <th>@lang('fleet.vendor')</th>
-                            <th>@lang('fleet.vendor_type')</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.vendor')</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('type', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('type', request('order'), request('sort')) }}';">@lang('fleet.vendor_type')</th>
                             <th>@lang('fleet.phone')</th>
                             <th>@lang('fleet.address')</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        @foreach($data as $row)
+                        <tbody id="tbl_body">
+                        @forelse($data as $row)
                             <tr>
                                 <td>
                                     @if($row->photo != null)
@@ -56,7 +97,7 @@
                                 <td>
                                     <div class="btn-group">
 
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>
@@ -87,10 +128,15 @@
                                 </td>
 
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
-
+                   <br>
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

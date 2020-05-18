@@ -13,7 +13,24 @@ class ServiceReminderController extends Controller {
 
 	public function index() {
 		$data['service_reminder'] = ServiceReminderModel::get();
-		return view('service_reminder.index', $data);
+//		dd($data['service_reminder']);
+
+        $only_columns = ['vehicle'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data =ServiceReminderModel::when(filled(request('search')), function ($q) {
+
+            $q->whereHas('vehicle', function ($query) {
+
+                $query->where('license_plate', 'LIKE', '%' . request()->get('search') . '%');
+
+            });
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
+		return view('service_reminder.index', compact('data'));
 	}
 
 	public function create() {

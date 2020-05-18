@@ -26,7 +26,7 @@
                             {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
 
                             {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="1">--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
                             {{--                                </div>--}}
                             {{--                            </form>--}}
                         </div>

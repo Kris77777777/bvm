@@ -8,8 +8,18 @@ use League\Flysystem\Exception;
 class StationTypeController extends Controller
 {
     public function index(){
-        $data=StationType::orderBy('id', 'desc')->paginate(request('limit') ?? 15);
+//        $data=StationType::orderBy('id', 'desc')->paginate(request('limit') ?? 15);
+        $only_columns = ['name'];
 
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data=StationType::when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
         return view('station_type.index',compact('data'));
     }
 

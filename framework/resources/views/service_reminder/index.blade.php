@@ -19,9 +19,47 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('service-reminder')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5" >
+                            <form action="{{url('service-reminder')}}" method="GET" class="form-inline pull-right" id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search license plate">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('service-reminder')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
+                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
-                        <tr>
+                        <tr id="tbl_head">
                             <th></th>
                             <th>@lang('fleet.vehicle')</th>
                             <th>@lang('fleet.service_item')</th>
@@ -31,8 +69,8 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        @foreach($service_reminder as $reminder)
+                        <tbody id="tbl_body">
+                        @forelse($data as $reminder)
                             <tr>
                                 <td>
                                     @if($reminder->vehicle['vehicle_image'] != null)
@@ -101,10 +139,15 @@
                                     {!! Form::close() !!}
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
-
+                    <br>
+{{--                    @include('layouts.paginate')--}}
                 </div>
             </div>
         </div>

@@ -11,7 +11,20 @@ use League\Flysystem\Exception;
 class TripIssueController extends Controller
 {
  public function index(){
-     $data=TripIssue::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+//     $data=TripIssue::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
+
+     $only_columns = ['name'];
+
+     $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+     $data=TripIssue::when(filled(request('search')), function ($q) {
+
+                 $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+         })->orderBy($order, request('sort') ?? 'desc')
+
+         ->paginate(request('limit') ?? 15);
+
      return view('tripIssue.index',compact('data'));
  }
     public function create()
