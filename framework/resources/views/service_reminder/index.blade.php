@@ -147,7 +147,7 @@
                         </tbody>
                     </table>
                     <br>
-{{--                    @include('layouts.paginate')--}}
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>
