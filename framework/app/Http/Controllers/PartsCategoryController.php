@@ -8,8 +8,20 @@ use Illuminate\Http\Request;
 
 class PartsCategoryController extends Controller {
 	public function index() {
-		$records = PartsCategoryModel::orderBy('created_at', 'desc')->get();
-		return view('parts_category.index', compact('records'));
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data = PartsCategoryModel::when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
+//        $records = PartsCategoryModel::orderBy('created_at', 'desc')->get();
+		return view('parts_category.index', compact('data'));
 	}
 
 	public function create() {

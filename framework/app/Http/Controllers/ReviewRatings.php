@@ -5,8 +5,27 @@ use App\Model\ReviewModel;
 
 class ReviewRatings extends Controller {
 	public function index() {
-		$data['reviews'] = ReviewModel::get();
+//		$data['reviews'] = ReviewModel::get();
 
-		return view('reviews', $data);
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $data =ReviewModel::when(filled(request('search')), function ($q) {
+
+            $q->when(filled(request('search')), function ($q) {
+
+                $q->whereHas('user', function ($query) {
+
+                    $query->where('name', 'LIKE', '%' . request()->get('search') . '%');
+
+                });
+
+            });
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
+		return view('reviews', compact('data'));
 	}
 }
