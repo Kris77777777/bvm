@@ -34,7 +34,7 @@
                         <div class="col-md-5" >
                             <form action="{{url('vehicle-types')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search vehicle type">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Vehicle Type">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="{{request('page')}}">
