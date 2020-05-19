@@ -136,8 +136,8 @@
                                 class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Truck</th>
                             <th style="cursor:pointer;"
-                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Direction</th>
+                                class="{{ getClassSorting('directions.name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('directions.name', request('order'), request('sort')) }}';">Direction</th>
                             <th>Delivery Date & Time</th>
                             <th>Return Date & Time</th>
                             <th>Total Orders</th>

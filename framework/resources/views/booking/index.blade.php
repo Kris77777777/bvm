@@ -170,8 +170,8 @@
                                 Booking ID
                             </th>
                             <th style="cursor:pointer;"
-                                class="{{ getClassSorting('customer.name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('customer.name', request('order'), request('sort')) }}';">Customer Name</th>
+                                class="{{ getClassSorting('customers.name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('customers.name', request('order'), request('sort')) }}';">Customer Name</th>
                             <th>Booking Date & Time</th>
                             <th>Expected Delivery Date & Time</th>
 {{--                            <th>Type</th>--}}
