@@ -23,7 +23,8 @@ editPrepareDeliver = new Vue({
             }
 
             const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == booking_compartment.compartment_amount);
-            compartment.is_selected = true;
+
+            if(compartment) compartment.is_selected = true;
 
             this.selected_booking_compartments.push(booking_compartment);
         },

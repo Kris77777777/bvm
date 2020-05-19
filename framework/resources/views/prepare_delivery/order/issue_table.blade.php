@@ -3,7 +3,7 @@
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">List Issues  <span class="badge badge-danger">@{{ booking_compartment.issues.length }}</span></h4>
+                <h4 class="modal-title">List Issues  <span class="badge badge-danger">@{{ booking_compartment.issues ? booking_compartment.issues.length : 0 }}</span></h4>
                 <button type="button" class="close" data-dismiss="modal">&times;
                 </button>
             </div>

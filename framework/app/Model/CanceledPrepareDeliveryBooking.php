@@ -19,7 +19,7 @@ class CanceledPrepareDeliveryBooking extends Model
 
     public function compartment()
     {
-        return $this->belongsTo(Compartment::class);
+        return $this->belongsTo(Compartment::class)->withTrashed();
     }
 
     public function product()

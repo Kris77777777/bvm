@@ -31,7 +31,7 @@ class Booking extends Model
 
     public function compartments()
     {
-        return $this->belongsToMany(Compartment::class, 'booking_compartments')->withPivot('id', 'product_id', 'customer_location_id', 'status');
+        return $this->belongsToMany(Compartment::class, 'booking_compartments')->withPivot('id', 'product_id', 'customer_location_id', 'status')->withTrashed();
     }
 
     public function products()

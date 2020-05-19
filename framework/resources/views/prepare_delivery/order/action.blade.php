@@ -37,7 +37,7 @@
             @if(checkUserPermission($user_per, 'issue-read'))
                 <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#so-issue-table-modal-' + booking_compartment.id">
                     <span class="fa fa-info-circle text-warning"></span>
-                    List Issues  <span class="badge badge-danger">@{{ booking_compartment.issues.length }}</span>
+                    List Issues  <span class="badge badge-danger">@{{ booking_compartment.issues ? booking_compartment.issues.length : 0 }}</span>
                 </a>
             @endif
 
@@ -51,7 +51,7 @@
             @if(checkUserPermission($user_per, 'feedback-read'))
                 <a style="cursor: pointer;" class="dropdown-item" data-toggle="modal" :data-target="'#so-feedback-table-modal-' + booking_compartment.id">
                     <span class="fa fa-comment" style="color: #269abc"></span>
-                    List Feedback  <span class="badge badge-danger">@{{ booking_compartment.feedbacks.length }}</span>
+                    List Feedback  <span class="badge badge-danger">@{{ booking_compartment.feedbacks ? booking_compartment.feedbacks.length : 0 }}</span>
                 </a>
             @endif
         </div>
@@ -60,6 +60,7 @@
 
 @include('prepare_delivery.order.approaching')
 @include('prepare_delivery.order.arrive')
+@include('prepare_delivery.order.discharge')
 @include('prepare_delivery.order.approaching')
 @include('prepare_delivery.order.complete')
 @if(checkUserPermission($user_per, 'issue-create'))
