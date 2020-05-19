@@ -161,7 +161,7 @@
                                     <label>Logo</label>
                                     <div class="custom-file">
                                         <input type="file" @change="uploadImageLogo" id="logo"
-                                               name="logo" class="form-control" onchange='openFile(event)' required  accept=".png, .jpg, .jpeg">
+                                               name="logo" class="form-control" onchange='openFile(event)' @if(!$customer_location->logo) required @endif accept=".png, .jpg, .jpeg">
                                     </div>
                                     @if($customer_location->logo != null)
                                         <img src="{{URL::to('./uploads')}}/{{$customer_location->logo}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
