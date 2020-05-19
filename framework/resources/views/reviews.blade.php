@@ -16,7 +16,7 @@
                 <div class="card-body table-responsive">
                     <div class="row">
                         <div class="col-md-7">
-                            {{--                            <form action="{{url('vendors')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                            <form action="{{url('reviews')}}" method="get" class="form-inline pull-left">--}}
                             {{--                                <div class="form-group">--}}
                             {{--                                    <label for="sel1">Sort By ID:</label>--}}
                             {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
@@ -31,9 +31,9 @@
                             {{--                            </form>--}}
                         </div>
                         <div class="col-md-5" >
-                            <form action="{{url('vendors')}}" method="GET" class="form-inline pull-right" id="search_form">
+                            <form action="{{url('reviews')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search name">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="User">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="{{request('page')}}">
@@ -42,7 +42,7 @@
                                             <i class="icon-magnifier"></i>
                                             <span>Search</span>
                                         </button>
-                                        <a href="{{url('vendors')}}" style="color: white" class="btn btn-danger">
+                                        <a href="{{url('reviews')}}" style="color: white" class="btn btn-danger">
                                             <i class="icon-refresh"></i>
                                             <span>Clear</span>
                                         </a>

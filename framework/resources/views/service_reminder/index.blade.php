@@ -38,7 +38,7 @@
                         <div class="col-md-5" >
                             <form action="{{url('service-reminder')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search license plate">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="License Plate">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="{{request('page')}}">
@@ -147,7 +147,7 @@
                         </tbody>
                     </table>
                     <br>
-{{--                    @include('layouts.paginate')--}}
+                    @include('layouts.paginate')
                 </div>
             </div>
         </div>

@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 class ServiceReminderController extends Controller {
 
 	public function index() {
-		$data['service_reminder'] = ServiceReminderModel::get();
+//		$data['service_reminder'] = ServiceReminderModel::get();
 //		dd($data['service_reminder']);
 
         $only_columns = ['vehicle'];

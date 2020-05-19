@@ -43,7 +43,7 @@
                     <div class="col-md-5" >
                         <form action="{{url('drivers')}}" method="GET" class="form-inline pull-right" id="search_form">
                             <div class="input-group">
-                                <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Search name">
+                                <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Name">
                                 <input type="hidden" name="order" value="{{request('order')}}">
                                 <input type="hidden" name="sort" value="{{request('sort')}}">
                                 <input type="hidden" name="page" value="{{request('page')}}">
@@ -108,7 +108,7 @@
                             <td>{{formatDate($row->getMeta('start_date'))}}</td>
                             <td>
                                 <div class="btn-group">
-                                    <button type="button" class="btn btn-info dropdown-toggle"
+                                    <button type="button" class="btn btn-success dropdown-toggle"
                                             data-toggle="dropdown">
                                         <span class="fa fa-gear"></span>
                                         <span class="sr-only">Toggle Dropdown</span>
