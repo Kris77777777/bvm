@@ -2,6 +2,7 @@ new Vue({
     el:'#createCustomerLocation',
     data:{
         data:{
+            sub_client: '',
             location_code: '',
             client_no: '',
             number_of_location:null,
@@ -11,7 +12,7 @@ new Vue({
             province_id:null,
             province_code:'',
             delivery_location_no:null,
-            sub_client:null,
+            sub_customer_id:null,
             street_no:null,
             village:null,
             district:null,
@@ -30,6 +31,8 @@ new Vue({
             direction_id:'',
             directions:directions,
         },
+        sub_customers:sub_customers
+
     },
     mounted() {
         axios
@@ -77,6 +80,11 @@ new Vue({
             this.data.station_code=sta.code
             this.data.station_no=sta.name
         },
+        getSubCustomer() {
+            let sta = this.sub_customers.find(x=>x.id == this.data.sub_customer_id);
+            this.data.sub_client= sta.name
+            // this.data.station_no=sta.name
+        },
         getProvince() {
             let pro = this.data.provinces.find(x=>x.id == this.data.province_id);
             this.data.province_code=pro.code
@@ -91,32 +99,34 @@ new Vue({
         },
         save() {
              this.data.longitude= $('#longitude').val();
-             this.data.customer_id=$('#customer_id').val();
             this.data.latitude= $('#latitude').val();
             this.data.client_no=$('#client_no').val();
-            axios.post(url+`/customers/location/add`,{
-                'location_code':this.data.location_code,
-                'customer_id':this.data.customer_id,
-                'client_no':this.data.client_no,
-                'number_of_location':this.data.number_of_location,
-                'client_no_shortcut':this.data.client_no_shortcut,
-                'station_id':this.data.station_id,
-                'province_id':this.data.province_id,
-                'delivery_location_no':this.data.delivery_location_no,
-                'sub_client':this.data.sub_client,
-                'street_no':this.data.street_no,
-                'village':this.data.village,
-                'district':this.data.district,
-                'commune':this.data.commune,
-                'km':this.data.km,
-                'contact_no':this.data.contact_no,
-                'nature_of_truck_delivery':this.data.nature_of_truck_delivery,
-                'address':this.data.address,
-                'logo':this.data.logo,
-                'longitude':this.data.longitude,
-                'latitude':this.data.latitude,
-                'direction_id':this.data.direction_id
-            }).then(res => {
+            this.data.customer_id =$('#customer_id').val();
+            axios.post(url+`/customers/location/add`, this.data
+            //     {
+            //     'location_code':this.data.location_code,
+            //     'customer_id':this.data.customer_id,
+            //     'client_no':this.data.client_no,
+            //     'number_of_location':this.data.number_of_location,
+            //     'client_no_shortcut':this.data.client_no_shortcut,
+            //     'station_id':this.data.station_id,
+            //     'province_id':this.data.province_id,
+            //     'delivery_location_no':this.data.delivery_location_no,
+            //     'sub_customer_id':this.data.sub_customer_id,
+            //     'street_no':this.data.street_no,
+            //     'village':this.data.village,
+            //     'district':this.data.district,
+            //     'commune':this.data.commune,
+            //     'km':this.data.km,
+            //     'contact_no':this.data.contact_no,
+            //     'nature_of_truck_delivery':this.data.nature_of_truck_delivery,
+            //     'address':this.data.address,
+            //     'logo':this.data.logo,
+            //     'longitude':this.data.longitude,
+            //     'latitude':this.data.latitude,
+            //     'direction_id':this.data.direction_id
+            // }
+            ).then(res => {
                 if(res.data.success) {
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
                 } else {

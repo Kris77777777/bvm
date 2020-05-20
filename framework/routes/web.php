@@ -226,6 +226,14 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
             Route::get('/list_station','CustomerLocationController@listStation');
         });
 
+        Route::get('/{id}/sub-customer','SubCustomerController@create');
+        Route::prefix('sub-customer')->group(function () {
+            Route::get('/{id}/edit', 'SubCustomerController@edit');
+            Route::post('/{id}/update', 'SubCustomerController@update');
+            Route::post('/{id}/delete', 'SubCustomerController@destroy');
+            Route::post('/store', 'SubCustomerController@store');
+        });
+
         Route::get('/listAll', 'CustomersController@listAll');
     });
 

@@ -94,7 +94,15 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Sub Client<span style="color: red">*</span></label>
-                                    <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required placeholder="Enter Client No Shortcut">
+{{--                                    <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required placeholder="Enter Client No Shortcut">--}}
+                                    <select class="form-control sub_customer_select2" v-select2 required
+                                            data-drop-right="true"
+                                            data-label="left"
+                                            data-width="100%" v-model="data.sub_customer_id" @change="getSubCustomer">
+                                        @foreach($sub_customers as $sub_customer)
+                                            <option value="{{$sub_customer->id}}">{{$sub_customer->name}}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -161,7 +169,7 @@
                                     <label>Logo</label>
                                     <div class="custom-file">
                                         <input type="file" @change="uploadImageLogo" id="logo"
-                                               name="logo" class="form-control" onchange='openFile(event)' required  accept=".png, .jpg, .jpeg">
+                                               name="logo" class="form-control" onchange='openFile(event)' accept=".png, .jpg, .jpeg">
                                     </div>
                                     @if($customer_location->logo != null)
                                         <img src="{{URL::to('./uploads')}}/{{$customer_location->logo}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
@@ -284,6 +292,7 @@
         };
 
         const url = '{{url('')}}';
+        const sub_customers=<?php echo json_encode($sub_customers)?>;
         const customer_location = <?php echo json_encode($customer_location) ?>;
         const stations = <?php echo json_encode($stations) ?>;
         const provinces = <?php echo json_encode($provinces) ?>;
@@ -308,6 +317,7 @@
                 setLatLng();
             });
         });
+        $(".sub_customer_select2").select2();
         $(".station_select2").select2();
         $(".province_select2").select2();
         $(".direction-select2").select2();

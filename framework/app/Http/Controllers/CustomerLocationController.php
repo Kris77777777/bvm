@@ -10,6 +10,7 @@ use App\Model\Direction;
 use App\Model\CustomerLocationDirection;
 use App\Model\Province;
 use App\Model\Station;
+use App\Model\SubCustomer;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
@@ -22,7 +23,9 @@ class CustomerLocationController extends Controller
         $provinces=Province::all();
         $stations=Station::all();
         $directions=Direction::all();
-          return view('customerLocation.create',compact('customer','provinces','stations','directions'));
+        $sub_customers=SubCustomer::where('customer_id',$id)->get();
+
+          return view('customerLocation.create',compact('customer','provinces','stations','directions','sub_customers'));
     }
 
     public function store()
@@ -38,7 +41,7 @@ class CustomerLocationController extends Controller
                 'province_id'=>Request()->province_id,
                 'direction_id'=>Request()->direction_id,
                 'delivery_location_no'=>Request()->delivery_location_no,
-                'sub_client'=>Request()->sub_client,
+                'sub_customer_id'=>Request()->sub_customer_id,
                 'street_no'=>Request()->street_no,
                 'village'=>Request()->village,
                 'district'=>Request()->district,
@@ -78,8 +81,9 @@ class CustomerLocationController extends Controller
         $provinces=Province::all();
         $stations=Station::all();
         $directions=Direction::all();
+        $sub_customers=SubCustomer::all();
         $customer_location = CustomerLocation::with('customer')->find($id);
-        return view('customerLocation/edit',compact('customer_location','stations','provinces','directions'));
+        return view('customerLocation/edit',compact('sub_customers','customer_location','stations','provinces','directions'));
     }
 
     public function update($id)
@@ -106,7 +110,7 @@ class CustomerLocationController extends Controller
                         'province_id'=>Request()->province_id,
                         'direction_id'=>Request()->direction_id,
                         'delivery_location_no'=>Request()->delivery_location_no,
-                        'sub_client'=>Request()->sub_client,
+                        'sub_customer_id'=>Request()->sub_customer_id,
                         'street_no'=>Request()->street_no,
                         'village'=>Request()->village,
                         'district'=>Request()->district,
