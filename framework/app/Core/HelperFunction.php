@@ -7,7 +7,7 @@ function formatDateTime($date){
     if(empty($date)){
         return '';
     }
-    return \Carbon\Carbon::parse($date)->format('d-m-Y H:i');
+    return \Carbon\Carbon::parse($date)->format('d-m-y H:i');
 }
 
 function formatDateBack($date){
@@ -27,7 +27,7 @@ function formatDate($date){
     if(empty($date)){
         return '';
     }
-    return \Carbon\Carbon::parse($date)->format('d-m-Y');
+    return \Carbon\Carbon::parse($date)->format('d-m-y');
 }
 
 function checkUserPermissionOr($user_per, $modules)

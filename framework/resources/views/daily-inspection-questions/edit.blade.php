@@ -54,7 +54,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit('Update', ['class' => 'btn btn-warning']) !!}
+                            {!! Form::submit('Update', ['class' => 'btn btn-success']) !!}
                             <a href="{{url("/daily-inspection-question")}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>

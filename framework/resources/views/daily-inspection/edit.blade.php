@@ -94,7 +94,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             @if(checkUserPermission($user_per, 'daily-inspection-update') && !$data->checked_by && !$data->approved_by)
-                            {!! Form::submit('Update', ['class' => 'btn btn-warning']) !!}
+                            {!! Form::submit('Update', ['class' => 'btn btn-success']) !!}
                             @endif
                             @if(!$data->checked_by)
                                 <buttaon class="btn btn-primary" type="button" data-target="#checkedModal" data-toggle="modal">Checked</buttaon>
