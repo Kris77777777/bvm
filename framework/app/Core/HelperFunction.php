@@ -73,5 +73,5 @@ function getUrlOrderAndSort($name, $order, $sort)
 
 function getClassSorting($name, $order, $sort)
 {
-    return $order == $name ? ($sort == 'desc' ? 'sorting_desc' : 'sorting_asc') : 'sorting';
+    return $order == $name ? ($sort == 'desc' ? 'original_sorting_desc' : 'original_sorting_asc') : 'original_sorting';
 }

@@ -53,19 +53,19 @@
     <link href="{{ asset('assets/css/pnotify.custom.min.css')}}" media="all" rel="stylesheet" type="text/css"/>
     <link href="{{ url('framework/public'. mix('dist/css/app.css')) }}">
     <style>
-        .sorting {
+        .original_sorting {
             background-image: url('/img/sort_both.png');
             background-repeat: no-repeat;
             background-position: center right;
         }
 
-        .sorting_asc {
+        .original_sorting_asc {
             background-image: url('/img/sort_asc.png');
             background-repeat: no-repeat;
             background-position: center right;
         }
 
-        .sorting_desc {
+        .original_sorting_desc {
             background-image: url('/img/sort_desc.png');
             background-repeat: no-repeat;
             background-position: center right;
