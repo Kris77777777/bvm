@@ -69,7 +69,7 @@
                           <td>{{$data->firstItem() + $index}}</td>
                           <td>{{$row->vehicle->make ?? ''}} - {{$row->vehicle->model ?? ''}} - {{$row->vehicle->license_plate ?? ''}}</td>
                           <td>{{$row->driver->name ?? '' }}</td>
-                          <td>{{date('d-m-Y g:i A',strtotime($row->date))}}</td>
+                          <td>{{formatDateTime($row->date)}}</td>
                         </tr>
                       @endforeach
                       </tbody>

@@ -391,7 +391,7 @@
     <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/edit.js')) }}"></script>
     <script type="text/javascript">
         $('#deliveryDate').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",
@@ -399,7 +399,7 @@
             }
         });
         $('#expectedDate').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', sideBySide: true, icons: {
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
                 next: 'fa fa-arrow-right',
                 up: "fa fa-arrow-up",

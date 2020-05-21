@@ -7,7 +7,7 @@
                     <tbody>
                     @foreach($trackings as $tracking)
                         <tr>
-                            <th width="300px">{{ $tracking->created_at }}</th>
+                            <th width="300px">{{formatDateTime($tracking->created_at) }}</th>
                             <td>
                                 <b>
                                     {{$tracking->user->name ?? 'System'}}

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('sub-customer')}}">Sub Customer</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('customers/'.request('id').'/edit#sub-customer-tab')}}">Sub Customer</a></li>
     <li class="breadcrumb-item active">New Sub Customer</li>
 @endsection
 @section('extra_css')

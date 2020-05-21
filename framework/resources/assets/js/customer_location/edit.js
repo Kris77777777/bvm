@@ -156,6 +156,10 @@ new Vue({
     },
 
     watch: {
+        'data.location_code' (){
+            this.getAddress();
+        },
+
         'data.sub_customer_name' (){
             this.getAddress();
         },
