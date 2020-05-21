@@ -7,6 +7,7 @@ use App\Model\Customer;
 use App\Model\CustomerLocation;
 use App\Model\CustomerLocationDirection;
 use App\Model\Direction;
+use App\Model\SubCustomer;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 use PhpParser\Node\Scalar\MagicConst\Dir;
@@ -120,8 +121,12 @@ class CustomersController extends Controller {
     {
 		$data = Customer::findOrFail($id);
 
-        $customerLocations=CustomerLocation::with('province','station')->where('customer_id',$id)->get();
-        return view("customers.edit", compact('data','customerLocations'));
+//        dd(Customer::with('sub_customers')->get());
+          $sub_customers=SubCustomer::where('customer_id',$id)->get();
+//          dd($sub_customers);
+          $customerLocations=CustomerLocation::with('province','station','sub_customer')->where('customer_id',$id)->get();
+
+        return view("customers.edit", compact('data','customerLocations','sub_customers'));
 	}
 
 	public function update(CustomerRequest $request)

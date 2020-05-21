@@ -32,13 +32,17 @@
                         </div>
                     @endif
 
-                    <div class="nav-tabs-custom">
+                    <div class="nav-tabs-ustom">
                         <ul class="nav nav-pills custom">
                             <li class="nav-item"><a class="nav-link active" href="#info-tab"
                                                     data-toggle="tab"> @lang('fleet.general_info') <i
                                             class="fa"></i></a></li>
                             <li class="nav-item"><a class="nav-link" href="#locations-tab"
                                                     data-toggle="tab"> Locations <i
+                                            class="fa"></i></a>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="#sub-customer-tab"
+                                                    data-toggle="tab">Sub Customer<i
                                             class="fa"></i></a>
                             </li>
                         </ul>
@@ -174,7 +178,9 @@
                                             <td>{{$location->location_code}} </td>
                                             <td>{{$location->client_no}}</td>
                                             <td>{{$location->client_no_shortcut}}</td>
-                                            <td>{{$location->sub_client ?? null }}</td>
+                                            <td>
+                                                {{$location->sub_customer->name}}
+                                            </td>
                                             <td>{{$location->province->name ?? null}}</td>
                                             <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                     <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
@@ -220,6 +226,98 @@
                             <i class="fa fa-plus-square" style="font-size:18px;"></i> Add New
                             </a>
                         </div>
+
+                        <div class="tab-pane" id="sub-customer-tab">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>No</th>
+                                    <th>Sub Customer Name</th>
+                                    <th>Sub Customer Location</th>
+                                    <th>Sub Customer No</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($sub_customers as $index => $sub_customer)
+                                    <tr class="breakrow">
+                                        <td class="btn_detail">
+                                            <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
+                                        </td>
+                                        <td>{{$index+1}}</td>
+                                        <td>{{$sub_customer->name}} </td>
+                                        <td>
+                                            @foreach($sub_customer->customer_locations as $sub_cus_location)
+                                            {{$sub_cus_location->location_code}}
+                                            @endforeach
+                                        </td>
+                                        <td>{{$sub_customer->customer_no}}</td>
+                                        <td><a href="{{url('/customers/sub-customer/'.$sub_customer->id.'/edit')}}" ​>
+                                                <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
+                                            <i>|</i>&nbsp;
+                                            <a data-id="{{$sub_customer->id}}" data-toggle="modal"
+                                               data-target="#sub_customer_Modal{{$sub_customer->id}}">
+                                                <i class="fa fa-trash" aria-hidden="true"
+                                                   style="color: #dd4b39;font-size:18px"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr class="datarow" style="display: none;">
+                                        <td colspan="6">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                <tr class="table-light">
+                                                    <th width="30px">No</th>
+                                                    <th width="250px">Location</th>
+                                                    <th width="125px">Code</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @foreach($sub_customer->customer_locations as $index => $sub_cus_location)
+                                                    <td>{{$index+1}}</td>
+                                                    <td>{{$sub_cus_location}}</td>
+                                                    <td> {{$sub_cus_location->location_code}}</td>
+                                                @endforeach
+
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <div id="sub_customer_Modal{{$sub_customer->id}}" class="modal fade" role="dialog">
+                                        <div class="modal-dialog">
+                                            <!-- Modal content-->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                    <button type="button" class="close" data-dismiss="modal">
+                                                        &times;
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>@lang('fleet.confirm_delete')</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button id="delete-btn_sub_customer" class="btn btn-danger delete-btn_sub_customer"
+                                                            type="button"
+                                                            data-id="{{$sub_customer->id}}"
+                                                            data-recordid="{{$sub_customer->id}}">@lang('fleet.delete')
+                                                    </button>
+                                                    <button type="button" class="btn btn-default"
+                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                                </tbody>
+                            </table>
+
+                            {{--                            <a href="{{ url('main/'.$data->id.'/location')}}" class="btn btn-success">--}}
+                            <a href="{{ url('customers/'.$data->id.'/sub-customer')}}" class="btn btn-success">
+                                <i class="fa fa-plus-square" style="font-size:18px;"></i> Add New
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -250,6 +348,38 @@
                 location.reload();
             }).fail(function () {
                 location.reload();
+            });
+        });
+
+        $(".delete-btn_sub_customer").on('click', function () {
+            var recordID = $(this).data('recordid');
+            $("#sub_customer_Modal" + recordID).hide();
+            var token = $(this).data('token');
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/customers/sub-customer/' + recordID + '/delete',
+                type: 'POST',
+                data: {id: recordID},
+                dataType: 'json',
+            }).done(function () {
+                location.reload();
+            }).fail(function () {
+                location.reload();
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".btn_detail button").click(async function () {
+                await $(this).parent('.btn_detail').parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+                if ($(this).parent('.btn_detail').hasClass('active')) {
+                    $(this).html(`<i class='fa fa-plus'></i>`);
+                } else {
+                    $(this).html(`<i class='fa fa-minus'></i>`);
+                }
+                $(this).parent('.btn_detail').toggleClass('active');
             });
         });
     </script>

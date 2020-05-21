@@ -35,6 +35,11 @@ class Customer extends Authenticatable
     public  function customer_locations(){
         return $this->hasMany("App\Model\CustomerLocation");
     }
+
+    public function sub_customers(){
+        return $this->hasMany('App\Model\SubCustomer');
+    }
+
     public function bookings(){
         return $this->hasMany("App\Model\Booking");
     }

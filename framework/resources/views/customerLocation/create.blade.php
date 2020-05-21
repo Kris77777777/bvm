@@ -35,7 +35,9 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Client No<span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" id="client_no" name="client_no" value="{{$customer->getMeta('customer_no')}}" disabled>
+                                        <input type="text" class="form-control" id="client_no"
+                                               name="client_no" value="{{$customer->getMeta('customer_no')}}"
+                                               disabled>
                                         <input type="hidden" value="{{$customer->id}}" id="customer_id">
                                     </div>
                                 </div>
@@ -89,7 +91,20 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Sub Client <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required  placeholder="Enter Client No Shortcut">
+{{--                                        <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required  placeholder="Enter Client No Shortcut">--}}
+                                        <select class="form-control sub_customer_select2" v-select2 required
+                                                data-drop-right="true"
+                                                data-label="left"
+                                                v-model="data.sub_customer_id"
+                                                data-width="100%" id="sub_customer" @change="getSubCustomer()">
+{{--                                            @foreach($sub_customers as $sub_client)--}}
+{{--                                                <option value="{{$sub_client->id}}">{{$sub_client->name}}</option>--}}
+                                                <option  v-for="(sub_customer, index) in sub_customers" :value="sub_customer.id">
+                                                    @{{ sub_customer.name }}
+                                                </option>
+{{--                                            @endforeach--}}
+                                        </select>
+{{--                                        <input type="text" v-model="data.sub_client">--}}
                                     </div>
                                 </div>
                             </div>
@@ -162,7 +177,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Direction</label><br>
-                                        <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" @change="getDirection" name="direction_id" id="direction_id" required>
+                                        <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
                                             <option value="">Select Direction</option>
                                             <option  v-for="(direction, index) in data.directions" :value="direction.id">@{{direction.code}}-@{{direction.name}}</option>
                                         </select>
@@ -258,6 +273,7 @@
 <script>
     const url = '{{url('')}}';
     const directions = <?php echo json_encode($directions) ?>;
+    const sub_customers=<?php echo json_encode($sub_customers) ?>;
 </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer_location/create.js')) }}"></script>
@@ -287,6 +303,10 @@
         });
         $(".direction_select2").select2({
             placeholder: " Select Direction",
+        });
+
+        $(".sub_customer_select2").select2({
+            placeholder: " Select Sub Customer",
         });
     </script>
 @endsection

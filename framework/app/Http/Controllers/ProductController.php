@@ -19,6 +19,7 @@ class ProductController extends Controller
         $index['data'] =Product::when(filled(request('search')), function ($q) {
 
             $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
         })->orderBy($order ?? created_at, request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15);
