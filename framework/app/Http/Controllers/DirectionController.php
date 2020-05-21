@@ -3,6 +3,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Model\CustomerLocation;
 use App\Model\Direction;
 use Illuminate\Http\Request;
 use App\Http\Requests\DirectionRequest;
@@ -44,8 +45,11 @@ class DirectionController extends Controller
 
     public function edit($id)
     {
-        $direction=Direction::where('id',$id)->first();
-        return view('direction.edit',compact('direction'));
+        $direction=Direction::findOrFail($id);
+
+        $customer_locations = CustomerLocation::with('customer')->where('direction_id', $id)->get();
+
+        return view('direction.edit',compact('direction', 'customer_locations'));
     }
 
     public function update(DirectionRequest $request)
