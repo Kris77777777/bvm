@@ -20,7 +20,7 @@ deploy_development:
     name: development
     url: 167.99.75.252
   script:
-    - ssh root@167.99.75.252 "cd /var/www/bvm-dev.codingate.com && git fetch --all && git reset --hard FETCH_HEAD && sudo service php7.1-fpm restart && cd framework && npm run dev && npm install apidoc -g && ./run-doc && exit"
+    - ssh root@68.183.177.68 'ssh root@167.99.75.252 "cd /var/www/bvm-dev.codingate.com && git fetch --all && git reset --hard FETCH_HEAD && sudo service php7.1-fpm restart && cd framework && npm run dev && npm install apidoc -g && ./run-doc && exit"'
     #- ssh root@159.65. "/root/document/penghuothDevServer.sh && exit"
   only:
     - development
@@ -32,7 +32,7 @@ deploy_staging:
     name: staging
     url: 167.99.75.252
   script:
-    - ssh root@167.99.75.252 "cd /var/www/bvm-staging.codingate.com && git fetch --all && git reset --hard FETCH_HEAD && sudo service php7.1-fpm restart && cd framework && npm run dev && npm install apidoc -g && ./run-doc && exit"
+    - ssh root@68.183.177.68 'ssh root@167.99.75.252 "cd /var/www/bvm-staging.codingate.com && git fetch --all && git reset --hard FETCH_HEAD && sudo service php7.1-fpm restart && cd framework && npm run dev && npm install apidoc -g && ./run-doc && exit"'
     #- ssh root@159.65. "/root/document/penghuothDevServer.sh && exit"
   only:
     - master
