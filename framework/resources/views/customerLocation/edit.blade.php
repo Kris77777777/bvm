@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('customers/'.$customer_location->customer_id.'/edit#locations-tab')}}">Location</a></li>
     <li class="breadcrumb-item active">Edit Customer Location</li>
 @endsection
 @section('content')
@@ -267,7 +267,7 @@
                         <div class="col-md-12">
                             {{--                            <input type="button" class="btn btn-success" value="save"  @click="test">--}}
                             <button type="submit" class="btn btn-success">Update</button>
-                            <a href="{{ url('customers/'.$customer_location->customer_id.'/edit')}}">
+                            <a href="{{ url('customers/'.$customer_location->customer_id.'/edit#locations-tab')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>

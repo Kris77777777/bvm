@@ -228,7 +228,7 @@
                         </div>
 
                         <div class="tab-pane" id="sub-customer-tab">
-                            <table class="table">
+                            <table class="table table-striped table-bordered">
                                 <thead>
                                 <tr>
                                     <th></th>
@@ -265,7 +265,7 @@
                                     </tr>
                                     <tr class="datarow" style="display: none;">
                                         <td colspan="5">
-                                            <table class="table table-striped">
+                                            <table class="table table-bordered table-info">
                                                 <thead>
                                                 <tr class="table-light">
                                                     <th width="30px">No</th>

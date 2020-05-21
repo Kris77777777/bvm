@@ -415,51 +415,51 @@
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#start_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#end_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#exp_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#lic_exp_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#reg_exp_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#issue_date').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#start_date_kh').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#end_date_kh').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#exp_date_kh').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#lic_exp_date_kh').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#reg_exp_date_kh').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
             $('#issue_date_kh').datepicker({
                 autoclose: true,
-                format: 'yyyy-mm-dd'
+                format: 'dd-mm-yyyy'
             });
 
             //Flat green color scheme for iCheck
