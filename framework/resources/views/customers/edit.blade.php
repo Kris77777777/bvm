@@ -179,7 +179,7 @@
                                             <td>{{$location->client_no}}</td>
                                             <td>{{$location->client_no_shortcut}}</td>
                                             <td>
-                                                {{$location->sub_customer->name}}
+                                                {{$location->sub_customer ? $location->sub_customer->name : null}}
                                             </td>
                                             <td>{{$location->province->name ?? null}}</td>
                                             <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
@@ -234,7 +234,7 @@
                                     <th></th>
                                     <th>No</th>
                                     <th>Sub Customer Name</th>
-                                    <th>Sub Customer Location</th>
+{{--                                    <th>Sub Customer Location</th>--}}
                                     <th>Sub Customer No</th>
                                     <th>Action</th>
                                 </tr>
@@ -246,13 +246,13 @@
                                             <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                         </td>
                                         <td>{{$index+1}}</td>
-                                        <td>{{$sub_customer->name}} </td>
-                                        <td>
-                                            @foreach($sub_customer->customer_locations as $sub_cus_location)
-                                            {{$sub_cus_location->location_code}}
-                                            @endforeach
-                                        </td>
-                                        <td>{{$sub_customer->customer_no}}</td>
+                                        <td>{{$sub_customer->name ?? null}} </td>
+{{--                                        <td>--}}
+{{--                                            @foreach($sub_customer->customer_locations as $sub_cus_location)--}}
+{{--                                            {{$sub_cus_location->location_code}}--}}
+{{--                                            @endforeach--}}
+{{--                                        </td>--}}
+                                        <td>{{$sub_customer->customer_no ?? null}}</td>
                                         <td><a href="{{url('/customers/sub-customer/'.$sub_customer->id.'/edit')}}" ​>
                                                 <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
@@ -264,20 +264,20 @@
                                         </td>
                                     </tr>
                                     <tr class="datarow" style="display: none;">
-                                        <td colspan="6">
+                                        <td colspan="5">
                                             <table class="table table-striped">
                                                 <thead>
                                                 <tr class="table-light">
                                                     <th width="30px">No</th>
-                                                    <th width="250px">Location</th>
-                                                    <th width="125px">Code</th>
+                                                    <th width="250px">Location Code</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
                                                 @foreach($sub_customer->customer_locations as $index => $sub_cus_location)
+                                                    <tr>
                                                     <td>{{$index+1}}</td>
-                                                    <td>{{$sub_cus_location}}</td>
                                                     <td> {{$sub_cus_location->location_code}}</td>
+                                                    </tr>
                                                 @endforeach
 
                                                 </tbody>
