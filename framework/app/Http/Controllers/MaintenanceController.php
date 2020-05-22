@@ -18,21 +18,33 @@ class MaintenanceController extends Controller
 //        $data = Maintenance::with('vehicle', 'maintenance_vendors.maintenance_vendor_files')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
 //                            ->paginate(request('limit') ?? 15);
 
-        $only_columns = ['name'];
+        $only_columns = ['vehicles.license_plate'];
 
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
-
-        $data=Maintenance::with('vehicle','maintenance_vendors.maintenance_vendor_files')
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicles.created_at';
+        $data=Maintenance::select('*', 'maintenances.id as id')
+            ->join('vehicles', 'vehicles.id', 'maintenances.vehicle_id')
+            ->with('vehicle','maintenance_vendors.maintenance_vendor_files')
             ->when(filled(request('search')), function ($q) {
-
                 $q->whereHas('vehicle', function ($query) {
 
                     $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
 
                 });
-            })->orderBy($order, request('sort') ?? 'desc')
+            })
+            ->orderBy($order, request('sort') ?? 'desc')
+            ->paginate(15);
 
-            ->paginate(request('limit') ?? 15);
+//        $data=Maintenance::with('vehicle','maintenance_vendors.maintenance_vendor_files')
+//            ->when(filled(request('search')), function ($q) {
+//
+//                $q->whereHas('vehicle', function ($query) {
+//
+//                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
+//
+//                });
+//            })->orderBy($order, request('sort') ?? 'desc')
+//
+//            ->paginate(request('limit') ?? 15);
 
         return view('maintenance.index', compact('data'));
     }

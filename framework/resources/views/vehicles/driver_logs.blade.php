@@ -55,11 +55,11 @@
                         <tr>
                           <th>No</th>
                           <th style="cursor:pointer;"
-                            class="{{ getClassSorting('make', request('order'), request('sort')) }}"
-                            onclick="location.href = '{{ getUrlOrderAndSort('make', request('order'), request('sort')) }}';">@lang('fleet.vehicle')</th>
+                            class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
+                            onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">@lang('fleet.vehicle')</th>
                           <th style="cursor:pointer;"
-                              class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                              onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.driver')</th>
+                              class="{{ getClassSorting('drivers.name', request('order'), request('sort')) }}"
+                              onclick="location.href = '{{ getUrlOrderAndSort('drivers.name', request('order'), request('sort')) }}';">@lang('fleet.driver')</th>
                           <th>@lang('fleet.assigned_on')</th>
                         </tr>
                       </thead>
