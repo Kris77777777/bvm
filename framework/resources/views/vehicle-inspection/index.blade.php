@@ -78,6 +78,7 @@
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>No</th>
+                            <th>Code</th>
                             <th>Vehicle</th>
                             <th>Registration Number</th>
                             <th>Meter Reading Outgoing</th>
@@ -96,6 +97,7 @@
                         @forelse($data as $key => $list)
                             <tr>
                                 <td>{{ $data->firstItem() + $key }}</td>
+                                <td>VI{{ sprintf('%05d', $list->id) }}</td>
                                 <td>{{ $list->vehicle->license_plate ?? null }}</td>
                                 <td>{{ $list->registration_number }}</td>
                                 <td>{{ number_format($list->meter_reading_outgoing,'2','.',',') }}</td>

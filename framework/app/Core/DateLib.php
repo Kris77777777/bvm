@@ -21,6 +21,13 @@ class DateLib
         return Carbon::parse($date)->format(config('app.mobile.format_date'));
     }
 
+    public static function getDateFromString($date)
+    {
+        if(!$date) return null;
+
+        return Carbon::parse($date);
+    }
+
     public static function getTimeStampFromDate($date)
     {
         return Carbon::parse($date)

@@ -627,8 +627,8 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::group(['prefix' => 'maintenance_vendor'], function () {
-        Route::post('/', 'MaintenanceVendorController@store')->middleware('permission:maintenance-vendor-create')->name('maintenance_vendor.store');
-        Route::patch('/{id}', 'MaintenanceVendorController@update')->middleware('permission:maintenance-vendor-update')->name('maintenance_vendor.update');;
-        Route::delete('/{id}', 'MaintenanceVendorController@destroy')->middleware('permission:station-vendor-delete')->name('maintenance_vendor.destroy');
+        Route::post('/', 'MaintenanceVendorController@store')->middleware('permission:maintenance-update')->name('maintenance_vendor.store');
+        Route::patch('/{id}', 'MaintenanceVendorController@update')->middleware('permission:maintenance-update')->name('maintenance_vendor.update');;
+        Route::delete('/{id}', 'MaintenanceVendorController@destroy')->middleware('permission:station-update')->name('maintenance_vendor.destroy');
     });
 });

@@ -193,18 +193,18 @@ class UserRolePermissionTableSeeder extends Seeder
             ],
             [
                 'sort' => 121,
-                'category' => 'Order Management',
-                'slug' => 'order'
-            ],
-            [
-                'sort' => 122,
                 'category' => 'Issue Management',
                 'slug' => 'issue'
             ],
             [
-                'sort' => 123,
+                'sort' => 122,
                 'category' => 'Feedback Management',
                 'slug' => 'feedback'
+            ],
+            [
+                'sort' => 1000,
+                'category' => 'Notification Management',
+                'slug' => 'notification'
             ],
         ]);
 
@@ -227,6 +227,11 @@ class UserRolePermissionTableSeeder extends Seeder
             ['slug' => 'checked'],//12
             ['slug' => 'reserve'],//13
             ['slug' => 'cancel'],//14
+            ['slug' => 'booking'],//15
+            ['slug' => 'delivery'],//16
+            ['slug' => 'order'],//17
+            ['slug' => 'inspection'],//18
+            ['slug' => 'maintenance'],//19
         ]);
 
         /**
@@ -269,6 +274,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(34)->actions()->sync([1,2,4,8,10,13]);//daily inspection question
         Module::find(35)->actions()->sync([1,2]);//issue
         Module::find(36)->actions()->sync([1,2]);//feedback
+        Module::find(37)->actions()->sync([15,16,17,18,19]);//notification
 
         /**
          *  Admin Role
