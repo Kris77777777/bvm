@@ -165,7 +165,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('expected_at',__('Expected Delivery'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                    {!! Form::label('expected_at',__('Expected Delivery Date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
