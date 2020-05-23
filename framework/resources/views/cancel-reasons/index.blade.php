@@ -15,21 +15,21 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
+                    <table class="table table-bordered">
   <thead class="thead-inverse">
-    <tr>
+    <tr id="tbl_head">
       <th>@lang('fleet.reason')</th>
       <th>@lang('fleet.action')</th>
     </tr>
   </thead>
-  <tbody>
+  <tbody id="tbl_body">
   @foreach($reasons as $reason)
   <tr>
     <td>{{$reason->reason}}</td>
    <td>
         <div class="btn-group">
 
-          <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+          <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
             <span class="fa fa-gear"></span>
             <span class="sr-only">Toggle Dropdown</span>
           </button>

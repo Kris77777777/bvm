@@ -78,11 +78,15 @@
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>No</th>
-                            <th>Vehicle</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Vehicle</th>
                             <th>Registration Number</th>
                             <th>Meter Reading Outgoing</th>
                             <th>Meter Reading Incoming</th>
-                            <th>Created By</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('users.name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('users.name', request('order'), request('sort')) }}';">Created By</th>
                             <th>Created Date</th>
                             <th>Checked By</th>
                             <th>Checked Date</th>

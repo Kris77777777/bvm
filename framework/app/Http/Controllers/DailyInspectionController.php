@@ -14,12 +14,15 @@ class DailyInspectionController extends Controller
 {
     public function index()
     {
-        $only_columns = ['name'];
+        $only_columns = ['vehicles.license_plate','users.name'];
 
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'daily_inspections.created_at';
 
-        $data = DailyInspection::with('vehicle', 'creator', 'checker', 'approver')
-            ->when(filled(request('search')), function ($q) {
+        $data=DailyInspection::select('*', 'daily_inspections.id as id')
+            ->join('vehicles', 'vehicles.id', 'daily_inspections.vehicle_id')
+            ->join('users','users.id','daily_inspections.created_by')
+            ->with('vehicle','creator','checker','approver')
+        ->when(filled(request('search')), function ($q) {
 
                 $q->whereHas('vehicle', function ($query) {
 
