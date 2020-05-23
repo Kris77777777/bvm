@@ -14,24 +14,22 @@ class VehicleInspectionController extends Controller
 {
     public function index()
     {
-//        $data = VehicleInspection::with('vehicle', 'creator', 'checker', 'approver')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
-//                                    ->paginate(request('limit') ?? 15);
-        $only_columns = ['name'];
+        $only_columns = ['vehicles.license_plate'];
 
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicle_inspections.created_at';
 
-        $data = VehicleInspection::with('vehicle', 'creator', 'checker', 'approver')
+        $data = VehicleInspection::select('*', 'vehicle_inspections.id as id')
+            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.id')
+            ->with('vehicle', 'creator', 'checker', 'approver')
             ->when(filled(request('search')), function ($q) {
+                $q->whereHas('vehicle', function ($q) {
 
-                $q->whereHas('vehicle', function ($query) {
-
-                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
-
+                    $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
                 });
 
             })->orderBy($order, request('sort') ?? 'desc')
-
             ->paginate(request('limit') ?? 15);
+
         return view('vehicle-inspection.index', compact('data'));
     }
 
@@ -39,7 +37,9 @@ class VehicleInspectionController extends Controller
     {
         $vehicles = VehicleModel::get(['license_plate', 'id']);
 
-        $groups = InspectionQuestionGroup::with(['questions' => function($q) {$q->orderBy('sort');}])->orderBy('sort')->get();
+        $groups = InspectionQuestionGroup::with(['questions' => function ($q) {
+            $q->orderBy('sort');
+        }])->orderBy('sort')->get();
 
         return view('vehicle-inspection.create', compact('vehicles', 'groups'));
     }
@@ -52,7 +52,9 @@ class VehicleInspectionController extends Controller
 
         $vehicles = VehicleModel::get(['license_plate', 'id']);
 
-        $groups = InspectionQuestionGroup::with(['questions' => function($q) {$q->orderBy('sort');}])->orderBy('sort')->get();
+        $groups = InspectionQuestionGroup::with(['questions' => function ($q) {
+            $q->orderBy('sort');
+        }])->orderBy('sort')->get();
 
         return view('vehicle-inspection.edit', compact('vehicles', 'data', 'groups', 'vehicle_inspection_questions'));
     }
@@ -71,9 +73,8 @@ class VehicleInspectionController extends Controller
 
         $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note') + ['created_by' => auth()->user()->id]);
 
-        $data= [];
-        foreach ($request->question_ids as $key => $question_id)
-        {
+        $data = [];
+        foreach ($request->question_ids as $key => $question_id) {
             $data[$key] = [
                 'answer' => $question_id,
                 'note' => $request->question_notes[$key]
@@ -102,9 +103,8 @@ class VehicleInspectionController extends Controller
 
         $vehicle_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note'));
 
-        $data= [];
-        foreach ($request->question_ids as $key => $question_id)
-        {
+        $data = [];
+        foreach ($request->question_ids as $key => $question_id) {
             $data[$key] = [
                 'answer' => $question_id,
                 'note' => $request->question_notes[$key]
@@ -124,7 +124,7 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::find($id);
 
-            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
+            if (!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->delete();
 
@@ -143,7 +143,7 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::whereNull('checked_by')->find($id);
 
-            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
+            if (!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
                 'checked_by' => auth()->user()->id,
@@ -152,7 +152,7 @@ class VehicleInspectionController extends Controller
 
             session()->put('success', 'Vehicle inspection update status successfully');
             DB::commit();
-            return redirect()->to('/vehicle-inspection/'.$id.'/edit');
+            return redirect()->to('/vehicle-inspection/' . $id . '/edit');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['error' => 'Can not delete vehicle inspection']);
@@ -166,7 +166,7 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::whereNull('approved_by')->find($id);
 
-            if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
+            if (!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
                 'approved_by' => auth()->user()->id,
@@ -175,7 +175,7 @@ class VehicleInspectionController extends Controller
 
             session()->put('success', 'Vehicle inspection update status successfully');
             DB::commit();
-            return redirect()->to('/vehicle-inspection/'.$id.'/edit');
+            return redirect()->to('/vehicle-inspection/' . $id . '/edit');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['error' => 'Can not delete vehicle inspection']);
