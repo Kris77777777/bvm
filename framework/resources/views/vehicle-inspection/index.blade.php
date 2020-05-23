@@ -79,7 +79,9 @@
                         <tr id="tbl_head">
                             <th>No</th>
                             <th>Code</th>
-                            <th>Vehicle</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicle.license_plate', request('order'), request('sort')) }}';">Vehicle</th>
                             <th>Registration Number</th>
                             <th>Meter Reading Outgoing</th>
                             <th>Meter Reading Incoming</th>

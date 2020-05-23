@@ -80,7 +80,9 @@
                         <tr id="tbl_head">
                             <th>#</th>
                             <th>No</th>
-                            <th>Vehicle</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Vehicle</th>
                             <th>Broken Date</th>
                             <th>Requested Date</th>
                             <th>Requested By</th>

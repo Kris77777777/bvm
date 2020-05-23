@@ -130,7 +130,7 @@
               }
               var d_id = res[i].id;
               // alert(d_id);
-                let html = "<tr><td>"+res[i].name+"</td><td><span class='"+color+"'>"+active_status+"</span></td><td><a class='btn btn-info' href={{url('track-driver/')}}/"+d_id+">@lang('fleet.track')</a>"
+                let html = "<tr><td>"+res[i].name+"</td><td><span class='"+color+"'>"+active_status+"</span></td><td><a class='btn btn-success' href={{url('track-driver/')}}/"+d_id+">@lang('fleet.track')</a>"
 
                 if(res[i].current_delivery_id) {
                     html += "<a style='margin-left: 5px' class='btn btn-info' target='_blank' href='{{ url('prepare_delivery') }}/"+res[i].current_delivery_id+"/edit'>Current Delivery</a>"

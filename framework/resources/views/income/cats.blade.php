@@ -14,26 +14,26 @@
                 </div>
 
                 <div class="card-body table-responsive">
-                    <table class="table" id="data_table">
+                    <table class="table table-bordered">
   <thead class="thead-inverse">
-    <tr>
+    <tr id="tbl_head">
       <th>#</th>
       <th>@lang('fleet.name')</th>
       <th>@lang('fleet.created')</th>
       <th>@lang('fleet.action')</th>
     </tr>
   </thead>
-  <tbody>
+  <tbody id="tbl_body">
 
-  @foreach($data as $row)
+  @foreach($data as $index => $row)
    <tr>
-      <td>{{$row->id}}</td>
+      <td>{{$index+1}}</td>
       <td>{{$row->name}}</td>
       <td>{{$row->created_at}}</td>
       <td>
         <div class="btn-group">
 
-          <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown">
+          <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
             <span class="fa fa-gear"></span>
             <span class="sr-only">Toggle Dropdown</span>
           </button>

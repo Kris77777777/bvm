@@ -59,7 +59,9 @@
                         <tr id="tbl_head">
                             <th>No</th>
                             <th>Icon</th>
-                            <th>Name</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('vehicles.name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.name', request('order'), request('sort')) }}';">Name</th>
                             <th>Description</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -76,13 +78,11 @@
                                         <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td style="cursor:pointer;"
-                                    class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">{{$maintenance_type->name}}</td>
+                                <td>{{$maintenance_type->name}}</td>
                                 <td>{{$maintenance_type->description}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" class="btn btn-info dropdown-toggle"
+                                        <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>
                                             <span class="sr-only">Toggle Dropdown</span>

@@ -57,8 +57,23 @@ class VehiclesController extends Controller {
 	}
 
 	public function driver_logs() {
-        $data = DriverLogsModel::paginate(request('limit') ?? 15);
+         $only_columns = ['vehicles.license_plate','drivers.name'];
 
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicles.created_at';
+//        $data = DriverLogsModel::paginate(request('limit') ?? 15);
+        $data=DriverLogsModel::select('*', 'driver_logs.id as id')
+            ->join('vehicles', 'vehicles.id', 'driver_logs.vehicle_id')
+            ->join('drivers', 'drivers.id', 'driver_logs.driver_id')
+            ->with('vehicle','driver')
+            ->when(filled(request('search')), function ($q) {
+                $q->whereHas('vehicle', function ($query) {
+
+                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
+
+                });
+            })
+            ->orderBy($order, request('sort') ?? 'desc')
+            ->paginate(15);
 		return view('vehicles.driver_logs', compact('data'));
 	}
 
