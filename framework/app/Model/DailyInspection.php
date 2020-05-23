@@ -37,4 +37,9 @@ class DailyInspection extends Model
     {
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
+
+    public function maintenance_inspection()
+    {
+        return $this->morphONe(MaintenanceInspection::class, 'inspection');
+    }
 }

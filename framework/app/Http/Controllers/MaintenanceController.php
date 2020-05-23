@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Core\DateLib;
+use App\Model\DailyInspection;
 use App\Model\Maintenance;
+use App\Model\MaintenanceInspection;
 use App\Model\MaintenanceType;
 use App\Model\MaintenanceVendor;
+use App\Model\VehicleInspection;
 use App\Model\VehicleModel;
 use App\Model\Vendor;
 use Exception;
@@ -20,19 +24,20 @@ class MaintenanceController extends Controller
 
         $only_columns = ['vehicles.license_plate'];
 
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicles.created_at';
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'maintenances.created_at';
+
         $data=Maintenance::select('*', 'maintenances.id as id')
-            ->join('vehicles', 'vehicles.id', 'maintenances.vehicle_id')
-            ->with('vehicle','maintenance_vendors.maintenance_vendor_files')
-            ->when(filled(request('search')), function ($q) {
-                $q->whereHas('vehicle', function ($query) {
+                        ->join('vehicles', 'vehicles.id', 'maintenances.vehicle_id')
+                        ->with('vehicle','maintenance_vendors.maintenance_vendor_files', 'creator')
+                        ->when(filled(request('search')), function ($q) {
+                            $q->whereHas('vehicle', function ($query) {
 
-                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
+                                $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
 
-                });
-            })
-            ->orderBy($order, request('sort') ?? 'desc')
-            ->paginate(15);
+                            });
+                        })
+                        ->orderBy($order, request('sort') ?? 'desc')
+                        ->paginate(15);
 
 //        $data=Maintenance::with('vehicle','maintenance_vendors.maintenance_vendor_files')
 //            ->when(filled(request('search')), function ($q) {
@@ -55,33 +60,45 @@ class MaintenanceController extends Controller
 
         $vendors = Vendor::all('id', 'name');
 
+        $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id']);
+
+        $daily_inspections = DailyInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id']);
+
         $maintenance_types = MaintenanceType::all('id', 'name');
 
-        return view('maintenance.create', compact('vendors', 'vehicles', 'maintenance_types'));
+        return view('maintenance.create', compact('vendors', 'vehicles', 'maintenance_types', 'vehicle_inspections', 'daily_inspections'));
     }
 
     public function store(Request $request)
     {
         DB::beginTransaction();
+        $data = [
+            'vehicle_id' => $request->vehicle_id,
+            'km_reading'=> $request->km_reading,
+            'request_date'=> DateLib::getDateFromString($request->request_date),
+            'truck_broken_date'=> DateLib::getDateFromString($request->truck_broken_date),
+            'full_payment_date'=> DateLib::getDateFromString($request->full_payment_date),
+            'completed_date'=> DateLib::getDateFromString($request->completed_date),
+            'expect_completed_date'=> DateLib::getDateFromString($request->expect_completed_date),
+            'note'=>$request->note
+        ];
+
         if($maintenance = Maintenance::withTrashed()->where('id', $request->maintenance_id)->whereDate('deleted_at', now()->format('Y-m-d'))->first()) {
-            $maintenance->update([
-                'vehicle_id' => $request->vehicle_id,
-                'km_reading'=> $request->km_reading,
-                'request_date'=>$request->request_date->format('Y-m-d'),
-                'truck_broken_date' => $request->truck_broken_date->format('Y-m-d'),
-                'full_payment_date'=>$request->full_payment_date->format('Y-m-d'),
-                'completed_date' =>$request->completed_date->format('Y-m-d'),
-                'note'=>$request->note,
-                'deleted_at' => null]);
+            $maintenance->update($data + [
+                'deleted_at' => null
+            ]);
         } else {
-            Maintenance::create([
-                'vehicle_id'=>$request->vehicle_id,
-                'km_reading'=>$request->km_reading,
-                'request_date'=>$request->request_date->format('Y-m-d'),
-                'truck_broken_date'=>$request->truck_broken_date->format('Y-m-d'),
-                'full_payment_date'=>$request->full_payment_date->format('Y-m-d'),
-                'completed_date'=>$request->completed_date->format('Y-m-d'),
-                'note'=>$request->note]);
+            $maintenance = Maintenance::create($data);
+        }
+
+        foreach($request->inspection_ids ?? [] as $item) {
+            $data = explode('-', $item);
+
+            MaintenanceInspection::create([
+                'maintenance_id' => $maintenance->id,
+                'inspection_id' => $data[1],
+                'inspection_type' => $data[0] == 'DI' ? DailyInspection::class : VehicleInspection::class
+            ]);
         }
 
         DB::commit();
@@ -93,6 +110,8 @@ class MaintenanceController extends Controller
     {
         $data = Maintenance::findOrFail($id);
 
+        $data->inspection_ids = MaintenanceInspection::where('maintenance_id', $data->id)->get()->pluck('value_id')->toArray();
+
         $maintenance_vendors = MaintenanceVendor::with(['maintenance_vendor_files', 'maintenance_types'])
                                 ->where('maintenance_id', $id)
                                 ->get(['id', 'vendor_id', 'amount', 'note', 'status'])
@@ -102,14 +121,25 @@ class MaintenanceController extends Controller
                                     return $item;
                                 });
 
-
         $vendors = Vendor::all('id', 'name');
 
         $maintenance_types = MaintenanceType::all('id', 'name');
 
+        $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')
+                                ->whereDoesntHave('maintenance_inspection', function ($q) use ($data) {
+                                    $q->where('maintenance_id', '<>', $data->id);
+                                })
+                                ->get(['id']);
+
+        $daily_inspections = DailyInspection::whereNotNull('approved_by')
+                                ->whereDoesntHave('maintenance_inspection', function ($q) use ($data) {
+                                    $q->where('maintenance_id', '<>', $data->id);
+                                })
+                                ->get(['id']);
+
         $vehicles = VehicleModel::all('id', 'license_plate');
 
-        return view('maintenance.edit', compact('data', 'maintenance_vendors', 'vendors', 'vehicles', 'maintenance_types'));
+        return view('maintenance.edit', compact('data', 'maintenance_vendors', 'vendors', 'vehicles', 'maintenance_types', 'vehicle_inspections', 'daily_inspections'));
     }
 
     public function update($id, Request $request)
@@ -122,12 +152,34 @@ class MaintenanceController extends Controller
         $maintenance->update([
                 'vehicle_id'=>$request->vehicle_id,
                 'km_reading'=>$request->km_reading,
-                'request_date'=>$request->request_date->format('Y-m-d'),
-                'truck_broken_date'=>$request->truck_broken_date->format('Y-m-d'),
-                'full_payment_date'=>$request->full_payment_date->format('Y-m-d'),
-                'completed_date'=>$request->completed_date->format('Y-m-d'),
+                'request_date'=> DateLib::getDateFromString($request->request_date),
+                'truck_broken_date'=> DateLib::getDateFromString($request->truck_broken_date),
+                'full_payment_date'=> DateLib::getDateFromString($request->full_payment_date),
+                'completed_date'=> DateLib::getDateFromString($request->completed_date),
+                'expect_completed_date'=> DateLib::getDateFromString($request->expect_completed_date),
                 'note'=>$request->note
         ]);
+
+        $maintenance_inspection_ids = [];
+        foreach($request->inspection_ids ?? [] as $item) {
+            $data = explode('-', $item);
+
+            $type = $data[0] == 'DI' ? DailyInspection::class : VehicleInspection::class;
+            $maintenance_inspection = MaintenanceInspection::where('maintenance_id', $maintenance->id)->where('inspection_id', $data[1])->where('inspection_type', $type)->first();
+
+            if(!$maintenance_inspection) {
+                $maintenance_inspection = MaintenanceInspection::create([
+                    'maintenance_id' => $maintenance->id,
+                    'inspection_id' => $data[1],
+                    'inspection_type' => $type
+                ]);
+            }
+
+            $maintenance_inspection_ids[] = $maintenance_inspection->id;
+        }
+
+        MaintenanceInspection::where('maintenance_id', $maintenance->id)->whereNotIn('id', $maintenance_inspection_ids)->delete();
+
         DB::commit();
 
         return redirect()->to('/maintenance');

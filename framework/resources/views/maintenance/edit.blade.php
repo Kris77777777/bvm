@@ -56,6 +56,20 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
+                                {!! Form::label('inspection_ids', 'Select Inspection', ['class' => 'form-label']) !!}
+                                <select id="inspection_ids" name="inspection_ids[]" class="form-control" multiple>
+                                    <option></option>
+                                    @foreach($vehicle_inspections as $inspection)
+                                        <option value="VI-{{$inspection->id}}" @if(in_array('VI-'. $inspection->id, old('inspection_ids') ?? $data->inspection_ids)) selected @endif>VI{{ sprintf('%05d', $inspection->id) }}</option>
+                                    @endforeach
+                                    @foreach($daily_inspections as $inspection)
+                                        <option value="DI-{{$inspection->id}}" @if(in_array('DI-'. $inspection->id, old('inspection_ids') ?? $data->inspection_ids)) selected @endif>DI{{ sprintf('%05d', $inspection->id) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
                                 {!! Form::label('request_date',__('Request Date'), ['class' => 'form-label']) !!}<b
                                         style="color:red;">*</b>
                                 <div class='input-group'>
@@ -88,6 +102,18 @@
                                      </span>
                                     </div>
                                     {!! Form::text('full_payment_date', $data->full_payment_date == '0000-00-00' ? null : $data->full_payment_date,['class'=>'form-control']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('expect_completed_date',__('Expect Completed Date'), ['class' => 'form-label']) !!}
+                                <div class='input-group'>
+                                    <div class="input-group-prepend">
+                                     <span class="input-group-text"><span class="fa fa-calendar"></span>
+                                     </span>
+                                    </div>
+                                    {!! Form::text('expect_completed_date', $data->expect_completed_date == '0000-00-00' ? null : $data->expect_completed_date,['class'=>'form-control']) !!}
                                 </div>
                             </div>
                         </div>
@@ -192,7 +218,7 @@
                                                     <input type="file"
                                                            name="image"
                                                            :value="null"
-                                                           @change="uploadFile(id, $event)" required>
+                                                           @change="uploadFile(id, $event)">
                                                 </div>
                                             </div>
                                         </div>
@@ -257,7 +283,7 @@
                                                     <input type="file"
                                                            name="image"
                                                            :value="null"
-                                                           @change="uploadFile(-1, $event)" required>
+                                                           @change="uploadFile(-1, $event)">
                                                 </div>
                                             </div>
                                         </div>
@@ -369,12 +395,18 @@
                 format: 'yyyy-mm-dd'
             });
 
+            $('#expect_completed_date').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });
+
             $('#completed_date').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
 
             $("#vendor_id").select2({placeholder: 'Select Vendor'});
+            $("#inspection_ids").select2({placeholder: 'Select Inspection'});
         });
     </script>
 @endsection

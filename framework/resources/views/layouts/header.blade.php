@@ -77,5 +77,9 @@
             text-decoration:none;
             color: #333;
         }
+
+        .select2-search--inline .select2-search__field:focus {
+            border: none;
+        }
     </style>
 </head>
