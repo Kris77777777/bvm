@@ -206,6 +206,16 @@ class UserRolePermissionTableSeeder extends Seeder
                 'category' => 'Notification Management',
                 'slug' => 'notification'
             ],
+            [
+                'sort' => 112,
+                'category' => 'Product Management',
+                'slug' => 'product-stock-qty-status'
+            ],
+            [
+                'sort' => 91,
+                'category' => 'Vehicle Management',
+                'slug' => 'vehicles-&-compartments-availability-status'
+            ],
         ]);
 
         /**
@@ -275,6 +285,8 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(35)->actions()->sync([1,2]);//issue
         Module::find(36)->actions()->sync([1,2]);//feedback
         Module::find(37)->actions()->sync([15,16,17,18,19]);//notification
+        Module::find(38)->actions()->sync([1]);//feedback
+        Module::find(39)->actions()->sync([1]);//feedback
 
         /**
          *  Admin Role
