@@ -14,7 +14,8 @@
                         @endif
                     </h3>
                 </div>
-                <div class="row">
+                <br>
+                <div class="row" style="padding-right: 20px">
                     <div class="col-md-7">
                         {{--                            <form action="{{url('users')}}" method="get" class="form-inline pull-left">--}}
                         {{--                                <div class="form-group">--}}
@@ -53,7 +54,6 @@
                         </form>
                     </div>
                 </div>
-                <br>
                 <div class="card-body table-responsive">
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
@@ -127,7 +127,6 @@
                         @endforelse
                         </tbody>
                     </table>
-                    <br>
                     @include('layouts.paginate')
                 </div>
             </div>
