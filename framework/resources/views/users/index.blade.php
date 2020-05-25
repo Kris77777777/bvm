@@ -14,47 +14,47 @@
                         @endif
                     </h3>
                 </div>
-                <div class="card-body table-responsive">
-                    <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('users')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+                <div class="row">
+                    <div class="col-md-7">
+                        {{--                            <form action="{{url('users')}}" method="get" class="form-inline pull-left">--}}
+                        {{--                                <div class="form-group">--}}
+                        {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                        {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                        {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                        {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                        {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                        {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
 
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
-                        <div class="col-md-5">
-                            <form action="{{url('users')}}" method="GET" class="form-inline pull-right"
-                                  id="search_form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" name="search"
-                                           value="{{ request()->get('search') }}" placeholder="User Name">
-                                    <input type="hidden" name="order" value="{{request('order')}}">
-                                    <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <input type="hidden" name="page" value="{{request('page')}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="icon-magnifier"></i>
-                                            <span>Search</span>
-                                        </button>
-                                        <a href="{{url('users')}}" style="color: white" class="btn btn-danger">
-                                            <i class="icon-refresh"></i>
-                                            <span>Clear</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+                        {{--                                    </select>--}}
+                        {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
+                        {{--                                </div>--}}
+                        {{--                            </form>--}}
                     </div>
-                    <br>
+                    <div class="col-md-5">
+                        <form action="{{url('users')}}" method="GET" class="form-inline pull-right"
+                              id="search_form">
+                            <div class="input-group">
+                                <input class="form-control" type="text" name="search"
+                                       value="{{ request()->get('search') }}" placeholder="User Name">
+                                <input type="hidden" name="order" value="{{request('order')}}">
+                                <input type="hidden" name="sort" value="{{request('sort')}}">
+                                <input type="hidden" name="page" value="{{request('page')}}">
+                                <div class="input-group-append">
+                                    <button class="btn btn-success" type="submit" title="Search">
+                                        <i class="icon-magnifier"></i>
+                                        <span>Search</span>
+                                    </button>
+                                    <a href="{{url('users')}}" style="color: white" class="btn btn-danger">
+                                        <i class="icon-refresh"></i>
+                                        <span>Clear</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <br>
+                <div class="card-body table-responsive">
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
