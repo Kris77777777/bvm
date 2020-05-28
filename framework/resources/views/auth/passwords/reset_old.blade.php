@@ -9,7 +9,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <title>{{ Hyvikk::get('app_name') }}</title>
-<link rel="icon" href="{{ url('files/'. Hyvikk::get('icon_img') ) }}" type="image/png">
+<link rel="icon" href="{{ url('files/'. Hyvikk::get('icon_img') ) }}" style="height: 75px;" type="image/png">
 
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/cdn/bootstrap.min.css')}}" />
 
