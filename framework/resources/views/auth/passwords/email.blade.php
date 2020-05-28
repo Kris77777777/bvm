@@ -27,7 +27,7 @@
 <body class="hold-transition login-page">
 <div class="login-box">
   <div class="login-logo">
-    <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}"/> </center>
+    <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}" style="height: 75px;"/> </center>
   </div>
   <!-- /.login-logo -->
   <div class="card">

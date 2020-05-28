@@ -7,7 +7,7 @@
 
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ Hyvikk::get('app_name') }}</title>
-  <link rel="icon" href="{{ url('files/'.Hyvikk::get('icon_img')) }}" type="image/png">
+  <link rel="icon" href="{{ url('files/'.Hyvikk::get('icon_img')) }}" style="height: 75px;" type="image/png">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
   <!-- Ionicons -->
