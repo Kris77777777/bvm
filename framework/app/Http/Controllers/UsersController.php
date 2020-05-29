@@ -45,8 +45,8 @@ class UsersController extends Controller {
 	public function create() {
 		$groups = VehicleGroupModel::all();
 
-		$roles = Role::all();
-
+		$roles = Role::where('enable_status','1')->get();
+        
 		return view("users.create", compact('groups', 'roles'));
 	}
 

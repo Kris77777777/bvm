@@ -88,7 +88,7 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, '$trip_issue-issue-update'))
+                                            @if(checkUserPermission($user_per, 'trip-issue-update'))
                                                 <a class="dropdown-item"
                                                    href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span
                                                             aria-hidden="true"
@@ -96,7 +96,7 @@
                                                             style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                                 </a>
                                             @endif
-                                            @if(checkUserPermission($user_per, '$trip_issue-delete'))
+                                            @if(checkUserPermission($user_per, 'trip-issue-delete'))
                                                 <a class="dropdown-item" data-id="{{$trip_issue->id}}"
                                                    data-toggle="modal"
                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"

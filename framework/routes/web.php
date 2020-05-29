@@ -426,12 +426,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 
 //    Route::resource('/vehicle_group', 'VehicleGroupController');
     Route::group(['prefix' => 'vehicle_group'], function () {
-        Route::get('/', 'ServiceItemsController@index')->middleware('permission:vehicle-group-read')->name('vehicle_group.index');
-        Route::post('/', 'ServiceItemsController@store')->middleware('permission:vehicle-group-create')->name('vehicle_group.store');
-        Route::get('/create', 'ServiceItemsController@create')->middleware('permission:vehicle-group-create')->name('vehicle_group.create');
-        Route::patch('/{id}', 'ServiceItemsController@update')->middleware('permission:vehicle-group-update')->name('vehicle_group.update');
-        Route::delete('/{id}', 'ServiceItemsController@destroy')->middleware('permission:vehicle-group-delete')->name('vehicle_group.destroy');
-        Route::get('/{id}/edit', 'ServiceItemsController@edit')->middleware('permission:vehicle-group-update')->name('vehicle_group.edit');
+        Route::get('/', 'VehicleGroupController@index')->middleware('permission:vehicle-group-read')->name('vehicle_group.index');
+        Route::post('/', 'VehicleGroupController@store')->middleware('permission:vehicle-group-create')->name('vehicle_group.store');
+        Route::get('/create', 'VehicleGroupController@create')->middleware('permission:vehicle-group-create')->name('vehicle_group.create');
+        Route::patch('/{id}', 'VehicleGroupController@update')->middleware('permission:vehicle-group-update')->name('vehicle_group.update');
+        Route::delete('/{id}', 'VehicleGroupController@destroy')->middleware('permission:vehicle-group-delete')->name('vehicle_group.destroy');
+        Route::get('/{id}/edit', 'VehicleGroupController@edit')->middleware('permission:vehicle-group-update')->name('vehicle_group.edit');
     });
 
     Route::resource('/acquisition', 'AcquisitionController');

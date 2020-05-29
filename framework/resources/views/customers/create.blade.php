@@ -106,7 +106,6 @@
                                        value="0" required> @lang('fleet.female')
                             </div>
                         </div>
-                        </table>
                     </div>
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-success">Save</button>&nbsp;
