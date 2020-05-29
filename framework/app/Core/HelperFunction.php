@@ -7,7 +7,7 @@ function formatDateTime($date){
     if(empty($date)){
         return '';
     }
-    return \Carbon\Carbon::parse($date)->format('d-m-y H:i');
+    return \Carbon\Carbon::parse($date)->format('d-m-y H:i:s');
 }
 
 function formatDateBack($date){

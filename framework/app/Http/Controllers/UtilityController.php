@@ -94,9 +94,20 @@ class UtilityController extends Controller {
 
 	public function password_change(Request $request) {
 		// $id = $request->get('id');
-		$user = User::find($request->get("driver_id"));
-		$user->password = bcrypt($request->get("passwd"));
-		$user->save();
+        $validator = Validator::make($request->all(), [
+            'password' => 'required|min:6'
+        ]);
+
+        if ($validator->passes()) {
+
+            $user = User::find($request->get("driver_id"));
+            $user->password = bcrypt($request->get("password"));
+            $user->save();
+            return response()->json(['success'=>'Added new records.']);
+        } else {
+            return response()->json(['error'=>$validator->errors()->all()]);
+
+        }
 	}
 
 	public function change() {
@@ -104,7 +115,7 @@ class UtilityController extends Controller {
 	}
 
 	public function change_post(PasswordRequest $request) {
-		// dd($request->all());
+//		 dd($request->all());
 
 		$user = User::find($request->get('id'));
 		$user->password = bcrypt($request->get('password'));
