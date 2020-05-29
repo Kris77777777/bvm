@@ -12,7 +12,7 @@
         });
 
         function flexTable() {
-            if ($(window).width() < 768) {
+            if ($(window).width() < 1025) {
                 $(".table-responsive-stack").each(function (i) {
                     $(this).find(".table-responsive-stack-thead").show();
                     $(this).find('thead').hide();

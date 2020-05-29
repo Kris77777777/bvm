@@ -8,7 +8,7 @@
     background-color:#f2f2f2
 }
 
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 1025px) {
     .table-responsive-stack tr {
         display: -webkit-box;
         display: -ms-flexbox;
