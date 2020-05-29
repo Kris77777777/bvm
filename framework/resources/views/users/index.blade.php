@@ -14,47 +14,47 @@
                         @endif
                     </h3>
                 </div>
-                <br>
-                <div class="row" style="padding-right: 20px">
-                    <div class="col-md-7">
-                        {{--                            <form action="{{url('users')}}" method="get" class="form-inline pull-left">--}}
-                        {{--                                <div class="form-group">--}}
-                        {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                        {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                        {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                        {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                        {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                        {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                        {{--                                    </select>--}}
-                        {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                        {{--                                </div>--}}
-                        {{--                            </form>--}}
-                    </div>
-                    <div class="col-md-5">
-                        <form action="{{url('users')}}" method="GET" class="form-inline pull-right"
-                              id="search_form">
-                            <div class="input-group">
-                                <input class="form-control" type="text" name="search"
-                                       value="{{ request()->get('search') }}" placeholder="User Name">
-                                <input type="hidden" name="order" value="{{request('order')}}">
-                                <input type="hidden" name="sort" value="{{request('sort')}}">
-                                <input type="hidden" name="page" value="{{request('page')}}">
-                                <div class="input-group-append">
-                                    <button class="btn btn-success" type="submit" title="Search">
-                                        <i class="icon-magnifier"></i>
-                                        <span>Search</span>
-                                    </button>
-                                    <a href="{{url('users')}}" style="color: white" class="btn btn-danger">
-                                        <i class="icon-refresh"></i>
-                                        <span>Clear</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
                 <div class="card-body table-responsive">
+                    <div class="row">
+                        <div class="col-md-7">
+                            {{--                            <form action="{{url('users')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                                <div class="form-group">--}}
+                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
+                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
+                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
+                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+
+                            {{--                                    </select>--}}
+                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
+                            {{--                                </div>--}}
+                            {{--                            </form>--}}
+                        </div>
+                        <div class="col-md-5">
+                            <form action="{{url('users')}}" method="GET" class="form-inline pull-right"
+                                  id="search_form">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" name="search"
+                                           value="{{ request()->get('search') }}" placeholder="User Name">
+                                    <input type="hidden" name="order" value="{{request('order')}}">
+                                    <input type="hidden" name="sort" value="{{request('sort')}}">
+                                    <input type="hidden" name="page" value="{{request('page')}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="submit" title="Search">
+                                            <i class="icon-magnifier"></i>
+                                            <span>Search</span>
+                                        </button>
+                                        <a href="{{url('users')}}" style="color: white" class="btn btn-danger">
+                                            <i class="icon-refresh"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <br>
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
@@ -168,6 +168,9 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
+{{--                    <div class="alert alert-danger print-error-msg" style="display:none">--}}
+{{--                        <ul></ul>--}}
+{{--                    </div>--}}
                     {!! Form::open(['url'=>url('change_password'),'id'=>'changepass_form']) !!}
                     <form id="change" action="{{url('change_password')}}" method="POST">
                         {!! Form::hidden('driver_id',"",['id'=>'driver_id'])!!}
@@ -176,7 +179,7 @@
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
-                                {!! Form::password('passwd',['class'=>"form-control",'id'=>'passwd','required']) !!}
+                                {!! Form::password('password',['class'=>"form-control",'id'=>'passwd','']) !!}
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -213,23 +216,49 @@
         });
 
         $("#changepass_form").on("submit", function (e) {
+            e.preventDefault();
+
             $.ajax({
                 type: "POST",
                 url: $(this).attr("action"),
                 data: $(this).serialize(),
                 success: function (data) {
+                    var new_data = JSON.parse(data);
+                    if($.isEmptyObject(new_data.error)){
+                        new PNotify({
+                            title: 'Success!',
+                            text: 'Password Has Been Changed',
+                            type: 'info'
+                        });
+                        $('#changepass').modal("hide");
 
-                    new PNotify({
-                        title: 'Success!',
-                        text: 'Password Has Been Changed',
-                        type: 'info'
-                    });
+                    }else{
+                        $.confirm({
+                            title: 'Message!',
+                            content:  new_data.error,
+                            type: 'orange',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
+                        });
+                    }
+                },
+                error: function(){
+                    alert('failure');
                 },
 
                 dataType: "html"
             });
-            $('#changepass').modal("hide");
-            e.preventDefault();
         });
+        function printErrorMsg (msg) {
+            $(".print-error-msg").find("ul").html('');
+            $(".print-error-msg").css('display','block');
+            $.each( msg, function( key, value ) {
+                $(".print-error-msg").find("ul").append('<li>'+value+'</li>');
+            });
+        }
     </script>
 @endsection
