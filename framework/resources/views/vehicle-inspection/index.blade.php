@@ -185,8 +185,9 @@
                         @endforelse
                         </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
-                @include('layouts.paginate')
             </div>
         </div>
     </div>

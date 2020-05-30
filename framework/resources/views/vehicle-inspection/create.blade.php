@@ -90,7 +90,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit('Add Vehicle Inspection', ['class' => 'btn btn-success']) !!}
+                            {!! Form::submit('Add Vehicle Inspection', ['class' => 'btn btn-success']) !!}&nbsp
                             <a href="{{ url('/vehicle-inspection') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>

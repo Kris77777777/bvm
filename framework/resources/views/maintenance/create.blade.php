@@ -332,7 +332,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit('Add Maintenance', ['class' => 'btn btn-success']) !!}
+                            {!! Form::submit('Add Maintenance', ['class' => 'btn btn-success']) !!}&nbsp
                             <a href="{{ url('/maintenance') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
@@ -359,7 +359,7 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-            $(".select2-vendor").select2({placeholder: 'Select Vehicle'});
+            $(".select2-vendor").select2({placeholder: 'Select Vendor'});
             $(".select2-maintenance_type")
                 .select2({placeholder: 'Select Maintenance Types'})
                 .on('select2:unselect', function (e) {

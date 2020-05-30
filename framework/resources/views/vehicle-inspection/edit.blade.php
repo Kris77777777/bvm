@@ -107,7 +107,7 @@
                             @elseif(!$data->approved_by)
                                 <button class="btn btn-success" type="button" data-target="#approveModal" data-toggle="modal">Approve</button>
                             @endif
-                            <a href="{{url("/vehicle-inspection")}}">
+                            <a href="{{url("/vehicle-inspection")}}">&nbsp
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
