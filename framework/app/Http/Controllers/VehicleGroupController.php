@@ -9,7 +9,18 @@ class VehicleGroupController extends Controller {
 	public function index() {
 		// $index['test'] = DB::table('vehicles')->where('group_id', '1')->count('group_id');
 		// $index['test'] = "select count('group_id') from vehicles where group_id = 1";
-		$index['data'] = VehicleGroupModel::paginate(request('limit') ?? 15);
+        $only_columns = ['name'];
+
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+
+        $index['data'] = VehicleGroupModel::when(filled(request('search')), function ($q) {
+
+            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+
+        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+
+            ->paginate(request('limit') ?? 15);
+
 		return view('vehicle_groups.index', $index);
 	}
 

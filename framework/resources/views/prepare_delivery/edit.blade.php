@@ -350,7 +350,7 @@
                                 <div class="blank"></div>
                                 <div class="col-md-12">
                                     @if($data->status == 'preparation')
-                                        <button type="button" @click="submit()" class="btn btn-warning">Update</button>
+                                        <button type="button" @click="submit()" class="btn btn-success">Update</button>
                                     @endif
 
                                     <a href="{{ url('prepare_delivery')}}">

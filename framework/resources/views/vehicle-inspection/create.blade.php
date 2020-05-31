@@ -12,7 +12,6 @@
                 <div class="card-header">
                     <h3 class="card-title">Manage Vehicle Inspection</h3>
                 </div>
-
                 <div class="card-body">
                     @if (count($errors) > 0)
                         <div class="alert alert-danger">
@@ -23,6 +22,9 @@
                             </ul>
                         </div>
                     @endif
+                    @if(Session::has('warning'))
+                        <div>test</div>
+                        @endif
                     <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => url('/vehicle-inspection'), 'method'=>'post']) !!}
                     <div class="row">
@@ -97,6 +99,7 @@
                         </div>
                     </div>
                     {!! Form::close() !!}
+
                 </div>
             </div>
         </div>
@@ -113,6 +116,20 @@
                 radioClass: 'iradio_flat-green'
             });
         });
+            <?php if(session()->has('warning')): ?>
+            $.confirm({
+                title: 'Message!',
+                content: 'Please select at lease one machines type!',
+                type: 'orange',
+                typeAnimated: true,
+                buttons: {
+                    close: {
+                        text: 'close',
+                    },
+                }
+            });
+        <?php (session()->forget('warning')); ?>
+        <?php endif; ?>
     </script>
 @endsection
 
