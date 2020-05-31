@@ -132,6 +132,11 @@
                             </div>
                             <div class="form-group">
                                 <label>Profile image</label>
+                                @if($user->getMeta('profile_image') != null)
+                                    <a href="{{ asset('uploads/'.$user->getMeta('profile_image')) }}" target="_blank"
+                                       class="col-xs-3 control-label">View</a>
+                                @endif
+                                <br>
                                 <input class="form-control" type="file" name="profile_image" accept=".png, .jpg, .jpeg">
                             </div>
                         </div>

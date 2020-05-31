@@ -121,7 +121,6 @@ class VehiclesController extends Controller {
         $groups = VehicleGroupModel::all();
 		$vehicle = VehicleModel::where('id', $id)->get()->first();
 		$udfs = unserialize($vehicle->getMeta('udf'));
-
 		// dd($udfs);
 		// foreach ($udfs as $key => $value) {
 		// 	# code...
@@ -410,7 +409,6 @@ class VehiclesController extends Controller {
 	public function review_edit($id) {
 		$data['review'] = VehicleReviewModel::find($id);
 		$data['vehicles'] = VehicleModel::get();
-
 		return view('vehicles.vehicle_review_edit', $data);
 	}
 
