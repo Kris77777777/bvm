@@ -8,7 +8,7 @@
 
 <div class="row">
 <div class="col-md-12">
-<div class="card card-warning">
+<div class="card card-success">
                 <div class="card-header">
                   <h3 class="card-title">@lang('fleet.change_details') : <strong>{{ $user_data->name}}</strong></h3></div>
 <div class="card-body">
@@ -85,7 +85,7 @@
 </div>
 <div class="form-group">
 
-<input type="submit"  class="form-control btn btn-warning"  value="@lang('fleet.change_details')" />
+<input type="submit"  class="form-control btn btn-success"  value="@lang('fleet.change_details')" />
 </div>
 </div>
 {!! Form::close()!!}
@@ -97,7 +97,7 @@
 
 <div class="row">
 <div class="col-md-12">
-<div class="card card-warning">
+<div class="card card-success">
                 <div class="card-header">
                   <h3 class="card-title">@lang('fleet.change_password') : <strong>{{ Auth::user()->name}}</strong> </h3></div>
 <div class="card-body">
@@ -129,7 +129,7 @@
 	<div class="col-md-3">
 <div class="form-group">
 
-<input type="submit"  class="form-control btn btn-warning"  value="@lang('fleet.change_password')" />
+<input type="submit"  class="form-control btn btn-success"  value="@lang('fleet.change_password')" />
 </div>
 {!! Form::close()!!}
 </div>
