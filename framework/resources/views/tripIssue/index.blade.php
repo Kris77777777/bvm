@@ -98,7 +98,7 @@
                                             @endif
                                             @if(checkUserPermission($user_per, 'trip-issue-delete'))
                                                 <a class="dropdown-item" data-id="{{$trip_issue->id}}"
-                                                   data-toggle="modal"
+                                                   data-toggle="modal" href=""
                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')
                                                 </a>

@@ -202,7 +202,7 @@
                                             @endif
                                             @if($list->status == 'preparation')
                                                 @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
-                                                <a class="dropdown-item" data-toggle="modal"
+                                                <a class="dropdown-item" data-toggle="modal" href=""
                                                    data-target="#myModal-{{$list->id}}">
                                                 <span class="fa fa-check-square-o text-primary" aria-hidden="true"
                                                       style="font-size:18px"></span>
@@ -210,7 +210,7 @@
                                                 </a>
                                                 @endif
                                                 @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
-                                                    <a class="dropdown-item" data-toggle="modal"
+                                                    <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#deleteModal-{{$list->id}}">
                                                 <span class="fa fa-ban" aria-hidden="true"
                                                       style="color: #dd4b39"></span>
@@ -220,7 +220,7 @@
                                             @endif
                                             @if(checkUserPermission($user_per, 'prepare-delivery-approve'))
                                                 @if($list->status == 'confirmed')
-                                                    <a class="dropdown-item" data-toggle="modal"
+                                                    <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#approve-{{$list->id}}">
                                                     <span class="fa fa-check-square-o text-primary" aria-hidden="true"
                                                           style="font-size:18px"></span>
@@ -229,7 +229,7 @@
                                                 @endif
 
                                                 @if($list->status == 'confirmed' || $list->status == 'approved')
-                                                        <a class="dropdown-item" data-toggle="modal"
+                                                        <a class="dropdown-item" data-toggle="modal" href=""
                                                            data-target="#start-delivery-{{$list->id}}">
                                                     <span class="fa fa-forward text-primary" aria-hidden="true"
                                                           style="font-size:18px"></span>
@@ -240,7 +240,7 @@
 
                                             @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
                                                 @if($list->status == 'return')
-                                                    <a class="dropdown-item" data-toggle="modal"
+                                                    <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#arrived-in-parking-{{$list->id}}">
                                                 <span class="fa fa-flag-checkered text-success" aria-hidden="true"
                                                       style="font-size:18px"></span>

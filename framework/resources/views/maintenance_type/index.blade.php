@@ -97,7 +97,7 @@
                                                 </a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'maintenance-type-delete'))
-                                                <a class="dropdown-item" data-id="{{$maintenance_type->id}}"
+                                                <a class="dropdown-item" href="" data-id="{{$maintenance_type->id}}"
                                                    data-toggle="modal"
                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')

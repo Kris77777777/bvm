@@ -103,7 +103,7 @@
                                                 </a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'product-delete'))
-                                                <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
+                                                <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')
                                                 </a>

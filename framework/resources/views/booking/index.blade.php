@@ -249,7 +249,7 @@
 
                                             @if(checkUserPermission($user_per, 'booking-delete'))
                                                 @if($booking->status == 'pending')
-                                                    <a class="dropdown-item" data-toggle="modal"
+                                                    <a class="dropdown-item" href="" data-toggle="modal"
                                                        data-target="#deleteModal-{{$booking->id}}">
                                                         <span class="fa fa-ban" aria-hidden="true"
                                                               style="color: #dd4b39"></span>
