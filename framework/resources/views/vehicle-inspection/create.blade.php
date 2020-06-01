@@ -12,7 +12,6 @@
                 <div class="card-header">
                     <h3 class="card-title">Manage Vehicle Inspection</h3>
                 </div>
-
                 <div class="card-body">
                     @if (count($errors) > 0)
                         <div class="alert alert-danger">
@@ -23,6 +22,9 @@
                             </ul>
                         </div>
                     @endif
+                    @if(Session::has('warning'))
+                        <div>test</div>
+                        @endif
                     <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => url('/vehicle-inspection'), 'method'=>'post']) !!}
                     <div class="row">
@@ -90,13 +92,14 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit('Add Vehicle Inspection', ['class' => 'btn btn-success']) !!}
+                            {!! Form::submit('Add Vehicle Inspection', ['class' => 'btn btn-success']) !!}&nbsp
                             <a href="{{ url('/vehicle-inspection') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
                     </div>
                     {!! Form::close() !!}
+
                 </div>
             </div>
         </div>
@@ -113,6 +116,21 @@
                 radioClass: 'iradio_flat-green'
             });
         });
+            <?php if(session()->has('warning')): ?>
+            $.confirm({
+                title: 'Message!',
+                content: 'Please select at lease one' +
+                    'ផ្នែកខាងក្នុងការប៊ីន ឬ​ ផ្នែកម៉ាស៊ីនរថយន្ត ឬក៏ ផ្នែកខាងក្រោមរថយន្ថ!',
+                type: 'orange',
+                typeAnimated: true,
+                buttons: {
+                    close: {
+                        text: 'close',
+                    },
+                }
+            });
+        <?php (session()->forget('warning')); ?>
+        <?php endif; ?>
     </script>
 @endsection
 

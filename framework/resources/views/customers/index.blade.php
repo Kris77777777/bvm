@@ -171,11 +171,11 @@
 
                         {!! Form::hidden('driver_id',"",['id'=>'driver_id'])!!}
                         <div class="form-group">
-                            {!! Form::label('passwd',__('fleet.password'),['class'=>"form-label"]) !!}
+                            {!! Form::label('password',__('fleet.password'),['class'=>"form-label"]) !!}
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
-                                {!! Form::password('passwd',['class'=>"form-control",'id'=>'passwd','required']) !!}
+                                {!! Form::password('password',['class'=>"form-control",'id'=>'passwd','required']) !!}
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -214,22 +214,42 @@
         });
 
         $("#changepass_form").on("submit", function (e) {
+            e.preventDefault();
             $.ajax({
                 type: "POST",
                 url: $(this).attr("action"),
                 data: $(this).serialize(),
                 success: function (data) {
-                    new PNotify({
-                        title: 'Success!',
-                        text: 'Password Has Been Changed',
-                        type: 'info'
-                    });
+                    var new_data = JSON.parse(data);
+                    if($.isEmptyObject(new_data.error)){
+                        new PNotify({
+                            title: 'Success!',
+                            text: 'Password Has Been Changed',
+                            type: 'info'
+                        });
+                        $('#changepass').modal("hide");
+
+                    }
+                    else{
+                        $.confirm({
+                            title: 'Message!',
+                            content:  new_data.error,
+                            type: 'orange',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
+                        });
+                    }
                 },
+                    error: function(){
+                        alert('failure');
+                    },
 
                 dataType: "html"
             });
-            $('#changepass').modal("hide");
-            e.preventDefault();
         });
     </script>
 @endsection

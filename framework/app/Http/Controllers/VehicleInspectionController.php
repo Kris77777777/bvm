@@ -9,27 +9,35 @@ use App\Model\VehicleModel;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class VehicleInspectionController extends Controller
 {
     public function index()
     {
         $only_columns = ['vehicles.license_plate'];
-
         $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicle_inspections.created_at';
-
         $data = VehicleInspection::select('*', 'vehicle_inspections.id as id')
-            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.id')
-            ->with('vehicle', 'creator', 'checker', 'approver')
+            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.vehicle_id')
+            ->with( 'creator', 'checker', 'approver')
             ->when(filled(request('search')), function ($q) {
                 $q->whereHas('vehicle', function ($q) {
 
                     $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
                 });
-
             })->orderBy($order, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15);
-
+//        $data = VehicleInspection::select('*', 'vehicle_inspections.id as :select('*', 'vehicle_inspections.id as id')
+//            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.id')
+//            ->with('vehicle', 'creator', 'checker', 'approver')
+//            ->when(filled(request('search')), function ($q) {
+//                $q->whereHas('vehicle', function ($q) {
+//
+//                    $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
+//                });
+//
+//            })->orderBy($order, request('sort') ?? 'desc')
+//            ->paginate(request('limit') ?? 15);
         return view('vehicle-inspection.index', compact('data'));
     }
 
@@ -73,12 +81,19 @@ class VehicleInspectionController extends Controller
 
         $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note') + ['created_by' => auth()->user()->id]);
 
+        if(blank($request->question_ids )){
+            Session::put('warning', true);
+
+            return  back();
+        }
         $data = [];
-        foreach ($request->question_ids as $key => $question_id) {
-            $data[$key] = [
-                'answer' => $question_id,
-                'note' => $request->question_notes[$key]
-            ];
+        if(isset($request->question_ids )) {
+            foreach ($request->question_ids as $key => $question_id) {
+                $data[$key] = [
+                    'answer' => $question_id,
+                    'note' => $request->question_notes[$key]
+                ];
+            }
         }
 
         $vehicle_inspection->questions()->sync($data);
@@ -104,11 +119,13 @@ class VehicleInspectionController extends Controller
         $vehicle_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note'));
 
         $data = [];
-        foreach ($request->question_ids as $key => $question_id) {
-            $data[$key] = [
-                'answer' => $question_id,
-                'note' => $request->question_notes[$key]
-            ];
+        if(isset($request->question_ids )){
+            foreach ($request->question_ids as $key => $question_id) {
+                $data[$key] = [
+                    'answer' => $question_id,
+                    'note' => $request->question_notes[$key]
+                ];
+            }
         }
 
         $vehicle_inspection->questions()->sync($data);

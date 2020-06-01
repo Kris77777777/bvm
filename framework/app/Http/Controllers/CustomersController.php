@@ -45,21 +45,21 @@ class CustomersController extends Controller {
 
 	public function store(CustomerRequest $request)
     {
-		$id = Customer::create([
-			"name" => $request->get("first_name") . " " . $request->get("last_name"),
-			"email" => $request->get("email"),
-			"password" => bcrypt($request->get("password")),
-			"user_type" => "C",
-			"api_token" => str_random(60),
-		])->id;
-		$customer = Customer::find($id);
-		$customer->first_name = $request->get("first_name");
-		$customer->last_name = $request->get("last_name");
-		$customer->address = $request->get("address");
-		$customer->mobno = $request->get("phone");
-		$customer->gender = $request->get('gender');
-		$customer->customer_no=$request->get('customer_no');
-		$customer->save();
+                $id = Customer::create([
+                    "name" => $request->get("first_name") . " " . $request->get("last_name"),
+                    "email" => $request->get("email"),
+                    "password" => bcrypt($request->get("password")),
+                    "user_type" => "C",
+                    "api_token" => str_random(60),
+                ])->id;
+                $customer = Customer::find($id);
+                $customer->first_name = $request->get("first_name");
+                $customer->last_name = $request->get("last_name");
+                $customer->address = $request->get("address");
+                $customer->mobno = $request->get("phone");
+                $customer->gender = $request->get('gender');
+                $customer->customer_no = $request->get('customer_no');
+                $customer->save();
 
 		/*
 			$meta = new CustomerMeta();

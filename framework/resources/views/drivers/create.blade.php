@@ -198,7 +198,7 @@
                             <div class="form-group">
                                 {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 {{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="driver_image" accept=".png, .jpg, .jpeg">
+                                <input type="file" name="driver_image" accept=".png, .jpg, .jpeg" required>
                             </div>
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -207,7 +207,7 @@
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 {{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="license_image" accept=".png, .jpg, .jpeg">
+                                <input type="file" name="license_image" accept=".png, .jpg, .jpeg" required>
                             </div>
                         </div>
                         <div class="col-md-6">

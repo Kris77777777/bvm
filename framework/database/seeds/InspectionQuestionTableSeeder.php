@@ -18,11 +18,11 @@ class InspectionQuestionTableSeeder extends Seeder
                 'sort' => 1,
             ],
             [
-                'name' => 'ផ្នែកម៉ាស៊ីនរថយន្ថ',
+                'name' => 'ផ្នែកម៉ាស៊ីនរថយន្ត',
                 'sort' => 2,
             ],
             [
-                'name' => 'ផ្នែកខាងក្រោមរថយន្ថ',
+                'name' => 'ផ្នែកខាងក្រោមរថយន្ត',
                 'sort' => 3,
             ]
         ]);

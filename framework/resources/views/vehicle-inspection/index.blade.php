@@ -79,9 +79,15 @@
                         <tr id="tbl_head">
                             <th>No</th>
                             <th>Code</th>
+{{--                            <th style="cursor:pointer;"--}}
+{{--                                class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}">--}}
+{{--                                <a href="{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}">--}}
+{{--                                    Vehicle--}}
+{{--                                </a>--}}
+{{--                            </th>--}}
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('vehicle.license_plate', request('order'), request('sort')) }}';">Vehicle</th>
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Vehicle</th>
                             <th>Registration Number</th>
                             <th>Meter Reading Outgoing</th>
                             <th>Meter Reading Incoming</th>
@@ -185,8 +191,9 @@
                         @endforelse
                         </tbody>
                     </table>
+                    <br>
+                    @include('layouts.paginate')
                 </div>
-                @include('layouts.paginate')
             </div>
         </div>
     </div>

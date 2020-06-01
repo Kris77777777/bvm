@@ -35,7 +35,7 @@
                         <div class="col-md-5" >
                             <form action="{{url('vehicle_group')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Vehicle">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Group Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="{{request('page')}}">
@@ -58,7 +58,9 @@
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
-                            <th>@lang('fleet.groupName')</th>
+                            <th style="cursor:pointer;"
+                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.groupName')</th>
                             <th>@lang('fleet.description')</th>
                             <th>@lang('fleet.vehicles')</th>
                             <th>@lang('fleet.users')</th>

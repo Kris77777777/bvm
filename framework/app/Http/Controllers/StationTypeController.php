@@ -38,7 +38,6 @@ class StationTypeController extends Controller
                 'name' => 'required',
             ]);
             StationType::create($request->only(['name','noted']));
-
             return redirect('/station_type');
         }catch (Exception $exception){
             report($exception);

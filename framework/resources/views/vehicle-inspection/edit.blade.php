@@ -100,14 +100,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             @if(checkUserPermission($user_per, 'vehicle-inspection-update') && !$data->checked_by && !$data->approved_by)
-                                {!! Form::submit('Update', ['class' => 'btn btn-warning']) !!}
+                                {!! Form::submit('Update', ['class' => 'btn btn-success']) !!}
                             @endif
                             @if(!$data->checked_by)
                                 <buttaon class="btn btn-primary" type="button" data-target="#checkedModal" data-toggle="modal">Checked</buttaon>
                             @elseif(!$data->approved_by)
                                 <button class="btn btn-success" type="button" data-target="#approveModal" data-toggle="modal">Approve</button>
                             @endif
-                            <a href="{{url("/vehicle-inspection")}}">
+                            <a href="{{url("/vehicle-inspection")}}">&nbsp
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
