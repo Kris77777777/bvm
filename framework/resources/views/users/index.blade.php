@@ -183,13 +183,13 @@
                             </div>
                         </div>
                         <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">
+                                @lang('fleet.close')
+                            </button>
                             <button id="password" class="btn btn-info"
                                     type="submit">@lang('fleet.change_password')</button>
                         </div>
                     </form>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">
-                        @lang('fleet.close')
-                    </button>
                 </div>
             </div>
         </div>
