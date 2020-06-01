@@ -84,7 +84,7 @@ class VehicleInspectionController extends Controller
         if(blank($request->question_ids )){
             Session::put('warning', true);
 
-            return  back();
+            return  back()->withInput($request->input());
         }
         $data = [];
         if(isset($request->question_ids )) {
