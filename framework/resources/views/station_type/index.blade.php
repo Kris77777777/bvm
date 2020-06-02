@@ -80,7 +80,7 @@
                                                href="{{ url("/station_type/".$station_type->id."/edit")}}"><span aria-hidden="true"
                                                                                                                          class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                             </a>
-                                            <a class="dropdown-item" data-id="{{$station_type->id}}" data-toggle="modal"
+                                            <a class="dropdown-item" href="" data-id="{{$station_type->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>

@@ -88,7 +88,7 @@
                                         <div class="dropdown-menu custom" role="menu">
 
                                             <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
-                                               data-toggle="modal" data-target="#changepass"
+                                               data-toggle="modal" data-target="#changepass" href="#"
                                                title="@lang('fleet.change_password')"><i class="fa fa-key"
                                                                                          aria-hidden="true"
                                                                                          style="color:#269abc;"></i> @lang('fleet.change_password')
@@ -100,7 +100,7 @@
                                             </a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'customer-delete'))
-                                            <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
+                                            <a class="dropdown-item" href="#" data-id="{{$row->id}}" data-toggle="modal"
                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
@@ -181,10 +181,10 @@
                         <div class="modal-footer">
                             <button id="password" class="btn btn-info"
                                     type="submit">@lang('fleet.change_password')</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')
+                            </button>
                         </div>
                     </form>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')
-                    </button>
                 </div>
             </div>
 

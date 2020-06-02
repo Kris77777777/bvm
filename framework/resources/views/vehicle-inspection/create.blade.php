@@ -22,9 +22,6 @@
                             </ul>
                         </div>
                     @endif
-                    @if(Session::has('warning'))
-                        <div>test</div>
-                        @endif
                     <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => url('/vehicle-inspection'), 'method'=>'post']) !!}
                     <div class="row">
@@ -119,7 +116,7 @@
             <?php if(session()->has('warning')): ?>
             $.confirm({
                 title: 'Message!',
-                content: 'Please select at lease one' +
+                content: 'Please select at lease one  ' +
                     'ផ្នែកខាងក្នុងការប៊ីន ឬ​ ផ្នែកម៉ាស៊ីនរថយន្ត ឬក៏ ផ្នែកខាងក្រោមរថយន្ថ!',
                 type: 'orange',
                 typeAnimated: true,

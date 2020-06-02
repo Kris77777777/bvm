@@ -115,7 +115,7 @@
                                     </button>
                                     <div class="dropdown-menu custom" role="menu">
                                         <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
-                                           data-toggle="modal" data-target="#changepass"
+                                           data-toggle="modal" data-target="#changepass" href=""
                                            title="@lang('fleet.change_password')">
                                             <i class="fa fa-key" aria-hidden="true"
                                                style="color:#269abc;"></i> @lang('fleet.change_password')
@@ -126,7 +126,7 @@
                                                   style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
                                         @endif
                                         @if(checkUserPermission($user_per, 'driver-delete'))
-                                        <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
+                                        <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" href=""
                                            data-target="#myModal">
                                             <span aria-hidden="true" class="fa fa-trash"
                                                   style="color: #dd4b39"></span> @lang('fleet.delete')

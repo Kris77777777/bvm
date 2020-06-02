@@ -202,7 +202,8 @@
                             </div>
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}
+{{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
+                                <input type="file" name="documents" required>
                             </div>
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>

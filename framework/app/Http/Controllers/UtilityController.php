@@ -95,7 +95,7 @@ class UtilityController extends Controller {
 	public function password_change(Request $request) {
 		// $id = $request->get('id');
         $validator = Validator::make($request->all(), [
-            'password' => 'required|min:6'
+            'password' => 'required'
         ]);
 
         if ($validator->passes()) {

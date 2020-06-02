@@ -130,7 +130,7 @@
 
                                     {!! Form::hidden("id",$reminder->id) !!}
                                     @if(checkUserPermission($user_per, 'service-delete'))
-                                        <button type="button" class="btn btn-danger" data-id="{{$reminder->id}}"
+                                        <button type="button" href="" class="btn btn-danger" data-id="{{$reminder->id}}"
                                                 data-toggle="modal" data-target="#myModal"
                                                 title="@lang('fleet.delete')">
                                             <span class="fa fa-times" aria-hidden="true"></span>
