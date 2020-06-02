@@ -17,9 +17,9 @@ class VehicleInspectionController extends Controller
     {
         $only_columns = ['vehicles.license_plate'];
         $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicle_inspections.created_at';
-        $data = VehicleInspection::select('*', 'vehicle_inspections.id as id')
-            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.vehicle_id')
-            ->with( 'creator', 'checker', 'approver')
+        $data = VehicleInspection::select('*', 'vehicle_inspections.id as id','vehicle_inspections.created_at as created_at')
+            ->join('vehicles','vehicles.id', 'vehicle_inspections.vehicle_id')
+            ->with('vehicle','creator', 'checker', 'approver')
             ->when(filled(request('search')), function ($q) {
                 $q->whereHas('vehicle', function ($q) {
 
