@@ -77,7 +77,7 @@ class VehiclesController extends Controller {
 	public function create()
     {
 		$index['groups'] = VehicleGroupModel::all();
-		$index['types'] = VehicleTypeModel::all();
+		$index['types'] = VehicleTypeModel::where('isenable','1')->get();
 
 		return view("vehicles.create", $index);
 	}
