@@ -43,10 +43,7 @@ class VehiclesController extends Controller {
 
                 $q->where('model','LIKE', '%' . request()->get('search') . '%');
 
-            })->when(filled($sort),function ($q) use ($order){
-
-                $q->orderBy($order ?? 'created_at', request('sort') ?? 'desc');
-            });
+            })->orderBy($order, request('sort') ?? 'desc');
 
         $index['data']= $q->paginate(request('limit') ?? 15);
 
@@ -90,7 +87,7 @@ class VehiclesController extends Controller {
 		VehicleModel::find($request->get('id'))->income()->delete();
 		VehicleModel::find($request->get('id'))->expense()->delete();
 		VehicleModel::find($request->get('id'))->delete();
-		VehicleReviewModel::where('vehicle_id', $request->get('id'))->delete();
+//		VehicleReviewModel::where('vehicle_id', $request->get('id'))->delete();
 
 		ServiceReminderModel::where('vehicle_id', $request->get('id'))->delete();
 		FuelModel::where('vehicle_id', $request->get('id'))->delete();
