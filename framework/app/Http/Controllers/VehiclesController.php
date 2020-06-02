@@ -244,7 +244,8 @@ class VehiclesController extends Controller {
 
 		$vehicle_id = $vehicle;
 
-		return redirect("vehicles/" . $vehicle_id . "/edit?tab=vehicle");
+//		return redirect("vehicles/" . $vehicle_id . "/edit?tab=vehicle");
+		return view('vehicles/index');
 	}
 
 	public function store_insurance(InsuranceRequest $request)
