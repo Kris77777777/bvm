@@ -104,7 +104,7 @@
                                 </td>
                                 <td>{{$row->make}}</td>
                                 <td>{{$row->model}}</td>
-                                <td>{{$row->types->displayname}}</td>
+                                <td>{{$row->types ? $row->types->displayname : ""}}</td>
                                 <td>{{$row->color}}</td>
                                 <td>{{$row->license_plate}}</td>
                                 <td>

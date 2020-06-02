@@ -82,7 +82,6 @@ class CustomerLocationController extends Controller
         $stations=Station::all();
         $directions=Direction::all();
         $customer_location = CustomerLocation::with('customer')->find($id);
-        dd($customer_location);
         $sub_customers=SubCustomer::where('customer_id',$customer_location->customer->id)->get();
         return view('customerLocation/edit',compact('sub_customers','customer_location','stations','provinces','directions'));
     }
