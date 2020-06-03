@@ -317,7 +317,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::get('/create', 'BookingController@create')->middleware('permission:booking-create');
         Route::post('/store', 'BookingController@store')->middleware('permission:booking-create');
         Route::delete('/{id}', 'BookingController@destroy')->middleware('permission:booking-delete');
-        Route::post('/{id}/cancel', 'BookingController@cancelBooking');
+        Route::post('/{id}/cancel', 'BookingController@cancelBooking')->middleware('permission:booking-cancel');
+        Route::post('/{id}/approve', 'BookingController@approveBooking')->middleware('permission:booking-approve');
         Route::post('/{id}/confirm', 'BookingController@confirmBooking')->middleware('permission:booking-confirm');
         Route::get('/{id}/quickbooking', 'BookingController@quickBooking')->middleware('permission:booking-create');
         Route::get('/list_quick_booking_info', 'BookingController@listQuickBooking')->middleware('permission:booking-read');

@@ -71,7 +71,7 @@ new Vue({
                     } else {
                         $.confirm({
                             title: 'Message!',
-                            content: 'Can not create booking!',
+                            content: res.data.message,
                             type: 'orange',
                             typeAnimated: true,
                             buttons: {

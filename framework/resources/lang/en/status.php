@@ -11,6 +11,7 @@ return [
         'booking' => [
             'created' => 'has <b>created</b> the booking',
             'canceled' => 'has <b>canceled</b> the booking',
+            'approved' => 'has <b>approved</b> the booking',
             'confirmed' => 'has <b>confirmed</b> the booking',
         ],
         'delivery' => [

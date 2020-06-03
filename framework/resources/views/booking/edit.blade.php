@@ -299,19 +299,22 @@
                                             </table>
                                         </div>
                                     </div>
-                                    @if($booking->status == 'pending')
-                                        <br>
-                                        <div class="blank"></div>
-                                        <div class="col-md-12">
+                                    <br>
+                                    <div class="blank"></div>
+                                    <div class="col-md-12">
+                                        @if($booking->status == 'pending')
                                             <button type="submit" @click="is_confirm = false;"
                                                     class="btn btn-info">Save
                                             </button>
+                                        @endif
+
+                                        @if(in_array($booking->status, ['pending', 'approved']) && checkUserPermission($user_per, 'booking-confirm'))
                                             <button type="submit" @click="is_confirm = true;"
-                                                    class="btn btn-success">Confirm
+                                                class="btn btn-success">Confirm
                                             </button>
-                                            <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
-                                        </div>
-                                    @endif
+                                        @endif
+                                        <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
+                                    </div>
                                     </form>
                                 </div>
 

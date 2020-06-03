@@ -258,7 +258,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(8)->actions()->sync([1,2,3,4]);
         Module::find(9)->actions()->sync([1]); // Driver Log
         Module::find(10)->actions()->sync([1,2,3,4]);
-        Module::find(11)->actions()->sync([1,2,3,4,8]);
+        Module::find(11)->actions()->sync([1,2,3,14,9,8]);// Booking
         Module::find(12)->actions()->sync([1,2,3,4]);
         Module::find(13)->actions()->sync([1,2,3,14,8,9]);//Prepare Delivery
         Module::find(14)->actions()->sync([1,2,3,4]);
@@ -285,8 +285,8 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(35)->actions()->sync([1,2]);//issue
         Module::find(36)->actions()->sync([1,2]);//feedback
         Module::find(37)->actions()->sync([15,16,17,18,19]);//notification
-        Module::find(38)->actions()->sync([1]);//feedback
-        Module::find(39)->actions()->sync([1]);//feedback
+        Module::find(38)->actions()->sync([1]);//product-stock-qty-status
+        Module::find(39)->actions()->sync([1]);//vehicles-&-compartments-availability-statu
 
         /**
          *  Admin Role

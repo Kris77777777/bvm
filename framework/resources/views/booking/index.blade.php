@@ -199,6 +199,7 @@
                                 @switch ($booking->status)
                                 @case('pending')
                                 @break
+                                @case('approved')
                                 @case('confirmed')
                                         color:#3674B3;
                                 @break
@@ -236,21 +237,27 @@
                                                             class="fa fa-print"></i> @lang('fleet.print')</a>
                                             @endif
 
-                                            @if(checkUserPermission($user_per, 'booking-confirm'))
-                                                @if($booking->status == 'pending' || $booking->can_confirm != 1)
-                                                    <a class="dropdown-item" data-id="{{$booking->id}}"
-                                                       data-toggle="modal" data-target="#myModal-{{$booking->id}}">
-                                                        <span class="fa fa-check-square-o" aria-hidden="true"
-                                                              style="color: DodgerBlue;font-size:18px"></span>
-                                                        @lang('fleet.confirm')
-                                                    </a>
-                                                @endif
+                                            @if($booking->can_confirm && in_array($booking->status, ['pending', 'approved']) && checkUserPermission($user_per, 'booking-confirm'))
+                                                <a class="dropdown-item" data-id="{{$booking->id}}"
+                                                   data-toggle="modal" data-target="#myModal-{{$booking->id}}">
+                                                    <span class="fa fa-check-square-o" aria-hidden="true"
+                                                          style="color: #1e90ff;font-size:18px"></span>
+                                                    @lang('fleet.confirm')
+                                                </a>
                                             @endif
 
-                                            @if(checkUserPermission($user_per, 'booking-delete'))
-                                                @if($booking->status == 'pending')
+                                            @if($booking->status == 'pending')
+                                                @if($booking->can_confirm && checkUserPermission($user_per, 'booking-approve'))
                                                     <a class="dropdown-item" href="" data-toggle="modal"
-                                                       data-target="#deleteModal-{{$booking->id}}">
+                                                       data-target="#approveModal-{{$booking->id}}">
+                                                    <span class="fa fa-check-square-o" aria-hidden="true"
+                                                          style="color: #1e90ff;font-size:18px"></span>
+                                                        @lang('fleet.approve')
+                                                    </a>
+                                                @endif
+                                                @if(checkUserPermission($user_per, 'booking-cancel'))
+                                                    <a class="dropdown-item" href="" data-toggle="modal"
+                                                       data-target="#cancelModal-{{$booking->id}}">
                                                         <span class="fa fa-ban" aria-hidden="true"
                                                               style="color: #dd4b39"></span>
                                                         @lang('fleet.cancel')
@@ -299,7 +306,7 @@
                                 </td>
                             </tr>
 
-                            @if($booking->status == 'pending' || $booking->can_confirm != 1)
+                            @if($booking->can_confirm && in_array($booking->status, ['pending', 'approved']) && checkUserPermission($user_per, 'booking-confirm'))
                                 <div id="myModal-{{$booking->id}}" class="modal fade" role="dialog">
                                     <div class="modal-dialog">
                                         <!-- Modal content-->
@@ -325,28 +332,55 @@
                             @endif
 
                             @if($booking->status == 'pending')
-                                <div id="deleteModal-{{$booking->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <!-- Modal content-->
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">@lang('fleet.cancel_booking')</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>@lang('fleet.confirm_cancel')</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button id="del_btn" class="btn btn-danger" type="button"
-                                                        onclick="cancel_booking({{$booking->id}})">@lang('fleet.confirm')
-                                                </button>
-                                                <button type="button" class="btn btn-default"
-                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                @if($booking->can_confirm && checkUserPermission($user_per, 'booking-approve'))
+                                    <div id="approveModal-{{$booking->id}}" class="modal fade" role="dialog">
+                                        <div class="modal-dialog">
+                                            <!-- Modal content-->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">@lang('fleet.approve') Booking</h4>
+                                                    <button type="button" class="close" data-dismiss="modal">&times;
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Are sure to approve booking?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button id="del_btn" class="btn btn-danger" type="button"
+                                                            onclick="approve_booking({{$booking->id}})">Yes
+                                                    </button>
+                                                    <button type="button" class="btn btn-default"
+                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                @endif
+
+                                @if(checkUserPermission($user_per, 'booking-cancel'))
+                                    <div id="cancelModal-{{$booking->id}}" class="modal fade" role="dialog">
+                                        <div class="modal-dialog">
+                                            <!-- Modal content-->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">@lang('fleet.cancel_booking')</h4>
+                                                    <button type="button" class="close" data-dismiss="modal">&times;
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>@lang('fleet.confirm_cancel')</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button id="del_btn" class="btn btn-danger" type="button"
+                                                            onclick="cancel_booking({{$booking->id}})">Yes
+                                                    </button>
+                                                    <button type="button" class="btn btn-default"
+                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
                             @endif
                         @empty
                             <tr>
@@ -385,6 +419,61 @@
                     $.confirm({
                         title: 'Message!',
                         content: 'Confirm booking successfully!',
+                        type: 'green',
+                        typeAnimated: true,
+                        buttons: {
+                            ok: {
+                                text: 'ok',
+                                btnClass: 'btn-green',
+                                action: function(){
+                                    location.reload();
+                                }
+                            },
+                        }
+                    });
+                } else {
+                    $.confirm({
+                        title: 'Message!',
+                        content: data.message,
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
+                }
+            }).fail(function (e) {
+                console.log(e);
+                $.confirm({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                    type: 'orange',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
+                });
+            });
+        }
+
+        function approve_booking(booking_id) {
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/booking/' + booking_id + '/approve',
+                type: 'POST',
+                data: {id: booking_id},
+                dataType: 'json',
+            }).done(function (data) {
+                if (data.success) {
+                    $.confirm({
+                        title: 'Message!',
+                        content: 'Approved booking successfully!',
                         type: 'green',
                         typeAnimated: true,
                         buttons: {
