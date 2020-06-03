@@ -111,7 +111,7 @@
         <?php if(session()->has('warning')): ?>
         $.confirm({
             title: 'Message!',
-            content: 'Please select at lease one  ' +
+            content: 'Please select at least one  ' +
                 'check box below!',
             type: 'orange',
             typeAnimated: true,

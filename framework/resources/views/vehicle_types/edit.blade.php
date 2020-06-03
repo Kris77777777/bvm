@@ -103,12 +103,13 @@ input:checked + .slider:before {
  </div>
 <div class="form-group col-md-4">
  {!! Form::label('icon', __('fleet.icon_img'), ['class' => 'form-label']) !!}&nbsp;
- @if($vehicle_type->icon != null)
- <a href="{{asset('/uploads/'.$vehicle_type->icon)}}" target="blank">@lang('fleet.view')</a>
- @endif
 <br>
 {{-- {!! Form::file('icon',null,['class' => 'form-control']) !!}--}}
-    <input type="file" name="icon" accept=".png, .jpg, .jpeg">
+    <input type="file" name="icon" onchange="openFileIconImage(event)" accept=".png, .jpg, .jpeg" class="form-control"><br>
+    @if($vehicle_type->icon != null)
+        {{-- <a href="{{asset('/uploads/'.$vehicle_type->icon)}}" target="blank">@lang('fleet.view')</a>--}}
+        <img src="{{asset('uploads/'.$vehicle_type->icon)}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_icon_image">
+    @endif
 </div>
  <div class="form-group col-md-4">
  {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -150,5 +151,16 @@ input:checked + .slider:before {
       radioClass   : 'iradio_flat-green'
     });
 });
+
+  var openFileIconImage=function (event) {
+      var input = event.target;
+      var reader = new FileReader();
+      reader.onload = function () {
+          var dataURL = reader.result;
+          var output = document.getElementById('show_icon_image');
+          output.src = dataURL;
+      };
+      reader.readAsDataURL(input.files[0]);
+  }
 </script>
 @endsection

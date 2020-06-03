@@ -114,7 +114,7 @@
                                             <label>Image</label>
                                             <input type="file" name="product_image" class="form-control"
                                                    id="product_image" onchange='openFile(event)'
-                                                   accept=".png, .jpg, .jpeg">
+                                                   accept=".png, .jpg, .jpeg"><br>
                                             @if($product->image != null)
                                                 <img src="{{URL::to('./uploads')}}/{{$product->image}}"
                                                      class="img-thumbnail" style='width: 70px;height: 70px;'

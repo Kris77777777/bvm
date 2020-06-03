@@ -132,12 +132,14 @@
                             </div>
                             <div class="form-group">
                                 <label>Profile image</label>
-                                @if($user->getMeta('profile_image') != null)
-                                    <a href="{{ asset('uploads/'.$user->getMeta('profile_image')) }}" target="_blank"
-                                       class="col-xs-3 control-label">View</a>
-                                @endif
+
                                 <br>
-                                <input class="form-control" type="file" name="profile_image" accept=".png, .jpg, .jpeg">
+                                <input class="form-control" type="file" name="profile_image" accept=".png, .jpg, .jpeg" onchange="openFileProfileImage(event)"><br>
+                                @if($user->getMeta('profile_image') != null)
+{{--                                    <a href="{{ asset('uploads/'.$user->getMeta('profile_image')) }}" target="_blank"--}}
+{{--                                       class="col-xs-3 control-label">View</a>--}}
+                                    <img src="{{asset('uploads/'.$user->getMeta('profile_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_profile_image">
+                                @endif
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -199,5 +201,16 @@
 
 
         });
+
+        var openFileProfileImage=function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show_profile_image');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
     </script>
 @endsection
