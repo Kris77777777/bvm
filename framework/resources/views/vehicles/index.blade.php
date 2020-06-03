@@ -141,11 +141,11 @@
                                                                             style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
                                                 @endif
-                                            <a class="dropdown-item openBtn"  href="" data-id="{{$row->id}}" data-toggle="modal"
-                                               data-target="#myModal2" id="openBtn">
-                                                <span class="fa fa-eye" aria-hidden="true"
-                                                      style="color: #398439"></span> @lang('fleet.view_vehicle')
-                                            </a>
+{{--                                            <a class="dropdown-item openBtn"  href="" data-id="{{$row->id}}" data-toggle="modal"--}}
+{{--                                               data-target="#myModal2" id="openBtn">--}}
+{{--                                                <span class="fa fa-eye" aria-hidden="true"--}}
+{{--                                                      style="color: #398439"></span> @lang('fleet.view_vehicle')--}}
+{{--                                            </a>--}}
 
 
                                         </div>

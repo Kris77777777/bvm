@@ -99,7 +99,7 @@
                 </div>
 
                 <div class="card-body">
-                    {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'accountForm']) !!}
+                    {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'vehicle_form']) !!}
                     {!! Form::hidden('user_id',Auth::user()->id) !!}
                     <div class="card card-success">
                         <div class="card-header">
@@ -345,7 +345,8 @@
                         <div style=" margin-bottom: 20px;" class="col-md-12">
                             <div class="form-group" style="margin-top: 15px;">
                                 <div class="col-xs-6 col-xs-offset-3">
-                                    {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+{{--                                    {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}--}}
+                                    <button type="submit" id="submitButton" class="btn btn-success">Save</button>
                                     <a href="{{url("vehicles")}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>
@@ -468,6 +469,17 @@
                 radioClass: 'iradio_flat-green'
             });
 
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#vehicle_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
         });
     </script>
 @endsection

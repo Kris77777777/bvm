@@ -29,7 +29,7 @@
                     <h3 class="card-title">@lang('menu.addProduct')</h3>
                 </div>
                 <div class="card-body">
-                    <form  method="post" class="form-horizontal" action="{{url('product\store')}}" enctype="multipart/form-data">
+                    <form  method="post" class="form-horizontal" id="product_form" action="{{url('product\store')}}" enctype="multipart/form-data">
                     <div class="card card-success">
                         <div class="card-header">
                             <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
@@ -86,7 +86,7 @@
                                 </div>
                             </div>
                         <div class="col-md-12">
-                            <button type="submit" class="btn btn-success">@lang(('fleet.saveProduct'))</button>
+                            <button type="submit" class="btn btn-success" id="submitButton">@lang(('fleet.saveProduct'))</button>
                             <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>
                         </div>
@@ -99,4 +99,15 @@
 @section("script")
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#product_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
+    </script>
 @endsection
