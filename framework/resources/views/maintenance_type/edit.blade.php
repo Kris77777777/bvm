@@ -38,7 +38,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Logo</label>
-                                            <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)' required  accept=".png, .jpg, .jpeg">
+                                            <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)' required  accept=".png, .jpg, .jpeg"><br>
                                             @if($maintenance_type->icon != null)
                                                 <img src="{{URL::to('./uploads')}}/{{$maintenance_type->icon}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
                                                 <input type="hidden" name="old_icon" value="{{$maintenance_type->icon}}" id='old_icon'>

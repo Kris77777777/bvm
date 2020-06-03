@@ -29,11 +29,12 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('image', __('fleet.picture'), ['class' => 'form-label']) !!}
-                                @if($data->image != null)
-                                    <a href="{{asset('uploads/'.$data->image)}}" target="_blank"> (View)</a>
-                                @endif
                                 <br>
-                                <input type="file" class="form-control" name="image" accept=".png, .jpg, .jpeg">
+                                <input type="file" class="form-control" name="image" accept=".png, .jpg, .jpeg" onchange="openFile(event)"><br>
+                                @if($data->image != null)
+{{--                                    <a href="{{asset('uploads/'.$data->image)}}" target="_blank"> (View)</a>--}}
+                                    <img src="{{URL::to('./uploads')}}/{{$data->image}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
+                                @endif
                             </div>
 
                             <div class="form-group">
@@ -222,5 +223,16 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         });
+
+        var openFile = function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
+        };
     </script>
 @endsection

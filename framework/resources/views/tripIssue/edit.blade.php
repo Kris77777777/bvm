@@ -90,7 +90,7 @@
                             <div class="form-group">
                                 <label>Logo</label>
                                 <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)'
-                                       accept=".png, .jpg, .jpeg">
+                                       accept=".png, .jpg, .jpeg"><br>
                                 @if($trip_issue->icon != null)
                                     <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}" class="img-thumbnail"
                                          style='width: 70px;height: 70px;' id="show">

@@ -32,11 +32,12 @@
   <div class="col-md-6">
   	<div class="form-group">
      {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}
-      @if($data->photo != null)
-        <a href="{{ asset('uploads/'.$data->photo) }}" target="_blank">View</a>
-      @endif
       <br>
-        <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg">
+        <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg" onchange="openFile(event)"><br>
+        @if($data->photo != null)
+            {{--        <a href="{{ asset('uploads/'.$data->photo) }}" target="_blank">View</a>--}}
+            <img src="{{URL::to('./uploads')}}/{{$data->photo}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
+        @endif
    </div>
   </div>
 
@@ -194,5 +195,16 @@
       $('#udf1').val("");
     }
   });
+
+  var openFile = function (event) {
+      var input = event.target;
+      var reader = new FileReader();
+      reader.onload = function () {
+          var dataURL = reader.result;
+          var output = document.getElementById('show');
+          output.src = dataURL;
+      };
+      reader.readAsDataURL(input.files[0]);
+  };
 </script>
 @endsection

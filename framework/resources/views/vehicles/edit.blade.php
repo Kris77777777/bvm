@@ -246,12 +246,13 @@
 
                                     <div class="form-group">
                                         {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
-                                        @if($vehicle->vehicle_image != null)
-                                            <a href="{{ asset('uploads/'.$vehicle->vehicle_image) }}" target="_blank"
-                                               class="col-xs-3 control-label">View</a>
-                                        @endif
                                         <br>
-                                            <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg">
+                                            <input type="file" name="vehicle_image" class="form-control" accept=".png, .jpg, .jpeg" onchange="openFileVehicleImage(event)"><br>
+                                        @if($vehicle->vehicle_image != null)
+                                            {{--                                            <a href="{{ asset('uploads/'.$vehicle->vehicle_image) }}" target="_blank"--}}
+                                            {{--                                               class="col-xs-3 control-label">View</a>--}}
+                                            <img src="{{asset('uploads/'.$vehicle->vehicle_image)}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_vehicle_image">
+                                        @endif
                                     </div>
                                 </div>
 
@@ -784,6 +785,17 @@
             }).fail(function() {
                 location.reload();
             });
+        }
+
+        var openFileVehicleImage=function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show_vehicle_image');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
         }
     </script>
 @endsection
