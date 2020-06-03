@@ -29,7 +29,7 @@
                             </ul>
                         </div>
                     @endif
-                    <form method="post" class="form-horizontal" action="{{url('tank\store')}}"
+                    <form method="post" id="tank_form" class="form-horizontal" action="{{url('tank\store')}}"
                           enctype="multipart/form-data">
                         {{ csrf_field() }}
                         <div class="card card-success">
@@ -147,15 +147,27 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="submit" id="submitButton" class="btn btn-success">Save</button>
                             <a href="{{url('tank')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
-                        </div>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
     </div>
+@endsection
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#tank_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
+    </script>
 @endsection

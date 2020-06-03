@@ -29,7 +29,7 @@
                             </ul>
                         </div>
                     @endif
-                        <form method="post" class="form-horizontal" action="{{url('station\store')}}"
+                        <form method="post" id="station_form" class="form-horizontal" action="{{url('station\store')}}"
                               enctype="multipart/form-data">
                             {{ csrf_field() }}
                     <div class="card card-success">
@@ -120,7 +120,7 @@
                             </div>
                             </div>
                             <div class="col-md-12">
-                                <button type="submit" class="btn btn-success">Save</button>
+                                <button type="submit" id="submitButton" class="btn btn-success">Save</button>
                                 <a href="{{url('station')}}">
                                     <button type="button" class="btn btn-secondary">Back</button>
                                 </a>
@@ -144,5 +144,16 @@
             .on('select2:unselect', function (e) {
                 maintenance_vue.removeMaintenanceType($(this).data('id'), e.params.data.id);
             });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#station_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
     </script>
 @endsection

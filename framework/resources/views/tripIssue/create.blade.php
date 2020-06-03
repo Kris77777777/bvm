@@ -29,7 +29,7 @@
                             </ul>
                         </div>
                     @endif
-                    <form method="post" class="form-horizontal" action="{{url('trip_issue\store')}}"
+                    <form method="post" id="trip_issue_form" class="form-horizontal" action="{{url('trip_issue\store')}}"
                           enctype="multipart/form-data">
                         {{ csrf_field() }}
                         <div class="card card-success">
@@ -96,7 +96,7 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="submit" id="submitButton" class="btn btn-success">Save</button>
                             <a href="{{url('trip_issue')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
@@ -136,5 +136,16 @@
                 img.src = _URL.createObjectURL(input.files[0]);
             }
         }
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#trip_issue_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
     </script>
 @endsection
