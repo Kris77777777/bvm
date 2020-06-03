@@ -186,10 +186,10 @@
                             <div class="form-group">
                                 {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 {{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
-                                 <input type="file" name="driver_image" class="form-control" accept=".png, .jpg, .jpeg">
+                                 <input type="file" name="driver_image" class="form-control" accept=".png, .jpg, .jpeg" onchange="openFileDriverImage(event)">
                                 @if($driver->getMeta('driver_image') != null)
                                     {{--                                    <a href="{{ asset('uploads/'.$driver->getMeta('driver_image')) }}" target="_blank">View</a>--}}
-                                    <img src="{{asset('uploads/'.$driver->getMeta('driver_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;'>
+                                    <img src="{{asset('uploads/'.$driver->getMeta('driver_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_driver_image">
                                 @endif
                             </div>
                         </div>
@@ -197,11 +197,11 @@
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="documents" class="form-control">
+                                <input type="file" name="documents" class="form-control" onchange='openFileDocument(event)'>
                                 @if($driver->getMeta('documents') != null)
                                     {{--                                    <a href="{{ asset('uploads/'.$driver->getMeta('documents')) }}"--}}
                                     {{--                                       target="_blank">View</a>--}}
-                                    <img src="{{asset('uploads/'.$driver->getMeta('documents'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;'>
+                                    <img src="{{asset('uploads/'.$driver->getMeta('documents'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_document">
                                 @endif
                             </div>
                         </div>
@@ -209,10 +209,10 @@
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="license_image" class="form-control" accept=".png, .jpg, .jpeg">
+                                <input type="file" name="license_image" class="form-control" accept=".png, .jpg, .jpeg" onchange='openFile(event)'>
                                 @if($driver->getMeta('license_image') != null)
                                     {{--                                    <a href="{{ asset('uploads/'.$driver->getMeta('license_image')) }}" target="_blank">View</a>--}}
-                                    <img src="{{asset('uploads/'.$driver->getMeta('license_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;'>
+                                    <img src="{{asset('uploads/'.$driver->getMeta('license_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
                                 @endif
                             </div>
                         </div>
@@ -269,5 +269,36 @@
             });
 
         });
+
+        var openFile = function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
+        };
+        var openFileDocument=function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show_document');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+        var openFileDriverImage=function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show_driver_image');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
     </script>
 @endsection
