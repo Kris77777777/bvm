@@ -9,6 +9,7 @@ use App\Model\VehicleModel;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class DailyInspectionController extends Controller
 {
@@ -74,16 +75,21 @@ class DailyInspectionController extends Controller
         ]);
 
         $daily_inspection = DailyInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note') + ['created_by' => auth()->user()->id]);
+        if(blank($request->question_ids )){
+            Session::put('warning', true);
 
-        $data= [];
-        foreach ($request->question_ids as $key => $question_id)
-        {
-            $data[$key] = [
-                'answer' => $question_id,
-                'note' => $request->question_notes[$key]
-            ];
+            return  back()->withInput($request->input());
         }
 
+        $data= [];
+        if(isset($request->question_ids )) {
+            foreach ($request->question_ids as $key => $question_id) {
+                $data[$key] = [
+                    'answer' => $question_id,
+                    'note' => $request->question_notes[$key]
+                ];
+            }
+        }
         $daily_inspection->answers()->sync($data);
 
         DB::commit();

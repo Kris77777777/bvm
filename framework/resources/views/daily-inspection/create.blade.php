@@ -107,6 +107,22 @@
                 radioClass: 'iradio_flat-green'
             });
         });
+
+        <?php if(session()->has('warning')): ?>
+        $.confirm({
+            title: 'Message!',
+            content: 'Please select at lease one  ' +
+                'check box below!',
+            type: 'orange',
+            typeAnimated: true,
+            buttons: {
+                close: {
+                    text: 'close',
+                },
+            }
+        });
+        <?php (session()->forget('warning')); ?>
+        <?php endif; ?>
     </script>
 @endsection
 
