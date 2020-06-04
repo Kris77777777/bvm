@@ -36,21 +36,21 @@ class ProductController extends Controller
     {
 
         try {
-            if ($request->product_image != null) {
+            if ($request->image != null) {
                 Product::create([
-                    'name' => $request->product_name,
-                    'code' => $request->product_code,
-                    'description' => $request->product_description,
-                    'name_kh' => $request->product_name_kh,
+                    'name' => $request->name,
+                    'code' => $request->code,
+                    'description' => $request->description,
+                    'name_kh' => $request->name_kh,
                     'status' => '1',
-                    'image' => MediaLib::getFileNameFromInput('product_image')
+                    'image' => MediaLib::getFileNameFromInput('image')
                 ]);
             } else {
                 ​​Product::create([
-                    'name' => $request->product_name,
-                    'code' => $request->product_code,
-                    'description' => $request->product_description,
-                    'name_kh' => $request->product_name_kh,
+                    'name' => $request->name,
+                    'code' => $request->code,
+                    'description' => $request->description,
+                    'name_kh' => $request->name_kh,
                     'status' => '1',
                     'image' => ""
                 ]);
@@ -83,7 +83,7 @@ class ProductController extends Controller
         try {
             $validatedData = $request->validate([
                 'product_name' => 'required',
-                'product_code' => 'required',
+                'code' => 'required|unique:products',
                 'product_name_kh' => 'required'
             ]);
             if ($request->product_image != null) {

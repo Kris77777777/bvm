@@ -57,7 +57,7 @@
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">@lang('fleet.product_name')</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            <input type="text" name="product_name_kh" required class="form-control" placeholder="Enter name">
+                                            <input type="text" name="name_kh" value="{{old('name_kh')}}" required class="form-control" placeholder="Enter name">
                                         </div>
                                     </div>
                                 </div>
@@ -71,18 +71,18 @@
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="product_code" required class="form-control" placeholder="Enter code" required >
+                                        <input type="text" name="code" value="{{old('code')}}" required class="form-control" placeholder="Enter code" required >
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <label>Image</label><b style="color: red">*</b>
-                                <input type="file" name="product_image" class="form-control" required  accept=".png, .jpg, .jpeg">
+                                <input type="file" name="image" class="form-control" value="{{old('image')}}" required  accept=".png, .jpg, .jpeg">
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">@lang('fleet.description')</label>
-                                    <textarea class="form-control" name="product_description" rows="5" v-model="product.description" ></textarea>
+                                    <textarea class="form-control" name="description" value="{{old('descript')}}" rows="5" v-model="product.description" ></textarea>
                                 </div>
                             </div>
                         <div class="col-md-12">
