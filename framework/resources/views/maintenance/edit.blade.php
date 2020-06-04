@@ -157,17 +157,17 @@
                     </div>
 
                     <div class="col-md-12">
-                        <table class="table table-striped">
+                        <table class="table table-striped table-bordered">
                             <thead>
                             <tr>
-                                <th width="30px">No</th>
-                                <th width="250px">Vendor</th>
-                                <th width="125px">Amount ($)</th>
-                                <th>Note</th>
-                                <th width="250px">Maintenance Types</th>
-                                <th width="250px">Reference</th>
-                                <th width="185px">Status</th>
-                                <th width="170px">Action</th>
+                                <th width="1%">No</th>
+                                <th width="15%">Vendor</th>
+                                <th width="9%">Amount ($)</th>
+                                <th width="25%">Note</th>
+                                <th width="20%">Maintenance Types</th>
+                                <th width="15%">Reference</th>
+                                <th width="12%">Status</th>
+                                <th width="3%">Action</th>
                             </tr>
                             </thead>
                             <tbody>
