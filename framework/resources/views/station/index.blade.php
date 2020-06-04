@@ -71,11 +71,11 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $station)
                             <tr>
-                                <td>{{$data->firstItem()+$index}}</td>
-                                <td>{{$station->code}}</td>
-                                <td>{{$station->name}}</td>
-                                <td>{{number_format($station->maximum_storage_capacity,2,'.',',')}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
+                               <td class="td">{{$station->code}}</td>
+                               <td class="td">{{$station->name}}</td>
+                               <td class="td">{{number_format($station->maximum_storage_capacity,2,'.',',')}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

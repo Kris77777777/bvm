@@ -76,25 +76,25 @@
 
                         @forelse($data as $index => $row)
                             <tr>
-                                <td>{{$data->firstItem()+$index}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
+                               <td class="td">
                                     @if($row->icon != null)
                                         <img src="{{url('uploads/'.$row->icon)}}" height="70px" width="70px">
                                     @else
                                         <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td>{{$row->vehicletype}}</td>
-                                <td>{{$row->displayname}}</td>
-                                <td>{{$row->seats}}</td>
-                                <td>
+                               <td class="td">{{$row->vehicletype}}</td>
+                               <td class="td">{{$row->displayname}}</td>
+                               <td class="td">{{$row->seats}}</td>
+                               <td class="td">
                                     @if($row->isenable == 1)
                                         YES
                                     @else
                                         NO
                                     @endif
                                 </td>
-                                <td>
+                               <td class="td">
                                     <div class="btn-group">
 
                                         <button type="button" class="btn btn-success dropdown-toggle"

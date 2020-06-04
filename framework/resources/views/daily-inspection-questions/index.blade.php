@@ -88,10 +88,10 @@
                         <tbody id="tbl_body">
                         @forelse($data as $key => $list)
                             <tr>
-                                <td>{{ $data->firstItem() + $key }}</td>
-                                <td>{{ $list->name }}</td>
-                                <td>{{ $list->sort }}</td>
-                                <td>
+                               <td class="td">{{ $data->firstItem() + $key }}</td>
+                               <td class="td">{{ $list->name }}</td>
+                               <td class="td">{{ $list->sort }}</td>
+                               <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['daily-inspection-question-update', 'daily-inspection-question-delete']))
                                         <div class="btn-group"><button type="button" class="btn btn-success dropdown-toggle"
                                                     data-toggle="dropdown">

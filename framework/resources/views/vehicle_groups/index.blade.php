@@ -70,21 +70,21 @@
                         <tbody id="tbl_body">
                         @foreach($data as $index => $row)
                             <tr>
-                                <td>{{$data->firstItem()+$index}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
+                               <td class="td">
                                     {{$row->name}}
                                 </td>
-                                <td>
+                               <td class="td">
                                     {{$row->description}}
                                 </td>
-                                <td>
+                               <td class="td">
                                     @php($v = DB::table('vehicles')->where('group_id',$row->id)->where('deleted_at',null)->count('group_id'))
                                     {{$v}}
                                 </td>
-                                <td>
+                               <td class="td">
                                     @php($u = DB::table('users')->where('group_id',$row->id)->where('deleted_at',null)->count('group_id'))
                                     {{$u}}</td>
-                                <td>
+                               <td class="td">
                                     <div class="btn-group">
 
                                         <button type="button" class="btn btn-success dropdown-toggle"

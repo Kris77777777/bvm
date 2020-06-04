@@ -73,7 +73,7 @@
                         <tbody id="tbl_body">
                         @forelse($data as $row)
                             <tr>
-                                <td>
+                               <td class="td">
                                     @if($row->photo != null)
                                         <img src="{{url('uploads/'.$row->photo)}}" height="70px" width="70px">
                                     @else
@@ -81,20 +81,20 @@
                                     @endif
 
                                 </td>
-                                <td>
+                               <td class="td">
                                     {{$row->name}}
                                 </td>
-                                <td>{{$row->type}}</td>
-                                <td>
+                               <td class="td">{{$row->type}}</td>
+                               <td class="td">
                                     {{$row->phone}}
                                 </td>
-                                <td>{{$row->address1}}
+                               <td class="td">{{$row->address1}}
                                     <br>
                                     {{$row->address2}}
                                 </td>
-                                <td>{{$row->email}}</td>
+                               <td class="td">{{$row->email}}</td>
 
-                                <td>
+                               <td class="td">
                                     <div class="btn-group">
 
                                         <button type="button" class="btn btn-success dropdown-toggle"

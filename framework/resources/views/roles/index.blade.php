@@ -66,11 +66,11 @@
                         <tbody id="tbl_body">
                             @forelse ($data as $index => $list)
                                 <tr>
-                                    <td>{{ $data->firstItem() + $index }}</td>
-                                    <td>{{ $list->name }}</td>
-                                    <td>{{ $list->description }}</td>
-                                    <td>{{ $list->enable_status ? 'Active' : 'Inactive' }}</td>
-                                    <td>
+                                    <td class="td">{{ $data->firstItem() + $index }}</td>
+                                    <td class="td">{{ $list->name }}</td>
+                                    <td class="td">{{ $list->description }}</td>
+                                    <td class="td">{{ $list->enable_status ? 'Active' : 'Inactive' }}</td>
+                                    <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
                                                     data-toggle="dropdown">

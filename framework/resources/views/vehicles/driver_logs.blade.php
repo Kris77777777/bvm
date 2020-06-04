@@ -66,10 +66,10 @@
                       <tbody id="tbl_body">
                       @foreach($data as $index => $row)
                         <tr>
-                          <td>{{$data->firstItem() + $index}}</td>
-                          <td>{{$row->vehicle->make ?? ''}} - {{$row->vehicle->model ?? ''}} - {{$row->vehicle->license_plate ?? ''}}</td>
-                          <td>{{$row->driver->name ?? '' }}</td>
-                          <td>{{formatDateTime($row->date)}}</td>
+                         <td class="td">{{$data->firstItem() + $index}}</td>
+                         <td class="td">{{$row->vehicle->make ?? ''}} - {{$row->vehicle->model ?? ''}} - {{$row->vehicle->license_plate ?? ''}}</td>
+                         <td class="td">{{$row->driver->name ?? '' }}</td>
+                         <td class="td">{{formatDateTime($row->date)}}</td>
                         </tr>
                       @endforeach
                       </tbody>

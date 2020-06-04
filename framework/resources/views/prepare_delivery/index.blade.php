@@ -5,7 +5,7 @@
 @endsection
 
 @section('extra_css')
-    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">
+{{--    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">--}}
 @endsection
 
 @section('content')
@@ -150,16 +150,16 @@
                         <tbody>
                         @forelse($data as $key => $list)
                             <tr class="breakrow">
-                                <td class="btn_detail">
+                                <td class="btn_detail td">
                                     <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
-                                <td>{{ $data->firstItem() + $key }}</td>
-                                <td>{{ $list->id }}</td>
-                                <td>{{ $list->vehicle->license_plate ?? null }}</td>
-                                <td>{{ $list->direction->name ?? null }}</td>
-                                <td>{{ formatDateTime($list->delivery_date) }}</td>
-                                <td>{{ formatDateTime($list->expected_date) }}</td>
-                                <td>{{ $list->status == 'canceled' ? $list->canceled_bookings->count() : $list->bookings->count() }}</td>
+                                <td class="td">{{ $data->firstItem() + $key }}</td>
+                                <td class="td">{{ $list->id }}</td>
+                                <td class="td">{{ $list->vehicle->license_plate ?? null }}</td>
+                                <td class="td">{{ $list->direction->name ?? null }}</td>
+                                <td class="td">{{ formatDateTime($list->delivery_date) }}</td>
+                                <td class="td">{{ formatDateTime($list->expected_date) }}</td>
+                                <td class="td">{{ $list->status == 'canceled' ? $list->canceled_bookings->count() : $list->bookings->count() }}</td>
                                 <td style="text-transform: capitalize;
                                 @switch ($list->status)
                                 @case('preparation')
@@ -178,8 +178,8 @@
                                 @case('arrived_in_parking')
                                         color:#00ad4e;
                                 @endswitch
-                                        ">{{ str_replace('_', ' ', $list->status) }}</td>
-                                <td>
+                                        " class="td">{{ str_replace('_', ' ', $list->status) }}</td>
+                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
@@ -278,34 +278,34 @@
                                         @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
                                         @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
                                             <tr>
-                                                <td>
+                                                <td><b class="small_head">No:</b>&nbsp;
                                                     {{ $loop->iteration }}
                                                 </td>
-                                                <td>
+                                                <td><b class="small_head">Booking ID:</b>&nbsp;
                                                     {{ $booking->id }}
                                                 </td>
-                                                <td>
+                                                <td><b class="small_head">Product:</b>&nbsp;
                                                     {{ optional(optional($products[$booking->pivot->product_id])->first())->name }}
                                                 </td>
-                                                <td>
+                                                <td><b class="small_head">Compartment - Amount:</b>&nbsp;
                                                     @if (filled($compartments))
                                                         @php($compartment_id = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->prepare_delivery_compartment_id)
                                                         {{ optional(optional($compartments[$compartment_id])->first())->name . ' - ' . number_format(optional(optional($compartments[$compartment_id])->first())->amount,'2','.',',') }}
                                                     @endif
                                                 </td>
-                                                <td>
+                                                <td><b class="small_head">Customer:</b>&nbsp;
                                                     {{ $booking->customer->name ?? null }}
                                                 </td>
-                                                <td>
+                                                <td><b class="small_head">Booking:</b>&nbsp;
                                                     {{ formatDateTime($booking->created_at) }}
                                                 </td>
-                                                <td>
+                                                <td><b class="small_head">Expected Delivery Date:</b>&nbsp;
                                                     {{ formatDateTime($booking->expected_at) }}
                                                 </td>
                                                 @if($list->status == 'canceled')
-                                                    <td style="color: #FA8072">Canceled</td>
+                                                    <td style="color: #FA8072"><b class="small_head">Status:</b>&nbsp;Canceled</td>
                                                 @else
-                                                    <td style="text-transform: capitalize">{{ str_replace('_', ' ', $booking->pivot->status) }}</td>
+                                                    <td style="text-transform: capitalize"> <b class="small_head">Status:</b>&nbsp;{{ str_replace('_', ' ', $booking->pivot->status) }}</td>
                                                 @endif
                                             </tr>
                                         @endforeach
@@ -548,5 +548,5 @@
             });
         });
     </script>
-    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
+{{--    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>--}}
 @endsection

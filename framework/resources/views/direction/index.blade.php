@@ -70,10 +70,10 @@
                         <tbody id="tbl_body">
                         @foreach($data as $index => $direction)
                             <tr>
-                                <td>{{$index+1}}</td>
-                                <td>{{$direction->name}}</td>
-                                <td>{{$direction->description}}</td>
-                                <td>
+                               <td class="td">{{$index+1}}</td>
+                               <td class="td">{{$direction->name}}</td>
+                               <td class="td">{{$direction->description}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

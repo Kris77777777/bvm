@@ -69,8 +69,8 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $trip_issue)
                             <tr>
-                                <td>{{$data->firstItem()+$index}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
+                               <td class="td">
                                     @if($trip_issue->icon != null)
                                         <img src="{{URL::to('./uploads')}}/{{$trip_issue->icon}}"
                                              style='width: 70px;height: 70px;'>
@@ -78,9 +78,9 @@
                                         <img src="{{ asset("img/issue_image.jpg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td>{{$trip_issue->name}}</td>
-                                <td>{{$trip_issue->noted}}</td>
-                                <td>
+                               <td class="td">{{$trip_issue->name}}</td>
+                               <td class="td">{{$trip_issue->noted}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

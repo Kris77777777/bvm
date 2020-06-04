@@ -73,8 +73,8 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $row)
                             <tr>
-                                <td>{{ $data->firstItem() + $index}}</td>
-                                <td>
+                                <td class="td">{{ $data->firstItem() + $index}}</td>
+                                <td class="td">
                                     @if($row->getMeta('profile_image') != null)
                                         <img src="{{url('uploads/'.$row->getMeta('profile_image'))}}" height="70px"
                                              width="70px">
@@ -82,10 +82,10 @@
                                         <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td>{{$row->name}}</td>
-                                <td>{{$row->email}}</td>
-                                <td>{{formatDateTime($row->created_at)}}</td>
-                                <td>
+                                <td class="td">{{$row->name}}</td>
+                                <td class="td">{{$row->email}}</td>
+                                <td class="td">{{formatDateTime($row->created_at)}}</td>
+                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

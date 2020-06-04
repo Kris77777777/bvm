@@ -71,11 +71,11 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $province)
                             <tr>
-                                <td>{{$data->firstItem()+$index}}</td>
-                                <td>{{$province->code}}</td>
-                                <td>{{$province->name}}</td>
-                                <td>{{$province->noted}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
+                               <td class="td">{{$province->code}}</td>
+                               <td class="td">{{$province->name}}</td>
+                               <td class="td">{{$province->noted}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

@@ -95,18 +95,18 @@
                         <tbody>
                         @forelse($data as $key => $list)
                             <tr class="breakrow">
-                                <td class="btn_detail">
+                                <td class="btn_detail td">
                                     <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
-                                <td>{{ $data->firstItem() + $key }}</td>
-                                <td>{{ $list->vehicle->license_plate ?? 'N/A' }}</td>
-                                <td>{{ $list->truck_broken_date == '0000-00-00' ? null :formatDate($list->truck_broken_date) }}</td>
-                                <td>{{ $list->request_date == '0000-00-00' ? null : formatDate($list->request_date) }}</td>
-                                <td style="text-transform: capitalize;">{{ $list->creator->name ?? null }}</td>
-                                <td>{{ $list->completed_date == '0000-00-00' ? null :formatDate($list->completed_date) }}</td>
-                                <td>{{ number_format($list->maintenance_vendors->sum('amount'),'2','.',',') }}</td>
-                                <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif">{{ $list->status }}</td>
-                                <td>
+                                <td class="td">{{ $data->firstItem() + $key }}</td>
+                                <td class="td">{{ $list->vehicle->license_plate ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->truck_broken_date == '0000-00-00' ? null :formatDate($list->truck_broken_date) }}</td>
+                                <td class="td">{{ $list->request_date == '0000-00-00' ? null : formatDate($list->request_date) }}</td>
+                                <td style="text-transform: capitalize;" class="td">{{ $list->creator->name ?? null }}</td>
+                                <td class="td">{{ $list->completed_date == '0000-00-00' ? null :formatDate($list->completed_date) }}</td>
+                                <td class="td">{{ number_format($list->maintenance_vendors->sum('amount'),'2','.',',') }}</td>
+                                <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif" class="td">{{ $list->status }}</td>
+                                <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
@@ -178,12 +178,12 @@
                                         <tbody>
                                         @forelse ($list->maintenance_vendors as $maintenance_vendor)
                                             <tr>
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
-                                                <td>{{ number_format($maintenance_vendor->amount,'2','.',',') }}</td>
-                                                <td>{{ $maintenance_vendor->note }}</td>
+                                                <td><b class="small_head">No:</b>&nbsp;{{ $loop->iteration }}</td>
+                                                <td><b class="small_head">Vendor:</b>&nbsp;{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
+                                                <td><b class="small_head">Amount:</b>&nbsp;{{ number_format($maintenance_vendor->amount,'2','.',',') }}</td>
+                                                <td><b class="small_head">Note:</b>&nbsp;{{ $maintenance_vendor->note }}</td>
                                                 <td>
-                                                    <div class="row">
+                                                    <div class="row"><b class="small_head">Reference:</b>&nbsp;
                                                         @foreach($maintenance_vendor->maintenance_vendor_files as $file)
                                                             <div class="rounded-left rounded-right"
                                                                  style="background: rgb(233, 236, 239); margin-right: 2px; margin-top: 2px;">
@@ -196,7 +196,7 @@
                                                         @endforeach
                                                     </div>
                                                 </td>
-                                                <td>{{ $maintenance_vendor->status }}</td>
+                                                <td><b class="small_head">Status:</b>&nbsp;{{ $maintenance_vendor->status }}</td>
                                             </tr>
                                         @empty
                                             <tr>
@@ -236,5 +236,5 @@
             });
         });
     </script>
-    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
+{{--    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>--}}
 @endsection

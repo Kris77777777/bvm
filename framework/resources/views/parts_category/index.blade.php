@@ -65,11 +65,11 @@
                         <tbody id="tbl_body">
                         @forelse($data as $row)
                             <tr>
-                                <td>
+                               <td class="td">
                                     {{$row->name}}
                                 </td>
 
-                                <td>
+                               <td class="td">
                                     <div class="btn-group">
 
                                         <button type="button" class="btn btn-success dropdown-toggle"

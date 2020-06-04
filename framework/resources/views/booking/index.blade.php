@@ -5,7 +5,7 @@
 @endsection
 
 @section('extra_css')
-    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">
+{{--    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">--}}
 @endsection
 
 @section('content')
@@ -186,14 +186,14 @@
                         <tbody>
                         @forelse($bookings as $index => $booking)
                             <tr class="breakrow">
-                                <td class="btn_detail">
+                                <td class="btn_detail td">
                                     <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                 </td>
-                                <td>{{$bookings->firstItem()+$index}}</td>
-                                <td>{{$booking->id}}</td>
-                                <td>{{$booking->customer->name ?? null}}</td>
-                                <td>{{formatDateTime($booking->created_at)}}</td>
-                                <td>{{formatDateTime($booking->expected_at)}}</td>
+                                <td class="td">{{$bookings->firstItem()+$index}}</td>
+                                <td class="td">{{$booking->id}}</td>
+                                <td class="td">{{$booking->customer->name ?? null}}</td>
+                                <td class="td">{{formatDateTime($booking->created_at)}}</td>
+                                <td class="td">{{formatDateTime($booking->expected_at)}}</td>
 {{--                                <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>--}}
                                 <td style="text-transform: capitalize;
                                 @switch ($booking->status)
@@ -209,8 +209,8 @@
                                 @case('completed')
                                         color:#00ad4e;
                                 @endswitch
-                                        ">{{ str_replace('_', ' ', $booking->status) }}</td>
-                                <td>
+                                        " class="td">{{ str_replace('_', ' ', $booking->status) }}</td>
+                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
@@ -287,18 +287,18 @@
                                             @php($customer_location = \App\Model\CustomerLocation::with('direction')->find($compartment->pivot->customer_location_id))
                                             @php($product = \App\Model\Product::find($compartment->pivot->product_id))
                                             <tr>
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $customer_location->direction->name ?? null }}</td>
-                                                <td>
+                                                <td><b class="small_head">No:</b>&nbsp{{ $loop->iteration }}</td>
+                                                <td><b class="small_head">Direction:</b>&nbsp{{ $customer_location->direction->name ?? null }}</td>
+                                                <td><b class="small_head">Customer Locatioin Code:</b>&nbsp
                                                     @if(isset($customer_location))
                                                         <a target="_blank" href="{{url('customers/location/' . $customer_location->id . '/edit')}}">
                                                             {{ $customer_location->location_code }}
                                                         </a>
                                                     @endif
                                                 </td>
-                                                <td>{{ $product->name ?? null }}</td>
-                                                <td>{{ $compartment->name . ' - ' . $compartment->amount }}</td>
-                                                <td style="text-transform: capitalize">{{ str_replace('_', ' ', $compartment->pivot->status) }}</td>
+                                                <td><b class="small_head">Product:</b>&nbsp{{ $product->name ?? null }}</td>
+                                                <td><b class="small_head">Compartment - Amount:</b>&nbsp{{ $compartment->name . ' - ' . $compartment->amount }}</td>
+                                                <td style="text-transform: capitalize"><b class="small_head">Status</b>&nbsp{{ str_replace('_', ' ', $compartment->pivot->status) }}</td>
                                             </tr>
                                         @endforeach
                                         </tbody>
@@ -567,5 +567,5 @@
             });
         });
     </script>
-    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
+{{--    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>--}}
 @endsection

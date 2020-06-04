@@ -104,26 +104,26 @@
                         <tbody id="tbl_body">
                         @forelse($data as $key => $list)
                             <tr>
-                                <td>{{ $data->firstItem() + $key }}</td>
-                                <td>VI{{ sprintf('%05d', $list->id) }}</td>
-                                <td>{{ $list->vehicle->license_plate ?? null }}</td>
-                                <td>{{ $list->registration_number }}</td>
-                                <td>{{ number_format($list->meter_reading_outgoing,'2','.',',') }}</td>
-                                <td>{{ number_format($list->meter_reading_incoming,'2','.',',') }}</td>
-                                <td>{{ $list->creator->name ?? 'N/A' }}</td>
-                                <td>{{ formatDateTime($list->created_at) }}</td>
-                                <td>{{ $list->checker->name?? 'N/A' }}</td>
-                                <td>{{ $list->checked_at ? formatDateTime($list->checked_at) : 'N/A' }}</td>
-                                <td>{{ $list->approver->name ?? 'N/A' }}</td>
-                                <td>{{ $list->approved_at ?formatDateTime($list->approved_at) : 'N/A' }}</td>
-                                <td style="color:
+                               <td class="td">{{ $data->firstItem() + $key }}</td>
+                               <td class="td">VI{{ sprintf('%05d', $list->id) }}</td>
+                               <td class="td">{{ $list->vehicle->license_plate ?? null }}</td>
+                               <td class="td">{{ $list->registration_number }}</td>
+                               <td class="td">{{ number_format($list->meter_reading_outgoing,'2','.',',') }}</td>
+                               <td class="td">{{ number_format($list->meter_reading_incoming,'2','.',',') }}</td>
+                               <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
+                               <td class="td">{{ formatDateTime($list->created_at) }}</td>
+                               <td class="td">{{ $list->checker->name?? 'N/A' }}</td>
+                               <td class="td">{{ $list->checked_at ? formatDateTime($list->checked_at) : 'N/A' }}</td>
+                               <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                               <td class="td">{{ $list->approved_at ?formatDateTime($list->approved_at) : 'N/A' }}</td>
+                                <td class="td" style="color:
                                     @if($list->approved_by)
                                         #00ad4e
                                     @elseif($list->checked_by)
                                         #3674B3
                                     @endif
                                 ">{{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}</td>
-                                <td>
+                               <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"

@@ -83,8 +83,8 @@
                     <tbody id="tbl_body">
                     @forelse($data as $index => $row)
                         <tr>
-                            <td>{{ $data->firstItem() + $index}}</td>
-                            <td>
+                            <td class="td">{{ $data->firstItem() + $index}}</td>
+                            <td class="td">
                                 @if($row->getMeta('driver_image') != null)
                                     @if(starts_with($row->getMeta('driver_image'),'http'))
                                         @php($src = $row->getMeta('driver_image'))
@@ -97,16 +97,16 @@
                                 @endif
 
                             </td>
-                            <td>{{$row->name}}</td>
-                            <td>{{$row->email}}</td>
-                            <td>{{($row->getMeta('is_active')) ? "YES" : "NO"}}</td>
-                            <td>{{$row->getMeta('phone')}}</td>
+                            <td class="td">{{$row->name}}</td>
+                            <td class="td">{{$row->email}}</td>
+                            <td class="td">{{($row->getMeta('is_active')) ? "YES" : "NO"}}</td>
+                            <td class="td">{{$row->getMeta('phone')}}</td>
 
-                            <td>@if($row->vehicle_id != null && $row->driver_vehicle && $row->driver_vehicle->vehicle) {{$row->driver_vehicle->vehicle->make}}
+                            <td class="td">@if($row->vehicle_id != null && $row->driver_vehicle && $row->driver_vehicle->vehicle) {{$row->driver_vehicle->vehicle->make}}
                                 -{{$row->driver_vehicle->vehicle->model}}
                                 -{{$row->driver_vehicle->vehicle->license_plate}} @endif</td>
-                            <td>{{formatDate($row->getMeta('start_date'))}}</td>
-                            <td>
+                            <td class="td">{{formatDate($row->getMeta('start_date'))}}</td>
+                            <td class="td">
                                 <div class="btn-group">
                                     <button type="button" class="btn btn-success dropdown-toggle"
                                             data-toggle="dropdown">
