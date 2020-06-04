@@ -69,8 +69,8 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $maintenance_type)
                             <tr>
-                                <td>{{$index+1}}</td>
-                                <td>
+                               <td class="td">{{$index+1}}</td>
+                               <td class="td">
                                     @if($maintenance_type->icon != null)
                                         <img src="{{URL::to('./uploads')}}/{{$maintenance_type->icon}}"
                                              style='width: 70px;height: 70px;'>
@@ -78,9 +78,9 @@
                                         <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td>{{$maintenance_type->name}}</td>
-                                <td>{{$maintenance_type->description}}</td>
-                                <td>
+                               <td class="td">{{$maintenance_type->name}}</td>
+                               <td class="td">{{$maintenance_type->description}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

@@ -94,24 +94,24 @@
 
                         @forelse($data as $index => $row)
                             <tr>
-                                <td>{{$data->firstItem() + $index}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem() + $index}}</td>
+                               <td class="td">
                                     @if($row->vehicle_image != null)
                                         <img src="{{url('uploads/'.$row->vehicle_image)}}" height="70px" width="70px">
                                     @else
                                         <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td>{{$row->make}}</td>
-                                <td>{{$row->model}}</td>
-                                <td>{{$row->types ? $row->types->displayname : ""}}</td>
-                                <td>{{$row->color}}</td>
-                                <td>{{$row->license_plate}}</td>
-                                <td>
+                               <td class="td">{{$row->make}}</td>
+                               <td class="td">{{$row->model}}</td>
+                               <td class="td">{{$row->types ? $row->types->displayname : ""}}</td>
+                               <td class="td">{{$row->color}}</td>
+                               <td class="td">{{$row->license_plate}}</td>
+                               <td class="td">
                                     {{$row->group['name']}}
                                 </td>
 
-                                <td>
+                               <td class="td">
                                     @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
                                         Booked
                                     @elseif($row->compartments->where('is_booked', 1)->count())
@@ -120,7 +120,7 @@
                                         Free
                                     @endif
                                 </td>
-                                <td>
+                               <td class="td">
                                     <div class="btn-group">
 
                                         <button type="button" class="btn btn-success dropdown-toggle"

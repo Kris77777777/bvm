@@ -70,19 +70,19 @@
                         <tbody id="tbl_body">
                         @forelse($data as $service)
                             <tr>
-                                <td>
+                               <td class="td">
                                     {{$service->description}}
                                 </td>
-                                <td>
+                               <td class="td">
                                     {{$service->overdue_time}} {{$service->overdue_unit}}
                                     @if($service->overdue_meter != null)
                                         @lang('fleet.or') {{$service->overdue_meter}} {{Hyvikk::get('dis_format')}}
                                     @endif
                                 </td>
-                                <td>
+                               <td class="td">
                                     {{$service->duesoon_time}} {{$service->duesoon_unit}} @lang('fleet.before_due')
                                 </td>
-                                <td>
+                               <td class="td">
                                     <div class="btn-group">
 
                                         <button type="button" class="btn btn-success dropdown-toggle"

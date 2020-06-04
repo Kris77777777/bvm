@@ -66,10 +66,10 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $station_type)
                             <tr>
-                                <td>{{$data->firstItem()+$index}}</td>
-                                <td>{{$station_type->name}}</td>
-                                <td>{{$station_type->noted}}</td>
-                                <td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
+                               <td class="td">{{$station_type->name}}</td>
+                               <td class="td">{{$station_type->noted}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>

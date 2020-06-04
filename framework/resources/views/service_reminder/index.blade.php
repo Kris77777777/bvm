@@ -60,7 +60,7 @@
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
-                            <th></th>
+                            <th>@lang('fleet.picture')</th>
                             <th>@lang('fleet.vehicle')</th>
                             <th>@lang('fleet.service_item')</th>
                             <th>@lang('fleet.last_performed')</th>
@@ -72,7 +72,7 @@
                         <tbody id="tbl_body">
                         @forelse($data as $reminder)
                             <tr>
-                                <td>
+                               <td class="td">
                                     @if($reminder->vehicle['vehicle_image'] != null)
                                         <img src="{{url('uploads/'.$reminder->vehicle['vehicle_image'])}}" height="70px"
                                              width="70px">
@@ -80,7 +80,7 @@
                                         <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                                <td>
+                               <td class="td">
                                     @lang('fleet.unit') #: {{$reminder->vehicle['id']}}
                                     <br>
                                     {{$reminder->vehicle->year}} {{$reminder->vehicle->make}} {{$reminder->vehicle->model}}
@@ -89,7 +89,7 @@
                                     <br>
                                     @lang('fleet.plate'):{{$reminder->vehicle->license_plate}}
                                 </td>
-                                <td>
+                               <td class="td">
                                     {{$reminder->services['description']}}
                                     <br>
                                     @lang('fleet.interval')
@@ -100,12 +100,12 @@
 
 
                                 </td>
-                                <td>
+                               <td class="td">
                                     @lang('fleet.date'): {{$reminder->last_date ? date("d-m-Y", strtotime($reminder->last_date)) : null}}
                                     <br>
                                     @lang('fleet.meter'): {{$reminder->last_meter}}
                                 </td>
-                                <td>
+                               <td class="td">
                                     @php($interval = substr($reminder->services->overdue_unit,0,-3))
                                     @php($int = $reminder->services->overdue_time.$interval)
                                     @php($date = date('Y-m-d', strtotime($int, strtotime(date('Y-m-d')))))
@@ -118,14 +118,14 @@
                                     @php ($diff_in_days = $to->diffInDays($from))
                                     @lang('fleet.after') {{$diff_in_days}} @lang('fleet.days')
                                 </td>
-                                <td>
+                               <td class="td">
                                     @if($reminder->last_meter == 0)
                                         {{$reminder->vehicle->int_mileage + $reminder->services->overdue_meter}} {{Hyvikk::get('dis_format')}}
                                     @else
                                         {{$reminder->last_meter + $reminder->services->overdue_meter}} {{Hyvikk::get('dis_format')}}
                                     @endif
                                 </td>
-                                <td>
+                               <td class="td">
                                     {!! Form::open(['url' => 'service-reminder/'.$reminder->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$reminder->id]) !!}
 
                                     {!! Form::hidden("id",$reminder->id) !!}

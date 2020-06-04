@@ -74,12 +74,12 @@
                         <tbody id="tbl_body">
                         @forelse($data as $index => $row)
                             <tr>
-                                <td>{{ $data->firstItem() + $index}}</td>
-                                <td>{{$row->name}}</td>
-                                <td>{{$row->email}}</td>
-                                <td>{{$row->getMeta('mobno')}}</td>
-                                <td>{{$row->getMeta('address')}}</td>
-                                <td>
+                                <td class="td">{{ $data->firstItem() + $index}}</td>
+                                <td class="td">{{$row->name}}</td>
+                                <td class="td">{{$row->email}}</td>
+                                <td class="td">{{$row->getMeta('mobno')}}</td>
+                                <td class="td">{{$row->getMeta('address')}}</td>
+                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
                                             <span class="fa fa-gear"></span>

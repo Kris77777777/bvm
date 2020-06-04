@@ -57,7 +57,7 @@
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
-                            <th></th>
+                            <th>@lang('fleet.picture')</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('title', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('title', request('order'), request('sort')) }}';">@lang('fleet.title')</th>
@@ -78,19 +78,19 @@
 
                         @forelse($data as $row)
                             <tr>
-                                <td>
+                               <td class="td">
                                     @if($row->image != null)
                                         <img src="{{url('uploads/'.$row->image)}}" height="50px" width="50px">
                                     @else
                                         <img src="{{asset('img/no-image.png')}}" height="50px" width="50px">
                                     @endif
                                 </td>
-                                <td> {{$row->title}}
+                               <td class="td"> {{$row->title}}
                                 </td>
-                                <td>{{$row->category->name}}</td>
-                                <td>{{$row->model}}</td>
-                                <td>{{$row->status}}</td>
-                                <td>
+                               <td class="td">{{$row->category->name}}</td>
+                               <td class="td">{{$row->model}}</td>
+                               <td class="td">{{$row->status}}</td>
+                               <td class="td">
                                     @if($row->availability == 1)
                                         @lang('fleet.available')
                                     @else
@@ -98,16 +98,16 @@
                                     @endif
 
                                 </td>
-                                <td>{{$row->unit_cost}}</td>
-                                <td>{{$row->stock}}</td>
-                                <td>{{$row->vendor->name}}
+                               <td class="td">{{$row->unit_cost}}</td>
+                               <td class="td">{{$row->stock}}</td>
+                               <td class="td">{{$row->vendor->name}}
                                     <br>
                                     ({{$row->vendor->type}})
                                     <br>
                                     {{$row->vendor->phone}}
                                 </td>
-                                <td>{{$row->manufacturer}}</td>
-                                <td>
+                               <td class="td">{{$row->manufacturer}}</td>
+                               <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
