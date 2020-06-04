@@ -28,10 +28,10 @@ class ProductRequest extends FormRequest
     public function rules()
     {
         return [
-            'product_name' => 'required',
-            'product_code' => 'required',
-            'product_image' => 'required',
-            'product_name_kh' => 'required',
+            'name' => 'required',
+            'code' => 'required|unique:products',
+            'image' => 'required',
+            'name_kh' => 'required',
         ];
     }
 }

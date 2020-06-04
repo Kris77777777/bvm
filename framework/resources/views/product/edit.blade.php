@@ -104,7 +104,7 @@
                                             <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b
                                                     style="color: red">*</b>
                                             <div class="col-xs-6">
-                                                <input type="text" class="form-control" name="product_code"
+                                                <input type="text" class="form-control" name="code"
                                                        placeholder="Code" value="{{$product->code}}" required>
                                             </div>
                                         </div>
