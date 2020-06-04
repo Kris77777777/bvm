@@ -28,7 +28,7 @@ class StationRequest extends FormRequest
     public function rules()
     {
         return [
-            'code' => 'required',
+            'code' => 'required|unique:stations',
             'name' => 'required',
             'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
             'name_kh' => 'required',
