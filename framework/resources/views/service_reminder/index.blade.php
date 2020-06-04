@@ -60,7 +60,7 @@
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
-                            <th>@lang('fleet.picture')</th>
+                            <th></th>
                             <th>@lang('fleet.vehicle')</th>
                             <th>@lang('fleet.service_item')</th>
                             <th>@lang('fleet.last_performed')</th>
@@ -101,7 +101,7 @@
 
                                 </td>
                                <td class="td">
-                                    @lang('fleet.date'): {{$reminder->last_date ? date("d-m-Y", strtotime($reminder->last_date)) : null}}
+                                    @lang('fleet.date'): {{$reminder->last_date ?? date("d-m-Y", strtotime($reminder->last_date)) }}
                                     <br>
                                     @lang('fleet.meter'): {{$reminder->last_meter}}
                                 </td>
@@ -125,7 +125,7 @@
                                         {{$reminder->last_meter + $reminder->services->overdue_meter}} {{Hyvikk::get('dis_format')}}
                                     @endif
                                 </td>
-                               <td class="td">
+                                <td>
                                     {!! Form::open(['url' => 'service-reminder/'.$reminder->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$reminder->id]) !!}
 
                                     {!! Form::hidden("id",$reminder->id) !!}
