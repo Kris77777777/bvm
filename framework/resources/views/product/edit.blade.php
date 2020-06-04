@@ -129,8 +129,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label class="col-xs-5 control-label">@lang('fleet.description')</label><b
-                                                    style="color: red">*</b>
+                                            <label class="col-xs-5 control-label">@lang('fleet.description')</label>
                                             <textarea class="form-control"
                                                       name="product_description">{{$product->description}}</textarea>
                                         </div>
