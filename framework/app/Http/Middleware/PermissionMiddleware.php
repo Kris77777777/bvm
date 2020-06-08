@@ -27,6 +27,7 @@ class PermissionMiddleware
                                 ->get();
 
         $user_per = [];
+
         foreach ($permissions as $permission) {
             $user_per[optional($permission->module)->slug . '-' . optional($permission->action)->slug] = true;
         }

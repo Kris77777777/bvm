@@ -135,6 +135,10 @@ o-box">--}}
                                                     data-toggle="tab">Customer<i
                                             class="fa"></i></a>
                             </li>
+                            <li class="nav-item"><a class="nav-link" href="#option-tab"
+                                                    data-toggle="tab">Option<i
+                                            class="fa"></i></a>
+                            </li>
                         </ul>
                     </div>
                     <div class="tab-content col-md-12">

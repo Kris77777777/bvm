@@ -128,7 +128,17 @@
                             </p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="{{url('chart')}}"
+                           class="nav-link @if(request()->is('chart*')) active @endif">
+                            <i class="nav-icon fa fa-dashboard"></i>
+                            <p>
+                                Dashboard Example
+                            </p>
+                        </a>
+                    </li>
                 @endif
+
 
                 @if(true || in_array(12,$modules) && Hyvikk::api('api_key') != null)
                     <li class="nav-item">
