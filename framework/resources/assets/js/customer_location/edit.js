@@ -75,31 +75,31 @@ new Vue({
             this.data.client_no=$('#client_no').val();
             this.data.customer_id=$('#customer_id').val();
             // this.data.sub_client=$('#sub_client').val();
-            axios.post(`${url}/customers/location/${customer_location.id}/update`, this.data,{
-                // axios.post(`${url}/customers/location/${customer_location.id}/update`,{
-                //     'location_code':this.data.location_code,
-                //     'customer_id':this.data.customer_id,
-                //     'client_no':this.data.client_no,
-                //     'number_of_location':this.data.number_of_location,
-                //     'client_no_shortcut':this.data.client_no_shortcut,
-                //     'station_id':this.data.station_id,
-                //     'province_id':this.data.province_id,
-                //     'direction_id':this.data.direction_id,
-                //     'delivery_location_no':this.data.delivery_location_no,
-                //     'sub_customer_id':this.data.sub_client,
-                //     'street_no':this.data.street_no,
-                //     'village':this.data.village,
-                //     'district':this.data.district,
-                //     'commune':this.data.commune,
-                //     'km':this.data.km,
-                //     'contact_no':this.data.contact_no,
-                //     'nature_of_truck_delivery':this.data.nature_of_truck_delivery,
-                //     'address':this.data.address,
-                //     'logo':this.new_image,
-                //     'longitude':this.data.longitude,
-                //     'latitude':this.data.latitude,
-                'new_image': this.new_image,
-                'old_image' : this.oldImage
+            // axios.post(`${url}/customers/location/${customer_location.id}/update`, this.data,{
+                axios.post(`${url}/customers/location/${customer_location.id}/update`,{
+                    'location_code':this.data.location_code,
+                    'customer_id':this.data.customer_id,
+                    'client_no':this.data.client_no,
+                    'number_of_location':this.data.number_of_location,
+                    'client_no_shortcut':this.data.client_no_shortcut,
+                    'station_id':this.data.station_id,
+                    'province_id':this.data.province_id,
+                    'direction_id':this.data.direction_id,
+                    'delivery_location_no':this.data.delivery_location_no,
+                    'sub_customer_id':this.data.sub_customer_id,
+                    'street_no':this.data.street_no,
+                    'village':this.data.village,
+                    'district':this.data.district,
+                    'commune':this.data.commune,
+                    'km':this.data.km,
+                    'contact_no':this.data.contact_no,
+                    'nature_of_truck_delivery':this.data.nature_of_truck_delivery,
+                    'address':this.data.address,
+                    'logo':this.new_image,
+                    'longitude':this.data.longitude,
+                    'latitude':this.data.latitude,
+                    'new_image': this.new_image,
+                    'old_image' : this.oldImage
             }).then(res => {
                 if(res.data.success) {
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');
