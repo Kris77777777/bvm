@@ -105,7 +105,7 @@
                                 <td style="text-transform: capitalize;" class="td">{{ $list->creator->name ?? null }}</td>
                                 <td class="td">{{ $list->completed_date == '0000-00-00' ? null :formatDate($list->completed_date) }}</td>
                                 <td class="td">{{ number_format($list->maintenance_vendors->sum('amount'),'2','.',',') }}</td>
-                                <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif" class="td">{{ $list->status }}</td>
+                                <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif" class="td">{{ $list->status == 'pending' ? 'Under Maintenance' : $list->status }}</td>
                                 <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
                                         <div class="btn-group">
@@ -196,7 +196,7 @@
                                                         @endforeach
                                                     </div>
                                                 </td>
-                                                <td><b class="small_head">Status:</b>&nbsp;{{ $maintenance_vendor->status }}</td>
+                                                <td><b class="small_head">Status:</b>&nbsp;{{ $maintenance_vendor->status == 'pending' ? 'Under Maintenance' : $maintenance_vendor->status }}</td>
                                             </tr>
                                         @empty
                                             <tr>

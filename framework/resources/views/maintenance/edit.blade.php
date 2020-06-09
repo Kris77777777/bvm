@@ -132,14 +132,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('',__('Status'), ['class' => 'form-label']) !!}
-                                <select id="status" name="status" class="form-control" readonly>
-                                    <option value="pending"
-                                            @if(old('status') ?? $data->status == 'pending') selected @endif>Pending
-                                    </option>
-                                    <option value="completed"
-                                            @if(old('status') ?? $data->status == 'completed') selected @endif>Completed
-                                    </option>
-                                </select>
+                                <input type="text" class="form-control" value="{{$data->status == 'pending' ? 'Under Maintenance' : 'Completed'}}" readonly>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -162,11 +155,11 @@
                             <tr>
                                 <th width="1%">No</th>
                                 <th width="15%">Vendor</th>
-                                <th width="9%">Amount ($)</th>
-                                <th width="25%">Note</th>
+                                <th width="11%">Amount ($)</th>
+                                <th width="20%">Note</th>
                                 <th width="20%">Maintenance Types</th>
                                 <th width="15%">Reference</th>
-                                <th width="12%">Status</th>
+                                <th width="15%">Status</th>
                                 <th width="3%">Action</th>
                             </tr>
                             </thead>
@@ -225,9 +218,9 @@
                                     </td>
                                     <td style="text-transform:capitalize;">
                                         <select class="form-control" v-model="item.status">
-                                            <option value="pending">Pending</option>
+                                            <option value="pending">Under Maintenance</option>
                                             <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-approve') ? 'true' : 'false' }}">Approved</option>
-                                            <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
+                                            <option value="reject" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
                                         </select>
                                     </td>
                                     <td>
@@ -290,9 +283,9 @@
                                     </td>
                                     <td>
                                         <select class="form-control" v-model="temp.status">
-                                            <option value="pending">Pending</option>
+                                            <option value="pending">Under Maintenance</option>
                                             <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-approve') ? 'true' : 'false' }}">Approved</option>
-                                            <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
+                                            <option value="reject" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
                                         </select>
                                     </td>
                                     <td>
