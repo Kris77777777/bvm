@@ -16,6 +16,16 @@ class SubCustomerController extends Controller
 
     public function store(Request $request)
     {
+        $validatedData = $request->validate([
+            'customer_id' => 'required',
+            'name' => 'required',
+            'email' => 'required|email|unique:sub_customers',
+            'password' => 'required',
+            'customer_no' =>'required|unique:sub_customers',
+            'phone' => 'required',
+            'address'=> 'required',
+            'gender'=> 'required'
+        ]);
         try {
            SubCustomer::create([
                 "customer_id" =>$request->customer_id,
@@ -41,6 +51,18 @@ class SubCustomerController extends Controller
     }
 
     public function update(Request $request){
+
+        $request->validate([
+            'customer_id' => 'required',
+            'name' => 'required',
+             'email' => 'required|email|unique:sub_customers,email,' .$request->id.',id',
+            'password' => 'required',
+            'customer_no' =>'required|unique:sub_customers,customer_no,'.$request->id.',id',
+            'phone' => 'required',
+            'address'=> 'required',
+            'gender'=> 'required'
+        ]);
+
         try{
             $sub_customer=SubCustomer::find($request->id);
             if( $sub_customer !=null){
