@@ -903,7 +903,7 @@ ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n
                     label: "EA92",
                     backgroundColor: '#ff5462',
                     borderColor: '#ff5462',
-                    data: ['100', '200' ,'222','300','400','444'],
+                    data: ['100', '200'],
                     fill: false,
                 }, {
                     label: "EA95",
