@@ -31,12 +31,9 @@ class UsersController extends Controller {
 
                 $q->where('name','LIKE', '%' . request()->get('search') . '%');
 
-            })->when(filled($sort),function ($q) use ($order){
+            })->orderBy($order, request()->get('sort') ?? 'desc');
 
-                $q->orderBy($order, request()->get('sort'));
-            });
-
-        $index['data']= $q->paginate(request('limit') ?? 15);
+          $index['data']= $q->paginate(request('limit') ?? 15);
 
 //		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 		return view("users.index", $index);

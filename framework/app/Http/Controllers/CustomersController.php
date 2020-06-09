@@ -17,7 +17,7 @@ use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
 class CustomersController extends Controller {
 	public function index()
     {
-        $only_columns = ['id','name'];
+        $only_columns = ['name'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
