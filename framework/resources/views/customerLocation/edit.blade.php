@@ -100,7 +100,7 @@
                                             data-label="left"
                                             data-width="100%" v-model="data.sub_customer_id" @change="getSubCustomer">
                                         @foreach($sub_customers as $sub_customer)
-                                            <option value="{{$sub_customer->id}}" @if(in_array($sub_customer->id, $sub_customers->pluck('id')->toArray())) selected @endif>{{$sub_customer->name}}</option>
+                                            <option value="{{$sub_customer->id}}">{{$sub_customer->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
