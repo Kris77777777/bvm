@@ -17,7 +17,7 @@ class VehicleGroupController extends Controller {
 
             $q->where('name','LIKE', '%' . request()->get('search') . '%');
 
-        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+        })->orderBy($order, request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15);
 

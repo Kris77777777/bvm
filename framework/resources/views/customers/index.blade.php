@@ -59,9 +59,7 @@
                     <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('id', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('id', request('order'), request('sort')) }}';">No</th>
+                            <th>No</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
