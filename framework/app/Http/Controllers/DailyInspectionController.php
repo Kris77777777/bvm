@@ -19,7 +19,7 @@ class DailyInspectionController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'daily_inspections.created_at';
 
-        $data=DailyInspection::select('*', 'daily_inspections.id as id')
+        $data=DailyInspection::select('*', 'daily_inspections.id as id','daily_inspections.created_at as created_at')
             ->join('vehicles', 'vehicles.id', 'daily_inspections.vehicle_id')
             ->join('users','users.id','daily_inspections.created_by')
             ->with('vehicle','creator','checker','approver')
