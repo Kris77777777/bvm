@@ -74,7 +74,7 @@ new Vue({
             this.data.latitude= $('#latitude').val();
             this.data.client_no=$('#client_no').val();
             this.data.customer_id=$('#customer_id').val();
-            // this.data.sulb_client=$('#sub_client').val();
+            // this.data.sub_client=$('#sub_client').val();
             // axios.post(`${url}/customers/location/${customer_location.id}/update`, this.data,{
                 axios.post(`${url}/customers/location/${customer_location.id}/update`,{
                     'location_code':this.data.location_code,

@@ -12,7 +12,7 @@
             <div class="modal-footer">
                 <form action="{{ url('prepare_delivery/' . $list->id) . '/approve' }}" method="post">
                     @csrf
-                    <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
+                    <button type="submit" class="btn btn-primary save-cancel">Approve</button>
                     <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
                 </form>
             </div>
