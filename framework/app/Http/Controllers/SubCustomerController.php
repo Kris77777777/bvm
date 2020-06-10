@@ -56,7 +56,6 @@ class SubCustomerController extends Controller
             'customer_id' => 'required',
             'name' => 'required',
              'email' => 'required|email|unique:sub_customers,email,' .$request->id.',id',
-            'password' => 'required',
             'customer_no' =>'required|unique:sub_customers,customer_no,'.$request->id.',id',
             'phone' => 'required',
             'address'=> 'required',
@@ -66,16 +65,29 @@ class SubCustomerController extends Controller
         try{
             $sub_customer=SubCustomer::find($request->id);
             if( $sub_customer !=null){
-                SubCustomer::find($request->id)->update([
-                    "customer_id" =>$request->customer_id,
-                    "name" => $request->name,
-                    "email" => $request->email,
-                    "password" => bcrypt($request->password),
-                    "customer_no" => $request->customer_no,
-                    "phone" => $request->phone,
-                    "address" => $request->address,
-                    "gender" => $request->gender
-                ]);
+                if($request->password !=null) {
+                    SubCustomer::find($request->id)->update([
+                        "customer_id" => $request->customer_id,
+                        "name" => $request->name,
+                        "email" => $request->email,
+                        "password" => bcrypt($request->password),
+                        "customer_no" => $request->customer_no,
+                        "phone" => $request->phone,
+                        "address" => $request->address,
+                        "gender" => $request->gender
+                    ]);
+                }
+                else{
+                    SubCustomer::find($request->id)->update([
+                        "customer_id" => $request->customer_id,
+                        "name" => $request->name,
+                        "email" => $request->email,
+                        "customer_no" => $request->customer_no,
+                        "phone" => $request->phone,
+                        "address" => $request->address,
+                        "gender" => $request->gender
+                    ]);
+                }
                 return redirect('customers/'.$request->customer_id.'/edit#sub-customer-tab');
             }
         }catch (Exception $exception)

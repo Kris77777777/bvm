@@ -69,12 +69,12 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Password<h style="color:red">*</h></label>
+                                        <label>Password</label>
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fa fa-lock"></i></span>
                                             </div>
-                                            <input type="password" name="password" value="{{$data->password}}" class="form-control" required>
+                                            <input type="password" name="password" class="form-control">
                                         </div>
                                     </div>
                                 </div>
