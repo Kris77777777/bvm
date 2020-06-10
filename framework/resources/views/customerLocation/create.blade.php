@@ -178,8 +178,7 @@
                                     <div class="form-group">
                                         <label>Direction</label><br>
                                         <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
-                                            <option value="">Select Direction</option>
-                                            <option  v-for="(direction, index) in data.directions" :value="direction.id">@{{direction.code}}-@{{direction.name}}</option>
+                                            <option  v-for="(direction, index) in data.directions" :value="direction.id">@{{direction.name}}</option>
                                         </select>
                                     </div>
                                 </div>

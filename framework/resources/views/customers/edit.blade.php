@@ -37,12 +37,12 @@
                             <li class="nav-item"><a class="nav-link active" href="#info-tab"
                                                     data-toggle="tab"> @lang('fleet.general_info') <i
                                             class="fa"></i></a></li>
-                            <li class="nav-item"><a class="nav-link" href="#locations-tab"
-                                                    data-toggle="tab"> Locations <i
-                                            class="fa"></i></a>
-                            </li>
                             <li class="nav-item"><a class="nav-link" href="#sub-customer-tab"
                                                     data-toggle="tab">Sub Customer<i
+                                            class="fa"></i></a>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="#locations-tab"
+                                                    data-toggle="tab"> Locations <i
                                             class="fa"></i></a>
                             </li>
                         </ul>
@@ -167,6 +167,7 @@
                                         <th>Client No</th>
                                         <th>Client No Shortcut</th>
                                         <th>Sub Client</th>
+                                        <th>Logo</th>
                                         <th>Province</th>
                                         <th>Action</th>
                                     </tr>
@@ -180,6 +181,14 @@
                                             <td>{{$location->client_no_shortcut}}</td>
                                             <td>
                                                 {{$location->sub_customer ? $location->sub_customer->name : null}}
+                                            </td>
+                                            <td>
+                                                @if($location->logo != null)
+                                                    <img src="{{URL::to('./uploads')}}/{{$location->logo}}"
+                                                         style='width: 70px;height: 70px;'>
+                                                @else
+                                                    <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
+                                                @endif
                                             </td>
                                             <td>{{$location->province->name ?? null}}</td>
                                             <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>

@@ -74,7 +74,7 @@
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fa fa-lock"></i></span>
                                             </div>
-                                            <input type="password" name="password" class="form-control" required>
+                                            <input type="password" name="password" value="{{$data->password}}" class="form-control" required>
                                         </div>
                                     </div>
                                 </div>

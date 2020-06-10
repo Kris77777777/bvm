@@ -182,8 +182,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Direction</label><br>
-                                    <select style="color:black;" class="form-control direction-select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
-                                        <option value="">Select Direction</option>
+                                    <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
                                         @foreach($directions as $direction)
                                             <option value="{{$direction->id}}"  @if(in_array($customer_location->direction_id,$directions->pluck('id')->toArray())) selected @endif>{{$direction->name}}</option>
                                         @endforeach
@@ -317,9 +316,17 @@
                 setLatLng();
             });
         });
-        $(".sub_customer_select2").select2();
-        $(".station_select2").select2();
-        $(".province_select2").select2();
-        $(".direction-select2").select2();
+        $(".sub_customer_select2").select2({
+            placeholder: " Select Sub Client",
+        });
+        $(".station_select2").select2({
+            placeholder: " Select Station",
+        });
+        $(".province_select2").select2({
+            placeholder: " Select Province",
+        });
+        $(".direction_select2").select2({
+            placeholder: " Select Direction",
+        });
     </script>
 @endsection
