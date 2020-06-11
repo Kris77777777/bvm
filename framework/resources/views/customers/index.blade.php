@@ -226,7 +226,7 @@
                             type: 'info'
                         });
                         $('#changepass').modal("hide");
-
+                        document.getElementById("changepass_form").reset();
                     }
                     else{
                         $.confirm({
