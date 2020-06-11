@@ -214,10 +214,10 @@
                         <div class="modal-footer">
                             <button id="password" class="btn btn-info"
                                     type="submit">@lang('fleet.change_password')</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')
+                            </button>
                         </div>
                     </form>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')
-                    </button>
                 </div>
             </div>
         </div>
@@ -256,6 +256,7 @@
                         text: 'Password Has Been Changed',
                         type: 'info'
                     });
+                    document.getElementById("changepass_form").reset();
                 },
 
                 dataType: "html"

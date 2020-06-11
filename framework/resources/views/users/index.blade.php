@@ -230,6 +230,7 @@
                             text: 'Password Has Been Changed',
                             type: 'info'
                         });
+                        document.getElementById("changepass_form").reset();
                         $('#changepass').modal("hide");
 
                     }else{
