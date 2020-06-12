@@ -60,13 +60,14 @@ class UtilityController extends Controller {
 
 			return view('admin/changepass', $data);
 		} else {
-			$validator = Validator::make($request->all(), ['name' => 'required', 'email' => 'required|email|max:255', 'image' => 'image']);
-			if ($validator->fails()) {
-				$data['languages'] = Storage::disk('views')->directories('');
-				$data['error'] = 'Picture must be an image';
-
-				return view('utilities.changepass', $data);
-			}
+            $request->validate(['name' => 'required', 'email' => 'required|email|max:255|unique:users,email,'.$id.',id', 'image' => 'image']);
+//			$validator = Validator::make($request->all(), ['name' => 'required', 'email' => 'required|email|max:255|unique:users', 'image' => 'image']);
+//			if ($validator->fails()) {
+//				$data['languages'] = Storage::disk('views')->directories('');
+//				$data['error'] = 'Picture must be an image';
+//
+//				return view('utilities.changepass', $data);
+//			}
 			$user = User::whereId($id)->first();
 			$user->name = $request->name;
 			$user->email = $request->email;

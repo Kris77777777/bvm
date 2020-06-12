@@ -12,6 +12,15 @@
                 <div class="card-header">
                   <h3 class="card-title">@lang('fleet.change_details') : <strong>{{ $user_data->name}}</strong></h3></div>
 <div class="card-body">
+    @if (count($errors) > 0)
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 <input type="hidden" value="{{request()->get('error')}}" id="error">
 {{--{{$error}}--}}
 {!! Form::open(array("url"=>"change-details/".$user_data->id,'files'=>true))!!}
@@ -104,15 +113,6 @@
     @if (session('password_error'))
         <input type="hidden" value=" {{ session('password_error') }}" id="password_error">
     @endif
-@if (count($errors) > 0)
-<div class="alert alert-danger">
-<ul>
-@foreach ($errors->all() as $error)
-<li>{{ $error }}</li>
-@endforeach
-</ul>
-</div>
-@endif
 {!! Form::open(array("url"=>"changepassword/".Auth::user()->id))!!}
 <input type="hidden" name="id" value="{{ Auth::user()->id}}">
 <div class="row">
