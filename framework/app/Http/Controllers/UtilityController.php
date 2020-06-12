@@ -86,10 +86,11 @@ class UtilityController extends Controller {
 			}
 			$us = new User();
 			$data['user_data'] = $us::whereId(Auth::user()->id)->first();
-			$data['error'] = 'Settings are updated.';
+//			$data['error'] = 'Settings are updated.';
+            $error='Settings are updated';
 		}
-
-		return redirect()->route('changepass', $data);
+//        return redirect()->route('changepass', $data);
+		return redirect()->route('changepass', $data)->with('error', $error);
 	}
 
 	public function password_change(Request $request) {
@@ -120,6 +121,7 @@ class UtilityController extends Controller {
 		$user = User::find($request->get('id'));
 		$user->password = bcrypt($request->get('password'));
 		$user->save();
-		return redirect()->back();
+//        return redirect()->back();
+		return redirect()->back()->with('password_error', 'Password updated!');;
 	}
 }

@@ -12,8 +12,8 @@
                 <div class="card-header">
                   <h3 class="card-title">@lang('fleet.change_details') : <strong>{{ $user_data->name}}</strong></h3></div>
 <div class="card-body">
-{{$error}}
-
+<input type="hidden" value="{{request()->get('error')}}" id="error">
+{{--{{$error}}--}}
 {!! Form::open(array("url"=>"change-details/".$user_data->id,'files'=>true))!!}
 <input type="hidden" name="id" value="{{ $user_data->id}}">
 <div class="row">
@@ -85,7 +85,7 @@
 </div>
 <div class="form-group">
 
-<input type="submit"  class="form-control btn btn-success"  value="@lang('fleet.change_details')" />
+<input type="submit" id="submit_form" class="form-control btn btn-success"  value="@lang('fleet.change_details')" />
 </div>
 </div>
 {!! Form::close()!!}
@@ -101,6 +101,9 @@
                 <div class="card-header">
                   <h3 class="card-title">@lang('fleet.change_password') : <strong>{{ Auth::user()->name}}</strong> </h3></div>
 <div class="card-body">
+    @if (session('password_error'))
+        <input type="hidden" value=" {{ session('password_error') }}" id="password_error">
+    @endif
 @if (count($errors) > 0)
 <div class="alert alert-danger">
 <ul>
@@ -139,4 +142,38 @@
 </div>
 </div>
 
+@endsection
+@section('script')
+    <script type="text/javascript">
+        $("#submit_form").on("click", function () {
+            var error= document.getElementById('error').value;
+            if(error) {
+                $.confirm({
+                    title: 'Message!',
+                    content: error,
+                    type: 'orange',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
+                });
+            }
+        });
+        var status= document.getElementById('password_error').value;
+        if(status) {
+            $.confirm({
+                title: 'Message!',
+                content: status,
+                type: 'orange',
+                typeAnimated: true,
+                buttons: {
+                    close: {
+                        text: 'Close',
+                    },
+                }
+            });
+        }
+    </script>
 @endsection
