@@ -101,18 +101,18 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
 {{--                                        {!! Form::label('password',__('fleet.password'), ['class' => 'form-label']) !!}--}}
-                                        <label>Password<h style="color: red">*</h></label>
-                                        <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                                            </div>
-                                            <input type="password" name="password" class="form-control" value="{{$data->password}}" required>
-                                        </div>
-                                    </div>
-                                </div>
+{{--                                        <label>Password<h style="color: red">*</h></label>--}}
+{{--                                        <div class="input-group mb-3">--}}
+{{--                                            <div class="input-group-prepend">--}}
+{{--                                                <span class="input-group-text"><i class="fa fa-lock"></i></span>--}}
+{{--                                            </div>--}}
+{{--                                            <input type="password" name="password" class="form-control" value="{{$data->password}}" required>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Customer No<h style="color: red">*</h></label>

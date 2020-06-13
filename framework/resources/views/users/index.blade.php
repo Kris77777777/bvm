@@ -36,7 +36,7 @@
                                   id="search_form">
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="search"
-                                           value="{{ request()->get('search') }}" placeholder="User Name">
+                                           value="{{ request()->get('search') }}" placeholder="Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="{{request('page')}}">
