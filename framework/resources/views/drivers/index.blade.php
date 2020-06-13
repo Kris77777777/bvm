@@ -204,11 +204,20 @@
 
                         {!! Form::hidden('driver_id',"",['id'=>'driver_id'])!!}
                         <div class="form-group">
-                            {!! Form::label('passwd',__('fleet.password'),['class'=>"form-label"]) !!}
+                            {!! Form::label('passwd',__('fleet.password'),['class'=>"form-label"]) !!}<b style="color: red">*</b>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
-                                {!! Form::password('passwd',['class'=>"form-control",'id'=>'passwd','required']) !!}
+{{--                                {!! Form::password('passwd',['class'=>"form-control",'id'=>'passwd','required']) !!}--}}
+                                    <input type="password" name="password" class="form-control" id="passwd" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm password</label><b style="color: red">*</b>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                <input type="password" name="password_confirmation" class="form-control" required>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -243,26 +252,64 @@
 
             $("#driver_id").val(id);
         });
-
         $("#changepass_form").on("submit", function (e) {
+            e.preventDefault();
             $.ajax({
                 type: "POST",
                 url: $(this).attr("action"),
                 data: $(this).serialize(),
                 success: function (data) {
+                    var new_data = JSON.parse(data);
+                    if($.isEmptyObject(new_data.error)){
+                        new PNotify({
+                            title: 'Success!',
+                            text: 'Password Has Been Changed',
+                            type: 'info'
+                        });
+                        document.getElementById("changepass_form").reset();
+                        $('#changepass').modal("hide");
 
-                    new PNotify({
-                        title: 'Success!',
-                        text: 'Password Has Been Changed',
-                        type: 'info'
-                    });
-                    document.getElementById("changepass_form").reset();
+                    }else{
+                        $.confirm({
+                            title: 'Message!',
+                            content:  new_data.error,
+                            type: 'orange',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
+                        });
+                    }
+                },
+                error: function(){
+                    alert('failure');
                 },
 
                 dataType: "html"
             });
-            $('#changepass').modal("hide");
-            e.preventDefault();
         });
+        //
+        // $("#changepass_form").on("submit", function (e) {
+        //     $.ajax({
+        //         type: "POST",
+        //         url: $(this).attr("action"),
+        //         data: $(this).serialize(),
+        //         success: function (data) {
+        //
+        //             new PNotify({
+        //                 title: 'Success!',
+        //                 text: 'Password Has Been Changed',
+        //                 type: 'info'
+        //             });
+        //             document.getElementById("changepass_form").reset();
+        //         },
+        //
+        //         dataType: "html"
+        //     });
+        //     $('#changepass').modal("hide");
+        //     e.preventDefault();
+        // });
     </script>
 @endsection

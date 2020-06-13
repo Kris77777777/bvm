@@ -45,7 +45,7 @@ class UtilityController extends Controller {
 	}
 
 	public function changepassword(Request $request) {
-		// dd($request->all());
+//		 dd($request->all());
 
 		$data['title'] = 'Change Admin Password';
 		$id = $request->id;
@@ -95,9 +95,10 @@ class UtilityController extends Controller {
 	}
 
 	public function password_change(Request $request) {
-		// $id = $request->get('id');
+//		 dd( $request->all());
         $validator = Validator::make($request->all(), [
-            'password' => 'required'
+            'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
         ]);
 
         if ($validator->passes()) {
