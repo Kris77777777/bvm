@@ -61,9 +61,9 @@ class MaintenanceController extends Controller
 
         $vendors = Vendor::all('id', 'name');
 
-        $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id']);
+        $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);
 
-        $daily_inspections = DailyInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id']);
+        $daily_inspections = DailyInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);
 
         $maintenance_types = MaintenanceType::all('id', 'name');
 
@@ -130,13 +130,13 @@ class MaintenanceController extends Controller
                                 ->whereDoesntHave('maintenance_inspection', function ($q) use ($data) {
                                     $q->where('maintenance_id', '<>', $data->id);
                                 })
-                                ->get(['id']);
+                                ->get(['id', 'vehicle_id']);
 
         $daily_inspections = DailyInspection::whereNotNull('approved_by')
                                 ->whereDoesntHave('maintenance_inspection', function ($q) use ($data) {
                                     $q->where('maintenance_id', '<>', $data->id);
                                 })
-                                ->get(['id']);
+                                ->get(['id', 'vehicle_id']);
 
         $vehicles = VehicleModel::all('id', 'license_plate');
 

@@ -37,7 +37,7 @@
                             <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b
                                         style="color: red">*</b>
-                                <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                                <select id="vehicle_id" name="vehicle_id" v-model="vehicle_id" v-select2 class="form-control" required>
                                     <option></option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}"
@@ -60,10 +60,10 @@
                                 <select id="inspection_ids" name="inspection_ids[]" class="form-control" multiple>
                                     <option></option>
                                     @foreach($vehicle_inspections as $inspection)
-                                        <option value="VI-{{$inspection->id}}" @if(in_array('VI-'. $inspection->id, old('inspection_ids') ?? $data->inspection_ids)) selected @endif>VI{{ sprintf('%05d', $inspection->id) }}</option>
+                                        <option value="VI-{{$inspection->id}}" v-if="vehicle_id == null || vehicle_id == '{{$inspection->vehicle_id}}'" @if(in_array('VI-'. $inspection->id, old('inspection_ids') ?? $data->inspection_ids)) selected @endif>VI{{ sprintf('%05d', $inspection->id) }}</option>
                                     @endforeach
                                     @foreach($daily_inspections as $inspection)
-                                        <option value="DI-{{$inspection->id}}" @if(in_array('DI-'. $inspection->id, old('inspection_ids') ?? $data->inspection_ids)) selected @endif>DI{{ sprintf('%05d', $inspection->id) }}</option>
+                                        <option value="DI-{{$inspection->id}}" v-if="vehicle_id == null || vehicle_id == '{{$inspection->vehicle_id}}'" @if(in_array('DI-'. $inspection->id, old('inspection_ids') ?? $data->inspection_ids)) selected @endif>DI{{ sprintf('%05d', $inspection->id) }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -356,6 +356,7 @@
 
     <script>
         const id = {{$data->id}};
+        const vehicle_id = {{old('vehicle_id') ?? $data->vehicle_id}};
         const maintenance_vendors = @json($maintenance_vendors);
         let maintenance_vue;
     </script>
@@ -398,7 +399,7 @@
                 format: 'yyyy-mm-dd'
             });
 
-            $("#vendor_id").select2({placeholder: 'Select Vendor'});
+            $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
             $("#inspection_ids").select2({placeholder: 'Select Inspection'});
         });
     </script>

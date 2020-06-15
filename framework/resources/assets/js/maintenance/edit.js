@@ -14,7 +14,8 @@ maintenance_vue = new Vue({
         file_id: null,
         file_index: null,
         button_add_new: true,
-        remove_maintenance_vendor_index: null
+        remove_maintenance_vendor_index: null,
+        vehicle_id: vehicle_id
     },
 
     methods: {
@@ -263,6 +264,14 @@ maintenance_vue = new Vue({
         total_amount()
         {
             return _.sumBy(this.maintenance_vendors, function(o) { return parseFloat(o.amount); });
+        }
+    },
+
+    watch: {
+        vehicle_id() {
+            $('#inspection_ids').val(this.vehicle_id).trigger('change');
+            $("#inspection_ids").select2("destroy");
+            $("#inspection_ids").select2({placeholder: 'Select Inspection'});
         }
     }
 });

@@ -37,7 +37,7 @@
                             <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b
                                         style="color: red">*</b>
-                                <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                                <select id="vehicle_id" name="vehicle_id" v-model="vehicle_id" v-select2 class="form-control" required>
                                     <option></option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}" @if(old('vehicle_id') == $vehicle->id) selected @endif>{{$vehicle->license_plate}}</option>
@@ -59,14 +59,15 @@
                                 <select id="inspection_ids" name="inspection_ids[]" class="form-control" multiple>
                                     <option></option>
                                     @foreach($vehicle_inspections as $inspection)
-                                        <option value="VI-{{$inspection->id}}" @if(in_array('VI-'. $inspection->id, old('inspection_ids') ?? [])) selected @endif>VI{{ sprintf('%05d', $inspection->id) }}</option>
+                                        <option value="VI-{{$inspection->id}}" v-if="vehicle_id == null || vehicle_id == '{{$inspection->vehicle_id}}'" @if(in_array('VI-'. $inspection->id, old('inspection_ids') ?? [])) selected @endif>VI{{ sprintf('%05d', $inspection->id) }}</option>
                                     @endforeach
                                     @foreach($daily_inspections as $inspection)
-                                        <option value="DI-{{$inspection->id}}" @if(in_array('DI-'. $inspection->id, old('inspection_ids') ?? [])) selected @endif>DI{{ sprintf('%05d', $inspection->id) }}</option>
+                                        <option value="DI-{{$inspection->id}}" v-if="vehicle_id == null || vehicle_id == '{{$inspection->vehicle_id}}'" @if(in_array('DI-'. $inspection->id, old('inspection_ids') ?? [])) selected @endif>DI{{ sprintf('%05d', $inspection->id) }}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
+
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('request_date',__('Request Date'), ['class' => 'form-label']) !!}<b
