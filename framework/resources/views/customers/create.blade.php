@@ -24,7 +24,7 @@
                         </div>
                     @endif
                         <p>The<b style="color:red;">*</b> field are required</p>
-                    {!! Form::open(['route' => 'customers.store','id'=>'submit_form','method'=>'post']) !!}
+                    {!! Form::open(['route' => 'customers.store','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
