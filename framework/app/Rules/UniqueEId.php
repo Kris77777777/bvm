@@ -3,7 +3,7 @@
 namespace App\Rules;
 use App\Model\User;
 use Illuminate\Contracts\Validation\Rule;
-
+use Input;
 class UniqueEId implements Rule {
 
 	public function passes($attribute, $value) {
@@ -11,7 +11,7 @@ class UniqueEId implements Rule {
 		$emp_id = User::meta()
 			->where(function ($query) use ($value) {
 				$query->where('users_meta.key', '=', 'emp_id')
-					->where('users_meta.value', '=', $value);
+					->where('users_meta.value', '=',  Input::get('emp_id'));
 			})->exists();
 
 		if (!$emp_id) {

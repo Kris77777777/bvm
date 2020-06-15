@@ -113,7 +113,7 @@
                             <div class="form-group">
 {{--                                {!! Form::label('emp_id', __('fleet.employee_id'), ['class' => 'form-label']) !!}--}}
                                 <label>Employee ID<h style="color: red">*</h></label>
-                                {!! Form::text('emp_id', null,['class' => 'form-control','required']) !!}
+                                {!! Form::text('employee_id', null,['class' => 'form-control','required']) !!}
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -145,11 +145,11 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('exp_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
+                                {!! Form::label('expiration_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('exp_date', null,['class' => 'form-control','required']) !!}
+                                    {!! Form::text('expiration_date', null,['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -261,7 +261,7 @@
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
-            $('#exp_date').datepicker({
+            $('#expiration_date').datepicker({
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
