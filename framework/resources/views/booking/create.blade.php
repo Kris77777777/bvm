@@ -235,7 +235,7 @@
                                                 </div>
                                             </td>
                                             <td>
-                                                <input type="button" @click="addProductCompartment" form="add-product-compartment" style="width: 85px" class="btn btn-info" value="Add New">
+                                                <input type="button" @click="addProductCompartment" form="add-product-compartment" style="width: 100%" class="btn btn-info" value="Add New">
                                             </td>
                                         </tr>
                                     </tbody>
