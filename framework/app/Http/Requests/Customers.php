@@ -31,7 +31,6 @@ class Customers extends FormRequest {
 			'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
 			'phone' => 'numeric',
 			'gender' => 'required',
-            'customer_no'=>'required|unique:customers',
             'password'=> 'required',
             'password_confirmation' =>'required_with:password|same:password'
 			// 'address1' => 'required',

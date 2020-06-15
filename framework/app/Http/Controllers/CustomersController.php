@@ -128,8 +128,15 @@ class CustomersController extends Controller {
         return view("customers.edit", compact('data','customerLocations','sub_customers'));
 	}
 
-	public function update(CustomerRequest $request)
+	public function update(Request $request)
     {
+        $request->validate([
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'email' => 'unique:customers,email,' . ($request->id ?? 'NULL'), ',id,deleted_at,NULL',
+            'phone' => 'numeric',
+            'gender' => 'required',
+        ]);
 		$customer = Customer::whereId($request->get("id"))->first();
 		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
 		$customer->email = $request->get('email');
