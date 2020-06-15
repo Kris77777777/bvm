@@ -113,7 +113,7 @@
                             <div class="form-group">
 {{--                                {!! Form::label('emp_id', __('fleet.employee_id'), ['class' => 'form-label']) !!}--}}
                                 <label>Employee ID<h style="color: red">*</h></label>
-                                {!! Form::text('emp_id', null,['class' => 'form-control','required']) !!}
+                                {!! Form::text('employee_id', null,['class' => 'form-control','required']) !!}
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -145,11 +145,11 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('exp_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
+                                {!! Form::label('expiration_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('exp_date', null,['class' => 'form-control','required']) !!}
+                                    {!! Form::text('expiration_date', null,['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -187,7 +187,17 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Confirm password</label><b style="color: red">*</b>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                    <input type="password" name="password_confirmation" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
@@ -195,29 +205,33 @@
                                 <input type="radio" name="gender" class="flat-red gender"
                                        value="0" required> @lang('fleet.female')
                             </div>
+                        </div>
+                        <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-{{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
+                                {{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
                                 <input type="file" name="driver_image" accept=".png, .jpg, .jpeg" required>
                             </div>
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-{{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
+                                {{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
                                 <input type="file" name="documents" required>
                             </div>
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-{{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
+                                {{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
                                 <input type="file" name="license_image" accept=".png, .jpg, .jpeg" required>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
-                                {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
+                    </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
+                                    {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
+                                </div>
                             </div>
                         </div>
-                    </div>
                     <div class="col-md-12">
                         {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
                         <a href="{{url('drivers')}}">
@@ -247,7 +261,7 @@
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
-            $('#exp_date').datepicker({
+            $('#expiration_date').datepicker({
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });

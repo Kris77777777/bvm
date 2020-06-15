@@ -24,7 +24,7 @@ class Role extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class, 'user_roles');
+        return $this->belongsToMany(User::class, 'user_roles')->withPivot(['user_id','role_id']);
     }
 
     public function scopeWhenSearch($query, $search)

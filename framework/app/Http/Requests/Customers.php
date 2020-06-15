@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\UniqueCustomerNo;
 use Auth;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -31,6 +32,9 @@ class Customers extends FormRequest {
 			'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
 			'phone' => 'numeric',
 			'gender' => 'required',
+            'password'=> 'required',
+            'password_confirmation' =>'required_with:password|same:password',
+            'customer_no'=>['required',new UniqueCustomerNo],
 			// 'address1' => 'required',
 
 		];

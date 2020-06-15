@@ -137,7 +137,7 @@
                                                class="mybtn" data-toggle="tooltip"
                                                title="@lang('fleet.disable_driver')">
                                                 <span class="fa fa-times" aria-hidden="true"
-                                                      style="color: #5cb85c;"></span> @lang('fleet.disable_driver')
+                                                      style="color: red;"></span> @lang('fleet.disable_driver')
                                             </a>
                                         @else
                                             <a class="dropdown-item" href="{{ url("drivers/enable/".$row->id)}}"

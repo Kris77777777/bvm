@@ -77,6 +77,16 @@
                             </div>
                         </div>
                         <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Confirm password</label><b style="color: red">*</b>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                <input type="password" name="password_confirmation" class="form-control" required>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label>Customer No<h style="color:red">*</h></label>
                                 <div class="input-group">
@@ -134,5 +144,6 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         });
+
     </script>
 @endsection

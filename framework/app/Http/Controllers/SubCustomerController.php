@@ -21,6 +21,7 @@ class SubCustomerController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:sub_customers',
             'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password',
             'customer_no' =>'required|unique:sub_customers',
             'phone' => 'required',
             'address'=> 'required',

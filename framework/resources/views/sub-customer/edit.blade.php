@@ -69,13 +69,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Password</label>
+                                        <label>Password</label>&nbsp;<i>(fill this text box if you need to change password)</i>
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fa fa-lock"></i></span>
                                             </div>
-                                            <input type="password" name="password" class="form-control">
+                                            <input type="password" name="password" id="password" class="form-control">
                                         </div>
+                                        <input type="checkbox" onclick="myFunction()">&nbsp;Show Password
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -125,4 +126,14 @@
 @section("script")
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
+    <script>
+        function myFunction() {
+            var x = document.getElementById("password");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+    </script>
 @endsection

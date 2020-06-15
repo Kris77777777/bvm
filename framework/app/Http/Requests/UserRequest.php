@@ -23,6 +23,7 @@ class UserRequest extends FormRequest {
 			'last_name' => 'required',
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
 			'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
 		];
 	}
 	public function messages() {

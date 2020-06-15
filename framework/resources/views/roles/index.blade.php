@@ -68,7 +68,7 @@
                                 <tr>
                                     <td class="td">{{ $data->firstItem() + $index }}</td>
                                     <td class="td">{{ $list->name }}</td>
-                                    <td class="td">{{ $list->description }}</td>
+                                    <td class="td">{{ $list->description}}</td>
                                     <td class="td">{{ $list->enable_status ? 'Active' : 'Inactive' }}</td>
                                     <td class="td">
                                         <div class="btn-group">
