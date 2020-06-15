@@ -22,7 +22,7 @@ class UserRequest extends FormRequest {
 			'first_name' => 'required',
 			'last_name' => 'required',
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
-			'password' => 'required|min:6',
+			'password' => 'required',
 		];
 	}
 	public function messages() {

@@ -101,18 +101,18 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
+{{--                                <div class="col-md-6">--}}
+{{--                                    <div class="form-group">--}}
 {{--                                        {!! Form::label('password',__('fleet.password'), ['class' => 'form-label']) !!}--}}
-                                        <label>Password<h style="color: red">*</h></label>
-                                        <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                                            </div>
-                                            <input type="password" name="password" class="form-control" value="{{$data->password}}" required>
-                                        </div>
-                                    </div>
-                                </div>
+{{--                                        <label>Password<h style="color: red">*</h></label>--}}
+{{--                                        <div class="input-group mb-3">--}}
+{{--                                            <div class="input-group-prepend">--}}
+{{--                                                <span class="input-group-text"><i class="fa fa-lock"></i></span>--}}
+{{--                                            </div>--}}
+{{--                                            <input type="password" name="password" class="form-control" value="{{$data->password}}" required>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Customer No<h style="color: red">*</h></label>
@@ -159,8 +159,8 @@
                         </div>
 
                         <div class="tab-pane" id="locations-tab">
-                            <table class="table">
-                                <thead>
+                            <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                                <thead class="thead-inverse" id="tbl_head">
                                     <tr>
                                         <th>No</th>
                                         <th>Location Code</th>
@@ -173,16 +173,16 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($customerLocations as $index => $location)
+                                    @forelse($customerLocations as $index => $location)
                                         <tr>
-                                            <td>{{$index+1}}</td>
-                                            <td>{{$location->location_code}} </td>
-                                            <td>{{$location->client_no}}</td>
-                                            <td>{{$location->client_no_shortcut}}</td>
-                                            <td>
+                                            <td  class="td">{{$index+1}}</td>
+                                            <td  class="td">{{$location->location_code}} </td>
+                                            <td  class="td">{{$location->client_no}}</td>
+                                            <td  class="td">{{$location->client_no_shortcut}}</td>
+                                            <td  class="td">
                                                 {{$location->sub_customer ? $location->sub_customer->name : null}}
                                             </td>
-                                            <td>
+                                            <td  class="td">
                                                 @if($location->logo != null)
                                                     <img src="{{URL::to('./uploads')}}/{{$location->logo}}"
                                                          style='width: 70px;height: 70px;'>
@@ -190,8 +190,8 @@
                                                     <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
                                                 @endif
                                             </td>
-                                            <td>{{$location->province->name ?? null}}</td>
-                                            <td><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
+                                            <td  class="td">{{$location->province->name ?? null}}</td>
+                                            <td  class="td"><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                     <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                                 <i>|</i>&nbsp;
                                                 <a data-id="{{$location->id}}" data-toggle="modal"
@@ -226,7 +226,11 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    @endforeach
+                                    @empty
+                                        <tr>
+                                            <td colspan="999" class="text-center">No Record</td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
 
@@ -237,8 +241,8 @@
                         </div>
 
                         <div class="tab-pane" id="sub-customer-tab">
-                            <table class="table table-striped table-bordered">
-                                <thead>
+                            <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                                <thead class="thead-inverse" id="tbl_head">
                                 <tr>
                                     <th></th>
                                     <th>No</th>
@@ -249,20 +253,20 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($sub_customers as $index => $sub_customer)
+                                @forelse($sub_customers as $index => $sub_customer)
                                     <tr class="breakrow">
-                                        <td class="btn_detail">
+                                        <td class="btn_detail td">
                                             <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
                                         </td>
-                                        <td>{{$index+1}}</td>
-                                        <td>{{$sub_customer->name ?? null}} </td>
+                                        <td class="td">{{$index+1}}</td>
+                                        <td class="td">{{$sub_customer->name ?? null}} </td>
 {{--                                        <td>--}}
 {{--                                            @foreach($sub_customer->customer_locations as $sub_cus_location)--}}
 {{--                                            {{$sub_cus_location->location_code}}--}}
 {{--                                            @endforeach--}}
 {{--                                        </td>--}}
-                                        <td>{{$sub_customer->customer_no ?? null}}</td>
-                                        <td><a href="{{url('/customers/sub-customer/'.$sub_customer->id.'/edit')}}" ​>
+                                        <td class="td">{{$sub_customer->customer_no ?? null}}</td>
+                                        <td class="td"><a href="{{url('/customers/sub-customer/'.$sub_customer->id.'/edit')}}" ​>
                                                 <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
                                             <a data-id="{{$sub_customer->id}}" data-toggle="modal"
@@ -282,12 +286,16 @@
                                                 </tr>
                                                 </thead>
                                                 <tbody>
-                                                @foreach($sub_customer->customer_locations as $index => $sub_cus_location)
+                                                @forelse($sub_customer->customer_locations as $index => $sub_cus_location)
                                                     <tr>
-                                                    <td>{{$index+1}}</td>
-                                                    <td> {{$sub_cus_location->location_code}}</td>
+                                                    <td class="td">{{$index+1}}</td>
+                                                    <td class="td"> {{$sub_cus_location->location_code}}</td>
                                                     </tr>
-                                                @endforeach
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="999" class="text-center">No Record</td>
+                                                    </tr>
+                                                @endforelse
 
                                                 </tbody>
                                             </table>
@@ -318,7 +326,11 @@
                                             </div>
                                         </div>
                                     </div>
-                                @endforeach
+                                @empty
+                                    <tr>
+                                        <td colspan="999" class="text-center">No Record</td>
+                                    </tr>
+                                @endforelse
                                 </tbody>
                             </table>
 

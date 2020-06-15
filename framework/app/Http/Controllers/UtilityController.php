@@ -45,7 +45,7 @@ class UtilityController extends Controller {
 	}
 
 	public function changepassword(Request $request) {
-		// dd($request->all());
+//		 dd($request->all());
 
 		$data['title'] = 'Change Admin Password';
 		$id = $request->id;
@@ -60,13 +60,14 @@ class UtilityController extends Controller {
 
 			return view('admin/changepass', $data);
 		} else {
-			$validator = Validator::make($request->all(), ['name' => 'required', 'email' => 'required|email|max:255', 'image' => 'image']);
-			if ($validator->fails()) {
-				$data['languages'] = Storage::disk('views')->directories('');
-				$data['error'] = 'Picture must be an image';
-
-				return view('utilities.changepass', $data);
-			}
+            $request->validate(['name' => 'required', 'email' => 'required|email|max:255|unique:users,email,'.$id.',id', 'image' => 'image']);
+//			$validator = Validator::make($request->all(), ['name' => 'required', 'email' => 'required|email|max:255|unique:users', 'image' => 'image']);
+//			if ($validator->fails()) {
+//				$data['languages'] = Storage::disk('views')->directories('');
+//				$data['error'] = 'Picture must be an image';
+//
+//				return view('utilities.changepass', $data);
+//			}
 			$user = User::whereId($id)->first();
 			$user->name = $request->name;
 			$user->email = $request->email;
@@ -86,16 +87,18 @@ class UtilityController extends Controller {
 			}
 			$us = new User();
 			$data['user_data'] = $us::whereId(Auth::user()->id)->first();
-			$data['error'] = 'Settings are updated.';
+//			$data['error'] = 'Settings are updated.';
+            $error='Settings are updated';
 		}
-
-		return redirect()->route('changepass', $data);
+//        return redirect()->route('changepass', $data);
+		return redirect()->route('changepass', $data)->with('error', $error);
 	}
 
 	public function password_change(Request $request) {
-		// $id = $request->get('id');
+//		 dd( $request->all());
         $validator = Validator::make($request->all(), [
-            'password' => 'required'
+            'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
         ]);
 
         if ($validator->passes()) {
@@ -120,6 +123,7 @@ class UtilityController extends Controller {
 		$user = User::find($request->get('id'));
 		$user->password = bcrypt($request->get('password'));
 		$user->save();
-		return redirect()->back();
+//        return redirect()->back();
+		return redirect()->back()->with('password_error', 'Password updated!');;
 	}
 }

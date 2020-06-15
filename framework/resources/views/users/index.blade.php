@@ -36,7 +36,7 @@
                                   id="search_form">
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="search"
-                                           value="{{ request()->get('search') }}" placeholder="User Name">
+                                           value="{{ request()->get('search') }}" placeholder="Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <input type="hidden" name="page" value="{{request('page')}}">
@@ -176,11 +176,20 @@
                     <form id="change" action="{{url('change_password')}}" method="POST">
                         {!! Form::hidden('driver_id',"",['id'=>'driver_id'])!!}
                         <div class="form-group">
-                            {!! Form::label('passwd',__('fleet.password'),['class'=>"form-label"]) !!}
+                            {!! Form::label('passwd',__('fleet.password'),['class'=>"form-label"]) !!}<b style="color: red">*</b>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
-                                {!! Form::password('password',['class'=>"form-control",'id'=>'passwd','']) !!}
+{{--                                {!! Form::password('password',['class'=>"form-control",'id'=>'passwd','']) !!}--}}
+                                <input type="password" class="form-control" id="passwd" name="password" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm password</label><b style="color: red">*</b>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                <input type="password" name="password_confirmation" class="form-control" required>
                             </div>
                         </div>
                         <div class="modal-footer">
