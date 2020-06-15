@@ -78,6 +78,7 @@
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Customer No<h style="color:red">*</h></label>

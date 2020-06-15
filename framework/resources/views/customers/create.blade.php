@@ -24,7 +24,7 @@
                         </div>
                     @endif
                         <p>The<b style="color:red;">*</b> field are required</p>
-                    {!! Form::open(['route' => 'customers.store','method'=>'post']) !!}
+                    {!! Form::open(['route' => 'customers.store','id'=>'submit_form','method'=>'post']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -75,6 +75,16 @@
                                     <input type="password" name="password" class="form-control" required>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Confirm password</label><b style="color: red">*</b>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                <input type="password" name="password_confirmation" class="form-control" required>
+                            </div>
+                        </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
@@ -134,5 +144,6 @@
             checkboxClass: 'icheckbox_flat-green',
             radioClass: 'iradio_flat-green'
         });
+
     </script>
 @endsection
