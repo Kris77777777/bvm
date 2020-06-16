@@ -1,6 +1,9 @@
 <?php
 namespace App\Http\Requests;
 use App\Http\Requests\Request;
+use App\Rules\UniqueContractNumberEdit;
+use App\Rules\UniqueEIdEdit;
+use App\Rules\UniqueLicenceNumberEdit;
 use Auth;
 use Illuminate\Foundation\Http\FormRequest;
 class DriverRequest extends FormRequest {
@@ -20,6 +23,9 @@ class DriverRequest extends FormRequest {
 				'phone' => 'required|numeric',
 				'email' => 'required|email|unique:users,email,' . \Request::get("id"),
 				'start_date' => 'date',
+                'employee_id' => ['required', new UniqueEIdEdit],
+                'license_number' => ['required', new UniqueLicenceNumberEdit],
+                'contract_number' => ['required', new UniqueContractNumberEdit],
 			];
 		} else {
 			return [

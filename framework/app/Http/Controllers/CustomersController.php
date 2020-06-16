@@ -8,6 +8,7 @@ use App\Model\CustomerLocation;
 use App\Model\CustomerLocationDirection;
 use App\Model\Direction;
 use App\Model\SubCustomer;
+use App\Rules\UniqueCustomerNoEdit;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 use PhpParser\Node\Scalar\MagicConst\Dir;
@@ -147,6 +148,7 @@ class CustomersController extends Controller {
             'email' => 'unique:customers,email,' . ($request->id ?? 'NULL'), ',id,deleted_at,NULL',
             'phone' => 'numeric',
             'gender' => 'required',
+            'customer_no'=>['required',new UniqueCustomerNoEdit]
         ]);
 		$customer = Customer::whereId($request->get("id"))->first();
 		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
