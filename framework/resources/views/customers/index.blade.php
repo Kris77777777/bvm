@@ -164,10 +164,11 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    {!! Form::open(['url'=>url('change_password'),'id'=>'changepass_form']) !!}
-                    <form id="change" action="{{url('change_password')}}" method="POST">
+                    {!! Form::open(['url'=>url('customers/change_password'),'id'=>'changepass_form']) !!}
+                    <form id="change" action="{{url('customers/change_password')}}" method="POST">
+                        @csrf
+                        {!! Form::hidden('customer_id',"",['id'=>'customer_id'])!!}
 
-                        {!! Form::hidden('driver_id',"",['id'=>'driver_id'])!!}
                         <div class="form-group">
                             {!! Form::label('password',__('fleet.password'),['class'=>"form-label"]) !!}<b style="color: red">*</b>
                             <div class="input-group mb-3">
@@ -217,7 +218,7 @@
         $('#changepass').on('show.bs.modal', function (e) {
             var id = e.relatedTarget.dataset.id;
 
-            $("#driver_id").val(id);
+            $("#customer_id").val(id);
         });
 
         $("#changepass_form").on("submit", function (e) {

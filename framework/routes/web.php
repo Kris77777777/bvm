@@ -348,6 +348,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::get("/enable/{id}", 'DriversController@enable');
         Route::get("/disable/{id}", 'DriversController@disable');
         Route::post('/add', 'DriversController@add');
+        Route::post('/change_password', 'DriversController@password_change');
     });
 
     Route::prefix('api-settings')->group(function () {
@@ -476,6 +477,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::patch('/{id}', 'CustomersController@update')->middleware('permission:customer-update')->name('customers.update');
         Route::delete('/{id}', 'CustomersController@destroy')->middleware('permission:customer-delete')->name('customers.destroy');
         Route::get('/{id}/edit', 'CustomersController@edit')->middleware('permission:customer-update')->name('customers.edit');
+        Route::post('/change_password', 'CustomersController@password_change');
     });
 //    Route::resource('/drivers', 'DriversController');
     Route::group(['prefix' => 'drivers'], function () {
@@ -590,6 +592,8 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::patch('/{user}', 'UsersController@update')->middleware('permission:user-update')->name('users.update');
         Route::delete('/{user}', 'UsersController@destroy')->middleware('permission:user-delete')->name('users.destroy');
         Route::get('/{user}/edit', 'UsersController@edit')->middleware('permission:user-update')->name('users.edit');
+        Route::post('/change_password', 'UsersController@password_change');
+
     });
 
     Route::group(['prefix' => 'maintenance'], function () {

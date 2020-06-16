@@ -194,4 +194,22 @@ class CustomersController extends Controller {
 
         return $this->ok($customers ?? []);
     }
+
+    public function password_change(Request $request) {
+dd($request->all());
+        $validator = Validator::make($request->all(), [
+            'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
+        ]);
+
+        if ($validator->passes()) {
+            $user = Customer::find($request->get("customer_id"));
+            $user->password = bcrypt($request->get("password"));
+            $user->save();
+            return response()->json(['success'=>'Added new records.']);
+        } else {
+            return response()->json(['error'=>$validator->errors()->all()]);
+
+        }
+    }
 }

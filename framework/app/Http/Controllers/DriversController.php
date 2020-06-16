@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Input;
 use Redirect;
+use Validator;
 
 class DriversController extends Controller {
 	public function index() {
@@ -1185,4 +1186,21 @@ class DriversController extends Controller {
 		];
 		return json_encode($markerData);
 	}
+    public function password_change(Request $request) {
+
+        $validator = Validator::make($request->all(), [
+            'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
+        ]);
+
+        if ($validator->passes()) {
+            $user = Driver::find($request->get("driver_id"));
+            $user->password = bcrypt($request->get("password"));
+            $user->save();
+            return response()->json(['success'=>'Added new records.']);
+        } else {
+            return response()->json(['error'=>$validator->errors()->all()]);
+
+        }
+    }
 }
