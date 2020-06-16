@@ -23,6 +23,6 @@ class UniqueContractNumberEdit implements Rule
         }
     }
     public function message() {
-        return 'The :attribute must be unique.';
+        return 'The :attribute has already been taken.';
     }
 }
