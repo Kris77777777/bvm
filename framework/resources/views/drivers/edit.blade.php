@@ -175,7 +175,7 @@
                             <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
-                                       @if($driver->getMeta('gender')== 1) ccked @endif required> @lang('fleet.male')<br>
+                                       @if($driver->getMeta('gender')== 1) checked @endif required> @lang('fleet.male')<br>
                                 <input type="radio" name="gender" class="flat-red gender" value="0"
                                        @if($driver->getMeta('gender')== 0) checked @endif required> @lang('fleet.female')
                             </div>
