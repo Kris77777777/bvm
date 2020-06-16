@@ -1,17 +1,17 @@
 <?php
 
 namespace App\Rules;
-use App\Model\User;
+use App\Model\Driver;
 use Illuminate\Contracts\Validation\Rule;
 use Input;
 
 class UniqueLicenceNumber implements Rule {
 
 	public function passes($attribute, $value) {
-		$license_number = User::meta()
+		$license_number = Driver::meta()
 			->where(function ($query) {
-				$query->where('users_meta.key', '=', 'license_number')
-					->where('users_meta.value', '=', Input::get('license_number'));
+				$query->where('driver_metas.key', '=', 'license_number')
+					->where('driver_metas.value', '=', Input::get('license_number'));
 			})->exists();
 		if (!$license_number) {
 			return true;

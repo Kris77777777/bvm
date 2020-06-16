@@ -1,16 +1,17 @@
 <?php
 
 namespace App\Rules;
+use App\Model\Driver;
 use App\Model\User;
 use Illuminate\Contracts\Validation\Rule;
 use Input;
 
 class UniqueContractNumber implements Rule {
 	public function passes($attribute, $value) {
-		$contract_no = User::meta()
+		$contract_no = Driver::meta()
 			->where(function ($query) {
-				$query->where('users_meta.key', '=', 'contract_number')
-					->where('users_meta.value', '=', Input::get('contract_number'));
+				$query->where('driver_metas.key', '=', 'contract_number')
+					->where('driver_metas.value', '=', Input::get('contract_number'));
 			})->exists();
 		if (!$contract_no) {
 			return true;
