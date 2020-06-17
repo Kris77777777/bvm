@@ -196,8 +196,21 @@ class VehiclesController extends Controller {
 		return Redirect::route("vehicles.index");
 	}
 
-	public function store(VehicleRequest $request)
+	public function store(Request $request)
     {
+        $request->validate([
+            'make' => 'required',
+            'model' => 'required',
+            'year' => 'required|numeric',
+            'engine_type' => 'required',
+            'horse_power' => 'integer',
+            'color' => 'required',
+
+            'lic_exp_date' => 'required',
+            'reg_exp_date' => 'required',
+            'license_plate' => 'required|unique:vehicles',
+            'int_mileage' => 'required|alpha_num',
+        ]);
 		$user_id = $request->get('user_id');
 		$vehicle = VehicleModel::create([
 			'make' => $request->get("make"),
@@ -245,7 +258,7 @@ class VehiclesController extends Controller {
 		$vehicle_id = $vehicle;
 
 //		return redirect("vehicles/" . $vehicle_id . "/edit?tab=vehicle");
-		return view('vehicles/index');
+        return Redirect::route("vehicles.index");
 	}
 
 	public function store_insurance(InsuranceRequest $request)
