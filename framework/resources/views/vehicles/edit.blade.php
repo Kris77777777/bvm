@@ -561,8 +561,6 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label>Vehicle Compartment</label>
-                                        <a href="{{ url('vehicle/'.$vehicle->id.'/compartment')}}"><i
-                                                    class="fa fa-plus-square" style="font-size:18px;"></i></a><br>
                                         <table class="table">
                                             <thead>
                                             <tr>
@@ -627,6 +625,8 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    <a href="{{ url('vehicle/'.$vehicle->id.'/compartment')}}">
+                                        <button class="btn btn-success"><i class="fa fa-plus-square" style="font-size:18px;"></i>&nbsp;Add New</button></a>
                                 </div>
 
                             </div>
