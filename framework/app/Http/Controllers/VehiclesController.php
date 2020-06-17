@@ -525,8 +525,13 @@ class VehiclesController extends Controller {
 
     public function createCompartment(Request $request)
     {
+        $request->validate([
+            'name'=>'required',
+            'vehicleId'=>'required',
+            'capacity'=>'required'
+        ]);
 	    try{
-            Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->amount]);
+            Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->capacity]);
 
             return redirect('vehicles/'.$request->vehicleId.'/edit#compartment');
 	    }catch (Exception $e){

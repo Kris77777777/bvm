@@ -50,7 +50,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('id', __('Capacity'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                <input type="number" class="form-control" name="amount" required>
+                                <input type="number" class="form-control" name="capacity" required>
                             </div>
                         </div>
                     </div>
