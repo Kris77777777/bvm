@@ -85,7 +85,7 @@
         .select2-container--default .select2-selection--single, .select2-selection .select2-selection--single {
             border: 1px solid #d2d6de;
             padding: 12px 12px;
-            height: 45px;
+            height: 50px;
         }
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 40px;
