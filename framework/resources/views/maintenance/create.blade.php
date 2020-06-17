@@ -216,7 +216,8 @@
                                         </div>
                                     </td>
                                     <td>
-                                        <select class="form-control" v-model="item.status">
+                                        <select class="form-control status" v-select2 v-model="item.status">
+                                            <option></option>
                                             <option value="pending">Under Maintenance</option>
                                             <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-approve') ? 'true' : 'false' }}">Approved</option>
                                             <option value="reject" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
@@ -281,7 +282,7 @@
                                         </div>
                                     </td>
                                     <td>
-                                        <select class="form-control" v-model="temp.status">
+                                        <select class="form-control status" v-select2 v-model="temp.status">
                                             <option value="pending">Under Maintenance</option>
                                             <option value="approved" v-if="{{ checkUserPermission($user_per, 'maintenance-approve') ? 'true' : 'false' }}">Approved</option>
                                             <option value="reject" v-if="{{ checkUserPermission($user_per, 'maintenance-reject') ? 'true' : 'false' }}">Reject</option>
@@ -370,6 +371,7 @@
                 });
             $("#inspection_ids").select2({placeholder: 'Select Inspection'});
             $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
+            $(".status").select2({placeholder: 'Select Status'});
             $('#request_date').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'
