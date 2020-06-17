@@ -63,7 +63,8 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                                                 </div>
-                                                {!! Form::email('email', null,['class' => 'form-control','required']) !!}
+{{--                                                {!! Form::email('email', null,['class' => 'form-control','required']) !!}--}}
+                                            <input type="email" name="email" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}" required>
                                             </div>
                                         </div>
                                     </div>
