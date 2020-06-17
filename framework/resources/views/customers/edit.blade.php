@@ -96,7 +96,7 @@
                                                 <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                                             </div>
                                             <input type="email" value="{{$data->email}}" name="email"
-                                                   class="form-control"
+                                                   class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
                                                    required>
                                         </div>
                                     </div>
