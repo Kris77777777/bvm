@@ -172,9 +172,9 @@
 {{--                    <div class="alert alert-danger print-error-msg" style="display:none">--}}
 {{--                        <ul></ul>--}}
 {{--                    </div>--}}
-                    {!! Form::open(['url'=>url('change_password'),'id'=>'changepass_form']) !!}
-                    <form id="change" action="{{url('change_password')}}" method="POST">
-                        {!! Form::hidden('driver_id',"",['id'=>'driver_id'])!!}
+                    {!! Form::open(['url'=>url('users/change_password'),'id'=>'changepass_form']) !!}
+                    <form id="change" action="{{url('users/change_password')}}" method="POST">
+                        {!! Form::hidden('user_id',"",['id'=>'user_id'])!!}
                         <div class="form-group">
                             {!! Form::label('passwd',__('fleet.password'),['class'=>"form-label"]) !!}<b style="color: red">*</b>
                             <div class="input-group mb-3">
@@ -222,7 +222,7 @@
         $('#changepass').on('show.bs.modal', function (e) {
             var id = e.relatedTarget.dataset.id;
 
-            $("#driver_id").val(id);
+            $("#user_id").val(id);
         });
 
         $("#changepass_form").on("submit", function (e) {

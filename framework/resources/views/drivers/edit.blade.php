@@ -197,7 +197,7 @@
                             <div class="form-group">
                                 {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="documents" class="form-control" onchange='openFileDocument(event)'>
+                                <input type="file" name="documents" class="form-control" onchange='openFileDocument(event)'><br>
                                 @if($driver->getMeta('documents') != null)
                                     {{--                                    <a href="{{ asset('uploads/'.$driver->getMeta('documents')) }}"--}}
                                     {{--                                       target="_blank">View</a>--}}
@@ -209,7 +209,7 @@
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="license_image" class="form-control" accept=".png, .jpg, .jpeg" onchange='openFile(event)'>
+                                <input type="file" name="license_image" class="form-control" accept=".png, .jpg, .jpeg" onchange='openFile(event)'><br>
                                 @if($driver->getMeta('license_image') != null)
                                     {{--                                    <a href="{{ asset('uploads/'.$driver->getMeta('license_image')) }}" target="_blank">View</a>--}}
                                     <img src="{{asset('uploads/'.$driver->getMeta('license_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show">

@@ -8,6 +8,7 @@ use App\Model\CustomerLocation;
 use App\Model\CustomerLocationDirection;
 use App\Model\Direction;
 use App\Model\SubCustomer;
+use App\Rules\UniqueCustomerNoEdit;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 use PhpParser\Node\Scalar\MagicConst\Dir;
@@ -147,6 +148,7 @@ class CustomersController extends Controller {
             'email' => 'unique:customers,email,' . ($request->id ?? 'NULL'), ',id,deleted_at,NULL',
             'phone' => 'numeric',
             'gender' => 'required',
+            'customer_no'=>['required',new UniqueCustomerNoEdit]
         ]);
 		$customer = Customer::whereId($request->get("id"))->first();
 		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
@@ -193,5 +195,23 @@ class CustomersController extends Controller {
         });
 
         return $this->ok($customers ?? []);
+    }
+
+    public function password_change(Request $request) {
+dd($request->all());
+        $validator = Validator::make($request->all(), [
+            'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
+        ]);
+
+        if ($validator->passes()) {
+            $user = Customer::find($request->get("customer_id"));
+            $user->password = bcrypt($request->get("password"));
+            $user->save();
+            return response()->json(['success'=>'Added new records.']);
+        } else {
+            return response()->json(['error'=>$validator->errors()->all()]);
+
+        }
     }
 }

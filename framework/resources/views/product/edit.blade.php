@@ -136,7 +136,7 @@
                                     </div>
                                 <div class="col-md-12">
                                     <button type="submit" class="btn btn-success"
-                                            id="submit">@lang(('fleet.saveProduct'))</button>
+                                            id="submit">Update</button>
                                     <a href="{{url('product')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>

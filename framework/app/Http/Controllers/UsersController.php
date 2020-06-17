@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Input;
 use Redirect;
-
+use Validator;
 class UsersController extends Controller {
 	public function index() {
         $only_columns = ['name','created_at'];
@@ -126,5 +126,24 @@ class UsersController extends Controller {
             return back()->withInput()->withErrors($e->getMessage());
         }
 	}
+
+    public function password_change(Request $request) {
+
+        $validator = Validator::make($request->all(), [
+            'password' => 'required',
+            'password_confirmation' =>'required_with:password|same:password'
+        ]);
+
+        if ($validator->passes()) {
+
+            $user = User::find($request->get("user_id"));
+            $user->password = bcrypt($request->get("password"));
+            $user->save();
+            return response()->json(['success'=>'Added new records.']);
+        } else {
+            return response()->json(['error'=>$validator->errors()->all()]);
+
+        }
+    }
 
 }

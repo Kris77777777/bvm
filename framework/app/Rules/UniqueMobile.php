@@ -47,6 +47,6 @@ class UniqueMobile implements Rule {
 	 * @return string
 	 */
 	public function message() {
-		return 'The :attribute must be unique.';
+        return 'The :attribute has already been taken.';
 	}
 }

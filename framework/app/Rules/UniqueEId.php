@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Rules;
+use App\Model\Driver;
 use App\Model\User;
 use Illuminate\Contracts\Validation\Rule;
 use Input;
@@ -8,10 +9,10 @@ class UniqueEId implements Rule {
 
 	public function passes($attribute, $value) {
 
-		$emp_id = User::meta()
+		$emp_id = Driver::meta()
 			->where(function ($query) use ($value) {
-				$query->where('users_meta.key', '=', 'emp_id')
-					->where('users_meta.value', '=',  Input::get('emp_id'));
+				$query->where('driver_metas.key', '=', 'emp_id')
+					->where('drivers_metas.value', '=',  Input::get('emp_id'));
 			})->exists();
 
 		if (!$emp_id) {
@@ -29,6 +30,6 @@ class UniqueEId implements Rule {
 	 */
 
 	public function message() {
-		return 'The :attribute must be unique.';
+        return 'The :attribute has already been taken.';
 	}
 }
