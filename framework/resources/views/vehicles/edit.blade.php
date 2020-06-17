@@ -674,6 +674,7 @@
         $(document).ready(function () {
             $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
+            $('#engine_type').select2({placeholder: "Select Engine Type"});
             @if(isset($_GET['tab']) && $_GET['tab']!="")
             $('.nav-pills a[href="#{{$_GET['tab']}}"]').tab('show')
             @endif

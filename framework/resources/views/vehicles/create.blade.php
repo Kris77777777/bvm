@@ -190,7 +190,6 @@
                                 <div class="col-xs-6">
                                     <select name="type_id" class="form-control" required id="type_id"
                                             style="width: 100%">
-                                        <option></option>
                                         @foreach($types as $type)
                                             <option value="{{$type->id}}">{{$type->displayname}}</option>
                                         @endforeach
@@ -229,20 +228,20 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Capacity</label><b style="color: red">*</b>
-                                <div class="col-xs-6">
-                                    {!! Form::text('capacity', 0,['class' => 'form-control','readonly']) !!}
-                                </div>
-                            </div>
-                        </div>
+{{--                        <div class="col-md-6">--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label>Capacity</label><b style="color: red">*</b>--}}
+{{--                                <div class="col-xs-6">--}}
+{{--                                    {!! Form::text('capacity', 0,['class' => 'form-control','readonly']) !!}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
                                 <div class="col-xs-6">
                                     {{--                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}--}}
-                                    <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg">
+                                    <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -414,6 +413,7 @@
             $('#type_id_kh').select2({placeholder: "Select Vehicle Type"});
             $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
+            $('#engine_type').select2({placeholder: "Select Engine Type"});
             $('#start_date').datepicker({
                 autoclose: true,
                 format: 'dd-mm-yyyy'
