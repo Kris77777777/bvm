@@ -73,7 +73,7 @@
                         @forelse($data as $index => $tank)
                             <tr>
                                <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{$tank->product_by_airbag}}(Do)</td>
+                               <td class="td">{{$tank->product_by_airbag}}</td>
                                <td class="td">{{ number_format($tank->maximum_oil_height, 2, '.', ',')}}mm</td>
                                <td class="td">{{number_format($tank->maximum_storage_capacity,2,'.',',')}}L</td>
                                <td class="td">{{number_format($tank->non_recoverable_amount,2,'.',',')}}L</td>
