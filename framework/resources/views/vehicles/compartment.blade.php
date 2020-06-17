@@ -30,13 +30,13 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('name', __('Name'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="name">
+                                {!! Form::label('name', __('Name'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                <input type="text" class="form-control" name="name" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('name', __('License Plate'), ['class' => 'form-label']) !!}
+                                {!! Form::label('name', __('License Plate'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <input type="text" class="form-control" value="{{$vehicleIds->license_plate}}" disabled>
                                 <input type="hidden" name="vehicleId" value="{{$vehicleIds->id}}">
 {{--                                <select class="form-control" id="select2-vehicleId" name="vehicleId" required>--}}
@@ -49,8 +49,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('id', __('Capacity'), ['class' => 'form-label']) !!}
-                                <input type="number" class="form-control" name="amount" required>
+                                {!! Form::label('id', __('Capacity'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                <input type="number" class="form-control" name="capacity" required>
                             </div>
                         </div>
                     </div>
