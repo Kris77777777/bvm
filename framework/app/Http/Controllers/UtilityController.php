@@ -60,7 +60,7 @@ class UtilityController extends Controller {
 
 			return view('admin/changepass', $data);
 		} else {
-            $request->validate(['name' => 'required', 'email' => 'requirefd|email|max:255|unique:users,email,'.$id.',id', 'image' => 'image']);
+            $request->validate(['name' => 'required', 'email' => 'required|email|max:255|unique:users,email,'.$id.',id', 'image' => 'image']);
 //			$validator = Validator::make($request->all(), ['name' => 'required', 'email' => 'required|email|max:255|unique:users', 'image' => 'image']);
 //			if ($validator->fails()) {
 //				$data['languages'] = Storage::disk('views')->directories('');

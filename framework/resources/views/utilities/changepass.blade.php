@@ -148,7 +148,7 @@
                 $.confirm({
                     title: 'Message!',
                     content: error,
-                    type: 'orange',
+                    type: 'green',
                     typeAnimated: true,
                     buttons: {
                         close: {
