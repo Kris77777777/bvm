@@ -25,8 +25,5 @@ class ChangeNotedToNullableToStationTypeTable extends Migration
      */
     public function down()
     {
-        Schema::table('nullable_to_station_type', function (Blueprint $table) {
-            //
-        });
     }
 }
