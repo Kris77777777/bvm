@@ -170,7 +170,7 @@
                 success: function (data) {
                     new PNotify({
                         title: 'Success!',
-                        text: 'Password Has Been Changed',
+                        text: 'Password has heen changed',
                         type: 'info'
                     });
                 },
