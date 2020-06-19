@@ -2,11 +2,11 @@
 @section('extra_css')
     <!-- bootstrap datepicker -->
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
-    <style type="text/css">
-        .select2-selection {
-            height: 38px !important;
-        }
-    </style>
+{{--    <style type="text/css">--}}
+{{--        .select2-selection {--}}
+{{--            height: 38px !important;--}}
+{{--        }--}}
+{{--    </style>--}}
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
