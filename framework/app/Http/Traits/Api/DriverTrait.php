@@ -15,6 +15,7 @@ trait DriverTrait
     public function scopeWhereDriverCanBookByCustomerLocationDirections($query)
     {
         return $query->with('driver_vehicle.vehicle.compartments')
+                    ->has('driver_vehicle.vehicle.compartments.vehicle')
                     ->whereHas('driver_vehicle.vehicle.compartments', function ($query) {
                         $query->where('compartments.is_booked', 0)
                             ->orWhereNull('compartments.is_booked');
