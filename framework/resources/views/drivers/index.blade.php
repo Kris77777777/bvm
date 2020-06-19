@@ -263,7 +263,7 @@
                     if($.isEmptyObject(new_data.error)){
                         new PNotify({
                             title: 'Success!',
-                            text: 'Password Has Been Changed',
+                            text: 'Password has been changed',
                             type: 'info'
                         });
                         document.getElementById("changepass_form").reset();

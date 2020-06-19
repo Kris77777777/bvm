@@ -102,7 +102,7 @@ return [
 	'd_lic' => 'Driving Licence Notification',
 	'v_lic' => 'Vehicle Licence Notification',
 	'i_notify' => 'Insurance Notification',
-	'home' => 'Home',
+	'home' => 'Dashboard',
 	'view' => 'View',
 	'copyright' => 'Copyright',
 	'all_rights_reserved' => 'All rights reserved.',
