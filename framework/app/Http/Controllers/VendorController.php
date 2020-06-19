@@ -68,8 +68,17 @@ class VendorController extends Controller {
 		return view("vendors.edit", $index);
 	}
 
-	public function update(VendorRequest $request) {
-		$vendor = $request->get('id');
+	public function update(Request $request) {
+	    $request->validate([
+            'name' => 'required',
+            'type' => 'required',
+            'website' => 'required',
+            'phone' => 'required',
+            'address1' => 'required',
+            'email' => 'required|unique:vendors,email,' .$request->get("id"),
+            'city' => 'required',
+        ]);
+//		$vendor = $request->get('id');
 		$vendor = Vendor::find($request->get("id"));
 		$vendor->name = $request->get('name');
 		$vendor->type = $request->get('type');

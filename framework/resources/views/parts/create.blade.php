@@ -166,7 +166,7 @@
     <script type="text/javascript">
         $("#vendor_id").select2({placeholder: "Select Vendor"});
         $("#category_id").select2({placeholder: "Select Part Category"});
-
+        $("#status").select2({placeholder: "Select Status"})
         $(".add_udf").click(function () {
             // alert($('#udf').val());
             var field = $('#udf1').val();
