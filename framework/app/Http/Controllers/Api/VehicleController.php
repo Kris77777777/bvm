@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Resources\Driver\DriverListSuggestionCustomerResource;
 use App\Http\Resources\Driver\DriverShowSuggestionCustomerResource;
 use App\Model\Driver;
 use App\Model\VehicleModel;
@@ -23,7 +22,7 @@ class VehicleController extends ApiController
                 return $this->fail('Customer Location Not Found');
             }
 
-            return $this->ok(DriverListSuggestionCustomerResource::collection($vehicles));
+            return $this->ok(DriverShowSuggestionCustomerResource::collection($vehicles));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

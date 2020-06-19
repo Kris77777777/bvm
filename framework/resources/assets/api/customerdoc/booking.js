@@ -234,3 +234,48 @@
     "data": null
 }
  */
+
+/**
+ * @api {post} /api/customer/booking/confirm Confirm Booking
+ * @apiVersion 1.0.0
+ * @apiName ConfirmBooking
+ * @apiGroup Booking
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {datetime} expected_delivery_at
+ * @apiParam {text} [note]
+ * @apiParam {integer} orders.*.location_id
+ * @apiParam {integer} orders.*.product_id
+ * @apiParam {integer} orders.*.compartment_id
+ * @apiParam {integer} [orders.*.note]
+ *
+ * @apiExample {curl} Example usage:
+{
+	"expected_delivery_at": "2020-06-19 10:20",
+	"note": "testing"
+	"orders": [
+		{
+			"location_id": 1,
+			"product_id": 1,
+			"compartment_id": 1
+            "note": "testing"
+        },
+		{
+			"location_id": 1,
+			"product_id": 1,
+			"compartment_id": 2
+            "note": "testing"
+        }
+	]
+}
+ *
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": null
+}
+ */

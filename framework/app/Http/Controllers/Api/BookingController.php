@@ -124,6 +124,7 @@ class BookingController extends ApiController
                 'created_from_type' => Customer::class,
                 'customer_id' => auth()->user()->id,
                 'expected_at' => $request->expected_delivery_at,
+                'note' => $request->note,
                 'status' => 'pending'
             ]);
 
@@ -151,7 +152,8 @@ class BookingController extends ApiController
 
                 $booking_compartments[$order['compartment_id']] = [
                     'product_id' => $order['product_id'],
-                    'customer_location_id' => $order['location_id']
+                    'customer_location_id' => $order['location_id'],
+                    'note' => $order['note']
                 ];
             }
 
