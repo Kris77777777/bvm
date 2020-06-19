@@ -54,8 +54,8 @@ class CustomersController extends Controller {
             'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
             'phone' => 'numeric',
             'gender' => 'required',
-            'password'=> 'required',
-            'password_confirmation' =>'required_with:password|same:password',
+            'password'=> 'required_with:password_confirmation|same:password_confirmation',
+            'password_confirmation' =>'required',
         ]);
                 $id = Customer::create([
                     "name" => $request->get("first_name") . " " . $request->get("last_name"),
@@ -198,10 +198,9 @@ class CustomersController extends Controller {
     }
 
     public function password_change(Request $request) {
-dd($request->all());
         $validator = Validator::make($request->all(), [
-            'password' => 'required',
-            'password_confirmation' =>'required_with:password|same:password'
+            'password' => 'required_with:password_confirmation|same:password_confirmation',
+            'password_confirmation' =>'required'
         ]);
 
         if ($validator->passes()) {
