@@ -124,6 +124,6 @@ class UtilityController extends Controller {
 		$user->password = bcrypt($request->get('password'));
 		$user->save();
 //        return redirect()->back();
-		return redirect()->back()->with('password_error', 'Password updated!');;
+		return redirect('/')->with('password_error', 'Password updated!');
 	}
 }

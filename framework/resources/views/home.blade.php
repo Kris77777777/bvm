@@ -17,6 +17,9 @@
                     <h3 class="card-title">@lang('fleet.dashboard')</h3>
                 </div>
                 <div class="card-body">
+                    @if (session('password_error'))
+                        <input type="hidden" value=" {{ session('password_error') }}" id="password_error">
+                    @endif
                     <div class="row">
                         @if(true || in_array(0,$modules))
                             <div class="col-lg-4 col-xs-6">
@@ -614,6 +617,22 @@ c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-
 
 @section('script')
     <script type="text/javascript">
+
+        var status= document.getElementById('password_error').value;
+        if(status) {
+            $.confirm({
+                title: 'Message!',
+                content: status,
+                type: 'green',
+                typeAnimated: true,
+                buttons: {
+                    close: {
+                        text: 'Close',
+                    },
+                }
+            });
+        }
+
         $("#year").on("change", function () {
             var year = this.value;
             // alert(status);
