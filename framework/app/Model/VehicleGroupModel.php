@@ -13,4 +13,9 @@ class VehicleGroupModel extends Model {
 	function group() {
 		return $this->hasMany("App\Model\VehicleModel", "group_id", "id")->withTrashed();
 	}
+
+	function vehicles()
+    {
+        return $this->hasMany(VehicleModel::class, 'group_id');
+    }
 }

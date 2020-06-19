@@ -63,7 +63,6 @@
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.groupName')</th>
                             <th>@lang('fleet.description')</th>
                             <th>@lang('fleet.vehicles')</th>
-                            <th>@lang('fleet.users')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -78,12 +77,8 @@
                                     {{$row->description}}
                                 </td>
                                <td class="td">
-                                    @php($v = DB::table('vehicles')->where('group_id',$row->id)->where('deleted_at',null)->count('group_id'))
-                                    {{$v}}
+                                   {{$row->vehicles_count}}
                                 </td>
-                               <td class="td">
-                                    @php($u = DB::table('users')->where('group_id',$row->id)->where('deleted_at',null)->count('group_id'))
-                                    {{$u}}</td>
                                <td class="td">
                                     <div class="btn-group">
 

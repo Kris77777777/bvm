@@ -110,9 +110,6 @@
                 <div class="card-header">
                   <h3 class="card-title">@lang('fleet.change_password') : <strong>{{ Auth::user()->name}}</strong> </h3></div>
 <div class="card-body">
-    @if (session('password_error'))
-        <input type="hidden" value=" {{ session('password_error') }}" id="password_error">
-    @endif
 {!! Form::open(array("url"=>"changepassword/".Auth::user()->id))!!}
 <input type="hidden" name="id" value="{{ Auth::user()->id}}">
 <div class="row">
@@ -151,7 +148,7 @@
                 $.confirm({
                     title: 'Message!',
                     content: error,
-                    type: 'orange',
+                    type: 'green',
                     typeAnimated: true,
                     buttons: {
                         close: {
@@ -161,19 +158,6 @@
                 });
             }
         });
-        var status= document.getElementById('password_error').value;
-        if(status) {
-            $.confirm({
-                title: 'Message!',
-                content: status,
-                type: 'orange',
-                typeAnimated: true,
-                buttons: {
-                    close: {
-                        text: 'Close',
-                    },
-                }
-            });
-        }
+
     </script>
 @endsection

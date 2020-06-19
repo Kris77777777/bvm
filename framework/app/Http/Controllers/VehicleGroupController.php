@@ -13,13 +13,11 @@ class VehicleGroupController extends Controller {
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $index['data'] = VehicleGroupModel::when(filled(request('search')), function ($q) {
-
-            $q->where('name','LIKE', '%' . request()->get('search') . '%');
-
-        })->orderBy($order, request('sort') ?? 'desc')
-
-            ->paginate(request('limit') ?? 15);
+        $index['data'] = VehicleGroupModel::withCount('vehicles')->when(filled(request('search')), function ($q) {
+                            $q->where('name', 'LIKE', '%' . request()->get('search') . '%');
+                        })
+                        ->orderBy($order, request('sort') ?? 'desc')
+                        ->paginate(request('limit') ?? 15);
 
 		return view('vehicle_groups.index', $index);
 	}

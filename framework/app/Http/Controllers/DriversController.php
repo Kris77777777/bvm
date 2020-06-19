@@ -648,8 +648,8 @@ class DriversController extends Controller {
 			'expiration_date' => 'required|date|after:tomorrow',
 			'start_date' => 'date',
             'vehicle_id' => 'required',
-            'password'=> 'required',
-            'password_confirmation' =>'required_with:password|same:password'
+            'password'=> 'required_with:password_confirmation|same:password_confirmation',
+            'password_confirmation' => 'required'
 		]);
 		$id = Driver::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
@@ -1189,8 +1189,8 @@ class DriversController extends Controller {
     public function password_change(Request $request) {
 
         $validator = Validator::make($request->all(), [
-            'password' => 'required',
-            'password_confirmation' =>'required_with:password|same:password'
+            'password' => 'required_with:password_confirmation|same:password_confirmation',
+            'password_confirmation' =>'required'
         ]);
 
         if ($validator->passes()) {
