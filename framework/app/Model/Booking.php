@@ -12,7 +12,7 @@ class Booking extends Model
     use BookingTrait;
 
     protected $fillable = [
-        'customer_id', 'customer_location_id', 'status','expected_at', 'note', 'is_quick_booking'
+        'customer_id', 'customer_location_id', 'status','expected_at', 'note', 'is_quick_booking', 'created_from_type'
     ];
 
     protected $appends = [
