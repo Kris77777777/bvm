@@ -13,7 +13,6 @@ class CustomerBookingCustomerConfirmRequest extends DefaultFormRequest
             'expected_arrive_at' => 'nullable|date',
             'orders.*.location_id' => 'required',
             'orders.*.product_id' => 'required',
-            'orders.*.vehicle_id' => 'required',
             'orders.*.compartment_id' => 'required'
         ];
     }
