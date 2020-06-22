@@ -116,7 +116,7 @@
                                 <div class="form-group">
                                     <label>Truck</label><b style="color: red">*</b>
                                     <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2" name="vehicle_id"
-                                           required :readonly="selected_booking_compartments.length">
+                                           required :readonly="selected_orders.length">
                                         @foreach($vehicles as $vehicle)
                                             <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
                                         @endforeach
@@ -166,27 +166,27 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <tr v-for="(booking_compartment, index) in filtered_booking_compartments">
+                                    <tr v-for="(order, index) in filtered_orders">
                                         <td>@{{ index + 1 }}</td>
-                                        <td>@{{ booking_compartment.booking_id }}</td>
-                                        <td>@{{ booking_compartment.direction }}</td>
-                                        <td>@{{ booking_compartment.product_name }}</td>
-                                        <td>@{{ booking_compartment.compartment_name + ' - ' +
-                                            booking_compartment.compartment_amount }}
+                                        <td>@{{ order.booking_id }}</td>
+                                        <td>@{{ order.direction }}</td>
+                                        <td>@{{ order.product_name }}</td>
+                                        <td>@{{ order.compartment_name + ' - ' +
+                                            order.compartment_amount }}
                                         </td>
-                                        <td>@{{ booking_compartment.customer_name }}</td>
-                                        <td>@{{ booking_compartment.booking_date }}</td>
-                                        <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                        <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
+                                        <td>@{{ order.customer_name }}</td>
+                                        <td>@{{ order.booking_date }}</td>
+                                        <td>@{{ order.booking_expected_at }}</td>
+                                        <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
                                         <td>
                                             <button class="btn btn-success" type="button" @click="selectCompartment(index)"
-                                                    v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == booking_compartment.vehicle_id)">
+                                                    v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == order.vehicle_id)">
                                                 Select
                                             </button>
                                         </td>
                                     </tr>
 
-                                    <tr v-show="!filtered_booking_compartments.length">
+                                    <tr v-show="!filtered_orders.length">
                                         <td colspan="9999" class="text-center">No record</td>
                                     </tr>
                                     </tbody>
@@ -216,7 +216,7 @@
                                 </table>
                             </div>
                         </div>
-                        <div class="row" v-if="selected_booking_compartments.length">
+                        <div class="row" v-if="selected_orders.length">
                             <h3> Selected Orders</h3>
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">
@@ -235,18 +235,18 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <tr v-for="(booking_compartment, index) in selected_booking_compartments">
+                                    <tr v-for="(order, index) in selected_orders">
                                         <td>@{{ index + 1 }}</td>
-                                        <td>@{{ booking_compartment.booking_id }}</td>
-                                        <td>@{{ booking_compartment.direction }}</td>
-                                        <td>@{{ booking_compartment.product_name }}</td>
-                                        <td>@{{ booking_compartment.compartment_name + ' - ' +
-                                            booking_compartment.compartment_amount }}
+                                        <td>@{{ order.booking_id }}</td>
+                                        <td>@{{ order.direction }}</td>
+                                        <td>@{{ order.product_name }}</td>
+                                        <td>@{{ order.compartment_name + ' - ' +
+                                            order.compartment_amount }}
                                         </td>
-                                        <td>@{{ booking_compartment.customer_name }}</td>
-                                        <td>@{{ booking_compartment.booking_date }}</td>
-                                        <td>@{{ booking_compartment.booking_expected_at }}</td>
-                                        <td style="text-transform: capitalize">@{{ _.replace(booking_compartment.status, '_', ' ') }}</td>
+                                        <td>@{{ order.customer_name }}</td>
+                                        <td>@{{ order.booking_date }}</td>
+                                        <td>@{{ order.booking_expected_at }}</td>
+                                        <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
                                         <td>
                                             <button class="btn btn-danger" @click="removeSelectCompartment(index)">
                                                 Remove
@@ -288,7 +288,7 @@
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ asset('assets/js/datetimepicker.js') }}"></script>
     <script>
-        const booking_compartments = <?php echo json_encode($booking_compartments) ?>;
+        const orders = <?php echo json_encode($orders) ?>;
         const vehicles = <?php echo json_encode($vehicles) ?>;
         let createPrepareDeliver;
     </script>

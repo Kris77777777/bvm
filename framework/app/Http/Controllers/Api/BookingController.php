@@ -128,7 +128,7 @@ class BookingController extends ApiController
                 'status' => 'pending'
             ]);
 
-            $booking_compartments = [];
+            $orders = [];
 
             foreach ($request->orders as $order)
             {
@@ -150,14 +150,14 @@ class BookingController extends ApiController
 
                 if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
 
-                $booking_compartments[$order['compartment_id']] = [
+                $orders[$order['compartment_id']] = [
                     'product_id' => $order['product_id'],
                     'customer_location_id' => $order['location_id'],
                     'note' => $order['note']
                 ];
             }
 
-            $booking->compartments()->sync($booking_compartments);
+            $booking->compartments()->sync($orders);
 
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,

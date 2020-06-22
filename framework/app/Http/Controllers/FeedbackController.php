@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Model\Booking;
-use App\Model\BookingCompartment;
+use App\Model\Order;
 use App\Model\CanceledPrepareDeliveryBooking;
 use App\Model\Feedback;
 use App\Model\PrepareDelivery;
@@ -74,7 +74,7 @@ class FeedbackController extends Controller
             Feedback::create([
                 'user_type' => User::class,
                 'user_id' => auth()->user()->id,
-                'from_type' => $delivery->status == 'canceled' ? CanceledPrepareDeliveryBooking::class : BookingCompartment::class,
+                'from_type' => $delivery->status == 'canceled' ? CanceledPrepareDeliveryBooking::class : Order::class,
                 'from_id' => $order_id,
                 'feedback' => $request->feedback
             ]);
@@ -98,7 +98,7 @@ class FeedbackController extends Controller
             Feedback::create([
                 'user_type' => User::class,
                 'user_id' => auth()->user()->id,
-                'from_type' => BookingCompartment::class,
+                'from_type' => Order::class,
                 'from_id' => $order_id,
                 'trip_feedback_id' => $request->trip_feedback_id,
                 'note' => $request->note

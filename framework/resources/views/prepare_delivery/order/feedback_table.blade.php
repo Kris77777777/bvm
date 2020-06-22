@@ -1,9 +1,9 @@
-<div :id="'so-feedback-table-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+<div :id="'so-feedback-table-modal-' + order.id" class="modal fade" role="dialog">
     <div class="modal-dialog modal-lg">
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">List Feedback  <span class="badge badge-danger">@{{ booking_compartment.feedbacks ? booking_compartment.feedbacks.length : 0}}</span></h4>
+                <h4 class="modal-title">List Feedback  <span class="badge badge-danger">@{{ order.feedbacks ? order.feedbacks.length : 0}}</span></h4>
                 <button type="button" class="close" data-dismiss="modal">&times;
                 </button>
             </div>
@@ -20,7 +20,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(feedback, index) in booking_compartment.feedbacks">
+                                <tr v-for="(feedback, index) in order.feedbacks">
                                     <td>@{{ index + 1 }}</td>
                                     <td>@{{ feedback.feedback }}</td>
                                     <td>@{{ feedback.user ? feedback.user.name : null }}</td>

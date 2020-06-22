@@ -1,9 +1,9 @@
-<div :id="'so-issue-table-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+<div :id="'so-issue-table-modal-' + order.id" class="modal fade" role="dialog">
     <div class="modal-dialog modal-lg">
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">List Issues  <span class="badge badge-danger">@{{ booking_compartment.issues ? booking_compartment.issues.length : 0 }}</span></h4>
+                <h4 class="modal-title">List Issues  <span class="badge badge-danger">@{{ order.issues ? order.issues.length : 0 }}</span></h4>
                 <button type="button" class="close" data-dismiss="modal">&times;
                 </button>
             </div>
@@ -21,7 +21,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(issue, index) in booking_compartment.issues">
+                                <tr v-for="(issue, index) in order.issues">
                                     <td>@{{ index + 1 }}</td>
                                     <td>
                                         <template v-if="issue.trip_issue">

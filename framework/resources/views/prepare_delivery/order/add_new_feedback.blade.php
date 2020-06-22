@@ -1,4 +1,4 @@
-<div :id="'so-feedback-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+<div :id="'so-feedback-modal-' + order.id" class="modal fade" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
         <div class="modal-content">
@@ -7,7 +7,7 @@
                 <button type="button" class="close" data-dismiss="modal">&times;
                 </button>
             </div>
-            <form :action="'{{ url('feedback/order_delivery') }}/' + booking_compartment.id" method="POST">
+            <form :action="'{{ url('feedback/order_delivery') }}/' + order.id" method="POST">
                 <input type="hidden" value="{{ $data->id }}" name="delivery_id">
                 <div class="modal-body">
                     <div class="form-group mt-2">

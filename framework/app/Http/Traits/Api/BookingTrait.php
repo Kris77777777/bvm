@@ -3,7 +3,7 @@
 namespace App\Http\Traits\Api;
 
 use App\Core\Api\ListingHelper;
-use App\Model\BookingCompartment;
+use App\Model\Order;
 use App\Model\Compartment;
 use App\Model\CustomerLocation;
 use App\Model\Driver;
@@ -32,7 +32,7 @@ trait BookingTrait
 
         $driver = Driver::whereDriverCanBookByCustomerLocationDirections($customer_location->direction_id);
 
-        $booking_compartment_ids = [];
+        $order_ids = [];
 
         foreach ($request->booking as $product_id => $compartment_ids) {
             foreach ($compartment_ids as $compartment_id) {
@@ -40,7 +40,7 @@ trait BookingTrait
                     $query->where('compartments.id', $compartment_id);
                 });
 
-                if(in_array($compartment_id, $booking_compartment_ids)) {
+                if(in_array($compartment_id, $order_ids)) {
                     return [
                         'error_message' => 'One compartment can book only one product.'
                     ];
@@ -82,9 +82,9 @@ trait BookingTrait
         foreach ($request->booking as $product_id => $compartment_ids) {
             foreach ($compartment_ids as $compartment_id) {
                 Compartment::where('id', $compartment_id)->update(['is_booked' => 1]);
-                $booking_compartment_ids[] = $compartment_id;
+                $order_ids[] = $compartment_id;
 
-                BookingCompartment::create([
+                Order::create([
                     'booking_id' => $booking->id,
                     'compartment_id' => $compartment_id,
                     'product_id' => $product_id,

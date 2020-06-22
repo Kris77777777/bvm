@@ -2,45 +2,45 @@ editPrepareDeliver = new Vue({
     el: '#EditPrepareDelivery',
     data: {
         data: data,
-        booking_compartments: booking_compartments,
+        orders: orders,
         vehicles: vehicles,
-        selected_booking_compartments: selected_booking_compartments
+        selected_orders: selected_orders
     },
 
     methods: {
         selectCompartment(index)
         {
-            const booking_compartment = this.filtered_booking_compartments[index];
+            const order = this.filtered_orders[index];
 
             if(!this.selected_track_info) {
-                Vue.set(this.data, 'vehicle_id', booking_compartment.vehicle_id);
-                $('.truck-select2').val(booking_compartment.vehicle_id).trigger('change');
+                Vue.set(this.data, 'vehicle_id', order.vehicle_id);
+                $('.truck-select2').val(order.vehicle_id).trigger('change');
             }
 
-            if(booking_compartment.direction_id != this.data.direction_id) {
-                Vue.set(this.data, 'direction_id', booking_compartment.direction_id);
-                $('.direction-select2').val(booking_compartment.direction_id).trigger('change');
+            if(order.direction_id != this.data.direction_id) {
+                Vue.set(this.data, 'direction_id', order.direction_id);
+                $('.direction-select2').val(order.direction_id).trigger('change');
             }
 
-            const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == booking_compartment.compartment_amount);
+            const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == order.compartment_amount);
 
             if(compartment) compartment.is_selected = true;
 
-            this.selected_booking_compartments.push(booking_compartment);
+            this.selected_orders.push(order);
         },
 
         removeSelectCompartment(index)
         {
-            const selected_booking_compartment = this.selected_booking_compartments[index];
+            const selected_order = this.selected_orders[index];
 
-            const compartment = this.selected_track_info.compartments.find(compartment => compartment.amount == selected_booking_compartment.compartment_amount && compartment.is_selected);
+            const compartment = this.selected_track_info.compartments.find(compartment => compartment.amount == selected_order.compartment_amount && compartment.is_selected);
 
             if(compartment)
             {
                 compartment.is_selected = false;
             }
 
-            this.selected_booking_compartments.splice(index, 1);
+            this.selected_orders.splice(index, 1);
         },
 
         submit()
@@ -49,7 +49,7 @@ editPrepareDeliver = new Vue({
             const expected_date =  $('#expectedDate').val();
 
 
-            if(!delivery_date || !expected_date || !this.selected_booking_compartments.length) {
+            if(!delivery_date || !expected_date || !this.selected_orders.length) {
                 $.confirm({
                     title: 'Message!',
                     content: 'Please fill all field and Order to prepare delivery!',
@@ -69,7 +69,7 @@ editPrepareDeliver = new Vue({
                 'delivery_date':delivery_date,
                 'expected_date':expected_date,
                 'description': this.data.description,
-                'selected_booking_compartments': this.selected_booking_compartments.map(booking_compartment => { return {'booking_id': booking_compartment.booking_id, 'compartment_id' : booking_compartment.compartment_id}}),
+                'selected_orders': this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}}),
             }).then(res => {
                 if(res.data.success) {
                     window.location.replace(url + '/prepare_delivery');
@@ -114,16 +114,16 @@ editPrepareDeliver = new Vue({
 
     computed:
         {
-            filtered_booking_compartments() {
-                return this.booking_compartments.filter(booking_compartment => {
-                    if(this.data.direction_id != null && booking_compartment.direction_id != this.data.direction_id) return false;
+            filtered_orders() {
+                return this.orders.filter(order => {
+                    if(this.data.direction_id != null && order.direction_id != this.data.direction_id) return false;
 
-                    if(this.selected_booking_compartments.find(selected_booking_compartment => selected_booking_compartment.booking_id == booking_compartment.booking_id && selected_booking_compartment.compartment_id == booking_compartment.compartment_id)) return false;
+                    if(this.selected_orders.find(selected_order => selected_order.booking_id == order.booking_id && selected_order.compartment_id == order.compartment_id)) return false;
 
                     if(this.data.vehicle_id != null) {
                         let can_select = false;
                         this.selected_track_info.compartments.forEach(compartment => {
-                            if(!compartment.is_selected && compartment.amount == booking_compartment.compartment_amount) {
+                            if(!compartment.is_selected && compartment.amount == order.compartment_amount) {
                                 can_select = true;
                             }
                         });
@@ -152,15 +152,15 @@ editPrepareDeliver = new Vue({
             }
         },
 
-        selected_booking_compartments()
+        selected_orders()
         {
-            $('.truck-select2').prop('disabled', this.selected_booking_compartments.length);
-            $('.direction-select2').prop('disabled', this.selected_booking_compartments.length);
+            $('.truck-select2').prop('disabled', this.selected_orders.length);
+            $('.direction-select2').prop('disabled', this.selected_orders.length);
         }
     },
 
     mounted() {
-        $('.truck-select2').prop('disabled', this.selected_booking_compartments.length);
-        $('.direction-select2').prop('disabled', this.selected_booking_compartments.length);
+        $('.truck-select2').prop('disabled', this.selected_orders.length);
+        $('.direction-select2').prop('disabled', this.selected_orders.length);
     }
 });

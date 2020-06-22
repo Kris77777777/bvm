@@ -4,7 +4,7 @@ namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
 
-class BookingCompartment extends Model
+class Order extends Model
 {
     public $timestamps = false;
 

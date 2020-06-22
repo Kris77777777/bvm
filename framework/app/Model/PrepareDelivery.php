@@ -17,12 +17,12 @@ class PrepareDelivery extends Model
 
     public function bookings()
     {
-        return $this->belongsToMany(Booking::class, 'booking_compartments')->withPivot('id', 'status', 'product_id', 'customer_location_id', 'prepare_delivery_compartment_id', 'compartment_id');
+        return $this->belongsToMany(Booking::class, 'orders')->withPivot('id', 'status', 'product_id', 'customer_location_id', 'prepare_delivery_compartment_id', 'compartment_id');
     }
 
     public function compartments()
     {
-        return $this->belongsToMany(Compartment::class, 'booking_compartments', 'prepare_delivery_id', 'prepare_delivery_compartment_id');
+        return $this->belongsToMany(Compartment::class, 'orders', 'prepare_delivery_id', 'prepare_delivery_compartment_id');
     }
 
     public function canceled_bookings()

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Model\Booking;
-use App\Model\BookingCompartment;
+use App\Model\Order;
 use App\Model\CanceledPrepareDeliveryBooking;
 use App\Model\Issue;
 use App\Model\PrepareDelivery;
@@ -76,7 +76,7 @@ class IssueController extends Controller
             Issue::create([
                 'user_type' => User::class,
                 'user_id' => auth()->user()->id,
-                'from_type' => $delivery->status == 'canceled' ? CanceledPrepareDeliveryBooking::class : BookingCompartment::class,
+                'from_type' => $delivery->status == 'canceled' ? CanceledPrepareDeliveryBooking::class : Order::class,
                 'from_id' => $order_id,
                 'trip_issue_id' => $request->trip_issue_id,
                 'note' => $request->note
@@ -101,7 +101,7 @@ class IssueController extends Controller
             Issue::create([
                 'user_type' => User::class,
                 'user_id' => auth()->user()->id,
-                'from_type' => BookingCompartment::class,
+                'from_type' => Order::class,
                 'from_id' => $order_id,
                 'trip_issue_id' => $request->trip_issue_id,
                 'note' => $request->note

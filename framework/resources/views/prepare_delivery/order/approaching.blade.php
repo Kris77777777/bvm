@@ -1,4 +1,4 @@
-<div :id="'approaching-modal-' + booking_compartment.id" class="modal fade" role="dialog">
+<div :id="'approaching-modal-' + order.id" class="modal fade" role="dialog">
     <div class="modal-dialog modal-lg">
         <!-- Modal content-->
         <div class="modal-content">
@@ -7,7 +7,7 @@
                 <button type="button" class="close" data-dismiss="modal">&times;
                 </button>
             </div>
-            <form :action="'{{ url('/orders') }}/' + booking_compartment.id + '/approaching'" method="POST">
+            <form :action="'{{ url('/orders') }}/' + order.id + '/approaching'" method="POST">
                 <div class="modal-body">
                     <p>Are sure order Approaching(30min/30km) customer's location?</p>
                     <div class="form-group">
