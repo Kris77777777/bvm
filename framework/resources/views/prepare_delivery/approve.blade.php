@@ -7,7 +7,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <p>{{ __('fleet.confirm_check', ['attribute' => __('fleet.delivery')]) }}</p>
+                <p>{{ __('fleet.approve_check', ['attribute' => __('fleet.delivery')]) }}</p>
             </div>
             <div class="modal-footer">
                 <form action="{{ url('prepare_delivery/' . $list->id) . '/approve' }}" method="post">

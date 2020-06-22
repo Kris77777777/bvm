@@ -31,7 +31,7 @@
                             </ul>
                         </div>
                     @endif
-                    <form method="post" class="form-horizontal" action="{{url('trip_issue\update')}}"
+                    <form method="post" class="form-horizontal" id="trip_issue_form" action="{{url('trip_issue\update')}}"
                           enctype="multipart/form-data">
                         {{ csrf_field() }}
                         <div class="card card-success">
@@ -88,7 +88,8 @@
                         </div>
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label>Logo</label>
+                                <label>Icon</label><b
+                                        style="color: red">*</b>
                                 <input type="file" name="icon" class="form-control" id="icon" onchange='openFile(event)'
                                        accept=".png, .jpg, .jpeg"><br>
                                 @if($trip_issue->icon != null)
@@ -108,7 +109,7 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="submit" id="submitButton" class="btn btn-success">Save</button>
                             <a href="{{url('/trip_issue')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
@@ -131,6 +132,16 @@
             };
             reader.readAsDataURL(input.files[0]);
         };
+
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#trip_issue_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
     </script>
 @endsection
 
