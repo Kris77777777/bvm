@@ -114,24 +114,9 @@ trait BookingTrait
 
     public static function listCustomer($params)
     {
-        switch ($params['status']) {
-            case 'delivery':
-                $status = ['coming_up', 'arrived'];
-                break;
-            case 'pending':
-                $status = ['pending', 'confirm'];
-                break;
-            case 'completed':
-                $status = ['completed'];
-                break;
-            default:
-                $status = [null];
-                break;
-        }
-
-        $data = self::with('compartments', 'products', 'quick_booking_products')
+        $data = self::with('products')
             ->ownerCustomer()
-            ->whereIn('status', $status)
+            ->where('status', $params['status'])
             ->when(filled($params['search']), function ($query) use ($params) {
                 $query->where(function ($query) use ($params) {
                     $query->where('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');

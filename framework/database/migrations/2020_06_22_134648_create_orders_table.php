@@ -14,6 +14,7 @@ class CreateOrdersTable extends Migration
     public function up()
     {
         Schema::dropIfExists('orders');
+        Schema::dropIfExists('booking_compartments');
         Schema::create('orders', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('status')->default('pending');

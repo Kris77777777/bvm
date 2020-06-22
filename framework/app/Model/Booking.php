@@ -36,7 +36,7 @@ class Booking extends Model
 
     public function products()
     {
-        return $this->belongsToMany(Product::class, 'orders')->withPivot('compartment_id');
+        return $this->belongsToMany(Product::class, 'orders')->withPivot('compartment_id', 'amount');
     }
 
     public function quick_booking_products()

@@ -7,8 +7,7 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
- * @apiParam {string} status        Status = 'pending'|'delivery'|'completed'
- * @apiParam {string} [search]      Search
+ * @apiParam {string} status        Status = 'pending'|'confirmed'|'completed'|'canceled'
  * @apiParam {integer} [offset]      Offset
  * @apiParam {integer} [limit]       Limit
  * @apiParam {string} [sort]         Sort. eg. order=updated_at
@@ -20,24 +19,25 @@
     "success": true,
     "data": [
         {
-            "id": 41,
-            "expected_at": "2020-02-02 13:00:00",
+            "id": 3,
             "status": "pending",
-            "booked_at": "2020-02-19 02:39:43",
-            "order_code": "# 000041",
-            "amount": 15000,
-            "products": {
-                "1": {
+            "expected_delivery_at": "2020-06-22 15:14:03",
+            "booked_at": "2020-06-22 15:14:05",
+            "order_code": "# 000003",
+            "products": [
+                {
                     "id": 1,
                     "name": "Risa Quinn",
-                    "image": "http://localhost/uploads"
+                    "image": "http://bvm-dev.test/uploads/f1c68734-b94b-42ba-9df3-7275076fb5ae.jpg",
+                    "amount": 10000
                 },
-                "2": {
+                {
                     "id": 2,
                     "name": "Risa Quinn 1",
-                    "image": "http://localhost/uploads"
+                    "image": "http://bvm-dev.test/uploads/f1c68734-b94b-42ba-9df3-7275076fb5ae.jpg",
+                    "amount": 15000
                 }
-            }
+            ]
         }
     ]
 }
