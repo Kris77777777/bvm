@@ -178,7 +178,6 @@
                                 onclick="location.href = '{{ getUrlOrderAndSort('customers.name', request('order'), request('sort')) }}';">Customer Name</th>
                             <th>Booking Date & Time</th>
                             <th>Expected Delivery Date & Time</th>
-{{--                            <th>Type</th>--}}
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -194,7 +193,6 @@
                                 <td class="td">{{$booking->customer->name ?? null}}</td>
                                 <td class="td">{{formatDateTime($booking->created_at)}}</td>
                                 <td class="td">{{formatDateTime($booking->expected_at)}}</td>
-{{--                                <td>{{$booking->is_quick_booking ? 'Quick Booking' : 'Truck Booking'}}</td>--}}
                                 <td style="text-transform: capitalize;
                                 @switch ($booking->status)
                                 @case('pending')
@@ -219,7 +217,7 @@
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
                                             @if(checkUserPermission($user_per, 'booking-update'))
-                                                <a href="{{url($booking->is_quick_booking ? 'booking/'.$booking->id.'/quickbooking' : 'booking/'.$booking->id.'/edit')}}"
+                                                <a href="{{url('booking/'.$booking->id.'/edit')}}"
                                                    class="dropdown-item">
                                                     @if($booking->status == 'pending')
                                                         <span class="fa fa-edit" style="color:#f0ad4e"></span>

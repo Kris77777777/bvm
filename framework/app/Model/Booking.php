@@ -12,7 +12,7 @@ class Booking extends Model
     use BookingTrait;
 
     protected $fillable = [
-        'customer_id', 'customer_location_id', 'status','expected_at', 'note', 'is_quick_booking', 'created_from_type'
+        'customer_id', 'customer_location_id', 'status','expected_at', 'note', 'created_from_type'
     ];
 
     protected $appends = [
@@ -37,11 +37,6 @@ class Booking extends Model
     public function products()
     {
         return $this->belongsToMany(Product::class, 'orders')->withPivot('compartment_id', 'amount');
-    }
-
-    public function quick_booking_products()
-    {
-        return $this->belongsToMany(Product::class, 'quick_booking_products')->withPivot('amount');
     }
 
     public function driver()

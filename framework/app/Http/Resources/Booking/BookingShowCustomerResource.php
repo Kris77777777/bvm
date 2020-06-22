@@ -33,18 +33,6 @@ class BookingShowCustomerResource extends JsonResource
                 }
             }
             $total_quantity = $this->compartments->sum('amount');
-        } else {
-            $total_quantity = 0;
-            foreach ($this->quick_booking_products as $product) {
-                $total_quantity += $product->pivot->amount;
-                $products[$product->id] = [
-                    'id' => $product->id,
-                    'name' => $product->name,
-                    'image' => $product->image ? url('uploads/'. $product->image) : null,
-                    'code' => $product->code,
-                    'amount' => $product->pivot->amount
-                ];
-            }
         }
 
         return $this->only('id', 'expected_at', 'status') + [

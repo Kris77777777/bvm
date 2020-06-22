@@ -336,7 +336,7 @@
         @section("script")
             <script>
                 const url = '{{url('')}}';
-                const booking = <?php echo json_encode($booking->only('id', 'exected_at', 'is_quick_booking', 'description', 'customer_location_id')) ?>;
+                const booking = <?php echo json_encode($booking->only('id', 'exected_at', 'description', 'customer_location_id')) ?>;
                 const products = <?php echo json_encode($products) ?>;
                 const locations = <?php echo json_encode($locations) ?>;
                 const compartments = <?php echo json_encode($compartments) ?>;

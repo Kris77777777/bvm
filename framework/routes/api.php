@@ -90,8 +90,6 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'BookingController@listCustomer');
             Route::get('/list_history', 'BookingController@listHistoryCustomer');
             Route::get('/show/{id}', 'BookingController@showCustomer');
-            Route::post('/truck', 'BookingController@customerBookingTruck');
-            Route::post('/quick', 'BookingController@customerBookingQuick');
             Route::post('/cancel', 'BookingController@customerCancel');
             Route::post('/confirm', 'BookingController@confirmCustomer');
         });

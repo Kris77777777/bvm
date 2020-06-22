@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateQuickBookingProductsTable extends Migration
+class DropColumnIsQuickBookingFromBookingsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,11 @@ class CreateQuickBookingProductsTable extends Migration
      */
     public function up()
     {
-        Schema::create('quick_booking_products', function (Blueprint $table) {
-            $table->unsignedBigInteger('booking_id');
-            $table->unsignedBigInteger('product_id');
-            $table->decimal('amount');
-        });
+        if(Schema::hasColumn('bookings', 'is_quick_booking')) {
+            Schema::table('bookings', function (Blueprint $table) {
+                $table->dropColumn('is_quick_booking');
+            });
+        }
     }
 
     /**
@@ -27,6 +27,5 @@ class CreateQuickBookingProductsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('quick_booking_products');
     }
 }

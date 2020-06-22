@@ -11,7 +11,6 @@ new Vue({
         temp_product_compartment:{
             location_id: booking.customer_location_id
         },
-        is_quick_booking: booking.is_quick_booking,
         is_confirm: true
     },
     methods:{
@@ -160,10 +159,6 @@ new Vue({
             this.temp_product_compartment = {
                 location_id: booking.customer_location_id
             };
-
-            if(!this.is_quick_booking) {
-                $('.location-select2').val(null).trigger('change');
-            }
 
             $('.product-select2').val(null).trigger('change');
             const compartment_select2 = $('.compartment-select2');
