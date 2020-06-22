@@ -2,7 +2,9 @@
 
 namespace App\Http\Resources\Booking;
 
-use Carbon\Carbon;
+use App\Core\DateLib;
+use App\Model\Compartment;
+use App\Model\Order;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BookingShowCustomerResource extends JsonResource
@@ -15,30 +17,19 @@ class BookingShowCustomerResource extends JsonResource
      */
     public function toArray($request)
     {
-        $products = [];
-        if(filled($this->products)) {
-            foreach ($this->products as $product) {
-                $amount = $this->compartments->firstWhere('id', $product->pivot->compartment_id)->amount;
+        $orders = Order::with('product')->where('booking_id', $this->id)->get();
 
-                if(isset($products[$product->id])) {
-                    $products[$product->id]['amount'] += $amount;
-                } else {
-                    $products[$product->id] = [
-                        'id' => $product->id,
-                        'name' => $product->name,
-                        'image' => $product->image,
-                        'code' => $product->code,
-                        'amount' => $amount
-                    ];
-                }
-            }
-            $total_quantity = $this->compartments->sum('amount');
-        }
-
-        return $this->only('id', 'expected_at', 'status') + [
-            'booking_at' => Carbon::parse($this->created_at)->format('Y-m-d H:i:s'),
-            'total_quantity' => $total_quantity,
-            'products' => $products
+        return $this->only('id', 'status', 'note') + [
+            'expected_delivery_at' => $this->expected_at,
+            'booked_at' => DateLib::getMobileDateTimeString($this->created_at),
+            'booking_code' => '# ' . sprintf("%06d", $this->id),
+            'orders' => $orders->map(function ($order) {
+                return $order->only('id', 'status', 'note') + [
+                    'location' => $order->customer_location->address,
+                    'product' => $order->product->name,
+                    'amount' => $order->amount ?? Compartment::withTrashed()->find($order->compartment_id)->amount
+                ];
+            })
         ];
     }
 }

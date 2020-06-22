@@ -16,7 +16,7 @@ class BookingListCustomerResource extends JsonResource
     {
         return $this->only('id', 'expected_at') + [
             'status' => $this->status,
-            'order_code' => '# ' . sprintf("%06d", $this->id)
+            'booking_code' => '# ' . sprintf("%06d", $this->id)
         ];
     }
 }

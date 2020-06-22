@@ -3,10 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\Api\Booking\CustomerBookingCustomerConfirmRequest;
-use App\Http\Requests\Api\Booking\CustomerBookingQuickRequest;
-use App\Http\Requests\Api\Booking\CustomerBookingTruckRequest;
 use App\Http\Resources\Booking\BookingListByStatusCustomerResource;
-use App\Http\Resources\Booking\BookingListCustomerResource;
 use App\Http\Resources\Booking\BookingShowCustomerResource;
 use App\Model\Booking;
 use App\Model\Compartment;
