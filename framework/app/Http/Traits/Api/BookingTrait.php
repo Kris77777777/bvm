@@ -24,7 +24,12 @@ trait BookingTrait
     {
         $data = self::with('products')
             ->ownerCustomer()
-            ->where('status', $params['status'])
+            ->when($params['status'] == 'confirmed', function ($q) {
+                $q->whereHas('orders.delivery', function ($q) {
+                    $q->whereNotIn('status', ['preparation']);
+                });
+            })
+            ->whenWhere('status', $params['status'])
             ->when(filled($params['search']), function ($query) use ($params) {
                 $query->where(function ($query) use ($params) {
                     $query->where('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');

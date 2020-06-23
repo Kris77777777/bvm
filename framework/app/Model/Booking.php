@@ -3,13 +3,15 @@
 namespace App\Model;
 
 use App\Http\Traits\Api\BookingTrait;
+use App\Http\Traits\BuilderWhenHelperTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Booking extends Model
 {
-    use SoftDeletes;
-    use BookingTrait;
+    use SoftDeletes,
+        BookingTrait,
+        BuilderWhenHelperTrait;
 
     protected $fillable = [
         'customer_id', 'customer_location_id', 'status','expected_at', 'note', 'created_from_type'
@@ -27,6 +29,11 @@ class Booking extends Model
     public function customer_location()
     {
         return $this->belongsTo(CustomerLocation::class);
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 
     public function compartments()

@@ -17,6 +17,11 @@ class Order extends Model
         return $this->belongsTo(Booking::class)->withTrashed();
     }
 
+    public function delivery()
+    {
+        return $this->belongsTo(PrepareDelivery::class, 'prepare_delivery_id');
+    }
+
     public function compartment()
     {
         return $this->belongsTo(Compartment::class)->withTrashed();
