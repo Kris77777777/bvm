@@ -50,9 +50,9 @@
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
                                     <select id="delivery_id" name="delivery_id" class="form-control" required>
-                                        @foreach($prepare_deliveries as $prepare_delivery)
+                                        @foreach($deliveries as $delivery)
                                             <option value="">-</option>
-                                            <option value="{{$prepare_delivery->id}}">{{$prepare_delivery->id}}</option>
+                                            <option value="{{$delivery->id}}">{{$delivery->id}}</option>
                                         @endforeach
                                     </select>
                                 </div>

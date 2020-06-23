@@ -76,8 +76,8 @@
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/prepare_delivery")}}">Prepare Delivery</a></li>
-    <li class="breadcrumb-item "><a href="{{ url("/prepare_delivery/$delivery_id/edit")}}">Edit Prepare Delivery</a>
+    <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">Delivery</a></li>
+    <li class="breadcrumb-item "><a href="{{ url("/delivery/$delivery_id/edit")}}">Edit Delivery</a>
     </li>
     <li class="breadcrumb-item active">New Issue</li>
 @endsection
@@ -118,7 +118,7 @@
                         <div class="form-group" style="margin-top: 15px;">
                             <div class="col-xs-6 col-xs-offset-3">
                                 {!! Form::submit(__('fleet.submit'), ['class' => 'btn btn-success']) !!}
-                                <a href="{{  url('/prepare_delivery/'.$delivery_id.'/edit') }}">
+                                <a href="{{  url('/delivery/'.$delivery_id.'/edit') }}">
                                     <button type="button" class="btn btn-secondary">Back</button>
                                 </a>
                             </div>

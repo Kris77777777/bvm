@@ -28,9 +28,9 @@ class Compartment extends Model
         return $this->belongsTo(VehicleModel::class);
     }
 
-    public function prepare_deliveries()
+    public function deliveries()
     {
-        return $this->belongsToMany(PrepareDelivery::class, 'orders', 'prepare_delivery_compartment_id', 'prepare_delivery_id')->whereNotIN('prepare_deliveries.status', ['completed', 'arrived_in_parking']);
+        return $this->belongsToMany(Delivery::class, 'orders', 'delivery_compartment_id', 'delivery_id')->whereNotIN('deliveries.status', ['completed', 'arrived_in_parking']);
     }
 
     public static function getDirectionOfVehicle($compartment)

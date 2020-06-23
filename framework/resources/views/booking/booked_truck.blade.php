@@ -7,7 +7,7 @@
         <div class="col-md-12">
             <div class="card card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Prepare Delivery
+                    <h3 class="card-title">Delivery
                         <a href="{{url('#')}}" class="btn btn-success">Prepare</a>
                     </h3>
                 </div>
@@ -21,7 +21,7 @@
                             <th>Available</th>
                             <th>Direction</th>
                             <th>Orders</th>
-                            <th>Deliver Date & Time</th>
+                            <th>Delivery Date & Time</th>
                             <th>Return Date & Time</th>
                             <th>Status</th>
                             <th>Action</th>

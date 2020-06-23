@@ -14,7 +14,7 @@
                                     <button type="button" class="close" data-dismiss="modal">&times;
                                     </button>
                                 </div>
-                                <form action="{{ url('feedback/prepare_delivery/' . $data->id) }}" method="POST">
+                                <form action="{{ url('feedback/delivery/' . $data->id) }}" method="POST">
                                     <div class="modal-body">
                                         <div class="form-group mt-2">
                                             <div class="row">

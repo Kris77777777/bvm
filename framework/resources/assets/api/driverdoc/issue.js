@@ -78,7 +78,7 @@
  *
  * @apiExample {curl} Example usage:
 {
-	"prepare_delivery_id": 1,
+	"delivery_id": 1,
 	"issue": "testing create issue"
 }
  * @apiSuccessExample  Response (example):

@@ -1,5 +1,5 @@
-editPrepareDeliver = new Vue({
-    el: '#EditPrepareDelivery',
+editDelivery = new Vue({
+    el: '#EditDelivery',
     data: {
         data: data,
         orders: orders,
@@ -52,7 +52,7 @@ editPrepareDeliver = new Vue({
             if(!delivery_date || !expected_date || !this.selected_orders.length) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill all field and Order to prepare delivery!',
+                    content: 'Please fill all field and Order to delivery!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -64,7 +64,7 @@ editPrepareDeliver = new Vue({
                 return false;
             }
 
-            axios.post(url+"/prepare_delivery/"+data.id+"/update",{
+            axios.post(url+"/delivery/"+data.id+"/update",{
                 'vehicle_id':this.data.vehicle_id,
                 'delivery_date':delivery_date,
                 'expected_date':expected_date,
@@ -72,11 +72,11 @@ editPrepareDeliver = new Vue({
                 'selected_orders': this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}}),
             }).then(res => {
                 if(res.data.success) {
-                    window.location.replace(url + '/prepare_delivery');
+                    window.location.replace(url + '/delivery');
                 } else {
                     $.confirm({
                         title: 'Message!',
-                        content: 'Can not update prepare delivery!',
+                        content: 'Can not update delivery!',
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {
@@ -89,7 +89,7 @@ editPrepareDeliver = new Vue({
             }).catch(err => {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Can not update prepare delivery',
+                    content: 'Can not update delivery',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {

@@ -84,7 +84,7 @@ class UserRolePermissionTableSeeder extends Seeder
             [
                 'sort' => 120,
                 'category' => 'Delivery Management',
-                'slug' => 'prepare-delivery'
+                'slug' => 'delivery'
             ],
             [
                 'sort' => 130,
@@ -260,7 +260,7 @@ class UserRolePermissionTableSeeder extends Seeder
         Module::find(10)->actions()->sync([1,2,3,4]);
         Module::find(11)->actions()->sync([1,2,3,14,9,8]);// Booking
         Module::find(12)->actions()->sync([1,2,3,4]);
-        Module::find(13)->actions()->sync([1,2,3,14,8,9]);//Prepare Delivery
+        Module::find(13)->actions()->sync([1,2,3,14,8,9]);//Delivery
         Module::find(14)->actions()->sync([1,2,3,4]);
         Module::find(15)->actions()->sync([1,2,3,4]);
         Module::find(16)->actions()->sync([1,2,3,4]);

@@ -519,8 +519,8 @@
                     @endif
                 @endif
                 {{--    Daily Transaction                --}}
-                @if(checkUserPermissionOr($user_per,['prepare-delivery-read','trip-issue-read']))
-                    @if(Request::is('prepare_delivery*') || Request::is('trip_issue*'))
+                @if(checkUserPermissionOr($user_per,['delivery-read','trip-issue-read']))
+                    @if(Request::is('delivery*') || Request::is('trip_issue*'))
                         @php($class="menu-open")
                         @php($active="active")
                     @else
@@ -538,13 +538,13 @@
                                 </p>
                             </a>
                             <ul class="nav nav-treeview" style="padding-left: 10px;">
-                                @if(checkUserPermission($user_per,'prepare-delivery-read'))
+                                @if(checkUserPermission($user_per,'delivery-read'))
                                     <li class="nav-item">
-                                        <a href="{{ url('prepare_delivery')}}"
-                                           class="nav-link @if(Request::is('prepare_delivery*')) active @endif">
+                                        <a href="{{ url('delivery')}}"
+                                           class="nav-link @if(Request::is('delivery*')) active @endif">
                                             <i class="fas fa-truck nav-icon"></i>
                                             <p>
-                                                Prepare Delivery
+                                                Delivery
                                             </p>
                                         </a>
                                     </li>

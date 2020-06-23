@@ -59,6 +59,6 @@ class VehicleModel extends Model
 
     public function current_delivery()
     {
-        return $this->hasOne(PrepareDelivery::class, 'vehicle_id')->whereIn('status', ['start_delivery'])->orderBy('delivery_date', 'desc');
+        return $this->hasOne(Delivery::class, 'vehicle_id')->whereIn('status', ['start_delivery'])->orderBy('delivery_date', 'desc');
     }
 }

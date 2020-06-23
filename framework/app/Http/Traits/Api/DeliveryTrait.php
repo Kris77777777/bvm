@@ -5,7 +5,7 @@ namespace App\Http\Traits\Api;
 use App\Core\Api\ListingHelper;
 use App\Core\NotificationLib;
 
-trait PrePareDeliveryTrait
+trait DeliveryTrait
 {
     public function scopeOwnerDriver($query)
     {
@@ -50,21 +50,21 @@ trait PrePareDeliveryTrait
 
     public static function startDriver($id)
     {
-        $prepare_delivery = self::with('bookings.customer', 'direction')->ownerDriver()->where('status', 'approved')->find($id);
+        $delivery = self::with('bookings.customer', 'direction')->ownerDriver()->where('status', 'approved')->find($id);
 
-        if(!$prepare_delivery) {
+        if(!$delivery) {
             return false;
         }
 
-        $prepare_delivery->update(['status' => 'start_delivery']);
+        $delivery->update(['status' => 'start_delivery']);
 
-        $customer_ids = $prepare_delivery->bookings()->distinct('customer_id')->pluck('customer_id');
+        $customer_ids = $delivery->bookings()->distinct('customer_id')->pluck('customer_id');
 
         NotificationLib::createAndSend('customer', $customer_ids, [
             'type' => 'booking',
             'message' => [
-                'en' => 'Your booking has start delivery has direction ' . $prepare_delivery->direction->name . ' will stop at your station.',
-                'kh' => 'ការកក់របស់អ្នកបានចាប់ផ្តើមការដឹកជញ្ជូនមានទិសដៅ ' . $prepare_delivery->direction->name . ' នឹងឈប់នៅស្ថានីយ៍របស់អ្នក។'
+                'en' => 'Your booking has start delivery has direction ' . $delivery->direction->name . ' will stop at your station.',
+                'kh' => 'ការកក់របស់អ្នកបានចាប់ផ្តើមការដឹកជញ្ជូនមានទិសដៅ ' . $delivery->direction->name . ' នឹងឈប់នៅស្ថានីយ៍របស់អ្នក។'
             ],
             'title' => [
                 'en' => 'Your booking has start delivery',

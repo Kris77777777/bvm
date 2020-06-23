@@ -2,14 +2,14 @@
 
 namespace App\Model;
 
-use App\Http\Traits\Api\PrePareDeliveryTrait;
+use App\Http\Traits\Api\DeliveryTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class PrepareDelivery extends Model
+class Delivery extends Model
 {
     use SoftDeletes;
-    use PrePareDeliveryTrait;
+    use DeliveryTrait;
 
     protected $fillable = [
         'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description'
@@ -17,22 +17,22 @@ class PrepareDelivery extends Model
 
     public function bookings()
     {
-        return $this->belongsToMany(Booking::class, 'orders')->withPivot('id', 'status', 'product_id', 'customer_location_id', 'prepare_delivery_compartment_id', 'compartment_id');
+        return $this->belongsToMany(Booking::class, 'orders')->withPivot('id', 'status', 'product_id', 'customer_location_id', 'delivery_compartment_id', 'compartment_id');
     }
 
     public function compartments()
     {
-        return $this->belongsToMany(Compartment::class, 'orders', 'prepare_delivery_id', 'prepare_delivery_compartment_id');
+        return $this->belongsToMany(Compartment::class, 'orders', 'delivery_id', 'delivery_compartment_id');
     }
 
     public function canceled_bookings()
     {
-        return $this->belongsToMany(Booking::class, 'canceled_prepare_delivery_bookings')->withPivot('product_id', 'customer_location_id', 'compartment_id');
+        return $this->belongsToMany(Booking::class, 'canceled_deliveries')->withPivot('product_id', 'customer_location_id', 'compartment_id');
     }
 
     public function canceled_compartments()
     {
-        return $this->belongsToMany(Compartment::class, 'canceled_prepare_delivery_bookings');
+        return $this->belongsToMany(Compartment::class, 'canceled_deliveries');
     }
 
     public function vehicle()
@@ -62,9 +62,9 @@ class PrepareDelivery extends Model
 
     public static function listAdmin($params)
     {
-        return self::select('*', 'prepare_deliveries.id as id')
-            ->join('vehicles', 'vehicles.id', 'prepare_deliveries.vehicle_id')
-            ->join('directions', 'directions.id', 'prepare_deliveries.direction_id')
+        return self::select('*', 'deliveries.id as id')
+            ->join('vehicles', 'vehicles.id', 'deliveries.vehicle_id')
+            ->join('directions', 'directions.id', 'deliveries.direction_id')
             ->with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer', 'canceled_bookings.customer', 'canceled_compartments')
             ->when(filled(request('search')), function ($q) {
                 $q->whereHas('vehicle', function ($query) {

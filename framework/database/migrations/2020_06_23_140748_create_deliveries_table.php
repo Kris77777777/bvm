@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePrepareDeliveriesTable extends Migration
+class CreateDeliveriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreatePrepareDeliveriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('prepare_deliveries', function (Blueprint $table) {
+        Schema::create('deliveries', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('vehicle_id')->nullable();
-            $table->unsignedBigInteger('direction_id')->nullable();
+            $table->unsignedBigInteger('vehicle_id');
+            $table->unsignedBigInteger('direction_id');
             $table->dateTime('delivery_date')->nullable();
             $table->dateTime('expected_date')->nullable();
             $table->string('status')->default('preparation');
@@ -33,6 +33,6 @@ class CreatePrepareDeliveriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('prepare_deliveries');
+        Schema::dropIfExists('deliveries');
     }
 }

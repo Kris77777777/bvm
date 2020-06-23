@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Prepare Delivery</li>
+    <li class="breadcrumb-item active">Delivery</li>
 @endsection
 
 @section('extra_css')
@@ -83,16 +83,16 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Prepare Delivery
-                        @if(checkUserPermission($user_per, 'prepare-delivery-create'))
-                        <a href="{{url("prepare_delivery/create")}}" class="btn btn-warning pull-right">Add Prepare delivery</a>
+                    <h3 class="card-title">Delivery
+                        @if(checkUserPermission($user_per, 'delivery-create'))
+                        <a href="{{url("delivery/create")}}" class="btn btn-warning pull-right">Add Delivery</a>
                     @endif
                     </h3>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-7">
-                            {{--                            <form action="{{url('prepare_delivery')}}" method="get" class="form-inline pull-left">--}}
+                            {{--                            <form action="{{url('delivery')}}" method="get" class="form-inline pull-left">--}}
                             {{--                                <div class="form-group">--}}
                             {{--                                    <label for="sel1">Sort By ID:</label>--}}
                             {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
@@ -107,7 +107,7 @@
                             {{--                            </form>--}}
                         </div>
                         <div class="col-md-5" >
-                            <form action="{{url('prepare_delivery')}}" method="GET" class="form-inline pull-right" id="search_form">
+                            <form action="{{url('delivery')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Truck">
                                     <input type="hidden" name="order" value="{{request('order')}}">
@@ -118,7 +118,7 @@
                                             <i class="icon-magnifier"></i>
                                             <span>Search</span>
                                         </button>
-                                        <a href="{{url('prepare_delivery')}}" style="color: white" class="btn btn-danger">
+                                        <a href="{{url('delivery')}}" style="color: white" class="btn btn-danger">
                                             <i class="icon-refresh"></i>
                                             <span>Clear</span>
                                         </a>
@@ -187,8 +187,8 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, 'prepare-delivery-update'))
-                                                <a href="{{url('prepare_delivery/'.$list->id.'/edit')}}"
+                                            @if(checkUserPermission($user_per, 'delivery-update'))
+                                                <a href="{{url('delivery/'.$list->id.'/edit')}}"
                                                    class="dropdown-item">
                                                     @if($list->status == 'preparation')
                                                         <span class="fa fa-edit" style="color:#f0ad4e"></span>
@@ -201,7 +201,7 @@
                                                 </a>
                                             @endif
                                             @if($list->status == 'preparation')
-                                                @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                                @if(checkUserPermission($user_per, 'delivery-confirm'))
                                                 <a class="dropdown-item" data-toggle="modal" href=""
                                                    data-target="#myModal-{{$list->id}}">
                                                 <span class="fa fa-check-square-o text-primary" aria-hidden="true"
@@ -209,7 +209,7 @@
                                                     @lang('fleet.confirm')
                                                 </a>
                                                 @endif
-                                                @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
+                                                @if(checkUserPermission($user_per, 'delivery-cancel'))
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#deleteModal-{{$list->id}}">
                                                 <span class="fa fa-ban" aria-hidden="true"
@@ -218,7 +218,7 @@
                                                     </a>
                                                 @endif
                                             @endif
-                                            @if(checkUserPermission($user_per, 'prepare-delivery-approve'))
+                                            @if(checkUserPermission($user_per, 'delivery-approve'))
                                                 @if($list->status == 'confirmed')
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#approve-{{$list->id}}">
@@ -238,7 +238,7 @@
                                                 @endif
                                             @endif
 
-                                            @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                            @if(checkUserPermission($user_per, 'delivery-confirm'))
                                                 @if($list->status == 'return')
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#arrived-in-parking-{{$list->id}}">
@@ -272,7 +272,7 @@
                                         @php($compartment_ids = [])
                                         @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
                                             @php($product_ids[] = $booking->pivot->product_id)
-                                            @php($compartment_ids[] = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->prepare_delivery_compartment_id)
+                                            @php($compartment_ids[] = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->delivery_compartment_id)
                                         @endforeach
                                         @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
                                         @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
@@ -289,7 +289,7 @@
                                                 </td>
                                                 <td><b class="small_head">Compartment - Amount:</b>&nbsp;
                                                     @if (filled($compartments))
-                                                        @php($compartment_id = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->prepare_delivery_compartment_id)
+                                                        @php($compartment_id = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->delivery_compartment_id)
                                                         {{ optional(optional($compartments[$compartment_id])->first())->name . ' - ' . number_format(optional(optional($compartments[$compartment_id])->first())->amount,'2','.',',') }}
                                                     @endif
                                                 </td>
@@ -314,7 +314,7 @@
                                 </td>
                             </tr>
                             @if($list->status == 'preparation')
-                                @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+                                @if(checkUserPermission($user_per, 'delivery-confirm'))
                                     <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
@@ -338,7 +338,7 @@
                                     </div>
                                 @endif
 
-                                @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
+                                @if(checkUserPermission($user_per, 'delivery-cancel'))
                                     <div id="deleteModal-{{$list->id}}" class="modal fade" role="dialog">
                                         <div class="modal-dialog">
                                             <!-- Modal content-->
@@ -365,7 +365,7 @@
                             @endif
 
                             @if($list->status == 'confirmed')
-                                @include('prepare_delivery.approve')
+                                @include('delivery.approve')
                             @endif
 
                             @if($list->status == 'confirmed' || $list->status == 'approved')
@@ -381,7 +381,7 @@
                                                 <p>Are you sure you want to start Delivery?</p>
                                             </div>
                                             <div class="modal-footer">
-                                                <form action="{{ url('prepare_delivery/' . $list->id) . '/start_delivery' }}" method="post">
+                                                <form action="{{ url('delivery/' . $list->id) . '/start_delivery' }}" method="post">
                                                     @csrf
                                                     <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
                                                     <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
@@ -405,7 +405,7 @@
                                                 <p>Are you sure you vehicle arrived in parking?</p>
                                             </div>
                                             <div class="modal-footer">
-                                                <form action="{{ url('prepare_delivery/' . $list->id) . '/arrived_in_parking' }}" method="post">
+                                                <form action="{{ url('delivery/' . $list->id) . '/arrived_in_parking' }}" method="post">
                                                     @csrf
                                                     <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
                                                     <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
@@ -436,13 +436,13 @@
 
 @section("script")
     <script type="text/javascript">
-        @if(checkUserPermission($user_per, 'prepare-delivery-confirm'))
+        @if(checkUserPermission($user_per, 'delivery-confirm'))
             function confirm_delivery(id) {
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '{{url("")}}' + '/prepare_delivery/' + id + '/confirm',
+                    url: '{{url("")}}' + '/delivery/' + id + '/confirm',
                     type: 'POST',
                     data: {id: id},
                     dataType: 'json',
@@ -493,13 +493,13 @@
             }
         @endif
 
-        @if(checkUserPermission($user_per, 'prepare-delivery-cancel'))
+        @if(checkUserPermission($user_per, 'delivery-cancel'))
             function cancel_delivery(id) {
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '{{url("")}}' + '/prepare_delivery/' + id + '/cancel',
+                    url: '{{url("")}}' + '/delivery/' + id + '/cancel',
                     type: 'POST',
                     data: {id: id},
                     dataType: 'json',

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Resources\PrepareDelivery;
+namespace App\Http\Resources\Delivery;
 
 use App\Core\DateLib;
 use App\Model\Compartment;
@@ -8,7 +8,7 @@ use App\Model\CustomerLocation;
 use App\Model\Product;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class PrepareDeliveryShowDriverResource extends JsonResource
+class DeliveryShowDriverResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -18,11 +18,10 @@ class PrepareDeliveryShowDriverResource extends JsonResource
      */
     public function toArray($request)
     {
-
         $more_data = [];
         $total = 0;
         foreach ($this->bookings as $booking) {
-            $compartment = Compartment::find($booking->pivot->prepare_delivery_compartment_id);
+            $compartment = Compartment::find($booking->pivot->delivery_compartment_id);
             $product = Product::find($booking->pivot->product_id);
             $customer_location = CustomerLocation::with('customer')->find($booking->pivot->customer_location_id);
 

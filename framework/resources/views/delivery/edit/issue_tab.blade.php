@@ -14,7 +14,7 @@
                                     <button type="button" class="close" data-dismiss="modal">&times;
                                     </button>
                                 </div>
-                                <form action="{{ url('issue/prepare_delivery/' . $data->id) }}" method="POST">
+                                <form action="{{ url('issue/delivery/' . $data->id) }}" method="POST">
                                     <div class="modal-body">
                                         <div class="row">
                                             <label class="col-md-12" for="">Select One Trip Issue</label>

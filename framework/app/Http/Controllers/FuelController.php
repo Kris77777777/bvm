@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\FuelRequest;
 use App\Model\Expense;
 use App\Model\FuelModel;
-use App\Model\PrepareDelivery;
+use App\Model\Delivery;
 use App\Model\User;
 use App\Model\VehicleModel;
 use App\Model\Vendor;
@@ -26,7 +26,7 @@ class FuelController extends Controller {
 	}
 	public function create() {
 		$data['vehicles'] = VehicleModel::whereIn_service("1")->get();
-		$data['prepare_deliveries']=PrepareDelivery::all();
+		$data['deliveries']=Delivery::all();
 		$data['users']=User::with('roles')->get();
 		$data['vendors'] = Vendor::where('type', 'fuel')->get();
 		return view('fuel.create', $data);

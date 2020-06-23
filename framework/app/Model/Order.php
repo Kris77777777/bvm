@@ -19,7 +19,7 @@ class Order extends Model
 
     public function delivery()
     {
-        return $this->belongsTo(PrepareDelivery::class, 'prepare_delivery_id');
+        return $this->belongsTo(Delivery::class, 'delivery_id');
     }
 
     public function compartment()

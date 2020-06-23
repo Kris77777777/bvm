@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCanceledPrepareDeliveryBookingsTable extends Migration
+class CreateCanceledDeliveriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,14 @@ class CreateCanceledPrepareDeliveryBookingsTable extends Migration
      */
     public function up()
     {
-        Schema::create('canceled_prepare_delivery_bookings', function (Blueprint $table) {
+        Schema::create('canceled_deliveries', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('status')->default('pending');
+            $table->unsignedBigInteger('delivery_id');
             $table->unsignedBigInteger('booking_id');
             $table->unsignedBigInteger('compartment_id');
             $table->unsignedBigInteger('customer_location_id');
             $table->unsignedBigInteger('product_id');
-            $table->unsignedBigInteger('prepare_delivery_id');
         });
     }
 
@@ -29,6 +31,6 @@ class CreateCanceledPrepareDeliveryBookingsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('canceled_prepare_delivery_bookings');
+        Schema::dropIfExists('canceled_deliveries');
     }
 }

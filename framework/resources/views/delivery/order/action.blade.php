@@ -58,22 +58,22 @@
             </div>
         </div>
 
-        @include('prepare_delivery.order.approaching')
-        @include('prepare_delivery.order.arrive')
-        @include('prepare_delivery.order.discharge')
-        @include('prepare_delivery.order.approaching')
-        @include('prepare_delivery.order.complete')
+        @include('delivery.order.approaching')
+        @include('delivery.order.arrive')
+        @include('delivery.order.discharge')
+        @include('delivery.order.approaching')
+        @include('delivery.order.complete')
         @if(checkUserPermission($user_per, 'issue-create'))
-            @include('prepare_delivery.order.add_new_issue')
+            @include('delivery.order.add_new_issue')
         @endif
         @if(checkUserPermission($user_per, 'issue-read'))
-            @include('prepare_delivery.order.issue_table')
+            @include('delivery.order.issue_table')
         @endif
         @if(checkUserPermission($user_per, 'feedback-create'))
-            @include('prepare_delivery.order.add_new_feedback')
+            @include('delivery.order.add_new_feedback')
         @endif
         @if(checkUserPermission($user_per, 'feedback-read'))
-            @include('prepare_delivery.order.feedback_table')
+            @include('delivery.order.feedback_table')
         @endif
     </template>
 @endif

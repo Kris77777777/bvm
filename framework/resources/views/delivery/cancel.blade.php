@@ -10,7 +10,7 @@
                 <p>{{ __('fleet.cancel_check', ['attribute' => __('fleet.delivery')]) }}</p>
             </div>
             <div class="modal-footer">
-                <form action="{{ url('prepare_delivery/' . $list->id) . '/cancel' }}" method="post">
+                <form action="{{ url('delivery/' . $list->id) . '/cancel' }}" method="post">
                     @csrf
                     <button type="submit" class="btn btn-danger save-cancel">@lang('fleet.confirm')</button>
                     <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>

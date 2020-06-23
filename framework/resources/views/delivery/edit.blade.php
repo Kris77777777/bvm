@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/prepare_delivery")}}">Prepare Delivery</a></li>
+    <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">Delivery</a></li>
     <li class="breadcrumb-item active">Edit</li>
 @endsection
 @section('content')
@@ -83,13 +83,13 @@
         </div>
     @endif
 
-    <div id="EditPrepareDelivery" v-cloak>
+    <div id="EditDelivery" v-cloak>
         <div class="row">
             <div class="col-md-12">
                 <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">
-                            Edit Prepare Delivery
+                            Edit Delivery
                         </h3>
                     </div>
 
@@ -298,7 +298,7 @@
                                                         <td>@{{ order.booking_expected_at }}</td>
                                                         <td :style="{'text-transform': 'capitalize', 'color': getSaleOrderColor(order.status)}">@{{ _.replace(order.status, '_', ' ') }}</td>
                                                         <td>
-                                                            @include('prepare_delivery.order.action')
+                                                            @include('delivery.order.action')
                                                         </td>
                                                     </tr>
                                                     @if($data->status != 'preparation')
@@ -353,20 +353,20 @@
                                         <button type="button" @click="submit()" class="btn btn-success">Update</button>
                                     @endif
 
-                                    <a href="{{ url('prepare_delivery')}}">
+                                    <a href="{{ url('delivery')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>
                                 </div>
                             </div>
 
-                            @include('prepare_delivery.edit.tracking_tab')
+                            @include('delivery.edit.tracking_tab')
 
                             @if(checkUserPermissionOr($user_per, ['issue-create', 'issue-read']))
-                                @include('prepare_delivery.edit.issue_tab')
+                                @include('delivery.edit.issue_tab')
                             @endif
 
                             @if(checkUserPermissionOr($user_per, ['feedback-create', 'feedback-read']))
-                                @include('prepare_delivery.edit.feedback_tab')
+                                @include('delivery.edit.feedback_tab')
                             @endif
                         </div>
                     </div>
@@ -387,10 +387,10 @@
         const selected_orders = <?php echo json_encode($selected_orders) ?>;
         const vehicles = <?php echo json_encode($vehicles) ?>;
         const data = <?php echo json_encode($data) ?>;
-        let editPrepareDeliver;
+        let editDelivery;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/edit.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/delivery/edit.js')) }}"></script>
     <script type="text/javascript">
         $('#deliveryDate').datetimepicker({
             format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
@@ -413,14 +413,14 @@
             'placeholder': ' Select Truck',
             allowClear: true
         }).on('select2:unselect', function (e) {
-            editPrepareDeliver.data.vehicle_id = null;
+            editDelivery.data.vehicle_id = null;
         });
 
         $('.direction-select2').select2({
             'placeholder': ' Select Direction',
             allowClear: true
         }).on('select2:unselect', function (e) {
-            editPrepareDeliver.data.direction_id = null;
+            editDelivery.data.direction_id = null;
         });
 
         $(document).ready(function () {

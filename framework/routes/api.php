@@ -126,10 +126,10 @@ Route::namespace ('Api')->group(function () {
             Route::post('/create', 'IssueController@createDriver');
         });
 
-        Route::group(['prefix' => 'prepare_delivery', 'middleware' => 'driver.auth'], function() {
-            Route::get('/list', 'PrepareDeliveryController@listDriver');
-            Route::get('/show/{id}', 'PrepareDeliveryController@showDriver');
-            Route::post('/start/{id}', 'PrepareDeliveryController@startDriver');
+        Route::group(['prefix' => 'delivery', 'middleware' => 'driver.auth'], function() {
+            Route::get('/list', 'DeliveryController@listDriver');
+            Route::get('/show/{id}', 'DeliveryController@showDriver');
+            Route::post('/start/{id}', 'DeliveryController@startDriver');
         });
 
         Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){

@@ -512,31 +512,31 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
     // Route::resource('/stock', 'StockController');
     // Route::get('/completed-services', 'WorkOrdersController@completed_service');
 
-    Route::prefix('prepare_delivery')->group(function () {
-        Route::get('/', 'PrepareDeliveryController@index')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.index');
-        Route::get('/create', 'PrepareDeliveryController@create')->middleware('permission:prepare-delivery-create')->name('prepare_delivery.create');
-        Route::post('/store', 'PrepareDeliveryController@store')->middleware('permission:prepare-delivery-create')->name('prepare_delivery.store');
-        Route::get('/detail','PrepareDeliveryController@detail')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.detail');
-        Route::get('/{id}/edit', 'PrepareDeliveryController@edit')->middleware('permission:prepare-delivery-update')->name('prepare_delivery.edit');
-        Route::post('{id}/update', 'PrepareDeliveryController@update')->middleware('permission:prepare-delivery-update')->name('prepare_delivery.update');
-        Route::post('/{id}/confirm', 'PrepareDeliveryController@confirmDelivery')->middleware('permission:prepare-delivery-confirm')->name('prepare_delivery.confirm');
-        Route::post('/{id}/approve', 'PrepareDeliveryController@approveDelivery')->middleware('permission:prepare-delivery-approve')->name('prepare_delivery.approve');
-        Route::post('/{id}/cancel', 'PrepareDeliveryController@cancelDelivery')->middleware('permission:prepare-delivery-cancel')->name('prepare_delivery.cancel');
-        Route::post('/{id}/start_delivery', 'PrepareDeliveryController@startDelivery')->middleware('permission:prepare-delivery-approve');
-        Route::post('/{id}/arrived_in_parking', 'PrepareDeliveryController@arrivedInParking')->middleware('permission:prepare-delivery-confirm');
-        //Route::delete('/{id}', 'PrepareDeliveryController@destroy')->middleware('permission:prepare-delivery-delete')->name('prepare_delivery.delete');
-        Route::get('/list', 'PrepareDeliveryController@list')->middleware('permission:prepare-delivery-read')->name('prepare_delivery.list');
+    Route::prefix('delivery')->group(function () {
+        Route::get('/', 'DeliveryController@index')->middleware('permission:delivery-read')->name('delivery.index');
+        Route::get('/create', 'DeliveryController@create')->middleware('permission:delivery-create')->name('delivery.create');
+        Route::post('/store', 'DeliveryController@store')->middleware('permission:delivery-create')->name('delivery.store');
+        Route::get('/detail','DeliveryController@detail')->middleware('permission:delivery-read')->name('delivery.detail');
+        Route::get('/{id}/edit', 'DeliveryController@edit')->middleware('permission:delivery-update')->name('delivery.edit');
+        Route::post('{id}/update', 'DeliveryController@update')->middleware('permission:delivery-update')->name('delivery.update');
+        Route::post('/{id}/confirm', 'DeliveryController@confirmDelivery')->middleware('permission:delivery-confirm')->name('delivery.confirm');
+        Route::post('/{id}/approve', 'DeliveryController@approveDelivery')->middleware('permission:delivery-approve')->name('delivery.approve');
+        Route::post('/{id}/cancel', 'DeliveryController@cancelDelivery')->middleware('permission:delivery-cancel')->name('delivery.cancel');
+        Route::post('/{id}/start_delivery', 'DeliveryController@startDelivery')->middleware('permission:delivery-approve');
+        Route::post('/{id}/arrived_in_parking', 'DeliveryController@arrivedInParking')->middleware('permission:delivery-confirm');
+        //Route::delete('/{id}', 'DeliveryController@destroy')->middleware('permission:delivery-delete')->name('delivery.delete');
+        Route::get('/list', 'DeliveryController@list')->middleware('permission:delivery-read')->name('delivery.list');
     });
 
     Route::prefix('issue')->group(function () {
-        Route::post('/prepare_delivery/{delivery_id}', 'IssueController@createPrepareDelivery')->middleware('permission:issue-create');
+        Route::post('/delivery/{delivery_id}', 'IssueController@createDelivery')->middleware('permission:issue-create');
         Route::post('/booking/{booking_id}', 'IssueController@createBooking')->middleware('permission:issue-create');
         Route::post('/order_delivery/{order_id}', 'IssueController@createSaleOrderDelivery')->middleware('permission:issue-create');
         Route::post('/order_booking/{order_id}', 'IssueController@createSaleOrderBooking')->middleware('permission:issue-create');
     });
 
     Route::prefix('feedback')->group(function () {
-        Route::post('/prepare_delivery/{delivery_id}', 'FeedbackController@createPrepareDelivery')->middleware('permission:feedback-create');
+        Route::post('/delivery/{delivery_id}', 'FeedbackController@createDelivery')->middleware('permission:feedback-create');
         Route::post('/booking/{booking_id}', 'FeedbackController@createBooking')->middleware('permission:feedback-create');
         Route::post('/order_delivery/{order_id}', 'FeedbackController@createSaleOrderDelivery')->middleware('permission:feedback-create');
         Route::post('/order_booking/{booking_id}', 'FeedbackController@createSaleOrderBooking')->middleware('permission:feedback-create');

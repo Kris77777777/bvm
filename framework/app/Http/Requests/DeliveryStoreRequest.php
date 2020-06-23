@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 
 use App\Http\Requests\Api\DefaultFormRequest;
 
-class PrepareDeliveryStoreRequest extends DefaultFormRequest
+class DeliveryStoreRequest extends DefaultFormRequest
 {
 	public function rules() {
 		return [

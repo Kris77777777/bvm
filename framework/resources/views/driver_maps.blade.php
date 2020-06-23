@@ -43,7 +43,7 @@
 {{--                      <td>--}}
 {{--                          <a class="btn btn-info" href="{{url('track-driver/'.$d['user_id'])}}">@lang('fleet.track')</a>--}}
 {{--                          @if(isset($d['current_delivery_id']))--}}
-{{--                              <a class="btn btn-info" href="{{ url('prepare_delivery/'. $d['current_delivery_id'] .'/edit') }}">Current Delivery</a>--}}
+{{--                              <a class="btn btn-info" href="{{ url('delivery/'. $d['current_delivery_id'] .'/edit') }}">Current Delivery</a>--}}
 {{--                          @endif--}}
 {{--                      </td>--}}
 {{--                    </tr>--}}
@@ -133,7 +133,7 @@
                 let html = "<tr><td>"+res[i].name+"</td><td><span class='"+color+"'>"+active_status+"</span></td><td><a class='btn btn-success' href={{url('track-driver/')}}/"+d_id+">@lang('fleet.track')</a>"
 
                 if(res[i].current_delivery_id) {
-                    html += "<a style='margin-left: 5px' class='btn btn-info' target='_blank' href='{{ url('prepare_delivery') }}/"+res[i].current_delivery_id+"/edit'>Current Delivery</a>"
+                    html += "<a style='margin-left: 5px' class='btn btn-info' target='_blank' href='{{ url('delivery') }}/"+res[i].current_delivery_id+"/edit'>Current Delivery</a>"
                 }
 
               $('#details').append(html + "</td></tr>");

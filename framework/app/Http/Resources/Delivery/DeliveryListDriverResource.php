@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Resources\PrepareDelivery;
+namespace App\Http\Resources\Delivery;
 
 use App\Core\DateLib;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class PrepareDeliveryListDriverResource extends JsonResource
+class DeliveryListDriverResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

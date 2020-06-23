@@ -14,7 +14,7 @@
  *
  * @apiExample {curl} Example usage:
 {
-	"prepare_delivery_id": 1,
+	"delivery_id": 1,
 	"is_confirm_off_load": 1,
 	"status": "Confirm arrival at customer place",
 	"note": "Feedback"

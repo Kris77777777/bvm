@@ -3,7 +3,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/prepare_delivery")}}">Prepare Delivery</a></li>
+    <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">Delivery</a></li>
     <li class="breadcrumb-item active">Create</li>
 @endsection
 @section('content')
@@ -77,7 +77,7 @@
         </div>
     @endif
 
-    <div id="CreatePrepareDelivery" v-cloak>
+    <div id="CreateDelivery" v-cloak>
         <div class="row">
             <div class="col-md-12">
                 <div class="card card-success">
@@ -269,7 +269,7 @@
                         <div class="blank"></div>
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-success">Save</button>
-                            <a href="{{ url('prepare_delivery')}}">
+                            <a href="{{ url('delivery')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
@@ -293,7 +293,7 @@
         let createPrepareDeliver;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/prepare_delivery/create.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/delivery/create.js')) }}"></script>
     <script type="text/javascript">
         $('#deliveryDate').datetimepicker({
             format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {

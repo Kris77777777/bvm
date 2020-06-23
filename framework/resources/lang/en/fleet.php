@@ -577,7 +577,7 @@ return [
     'customer_location'=>'Customer Location Address',
     'vehicle_compartment'=>'Vehicle Compartment',
     'booked_trucks'=>'Booked trucks',
-    'prepare_delivery'=>'Prepare Delivery',
+    'delivery'=>'Delivery',
     'booking_detail'=>'Booking Detail',
     'confirm_booking'=>'Confirm Booking',
     'confirm_cancel'=>'Are sure to cancel booking?',

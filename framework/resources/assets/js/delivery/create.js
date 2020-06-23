@@ -1,5 +1,5 @@
 createPrepareDeliver = new Vue({
-    el: '#CreatePrepareDelivery',
+    el: '#CreateDelivery',
     data: {
         data: {
             vehicle_id: null,
@@ -47,12 +47,12 @@ createPrepareDeliver = new Vue({
             const expected_date =  $('#expectedDate').val();
 
             // if(!delivery_date || !expected_date || !this.selected_orders.length) {
-                // alert('Please fill all field and Order to prepare delivery');
+                // alert('Please fill all field and Order to delivery');
              //   return false;
             // }
             this.$validator.validateAll().then((result) => {
                 if(result) {
-                    axios.post(url+"/prepare_delivery/store",{
+                    axios.post(url+"/delivery/store",{
                         'vehicle_id':this.data.vehicle_id,
                         'delivery_date':delivery_date,
                         'expected_date':expected_date,
@@ -60,11 +60,11 @@ createPrepareDeliver = new Vue({
                         'selected_orders': this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}}),
                     }).then(res => {
                         if(res.data.success) {
-                            window.location.replace(url + '/prepare_delivery');
+                            window.location.replace(url + '/delivery');
                         } else {
                             $.confirm({
                                 title: 'Message!',
-                                content: 'Can not prepare delivery!',
+                                content: 'Can not delivery!',
                                 type: 'orange',
                                 typeAnimated: true,
                                 buttons: {
@@ -77,7 +77,7 @@ createPrepareDeliver = new Vue({
                     }).catch(err => {
                         $.confirm({
                             title: 'Message!',
-                            content: 'Can not prepare delivery!',
+                            content: 'Can not delivery!',
                             type: 'orange',
                             typeAnimated: true,
                             buttons: {

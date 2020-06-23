@@ -597,7 +597,7 @@ return [
     'address'=>'Address',
     'vehicle_compartment'=>'Vehicle Compartment',
     'booked_trucks'=>'Booked trucks',
-    'prepare_delivery'=>'Prepare Delivery',
+    'delivery'=>'Delivery',
     'booking_detail'=>'Booking Detail',
     'confirm_booking'=>'Confirm Booking',
     'cancel'=>'Cancel',

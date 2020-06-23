@@ -1,8 +1,8 @@
 /**
- * @api {get} /api/driver/prepare_delivery/list List Prepare Delivery
+ * @api {get} /api/driver/delivery/list List Delivery
  * @apiVersion 1.0.0
- * @apiName ListPrepareDelivery
- * @apiGroup PrepareDelivery
+ * @apiName ListDelivery
+ * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
@@ -32,10 +32,10 @@
  */
 
 /**
- * @api {get} /api/driver/prepare_delivery/show/{id} Show Prepare Delivery
+ * @api {get} /api/driver/delivery/show/{id} Show Delivery
  * @apiVersion 1.0.0
- * @apiName ShowPrepareDelivery
- * @apiGroup PrepareDelivery
+ * @apiName ShowDelivery
+ * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
@@ -84,10 +84,10 @@
  */
 
 /**
- * @api {post} /api/driver/prepare_delivery/start/{id} Start Prepare Delivery
+ * @api {post} /api/driver/delivery/start/{id} Start Delivery
  * @apiVersion 1.0.0
- * @apiName StartPrepareDelivery
- * @apiGroup PrepareDelivery
+ * @apiName StartDelivery
+ * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.

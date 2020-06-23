@@ -4,12 +4,12 @@ namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
 
-class CanceledPrepareDeliveryBooking extends Model
+class CanceledDelivery extends Model
 {
     public $timestamps = false;
 
     protected $fillable = [
-        'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'prepare_delivery_id'
+        'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'delivery_id'
     ];
 
     public function booking()
