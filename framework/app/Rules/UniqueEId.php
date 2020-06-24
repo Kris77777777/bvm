@@ -8,11 +8,10 @@ use Input;
 class UniqueEId implements Rule {
 
 	public function passes($attribute, $value) {
-
 		$emp_id = Driver::meta()
 			->where(function ($query) use ($value) {
 				$query->where('driver_metas.key', '=', 'emp_id')
-					->where('driver_metas.value', '=',  Input::get('emp_id'));
+					->where('driver_metas.value', '=',  Input::get('employee_id'));
 			})->exists();
 
 		if (!$emp_id) {

@@ -14,7 +14,7 @@ class UniqueEIdEdit implements Rule
         $emp_id = Driver::meta()
             ->where(function ($query) use ($value) {
                 $query->where('driver_metas.key', '=', 'emp_id')
-                    ->where('driver_metas.value', '=',  Input::get('emp_id'))
+                    ->where('driver_metas.value', '=',  Input::get('employee_id'))
                     ->where('driver_metas.driver_id', '<>', Input::get('id'));
             })->exists();
 

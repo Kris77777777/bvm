@@ -83,11 +83,12 @@
                                                             aria-hidden="true" class="fa fa-edit"
                                                             style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
                                                 @endif
-                                                    @if(checkUserPermission($user_per, 'role-delete'))
+                                                    @if(checkUserPermission($user_per, 'role-delete') && App\Model\Role::find($list->id)->users->isEmpty())
                                                 <a class="dropdown-item" data-toggle="modal" href=""
                                                    data-target="#myModal-{{$list->id}}"><span aria-hidden="true" class="fa fa-trash"
                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')
                                                 </a>
+
                                                         @endif
                                             </div>
                                         </div>
