@@ -21,7 +21,10 @@
             </ul>
         </div>
     @endif
-<input type="hidden" value="{{request()->get('error')}}" id="error">
+        @if (session('message'))
+            <input type="hidden" value=" {{ session('message') }}" id="error">
+        @endif
+
 {{--{{$error}}--}}
 {!! Form::open(array("url"=>"change-details/".$user_data->id,'files'=>true))!!}
 <input type="hidden" name="id" value="{{ $user_data->id}}">
@@ -142,7 +145,6 @@
 @endsection
 @section('script')
     <script type="text/javascript">
-        $("#submit_form").on("click", function () {
             var error= document.getElementById('error').value;
             if(error) {
                 $.confirm({
@@ -157,7 +159,5 @@
                     }
                 });
             }
-        });
-
     </script>
 @endsection

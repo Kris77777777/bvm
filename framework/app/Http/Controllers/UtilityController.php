@@ -88,10 +88,10 @@ class UtilityController extends Controller {
 			$us = new User();
 			$data['user_data'] = $us::whereId(Auth::user()->id)->first();
 //			$data['error'] = 'Settings are updated.';
-            $error='Settings are updated';
+            $success='Settings are updated';
 		}
 //        return redirect()->route('changepass', $data);
-		return redirect()->route('changepass', $data)->with('error', $error);
+		return redirect()->route('changepass', $data)->with('message', $success);
 	}
 
 	public function password_change(Request $request) {
