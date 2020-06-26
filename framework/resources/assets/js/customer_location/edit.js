@@ -99,7 +99,8 @@ new Vue({
                     'longitude':this.data.longitude,
                     'latitude':this.data.latitude,
                     'new_image': this.new_image,
-                    'old_image' : this.oldImage
+                    'old_image' : this.oldImage,
+                    'mission_allowance':this.data.mission_allowance
             }).then(res => {
                 if(res.data.success) {
                     window.location.replace(url + '/customers/'+ this.data.customer_id+'/edit#locations-tab');

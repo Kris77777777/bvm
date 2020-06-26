@@ -52,7 +52,9 @@ class CustomerLocationController extends Controller
                 'address'=>Request()->address,
                 'logo'=>$image,
                 'longitude'=>Request()->longitude,
-                'latitude'=>Request()->latitude]);
+                'latitude'=>Request()->latitude,
+                'mission_allowance' =>Request()->mission_allowance
+            ]);
 
             return $this->ok($customerLocation);
         }catch (Exception $exception){
@@ -121,7 +123,8 @@ class CustomerLocationController extends Controller
                         'address'=>Request()->address,
                         'logo'=>$image,
                         'longitude'=>Request()->longitude,
-                        'latitude'=>Request()->latitude
+                        'latitude'=>Request()->latitude,
+                        'mission_allowance' => Request()->mission_allowance
                 ]);
             return $this->ok();
         } catch (Exception $e) {

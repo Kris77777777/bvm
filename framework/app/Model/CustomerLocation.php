@@ -11,7 +11,7 @@ class CustomerLocation extends Model
     use SoftDeletes, CustomerLocationTrait;
 
     protected $fillable = [
-        'customer_id','sub_customer_id', 'direction_id', 'latitude', 'longitude','village','commune','district','province','home_number','location_code','client_no','number_of_location','client_no_shortcut','station_id','province_id','delivery_location_no','sub_client','street_no','km','contact_no','nature_of_truck_delivery','address','logo'
+        'customer_id','sub_customer_id', 'direction_id', 'latitude', 'longitude','village','commune','district','province','home_number','location_code','client_no','number_of_location','client_no_shortcut','station_id','province_id','delivery_location_no','sub_client','street_no','km','contact_no','nature_of_truck_delivery','address','logo','mission_allowance'
     ];
 
     public function direction()

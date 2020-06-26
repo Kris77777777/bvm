@@ -30,6 +30,7 @@ new Vue({
             station_no:'',
             direction_id:'',
             directions:directions,
+            mission_allowance:'',
         },
         sub_customers:sub_customers
 

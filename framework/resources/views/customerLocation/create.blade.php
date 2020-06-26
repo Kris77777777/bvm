@@ -6,228 +6,261 @@
 @section('content')
     <link href="{{asset('assets/plugins/leaflet/leaflet.css')}}" rel="stylesheet" type="text/css"/>
     <script src="{{asset('assets/plugins/leaflet/leaflet.js')}}"></script>
-        <div class="row" id="createCustomerLocation" v-cloak>
-            <div class="col-md-12">
-                <div class="card card-success">
-                    <div class="card-header">
-                        <h3 class="card-title">Add Customer Location</h3>
-                    </div>
-                    <div class="card-body">
-                        @if (count($errors) > 0)
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-                        <p>The<b style="color:red;">*</b> field are required</p>
-                        <form action="#" method="post" @submit.prevent="submit">
-                            @csrf
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Location Code <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.location_code" required disabled>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Client No<span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" id="client_no"
-                                               name="client_no" value="{{$customer->getMeta('customer_no')}}"
-                                               disabled>
-                                        <input type="hidden" value="{{$customer->id}}" id="customer_id">
-                                    </div>
+    <div class="row" id="createCustomerLocation" v-cloak>
+        <div class="col-md-12">
+            <div class="card card-success">
+                <div class="card-header">
+                    <h3 class="card-title">Add Customer Location</h3>
+                </div>
+                <div class="card-body">
+                    @if (count($errors) > 0)
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <p>The<b style="color:red;">*</b> field are required</p>
+                    <form action="#" method="post" @submit.prevent="submit">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Location Code <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" v-model="data.location_code" required
+                                           disabled>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Number of Location <span style="color: red">*</span></label>
-                                        <input type="number" class="form-control" name="number_of_location" v-model="data.number_of_location"  placeholder="Enter Number of Location" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Client No Shortcut <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" name="client_no_shortcut" required v-model="data.client_no_shortcut"  placeholder="Enter Client No Shortcut">
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Client No<span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" id="client_no"
+                                           name="client_no" value="{{$customer->getMeta('customer_no')}}"
+                                           disabled>
+                                    <input type="hidden" value="{{$customer->id}}" id="customer_id">
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Station Code <span style="color: red">*</span></label>
-                                        <select class="form-control station_select2" v-select2 required v-model="data.station_id"
-                                                data-drop-right="true"
-                                                data-label="left"
-                                                data-width="100%" id="station_id" name="station_id" @change="getStation()">
-                                            <option  v-for="(station, index) in data.stations" :value="station.id">@{{station.code}}-@{{station.name }}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Province Code <span style="color: red">*</span></label><br>
-                                        <select class="form-control province_select2" v-select2 required v-model="data.province_id"
-                                                data-drop-right="true"
-                                                data-label="left"
-                                                data-width="100%" id="province_id" name="province_id" @change="getProvince">
-                                            <option  v-for="(province, index) in data.provinces" :value="province.id">@{{province.code}}-@{{province.name}}</option>
-                                        </select>
-                                    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Number of Location <span style="color: red">*</span></label>
+                                    <input type="number" class="form-control" name="number_of_location"
+                                           v-model="data.number_of_location" placeholder="Enter Number of Location"
+                                           required>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Delivery Location No <span style="color: red">*</span></label>
-                                        <input type="number" class="form-control"  name="delivery_location_no" v-model="data.delivery_location_no"  placeholder="Enter Number of Location" required>
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Client No Shortcut <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" name="client_no_shortcut" required
+                                           v-model="data.client_no_shortcut" placeholder="Enter Client No Shortcut">
                                 </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Station Code <span style="color: red">*</span></label>
+                                    <select class="form-control station_select2" v-select2 required
+                                            v-model="data.station_id"
+                                            data-drop-right="true"
+                                            data-label="left"
+                                            data-width="100%" id="station_id" name="station_id" @change="getStation()">
+                                        <option v-for="(station, index) in data.stations" :value="station.id">
+                                            @{{station.code}}-@{{station.name }}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Province Code <span style="color: red">*</span></label><br>
+                                    <select class="form-control province_select2" v-select2 required
+                                            v-model="data.province_id"
+                                            data-drop-right="true"
+                                            data-label="left"
+                                            data-width="100%" id="province_id" name="province_id" @change="getProvince">
+                                        <option v-for="(province, index) in data.provinces" :value="province.id">
+                                            @{{province.code}}-@{{province.name}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Delivery Location No <span style="color: red">*</span></label>
+                                    <input type="number" class="form-control" name="delivery_location_no"
+                                           v-model="data.delivery_location_no" placeholder="Enter Number of Location"
+                                           required>
+                                </div>
+                            </div>
 
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Sub Client <span style="color: red">*</span></label>
-{{--                                        <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required  placeholder="Enter Client No Shortcut">--}}
-                                        <select class="form-control sub_customer_select2" v-select2 required
-                                                data-drop-right="true"
-                                                data-label="left"
-                                                v-model="data.sub_customer_id"
-                                                data-width="100%" id="sub_customer" @change="getSubCustomer()">
-{{--                                            @foreach($sub_customers as $sub_client)--}}
-{{--                                                <option value="{{$sub_client->id}}">{{$sub_client->name}}</option>--}}
-                                                <option  v-for="(sub_customer, index) in sub_customers" :value="sub_customer.id">
-                                                    @{{ sub_customer.name }}
-                                                </option>
-{{--                                            @endforeach--}}
-                                        </select>
-{{--                                        <input type="text" v-model="data.sub_client">--}}
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Sub Client <span style="color: red">*</span></label>
+                                    {{--                                        <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required  placeholder="Enter Client No Shortcut">--}}
+                                    <select class="form-control sub_customer_select2" v-select2 required
+                                            data-drop-right="true"
+                                            data-label="left"
+                                            v-model="data.sub_customer_id"
+                                            data-width="100%" id="sub_customer" @change="getSubCustomer()">
+                                        {{--                                            @foreach($sub_customers as $sub_client)--}}
+                                        {{--                                                <option value="{{$sub_client->id}}">{{$sub_client->name}}</option>--}}
+                                        <option v-for="(sub_customer, index) in sub_customers" :value="sub_customer.id">
+                                            @{{ sub_customer.name }}
+                                        </option>
+                                        {{--                                            @endforeach--}}
+                                    </select>
+                                    {{--                                        <input type="text" v-model="data.sub_client">--}}
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Street No <span style="color: red">*</span></label>
-                                        <input type="number" class="form-control" v-model="data.street_no"  placeholder="Enter Number of Location" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Village <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.village" name="village" required placeholder="Village">
-                                    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Street No <span style="color: red">*</span></label>
+                                    <input type="number" class="form-control" v-model="data.street_no"
+                                           placeholder="Enter Number of Location" required>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>District <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.district" name="district" placeholder="Enter District" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Commune <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.commune" name="commune" required placeholder="Enter Commune">
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Village <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" v-model="data.village" name="village"
+                                           required placeholder="Village">
                                 </div>
                             </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>KM <span style="color: red">*</span></label>
-                                            <input type="number" class="form-control" v-model="data.km" required name="km" placeholder="Enter KM">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>Contact No <span style="color: red">*</span></label>
-                                            <input type="number" class="form-control" v-model="data.contact_no" name="contact_no" required placeholder="Enter Contact No">
-                                        </div>
-                                    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>District <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" v-model="data.district" name="district"
+                                           placeholder="Enter District" required>
                                 </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Commune <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" v-model="data.commune" name="commune"
+                                           required placeholder="Enter Commune">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>KM <span style="color: red">*</span></label>
+                                    <input type="number" class="form-control" v-model="data.km" required name="km"
+                                           placeholder="Enter KM">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Contact No <span style="color: red">*</span></label>
+                                    <input type="number" class="form-control" v-model="data.contact_no"
+                                           name="contact_no" required placeholder="Enter Contact No">
+                                </div>
+                            </div>
+                        </div>
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Nature of Truck Delivery <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.nature_of_truck_delivery" name="nature_of_truck_delivery" required  placeholder="Enter Natuer of Truck Delivery">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Address <span style="color: red">*</span></label>
-                                        <input type="text" class="form-control" v-model="data.address" name="address" required disabled>
-                                    </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Nature of Truck Delivery <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" v-model="data.nature_of_truck_delivery"
+                                           name="nature_of_truck_delivery" required
+                                           placeholder="Enter Natuer of Truck Delivery">
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Logo <span style="color: red">*</span></label>
-                                        <div class="custom-file">
-                                            <input type="file" @change="uploadImageLogo" id="logo" name="logo" class="form-control" required  accept=".png, .jpg, .jpeg" >
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Direction</label><br>
-                                        <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
-                                            <option  v-for="(direction, index) in data.directions" :value="direction.id">@{{direction.name}}</option>
-                                        </select>
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Address <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" v-model="data.address" name="address"
+                                           required disabled>
                                 </div>
                             </div>
-{{--                        <div class="row">--}}
-{{--                            <div class="col-md-6">--}}
-{{--                                <div class="form-group">--}}
-{{--                                    {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}--}}
-{{--                                    <input type="text" value="{{$customers->name}}" class="form-control" disabled>--}}
-{{--                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Direction</label><b style="color: red">*</b><br>
+                                    <select style="color:black;" class="form-control direction_select2" v-select2
+                                            v-model="data.direction_id" name="direction_id" id="direction_id" required>
+                                        <option v-for="(direction, index) in data.directions" :value="direction.id">
+                                            @{{direction.name}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Mission Allowance</label><b style="color: red">*</b>
+                                        <input type="number" class="form-control" v-model="data.mission_allowance" required>
+                                    </div>
+                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Logo <span style="color: red">*</span></label>
+                                <div class="custom-file">
+                                    <input type="file" @change="uploadImageLogo" id="logo" name="logo"
+                                           class="form-control" required accept=".png, .jpg, .jpeg">
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        {{--                        <div class="row">--}}
+                        {{--                            <div class="col-md-6">--}}
+                        {{--                                <div class="form-group">--}}
+                        {{--                                    {!! Form::label('name', __('fleet.full_name'), ['class' => 'form-label']) !!}--}}
+                        {{--                                    <input type="text" value="{{$customers->name}}" class="form-control" disabled>--}}
+                        {{--                                    <input type="hidden" value="{{$customers->id}}" name="customer_id">--}}
+                        {{--                                </div>--}}
+                        {{--                            </div>--}}
 
-{{--                            <div class="row">--}}
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        <label>Village</label>--}}
-{{--                                        <input type="text" class="form-control" name="village" required placeholder="Village">--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}--}}
-{{--                                        <input type="text" class="form-control" name="commune" required placeholder="Commune">--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                            <div class="row">--}}
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        <label>District</label>--}}
-{{--                                        <input type="text" class="form-control" name="district" required placeholder="District">--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        <label>Province</label>--}}
-{{--                                        <input type="text" class="form-control" placeholder="Province" name="province" required>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                            <div class="row">--}}
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        <label>Home Number</label>--}}
-{{--                                        <input type="text" name="home_number" class="form-control" placeholder="Home Number">--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
+                        {{--                            <div class="row">--}}
+                        {{--                                <div class="col-md-6">--}}
+                        {{--                                    <div class="form-group">--}}
+                        {{--                                        <label>Village</label>--}}
+                        {{--                                        <input type="text" class="form-control" name="village" required placeholder="Village">--}}
+                        {{--                                    </div>--}}
+                        {{--                                </div>--}}
+                        {{--                                <div class="col-md-6">--}}
+                        {{--                                    <div class="form-group">--}}
+                        {{--                                        {!! Form::label('comm', __('Commune'), ['class' => 'form-label']) !!}--}}
+                        {{--                                        <input type="text" class="form-control" name="commune" required placeholder="Commune">--}}
+                        {{--                                    </div>--}}
+                        {{--                                </div>--}}
+                        {{--                            </div>--}}
+                        {{--                            <div class="row">--}}
+                        {{--                                <div class="col-md-6">--}}
+                        {{--                                    <div class="form-group">--}}
+                        {{--                                        <label>District</label>--}}
+                        {{--                                        <input type="text" class="form-control" name="district" required placeholder="District">--}}
+                        {{--                                    </div>--}}
+                        {{--                                </div>--}}
+                        {{--                                <div class="col-md-6">--}}
+                        {{--                                    <div class="form-group">--}}
+                        {{--                                        <label>Province</label>--}}
+                        {{--                                        <input type="text" class="form-control" placeholder="Province" name="province" required>--}}
+                        {{--                                    </div>--}}
+                        {{--                                </div>--}}
+                        {{--                            </div>--}}
+                        {{--                            <div class="row">--}}
+                        {{--                                <div class="col-md-6">--}}
+                        {{--                                    <div class="form-group">--}}
+                        {{--                                        <label>Home Number</label>--}}
+                        {{--                                        <input type="text" name="home_number" class="form-control" placeholder="Home Number">--}}
+                        {{--                                    </div>--}}
+                        {{--                                </div>--}}
+                        {{--                            </div>--}}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -237,43 +270,44 @@
                                 </div>
                             </div>
                         </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Longitude <span style="color: red">*</span></label>
-                                        <div class="input-group mb-3">
-                                            <input type="text" class="form-control" id="longitude" name="longitude" required>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Latitude <span style="color: red">*</span></label>
-                                        <div class="input-group mb-3">
-                                            <input type="text" class="form-control" id="latitude" name="latitude" required>
-                                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Longitude <span style="color: red">*</span></label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="longitude" name="longitude"
+                                               required>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Latitude <span style="color: red">*</span></label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="latitude" name="latitude" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-success">Save</button>
                             <a href="{{ url('customers/'.$customer->id.'/edit#locations-tab')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
-                        </form>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
+    </div>
 @endsection
 
 @section('script')
-<script>
-    const url = '{{url('')}}';
-    const directions = <?php echo json_encode($directions) ?>;
-    const sub_customers=<?php echo json_encode($sub_customers) ?>;
-</script>
+    <script>
+        const url = '{{url('')}}';
+        const directions = <?php echo json_encode($directions) ?>;
+        const sub_customers =<?php echo json_encode($sub_customers) ?>;
+    </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer_location/create.js')) }}"></script>
     <script src="{{asset('assets/js/map.js')}}"></script>

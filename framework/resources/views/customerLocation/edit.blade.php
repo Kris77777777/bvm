@@ -166,17 +166,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Logo</label>
-                                    <div class="custom-file">
-                                        <input type="file" @change="uploadImageLogo" id="logo"
-                                               name="logo" class="form-control" onchange='openFile(event)' @if(!$customer_location->logo) required @endif accept=".png, .jpg, .jpeg"><br>
-                                    </div>
-                                    @if($customer_location->logo != null)
-                                        <img src="{{URL::to('./uploads')}}/{{$customer_location->logo}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
-                                        <input type="hidden" name="image_hidden" v-model="oldImage">
-                                    @else
-                                        <img src="{{ asset("img/no-user.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
-                                    @endif
+                                    <label>Mission Allowance</label><b style="color: red">*</b>
+                                    <input type="number" class="form-control" v-model="data.mission_allowance" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -190,7 +181,23 @@
                                 </div>
                             </div>
                         </div>
-
+                        <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Logo</label>
+                                <div class="custom-file">
+                                    <input type="file" @change="uploadImageLogo" id="logo"
+                                           name="logo" class="form-control" onchange='openFile(event)' @if(!$customer_location->logo) required @endif accept=".png, .jpg, .jpeg"><br>
+                                </div>
+                                @if($customer_location->logo != null)
+                                    <img src="{{URL::to('./uploads')}}/{{$customer_location->logo}}" class="img-thumbnail" style='width: 70px;height: 70px;' id="show">
+                                    <input type="hidden" name="image_hidden" v-model="oldImage">
+                                @else
+                                    <img src="{{ asset("img/no-user.jpg")}}" class="img-thumbnail" id ="show" height="70px" width="70px">
+                                @endif
+                            </div>
+                        </div>
+                        </div>
                         {{--                        <div class="row">--}}
                         {{--                            <div class="col-md-6">--}}
                         {{--                                <div class="form-group">--}}
