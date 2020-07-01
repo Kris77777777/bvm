@@ -21,7 +21,7 @@ new Vue({
             contact_no:null,
             nature_of_truck_delivery:null,
             address:null,
-            logo:null,
+            logo:'',
             longitude:'',
             latitude:'',
             customer_id:'',

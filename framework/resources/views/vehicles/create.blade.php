@@ -98,8 +98,9 @@
                     <h3 class="card-title">@lang('fleet.addVehicle')</h3>
                 </div>
 
-                <div class="card-body">
-                    {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'vehicle_form']) !!}
+                <div class="card-body" id="vehicle_create">
+{{--                    {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'vehicle_form']) !!}--}}
+                    <form action="#" method="post" @submit.prevent="submit" id="vehicle_form">
                     {!! Form::hidden('user_id',Auth::user()->id) !!}
                     <div class="card card-success">
                         <div class="card-header">
@@ -127,7 +128,8 @@
                                                 <b style="color: red">*</b>
 
                                                 <div class="col-xs-6">
-                                                    {!! Form::text('model', null,['class' => 'form-control','required']) !!}
+{{--                                                    {!! Form::text('model', null,['class' => 'form-control','required']) !!}--}}
+                                               <input type="text" class="form-control" required v-model="data.model">
                                                 </div>
                                             </div>
                                         </div>
@@ -136,7 +138,8 @@
                                                 {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}
                                                 <b style="color: red">*</b>
                                                 <div class="col-xs-6">
-                                                    {!! Form::text('color', null,['class' => 'form-control','required']) !!}
+{{--                                                    {!! Form::text('color', null,['class' => 'form-control','required']) !!}--}}
+                                               <input type="text" class="form-control" v-model="data.color" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -151,7 +154,8 @@
                                                 <b style="color: red">*</b>
 
                                                 <div class="col-xs-6">
-                                                    {!! Form::text('model_kh', null,['class' => 'form-control','required']) !!}
+{{--                                                    {!! Form::text('model_kh', null,['class' => 'form-control','required']) !!}--}}
+                                               <input type="text" v-model="data.model_kh" class="form-control" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -160,7 +164,8 @@
                                                 {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}
                                                 <b style="color: red">*</b>
                                                 <div class="col-xs-6">
-                                                    {!! Form::text('color_kh', null,['class' => 'form-control','required']) !!}
+{{--                                                    {!! Form::text('color_kh', null,['class' => 'form-control','required']) !!}--}}
+                                                <input type="text" class="form-control" required v-model="data.color_kh">
                                                 </div>
                                             </div>
                                         </div>
@@ -177,8 +182,8 @@
                                 <b style="color: red">*</b>
 
                                 <div class="col-xs-6">
-                                    {!! Form::text('make', null,['class' => 'form-control','required']) !!}
-
+{{--                                    {!! Form::text('make', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="text" class="form-control" v-model="data.make" required>
                                 </div>
                             </div>
                         </div>
@@ -186,10 +191,9 @@
                             <div class="form-group">
                                 {!! Form::label('type_id', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}
                                 <b style="color: red">*</b>
-
                                 <div class="col-xs-6">
-                                    <select name="type_id" class="form-control" required id="type_id"
-                                            style="width: 100%">
+                                    <select name="vehicle_type" id="type_id" v-select2 class="form-control" required
+                                            style="width: 100%" v-model="data.vehicle_type">
                                         @foreach($types as $type)
                                             <option value="{{$type->id}}">{{$type->displayname}}</option>
                                         @endforeach
@@ -202,7 +206,8 @@
                                 {!! Form::label('year', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b
                                         style="color: red">*</b>
                                 <div class="col-xs-6">
-                                    {!! Form::number('year', null,['class' => 'form-control','required']) !!}
+{{--                                    {!! Form::number('year', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="number" class="form-control" v-model="data.year" required>
                                 </div>
                             </div>
                         </div>
@@ -211,7 +216,8 @@
                                 {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}
                                 <b style="color: red">*</b>
                                 <div class="col-xs-6">
-                                    {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}
+{{--                                    {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="number" class="form-control" v-model="data.int_mileage" required>
                                 </div>
                             </div>
                         </div>
@@ -223,7 +229,8 @@
                                     <div class="input-group date">
                                         <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="fa fa-calendar"></i></span></div>
-                                        {!! Form::text('reg_exp_date', null,['class' => 'form-control','required']) !!}
+{{--                                        {!! Form::text('reg_exp_date', null,['class' => 'form-control','required']) !!}--}}
+                                        <input type="text" id="reg_exp_date" name="register_expiry_date" class="form-control" required>
                                     </div>
                                 </div>
                             </div>
@@ -240,8 +247,8 @@
                             <div class="form-group">
                                 {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
                                 <div class="col-xs-6">
-                                    {{--                                            {!! Form::file('vehicle_image',null,['class' => 'form-control']) !!}--}}
-                                    <input type="file" name="vehicle_image" accept=".png, .jpg, .jpeg" class="form-control">
+{{--                                    <input type="file" @change="uploadImage" id="vehicle_image" name="vehicle_image" accept=".png, .jpg, .jpeg" class="form-control">--}}
+                                    <input type="file" @change="uploadImage" id="vehicle_image" name="vehicle_image" class="form-control" required accept=".png, .jpg, .jpeg">
                                 </div>
                             </div>
                         </div>
@@ -253,7 +260,7 @@
                                     </div>
                                     <div class="col-ms-6" style="margin-left: -140px">
                                         <label class="switch">
-                                            <input type="checkbox" name="in_service" value="1">
+                                            <input type="checkbox" v-model="data.in_service" name="in_service" value="1">
                                             <span class="slider round"></span>
                                         </label>
                                     </div>
@@ -265,7 +272,11 @@
                                 {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}
                                 <b style="color:red;">*</b>
                                 <div class="col-xs-6">
-                                    {!! Form::select('engine_type',["Petrol"=>"Petrol","Diesel"=>"Diesel"],null,['class' => 'form-control','required']) !!}
+                                    <select class="form-control" id="engine_type" v-select2 name="engine_type"
+                                            v-model="data.engine_type" required>
+                                        <option value="Petrol">Petrol</option>
+                                        <option value="Diesel">Deisel</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -274,7 +285,8 @@
                                 {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}
                                 <b style="color:red;">*</b>
                                 <div class="col-xs-6">
-                                    {!! Form::number('horse_power', null,['class' => 'form-control','required']) !!}
+{{--                                    {!! Form::number('horse_power', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="number" v-model="data.horse_power" class="form-control" required>
                                 </div>
                             </div>
                         </div>
@@ -283,7 +295,8 @@
                                 {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b
                                         style="color:red;">*</b>
                                 <div class="col-xs-6">
-                                    {!! Form::text('vin', null,['class' => 'form-control','required']) !!}
+{{--                                    {!! Form::text('vin', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="text" v-model="data.vin" class="form-control" required>
                                 </div>
                             </div>
                         </div>
@@ -292,7 +305,8 @@
                                 {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}
                                 <b style="color: red">*</b>
                                 <div class="col-xs-6">
-                                    {!! Form::text('license_plate', null,['class' => 'form-control','required']) !!}
+{{--                                    {!! Form::text('license_plate', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="text" v-model="data.license_plate" class="form-control" required>
                                 </div>
                             </div>
                         </div>
@@ -304,7 +318,8 @@
                                     <div class="input-group date">
                                         <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="fa fa-calendar"></i></span></div>
-                                        {!! Form::text('lic_exp_date', null,['class' => 'form-control','required']) !!}
+{{--                                        {!! Form::text('lic_exp_date', null,['class' => 'form-control','required']) !!}--}}
+                                        <input type="text" name="license_expiry_date" id="lic_exp_date" class="form-control" required>
                                     </div>
                                 </div>
                             </div>
@@ -313,7 +328,7 @@
                             <div class="form-group">
                                 {!! Form::label('group_id',__('fleet.selectGroup'), ['class' => 'col-xs-5 control-label']) !!}
                                 <div class="col-xs-6">
-                                    <select id="group_id" name="group_id" class="form-control">
+                                    <select name="vehicle_group" v-select2 class="form-control" v-model="data.vehicle_group" id="group_id">
                                         <option value="">@lang('fleet.vehicleGroup')</option>
                                         @foreach($groups as $group)
                                             @if($group->id == 1)
@@ -341,6 +356,45 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Maximum Delivery Distance</label><b style="color: red">*</b>
+                                <input type="number" v-model="data.maximum_delivery_distance" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Fuel Consumption</label><b style="color: red">*</b>
+                                <input type="number" v-model="data.fuel_consumption" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Pump built-in</label><b style="color: red">*</b>
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input type="radio" class="form-check-input" v-model="data.pump_built_in" :value="1">Yes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input type="radio" class="form-check-input" v-model="data.pump_built_in" :value="0">No
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Pump Consumption</label><b style="color: red">*</b>
+                                <input type="number" v-model="data.pump_consumption" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Fuel for Mission</label><b style="color: red">*</b>
+                                <input type="number" v-model="data.fuel_for_mission" class="form-control">
+                            </div>
+                        </div>
                         <div style=" margin-bottom: 20px;" class="col-md-12">
                             <div class="form-group" style="margin-top: 15px;">
                                 <div class="col-xs-6 col-xs-offset-3">
@@ -353,7 +407,8 @@
                             </div>
                         </div>
                     </div>
-                    {!! Form::close() !!}
+                    </form>
+{{--                    {!! Form::close() !!}--}}
                 </div>
             </div>
         </div>
@@ -361,9 +416,14 @@
 @endsection
 
 @section("script")
+    <script>
+        const url = '{{url('')}}';
+        </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <!-- bootstrap datepicker -->
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/vehicle/create.js')) }}"></script>
 
     <script type="text/javascript">
 
@@ -409,8 +469,8 @@
         });
 
         $(document).ready(function () {
-            $('#group_id_kh').select2({placeholder: "Vehicle Group"});
-            $('#type_id_kh').select2({placeholder: "Select Vehicle Type"});
+            // $('#group_id_kh').select2({placeholder: "Vehicle Group"});
+            // $('#type_id_kh').select2({placeholder: "Select Vehicle Type"});
             $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#engine_type').select2({placeholder: "Select Engine Type"});
@@ -430,14 +490,14 @@
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
-            $('#reg_exp_date').datepicker({
+            $('#reg_exp_date, #issue_date').datepicker({
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
-            $('#issue_date').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
+            // $('#issue_date').datepicker({
+            //     autoclose: true,
+            //     format: 'dd-mm-yyyy'
+            // });
             $('#start_date_kh').datepicker({
                 autoclose: true,
                 format: 'dd-mm-yyyy'

@@ -34,5 +34,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/delivery/create','dist/js/delivery')
     .js('resources/assets/js/delivery/edit','dist/js/delivery')
     .js('resources/assets/js/station/edit','dist/js/station')
+
+    .js('resources/assets/js/vehicle/create','dist/js/vehicle')
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();
