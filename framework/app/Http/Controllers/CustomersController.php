@@ -70,7 +70,7 @@ class CustomersController extends Controller {
                 $customer->address = $request->get("address");
                 $customer->mobno = $request->get("phone");
                 $customer->gender = $request->get('gender');
-                $customer->customer_no = $request->get('customer_no');
+                $customer->customer_no = $request->get('customer_No');
                 $customer->save();
 
 		/*

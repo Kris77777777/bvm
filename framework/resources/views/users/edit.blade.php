@@ -121,7 +121,7 @@
                             </div>
 
                             <div class="form-group">
-                                {!! Form::label('roles', 'roles', ['class' => 'form-label']) !!}
+                                {!! Form::label('roles', 'Roles', ['class' => 'form-label']) !!}
 
                                 <select id="roles" name="roles[]" class="form-control" multiple>
                                     <option value="">Select Roles</option>

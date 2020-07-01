@@ -81,6 +81,9 @@ return [
 		],
 	],
 
-	'attributes' => [],
+	'attributes' => [
+	    'customer_no'=>'Customer No',
+        'email'=>'Email'
+    ],
 
 ];

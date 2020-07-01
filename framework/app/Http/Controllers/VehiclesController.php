@@ -208,6 +208,7 @@ class VehiclesController extends Controller {
                 'engine_type' => 'required',
                 'horse_power' => 'integer',
                 'color' => 'required',
+                'vin' => 'required',
                 'license_expiry_date' => 'required',
                 'register_expiry_date' => 'required',
                 'license_plate' => 'required|unique:vehicles',
@@ -217,7 +218,9 @@ class VehiclesController extends Controller {
                 'pump_built_in'=>'required',
                 'pump_consumption'=>'required',
                 'fuel_for_mission'=>'required',
-                'vehicle_image'=>'required'
+                'vehicle_image'=>'required',
+                'vehicle_type'=>'required',
+                'vehicle_group'=>'required'
             ]);
 
                 \Illuminate\Support\Facades\DB::beginTransaction();
@@ -235,18 +238,18 @@ class VehiclesController extends Controller {
                 'vin' => $request->get("vin"),
                 'license_plate' => $request->get("license_plate"),
                 'int_mileage' => $request->get("int_mileage"),
-                'group_id' => $request->get('group_id'),
+                'group_id' => $request->get('vehicle_group'),
                 'user_id' => $request->get('user_id'),
-                'lic_exp_date' => formatDateBack($request->get('lic_exp_date')),
-                'reg_exp_date' => formatDateBack($request->get('reg_exp_date')),
+                'lic_exp_date' => formatDateBack($request->get('license_expiry_date')),
+                'reg_exp_date' => formatDateBack($request->get('register_expiry_date')),
                 'in_service' => $request->get("in_service"),
-                'type_id' => $request->get('type_id'),
+                'type_id' => $request->get('vehicle_type'),
                  'maximum_delivery_distance'=>$request->get('maximum_delivery_distance'),
                  'fuel_consumption'=>$request->get('fuel_consumption'),
                  'pump_built_in' =>$request->get('pump_built_in'),
                  'pump_consumption'=>$request->get('pump_consumption'),
                  'fuel_for_mission'=>$request->get('fuel_for_mission'),
-                 'vehicle_image' => MediaLib::generateImageBase64('vehicle_image'),
+                 'vehicle_image' => MediaLib::generateImageBase64($request->vehicle_image),
             ])->id;
 
             $meta = VehicleModel::find($vehicle);
@@ -263,7 +266,7 @@ class VehiclesController extends Controller {
             return $this->ok();
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->fail('Can not add role', 200);
+            return $this->fail('Can not add vehicle', 200);
         }
 
 

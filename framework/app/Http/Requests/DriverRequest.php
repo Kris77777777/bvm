@@ -25,7 +25,7 @@ class DriverRequest extends FormRequest {
 				'start_date' => 'date',
                 'employee_id' => ['required', new UniqueEIdEdit],
                 'license_number' => ['required', new UniqueLicenceNumberEdit],
-                'contract_number' => ['required', new UniqueContractNumberEdit],
+                'contact_number' => ['required', new UniqueContractNumberEdit],
 			];
 		} else {
 			return [
