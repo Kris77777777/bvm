@@ -592,7 +592,7 @@
                                                                                 class="fa fa-edit"
                                                                                 style="color: #f0ad4e;"></span> @lang('fleet.edit')
                                                                     </a>
-                                                                    <a class="dropdown-item" data-id="{{$compartment->id}}" data-toggle="modal" data-id="{{$compartment->id}}"
+                                                                    <a class="dropdown-item" href="#" data-id="{{$compartment->id}}" data-toggle="modal"
                                                                        data-target="#myModal{{$compartment->id}}"><span class="fa fa-trash" aria-hidden="true"
                                                                                                     style="color: #dd4b39"></span> @lang('fleet.delete')
                                                                     </a>

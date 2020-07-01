@@ -121,7 +121,7 @@
                             <div class="form-group">
 {{--                                {!! Form::label('contract_number', __('fleet.contract'), ['class' => 'form-label']) !!}--}}
                                 <label>Contact Number<h style="color: red">*</h></label>
-                                {!! Form::text('contract_number', null,['class' => 'form-control','required']) !!}
+                                {!! Form::text('contact_number', null,['class' => 'form-control','required']) !!}
                             </div>
                         </div>
                     </div>
@@ -190,7 +190,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Confirm password</label><b style="color: red">*</b>
+                                <label>Confirm Password</label><b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span></div>

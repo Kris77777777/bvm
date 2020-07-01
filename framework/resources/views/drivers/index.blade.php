@@ -213,7 +213,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Confirm password</label><b style="color: red">*</b>
+                            <label>Confirm Password</label><b style="color: red">*</b>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fa fa-lock"></i></span></div>

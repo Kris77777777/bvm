@@ -50,8 +50,8 @@
 
                     <div class="tab-content">
                         <br>
-                        <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="info-tab">
+                            <p>The<b style="color:red;">*</b> field are required</p>
                             {!! Form::open(['route' => ['customers.update',$data->id],'method'=>'PATCH'])  !!}
                             {!! Form::hidden('id',$data->id) !!}
                             <div class="row">
@@ -194,7 +194,7 @@
                                             <td  class="td"><a href="{{url('/customers/location/'.$location->id.'/edit')}}" ​>
                                                     <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                                 <i>|</i>&nbsp;
-                                                <a data-id="{{$location->id}}" data-toggle="modal"
+                                                <a data-id="{{$location->id}}" data-toggle="modal" href="#"
                                                    data-target="#myModal{{$location->id}}">
                                                     <i class="fa fa-trash" aria-hidden="true"
                                                        style="color: #dd4b39;font-size:18px"></i>
@@ -269,7 +269,7 @@
                                         <td class="td"><a href="{{url('/customers/sub-customer/'.$sub_customer->id.'/edit')}}" ​>
                                                 <i id="edit" class="fa fa-edit" style="font-size:18px;"></i></a>
                                             <i>|</i>&nbsp;
-                                            <a data-id="{{$sub_customer->id}}" data-toggle="modal"
+                                            <a data-id="{{$sub_customer->id}}" data-toggle="modal"  href="#"
                                                data-target="#sub_customer_Modal{{$sub_customer->id}}">
                                                 <i class="fa fa-trash" aria-hidden="true"
                                                    style="color: #dd4b39;font-size:18px"></i>

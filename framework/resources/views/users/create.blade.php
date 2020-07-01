@@ -126,7 +126,7 @@
 
                             </div>
                             <div class="form-group">
-                                {!! Form::label('roles', 'roles', ['class' => 'form-label']) !!}
+                                {!! Form::label('roles', 'Roles', ['class' => 'form-label']) !!}
 
                                 <select id="roles" name="roles[]" class="form-control" multiple>
                                     <option value="">Select Roles</option>
@@ -136,7 +136,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>Profile image</label>
+                                <label>Profile Image</label>
                                 <input class="form-control" type="file" name="profile_image"  accept=".png, .jpg, .jpeg">
                             </div>
 
@@ -157,7 +157,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>Confirm password</label><b style="color: red">*</b>
+                                <label>Confirm Password</label><b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
