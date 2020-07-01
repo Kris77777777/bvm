@@ -152,7 +152,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
 
     Route::group(['prefix' => 'vehicles'], function () {
         Route::get('/', 'VehiclesController@index')->middleware('permission:vehicle-read')->name('vehicles.index');
-        Route::post('/', 'VehiclesController@store')->middleware('permission:vehicle-create')->name('vehicles.store');
+        Route::post('/store', 'VehiclesController@store')->middleware('permission:vehicle-create')->name('vehicles.store');
         Route::get('/create', 'VehiclesController@create')->middleware('permission:vehicle-create')->name('vehicles.create');
         Route::patch('/{id}', 'VehiclesController@update')->middleware('permission:vehicle-update')->name('vehicles.update');
         Route::delete('/{id}', 'VehiclesController@destroy')->middleware('permission:vehicle-delete')->name('vehicles.destroy');
