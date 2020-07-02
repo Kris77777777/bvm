@@ -17,7 +17,12 @@ class RoleController extends Controller
                     ->whenWhere('enable_status', request('enable_status'))
                     ->where('id', '<>', 1)
                     ->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
-                    ->paginate(request('limit') ?? 15);
+                    ->paginate(request('limit') ?? 15)
+                    ->appends([
+                        'search' => request('search'),
+                        'sort' => request('sort'),
+                        'order' => request('order'),
+                    ]);
 
         return view('roles.index', compact('data'));
     }

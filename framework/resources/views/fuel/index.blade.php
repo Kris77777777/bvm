@@ -101,13 +101,12 @@
                        <thead>
                        <tr>
                            <th>Vehicle</th>
-                           <th>Color</th>
-                           <th>Taste</th>
-                           <th>Vehicle</th>
-                           <th>Color</th>
-                           <th>Taste</th>
-                           <th>Vehicle</th>
-                           <th>Color</th>
+                           <th>Location Customer</th>
+                           <th>Created Date</th>
+                           <th>Prepare By</th>
+                           <th>Check By</th>
+                           <th>Approved By</th>
+                           <th>Action</th>
                        </tr>
                        </thead>
                        <tbody>

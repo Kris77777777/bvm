@@ -1,41 +1,10 @@
-createRole = new Vue({
+ new Vue({
     el: '#vehicle_create',
     data: {
-        data: {
-            'make':'',
-		    'model':'',
-			'model_kh':'',
-			'color_kh':'',
-			'year':'',
-			'engine_type':'',
-			'horse_power':'',
-			'color':'',
-			'vin':'',
-			'license_plate':'',
-			'int_mileage':'',
-			'vehicle_group':'',
-			'user_id':'',
-			'license_expiry_date':'',
-			'register_expiry_date' : '',
-			'in_service':'',
-			'vehicle_type' :'',
-            'maximum_delivery_distance':'',
-            'fuel_consumption':'',
-            'pump_built_in':'',
-            'pump_consumption':'',
-            'fuel_for_mission':'',
-            'vehicle_image':''
-			// 'vehicle_image' => $request->get('vehicle_image'),
-        }
+        data: vehicles
     },
 
     methods: {
-        // getMaximum_Delivery_Distance0(){
-        //     this.getMaximum_Delivery_Distance()
-        // },
-        // getMaximum_Delivery_Distance1(){
-        //    this.getMaximum_Delivery_Distance()
-        // },
 
         getMaximum_Delivery_Distance(){
             if(this.data.maximum_delivery_distance && this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
@@ -122,6 +91,9 @@ createRole = new Vue({
             this.getMaximum_Delivery_Distance();
         },
         'data.fuel_consumption' (){
+            this.getMaximum_Delivery_Distance();
+        },
+        'data.pump_built_in' (){
             this.getMaximum_Delivery_Distance();
         }
     }

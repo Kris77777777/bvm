@@ -21,7 +21,12 @@ class ReviewRatings extends Controller {
 
         })->orderBy($order ?? created_at, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
 		return view('reviews', compact('data'));
 	}

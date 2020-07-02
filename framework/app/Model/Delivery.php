@@ -74,6 +74,11 @@ class Delivery extends Model
                 });
             })
             ->orderBy($params['order'], $params['sort'])
-            ->paginate(15);
+            ->paginate(15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
     }
 }

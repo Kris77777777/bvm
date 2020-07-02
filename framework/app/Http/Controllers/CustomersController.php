@@ -36,7 +36,12 @@ class CustomersController extends Controller {
                 $q->orderBy($order, request()->get('sort'));
             });
 
-        $data['data']= $q->paginate(request('limit') ?? 15);
+        $data['data']= $q->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 		return view("customers.index", $data);
 	}
 

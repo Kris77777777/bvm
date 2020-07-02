@@ -383,14 +383,14 @@
                                     <label>Pump built-in</label><b style="color: red">*</b>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" id="pump_build_in_1" @click="getMaximum_Delivery_Distance1()" class="form-check-input" v-model="data.pump_built_in"
-                                                   :value="1">Yes
+                                            <input type="radio" id="pump_build_in_1" class="form-check-input" v-model="data.pump_built_in"
+                                                   value="1">Yes
                                         </label>
                                     </div>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" class="form-check-input" id="pump_build_in_0" @click="getMaximum_Delivery_Distance0()" v-model="data.pump_built_in"
-                                                   :value="0">No
+                                            <input type="radio" class="form-check-input" id="pump_build_in_0" v-model="data.pump_built_in"
+                                                   value="0">No
                                         </label>
                                     </div>
                                 </div>
@@ -404,7 +404,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fuel for Mission</label><b style="color: red">*</b>
-                                    <input type="number" v-model="data.fuel_for_mission" id="fuel_for_mission" class="form-control">
+                                    <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission" class="form-control">
                                 </div>
                             </div>
                             <div style=" margin-bottom: 20px;" class="col-md-12">
@@ -486,51 +486,8 @@
             $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#engine_type').select2({placeholder: "Select Engine Type"});
-            $('#start_date').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#end_date').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#exp_date').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#lic_exp_date').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#reg_exp_date, #issue_date').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            // $('#issue_date').datepicker({
-            //     autoclose: true,
-            //     format: 'dd-mm-yyyy'
-            // });
-            $('#start_date_kh').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#end_date_kh').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#exp_date_kh').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#lic_exp_date_kh').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#reg_exp_date_kh').datepicker({
-                autoclose: true,
-                format: 'dd-mm-yyyy'
-            });
-            $('#issue_date_kh').datepicker({
+
+            $('#reg_exp_date, #lic_exp_date').datepicker({
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });

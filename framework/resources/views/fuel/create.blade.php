@@ -37,14 +37,14 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label class="col-xs-5 control-label">Start Meter</label><b style="color: red">*</b>
-                                    <div class="col-xs-6">
-                                        <input type="number" name="start_meter" required class="form-control" placeholder="Enter Start Meter" >
-                                    </div>
-                                </div>
-                            </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <label class="col-xs-5 control-label">Start Meter</label><b style="color: red">*</b>--}}
+{{--                                    <div class="col-xs-6">--}}
+{{--                                        <input type="number" name="start_meter" required class="form-control" placeholder="Enter Start Meter" >--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
@@ -57,14 +57,70 @@
                                     </select>
                                 </div>
                             </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <label class="col-xs-5 control-label">Distance</label><b style="color: red">*</b>--}}
+{{--                                    <div class="col-xs-6">--}}
+{{--                                        <input type="text" name="distance" disabled required class="form-control" placeholder="Enter Distance" >--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="col-xs-5 control-label">Distance</label><b style="color: red">*</b>
+                                    <label class="col-xs-5 control-label">Fuel Consumption(L/KM)</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="distance" disabled required class="form-control" placeholder="Enter Distance" >
+                                        <input type="text" name="fuel_consumption" disabled required class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Underground tank?</label><b style="color: red">*</b>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="radio" name="underground_tank" class="form-check-input" value="1">Yes
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="radio" class="form-check-input" name='underground_tank' value="0">No
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-xs-5 control-label">Fuel for Mission</label><b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            <input type="text" name="fuel_for_mission" disabled required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-xs-5 control-label">Default Mission Allowance</label><b style="color: red">*</b>
+                                        <div class="col-xs-6">
+                                            <input type="text" name="fuel_for_mission" disabled required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        </div>
+                                    </div>
+                                </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Extra Mission Allowance</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="extra_mission_allowance" required class="form-control" placeholder="Enter Fuel Consumption" >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Request Extra Fuel Mission</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="extra_mission_allowance" required class="form-control" placeholder="Enter Fuel Consumption" >
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('check_by',__('Checked By'), ['class' => 'form-label']) !!}<b
@@ -102,14 +158,14 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label class="col-xs-5 control-label">Reference</label><b style="color: red">*</b>
-                                    <div class="col-xs-6">
-                                        <input type="text" name="reference" required class="form-control" placeholder="Enter Reference" >
-                                    </div>
-                                </div>
-                            </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <label class="col-xs-5 control-label">Reference</label><b style="color: red">*</b>--}}
+{{--                                    <div class="col-xs-6">--}}
+{{--                                        <input type="text" name="reference" required class="form-control" placeholder="Enter Reference" >--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Noted</label>
