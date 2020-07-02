@@ -33,7 +33,12 @@ class UsersController extends Controller {
 
             })->orderBy($order, request()->get('sort') ?? 'desc');
 
-          $index['data']= $q->paginate(request('limit') ?? 15);
+          $index['data']= $q->paginate(request('limit') ?? 15)
+              ->appends([
+                  'search' => request('search'),
+                  'sort' => request('sort'),
+                  'order' => request('order'),
+              ]);
 
 //		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 		return view("users.index", $index);

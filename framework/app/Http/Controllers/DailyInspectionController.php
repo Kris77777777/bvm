@@ -32,7 +32,12 @@ class DailyInspectionController extends Controller
                 });
             })->orderBy($order, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
 //        $data = DailyInspection::with('vehicle', 'creator', 'checker', 'approver')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
 //                                    ->paginate(request('limit') ?? 15);

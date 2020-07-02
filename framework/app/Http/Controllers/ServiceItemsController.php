@@ -18,7 +18,12 @@ class ServiceItemsController extends Controller {
             $q->where('description','LIKE', '%' . request()->get('search') . '%');
         })->orderBy($order ?? created_at, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 //		$data = ServiceItemsModel::paginate(request('limit') ?? 15);
 //		 dd($data);
 		return view('service_items.index', compact('data'));

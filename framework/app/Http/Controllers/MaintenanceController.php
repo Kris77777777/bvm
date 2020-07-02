@@ -37,7 +37,12 @@ class MaintenanceController extends Controller
                             });
                         })
                         ->orderBy($order, request('sort') ?? 'desc')
-                        ->paginate(15);
+                        ->paginate(15)
+                        ->appends([
+                            'search' => request('search'),
+                            'sort' => request('sort'),
+                            'order' => request('order'),
+                        ]);
 
 //        $data=Maintenance::with('vehicle','maintenance_vendors.maintenance_vendor_files')
 //            ->when(filled(request('search')), function ($q) {

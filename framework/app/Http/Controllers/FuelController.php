@@ -20,7 +20,12 @@ class FuelController extends Controller {
             })->when(filled($sort),function ($q){
                 $q->orderBy('id', request()->get('sort'));
             });
-        $data['data']= $q->paginate(5);
+        $data['data']= $q->paginate(15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
 		return view('fuel.index', $data);
 	}

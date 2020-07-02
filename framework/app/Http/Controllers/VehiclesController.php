@@ -47,7 +47,13 @@ class VehiclesController extends Controller {
 
             })->orderBy($order, request('sort') ?? 'desc');
 
-        $index['data']= $q->paginate(request('limit') ?? 15);
+        $index['data']= $q->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
+        ;
 
 
 //        $index['data'] = VehicleModel::with('compartments')->paginate(request('limit') ?? 15);
@@ -72,7 +78,13 @@ class VehiclesController extends Controller {
                 });
             })
             ->orderBy($order, request('sort') ?? 'desc')
-            ->paginate(15);
+            ->paginate(15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
+
 		return view('vehicles.driver_logs', compact('data'));
 	}
 
@@ -170,18 +182,14 @@ class VehiclesController extends Controller {
 
 	public function update(VehicleRequest $request)
     {
-		$vehicle = $request->get('id');
-		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid())
-		{
-			$this->upload_file(Input::file('vehicle_image'), "vehicle_image", $vehicle);
-		}
-
-		$user = VehicleModel::find($request->get("id"));
-		$form_data = $request->all();
-		unset($form_data['vehicle_image']);
-		unset($form_data['documents']);
-		unset($form_data['udf']);
-		$user->update($form_data);
+        try {
+            $vehicle = $request->get('id');
+            $user = VehicleModel::find($request->get("id"));
+            $form_data = $request->all();
+            unset($form_data['vehicle_image']);
+            unset($form_data['documents']);
+            unset($form_data['udf']);
+            $user->update($form_data);
 
 //		if ($request->get("in_service"))
 //		{
@@ -189,13 +197,22 @@ class VehiclesController extends Controller {
 //		} else {
 //			$user->in_service = 0;
 //		}
-		$user->int_mileage = $request->get("int_mileage");
-		$user->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
-		$user->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
-		$user->udf = serialize($request->get('udf'));
-		$user->save();
+            $user->int_mileage = $request->get("int_mileage");
+            $user->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
+            $user->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
+            $user->udf = serialize($request->get('udf'));
+            if($request->ve_image) {
+                $user->vehicle_image = MediaLib::generateImageBase64($request->ve_image);
+            }
+            $user->save();
 
-		return Redirect::route("vehicles.index");
+            return $this->ok();
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+
+//		return Redirect::route("vehicles.index");
 	}
 
 	public function store(Request $request)

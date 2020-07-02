@@ -26,7 +26,12 @@ class VehicleInspectionController extends Controller
                     $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
                 });
             })->orderBy($order, request('sort') ?? 'desc')
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 //        $data = VehicleInspection::select('*', 'vehicle_inspections.id as :select('*', 'vehicle_inspections.id as id')
 //            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.id')
 //            ->with('vehicle', 'creator', 'checker', 'approver')

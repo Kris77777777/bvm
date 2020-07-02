@@ -16,8 +16,13 @@ class DailyInspectionQuestionController extends Controller
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
         $data = DailyInspectionQuestion::whenSearch(request('search'))
-                                    ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
-                                    ->paginate(request('limit') ?? 15);
+            ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
         return view('daily-inspection-questions.index', compact('data'));
     }
@@ -31,7 +36,7 @@ class DailyInspectionQuestionController extends Controller
     {
         $data = DailyInspectionQuestion::findOrFail($id);
 
-        return view('daily-inspection-questions.edit', compact( 'data'));
+        return view('daily-inspection-questions.edit', compact('data'));
     }
 
     public function store(Request $request)
@@ -71,7 +76,7 @@ class DailyInspectionQuestionController extends Controller
 
             $data = DailyInspectionQuestion::find($id);
 
-            if(!$data) return back()->with(['error' => 'Can not delete daily inspection question']);
+            if (!$data) return back()->with(['error' => 'Can not delete daily inspection question']);
 
             $data->delete();
 

@@ -18,7 +18,12 @@ class VehicleTypeController extends Controller {
             $q->where('vehicletype','LIKE', '%' . request()->get('search') . '%');
         })->orderBy($order, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
 //        $index['data'] = VehicleTypeModel::paginate(request('limit') ?? 15);
 		return view('vehicle_types.index', $index);

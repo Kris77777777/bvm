@@ -18,7 +18,12 @@ class PartsCategoryController extends Controller {
 
         })->orderBy($order ?? created_at, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
 //        $records = PartsCategoryModel::orderBy('created_at', 'desc')->get();
 		return view('parts_category.index', compact('data'));

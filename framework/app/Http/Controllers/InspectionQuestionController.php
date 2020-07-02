@@ -18,7 +18,12 @@ class InspectionQuestionController extends Controller
 
         $data = InspectionQuestion::whenSearch(request('search'))
                                     ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
-                                    ->paginate(request('limit') ?? 15);
+                                    ->paginate(request('limit') ?? 15)
+                                    ->appends([
+                                        'search' => request('search'),
+                                        'sort' => request('sort'),
+                                        'order' => request('order'),
+                                    ]);
 
         return view('inspection-questions.index', compact('data'));
     }

@@ -36,7 +36,12 @@ class NotificationController extends Controller {
                                     ->when(request('type'), function ($q) {
                                         $q->where('type', request('type'));
                                     })
-                                    ->paginate(15);
+                                    ->paginate(15)
+                                    ->appends([
+                                        'search' => request('search'),
+                                        'sort' => request('sort'),
+                                        'order' => request('order'),
+                                    ]);
 
         return view('notifications.index', compact('notifications'));
     }

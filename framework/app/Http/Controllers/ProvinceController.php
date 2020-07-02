@@ -21,7 +21,12 @@ class ProvinceController extends Controller
 
         })->orderBy($order, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
         return view('province.index',compact('data'));
     }
 

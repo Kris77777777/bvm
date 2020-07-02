@@ -45,7 +45,12 @@ class DriversController extends Controller {
                 $q->orderBy($order, request()->get('sort'));
             });
 
-        $index['data']= $q->paginate(request('limit') ?? 15);
+        $index['data']= $q->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
 		return view("drivers.index", $index);
 	}

@@ -23,7 +23,12 @@ class MaintenanceTypeController extends Controller
                     $q->where('name','LIKE', '%' . request()->get('search') . '%');
             })->orderBy($order, request('sort') ?? 'desc')
 
-            ->paginate(request('limit') ?? 15);
+            ->paginate(request('limit') ?? 15)
+            ->appends([
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'order' => request('order'),
+            ]);
 
         return view('maintenance_type.index',compact('data'));
     }
