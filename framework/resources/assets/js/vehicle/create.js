@@ -1,17 +1,41 @@
  new Vue({
     el: '#vehicle_create',
     data: {
-        data: vehicles
+        data:{
+            'model':'',
+            'color':'',
+            'make':'',
+            'model_kh':'',
+            'color_kh':'',
+            'year':'',
+            'engine_type':'',
+            'horse_power':'',
+            'vin':'',
+            'license_plate':'',
+            'int_mileage':'',
+            'vehicle_group':'',
+            'user_id':'',
+            'licence_expiry_date':'',
+            'register_expiry_date' : '',
+            'in_service':'',
+            'type_id' :'',
+            'vehicle_image':'',
+            'maximum_delivery_distance':'',
+            'fuel_consumption':'',
+            'pump_built_in':'',
+            'pump_consumption':'',
+            'fuel_for_mission':'',
+        }
     },
 
     methods: {
 
-        getMaximum_Delivery_Distance(){
-            if(this.data.maximum_delivery_distance && this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
-                this.data.fuel_for_mission = parseFloat(this.data.maximum_delivery_distance) * parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
+        getFuelForMission(){
+            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
+                this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
             }
-            if(this.data.maximum_delivery_distance && this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-                this.data.fuel_for_mission = parseFloat(this.data.maximum_delivery_distance) * parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
+            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
+                this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
             }
         },
 
@@ -84,17 +108,14 @@
     },
 
     watch: {
-        'data.maximum_delivery_distance'() {
-            this.getMaximum_Delivery_Distance();
-        },
         'data.pump_consumption'(){
-            this.getMaximum_Delivery_Distance();
+            this.getFuelForMission();
         },
         'data.fuel_consumption' (){
-            this.getMaximum_Delivery_Distance();
+            this.getFuelForMission();
         },
         'data.pump_built_in' (){
-            this.getMaximum_Delivery_Distance();
+            this.getFuelForMission();
         }
     }
     });
