@@ -10,7 +10,7 @@
                 <div class="card-header">
                     <h3 class="card-title">Add Maintenance Fuel</h3>
                 </div>
-                <div class="card-body">
+                <div class="card-body" id="create_fuel">
                     @if (count($errors) > 0)
                         <div class="alert alert-danger">
                             <ul>
@@ -21,7 +21,8 @@
                         </div>
                     @endif
                     <p>The<b style="color:red;">*</b> field are required</p>
-                        <form method="post" action="{{route('fuel.store')}}">
+{{--                        <form method="post" action="{{route('fuel.store')}}">--}}
+                            <form action="#" method="post" @submit.prevent="submit">
                         {!! Form::hidden('user_id',Auth::user()->id)!!}
                         {{ csrf_field() }}
                         <div class="row card-body">
@@ -29,7 +30,7 @@
                                 <div class="form-group">
                                     {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
-                                    <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                                    <select id="vehicle_id" name="vehicle_id" v-select2 v-model="data.vehicle_id" @change="getFuelConsumption" class="form-control" required>
                                        @foreach($vehicles as $vehicle )
                                         <option value="">-</option>
                                         <option value="{{$vehicle->id}}">{{$vehicle->license_plate}}</option>
@@ -49,7 +50,7 @@
                                 <div class="form-group">
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
-                                    <select id="delivery_id" name="delivery_id" class="form-control" required>
+                                    <select id="delivery_id" name="delivery_id" v-select2 v-model="data.delivery_id" class="form-control" required>
                                         @foreach($deliveries as $delivery)
                                         <option value="">-</option>
                                         <option value="{{$delivery->id}}">{{$delivery->id}}</option>
@@ -61,7 +62,7 @@
 {{--                                <div class="form-group">--}}
 {{--                                    <label class="col-xs-5 control-label">Distance</label><b style="color: red">*</b>--}}
 {{--                                    <div class="col-xs-6">--}}
-{{--                                        <input type="text" name="distance" disabled required class="form-control" placeholder="Enter Distance" >--}}
+{{--                                        <input type="text" name="distance" readonly required class="form-control" placeholder="Enter Distance" >--}}
 {{--                                    </div>--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
@@ -69,7 +70,7 @@
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Fuel Consumption(L/KM)</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="fuel_consumption" disabled required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        <input type="text" name="fuel_consumption" v-model="fuel_consumption" readonly required class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
@@ -78,29 +79,50 @@
                                     <label class="col-xs-5 control-label">Underground tank?</label><b style="color: red">*</b>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" name="underground_tank" class="form-check-input" value="1">Yes
+                                            <input type="radio" name="underground_tank" id="underground_tank1" v-model="data.underground_tank" class="form-check-input" value="1">Yes
                                         </label>
                                     </div>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" class="form-check-input" name='underground_tank' value="0">No
+                                            <input type="radio" class="form-check-input" name='underground_tank' id="underground_tank0" v-model="data.underground_tank" value="0">No
                                         </label>
                                     </div>
                                 </div>
                             </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="col-xs-5 control-label">Fuel for Mission</label><b style="color: red">*</b>
-                                        <div class="col-xs-6">
-                                            <input type="text" name="fuel_for_mission" disabled required class="form-control" placeholder="Enter Fuel Consumption" >
-                                        </div>
+                            <div class="col-md-6 show">
+                                <div class="form-group">
+                                    <label>Pump built-in</label><b style="color: red">*</b>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="radio" id="pump_build_in_1" class="form-check-input" v-model="data.pump_built_in"
+                                                   value="1">Yes
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="radio" class="form-check-input" id="pump_build_in_0" v-model="data.pump_built_in"
+                                                   value="0">No
+                                        </label>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-md-6 show">
+                                <div class="form-group">
+                                    <label id="pump_consumtion">Pump Consumption (DO)</label><b style="color: red">*</b>
+                                    <input type="number" v-model="data.pump_consumption" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Fuel for Mission</label><b style="color: red">*</b>
+                                    <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission"readonly class="form-control">
+                                </div>
+                            </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">Default Mission Allowance</label><b style="color: red">*</b>
                                         <div class="col-xs-6">
-                                            <input type="text" name="fuel_for_mission" disabled required class="form-control" placeholder="Enter Fuel Consumption" >
+                                            <input type="text" v-model="data.default_mission_allowance"  readonly required class="form-control" placeholder="Enter Fuel Consumption" >
                                         </div>
                                     </div>
                                 </div>
@@ -108,7 +130,7 @@
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Extra Mission Allowance</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="extra_mission_allowance" required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        <input type="text" name="extra_mission_allowance" v-model="data.extra_mission_allowance" required class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
@@ -116,48 +138,48 @@
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Request Extra Fuel Mission</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="extra_mission_allowance" required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        <input type="text" name="extra_mission_allowance" v-model="data.request_extra_fuel_mission" required class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('check_by',__('Checked By'), ['class' => 'form-label']) !!}<b
-                                            style="color: red">*</b>
-                                    <select id="check_by" name="checked_by" class="form-control" required>
-                                        @foreach($users as $user)
-                                        <option value="">-</option>
-                                            @foreach($user->roles as $role)
-                                                @if($role->name == 'Fleet Officer' || $role->name == 'Fleet Associated')
-                                        <option value="{{$user->id}}">
-                                            {{$user->name}}
-                                        </option>
-                                                @endif
-                                                @endforeach
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('approved_by',__('Approved By'), ['class' => 'form-label']) !!}<b
-                                            style="color: red">*</b>
-                                    <select id="approved_by" name="approved_by" class="form-control" required>
-                                        <option value="">-</option>
-                                        @foreach($users as $user)
-                                            <option value="">-</option>
-                                            @foreach($user->roles as $role)
-                                                @if($role->name == 'Operation Management')
-                                                    <option value="{{$user->id}}">
-                                                        {{$user->name}}
-                                                    </option>
-                                                @endif
-                                            @endforeach
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {!! Form::label('check_by',__('Checked By'), ['class' => 'form-label']) !!}<b--}}
+{{--                                            style="color: red">*</b>--}}
+{{--                                    <select id="check_by" name="checked_by" class="form-control" required>--}}
+{{--                                        @foreach($users as $user)--}}
+{{--                                        <option value="">-</option>--}}
+{{--                                            @foreach($user->roles as $role)--}}
+{{--                                                @if($role->name == 'Fleet Officer' || $role->name == 'Fleet Associated')--}}
+{{--                                        <option value="{{$user->id}}">--}}
+{{--                                            {{$user->name}}--}}
+{{--                                        </option>--}}
+{{--                                                @endif--}}
+{{--                                                @endforeach--}}
+{{--                                        @endforeach--}}
+{{--                                    </select>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {!! Form::label('approved_by',__('Approved By'), ['class' => 'form-label']) !!}<b--}}
+{{--                                            style="color: red">*</b>--}}
+{{--                                    <select id="approved_by" name="approved_by" class="form-control" required>--}}
+{{--                                        <option value="">-</option>--}}
+{{--                                        @foreach($users as $user)--}}
+{{--                                            <option value="">-</option>--}}
+{{--                                            @foreach($user->roles as $role)--}}
+{{--                                                @if($role->name == 'Operation Management')--}}
+{{--                                                    <option value="{{$user->id}}">--}}
+{{--                                                        {{$user->name}}--}}
+{{--                                                    </option>--}}
+{{--                                                @endif--}}
+{{--                                            @endforeach--}}
+{{--                                        @endforeach--}}
+{{--                                    </select>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
 {{--                            <div class="col-md-6">--}}
 {{--                                <div class="form-group">--}}
 {{--                                    <label class="col-xs-5 control-label">Reference</label><b style="color: red">*</b>--}}
@@ -169,7 +191,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Noted</label>
-                                    <textarea class="form-control" name="noted" rows="5"></textarea>
+                                    <textarea class="form-control" name="noted" v-model="data.noted" rows="5"></textarea>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -184,7 +206,29 @@
     </div>
 @endsection
 @section("script")
+    <script>
+        const vehicles = @json($vehicles);
+    </script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/fuel/create.js')) }}"></script>
     <script type="text/javascript">
+        $(document).ready(function () {
+            $('.show').hide();
+            $('#underground_tank1').click(function () {
+                $('.show').hide();
+            });
+            $('#underground_tank0').click(function () {
+                $('.show').show();
+            });
+            $('#pump_build_in_1').click(function () {
+                $('#pump_consumtion').html("Pump Consumption (DO)");
+            });
+
+            $('#pump_build_in_0').click(function () {
+
+                $('#pump_consumtion').html("Pump Consumption  (EA 92)")
+            });
+        });
         $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
         $("#delivery_id").select2({placeholder: 'Select Delivery ID'});
         $("#check_by").select2({placeholder: 'Select Check By'});

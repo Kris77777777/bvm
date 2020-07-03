@@ -6,12 +6,12 @@
     },
 
     methods: {
-        getMaximum_Delivery_Distance(){
-            if(this.data.maximum_delivery_distance && this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
-                this.data.fuel_for_mission = parseFloat(this.data.maximum_delivery_distance) * parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
+        getFuelForMission(){
+            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
+                this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
             }
-            if(this.data.maximum_delivery_distance && this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-                this.data.fuel_for_mission = parseFloat(this.data.maximum_delivery_distance) * parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
+            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
+                this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
             }
         },
 
@@ -63,17 +63,14 @@
         },
     },
      watch: {
-         'data.maximum_delivery_distance'() {
-             this.getMaximum_Delivery_Distance();
-         },
          'data.pump_consumption'(){
-             this.getMaximum_Delivery_Distance();
+             this.getFuelForMission();
          },
          'data.fuel_consumption' (){
-             this.getMaximum_Delivery_Distance();
+             this.getFuelForMission();
          },
          'data.pump_built_in' (){
-             this.getMaximum_Delivery_Distance();
+             this.getFuelForMission();
          }
      }
 });
