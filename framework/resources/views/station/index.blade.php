@@ -76,29 +76,44 @@
                                <td class="td">{{$station->name}}</td>
                                <td class="td">{{number_format($station->maximum_storage_capacity,2,'.',',')}}</td>
                                <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, 'station-update'))
-                                                <a class="dropdown-item"
-                                                   href="{{ url("/station/".$station->id."/edit")}}"><span
-                                                            aria-hidden="true"
-                                                            class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                                </a>
-                                            @endif
-                                            @if(checkUserPermission($user_per, 'station-delete'))
-                                                <a class="dropdown-item" href="" data-id="{{$station->id}}" data-toggle="modal"
-                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </div>
+{{--                                    <div class="btn-group">--}}
+{{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                data-toggle="dropdown">--}}
+{{--                                            <span class="fa fa-gear"></span>--}}
+{{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                        </button>--}}
+{{--                                        <div class="dropdown-menu custom" role="menu">--}}
+{{--                                            @if(checkUserPermission($user_per, 'station-update'))--}}
+{{--                                                <a class="dropdown-item"--}}
+{{--                                                   href="{{ url("/station/".$station->id."/edit")}}"><span--}}
+{{--                                                            aria-hidden="true"--}}
+{{--                                                            class="fa fa-edit"--}}
+{{--                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')--}}
+{{--                                                </a>--}}
+{{--                                            @endif--}}
+{{--                                            @if(checkUserPermission($user_per, 'station-delete'))--}}
+{{--                                                <a class="dropdown-item" href="" data-id="{{$station->id}}" data-toggle="modal"--}}
+{{--                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"--}}
+{{--                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+{{--                                                </a>--}}
+{{--                                            @endif--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+
+                                   @if(checkUserPermission($user_per, 'station-update'))
+                                       <a href="{{ url("/station/".$station->id."/edit")}}"><span
+                                                   aria-hidden="true"
+                                                   class="fa fa-edit"
+                                                   style="color: #f0ad4e;"></span>
+                                       </a>
+                                   @endif
+                                   @if(checkUserPermission($user_per, 'station-delete'))
+                                       <i>|</i>
+                                       <a href="" data-id="{{$station->id}}" data-toggle="modal"
+                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                       style="color: #dd4b39"></span>
+                                       </a>
+                                   @endif
 
                                     {!! Form::open(['url' => 'station/'.$station->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$station->id]) !!}
 

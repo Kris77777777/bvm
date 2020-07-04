@@ -93,27 +93,39 @@
                                <td class="td">{{ $list->sort }}</td>
                                <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['inspection-question-group-update', 'inspection-question-group-delete']))
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-success dropdown-toggle"
-                                                    data-toggle="dropdown">
-                                                <span class="fa fa-gear"></span>
-                                                <span class="sr-only">Toggle Dropdown</span>
-                                            </button>
-                                            <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermission($user_per, 'inspection-question-group-update'))
-                                                    <a class="dropdown-item"
-                                                       href="{{ url("/inspection-question-group/".$list->id."/edit") }}"> <span
-                                                                aria-hidden="true" class="fa fa-edit"
-                                                                style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-                                                @endif
-                                                @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
-                                                    <a class="dropdown-item" data-toggle="modal" href=""
-                                                       data-target="#myModal-{{$list->id}}">
-                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                    </a>
-                                                @endif
-                                            </div>
-                                        </div>
+{{--                                        <div class="btn-group">--}}
+{{--                                            <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                    data-toggle="dropdown">--}}
+{{--                                                <span class="fa fa-gear"></span>--}}
+{{--                                                <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                            </button>--}}
+{{--                                            <div class="dropdown-menu custom" role="menu">--}}
+{{--                                                @if(checkUserPermission($user_per, 'inspection-question-group-update'))--}}
+{{--                                                    <a class="dropdown-item"--}}
+{{--                                                       href="{{ url("/inspection-question-group/".$list->id."/edit") }}"> <span--}}
+{{--                                                                aria-hidden="true" class="fa fa-edit"--}}
+{{--                                                                style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>--}}
+{{--                                                @endif--}}
+{{--                                                @if(checkUserPermission($user_per, 'inspection-question-group-delete'))--}}
+{{--                                                    <a class="dropdown-item" data-toggle="modal" href=""--}}
+{{--                                                       data-target="#myModal-{{$list->id}}">--}}
+{{--                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+{{--                                                    </a>--}}
+{{--                                                @endif--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+                                       @if(checkUserPermission($user_per, 'inspection-question-group-update'))
+                                           <a href="{{ url("/inspection-question-group/".$list->id."/edit") }}"> <span
+                                                       aria-hidden="true" class="fa fa-edit"
+                                                       style="color: #f0ad4e;"></span></a>
+                                       @endif
+                                       @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
+                                           <i>|</i>
+                                           <a data-toggle="modal" href=""
+                                              data-target="#myModal-{{$list->id}}">
+                                               <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                           </a>
+                                       @endif
 
                                         @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
                                             <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">

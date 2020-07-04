@@ -76,29 +76,43 @@
                                <td class="td">{{$province->name}}</td>
                                <td class="td">{{$province->noted}}</td>
                                <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, 'province-update'))
-                                                <a class="dropdown-item"
-                                                   href="{{ url("/province/".$province->id."/edit")}}"><span
-                                                            aria-hidden="true"
-                                                            class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                                </a>
-                                            @endif
-                                            @if(checkUserPermission($user_per, 'province-delete'))
-                                                <a class="dropdown-item" href="" data-id="{{$province->id}}" data-toggle="modal"
-                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </div>
+                                   @if(checkUserPermission($user_per, 'province-update'))
+                                       <a href="{{ url("/province/".$province->id."/edit")}}"><span
+                                                   aria-hidden="true"
+                                                   class="fa fa-edit"
+                                                   style="color: #f0ad4e;"></span>
+                                       </a>
+                                   @endif
+                                   @if(checkUserPermission($user_per, 'province-delete'))
+                                       <i>|</i>
+                                       <a href="" data-id="{{$province->id}}" data-toggle="modal"
+                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                       style="color: #dd4b39"></span>
+                                       </a>
+                                   @endif
+{{--                                    <div class="btn-group">--}}
+{{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                data-toggle="dropdown">--}}
+{{--                                            <span class="fa fa-gear"></span>--}}
+{{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                        </button>--}}
+{{--                                        <div class="dropdown-menu custom" role="menu">--}}
+{{--                                            @if(checkUserPermission($user_per, 'province-update'))--}}
+{{--                                                <a class="dropdown-item"--}}
+{{--                                                   href="{{ url("/province/".$province->id."/edit")}}"><span--}}
+{{--                                                            aria-hidden="true"--}}
+{{--                                                            class="fa fa-edit"--}}
+{{--                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')--}}
+{{--                                                </a>--}}
+{{--                                            @endif--}}
+{{--                                            @if(checkUserPermission($user_per, 'province-delete'))--}}
+{{--                                                <a class="dropdown-item" href="" data-id="{{$province->id}}" data-toggle="modal"--}}
+{{--                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"--}}
+{{--                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+{{--                                                </a>--}}
+{{--                                            @endif--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     {!! Form::open(['url' => 'province/'.$province->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$province->id]) !!}
 

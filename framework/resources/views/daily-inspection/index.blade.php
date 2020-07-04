@@ -119,33 +119,47 @@
                                 " >{{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}</th>
                                <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete']))
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-success dropdown-toggle"
-                                                    data-toggle="dropdown">
-                                                <span class="fa fa-gear"></span>
-                                                <span class="sr-only">Toggle Dropdown</span>
-                                            </button>
-                                            <div class="dropdown-menu custom" role="menu">
-                                                <a href="{{url('daily-inspection/'.$list->id.'/edit')}}"
-                                                   class="dropdown-item">
-                                                    @if(checkUserPermission($user_per, 'daily-inspection-update') && !$list->checked_by && !$list->approved_by)
-                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                        @lang('fleet.edit')
-                                                    @else
-                                                        <span class="fa fa-info-circle" aria-hidden="true"
-                                                              style="color:#275380"></span>
-                                                        @lang('fleet.detail')
-                                                    @endif
-                                                </a>
-                                                @if(checkUserPermission($user_per, 'daily-inspection-delete'))
-                                                    <a class="dropdown-item" data-toggle="modal" href=""
-                                                       data-target="#myModal-{{$list->id}}">
-                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                    </a>
-                                                @endif
-                                            </div>
-                                        </div>
-
+{{--                                        <div class="btn-group">--}}
+{{--                                            <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                    data-toggle="dropdown">--}}
+{{--                                                <span class="fa fa-gear"></span>--}}
+{{--                                                <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                            </button>--}}
+{{--                                            <div class="dropdown-menu custom" role="menu">--}}
+{{--                                                <a href="{{url('daily-inspection/'.$list->id.'/edit')}}"--}}
+{{--                                                   class="dropdown-item">--}}
+{{--                                                    @if(checkUserPermission($user_per, 'daily-inspection-update') && !$list->checked_by && !$list->approved_by)--}}
+{{--                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>--}}
+{{--                                                        @lang('fleet.edit')--}}
+{{--                                                    @else--}}
+{{--                                                        <span class="fa fa-info-circle" aria-hidden="true"--}}
+{{--                                                              style="color:#275380"></span>--}}
+{{--                                                        @lang('fleet.detail')--}}
+{{--                                                    @endif--}}
+{{--                                                </a>--}}
+{{--                                                @if(checkUserPermission($user_per, 'daily-inspection-delete'))--}}
+{{--                                                    <a class="dropdown-item" data-toggle="modal" href=""--}}
+{{--                                                       data-target="#myModal-{{$list->id}}">--}}
+{{--                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+{{--                                                    </a>--}}
+{{--                                                @endif--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+                                       <a href="{{url('daily-inspection/'.$list->id.'/edit')}}">
+                                           @if(checkUserPermission($user_per, 'daily-inspection-update') && !$list->checked_by && !$list->approved_by)
+                                               <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                           @else
+                                               <span class="fa fa-info-circle" aria-hidden="true"
+                                                     style="color:#275380"></span>
+                                           @endif
+                                       </a>
+                                       @if(checkUserPermission($user_per, 'daily-inspection-delete'))
+                                           <i>|</i>
+                                           <a data-toggle="modal" href=""
+                                              data-target="#myModal-{{$list->id}}">
+                                               <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                           </a>
+                                       @endif
                                         @if(checkUserPermission($user_per, 'daily-inspection-delete'))
                                             <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
