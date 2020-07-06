@@ -10,6 +10,7 @@ use App\Model\VehicleModel;
 use App\Model\Vendor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Model\Fuel;
 class FuelController extends Controller {
     public function index(){
         $search = request()->get('search');

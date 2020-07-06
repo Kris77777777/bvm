@@ -81,31 +81,46 @@
                                <td class="td">{{$maintenance_type->name}}</td>
                                <td class="td">{{$maintenance_type->description}}</td>
                                <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermission($user_per, 'maintenance-type-update'))
-                                                <a class="dropdown-item"
-                                                   href="{{ url("/maintenance_type/".$maintenance_type->id."/edit")}}"><span
-                                                            aria-hidden="true"
-                                                            class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                                </a>
-                                            @endif
-                                            @if(checkUserPermission($user_per, 'maintenance-type-delete'))
-                                                <a class="dropdown-item" href="" data-id="{{$maintenance_type->id}}"
-                                                   data-toggle="modal"
-                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                </a>
-                                            @endif
+                                   @if(checkUserPermission($user_per, 'maintenance-type-update'))
+                                       <a href="{{ url("/maintenance_type/".$maintenance_type->id."/edit")}}"><span
+                                                   aria-hidden="true"
+                                                   class="fa fa-edit"
+                                                   style="color: #f0ad4e;"></span>
+                                       </a>
+                                   @endif
+                                   @if(checkUserPermission($user_per, 'maintenance-type-delete'))
+                                       <i>|</i>
+                                       <a href="" data-id="{{$maintenance_type->id}}"
+                                          data-toggle="modal"
+                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                       style="color: #dd4b39"></span>
+                                       </a>
+                                   @endif
+{{--                                    <div class="btn-group">--}}
+{{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                data-toggle="dropdown">--}}
+{{--                                            <span class="fa fa-gear"></span>--}}
+{{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                        </button>--}}
+{{--                                        <div class="dropdown-menu custom" role="menu">--}}
+{{--                                            @if(checkUserPermission($user_per, 'maintenance-type-update'))--}}
+{{--                                                <a class="dropdown-item"--}}
+{{--                                                   href="{{ url("/maintenance_type/".$maintenance_type->id."/edit")}}"><span--}}
+{{--                                                            aria-hidden="true"--}}
+{{--                                                            class="fa fa-edit"--}}
+{{--                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')--}}
+{{--                                                </a>--}}
+{{--                                            @endif--}}
+{{--                                            @if(checkUserPermission($user_per, 'maintenance-type-delete'))--}}
+{{--                                                <a class="dropdown-item" href="" data-id="{{$maintenance_type->id}}"--}}
+{{--                                                   data-toggle="modal"--}}
+{{--                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"--}}
+{{--                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+{{--                                                </a>--}}
+{{--                                            @endif--}}
 
-                                        </div>
-                                    </div>
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     {!! Form::open(['url' => 'maintenance_type/'.$maintenance_type->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$maintenance_type->id]) !!}
 
