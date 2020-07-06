@@ -138,7 +138,7 @@
                                                 @endif
                                                 @if(checkUserPermission($user_per, 'maintenance-delete'))
                                                     <i>|</i>
-                                                    <a class="dropdown-item" href="" data-toggle="modal"
+                                                    <a href="" data-toggle="modal"
                                                        data-target="#myModal-{{$list->id}}">
                                                         <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
                                                     </a>
