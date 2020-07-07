@@ -95,6 +95,7 @@
                                        </a>
                                    @endif
                                    @if(checkUserPermission($user_per, 'product-delete'))
+                                           <i>|</i>
                                        <a href="" data-id="{{$row->id}}" data-toggle="modal"
                                           data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                        style="color: #dd4b39"></span>
