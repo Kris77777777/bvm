@@ -83,7 +83,10 @@ return [
 
 	'attributes' => [
 	    'customer_no'=>'Customer No',
-        'password_confirmation' => 'Password Confirmation'
+        'contact_number' => 'Contact Number',
+        'password_confirmation' => 'Password Confirmation',
+        'employee_id' => 'Employee ID',
+        'license_number' => 'License Number',
     ],
 
 ];
