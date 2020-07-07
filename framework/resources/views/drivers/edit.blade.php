@@ -118,7 +118,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('contract_number', __('fleet.contract'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::label('contact_number', __('fleet.contract'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 {!! Form::text('contact_number', $driver->getMeta('contract_number'),['class' => 'form-control','required']) !!}
                             </div>
                         </div>
