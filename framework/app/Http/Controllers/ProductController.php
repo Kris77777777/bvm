@@ -88,7 +88,7 @@ class ProductController extends Controller
         try {
             $validatedData = $request->validate([
                 'product_name' => 'required',
-                'code' => 'required|unique:products',
+                'code' => 'required|unique:products,code,'.$request->id.',id',
                 'product_name_kh' => 'required'
             ]);
             if ($request->product_image != null) {

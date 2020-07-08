@@ -46,7 +46,7 @@
                         <p>The<b style="color:red;">*</b> field are required</p>
                         <div class="tab-pane active" id="info-tab">
                             <form method="post" class="form-horizontal" action="{{url('product\update')}}"
-                                  enctype="multipart/form-data">
+                                  enctype="multipart/form-data" id="product_form">
                                 {{ csrf_field() }}
                                 <div class="card card-success">
                                     <div class="card-header">
@@ -66,7 +66,7 @@
                                 </div>
                                 <div class="tab-content">
                                     <div class="tab-pane active" id="english-tab">
-                                        <input type="hidden" name="id" value="{{$product->id}}" required>
+                                        <input type="hidden" name="id" value="{{$product->id}}">
                                         <div class="row card-body">
                                             <div class="col-md-12">
                                                 <div class="form-group">
@@ -136,7 +136,7 @@
                                     </div>
                                 <div class="col-md-12">
                                     <button type="submit" class="btn btn-success"
-                                            id="submit">Update</button>
+                                            id="submitButton">Update</button>
                                     <a href="{{url('product')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>
@@ -500,4 +500,15 @@
             });
         </script>
     @endif
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#product_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
+    </script>
 @endsection

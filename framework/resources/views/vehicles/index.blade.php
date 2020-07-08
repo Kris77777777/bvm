@@ -121,6 +121,20 @@
                                     @endif
                                 </td>
                                <td class="td">
+                                   @if(checkUserPermission($user_per, 'vehicle-update'))
+                                       <a href="{{ url("vehicles/".$row->id."/edit") }}">
+                                                <span aria-hidden="true" class="fa fa-edit"
+                                                      style="color: #f0ad4e;"></span></a>
+                                   @endif
+                                   {!! Form::hidden("id",$row->id) !!}
+                                   @if(checkUserPermission($user_per, 'vehicle-delete'))
+                                       <i>|</i>
+                                       <a data-id="{{$row->id}}" data-toggle="modal"
+                                          data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"
+                                                                               style="color: #dd4b39"></span>
+                                       </a>
+                    @endif
+
 {{--                                    <div class="btn-group">--}}
 
 {{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
@@ -161,7 +175,6 @@
 {{--                                                      style="color: #398439"></span> @lang('fleet.view_vehicle')--}}
 {{--                                            </a>--}}
 
-                                    </div>
                                     {!! Form::open(['url' => 'vehicles/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
 
                                     {!! Form::hidden("id",$row->id) !!}
