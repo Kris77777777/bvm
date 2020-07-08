@@ -31,10 +31,7 @@ class CustomersController extends Controller {
             ->when(filled($search), function ($q) {
                 $q->where('name','LIKE', '%' . request()->get('search') . '%');
 
-            })->when(filled($sort),function ($q) use ($order){
-
-                $q->orderBy($order, request()->get('sort'));
-            });
+            })->orderBy($order ?? created_at, request('sort') ?? 'desc');
 
         $data['data']= $q->paginate(request('limit') ?? 15)
             ->appends([
@@ -75,7 +72,7 @@ class CustomersController extends Controller {
                 $customer->address = $request->get("address");
                 $customer->mobno = $request->get("phone");
                 $customer->gender = $request->get('gender');
-                $customer->customer_no = $request->get('customer_No');
+                $customer->customer_no = $request->get('customer_no');
                 $customer->save();
 
 		/*
