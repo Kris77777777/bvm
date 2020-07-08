@@ -79,7 +79,7 @@ class DirectionController extends Controller
         }
     }
 
-    public function destroy(DirectionRequest $request)
+    public function destroy(Request $request)
     {
         Direction::where('id',$request->id)->delete();
 
