@@ -30,7 +30,7 @@
  {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 <br>
 {{-- {!! Form::file('photo',null,['class' => 'form-control','required']) !!}--}}
-    <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg">
+    <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg" required>
 </div>
 </div>
 
