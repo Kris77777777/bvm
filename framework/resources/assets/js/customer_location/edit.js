@@ -35,7 +35,7 @@ new Vue({
         stations:stations,
         new_image : '',
         oldImage: customer_location.logo,
-
+        sub_customer_no:null,
     },
     mounted(){
         let sta = this.stations.find(station=>station.id == this.data.station_id);
@@ -50,6 +50,7 @@ new Vue({
         getSubCustomer(){
             let sub_custorm = this.sub_customers.find(sub_customer=>sub_customer.id == this.data.sub_customer_id);
             this.data.sub_customer_name=sub_custorm.name
+            this.sub_customer_no=sub_custorm.customer_no
         },
         getStation() {
             let sta = this.stations.find(station=>station.id == this.data.station_id);

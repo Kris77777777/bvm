@@ -32,8 +32,8 @@ new Vue({
             directions:directions,
             mission_allowance:'',
         },
-        sub_customers:sub_customers
-
+        sub_customers:sub_customers,
+        sub_customer_no:''
     },
     mounted() {
         axios
@@ -84,6 +84,7 @@ new Vue({
         getSubCustomer() {
             let sta = this.sub_customers.find(x=>x.id == this.data.sub_customer_id);
             this.data.sub_client= sta.name
+            this.sub_customer_no=sta.customer_no
             // this.data.station_no=sta.name
         },
         getProvince() {

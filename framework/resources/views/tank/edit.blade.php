@@ -124,7 +124,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="col-xs-5 control-label">the amount of oil in the air
+                                    <label class="col-xs-5 control-label">The amount of oil in the air
                                         (L)</label><b style="color: red">*</b>
                                     <input type="number" id="the_amount_of_oil_in_the_air"
                                            class="form-control" name="the_amount_of_oil_in_the_air"

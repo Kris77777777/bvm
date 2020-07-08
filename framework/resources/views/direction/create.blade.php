@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("/customers")}}">@lang('fleet.customers')</a></li>
+    <li class="breadcrumb-item"><a href="{{ url("/direction")}}">Direction</a></li>
     <li class="breadcrumb-item active">Add Direction</li>
 @endsection
 @section('content')

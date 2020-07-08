@@ -40,10 +40,7 @@ class DriversController extends Controller {
 
                 $q->where('name','LIKE', '%' . request()->get('search') . '%');
 
-            })->when(filled($sort),function ($q) use ($order){
-
-                $q->orderBy($order, request()->get('sort'));
-            });
+            })->orderBy($order ?? created_at, request('sort') ?? 'desc');
 
         $index['data']= $q->paginate(request('limit') ?? 15)
             ->appends([

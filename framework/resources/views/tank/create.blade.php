@@ -126,7 +126,7 @@
                                         <label class="col-xs-5 control-label">The amount of oil in the air
                                             (L)</label><b style="color: red">*</b>
                                         {{--                                            <input type="text" value="{{old('the_amount_of_oil_in_the_air')}}" id="the_amount_of_oil_in_the_air" class="form-control" name="the_amount_of_oil_in_the_air" placeholder="enter the amount of oil the air" required >--}}
-                                        <input type="number" placeholder="Enter the amount of oil the air" required
+                                        <input type="number" placeholder="Enter the amount of oil in the air" required
                                                value="{{old('maximum_storage_capacity')}}"
                                                id="the_amount_of_oil_in_the_air" class="form-control"
                                                name="the_amount_of_oil_in_the_air" min="0" step="0.01"

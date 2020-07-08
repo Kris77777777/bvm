@@ -35,32 +35,21 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Client No<span style="color: red">*</span></label>
-                                    <input type="text" class="form-control" id="client_no"
-                                           name="client_no" value="{{$customer->getMeta('customer_no')}}"
-                                           disabled>
-                                    <input type="hidden" value="{{$customer->id}}" id="customer_id">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
                                     <label>Number of Location <span style="color: red">*</span></label>
                                     <input type="number" class="form-control" name="number_of_location"
                                            v-model="data.number_of_location" placeholder="Enter Number of Location"
                                            required>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Client No Shortcut <span style="color: red">*</span></label>
-                                    <input type="text" class="form-control" name="client_no_shortcut" required
-                                           v-model="data.client_no_shortcut" placeholder="Enter Client No Shortcut">
-                                </div>
-                            </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Customer No Shortcut <span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" name="client_no_shortcut" required
+                                           v-model="data.client_no_shortcut" placeholder="Enter Customer No Shortcut">
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Station Code <span style="color: red">*</span></label>
@@ -75,6 +64,8 @@
                                     </select>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Province Code <span style="color: red">*</span></label><br>
@@ -89,8 +80,6 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Delivery Location No <span style="color: red">*</span></label>
@@ -99,10 +88,11 @@
                                            required>
                                 </div>
                             </div>
-
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Sub Client <span style="color: red">*</span></label>
+                                    <label>Sub Customer <span style="color: red">*</span></label>
                                     {{--                                        <input type="text" class="form-control" v-model="data.sub_client" name="sub_client" required  placeholder="Enter Client No Shortcut">--}}
                                     <select class="form-control sub_customer_select2" v-select2 required
                                             data-drop-right="true"
@@ -117,6 +107,15 @@
                                         {{--                                            @endforeach--}}
                                     </select>
                                     {{--                                        <input type="text" v-model="data.sub_client">--}}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Customer No<span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" id="client_no"
+                                           name="client_no" v-model="sub_customer_no"
+                                           disabled>
+                                    <input type="hidden" value="{{$customer->id}}" id="customer_id">
                                 </div>
                             </div>
                         </div>

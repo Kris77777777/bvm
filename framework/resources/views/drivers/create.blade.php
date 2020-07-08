@@ -60,8 +60,8 @@
                             <div class="form-group">
 {{--                                {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label required']) !!}--}}
                                 <label>Assign Vehicle<h style="color: red">*</h></label>
-                                <select id="vehicle_id" name="vehicle_id" class="form-control" required>
-                                    <option value="">@lang('fleet.selectVehicle')</option>
+                                <select id="vehicle_id" v-select2 name="vehicle_id" class="form-control" required>
+                                    <option></option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}">{{$vehicle->make}}
                                             -{{$vehicle->model}}
@@ -256,7 +256,7 @@
     <script type="text/javascript">
         $(document).ready(function () {
             $('.code').select2();
-            $('#vehicle_id').select2();
+            $('#vehicle_id').select2({placeholder: 'Select Vehicle'});
             $("#first_name").focus();
             $('#end_date').datepicker({
                 autoclose: true,
