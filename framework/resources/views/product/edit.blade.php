@@ -272,7 +272,7 @@
                                                                         @if($list->status == 'pending')
                                                                             @if(checkUserPermission($user_per, 'product-inventory-confirm'))
                                                                                 <a class="dropdown-item"
-                                                                                   data-toggle="modal"
+                                                                                   data-toggle="modal" href="#"
                                                                                    data-target="#confirmInventoryModal-{{$list->id}}">
                                                                                     <span class="fa fa-check-square-o"
                                                                                           aria-hidden="true"
@@ -282,7 +282,7 @@
                                                                             @endif
 
                                                                             @if(checkUserPermission($user_per, 'product-inventory-reject'))
-                                                                                <a class="dropdown-item"
+                                                                                <a class="dropdown-item" href="#"
                                                                                    data-toggle="modal"
                                                                                    data-target="#rejectInventoryModal-{{$list->id}}">
                                                                                     <span class="fa fa-ban"
@@ -294,7 +294,7 @@
                                                                         @endif
                                                                         <a class="dropdown-item" data-toggle="modal"
                                                                            data-target="#deleteInventoryModal-{{$list->id}}"><span
-                                                                                    class="fa fa-trash"
+                                                                                    class="fa fa-trash" href="#"
                                                                                     aria-hidden="true"
                                                                                     style="color: #dd4b39"></span> @lang('fleet.delete')
                                                                         </a>
