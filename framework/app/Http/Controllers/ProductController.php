@@ -39,7 +39,6 @@ class ProductController extends Controller
 
     public function store(ProductRequest $request)
     {
-
         try {
             if ($request->image != null) {
                 Product::create([
@@ -97,7 +96,7 @@ class ProductController extends Controller
                 $image = $request->image_hidden;
             }
             Product::where('id', $request->id)
-                ->update(['name' => $request->product_name, 'code' => $request->product_code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh]);
+                ->update(['name' => $request->product_name, 'code' => $request->code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh]);
 
             return redirect('/product');
         } catch (Exception $exception) {
