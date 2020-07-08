@@ -156,19 +156,19 @@
 {{--                                            </a>--}}
 {{--                                                @endif--}}
 {{--                                        </div>--}}
-                                   @if(checkUserPermission($user_per, 'vehicle-update'))
-                                       <a href="{{ url("vehicles/".$row->id."/edit") }}">
-                                                <span aria-hidden="true" class="fa fa-edit"
-                                                      style="color: #f0ad4e;"></span></a>
-                                   @endif
-                                   {!! Form::hidden("id",$row->id) !!}
-                                   @if(checkUserPermission($user_per, 'vehicle-delete'))
-                                       <i>|</i>
-                                       <a data-id="{{$row->id}}" data-toggle="modal"
-                                          data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"
-                                                                               style="color: #dd4b39"></span>
-                                       </a>
-                                @endif
+{{--                                   @if(checkUserPermission($user_per, 'vehicle-update'))--}}
+{{--                                       <a href="{{ url("vehicles/".$row->id."/edit") }}">--}}
+{{--                                                <span aria-hidden="true" class="fa fa-edit"--}}
+{{--                                                      style="color: #f0ad4e;"></span></a>--}}
+{{--                                   @endif--}}
+{{--                                   {!! Form::hidden("id",$row->id) !!}--}}
+{{--                                   @if(checkUserPermission($user_per, 'vehicle-delete'))--}}
+{{--                                       <i>|</i>--}}
+{{--                                       <a data-id="{{$row->id}}" data-toggle="modal"--}}
+{{--                                          data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"--}}
+{{--                                                                               style="color: #dd4b39"></span>--}}
+{{--                                       </a>--}}
+{{--                                @endif--}}
 {{--                                            <a class="dropdown-item openBtn"  href="" data-id="{{$row->id}}" data-toggle="modal"--}}
 {{--                                               data-target="#myModal2" id="openBtn">--}}
 {{--                                                <span class="fa fa-eye" aria-hidden="true"--}}
