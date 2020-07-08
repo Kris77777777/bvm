@@ -650,15 +650,15 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            @if(checkUserPermission($user_per, 'maintenance-create'))
-                                <li class="nav-item">
-                                    <a href="{{ url('maintenance/create') }}"
-                                       class="nav-link @if(Request::is('maintenance/create')) active @endif">
-                                        <i class="fa fa-cogs nav-icon"></i>
-                                        <p> @lang('fleet.add_maintenance')</p>
-                                    </a>
-                                </li>
-                            @endif
+{{--                            @if(checkUserPermission($user_per, 'maintenance-create'))--}}
+{{--                                <li class="nav-item">--}}
+{{--                                    <a href="{{ url('maintenance/create') }}"--}}
+{{--                                       class="nav-link @if(Request::is('maintenance/create')) active @endif">--}}
+{{--                                        <i class="fa fa-cogs nav-icon"></i>--}}
+{{--                                        <p> @lang('fleet.add_maintenance')</p>--}}
+{{--                                    </a>--}}
+{{--                                </li>--}}
+{{--                            @endif--}}
                             @if(checkUserPermission($user_per, 'maintenance-read'))
                                 <li class="nav-item">
                                     <a href="{{ url('maintenance') }}"
@@ -803,35 +803,56 @@
                     @endif
 
                     @if(true || in_array(6,$modules))
-                        <li class="nav-item has-treeview {{$class}}">
-                            <a href="#" class="nav-link {{$active}}">
-                                <i class="nav-icon fa fa-cubes"></i>
-                                <p>
-                                    @lang('fleet.vendors_management')
-                                    <i class="right fa fa-angle-left"></i>
-                                </p>
-                            </a>
-                            <ul class="nav nav-treeview" style="padding-left: 10px;">
-                                @if(checkUserPermission($user_per,'vendor-create'))
-                                    <li class="nav-item">
-                                        <a href="{{ route('vendors.create') }}"
-                                           class="nav-link @if(Request::is('vendors/create')) active @endif">
-                                            <i class="fa fa-plus-square nav-icon"></i>
-                                            <p> @lang('fleet.add_vendor')</p>
-                                        </a>
-                                    </li>
-                                @endif
-                                @if(checkUserPermission($user_per, 'vendor-read'))
-                                    <li class="nav-item">
-                                        <a href="{{ route('vendors.index') }}"
-                                           class="nav-link @if((Request::is('vendors*') && !(Request::is('vendors/create')))) active @endif">
-                                            <i class="fa fa-cube nav-icon"></i>
-                                            <p>@lang('fleet.manage_vendor')</p>
-                                        </a>
-                                    </li>
-                                @endif
-                            </ul>
-                        </li>
+                            @if(checkUserPermission($user_per, 'vendor-read'))
+                                <li class="nav-item">
+                                    <a href="{{ route('vendors.index') }}"
+                                       class="nav-link @if((Request::is('vendors*'))) active @endif">
+                                        <i class="fa fa-cube nav-icon"></i>
+                                        <p>@lang('fleet.manage_vendor')</p>
+                                    </a>
+                                </li>
+                            @endif
+
+
+{{--                            @if(checkUserPermission($user_per, 'vendor-read'))--}}
+{{--                                <li class="nav-item">--}}
+{{--                                    <a href="{{ route('vendors.index') }}"--}}
+{{--                                       class="nav-link @if((Request::is('vendors*') && !(Request::is('vendors/create')))) active @endif">--}}
+{{--                                        <i class="fa fa-cube nav-icon"></i>--}}
+{{--                                        <p>@lang('fleet.manage_vendor')</p>--}}
+{{--                                    </a>--}}
+{{--                                </li>--}}
+{{--                            @endif--}}
+{{--                        --}}
+{{--                        <li class="nav-item has-treeview {{$class}}">--}}
+{{--                            <a href="#" class="nav-link {{$active}}">--}}
+{{--                                <i class="nav-icon fa fa-cubes"></i>--}}
+{{--                                <p>--}}
+{{--                                    @lang('fleet.vendors_management')--}}
+{{--                                    <i class="right fa fa-angle-left"></i>--}}
+{{--                                </p>--}}
+{{--                            </a>--}}
+{{--                            <ul class="nav nav-treeview" style="padding-left: 10px;">--}}
+{{--                                @if(checkUserPermission($user_per,'vendor-create'))--}}
+{{--                                    <li class="nav-item">--}}
+{{--                                        <a href="{{ route('vendors.create') }}"--}}
+{{--                                           class="nav-link @if(Request::is('vendors/create')) active @endif">--}}
+{{--                                            <i class="fa fa-plus-square nav-icon"></i>--}}
+{{--                                            <p> @lang('fleet.add_vendor')</p>--}}
+{{--                                        </a>--}}
+{{--                                    </li>--}}
+{{--                                @endif--}}
+{{--                                @if(checkUserPermission($user_per, 'vendor-read'))--}}
+{{--                                    <li class="nav-item">--}}
+{{--                                        <a href="{{ route('vendors.index') }}"--}}
+{{--                                           class="nav-link @if((Request::is('vendors*') && !(Request::is('vendors/create')))) active @endif">--}}
+{{--                                            <i class="fa fa-cube nav-icon"></i>--}}
+{{--                                            <p>@lang('fleet.manage_vendor')</p>--}}
+{{--                                        </a>--}}
+{{--                                    </li>--}}
+{{--                                @endif--}}
+{{--                            </ul>--}}
+{{--                        </li>--}}
                     @endif
                 @endif
 
