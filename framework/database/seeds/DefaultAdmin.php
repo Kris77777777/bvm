@@ -25,11 +25,11 @@ class DefaultAdmin extends Seeder {
 		DB::table('income')->truncate();
 		DB::table('reasons')->truncate();
 
-		ReasonsModel::create(['reason' => 'No fuel']);
-		ReasonsModel::create(['reason' => 'Tire punctured']);
+		// ReasonsModel::create(['reason' => 'No fuel']);
+		// ReasonsModel::create(['reason' => 'Tire punctured']);
 
-		PartsCategoryModel::create(['name' => 'Engine Parts']);
-		PartsCategoryModel::create(['name' => 'Electricals']);
+		// PartsCategoryModel::create(['name' => 'Engine Parts']);
+		// PartsCategoryModel::create(['name' => 'Electricals']);
 
 		VehicleTypeModel::create([
 			'vehicletype' => 'Hatchback',
@@ -70,62 +70,62 @@ class DefaultAdmin extends Seeder {
 		]);
 		$admin->setMeta(['profile_image' => 'no-user.jpg', 'module' => serialize($modules)]);
 		$admin->save();
-		$id = User::create([
-			"name" => "User One",
-			"email" => "user1@admin.com",
-			"password" => bcrypt("password"),
-			'api_token' => str_random(60),
-			"user_type" => "O",
-			"group_id" => 1,
-		])->id;
-		$user1 = User::find($id);
-		$user1->setMeta(['module' => serialize($modules)]);
-		$user1->save();
-		$id2 = User::create([
-			"name" => "User Two",
-			"email" => "user2@admin.com",
-			"password" => bcrypt("password"),
-			'api_token' => str_random(60),
-			"user_type" => "O",
-			"group_id" => 1,
-		])->id;
-		$user2 = User::find($id2);
-		$user2->setMeta(['module' => serialize($modules)]);
-		$user2->save();
+		// $id = User::create([
+		// 	"name" => "User One",
+		// 	"email" => "user1@admin.com",
+		// 	"password" => bcrypt("password"),
+		// 	'api_token' => str_random(60),
+		// 	"user_type" => "O",
+		// 	"group_id" => 1,
+		// ])->id;
+		// $user1 = User::find($id);
+		// $user1->setMeta(['module' => serialize($modules)]);
+		// $user1->save();
+		// $id2 = User::create([
+		// 	"name" => "User Two",
+		// 	"email" => "user2@admin.com",
+		// 	"password" => bcrypt("password"),
+		// 	'api_token' => str_random(60),
+		// 	"user_type" => "O",
+		// 	"group_id" => 1,
+		// ])->id;
+		// $user2 = User::find($id2);
+		// $user2->setMeta(['module' => serialize($modules)]);
+		// $user2->save();
 
-		$c1 = User::create([
-			"name" => "Customer One",
-			"email" => "customer1@gmail.com",
-			"password" => bcrypt("password"),
-			'api_token' => str_random(60),
-			"user_type" => "C"]);
+		// $c1 = User::create([
+		// 	"name" => "Customer One",
+		// 	"email" => "customer1@gmail.com",
+		// 	"password" => bcrypt("password"),
+		// 	'api_token' => str_random(60),
+		// 	"user_type" => "C"]);
 
-		$c2 = User::create([
-			"name" => "Customer Two",
-			"email" => "customer2@gmail.com",
-			"password" => bcrypt("password"),
-			'api_token' => str_random(60),
-			"user_type" => "C"]);
-		$name1 = explode(" ", $c1->name);
-		$name2 = explode(" ", $c2->name);
-		$customer1 = User::find($c1->id);
-		$customer1->setMeta(["first_name" => $name1[0],
-			"last_name" => $name1[1],
-			"address" => "728 Evalyn Knolls Apt. 119
-			Lake Jaydenville, MD 74979-3406",
-			"mobno" => "8639379915669",
-			'gender' => 0,
-		]);
-		$customer1->save();
-		$customer2 = User::find($c2->id);
-		$customer2->setMeta(["first_name" => $name2[0],
-			"last_name" => $name2[1],
-			"address" => "91158 Luigi Cliffs
-			Lake Darby, MA 39627-1727",
-			"mobno" => "9773607007903",
-			'gender' => 1,
-		]);
-		$customer2->save();
+		// $c2 = User::create([
+		// 	"name" => "Customer Two",
+		// 	"email" => "customer2@gmail.com",
+		// 	"password" => bcrypt("password"),
+		// 	'api_token' => str_random(60),
+		// 	"user_type" => "C"]);
+		// $name1 = explode(" ", $c1->name);
+		// $name2 = explode(" ", $c2->name);
+		// $customer1 = User::find($c1->id);
+		// $customer1->setMeta(["first_name" => $name1[0],
+		// 	"last_name" => $name1[1],
+		// 	"address" => "728 Evalyn Knolls Apt. 119
+		// 	Lake Jaydenville, MD 74979-3406",
+		// 	"mobno" => "8639379915669",
+		// 	'gender' => 0,
+		// ]);
+		// $customer1->save();
+		// $customer2 = User::find($c2->id);
+		// $customer2->setMeta(["first_name" => $name2[0],
+		// 	"last_name" => $name2[1],
+		// 	"address" => "91158 Luigi Cliffs
+		// 	Lake Darby, MA 39627-1727",
+		// 	"mobno" => "9773607007903",
+		// 	'gender' => 1,
+		// ]);
+		// $customer2->save();
 
 		$vehicle1 = [
 
@@ -186,55 +186,55 @@ class DefaultAdmin extends Seeder {
 			'ins_exp_date' => date('Y-m-d', strtotime(' 190 day'))]);
 		$vehicle_meta2->save();
 
-		Expense::create([
-			'vehicle_id' => $v->id,
-			'amount' => mt_rand(1000, 5000),
-			'user_id' => $id,
-			'expense_type' => 1,
-			'comment' => 'Sample Comment',
-			'date' => date('Y-m-d', strtotime(' -1 day')),
+		// Expense::create([
+		// 	'vehicle_id' => $v->id,
+		// 	'amount' => mt_rand(1000, 5000),
+		// 	'user_id' => $id,
+		// 	'expense_type' => 1,
+		// 	'comment' => 'Sample Comment',
+		// 	'date' => date('Y-m-d', strtotime(' -1 day')),
 
-		]);
+		// ]);
 
-		IncomeModel::create([
-			'vehicle_id' => $v->id,
-			'amount' => mt_rand(1000, 5000),
-			'user_id' => $id,
-			'income_cat' => 1,
-			'date' => date('Y-m-d', strtotime(' -5 day')),
+		// IncomeModel::create([
+		// 	'vehicle_id' => $v->id,
+		// 	'amount' => mt_rand(1000, 5000),
+		// 	'user_id' => $id,
+		// 	'income_cat' => 1,
+		// 	'date' => date('Y-m-d', strtotime(' -5 day')),
 
-		]);
+		// ]);
 
-		Expense::create([
-			'vehicle_id' => $v2->id,
-			'amount' => mt_rand(1000, 5000),
-			'user_id' => $id2,
-			'expense_type' => 4,
-			'comment' => 'Sample Comment',
-			'date' => date('Y-m-d', strtotime(' -5 day')),
+		// Expense::create([
+		// 	'vehicle_id' => $v2->id,
+		// 	'amount' => mt_rand(1000, 5000),
+		// 	'user_id' => $id2,
+		// 	'expense_type' => 4,
+		// 	'comment' => 'Sample Comment',
+		// 	'date' => date('Y-m-d', strtotime(' -5 day')),
 
-		]);
+		// ]);
 
-		IncomeModel::create([
-			'vehicle_id' => $v2->id,
-			'amount' => mt_rand(1000, 5000),
-			'user_id' => $id2,
-			'income_cat' => 1,
-			'date' => date('Y-m-d', strtotime(' -1 day')),
+		// IncomeModel::create([
+		// 	'vehicle_id' => $v2->id,
+		// 	'amount' => mt_rand(1000, 5000),
+		// 	'user_id' => $id2,
+		// 	'income_cat' => 1,
+		// 	'date' => date('Y-m-d', strtotime(' -1 day')),
 
-		]);
+		// ]);
 
 // completed booking
-		$income_id = IncomeModel::create([
-			'vehicle_id' => 1,
-			'amount' => 500,
-			'user_id' => 1,
-			'income_cat' => 1,
-			'mileage' => 10,
-			'date' => date('Y-m-d'),
-			'income_id' => 1,
+		// $income_id = IncomeModel::create([
+		// 	'vehicle_id' => 1,
+		// 	'amount' => 500,
+		// 	'user_id' => 1,
+		// 	'income_cat' => 1,
+		// 	'mileage' => 10,
+		// 	'date' => date('Y-m-d'),
+		// 	'income_id' => 1,
 
-		])->id;
+		// ])->id;
 
 //		BookingIncome::create(['booking_id' => 1, "income_id" => $income_id]);
 //		$new_book = Bookings::find(1);
@@ -253,73 +253,73 @@ class DefaultAdmin extends Seeder {
 
 // completed booking
 
-		$fuel1 = [
-			'vehicle_id' => $v->id,
-			'user_id' => $id,
-			'start_meter' => 1000,
-			'end_meter' => 2000,
-			'note' => 'sample note',
-			'qty' => 10,
-			'fuel_from' => 'Fuel Tank',
-			'cost_per_unit' => 50,
-			'consumption' => 100,
-			'date' => date('Y-m-d', strtotime(' -2 day')),
-			'province' => 'Gujarat',
-		];
+		// $fuel1 = [
+		// 	'vehicle_id' => $v->id,
+		// 	'user_id' => $id,
+		// 	'start_meter' => 1000,
+		// 	'end_meter' => 2000,
+		// 	'note' => 'sample note',
+		// 	'qty' => 10,
+		// 	'fuel_from' => 'Fuel Tank',
+		// 	'cost_per_unit' => 50,
+		// 	'consumption' => 100,
+		// 	'date' => date('Y-m-d', strtotime(' -2 day')),
+		// 	'province' => 'Gujarat',
+		// ];
 
-		$fuel2 = [
-			'vehicle_id' => $v->id,
-			'user_id' => $id,
-			'start_meter' => 2000,
-			'end_meter' => 0,
-			'note' => 'sample note',
-			'qty' => 10,
-			'fuel_from' => 'Fuel Tank',
-			'cost_per_unit' => 50,
-			'consumption' => 0,
-			'date' => date('Y-m-d', strtotime(' +10 day')),
-			'province' => 'Gujarat',
-		];
+		// $fuel2 = [
+		// 	'vehicle_id' => $v->id,
+		// 	'user_id' => $id,
+		// 	'start_meter' => 2000,
+		// 	'end_meter' => 0,
+		// 	'note' => 'sample note',
+		// 	'qty' => 10,
+		// 	'fuel_from' => 'Fuel Tank',
+		// 	'cost_per_unit' => 50,
+		// 	'consumption' => 0,
+		// 	'date' => date('Y-m-d', strtotime(' +10 day')),
+		// 	'province' => 'Gujarat',
+		// ];
 
-		$exp1 = FuelModel::create($fuel1);
-		$exp2 = FuelModel::create($fuel2);
+		// $exp1 = FuelModel::create($fuel1);
+		// $exp2 = FuelModel::create($fuel2);
 
-		Expense::create([
-			'vehicle_id' => $exp1->vehicle_id,
-			'amount' => $exp1->qty * $exp1->cost_per_unit,
-			'user_id' => $exp1->user_id,
-			'expense_type' => 8,
-			'comment' => 'Sample Comment',
-			'date' => $exp1->date,
-			'exp_id' => $exp1->id,
+		// Expense::create([
+		// 	'vehicle_id' => $exp1->vehicle_id,
+		// 	'amount' => $exp1->qty * $exp1->cost_per_unit,
+		// 	'user_id' => $exp1->user_id,
+		// 	'expense_type' => 8,
+		// 	'comment' => 'Sample Comment',
+		// 	'date' => $exp1->date,
+		// 	'exp_id' => $exp1->id,
 
-		]);
+		// ]);
 
-		Expense::create([
-			'vehicle_id' => $exp2->vehicle_id,
-			'amount' => $exp2->qty * $exp2->cost_per_unit,
-			'user_id' => $exp2->user_id,
-			'expense_type' => 8,
-			'comment' => 'Sample Comment',
-			'date' => $exp2->date,
-			'exp_id' => $exp2->id,
+		// Expense::create([
+		// 	'vehicle_id' => $exp2->vehicle_id,
+		// 	'amount' => $exp2->qty * $exp2->cost_per_unit,
+		// 	'user_id' => $exp2->user_id,
+		// 	'expense_type' => 8,
+		// 	'comment' => 'Sample Comment',
+		// 	'date' => $exp2->date,
+		// 	'exp_id' => $exp2->id,
 
-		]);
+		// ]);
 
-		DriverVehicleModel::create(['driver_id' => 6,
-			'vehicle_id' => 1,
-		]);
+		// DriverVehicleModel::create(['driver_id' => 6,
+		// 	'vehicle_id' => 1,
+		// ]);
 
-		DriverLogsModel::create(['driver_id' => 6, 'vehicle_id' => 1, 'date' => date('Y-m-d H:i:s')]);
+		// DriverLogsModel::create(['driver_id' => 6, 'vehicle_id' => 1, 'date' => date('Y-m-d H:i:s')]);
 
-		ServiceItemsModel::create(['description' => 'Change oil',
-			'time_interval' => 'on',
-			'overdue_time' => 60,
-			'overdue_unit' => 'day(s)',
-			'show_time' => 'on',
-			'duesoon_time' => 2,
-			'duesoon_unit' => 'day(s)',
-		]);
+		// ServiceItemsModel::create(['description' => 'Change oil',
+		// 	'time_interval' => 'on',
+		// 	'overdue_time' => 60,
+		// 	'overdue_unit' => 'day(s)',
+		// 	'show_time' => 'on',
+		// 	'duesoon_time' => 2,
+		// 	'duesoon_unit' => 'day(s)',
+		// ]);
 
 		// $part = PartsModel::create([
 		// 	'barcode' => mt_rand(1111, 9999),
