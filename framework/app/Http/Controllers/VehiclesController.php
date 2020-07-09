@@ -64,7 +64,7 @@ class VehiclesController extends Controller {
 	public function driver_logs() {
          $only_columns = ['vehicles.license_plate','drivers.name'];
 
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicles.created_at';
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'driver_logs.created_at';
 //        $data = DriverLogsModel::paginate(request('limit') ?? 15);
         $data=DriverLogsModel::select('*', 'driver_logs.id as id')
             ->join('vehicles', 'vehicles.id', 'driver_logs.vehicle_id')
@@ -381,8 +381,7 @@ class VehiclesController extends Controller {
 
 		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $request->get('driver_id')]);
 
-		DriverLogsModel::create(['driver_id' => $request->get('driver_id'), 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
-
+		$driver_log=DriverLogsModel::create(['driver_id' => $request->get('driver_id'), 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
 		$driver = User::find($request->get('driver_id'));
 
 		if ($driver != null)
