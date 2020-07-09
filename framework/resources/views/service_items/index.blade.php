@@ -83,28 +83,29 @@
                                     {{$service->duesoon_time}} {{$service->duesoon_unit}} @lang('fleet.before_due')
                                 </td>
                                <td class="td">
-                                    <div class="btn-group">
+{{--                                    <div class="btn-group">--}}
 
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
+{{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                data-toggle="dropdown">--}}
+{{--                                            <span class="fa fa-gear"></span>--}}
+{{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                        </button>--}}
+{{--                                        <div class="dropdown-menu custom" role="menu">--}}
                                             @if(checkUserPermission($user_per, 'service-item-update'))
-                                                <a class="dropdown-item"
+                                                <a
                                                    href="{{ url("service-item/".$service->id."/edit")}}"> <span
                                                             aria-hidden="true" class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                                            style="color: #f0ad4e;"></span></a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'service-item-delete'))
-                                                <a class="dropdown-item" data-id="{{$service->id}}" data-toggle="modal" href=""
+                                                <i>|</i>
+                                                <a data-id="{{$service->id}}" data-toggle="modal" href=""
                                                    data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash"
-                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                                                 style="color: #dd4b39"></span>
                                                 </a>
                                             @endif
-                                        </div>
-                                    </div>
+{{--                                        </div>--}}
+{{--                                    </div>--}}
                                     {!! Form::open(['url' => 'service-item/'.$service->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$service->id]) !!}
 
                                     {!! Form::hidden("id",$service->id) !!}
