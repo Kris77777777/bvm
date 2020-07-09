@@ -76,7 +76,7 @@
                 // 'fuel_for_mission':this.data.fuel_for_mission,
             ).then(res => {
                 if(res.data.success) {
-                    window.location.href = '/vehicles';
+                    window.location.replace(url + '/vehicles');
                 } else {
                     $.confirm({
                         title: 'Message!',

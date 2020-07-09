@@ -27,12 +27,12 @@
         submit() {
             this.data.reg_exp_date=$('#reg_exp_date').val();
             this.data.lic_exp_date=$('#lic_exp_date').val();
-            axios.post(`/vehicles/${vehicles.id}`,this.data,
+            axios.post(url+`/vehicles/${vehicles.id}`,this.data,
             {
                 'image':this.ve_image
             }).then(res => {
                 if(res.data.success) {
-                    window.location.href = '/vehicles';
+                    window.location.replace(url + '/vehicles');
                 } else {
                     $.confirm({
                         title: 'Message!',

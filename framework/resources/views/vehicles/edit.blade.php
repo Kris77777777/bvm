@@ -596,15 +596,12 @@
                                 {!! Form::open(['url' => 'assignDriver', 'method'=>'post','class'=>'form-horizontal','id'=>'driverForm']) !!}
 
                                 {!! Form::hidden('vehicle_id',$vehicle->id) !!}
-
+                                <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         {!! Form::label('driver_id',__('fleet.selectDriver'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 
-                                        <select id="driver_id" name="driver_id" class="form-control" required>
-
-                                            <option value="">@lang('fleet.selectDriver')</option>
-
+                                        <select id="driver_id" v-select2 name="driver_id" class="form-control" style="width: 100%;" required>
                                             @foreach($drivers as $driver)
                                                 @if($vehicle->getMeta('driver_id') == $driver->id)
                                                     <option value="{{$driver->id}}"
@@ -617,6 +614,7 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                </div>
                                 </div>
 
                                 <div class="col-md-6" style=" margin-bottom: 20px;">
@@ -719,6 +717,9 @@
 
 @section("script")
     <script>
+        const url = '{{url('')}}';
+    </script>
+    <script>
     const vehicles = @json($vehicle);
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
@@ -757,6 +758,9 @@
             @if(isset($_GET['tab']) && $_GET['tab']!="")
             $('.nav-pills a[href="#{{$_GET['tab']}}"]').tab('show')
             @endif
+            $('#driver_id').select2({
+               placeholder:'Select Driver'
+            });
             $('#start_date').datepicker({
                 autoclose: true,
                 format: 'yyyy-mm-dd'
