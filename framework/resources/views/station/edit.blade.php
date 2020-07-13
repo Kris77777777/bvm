@@ -47,9 +47,9 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <p>The<b style="color:red;">*</b> field are required</p>
                                 <div class="tab-content">
                                     <div class="tab-pane active" id="english-tab">
+                                        <p>The<b style="color:red;">*</b> field are required</p>
                                         <div class="row card-body">
                                             <div class="col-md-12">
                                                 <div class="form-group">
@@ -65,6 +65,8 @@
                                         </div>
                                     </div>
                                     <div class="tab-pane" id="khmer-tab">
+                                        <p>The<b style="color:red;">*</b> field are required</p>
+                                        <div class="row card-body">
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label class="col-xs-5 control-label">Station Name</label><b
@@ -75,6 +77,7 @@
                                                            required>
                                                 </div>
                                             </div>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
