@@ -234,7 +234,7 @@ class VehiclesController extends Controller {
                 'fuel_consumption'=>'required',
                 'pump_built_in'=>'required',
                 'pump_consumption'=>'required',
-                'fuel_for_mission'=>'required',
+//                'fuel_for_mission'=>'required',
                 'vehicle_image'=>'required',
                 'vehicle_type'=>'required',
                 'vehicle_group'=>'required'
@@ -265,7 +265,7 @@ class VehiclesController extends Controller {
                  'fuel_consumption'=>$request->get('fuel_consumption'),
                  'pump_built_in' =>$request->get('pump_built_in'),
                  'pump_consumption'=>$request->get('pump_consumption'),
-                 'fuel_for_mission'=>$request->get('fuel_for_mission'),
+//                 'fuel_for_mission'=>$request->get('fuel_for_mission'),
                  'vehicle_image' => MediaLib::generateImageBase64($request->vehicle_image),
             ])->id;
 

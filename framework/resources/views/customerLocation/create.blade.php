@@ -263,9 +263,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <i class="icon-map font-red"></i>
-                                    <label>Customer Location Address <span style="color: red">*</span></label><br>
-                                    <div id="leaflet_map" class="rounded-lg" style="width: 80%; height: 500px;"></div>
+                                    <div style="background-color: lightsteelblue">&nbsp;
+                                    <i class="fa fa-map-o "></i>
+                                    <label>Customer Location Address <span style="color: red">*</span></label>
+                                    </div>
+                                    <div id="leaflet_map" class="rounded-lg" style="height: 500px;"></div>
                                 </div>
                             </div>
                         </div>

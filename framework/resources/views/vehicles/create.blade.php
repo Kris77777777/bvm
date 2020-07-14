@@ -404,7 +404,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fuel for Mission</label><b style="color: red">*</b>
-                                    <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission" class="form-control">
+                                    <input type="text" v-model="fuel_for_mission" id="fuel_for_mission" class="form-control">
                                 </div>
                             </div>
                             <div style=" margin-bottom: 20px;" class="col-md-12">
