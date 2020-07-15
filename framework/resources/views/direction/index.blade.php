@@ -40,7 +40,6 @@
                                     <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Direction Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <input type="hidden" name="page" value="{{request('page')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
                                             <i class="icon-magnifier"></i>
@@ -70,7 +69,7 @@
                         <tbody id="tbl_body">
                         @foreach($data as $index => $direction)
                             <tr>
-                               <td class="td">{{$index+1}}</td>
+                               <td class="td">{{$data->firstItem()+$index}}</td>
                                <td class="td">{{$direction->name}}</td>
                                <td class="td">{{$direction->description}}</td>
                                <td class="td">
