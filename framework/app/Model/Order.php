@@ -9,7 +9,7 @@ class Order extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status', 'amount', 'note'
+        'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status', 'amount', 'note', 'delivery_id'
     ];
 
     public function booking()
@@ -19,7 +19,7 @@ class Order extends Model
 
     public function delivery()
     {
-        return $this->belongsTo(Delivery::class, 'delivery_id');
+        return $this->belongsTo(Delivery::class);
     }
 
     public function compartment()

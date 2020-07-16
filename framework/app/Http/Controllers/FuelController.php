@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\FuelRequest;
 use App\Model\Expense;
 use App\Model\FuelModel;
+use App\Model\CustomerLocation;
 use App\Model\Delivery;
 use App\Model\User;
 use App\Model\VehicleModel;
@@ -11,8 +12,11 @@ use App\Model\Vendor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Model\Fuel;
-class FuelController extends Controller {
-    public function index(){
+
+class FuelController extends Controller
+{
+    public function index()
+    {
         $search = request()->get('search');
         $sort=request()->get('sort');
         $q = Fuel::where('deleted_at', null)
@@ -30,9 +34,22 @@ class FuelController extends Controller {
 
         return view('fuel.index', $data);
     }
-    public function create(){
+
+    public function create()
+    {
         $data['vehicles'] = VehicleModel::whereIn_service("1")->get();
-        $data['deliveries']=Delivery::with('bookings.customer.customer_locations')->get();
+
+        $data['deliveries'] = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')->get()
+                                        ->map(function($delivery) {
+                                            $customer_locations = CustomerLocation::whereIn('id', $delivery->orders->pluck('customer_location_id'))->get();
+                                            
+                                            return (object) [
+                                                'id' => $delivery->id,
+                                                'km' => $customer_locations->sortByDesc('km')->first()->km ?? 0,
+                                                'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
+                                            ];
+                                        });
+
 //        foreach ($data['deliveries'] as $delivery)
 //        {
 //            foreach($delivery->bookings as $cusotomer){
@@ -41,11 +58,12 @@ class FuelController extends Controller {
 //        }
 
         $data['users']=User::with('roles')->get();
-//        dd($data['deliveries']);
+
         return view('fuel.create', $data);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         try {
             $request->validate([
                 'fuel_for_mission'=> 'required',
@@ -78,8 +96,8 @@ class FuelController extends Controller {
             DB::rollBack();
             return $this->fail('Can not add vehicle', 200);
         }
-
     }
+
 //	public function index() {
 //	    $search = request()->get('search');
 //	    $sort=request()->get('sort');

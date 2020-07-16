@@ -15,6 +15,11 @@ class Delivery extends Model
         'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description'
     ];
 
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
     public function bookings()
     {
         return $this->belongsToMany(Booking::class, 'orders')->withPivot('id', 'status', 'product_id', 'customer_location_id', 'delivery_compartment_id', 'compartment_id');
