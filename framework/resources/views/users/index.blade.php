@@ -39,7 +39,6 @@
                                            value="{{ request()->get('search') }}" placeholder="Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <input type="hidden" name="page" value="{{request('page')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
                                             <i class="icon-magnifier"></i>
