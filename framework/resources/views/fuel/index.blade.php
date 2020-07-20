@@ -3,51 +3,6 @@
     <li class="breadcrumb-item active">Fuel</li>
 @endsection
 @section('extra_css')
-{{--    <style type="text/css">--}}
-{{--        .table-responsive-stack tr {--}}
-{{--            display: -webkit-box;--}}
-{{--            display: -ms-flexbox;--}}
-{{--            display: flex;--}}
-{{--            -webkit-box-orient: horizontal;--}}
-{{--            -webkit-box-direction: normal;--}}
-{{--            -ms-flex-direction: row;--}}
-{{--            flex-direction: row;--}}
-{{--        }--}}
-
-{{--        .table-responsive-stack td,--}}
-{{--        .table-responsive-stack th {--}}
-{{--            display: block;--}}
-{{--            /*--}}
-{{--               flex-grow | flex-shrink | flex-basis   */--}}
-{{--            -ms-flex: 1 1 auto;--}}
-{{--            flex: 1 1 auto;--}}
-{{--        }--}}
-
-{{--        .table-responsive-stack .table-responsive-stack-thead {--}}
-{{--            font-weight: bold;--}}
-{{--        }--}}
-
-{{--        @media screen and (max-width: 768px) {--}}
-{{--            #search_form{--}}
-{{--                float:left;--}}
-{{--            }--}}
-{{--            .table-responsive-stack tr {--}}
-{{--                -webkit-box-orient: vertical;--}}
-{{--                -webkit-box-direction: normal;--}}
-{{--                -ms-flex-direction: column;--}}
-{{--                flex-direction: column;--}}
-{{--                border-bottom: 3px solid #ccc;--}}
-{{--                display: block;--}}
-
-{{--            }--}}
-
-{{--            /*  IE9 FIX   */--}}
-{{--            .table-responsive-stack td {--}}
-{{--                float: left \9;--}}
-{{--                width: 100%;--}}
-{{--            }--}}
-{{--        }--}}
-{{--    </style>--}}
 <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">
 @endsection
 @section('content')
@@ -109,23 +64,14 @@
                        </tr>
                        </thead>
                        <tbody>
-                       @if($data !="")
                            @foreach($data as $row)
                                <tr>
-                                   <td>
-                                       @if($row->image != null)
-                                           <img src="{{URL::to('./uploads')}}/f1f0f86e-a465-4a79-8a53-1ffe6baa2c5b.png"
-                                                style='width: 70px;height: 70px;'>
-                                       @else
-                                           <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
-                                       @endif
-                                   </td>
-                                   <td>{{$row->id}}</td>
-                                   <td>str1</td>
-                                   <td>{{$row->created_at->format('d/m/Y H:i:s')}}</td>
-                                   <td>{{$row->start_meter}}</td>
-                                   <td>{{$row->fuel_from}}</td>
-                                   <td>{{$row->cost_per_unit}}</td>
+                                   <td>{{$row->vehicle_id}}</td>
+                                   <td></td>
+                                   <td>{{formatDateTime($row->created_at)}}</td>
+                                   <td></td>
+                                   <td></td>
+                                   <td></td>
                                    <td>
                                        <div class="btn-group">
                                            <button type="button" class="btn btn-info dropdown-toggle"
@@ -160,11 +106,6 @@
                                    </td>
                                </tr>
                            @endforeach
-                       @else
-                           <tr>
-                               <td style="text-align: center" colspan="8">No data available in table</td>
-                           </tr>
-                       @endif
                        </tbody>
                    </table>
                    {{--                    <table class="table" id="data_table" style="padding-bottom: 25px">--}}

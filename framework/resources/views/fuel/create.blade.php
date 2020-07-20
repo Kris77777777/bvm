@@ -79,12 +79,12 @@
                                     <label class="col-xs-5 control-label">Pump Required</label><b style="color: red">*</b>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" name="pump_required" id="underground_tank1" v-model="data.pump_required" class="form-check-input" value="1">Yes
+                                            <input type="radio" id="underground_tank1" v-model="data.pump_required" class="form-check-input" value="1">Yes
                                         </label>
                                     </div>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" class="form-check-input" name='pump_required' id="underground_tank0" v-model="data.pump_required" value="0">No
+                                            <input type="radio" class="form-check-input" id="underground_tank0" v-model="data.pump_required" value="0">No
                                         </label>
                                     </div>
                                 </div>
@@ -207,6 +207,7 @@
 @endsection
 @section("script")
     <script>
+        const url = '{{url('')}}';
         const vehicles = @json($vehicles);
         const deliveries=@json($deliveries);
     </script>
