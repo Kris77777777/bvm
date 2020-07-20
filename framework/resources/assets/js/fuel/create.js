@@ -45,11 +45,11 @@ new Vue({
             axios.post(url+`/fuel/store`,this.data
             ).then(res => {
                 if(res.data.success) {
-                    window.location.href = '/fuel';
+                    window.location.replace(url + '/fuel');
                 } else {
                     $.confirm({
                         title: 'Message!',
-                        content: 'Can not create vehicle!',
+                        content: 'Can not create fuel!',
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {

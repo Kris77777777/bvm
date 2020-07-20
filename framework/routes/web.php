@@ -497,9 +497,18 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::get('/{id}/edit', 'PartsController@edit')->middleware('permission:part-update')->name('parts.edit');
     });
 
+    Route::group(['prefix' => 'fuel'], function () {
+        Route::get('/', 'FuelController@index')->name('fuel.index');
+        Route::post('/store', 'FuelController@store')->name('fuel.store');
+        Route::get('/create', 'FuelController@create')->name('fuel.create');
+        Route::post('/{id}/update', 'FuelController@update')->name('fuel.update');
+        Route::delete('/{id}', 'FuelController@destroy')->name('fuel.destroy');
+        Route::get('/{id}/edit', 'FuelController@edit')->name('fuel.edit');
+    });
+
     Route::resource('/work_order', 'WorkOrdersController');
     Route::resource('/vendors', 'VendorController');
-    Route::resource('/fuel', 'FuelController');
+//    Route::resource('/fuel', 'FuelController');
     Route::resource('/bookings', 'BookingsController');
     Route::resource('/expense', 'ExpenseController');
     Route::resource('/expensecategories', 'ExpenseCategories');
