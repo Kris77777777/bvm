@@ -12,28 +12,37 @@ use App\Model\Vendor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Model\Fuel;
+use League\Flysystem\Exception;
 
 class FuelController extends Controller
 {
     public function index()
     {
-        $only_columns = ['name','code'];
 
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
+//        foreach($vehicles as $vehicle){
+//            dump($vehicle->delivery->orders->customer_location);
+//        }
+//        dd('test');
+        $only_columns = ['license_plate'];
 
-        $data['data'] =Fuel::when(filled(request('search')), function ($q) {
+        $order = in_array(request('order'), $only_columns) ? request('order') : 'fuels.created_at';
 
-            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+        $data['data'] =Fuel::select('*', 'fuels.id as id')
+        ->join('vehicles','vehicles.id', '=','fuels.vehicle_id')
+            ->with('creator', 'checker', 'approver')
+            ->when(filled(request('search')), function ($q) {
+                $q->whereHas('vehicle', function ($q) {
 
-        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
-
+                    $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
+                });
+            })
+            ->orderBy($order, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15)
             ->appends([
                 'search' => request('search'),
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
-
         return view('fuel.index', $data);
     }
 
@@ -68,29 +77,44 @@ class FuelController extends Controller
     {
         try {
             $request->validate([
-                'fuel_for_mission'=> 'required',
-                'pump_required'=>'required',
-                'vehicle_id'=>'required',
-                'delivery_id'=>'required',
-                'noted'=>'required'
+                'fuel_for_mission' => 'required',
+                'pump_required' => 'required',
+                'vehicle_id' => 'required',
+                'delivery_id' => 'required',
+                'noted' => 'required'
             ]);
 
             DB::beginTransaction();
-
-             Fuel::create([
-                 'pump_consumption'=>$request->pump_consumption,
-                 'default_mission_allowance'=>$request->default_mission_allowance,
-                 'pump_built_in'=>$request->pump_built_in,
-                 'fuel_consumption'=>$request->fuel_consumption,
-                 'fuel_for_mission'=>$request->fuel_for_mission,
-                 'extra_mission_allowance'=>$request->extra_mission_allowance,
-                 'request_extra_fuel_mission'=>$request->request_extra_fuel_mission,
-                 'pump_required'=>$request->pump_required,
-                 'vehicle_id'=>$request->vehicle_id,
-                 'delivery_id'=>$request->delivery_id,
-                 'trip_distance'=>$request->trip_distance,
-                 'noted'=>$request->noted
-            ]);
+            if ($request->pump_required == '1') {
+                Fuel::create([
+                    'pump_consumption' => $request->pump_consumption,
+                    'default_mission_allowance' => $request->default_mission_allowance,
+                    'pump_built_in' => $request->pump_built_in,
+                    'fuel_consumption' => $request->fuel_consumption,
+                    'fuel_for_mission' => $request->fuel_for_mission,
+                    'extra_mission_allowance' => $request->extra_mission_allowance,
+                    'request_extra_fuel_mission' => $request->request_extra_fuel_mission,
+                    'pump_required' => $request->pump_required,
+                    'vehicle_id' => $request->vehicle_id,
+                    'delivery_id' => $request->delivery_id,
+                    'trip_distance' => $request->trip_distance,
+                    'noted' => $request->noted
+                ]);
+            }
+            else{
+                Fuel::create([
+                    'default_mission_allowance' => $request->default_mission_allowance,
+                    'fuel_consumption' => $request->fuel_consumption,
+                    'fuel_for_mission' => $request->fuel_for_mission,
+                    'extra_mission_allowance' => $request->extra_mission_allowance,
+                    'request_extra_fuel_mission' => $request->request_extra_fuel_mission,
+                    'pump_required' => $request->pump_required,
+                    'vehicle_id' => $request->vehicle_id,
+                    'delivery_id' => $request->delivery_id,
+                    'trip_distance' => $request->trip_distance,
+                    'noted' => $request->noted
+                ]);
+            }
             DB::commit();
             return $this->ok();
         } catch (Exception $e) {
@@ -132,25 +156,100 @@ class FuelController extends Controller
             if(!$fuel) {
                 return $this->fail('fuel not found', 200);
             }
-
-            $fuel->update([
-                'pump_consumption'=>$request->pump_consumption,
-                'default_mission_allowance'=>$request->default_mission_allowance,
-                'pump_built_in'=>$request->pump_built_in,
-                'fuel_consumption'=>$request->fuel_consumption,
-                'fuel_for_mission'=>$request->fuel_for_mission,
-                'extra_mission_allowance'=>$request->extra_mission_allowance,
-                'request_extra_fuel_mission'=>$request->request_extra_fuel_mission,
-                'pump_required'=>$request->pump_required,
-                'vehicle_id'=>$request->vehicle_id,
-                'delivery_id'=>$request->delivery_id,
-                'trip_distance'=>$request->trip_distance,
-                'noted'=>$request->noted
-            ]);
+            if($request->pump_required == '1') {
+                $fuel->update([
+                    'pump_consumption' => $request->pump_consumption,
+                    'default_mission_allowance' => $request->default_mission_allowance,
+                    'pump_built_in' => $request->pump_built_in,
+                    'fuel_consumption' => $request->fuel_consumption,
+                    'fuel_for_mission' => $request->fuel_for_mission,
+                    'extra_mission_allowance' => $request->extra_mission_allowance,
+                    'request_extra_fuel_mission' => $request->request_extra_fuel_mission,
+                    'pump_required' => $request->pump_required,
+                    'vehicle_id' => $request->vehicle_id,
+                    'delivery_id' => $request->delivery_id,
+                    'trip_distance' => $request->trip_distance,
+                    'noted' => $request->noted
+                ]);
+            }
+            else {
+                $fuel->update([
+                    'default_mission_allowance' => $request->default_mission_allowance,
+                    'fuel_consumption' => $request->fuel_consumption,
+                    'fuel_for_mission' => $request->fuel_for_mission,
+                    'extra_mission_allowance' => $request->extra_mission_allowance,
+                    'request_extra_fuel_mission' => $request->request_extra_fuel_mission,
+                    'pump_required' => $request->pump_required,
+                    'vehicle_id' => $request->vehicle_id,
+                    'delivery_id' => $request->delivery_id,
+                    'trip_distance' => $request->trip_distance,
+                    'noted' => $request->noted
+                ]);
+            }
             return $this->ok();
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function destroy($id){
+        try {
+            $fuel = Fuel::find($id)->delete();
+            if ($fuel) {
+                return redirect('fuel')->with('success', 'fuel are deleted!');
+            } else {
+                return redirect('fuel')->with('error', 'could not delete fuel!');
+            }
+        }catch (Exception $exception){
+            report($exception);
+
+        }
+    }
+
+    public function checked($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Fuel::whereNull('checked_by')->find($id);
+
+            if (!$data) return back()->with(['error' => 'Fuel not found.']);
+
+            $data->update([
+                'checked_by' => auth()->user()->id,
+                'checked_at' => now()
+            ]);
+
+            session()->put('success', 'Fuel update status successfully!');
+            DB::commit();
+            return redirect()->to('/fuel/' . $id . '/edit');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['error' => 'Can not update fuel status!']);
+        }
+    }
+
+    public function approve($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Fuel::whereNull('approved_by')->find($id);
+
+            if (!$data) return back()->with(['error' => ' Fuel not found!']);
+
+            $data->update([
+                'approved_by' => auth()->user()->id,
+                'approved_at' => now()
+            ]);
+
+            session()->put('success', 'Fuel update status successfully!');
+            DB::commit();
+            return redirect()->to('/fuel/' . $id . '/edit');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['error' => 'Can not update fuel status!']);
         }
     }
 

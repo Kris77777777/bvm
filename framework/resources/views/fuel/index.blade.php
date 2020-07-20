@@ -54,24 +54,39 @@
                    <table class="table table-bordered table-striped table-responsive-stack" id="tableOne">
                        <thead>
                        <tr>
+                           <th></th>
                            <th>Vehicle</th>
-                           <th>Location Customer</th>
                            <th>Created Date</th>
                            <th>Prepare By</th>
                            <th>Check By</th>
                            <th>Approved By</th>
+                           <th>Status</th>
                            <th>Action</th>
                        </tr>
                        </thead>
                        <tbody>
                            @foreach($data as $row)
                                <tr>
-                                   <td>{{$row->vehicle_id}}</td>
+                                   <td>
+                                   @if($row->vehicle->vehicle_image != null)
+                                           <img src="{{url('uploads/'.$row->vehicle->vehicle_image)}}" height="70px" width="70px">
+                                   @else
+                                       <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
+                                   @endif
+                                   </td>
+                                   <td>{{$row->vehicle->license_plate ?? 'N/A'}}</td>
+                                   <td>{{formatDateTime($row->created_at) ?? 'N/A'}}</td>
                                    <td></td>
-                                   <td>{{formatDateTime($row->created_at)}}</td>
-                                   <td></td>
-                                   <td></td>
-                                   <td></td>
+                                   <td>{{$row->checker->name ?? 'N/A'}}</td>
+                                   <td>{{$row->approver->name  ?? 'N/A'}}</td>
+                                   <td class="td" style="color:
+                                   @if($row->approved_by)
+                                           #00ad4e
+                                   @elseif($row->checked_by)
+                                           #3674B3
+                                   @endif
+                                           ">{{ $row->approved_by ? 'Approved' : ($row->checked_by ? 'Checked' : 'Pending') }}
+                                   </td>
                                    <td>
                                        <div class="btn-group">
                                            <button type="button" class="btn btn-info dropdown-toggle"
@@ -98,11 +113,25 @@
                                            </div>
                                        </div>
 
-                                       {!! Form::open(['url' => 'fuel/','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_']) !!}
+                                       <div id="myModal" class="modal fade" role="dialog">
+                                           <div class="modal-dialog">
+                                               <!-- Modal content-->
+                                               <div class="modal-content">
+                                                   <div class="modal-header">
+                                                       <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                       <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                   </div>
+                                                   <div class="modal-body">
+                                                       <p>@lang('fleet.confirm_delete')</p>
+                                                   </div>
+                                                   <div class="modal-footer">
+                                                       <a href="{{url('fuel/'.$row->id)}}"><button class="btn btn-danger">@lang('fleet.delete')</button></a>
+                                                       <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                   </div>
+                                               </div>
+                                           </div>
+                                       </div>
 
-                                       {!! Form::hidden("id") !!}
-
-                                       {!! Form::close() !!}
                                    </td>
                                </tr>
                            @endforeach
@@ -180,41 +209,21 @@
        </div>
    </div>
 
-   <!-- Modal -->
-   <div id="myModal" class="modal fade" role="dialog">
-       <div class="modal-dialog">
-           <!-- Modal content-->
-           <div class="modal-content">
-               <div class="modal-header">
-                   <h4 class="modal-title">@lang('fleet.delete')</h4>
-                   <button type="button" class="close" data-dismiss="modal">&times;</button>
-               </div>
-               <div class="modal-body">
-                   <p>@lang('fleet.confirm_delete')</p>
-               </div>
-               <div class="modal-footer">
-                   <button id="del_btn" class="btn btn-danger" type="button"
-                           data-submit="">@lang('fleet.delete')</button>
-                   <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-               </div>
-           </div>
-       </div>
-   </div>
 
-   <!-- Modal -->
 @endsection
 @section("script")
-   <script type="text/javascript">
-       $("#del_btn").on("click", function () {
-           var id = $(this).data("submit");
-           $("#form_" + id).submit();
-       });
-       $('#myModal').on('show.bs.modal', function (e) {
-           var id = e.relatedTarget.dataset.id;
-           $("#del_btn").attr("data-submit", id);
-       });
-   </script>
-   <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
+    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>
+{{--    <script type="text/javascript">--}}
+{{--        $("#del_btn").on("click", function () {--}}
+{{--            var id = $(this).data("submit");--}}
+{{--            $("#form_" + id).submit();--}}
+{{--        });--}}
+{{--        $('#myModal').on('show.bs.modal', function (e) {--}}
+{{--            var id = e.relatedTarget.dataset.id;--}}
+{{--            $("#del_btn").attr("data-submit", id);--}}
+{{--        });--}}
+{{--    </script>--}}
+
 {{--   <script>--}}
 {{--       $(document).ready(function () {--}}
 {{--           $('.table-responsive-stack').find("th").each(function (i) {--}}

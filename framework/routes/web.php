@@ -502,8 +502,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:r
         Route::post('/store', 'FuelController@store')->name('fuel.store');
         Route::get('/create', 'FuelController@create')->name('fuel.create');
         Route::post('/{id}/update', 'FuelController@update')->name('fuel.update');
-        Route::delete('/{id}', 'FuelController@destroy')->name('fuel.destroy');
+        Route::get('/{id}', 'FuelController@destroy')->name('fuel.destroy');
         Route::get('/{id}/edit', 'FuelController@edit')->name('fuel.edit');
+        Route::post('/checked/{id}', 'FuelController@checked');
+        Route::post('/approve/{id}' , 'FuelController@approve');
     });
 
     Route::resource('/work_order', 'WorkOrdersController');

@@ -21,4 +21,26 @@ class Fuel extends Model
             'pump_required',
             'trip_distance',
     ];
+
+    public function delivery(){
+        return $this->belongsTo(Delivery::class);
+    }
+    function vehicle(){
+        return $this->belongsTo(VehicleModel::class);
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function checker()
+    {
+        return $this->belongsTo(User::class, 'checked_by')->withTrashed();
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
 }
