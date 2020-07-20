@@ -2,42 +2,50 @@ new Vue({
     el: '#create_fuel',
     data: {
         data:{
+            'pump_consumption':'',
+            'default_mission_allowance':'',
+            'pump_built_in':'',
+            'fuel_consumption':'',
             'fuel_for_mission':'',
             'extra_mission_allowance':'',
             'request_extra_fuel_mission':'',
-            'approved_by':'',
-            'checked_by':'',
-            'underground_tank':'',
+            'pump_required':'',
             'vehicle_id':'',
             'delivery_id':'',
-            'noted':''
+            'noted':'',
+            'trip_distance':'',
         },
-        'delivery_distance':'',
-        'pump_consumption':'',
-        'fuel_consumption':'',
-        'pump_built_in':'',
         'vehicles':vehicles,
+        'deliveries':deliveries,
     },
-
     methods: {
         getFuelForMission(){
-            if(this.fuel_consumption && this.pump_consumption && this.pump_built_in == "1") {
-                this.data.fuel_for_mission =  parseFloat(this.fuel_consumption)* parseFloat(this.delivery_distance) + parseFloat(this.data.pump_consumption);
+            if(this.data.fuel_consumption && this.data.trip_distance &&this.data.pump_required == "1") {
+                this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
             }
-            if(this.delivery_distance && this.fuel_consumption && this.pump_consumption && this.pump_built_in == "0") {
-                this.data.fuel_for_mission = parseFloat(this.delivery_distance) * parseFloat(this.fuel_consumption) +"("+this.pump_consumption+")";
+            if(this.data.trip_distance && this.data.fuel_consumption &&this.data.pump_required=="0") {
+
+                this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
             }
         },
         getFuelConsumption() {
             let fuelConsumption=this.vehicles.find(x=>x.id==this.data.vehicle_id);
-            this.fuel_consumption=fuelConsumption.fuel_consumption;
+            this.data.fuel_consumption=fuelConsumption.fuel_consumption;
+            this.data.pump_built_in = fuelConsumption.pump_built_in;
+            this.data.pump_consumption=fuelConsumption.pump_consumption;
+        },
+
+        getTripDistance(){
+            let delivery=this.deliveries.find(x=>x.id==this.data.delivery_id);
+            this.data.trip_distance=delivery.km;
+            this.data.default_mission_allowance=delivery.mission_allowance;
         },
         submit() {
 
             axios.post(url+`/fuel/store`,this.data
             ).then(res => {
                 if(res.data.success) {
-                    window.location.href = '/vehicles';
+                    window.location.href = '/fuel';
                 } else {
                     $.confirm({
                         title: 'Message!',
@@ -68,16 +76,16 @@ new Vue({
         },
     },
     watch: {
-        'delivery_distance'() {
+        'data.trip_distance'() {
             this.getFuelForMission();
         },
-        'pump_consumption'(){
+        // 'pump_consumption'(){
+        //     this.getFuelForMission();
+        // },
+        'data.fuel_consumption' (){
             this.getFuelForMission();
         },
-        'fuel_consumption' (){
-            this.getFuelForMission();
-        },
-        'pump_built_in' (){
+        'data.pump_required' (){
             this.getFuelForMission();
         }
     }

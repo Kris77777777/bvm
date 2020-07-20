@@ -71,7 +71,7 @@ class FuelController extends Controller
                 'request_extra_fuel_mission'=>'required',
                 'approved_by'=>'required',
                 'checked_by'=>'required',
-                'underground_tank'=>'required',
+                'pump_required'=>'required',
                 'vehicle_id'=>'required',
                 'delivery_id'=>'required',
                 'noted'=>'required'
@@ -80,12 +80,16 @@ class FuelController extends Controller
             DB::beginTransaction();
 
              Fuel::create([
+                 'pump_consumption'=>$request->pump_consumption,
+                 'default_mission_allowance'=>$request->default_mission_allowance,
+                 'pump_built_in'=>$request->pump_built_in,
+                 'fuel_consumption'=>$request->fuel_consumption,
                  'fuel_for_mission'=>$request->fuel_for_mission,
                  'extra_mission_allowance'=>$request->extra_mission_allowance,
                  'request_extra_fuel_mission'=>$request->request_extra_fuel_mission,
                  'approved_by'=>$request->approved_by,
                  'checked_by'=>$request->check_by,
-                 'underground_tank'=>$request->underground_tank,
+                 'pump_required'=>$request->pump_required,
                  'vehicle_id'=>$request->vehicle_id,
                  'delivery_id'=>$request->delivery_id,
                  'noted'=>$request->noted

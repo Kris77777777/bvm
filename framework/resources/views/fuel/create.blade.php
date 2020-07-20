@@ -50,7 +50,7 @@
                                 <div class="form-group">
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
-                                    <select id="delivery_id" name="delivery_id" v-select2 v-model="data.delivery_id" class="form-control" required>
+                                    <select id="delivery_id" name="delivery_id" @change="getTripDistance" v-select2 v-model="data.delivery_id" class="form-control" required>
                                         @foreach($deliveries as $delivery)
                                         <option value="">-</option>
                                         <option value="{{$delivery->id}}">{{$delivery->id}}</option>
@@ -70,21 +70,21 @@
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Fuel Consumption(L/KM)</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        <input type="text" name="fuel_consumption" v-model="fuel_consumption" readonly required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        <input type="text" name="fuel_consumption" v-model="data.fuel_consumption" readonly required class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="col-xs-5 control-label">Underground tank?</label><b style="color: red">*</b>
+                                    <label class="col-xs-5 control-label">Pump Required</label><b style="color: red">*</b>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" name="underground_tank" id="underground_tank1" v-model="data.underground_tank" class="form-check-input" value="1">Yes
+                                            <input type="radio" name="pump_required" id="underground_tank1" v-model="data.pump_required" class="form-check-input" value="1">Yes
                                         </label>
                                     </div>
                                     <div class="form-check">
                                         <label class="form-check-label">
-                                            <input type="radio" class="form-check-input" name='underground_tank' id="underground_tank0" v-model="data.underground_tank" value="0">No
+                                            <input type="radio" class="form-check-input" name='pump_required' id="underground_tank0" v-model="data.pump_required" value="0">No
                                         </label>
                                     </div>
                                 </div>
@@ -95,13 +95,13 @@
                                     <div class="form-check">
                                         <label class="form-check-label">
                                             <input type="radio" id="pump_build_in_1" class="form-check-input" v-model="data.pump_built_in"
-                                                   value="1">Yes
+                                                   value="1" disabled>Yes
                                         </label>
                                     </div>
                                     <div class="form-check">
                                         <label class="form-check-label">
                                             <input type="radio" class="form-check-input" id="pump_build_in_0" v-model="data.pump_built_in"
-                                                   value="0">No
+                                                   value="0" disabled>No
                                         </label>
                                     </div>
                                 </div>
@@ -128,17 +128,17 @@
                                 </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="col-xs-5 control-label">Extra Mission Allowance</label><b style="color: red">*</b>
+                                    <label class="col-xs-5 control-label">Extra Mission Allowance</label>
                                     <div class="col-xs-6">
-                                        <input type="text" name="extra_mission_allowance" v-model="data.extra_mission_allowance" required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        <input type="text" name="extra_mission_allowance" v-model="data.extra_mission_allowance" class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="col-xs-5 control-label">Request Extra Fuel Mission</label><b style="color: red">*</b>
+                                    <label class="col-xs-5 control-label">Request Extra Fuel Mission</label>
                                     <div class="col-xs-6">
-                                        <input type="text" name="extra_mission_allowance" v-model="data.request_extra_fuel_mission" required class="form-control" placeholder="Enter Fuel Consumption" >
+                                        <input type="text" name="extra_mission_allowance" v-model="data.request_extra_fuel_mission" class="form-control" placeholder="Enter Fuel Consumption" >
                                     </div>
                                 </div>
                             </div>
@@ -208,16 +208,17 @@
 @section("script")
     <script>
         const vehicles = @json($vehicles);
+        const deliveries=@json($deliveries);
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/fuel/create.js')) }}"></script>
     <script type="text/javascript">
         $(document).ready(function () {
             $('.show').hide();
-            $('#underground_tank1').click(function () {
+            $('#underground_tank0').click(function () {
                 $('.show').hide();
             });
-            $('#underground_tank0').click(function () {
+            $('#underground_tank1').click(function () {
                 $('.show').show();
             });
             $('#pump_build_in_1').click(function () {
