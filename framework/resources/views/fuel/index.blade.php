@@ -21,15 +21,15 @@
                <div class="card-body">
                    <div class="row">
                        <div class="col-md-6">
-                           <form action="{{route('fuel.index')}}" method="get" class="form-inline pull-left">
-                               <div class="form-group">
-                               <label for="sel1">Sort By ID:</label>
-                               <select class="form-control" name="sort" onchange="this.form.submit()">
-                                   <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>
-                                   <option value="desc" {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>
-                               </select>
-                               </div>
-                           </form>
+{{--                           <form action="{{route('fuel.index')}}" method="get" class="form-inline pull-left">--}}
+{{--                               <div class="form-group">--}}
+{{--                               <label for="sel1">Sort By ID:</label>--}}
+{{--                               <select class="form-control" name="sort" onchange="this.form.submit()">--}}
+{{--                                   <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
+{{--                                   <option value="desc" {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
+{{--                               </select>--}}
+{{--                               </div>--}}
+{{--                           </form>--}}
                        </div>
                        <div class="col-md-6" >
                            <form action="{{route('fuel.index')}}" method="GET" class="form-inline pull-right" id="search_form">
@@ -55,7 +55,9 @@
                        <thead>
                        <tr>
                            <th></th>
-                           <th>Vehicle</th>
+                           <th style="cursor:pointer;"
+                               class="{{ getClassSorting('licence_plate', request('order'), request('sort')) }}"
+                               onclick="location.href = '{{ getUrlOrderAndSort('licence_plate', request('order'), request('sort')) }}';">Vehicle</th>
                            <th>Created Date</th>
                            <th>Prepare By</th>
                            <th>Check By</th>
@@ -95,14 +97,17 @@
                                                <span class="sr-only">Toggle Dropdown</span>
                                            </button>
                                            <div class="dropdown-menu custom" role="menu">
-                                               @if(checkUserPermission($user_per, 'fuel-update'))
                                                    <a class="dropdown-item"
-                                                      href="{{ url("fuel/".$row->id."/edit")}}"><span
-                                                               aria-hidden="true"
-                                                               class="fa fa-edit"
-                                                               style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                      href="{{ url("fuel/".$row->id."/edit")}}">
+                                                           @if(checkUserPermission($user_per, 'fuel-update') && !$row->checked_by && !$row->approved_by)
+                                                               <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                               @lang('fleet.edit')
+                                                           @else
+                                                               <span class="fa fa-info-circle" aria-hidden="true"
+                                                                     style="color:#275380"></span>
+                                                               @lang('fleet.detail')
+                                                           @endif
                                                    </a>
-                                               @endif
                                                @if(checkUserPermission($user_per, 'fuel-delete'))
                                                    <a class="dropdown-item" data-id="" data-toggle="modal"
                                                       data-target="#myModal"><span class="fa fa-trash"

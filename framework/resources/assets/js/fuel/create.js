@@ -64,7 +64,7 @@ new Vue({
 
                 $.confirm({
                     title: 'Message!',
-                    content: 'Can not create vehicle!',
+                    content: 'Can not create fuel!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
