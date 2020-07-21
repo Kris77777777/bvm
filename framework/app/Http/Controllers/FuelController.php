@@ -1,14 +1,10 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Requests\FuelRequest;
-use App\Model\Expense;
-use App\Model\FuelModel;
 use App\Model\CustomerLocation;
 use App\Model\Delivery;
 use App\Model\User;
 use App\Model\VehicleModel;
-use App\Model\Vendor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Model\Fuel;
@@ -23,7 +19,7 @@ class FuelController extends Controller
 //            dump($vehicle->delivery->orders->customer_location);
 //        }
 //        dd('test');
-        $only_columns = ['license_plate'];
+        $only_columns = ['vehicles.license_plate'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'fuels.created_at';
 
@@ -136,8 +132,7 @@ class FuelController extends Controller
                     'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
                 ];
             });
-         $fuel=Fuel::find($id)->first();
-
+         $fuel=Fuel::find($id);
          return view('fuel.edit',['vehicles'=>$vehicles,'deliveries'=>$deliveries,'data'=>$fuel]);
     }
 
@@ -154,7 +149,7 @@ class FuelController extends Controller
             $fuel=Fuel::find($id);
 
             if(!$fuel) {
-                return $this->fail('fuel not found', 200);
+                return $this->fail('fuel not found');
             }
             if($request->pump_required == '1') {
                 $fuel->update([

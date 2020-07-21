@@ -16,7 +16,7 @@ class ProductController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $index['data'] =Product::when(filled(request('search')), function ($q) {
+        $index['data'] =Product::when(request()->has('search'), function ($q) {
 
             $q->where('name','LIKE', '%' . request()->get('search') . '%');
 

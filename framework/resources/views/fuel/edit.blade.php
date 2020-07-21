@@ -194,13 +194,17 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12">
-                                    <button type="submit" class="btn btn-success">Update</button>
+                                    @if(checkUserPermission($user_per, 'fuel-update') && !$data->checked_by && !$data->approved_by)
+                                        {!! Form::submit('Update', ['class' => 'btn btn-success']) !!}
+                                    @endif
                                     @if(!$data->checked_by)
                                         <buttaon class="btn btn-primary" type="button" data-target="#checkedModal" data-toggle="modal">Checked</buttaon>
                                     @elseif(!$data->approved_by)
                                         <button class="btn btn-success" type="button" data-target="#approveModal" data-toggle="modal">Approve</button>
                                     @endif
-                                    <a href="{{route('fuel.index')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                                    <a href="{{url("/vehicle-inspection")}}">&nbsp
+                                        <button type="button" class="btn btn-secondary">Back</button>
+                                    </a>
                                 </div>
                             </div>
                         </form>
@@ -217,7 +221,7 @@
                                             </button>
                                         </div>
                                         <div class="modal-body">
-                                            <p>Are you sure you have checked this vehicle inspection?</p>
+                                            <p>Are you sure you want to checked this fuel?</p>
                                         </div>
                                         <div class="modal-footer">
                                             <form action="{{ url('fuel/checked/' . $data->id) }}"
@@ -243,7 +247,7 @@
                                             </button>
                                         </div>
                                         <div class="modal-body">
-                                            <p>Are you sure you want to approve this vehicle inspection?</p>
+                                            <p>Are you sure you want to approve this fuel?</p>
                                         </div>
                                         <div class="modal-footer">
                                             <form action="{{ url('fuel/approve/' . $data->id) }}"
@@ -273,6 +277,10 @@
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/fuel/edit.js')) }}"></script>
+    <script>
+        $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
+        $("#delivery_id").select2({placeholder: 'Select Delivery ID'});
+    </script>
      <script>
          $(document).ready(function () {
              $('.show').hide();
@@ -291,9 +299,5 @@
                  $('#pump_consumtion').html("Pump Consumption  (EA 92)")
              });
          });
-         $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
-         $("#delivery_id").select2({placeholder: 'Select Delivery ID'});
-         $("#check_by").select2({placeholder: 'Select Check By'});
-         $("#approved_by").select2({placeholder: 'Select Approved By'});
     </script>
 @endsection
