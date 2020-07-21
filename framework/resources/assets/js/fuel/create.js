@@ -18,6 +18,7 @@ new Vue({
         'vehicles':vehicles,
         'deliveries':deliveries,
     },
+
     methods: {
         getFuelForMission(){
             if(this.data.fuel_consumption && this.data.trip_distance &&this.data.pump_required == "1") {

@@ -6,12 +6,12 @@ new Vue({
         'deliveries':deliveries,
     },
     mounted(){
-            if(this.data.fuel_consumption && this.data.trip_distance &&this.data.pump_required == "1") {
-                this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
-            }
-            if(this.data.trip_distance && this.data.fuel_consumption &&this.data.pump_required=="0") {
-
-                this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
+            if(this.data.fuel_consumption && this.data.trip_distance) {
+                if(this.data.pump_required == "1") {
+                    this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
+                } else {
+                    this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
+                }
             }
 
             let fuelConsumption=this.vehicles.find(x=>x.id==this.data.vehicle_id);
@@ -93,6 +93,6 @@ new Vue({
         },
         'data.pump_required' (){
             this.getFuelForMission();
-        }
+        },
     }
 });
