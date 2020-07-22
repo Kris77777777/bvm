@@ -112,7 +112,9 @@ class FuelController extends Controller
     public function edit($id){
         $vehicles = VehicleModel::whereIn_service("1")->get();
 
-        $deliveries = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')->get()
+        $deliveries = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')
+            ->doesntHave('fuel')->orWhere('id', $id)
+            ->get()
             ->map(function($delivery) {
                 $customer_locations = CustomerLocation::whereIn('id', $delivery->orders->pluck('customer_location_id'))->get();
 
