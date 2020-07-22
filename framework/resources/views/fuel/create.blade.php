@@ -51,10 +51,8 @@
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
                                             style="color: red">*</b>
                                     <select id="delivery_id" name="delivery_id" @change="getTripDistance" v-select2 v-model="data.delivery_id" class="form-control" required>
-                                        @foreach($deliveries as $delivery)
                                         <option value="">-</option>
-                                        <option value="{{$delivery->id}}">{{$delivery->id}}</option>
-                                        @endforeach
+                                        <option v-for="delivery in filtered_deliveries" :value="delivery.id">@{{delivery.id}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -115,7 +113,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fuel for Mission</label><b style="color: red">*</b>
-                                    <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission"readonly class="form-control">
+                                    <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission" class="form-control">
                                 </div>
                             </div>
                                 <div class="col-md-6">

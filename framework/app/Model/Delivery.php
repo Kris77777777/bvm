@@ -50,6 +50,10 @@ class Delivery extends Model
         return $this->belongsTo(Direction::class)->withTrashed();
     }
 
+    public function fuel(){
+        return $this->hasone(Fuel::class);
+    }
+
     public function trackings()
     {
         return $this->morphMany(Tracking::class, 'trackingable');

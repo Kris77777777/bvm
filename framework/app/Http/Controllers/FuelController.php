@@ -15,10 +15,6 @@ class FuelController extends Controller
     public function index()
     {
 
-//        foreach($vehicles as $vehicle){
-//            dump($vehicle->delivery->orders->customer_location);
-//        }
-//        dd('test');
         $only_columns = ['vehicles.license_plate'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'fuels.created_at';
@@ -46,23 +42,17 @@ class FuelController extends Controller
     {
         $data['vehicles'] = VehicleModel::whereIn_service("1")->get();
 
-        $data['deliveries'] = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')->get()
+        $data['deliveries'] = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')->doesntHave('fuel')->get()
                                         ->map(function($delivery) {
                                             $customer_locations = CustomerLocation::whereIn('id', $delivery->orders->pluck('customer_location_id'))->get();
                                             
                                             return (object) [
-                                                'id' => $delivery->id,
+                                                'id' => $delivery->id,                                                'id' => $delivery->id,
+                                                'vehicle_id' => $delivery->vehicle_id,
                                                 'km' => $customer_locations->sortByDesc('km')->first()->km ?? 0,
                                                 'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
                                             ];
                                         });
-
-//        foreach ($data['deliveries'] as $delivery)
-//        {
-//            foreach($delivery->bookings as $cusotomer){
-//                dump($cusotomer->customer->customer_locations);
-//            }
-//        }
 
         $data['users']=User::with('roles')->get();
 
@@ -128,6 +118,7 @@ class FuelController extends Controller
 
                 return (object) [
                     'id' => $delivery->id,
+                    'vehicle_id' => $delivery->vehicle_id,
                     'km' => $customer_locations->sortByDesc('km')->first()->km ?? 0,
                     'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
                 ];

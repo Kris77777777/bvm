@@ -49,12 +49,17 @@
                                     <div class="form-group">
                                         {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
                                                 style="color: red">*</b>
-                                        <select id="delivery_id" name="delivery_id" @change="getTripDistance" v-select2 v-model="data.delivery_id" class="form-control" required>
-                                            @foreach($deliveries as $delivery)
+                                            <select id="delivery_id" name="delivery_id" @change="getTripDistance" v-select2 v-model="data.delivery_id" class="form-control" required>
                                                 <option value="">-</option>
-                                                <option value="{{$delivery->id}}">{{$delivery->id}}</option>
-                                            @endforeach
-                                        </select>
+                                                <option v-for="delivery in filtered_deliveries" :value="delivery.id">@{{delivery.id}}</option>
+                                            </select>
+{{--                                        --}}
+{{--                                        <select id="delivery_id" name="delivery_id" @change="getTripDistance" v-select2 v-model="data.delivery_id" class="form-control" required>--}}
+{{--                                            @foreach($deliveries as $delivery)--}}
+{{--                                                <option value="">-</option>--}}
+{{--                                                <option value="{{$delivery->id}}">{{$delivery->id}}</option>--}}
+{{--                                            @endforeach--}}
+{{--                                        </select>--}}
                                     </div>
                                 </div>
                                 {{--                            <div class="col-md-6">--}}
@@ -114,7 +119,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Fuel for Mission</label><b style="color: red">*</b>
-                                        <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission"readonly class="form-control">
+                                        <input type="text" v-model="data.fuel_for_mission" id="fuel_for_mission" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -283,21 +288,21 @@
     </script>
      <script>
          $(document).ready(function () {
-             $('.show').hide();
-             $('#underground_tank0').click(function () {
-                 $('.show').hide();
-             });
-             $('#underground_tank1').click(function () {
-                 $('.show').show();
-             });
-             $('#pump_build_in_1').click(function () {
-                 $('#pump_consumtion').html("Pump Consumption (DO)");
-             });
-
-             $('#pump_build_in_0').click(function () {
-
-                 $('#pump_consumtion').html("Pump Consumption  (EA 92)")
-             });
+             // $('.show').hide();
+             // $('#underground_tank0').click(function () {
+             //     $('.show').hide();
+             // });
+             // $('#underground_tank1').click(function () {
+             //     $('.show').show();
+             // });
+             // $('#pump_build_in_1').click(function () {
+             //     $('#pump_consumtion').html("Pump Consumption (DO)");
+             // });
+             //
+             // $('#pump_build_in_0').click(function () {
+             //
+             //     $('#pump_consumtion').html("Pump Consumption  (EA 92)")
+             // });
          });
     </script>
 @endsection

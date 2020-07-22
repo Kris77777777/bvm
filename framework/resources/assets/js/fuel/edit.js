@@ -6,31 +6,47 @@ new Vue({
         'deliveries':deliveries,
     },
     mounted(){
-            if(this.data.fuel_consumption && this.data.trip_distance) {
-                if(this.data.pump_required == "1") {
-                    this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
-                } else {
-                    this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
-                }
+
+        if(this.data.fuel_consumption && this.data.trip_distance && this.data.pump_required == "1") {
+            $('.show').show();
+            if(this.data.pump_built_in == '0'){
+                $('#pump_consumtion').html("Pump Consumption  (EA 92)")
+                this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + "("+this.data.pump_consumption+")";
             }
+            else {
+                $('#pump_consumtion').html("Pump Consumption (DO)");
+                this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) * parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
+            }
+        }
+        if(this.data.trip_distance && this.data.fuel_consumption && this.data.pump_required=="0") {
+            $('.show').hide();
+            this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
+        }
 
             let fuelConsumption=this.vehicles.find(x=>x.id==this.data.vehicle_id);
             this.data.fuel_consumption=fuelConsumption.fuel_consumption;
-            this.data.pump_built_in = fuelConsumption.pump_built_in;
+            this.data.pump_built_in fuel_for_mission= fuelConsumption.pump_built_in;
             this.data.pump_consumption=fuelConsumption.pump_consumption;
 
             let delivery=this.deliveries.find(x=>x.id==this.data.delivery_id);
             this.data.trip_distance=delivery.km;
             this.data.default_mission_allowance=delivery.mission_allowance;
-
     },
     methods: {
         getFuelForMission(){
-            if(this.data.fuel_consumption && this.data.trip_distance &&this.data.pump_required == "1") {
-                this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
+            if(this.data.fuel_consumption && this.data.trip_distance && this.data.pump_required == "1") {
+                $('.show').show();
+                if(this.data.pump_built_in == '0'){
+                    $('#pump_consumtion').html("Pump Consumption  (EA 92)")
+                    this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + "("+this.data.pump_consumption+")";
+                }
+                else {
+                    $('#pump_consumtion').html("Pump Consumption (DO)");
+                    this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) * parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
+                }
             }
             if(this.data.trip_distance && this.data.fuel_consumption &&this.data.pump_required=="0") {
-
+                $('.show').hide();
                 this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
             }
         },
@@ -47,7 +63,6 @@ new Vue({
             this.data.default_mission_allowance=delivery.mission_allowance;
         },
         submit() {
-
             axios.post(url+`/fuel/${data.id}/update`,this.data
             ).then(res => {
                 if(res.data.success) {
@@ -94,5 +109,14 @@ new Vue({
         'data.pump_required' (){
             this.getFuelForMission();
         },
+        'data.vehicle_id' () {
+            this.data.delivery_id =null;
+            $("#delivery_id").val(null).trigger('change');
+        }
+    },
+    computed: {
+        filtered_deliveries() {
+            return this.deliveries.filter(delivery => delivery.vehicle_id == this.data.vehicle_id);
+        }
     }
 });
