@@ -25,7 +25,7 @@ new Vue({
 
             let fuelConsumption=this.vehicles.find(x=>x.id==this.data.vehicle_id);
             this.data.fuel_consumption=fuelConsumption.fuel_consumption;
-            this.data.pump_built_in fuel_for_mission= fuelConsumption.pump_built_in;
+            this.data.pump_built_in = fuelConsumption.pump_built_in;
             this.data.pump_consumption=fuelConsumption.pump_consumption;
 
             let delivery=this.deliveries.find(x=>x.id==this.data.delivery_id);
