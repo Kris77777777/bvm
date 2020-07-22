@@ -63,6 +63,7 @@ new Vue({
             this.data.default_mission_allowance=delivery.mission_allowance;
         },
         submit() {
+            this.data.fuel_for_mission=$('#fuel_for_mission').val();
             axios.post(url+`/fuel/${data.id}/update`,this.data
             ).then(res => {
                 if(res.data.success) {
