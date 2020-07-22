@@ -165,18 +165,18 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Mission Allowance</label><b style="color: red">*</b>
-                                    <input type="number" class="form-control" v-model="data.mission_allowance" required>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
                                     <label>Direction</label><br>
                                     <select style="color:black;" class="form-control direction_select2" v-select2 v-model="data.direction_id" name="direction_id" id="direction_id" required>
                                         @foreach($directions as $direction)
                                             <option value="{{$direction->id}}"  @if(in_array($customer_location->direction_id,$directions->pluck('id')->toArray())) selected @endif>{{$direction->name}}</option>
                                         @endforeach
                                     </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Mission Allowance</label><b style="color: red">*</b>
+                                    <input type="number" class="form-control" v-model="data.mission_allowance" required>
                                 </div>
                             </div>
                         </div>
