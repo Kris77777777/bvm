@@ -113,8 +113,8 @@ class FuelController extends Controller
         $vehicles = VehicleModel::whereIn_service("1")->get();
 
         $deliveries = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')
-            ->where(function ($q) use($id){
-                $q->WhereDoesntHave('fuel')->orWhere('id',$id);
+            ->WhereDoesntHave('fuel', function ($q) use($id) {
+                $q->where('id', '<>', $id);
             })
 //            ->doesntHave('fuel')->orWhereHas('fuel',function ($q) use($id){
 //                $q->find($id);
