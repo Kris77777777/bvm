@@ -9,6 +9,6 @@ class TrimStrings extends BaseTrimmer {
 	protected $except = [
 		'password',
 		'password_confirmation',
-        'search'
+//        'search'
 	];
 }
