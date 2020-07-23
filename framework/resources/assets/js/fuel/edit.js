@@ -11,16 +11,16 @@ new Vue({
             $('.show').show();
             if(this.data.pump_built_in == '0'){
                 $('#pump_consumtion').html("Pump Consumption  (EA 92)")
-                this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + "("+this.data.pump_consumption+")";
+                // this.data.fuel_for_mission =  parseFloat(this.data.fuel_consumption)* parseFloat(this.data.trip_distance) + "("+this.data.pump_consumption+")";
             }
             else {
                 $('#pump_consumtion').html("Pump Consumption (DO)");
-                this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) * parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
+                // this.data.fuel_for_mission = parseFloat(this.data.fuel_consumption) * parseFloat(this.data.trip_distance) + parseFloat(this.data.pump_consumption);
             }
         }
         if(this.data.trip_distance && this.data.fuel_consumption && this.data.pump_required=="0") {
             $('.show').hide();
-            this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
+            // this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
         }
 
             let fuelConsumption=this.vehicles.find(x=>x.id==this.data.vehicle_id);
