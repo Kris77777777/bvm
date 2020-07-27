@@ -90,33 +90,51 @@
                                            ">{{ $row->approved_by ? 'Approved' : ($row->checked_by ? 'Checked' : 'Pending') }}
                                    </td>
                                    <td>
-                                       <div class="btn-group">
-                                           <button type="button" class="btn btn-info dropdown-toggle"
-                                                   data-toggle="dropdown">
-                                               <span class="fa fa-gear"></span>
-                                               <span class="sr-only">Toggle Dropdown</span>
-                                           </button>
-                                           <div class="dropdown-menu custom" role="menu">
-                                                   <a class="dropdown-item"
-                                                      href="{{ url("fuel/".$row->id."/edit")}}">
-                                                           @if(checkUserPermission($user_per, 'fuel-update') && !$row->checked_by && !$row->approved_by)
-                                                               <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                                               @lang('fleet.edit')
-                                                           @else
-                                                               <span class="fa fa-info-circle" aria-hidden="true"
-                                                                     style="color:#275380"></span>
-                                                               @lang('fleet.detail')
-                                                           @endif
-                                                   </a>
-                                               @if(checkUserPermission($user_per, 'fuel-delete'))
-                                                   <a class="dropdown-item" data-id="" data-toggle="modal"
-                                                      data-target="#myModal"><span class="fa fa-trash"
-                                                                                   aria-hidden="true"
-                                                                                   style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                   </a>
+                                           <a href="{{ url("fuel/".$row->id."/edit")}}">
+                                               @if(checkUserPermission($user_per, 'fuel-update') && !$row->checked_by && !$row->approved_by)
+                                                   <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                               @else
+                                                   <span class="fa fa-info-circle" aria-hidden="true"
+                                                         style="color:#275380"></span>
                                                @endif
-                                           </div>
-                                       </div>
+                                           </a>
+                                           @if(checkUserPermission($user_per, 'fuel-delete'))
+                                               <i>|</i>
+                                               <a data-id="" data-toggle="modal"
+                                                  data-target="#myModal" href="#"><span class="fa fa-trash"
+                                                                               aria-hidden="true"
+                                                                               style="color: #dd4b39"></span>
+                                               </a>
+                                           @endif
+
+
+{{--                                       <div class="btn-group">--}}
+{{--                                           <button type="button" class="btn btn-success dropdown-toggle"--}}
+{{--                                                   data-toggle="dropdown">--}}
+{{--                                               <span class="fa fa-gear"></span>--}}
+{{--                                               <span class="sr-only">Toggle Dropdown</span>--}}
+{{--                                           </button>--}}
+{{--                                           <div class="dropdown-menu custom" role="menu">--}}
+{{--                                                   <a class="dropdown-item"--}}
+{{--                                                      href="{{ url("fuel/".$row->id."/edit")}}">--}}
+{{--                                                           @if(checkUserPermission($user_per, 'fuel-update') && !$row->checked_by && !$row->approved_by)--}}
+{{--                                                               <span class="fa fa-edit" style="color:#f0ad4e"></span>--}}
+{{--                                                               @lang('fleet.edit')--}}
+{{--                                                           @else--}}
+{{--                                                               <span class="fa fa-info-circle" aria-hidden="true"--}}
+{{--                                                                     style="color:#275380"></span>--}}
+{{--                                                               @lang('fleet.detail')--}}
+{{--                                                           @endif--}}
+{{--                                                   </a>--}}
+{{--                                               @if(checkUserPermission($user_per, 'fuel-delete'))--}}
+{{--                                                   <a class="dropdown-item" data-id="" data-toggle="modal"--}}
+{{--                                                      data-target="#myModal"><span class="fa fa-trash"--}}
+{{--                                                                                   aria-hidden="true"--}}
+{{--                                                                                   style="color: #dd4b39"></span> @lang('fleet.delete')--}}
+{{--                                                   </a>--}}
+{{--                                               @endif--}}
+{{--                                           </div>--}}
+{{--                                       </div>--}}
 
                                        <div id="myModal" class="modal fade" role="dialog">
                                            <div class="modal-dialog">
