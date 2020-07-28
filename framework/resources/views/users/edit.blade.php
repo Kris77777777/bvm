@@ -131,7 +131,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>Profile image</label>
+                                <label>Profile Image</label>
 
                                 <br>
                                 <input class="form-control" type="file" name="profile_image" accept=".png, .jpg, .jpeg" onchange="openFileProfileImage(event)"><br>
