@@ -70,8 +70,8 @@ Route::get("/clear_cache", function () {
     Artisan::call('view:clear');
 });
 
-Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth', 'permission:dashboard-read']);
-Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin','permission:report-view']], function () {
+Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth']);
+Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
     Route::prefix('reports')->group(function () {
         Route::prefix('income')->group(function () {
             Route::get('/', 'ReportsController@income');

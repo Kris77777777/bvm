@@ -8,6 +8,7 @@
         }
     </style>
 @endsection
+@if(checkUserPermission($user_per, 'dashboard-read'))
 @section('content')
     @php($modules=unserialize(Auth::user()->getMeta('module')))
     <div class="row">
@@ -21,56 +22,53 @@
                         <input type="hidden" value=" {{ session('password_error') }}" id="password_error">
                     @endif
                     <div class="row">
-                        @if(true || in_array(0,$modules))
-                            <div class="col-lg-4 col-xs-6">
-                                <a href="{{url('users')}}" style="color:black">
-                                    <div class="info-box">
-                                        <span class="info-box-icon bg-info"><i class="fa fa-users"></i></span>
-                                        <div class="info-box-content">
-                                            <span class="info-box-text">@lang('fleet.users')</span>
-                                            <span class="info-box-number">{{$users}}</span>
-                                        </div>
+                        <div class="col-lg-4 col-xs-6">
+                            <a href="{{url('users')}}" style="color:black">
+                                <div class="info-box">
+                                    <span class="info-box-icon bg-info"><i class="fa fa-users"></i></span>
+                                    <div class="info-box-content">
+                                        <span class="info-box-text">@lang('fleet.users')</span>
+                                        <span class="info-box-number">{{$users}}</span>
                                     </div>
-                                </a>
-                            </div>
-                            <div class="col-lg-4 col-xs-6">
-                                <a href="{{url('drivers')}}" style="color:black">
-                                    <div class="info-box">
-                                        <span class="info-box-icon bg-success"><i class="fa fa-id-card"></i></span>
-                                        <div class="info-box-content">
-                                            <span class="info-box-text">@lang('fleet.drivers')</span>
-                                            <span class="info-box-number">{{$drivers}}</span>
-                                        </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 col-xs-6">
+                            <a href="{{url('drivers')}}" style="color:black">
+                                <div class="info-box">
+                                    <span class="info-box-icon bg-success"><i class="fa fa-id-card"></i></span>
+                                    <div class="info-box-content">
+                                        <span class="info-box-text">@lang('fleet.drivers')</span>
+                                        <span class="info-box-number">{{$drivers}}</span>
                                     </div>
-                                </a>
-                            </div>
-                        @endif
-                        @if(true || in_array(3,$modules))
-                            <div class="col-lg-4 col-xs-6">
-                                <a href="{{url('bookings')}}" style="color:black">
-                                    <div class="info-box">
-                                        <span class="info-box-icon bg-danger"><i class="fa fa-book"></i></span>
-                                        <div class="info-box-content">
-                                            <span class="info-box-text">@lang('fleet.bookings')</span>
-                                            <span class="info-box-number">{{$bookings}}</span>
-                                        </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 col-xs-6">
+                            <a href="{{url('bookings')}}" style="color:black">
+                                <div class="info-box">
+                                    <span class="info-box-icon bg-danger"><i class="fa fa-book"></i></span>
+                                    <div class="info-box-content">
+                                        <span class="info-box-text">@lang('fleet.bookings')</span>
+                                        <span class="info-box-number">{{$bookings}}</span>
                                     </div>
-                                </a>
-                            </div>
-                        @endif
-                        @if(true || in_array(1,$modules))
-                            <div class="col-lg-4 col-xs-6">
-                                <a href="{{url('vehicles')}}" style="color:black">
-                                    <div class="info-box">
-                                        <span class="info-box-icon bg-info"><i class="fa fa-taxi"></i></span>
-                                        <div class="info-box-content">
-                                            <span class="info-box-text">@lang('fleet.vehicles')</span>
-                                            <span class="info-box-number">{{$vehicles}}</span>
-                                        </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 col-xs-6">
+                            <a href="{{url('vehicles')}}" style="color:black">
+                                <div class="info-box">
+                                    <span class="info-box-icon bg-info"><i class="fa fa-taxi"></i></span>
+                                    <div class="info-box-content">
+                                        <span class="info-box-text">@lang('fleet.vehicles')</span>
+                                        <span class="info-box-number">{{$vehicles}}</span>
                                     </div>
-                                </a>
-                            </div>
-                        @endif
+                                </div>
+                            </a>
+                        </div>
                         {{--                        @if(true || in_array(2,$modules))--}}
                         {{--                            <div class="col-lg-4 col-xs-6">--}}
                         {{--                                <div class="inf
@@ -646,3 +644,4 @@ c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-
 
     </script>
 @endsection
+@endif
