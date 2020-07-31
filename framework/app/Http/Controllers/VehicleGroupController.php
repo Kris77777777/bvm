@@ -36,7 +36,7 @@ class VehicleGroupController extends Controller {
 		$group = new VehicleGroupModel();
 		$group->name = $request->get('name');
 		$group->description = $request->get('description');
-		$group->note = $request->get('note');
+//		$group->note = $request->get('note');
 		$group->save();
 		return redirect()->route('vehicle_group.index');
 	}
@@ -52,7 +52,7 @@ class VehicleGroupController extends Controller {
 		$group = VehicleGroupModel::find($request->get('id'));
 		$group->name = $request->get('name');
 		$group->description = $request->get('description');
-		$group->note = $request->get('note');
+//		$group->note = $request->get('note');
 		$group->save();
 		return redirect()->route('vehicle_group.index');
 

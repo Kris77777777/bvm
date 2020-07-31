@@ -37,23 +37,22 @@
 
     </div>
   </div>
-    <div class="col-md-6">
-    <div class="form-group">
-     {!! Form::label('description',__('fleet.description'), ['class' => 'form-label']) !!}
-     {!! Form::text('description',$data->description,['class'=>'form-control']) !!}
 
-    </div>
-    </div>
 </div>
     <div class="row">
         <div class="col-md-6">
-     <div class="form-group">
-       {!! Form::label('note',__('fleet.note'), ['class' => 'form-label']) !!}
-       {!! Form::textarea('note',$data->note,['class'=>'form-control','size'=>'30x2']) !!}
-    </div>
+{{--     <div class="form-group">--}}
+{{--       {!! Form::label('note',__('fleet.note'), ['class' => 'form-label']) !!}--}}
+{{--       {!! Form::textarea('note',$data->note,['class'=>'form-control','size'=>'30x2']) !!}--}}
+{{--    </div>--}}
+
+                <div class="form-group">
+                    {!! Form::label('description',__('fleet.description'), ['class' => 'form-label']) !!}
+                    {!! Form::textarea('description',$data->description,['class'=>'form-control','size'=>'30x2']) !!}
+                </div>
 
   </div>
-    </div>
+{{--    </div>--}}
 </div>
 <div class="row">
 <div class="col-md-12">
