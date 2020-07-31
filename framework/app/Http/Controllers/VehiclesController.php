@@ -197,7 +197,7 @@ class VehiclesController extends Controller {
 //		} else {
 //			$user->in_service = 0;
 //		}
-            $user->int_mileage = $request->get("int_mileage");
+//            $user->int_mileage = $request->get("int_mileage");
             $user->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
             $user->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
             $user->udf = serialize($request->get('udf'));
@@ -229,7 +229,7 @@ class VehiclesController extends Controller {
                 'license_expiry_date' => 'required',
                 'register_expiry_date' => 'required',
                 'license_plate' => 'required|unique:vehicles',
-                'int_mileage' => 'required|alpha_num',
+//                'int_mileage' => 'required|alpha_num',
                 'maximum_delivery_distance'=>'',
                 'fuel_consumption'=>'required',
                 'pump_built_in'=>'required',
@@ -254,7 +254,7 @@ class VehiclesController extends Controller {
                 'color' => $request->get("color"),
                 'vin' => $request->get("vin"),
                 'license_plate' => $request->get("license_plate"),
-                'int_mileage' => $request->get("int_mileage"),
+//                'int_mileage' => $request->get("int_mileage"),
                 'group_id' => $request->get('vehicle_group'),
                 'user_id' => $request->get('user_id'),
                 'lic_exp_date' => formatDateBack($request->get('license_expiry_date')),

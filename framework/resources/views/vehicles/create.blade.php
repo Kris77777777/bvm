@@ -216,16 +216,16 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}
-                                    <b style="color: red">*</b>
-                                    <div class="col-xs-6">
-                                        {{--                                    {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}--}}
-                                        <input type="number" class="form-control" v-model="data.int_mileage" required>
-                                    </div>
-                                </div>
-                            </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--                                    <b style="color: red">*</b>--}}
+{{--                                    <div class="col-xs-6">--}}
+{{--                                        --}}{{--                                    {!! Form::number('int_mileage', null,['class' => 'form-control','required']) !!}--}}
+{{--                                        <input type="number" class="form-control" v-model="data.int_mileage" required>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
@@ -251,7 +251,7 @@
                             {{--                        </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
+                                    {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
                                     <div class="col-xs-6">
                                         {{--                                    <input type="file" @change="uploadImage" id="vehicle_image" name="vehicle_image" accept=".png, .jpg, .jpeg" class="form-control">--}}
                                         <input type="file" @change="uploadImage" id="vehicle_image" name="vehicle_image"
@@ -259,22 +259,22 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}
-                                        </div>
-                                        <div class="col-ms-6" style="margin-left: -140px">
-                                            <label class="switch">
-                                                <input type="checkbox" v-model="data.in_service" name="in_service"
-                                                       value="1">
-                                                <span class="slider round"></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <div class="row">--}}
+{{--                                        <div class="col-md-6">--}}
+{{--                                            {!! Form::label('in_service', __('fleet.service'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--                                        </div>--}}
+{{--                                        <div class="col-ms-6" style="margin-left: -140px">--}}
+{{--                                            <label class="switch">--}}
+{{--                                                <input type="checkbox" v-model="data.in_service" name="in_service"--}}
+{{--                                                       value="1">--}}
+{{--                                                <span class="slider round"></span>--}}
+{{--                                            </label>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}
