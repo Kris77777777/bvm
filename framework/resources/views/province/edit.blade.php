@@ -30,7 +30,7 @@
                         </div>
                     @endif
                     <form method="post" class="form-horizontal" action="{{url('province\update')}}"
-                          enctype="multipart/form-data">
+                          enctype="multipart/form-data" id="province_form">
                         {{ csrf_field() }}
                         <div class="card card-success">
                             <div class="card-header">
@@ -104,7 +104,7 @@
                                 </div>
                             </div>
                             <div class="col-md-12">
-                                <button type="submit" class="btn btn-success">Update</button>
+                                <button type="submit" class="btn btn-success" id="submitButton">Update</button>
                                 <a href="{{url('province')}}">
                                     <button type="button" class="btn btn-secondary">Back</button>
                                 </a>
@@ -116,3 +116,16 @@
         </div>
     </div>
 @endsection
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $('#submitButton').click(function () {
+                $(':required:invalid', '#province_form').each(function () {
+                    var id = $('.tab-pane').find(':required:invalid').closest('.tab-pane').attr('id');
+
+                    $('a[href="#' + id + '"]').tab('show');
+                });
+            });
+        });
+    </script>
+    @endsection
