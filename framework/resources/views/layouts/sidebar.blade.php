@@ -972,15 +972,15 @@
                                         </a>
                                     </li>
                                 @endif
-                                @if(checkUserPermission($user_per,'service-create'))
-                                    <li class="nav-item">
-                                        <a href="{{ route('service-reminder.create')}}"
-                                           class="nav-link @if(Request::is('service-reminder/create')) active @endif">
-                                            <i class="fa fa-check-square-o nav-icon"></i>
-                                            <p>@lang('fleet.add_service_reminder')</p>
-                                        </a>
-                                    </li>
-                                @endif
+{{--                                @if(checkUserPermission($user_per,'service-create'))--}}
+{{--                                    <li class="nav-item">--}}
+{{--                                        <a href="{{ route('service-reminder.create')}}"--}}
+{{--                                           class="nav-link @if(Request::is('service-reminder/create')) active @endif">--}}
+{{--                                            <i class="fa fa-check-square-o nav-icon"></i>--}}
+{{--                                            <p>@lang('fleet.add_service_reminder')</p>--}}
+{{--                                        </a>--}}
+{{--                                    </li>--}}
+{{--                                @endif--}}
                                 @if(checkUserPermission($user_per,'service-item-read'))
                                     <li class="nav-item">
                                         <a href="{{ route('service-item.index') }}"
