@@ -5,13 +5,14 @@ namespace App\Model;
 use App\Http\Traits\Api\ProductTrait;
 use App\Http\Traits\ModelHelperTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use ProductTrait, ModelHelperTrait;
+    use ProductTrait,
+        ModelHelperTrait,
+        SoftDeletes;
     
-    protected  $dates=['deleted_at'];
-
     protected $fillable = [
         'name', 'code', 'description','name_kh','status','image', 'qty', 'reserve_qty'
     ];
