@@ -284,7 +284,7 @@
                                                     {{ $booking->id }}
                                                 </td>
                                                 <td><b class="small_head">Product:</b>&nbsp;
-                                                    {{ optional(optional($products[$booking->pivot->product_id])->first())->name }}
+                                                    {{ isset($products[$booking->pivot->product_id]) ?  optional($products[$booking->pivot->product_id]->first())->name : null }}
                                                 </td>
                                                 <td><b class="small_head">Compartment - Amount:</b>&nbsp;
                                                     @if (filled($compartments))
