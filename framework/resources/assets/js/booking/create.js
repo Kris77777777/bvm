@@ -14,6 +14,10 @@ new Vue({
 
     methods: {
         getLocation: function () {
+            while(this.product_compartments.length) {
+                this.removeCompartment(0);
+            }
+
             axios
                 .get(url + '/customers/location/list_by_customer?customer_id=' + this.customer_id)
                 .then(response => {
@@ -101,7 +105,6 @@ new Vue({
         },
 
         checkVehicleNotInProductCompartment(vehicle_id) {
-            console.log(vehicle_id);
           return this.product_compartments.findIndex(product_compartment => {
               return this.compartments.findIndex(compartment => compartment.id === product_compartment.compartment_id && compartment.vehcle_id === vehicle_id) !== -1;
           }) === -1;

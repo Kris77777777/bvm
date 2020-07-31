@@ -164,8 +164,8 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Location Code</th>
-                                        <th>Client No</th>
-                                        <th>Client No Shortcut</th>
+                                        <th>Customer No</th>
+                                        <th>Customer No Shortcut</th>
                                         <th>Sub Client</th>
                                         <th>Logo</th>
                                         <th>Province</th>

@@ -223,13 +223,13 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
-                                        {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
-                                        <div class="col-xs-6">
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('int_mileage', __('fleet.intMileage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>--}}
+{{--                                        <div class="col-xs-6">--}}
 {{--                                            {!! Form::text('int_mileage', $vehicle->int_mileage,['class' => 'form-control','required']) !!}--}}
-                                         <input type="text" class="form-control" v-model="data.int_mileage" required>
-                                        </div>
-                                    </div>
+{{--                                         <input type="text" class="form-control" v-model="data.int_mileage" required>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     <div class="form-group">
                                         {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}<b style="color: red">*</b>
@@ -251,7 +251,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
+                                        {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
                                         <br>
                                             <input type="file" name="vehicle_image" class="form-control" accept=".png, .jpg, .jpeg" @change="uploadImage" onchange="openFileVehicleImage(event)"><br>
 {{--                                        @if($vehicle->vehicle_image != null)--}}

@@ -199,7 +199,7 @@
                             </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Mission Allowance</label><b style="color: red">*</b>
+                                        <label>Mission Allowance ($)</label><b style="color: red">*</b>
                                         <input type="number" class="form-control" v-model="data.mission_allowance" required>
                                     </div>
                                 </div>
