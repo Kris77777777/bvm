@@ -80,9 +80,9 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Vehicle</th>
-                            <th>Registration Number</th>
-                            <th>Meter Reading Outgoing</th>
-                            <th>Meter Reading Incoming</th>
+{{--                            <th>Registration Number</th>--}}
+{{--                            <th>Meter Reading Outgoing</th>--}}
+{{--                            <th>Meter Reading Incoming</th>--}}
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('users.name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('users.name', request('order'), request('sort')) }}';">Created By</th>
@@ -100,9 +100,9 @@
                             <tr>
                                <td class="td">{{ $data->firstItem() + $key }}</td>
                                <td class="td">{{ $list->vehicle->license_plate ?? null }}</td>
-                               <td class="td">{{ $list->registration_number }}</td>
-                               <td class="td">{{number_format($list->meter_reading_outgoing,'2','.',',') }}</td>
-                               <td class="td">{{ number_format($list->meter_reading_incoming,'2','.',',') }}</td>
+{{--                               <td class="td">{{ $list->registration_number }}</td>--}}
+{{--                               <td class="td">{{number_format($list->meter_reading_outgoing,'2','.',',') }}</td>--}}
+{{--                               <td class="td">{{ number_format($list->meter_reading_incoming,'2','.',',') }}</td>--}}
                                <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
                                <td class="td">{{ formatDate($list->created_at) }}</td>
                                <td class="td">{{ $list->checker->name ?? 'N/A' }}</td>

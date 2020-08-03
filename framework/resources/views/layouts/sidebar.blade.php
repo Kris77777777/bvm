@@ -662,7 +662,7 @@
                             @if(checkUserPermission($user_per, 'maintenance-read'))
                                 <li class="nav-item">
                                     <a href="{{ url('maintenance') }}"
-                                       class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance/create')) && !(Request::is('maintenance_type*'))) active @endif">
+                                       class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance_type*'))) active @endif">
                                         <i class="fa fa-cogs nav-icon"></i>
                                         <p>@lang('fleet.manage_maintenance')</p>
                                     </a>
