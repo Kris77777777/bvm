@@ -615,20 +615,22 @@ c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-
 
 @section('script')
     <script type="text/javascript">
-
-        var status= document.getElementById('password_error').value;
-        if(status) {
-            $.confirm({
-                title: 'Message!',
-                content: status,
-                type: 'green',
-                typeAnimated: true,
-                buttons: {
-                    close: {
-                        text: 'Close',
-                    },
-                }
-            });
+        if(document.getElementById('password_error')) {
+            var status= document.getElementById('password_error').value;
+            
+            if(status) {
+                $.confirm({
+                    title: 'Message!',
+                    content: status,
+                    type: 'green',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
+                });
+            }
         }
 
         $("#year").on("change", function () {
