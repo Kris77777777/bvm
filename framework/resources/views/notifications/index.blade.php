@@ -85,14 +85,16 @@
                                         <td></td>
                                         <td></td>
                                     @endif
-                                    @php($data = json_decode($notification->data))
-                                    @php ($from = \Carbon\Carbon::createFromFormat('Y-m-d', $data->date))
-                                    @php ($diff_in_days = $to->diffInDays($from))
                                     <td>
-                                        @if($diff_in_days >= 0)
-                                            {{$diff_in_days}}
-                                        @else
-                                            <span class="text-danger">Expired</span>
+                                        @if(in_array($notification->type, ['service_reminder', 'renew_vehicle_insurance', 'renew_vehicle_licence', 'renew_vehicle_register', 'renew_driver_licence']))
+                                            @php($data = json_decode($notification->data))
+                                            @php ($from = \Carbon\Carbon::createFromFormat('Y-m-d', $data->date))
+                                            @php ($diff_in_days = $to->diffInDays($from))
+                                            @if($diff_in_days >= 0)
+                                                {{$diff_in_days}}
+                                            @else
+                                                <span class="text-danger">Expired</span>
+                                            @endif
                                         @endif
                                     </td>
                                     <td>

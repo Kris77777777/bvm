@@ -144,7 +144,7 @@ class NotificationLib
 
         foreach ($user_ids as $user_id) {
             NotificationUser::create([
-                'notification_id' => $notification->id,
+                'not_id' => $notification->id,
                 'user_id' => $user_id,
                 'user_type' => $user_class
             ]);

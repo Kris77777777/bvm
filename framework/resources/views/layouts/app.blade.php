@@ -8,8 +8,11 @@
     }
     </style>
     <body class="hold-transition sidebar-mini">
-        @php($user = auth()->user()->load('unread_notification_users.notification'))
-
+        <?php
+            $user = auth()->user()->load(['unread_notification_users' => function($q) {
+                $q->has('notification');
+            }, 'unread_notification_users.notification']);
+        ?>
         {!! Form::hidden('loggedinuser',$user->id,['id'=>'loggedinuser']) !!}
         {!! Form::hidden('user_type',$user->user_type,['id'=>'user_type']) !!}
         <div class="wrapper">
@@ -41,7 +44,7 @@
 {{--                        </div>--}}
 {{--                    </li>--}}
 
-                    <!-- Notifications Dropdown Menu -->
+                    {{-- <!-- Notifications Dropdown Menu -->
                     @if($user->user_type=="S")
                         @php($r = 0)
                         @php($i = 0)
@@ -68,6 +71,7 @@
                                 <i class="fa fa-bell-o"></i>
                                 <span class="badge badge-warning navbar-badge">@if($n>0) {{$n}} @endif</span>
                             </a>
+                            
                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                                 <a href="{{ url('notifications') }}">
                                     @if($n>0)<span class="dropdown-item dropdown-header"> {{$n}} Notifications </span>
@@ -99,7 +103,36 @@
                                 </a>
                             </div>
                         </li>
-                    @endif
+                    @endif --}}
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" data-toggle="dropdown" href="#">
+                            <i class="fa fa-bell-o"></i>
+                            <span class="badge badge-warning navbar-badge">{{ $user->unread_notification_users->count() }}</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                            <a href="{{ url('notifications') }}">
+                                <span class="dropdown-item dropdown-header"> {{ $user->unread_notification_users->count() }} Notifications </span>
+                            </a>
+                            @foreach ($user->unread_notification_users as $item)
+                                @if(isset($item->notification))
+                                    <?php
+                                        switch ($item->notification->type) {
+                                            case 'booking':
+                                                $url = url("booking/{$item->notification->type_id}/edit");
+                                                break;
+                                            default:
+                                                $url = '#';
+                                                break;
+                                        }
+                                    ?>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="{{$url}}" class="dropdown-item" style="white-space: pre-wrap"><i class="fa fa-clock-o mr-2"></i>{{ $item->notification->title_en . ': ' . $item->notification->content_en }}</a>
+                                @endif
+                            @endforeach
+                        </div>
+                    </li>
+                    
                     <!-- logout -->
                     <li class="nav-item dropdown">
                         <a class="nav-link" data-toggle="dropdown" href="#">
