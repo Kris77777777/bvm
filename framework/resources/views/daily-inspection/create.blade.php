@@ -38,30 +38,30 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Registration Number</label><b style="color: red">*</b>
-                                <div class="input-group">
-                                    {!! Form::text('registration_number',old('registration_number'),['class'=>'form-control', 'required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Meter Reading Outgoing (km)</label><b style="color: red">*</b>
-                                <div class="input-group">
-                                    {!! Form::number('meter_reading_outgoing', old('meter_reading_outgoing'),['class'=>'form-control', 'required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Meter Reading Incoming (km)</label><b style="color: red">*</b>
-                                <div class="input-group">
-                                    {!! Form::number('meter_reading_incoming', old('meter_reading_incoming'),['class'=>'form-control', 'required']) !!}
-                                </div>
-                            </div>
-                        </div>
+{{--                        <div class="col-md-6">--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label>Registration Number</label><b style="color: red">*</b>--}}
+{{--                                <div class="input-group">--}}
+{{--                                    {!! Form::text('registration_number',old('registration_number'),['class'=>'form-control', 'required']) !!}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        <div class="col-md-6">--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label>Meter Reading Outgoing (km)</label><b style="color: red">*</b>--}}
+{{--                                <div class="input-group">--}}
+{{--                                    {!! Form::number('meter_reading_outgoing', old('meter_reading_outgoing'),['class'=>'form-control', 'required']) !!}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        <div class="col-md-6">--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label>Meter Reading Incoming (km)</label><b style="color: red">*</b>--}}
+{{--                                <div class="input-group">--}}
+{{--                                    {!! Form::number('meter_reading_incoming', old('meter_reading_incoming'),['class'=>'form-control', 'required']) !!}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Note</label>

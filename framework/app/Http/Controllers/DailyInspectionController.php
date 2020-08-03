@@ -72,14 +72,16 @@ class DailyInspectionController extends Controller
         DB::beginTransaction();
         $request->validate([
             'vehicle_id' => 'required',
-            'registration_number' => 'required',
-            'meter_reading_outgoing' => 'required|numeric',
-            'meter_reading_incoming' => 'required|numeric',
+//            'registration_number' => 'required',
+//            'meter_reading_outgoing' => 'required|numeric',
+//            'meter_reading_incoming' => 'required|numeric',
         ], [
             'vehicle_id.required' => 'The vehicle field is required.'
         ]);
 
-        $daily_inspection = DailyInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note') + ['created_by' => auth()->user()->id]);
+        $daily_inspection = DailyInspection::create($request->only('vehicle_id',
+//                'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming',
+                'note') + ['created_by' => auth()->user()->id]);
         if(blank($request->question_ids )){
             Session::put('warning', true);
 
@@ -106,16 +108,18 @@ class DailyInspectionController extends Controller
         DB::beginTransaction();
         $request->validate([
             'vehicle_id' => 'required',
-            'registration_number' => 'required',
-            'meter_reading_outgoing' => 'required|numeric',
-            'meter_reading_incoming' => 'required|numeric',
+//            'registration_number' => 'required',
+//            'meter_reading_outgoing' => 'required|numeric',
+//            'meter_reading_incoming' => 'required|numeric',
         ], [
             'vehicle_id.required' => 'The vehicle field is required.'
         ]);
 
         $daily_inspection = DailyInspection::whereNull('checked_by')->whereNull('approved_by')->findOrFail($id);
 
-        $daily_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note'));
+        $daily_inspection->update($request->only('vehicle_id',
+//            'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming',
+            'note'));
 
         $data= [];
         foreach ($request->question_ids as $key => $question_id)
