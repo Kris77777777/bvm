@@ -33,7 +33,7 @@
                     <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => url('/daily-inspection/'.$data->id), 'method'=>'patch']) !!}
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     <select id="vehicle_id" name="vehicle_id" class="form-control select2-vehicle" required @if(!checkUserPermission($user_per, 'daily-inspection-update') || $data->checked_by || $data->approved_by) disabled @endif>

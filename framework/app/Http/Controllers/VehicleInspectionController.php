@@ -77,14 +77,16 @@ class VehicleInspectionController extends Controller
         DB::beginTransaction();
         $request->validate([
             'vehicle_id' => 'required',
-            'registration_number' => 'required',
-            'meter_reading_outgoing' => 'required|numeric',
-            'meter_reading_incoming' => 'required|numeric',
+//            'registration_number' => 'required',
+//            'meter_reading_outgoing' => 'required|numeric',
+//            'meter_reading_incoming' => 'required|numeric',
         ], [
             'vehicle_id.required' => 'The vehicle field is required.'
         ]);
 
-        $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note') + ['created_by' => auth()->user()->id]);
+        $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id',
+//                'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming',
+                'note') + ['created_by' => auth()->user()->id]);
 
         if(blank($request->question_ids )){
             Session::put('warning', true);
@@ -112,16 +114,18 @@ class VehicleInspectionController extends Controller
         DB::beginTransaction();
         $request->validate([
             'vehicle_id' => 'required',
-            'registration_number' => 'required',
-            'meter_reading_outgoing' => 'required|numeric',
-            'meter_reading_incoming' => 'required|numeric',
+//            'registration_number' => 'required',
+//            'meter_reading_outgoing' => 'required|numeric',
+//            'meter_reading_incoming' => 'required|numeric',
         ], [
             'vehicle_id.required' => 'The vehicle field is required.'
         ]);
 
         $vehicle_inspection = VehicleInspection::whereNull('checked_by')->whereNull('approved_by')->findOrFail($id);
 
-        $vehicle_inspection->update($request->only('vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'note'));
+        $vehicle_inspection->update($request->only('vehicle_id',
+//            'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming',
+            'note'));
 
         $data = [];
         if(isset($request->question_ids )){
