@@ -80,7 +80,7 @@ class MaintenanceController extends Controller
         DB::beginTransaction();
         $data = [
             'vehicle_id' => $request->vehicle_id,
-            'km_reading'=> $request->km_reading,
+//            'km_reading'=> $request->km_reading,
             'request_date'=> DateLib::getDateFromString($request->request_date),
             'truck_broken_date'=> DateLib::getDateFromString($request->truck_broken_date),
             'full_payment_date'=> DateLib::getDateFromString($request->full_payment_date),
@@ -157,7 +157,7 @@ class MaintenanceController extends Controller
 
         $maintenance->update([
                 'vehicle_id'=>$request->vehicle_id,
-                'km_reading'=>$request->km_reading,
+//                'km_reading'=>$request->km_reading,
                 'request_date'=> DateLib::getDateFromString($request->request_date),
                 'truck_broken_date'=> DateLib::getDateFromString($request->truck_broken_date),
                 'full_payment_date'=> DateLib::getDateFromString($request->full_payment_date),

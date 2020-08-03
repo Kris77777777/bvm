@@ -45,14 +45,14 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>KM Reading</label><b style="color: red">*</b>
-                                <div class="input-group">
-                                    {!! Form::number('km_reading',null,['class'=>'form-control', 'required']) !!}
-                                </div>
-                            </div>
-                        </div>
+{{--                        <div class="col-md-6">--}}
+{{--                            <div class="form-group">--}}
+{{--                                <label>KM Reading</label><b style="color: red">*</b>--}}
+{{--                                <div class="input-group">--}}
+{{--                                    {!! Form::number('km_reading',null,['class'=>'form-control', 'required']) !!}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('inspection_ids', 'Select Inspection', ['class' => 'form-label']) !!}
