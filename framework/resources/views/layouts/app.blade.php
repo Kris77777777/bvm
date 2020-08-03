@@ -108,11 +108,13 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link" data-toggle="dropdown" href="#">
                             <i class="fa fa-bell-o"></i>
-                            <span class="badge badge-warning navbar-badge">{{ $user->unread_notification_users->count() }}</span>
+                            @if($user->unread_notification_users->isNotEmpty())
+                                <span class="badge badge-warning navbar-badge">{{ $user->unread_notification_users->count() }}</span>
+                            @endif
                         </a>
                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                             <a href="{{ url('notifications') }}">
-                                <span class="dropdown-item dropdown-header"> {{ $user->unread_notification_users->count() }} Notifications </span>
+                                <span class="dropdown-item dropdown-header"> {{ $user->unread_notification_users->isNotEmpty() ? $user->unread_notification_users->count() : 'No' }} Notifications </span>
                             </a>
                             @foreach ($user->unread_notification_users as $item)
                                 @if(isset($item->notification))
