@@ -39,11 +39,24 @@ class Maintenance extends Model
 
     public static function checkStatus($id)
     {
-        $true = self::where('id', $id)
-            ->whereDoesntHave('maintenance_vendors', function ($q) {
-                $q->where('status', 'pending');
-            })->count();
+        $rejected = self::where('id', $id)
+                        ->whereHas('maintenance_vendors', function ($q) {
+                            $q->where('status', 'reject');
+                        })->first();
 
-        self::where('id', $id)->update(['status' => $true ? 'completed' : 'pending']);
+        if(!$rejected) {
+            $completed = self::where('id', $id)
+                            ->whereDoesntHave('maintenance_vendors', function ($q) {
+                                $q->where('status', 'pending');
+                            })->first();
+
+            $status = $completed ? 'completed' : 'pending';
+        } else {
+            $status = 'rejected';
+        }
+
+        self::where('id', $id)->update(['status' => $status]);
+
+        return $status;
     }
 }

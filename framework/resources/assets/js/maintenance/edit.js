@@ -15,10 +15,31 @@ maintenance_vue = new Vue({
         file_index: null,
         button_add_new: true,
         remove_maintenance_vendor_index: null,
-        vehicle_id: vehicle_id
+        vehicle_id: vehicle_id,
+        status:''
     },
+    mounted() {
+        this.status=status;
 
+    },
     methods: {
+        checkStatus()
+        {
+            let pending = false;
+            let rejected = false;
+            this.maintenance_vendors.forEach(maintenance_vendor => {
+                if(maintenance_vendor.status == 'reject') {
+                    rejected = true;
+                    return;
+                }
+
+                if(maintenance_vendor.status == 'pending') pending = true;
+            });
+
+            if(rejected) return 'rejected';
+
+            return pending ? 'pending' : 'completed';
+        },
         uploadFile(index, event)
         {
             const input = event.target;
@@ -193,6 +214,7 @@ maintenance_vue = new Vue({
                     }
                 });
                 });
+            this.status=this.checkStatus();
         },
 
         removeMaintenanceVendor()
@@ -240,6 +262,7 @@ maintenance_vue = new Vue({
                     }
                 });
             });
+            this.status=this.checkStatus();
         },
 
         removeMaintenanceType(id, value)
@@ -261,10 +284,36 @@ maintenance_vue = new Vue({
     },
 
     computed: {
+        // maintenance_vendors()
+        // {
+        //     for (var i = 0; i < this.maintenance_vendors.length; i++) {
+        //         maintenance_vendors[i].status
+        //         console.log( maintenance_vendors[i].status)
+        //     }
+        //
+        // },
         total_amount()
         {
             return _.sumBy(this.maintenance_vendors, function(o) { return parseFloat(o.amount); });
-        }
+        },
+
+        // status()
+        // {
+        //     let pending = false;
+        //     let rejected = false;
+        //     this.maintenance_vendors.forEach(maintenance_vendor => {
+        //         if(maintenance_vendor.status == 'reject') {
+        //             rejected = true;
+        //             return;
+        //         }
+        //
+        //         if(maintenance_vendor.status == 'pending') pending = true;
+        //     });
+        //
+        //     if(rejected) return 'rejected';
+        //
+        //     return pending ? 'pending' : 'completed';
+        // }
     },
 
     watch: {

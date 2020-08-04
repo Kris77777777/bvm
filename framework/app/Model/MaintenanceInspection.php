@@ -16,4 +16,9 @@ class MaintenanceInspection extends Model
     {
         return ($this->inspection_type == DailyInspection::class ? 'DI' : 'VI') . '-' . $this->inspection_id;
     }
+
+    public function inspection()
+    {
+        return $this->morphTo();
+    }
 }
