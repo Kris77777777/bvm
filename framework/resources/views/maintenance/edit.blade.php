@@ -132,7 +132,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('',__('Status'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" value="{{$data->status == 'pending' ? 'Under Maintenance' : 'Completed'}}" readonly>
+                                <input type="text" class="form-control" :value="status" v-model="status" readonly>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -358,6 +358,7 @@
         const id = {{$data->id}};
         const vehicle_id = {{old('vehicle_id') ?? $data->vehicle_id}};
         const maintenance_vendors = @json($maintenance_vendors);
+        const status=@json($data->status);
         let maintenance_vue;
     </script>
 
