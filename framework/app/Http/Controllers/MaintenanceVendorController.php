@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Core\MediaLib;
+use App\Model\DailyInspection;
 use App\Model\Maintenance;
 use App\Model\MaintenanceVendor;
 use App\Model\MaintenanceVendorFile;
+use App\Model\MaintenanceInspection;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -52,6 +54,7 @@ class MaintenanceVendorController extends Controller
         $maintenance_vendor->maintenance_types()->sync($request->maintenance_type_ids);
 
         Maintenance::checkStatus($maintenance_vendor->maintenance_id);
+
         DB::commit();
 
         return $this->ok([

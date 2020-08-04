@@ -57,6 +57,14 @@ class Maintenance extends Model
 
         self::where('id', $id)->update(['status' => $status]);
 
+        DailyInspection::whereHas('maintenance_inspection', function($q) use($id) {
+            $q->where('maintenance_id', $id);
+        })->update(['status' => $status == 'pending' ? 'approved' : $status]);
+
+        VehicleInspection::whereHas('maintenance_inspection', function($q) use($id) {
+            $q->where('maintenance_id', $id);
+        })->update(['status' => $status == 'pending' ? 'approved' : $status]);
+
         return $status;
     }
 }
