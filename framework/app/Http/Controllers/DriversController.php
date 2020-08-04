@@ -60,7 +60,7 @@ class DriversController extends Controller {
 	public function create()
     {
         $exclude = DriverVehicleModel::select('vehicle_id')->get('vehicle_id')->pluck('vehicle_id')->toArray();
-		$data['vehicles'] = VehicleModel::whereIn('id', $exclude)->get();//VehicleModel::orderBy('name', 'DESC')->where('id', '!=',$exclude)->get()
+		$data['vehicles'] = VehicleModel::doesntHave('driver')->whereIn('id', $exclude)->get();//VehicleModel::orderBy('name', 'DESC')->where('id', '!=',$exclude)->get()
         $data['phone_code'] = array('+93' => '+93',
 			'+358' => '+358',
 			'+355' => '+355',
@@ -310,7 +310,7 @@ class DriversController extends Controller {
 //			return redirect("drivers");
 //		}
         $driver=Driver::findOrFail($id);
-        $vehicles=VehicleModel::all();
+        $vehicles=VehicleModel::doesntHave('driver')->get();
 //        $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
 //        $vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
 		$phone_code = array('+93' => '+93',

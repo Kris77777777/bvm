@@ -105,9 +105,9 @@
 {{--                            <li class="nav-item"><a class="nav-link" href="#acq-tab"--}}
 {{--                                                    data-toggle="tab"> @lang('fleet.purchase_info') <i--}}
 {{--                                            class="fa"></i></a></li>--}}
-                            <li class="nav-item"><a class="nav-link" href="#driver"
-                                                    data-toggle="tab"> @lang('fleet.assign_driver') <i
-                                            class="fa"></i></a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="#driver"--}}
+{{--                                                    data-toggle="tab"> @lang('fleet.assign_driver') <i--}}
+{{--                                            class="fa"></i></a></li>--}}
 
                             <li class="nav-item"><a class="nav-link" href="#compartment"
                                                     data-toggle="tab">Compartment <i class="fa"></i></a>
@@ -591,42 +591,42 @@
 {{--                            </div>--}}
 {{--                        </div>--}}
 
-                        <div class="tab-pane " id="driver">
-                            <div class="card-body">
-                                {!! Form::open(['url' => 'assignDriver', 'method'=>'post','class'=>'form-horizontal','id'=>'driverForm']) !!}
+{{--                        <div class="tab-pane " id="driver">--}}
+{{--                            <div class="card-body">--}}
+{{--                                {!! Form::open(['url' => 'assignDriver', 'method'=>'post','class'=>'form-horizontal','id'=>'driverForm']) !!}--}}
 
-                                {!! Form::hidden('vehicle_id',$vehicle->id) !!}
-                                <div class="row">
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        {!! Form::label('driver_id',__('fleet.selectDriver'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+{{--                                {!! Form::hidden('vehicle_id',$vehicle->id) !!}--}}
+{{--                                <div class="row">--}}
+{{--                                <div class="col-md-12">--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('driver_id',__('fleet.selectDriver'), ['class' => 'form-label']) !!}<b style="color: red">*</b>--}}
 
-                                        <select id="driver_id" v-select2 name="driver_id" class="form-control" style="width: 100%;" required>
-                                            @foreach($drivers as $driver)
-                                                @if($vehicle->getMeta('driver_id') == $driver->id)
-                                                    <option value="{{$driver->id}}"
-                                                            selected>{{$driver->name}}@if($driver->getMeta('is_active') != 1)
-                                                            ( @lang('fleet.in_active') ) @endif</option>
-                                                @else
-                                                    <option value="{{$driver->id}}">{{$driver->name}} @if($driver->getMeta('is_active') != 1)
-                                                            (@lang('fleet.in_active')) @endif </option>
-                                                @endif
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                </div>
+{{--                                        <select id="driver_id" v-select2 name="driver_id" class="form-control" style="width: 100%;" required>--}}
+{{--                                            @foreach($drivers as $driver)--}}
+{{--                                                @if($vehicle->getMeta('driver_id') == $driver->id)--}}
+{{--                                                    <option value="{{$driver->id}}"--}}
+{{--                                                            selected>{{$driver->name}}@if($driver->getMeta('is_active') != 1)--}}
+{{--                                                            ( @lang('fleet.in_active') ) @endif</option>--}}
+{{--                                                @else--}}
+{{--                                                    <option value="{{$driver->id}}">{{$driver->name}} @if($driver->getMeta('is_active') != 1)--}}
+{{--                                                            (@lang('fleet.in_active')) @endif </option>--}}
+{{--                                                @endif--}}
+{{--                                            @endforeach--}}
+{{--                                        </select>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                </div>--}}
 
-                                <div class="col-md-6" style=" margin-bottom: 20px;">
-                                    <div class="form-group" style="margin-top: 15px;">
-                                        <div class="col-xs-6 col-xs-offset-3">
-                                            {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                                            <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+{{--                                <div class="col-md-6" style=" margin-bottom: 20px;">--}}
+{{--                                    <div class="form-group" style="margin-top: 15px;">--}}
+{{--                                        <div class="col-xs-6 col-xs-offset-3">--}}
+{{--                                            {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}--}}
+{{--                                            <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                         {!! Form::close() !!}
                         <div class="tab-pane " id="compartment">
                             <div class="row card-body">
