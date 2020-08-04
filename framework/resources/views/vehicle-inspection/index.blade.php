@@ -121,7 +121,12 @@
                                     @elseif($list->checked_by)
                                         #3674B3
                                     @endif
-                                ">{{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}</td>
+                                ">
+                                    @if($list->status)
+                                        {{$list->status}}
+                                    @else
+                                        {{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}</td>
+                                    @endif
                                <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
                                         <div class="btn-group">

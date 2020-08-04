@@ -282,7 +282,7 @@ class PermissionTableSeeder extends Seeder
         Module::find(34)->actions()->sync([1,2,4,8,10,13]);//daily inspection question
         Module::find(35)->actions()->sync([1,2]);//issue11
         Module::find(36)->actions()->sync([1,2]);//feedback
-        Module::find(37)->actions()->sync([15,16,17,18,19]);//notification
+        Module::find(37)->actions()->sync([15,16,18,19]);//notification
         Module::find(38)->actions()->sync([1]);//product-stock-qty-status
         Module::find(39)->actions()->sync([1]);//vehicles-&-compartments-availability-status
     }

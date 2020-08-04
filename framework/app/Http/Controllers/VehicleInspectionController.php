@@ -10,6 +10,9 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use App\Core\NotificationLib;
+use App\Model\NotificationUser;
+use App\Model\User;
 
 class VehicleInspectionController extends Controller
 {
@@ -69,6 +72,8 @@ class VehicleInspectionController extends Controller
             $q->orderBy('sort');
         }])->orderBy('sort')->get();
 
+        NotificationUser::read('vehicle_inspection', $data->id);
+
         return view('vehicle-inspection.edit', compact('vehicles', 'data', 'groups', 'vehicle_inspection_questions'));
     }
 
@@ -104,6 +109,20 @@ class VehicleInspectionController extends Controller
         }
 
         $vehicle_inspection->questions()->sync($data);
+
+        $user_ids = User::getIdsWhereHasPermission('notification', 'inspection');
+        if($user_ids->isNotEmpty()) {
+            $data = [
+                'title' => [
+                    'en' => 'New Vehicle Inspection'
+                ],
+                'message' => [
+                    'en' => 'New Vehicle Inspection Requested from ' . auth()->user()->name
+                ]
+            ];
+
+            NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'vehicle_inspection', $vehicle_inspection->id);
+        }
 
         DB::commit();
         return redirect()->to('/vehicle-inspection');

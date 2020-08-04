@@ -37,4 +37,19 @@ class NotificationUser extends Model
 
         return ListingHelper::getListBySortLimit($list, $params);
     }
+
+    public static function read($type, $id)
+    {
+        NotificationUser::where('user_id', auth()->user()->id)
+                    ->where('user_type', User::class)
+                    ->where(function ($q) {
+                        $q->where('read', 0)
+                            ->orWhereNull('read');
+                    })
+                    ->whereHas('notification', function ($q) use ($type, $id) {
+                        $q->where('type', $type)
+                            ->where('type_id', $id);
+                    })
+                    ->update(['read' => 1]);
+    }
 }

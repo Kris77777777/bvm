@@ -98,7 +98,33 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <a href="{{ isset($url) ? url($url) : '#' }}" class="btn btn-info"><i class="fa fa-eye"></i></a>
+                                        <?php
+                                            if(isset($url)) {
+
+                                            } else {
+                                                switch ($notification->type) {
+                                                    case 'booking':
+                                                        $url = "booking/{$notification->type_id}/edit";
+                                                        break;
+                                                    case 'delivery':
+                                                        $url = "delivery/{$notification->type_id}/edit";
+                                                        break;
+                                                    case 'daily_inspection':
+                                                        $url = "daily-inspection/{$notification->type_id}/edit";
+                                                        break;
+                                                    case 'vehicle_inspection':
+                                                        $url = "vehicle-inspection/{$notification->type_id}/edit";
+                                                        break;
+                                                    case 'maintenance':
+                                                        $url = "maintenance/{$notification->type_id}/edit";
+                                                        break;
+                                                    default:
+                                                        $url = '#';
+                                                        break;
+                                                }
+                                            }
+                                        ?>
+                                        <a href="{{ url($url) }}" class="btn btn-info"><i class="fa fa-eye"></i></a>
                                     </td>
                                 </tr>
                             @empty

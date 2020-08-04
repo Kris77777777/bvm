@@ -121,15 +121,29 @@
                                     <?php
                                         switch ($item->notification->type) {
                                             case 'booking':
-                                                $url = url("booking/{$item->notification->type_id}/edit");
+                                                $url = "booking/{$item->notification->type_id}/edit";
+                                                break;
+                                            case 'delivery':
+                                                $url = "delivery/{$item->notification->type_id}/edit";
+                                                break;
+                                            case 'daily_inspection':
+                                                $url = "daily-inspection/{$item->notification->type_id}/edit";
+                                                break;
+                                            case 'vehicle_inspection':
+                                                $url = "vehicle-inspection/{$item->notification->type_id}/edit";
+                                                break;
+                                            case 'maintenance':
+                                                $url = "maintenance/{$item->notification->type_id}/edit";
                                                 break;
                                             default:
-                                                $url = '#';
+                                                $url = null;
                                                 break;
                                         }
                                     ?>
-                                    <div class="dropdown-divider"></div>
-                                    <a href="{{$url}}" class="dropdown-item" style="white-space: pre-wrap"><i class="fa fa-clock-o mr-2"></i>{{ $item->notification->title_en . ': ' . $item->notification->content_en }}</a>
+                                    @if($url)
+                                        <div class="dropdown-divider"></div>
+                                        <a href="{{url($url)}}" class="dropdown-item" style="white-space: pre-wrap"><i class="fa fa-clock-o mr-2"></i>{{ $item->notification->title_en . ': ' . $item->notification->content_en }}</a>
+                                    @endif
                                 @endif
                             @endforeach
                         </div>

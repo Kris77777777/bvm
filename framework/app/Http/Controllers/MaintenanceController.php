@@ -14,6 +14,9 @@ use App\Model\Vendor;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Core\NotificationLib;
+use App\Model\NotificationUser;
+use App\Model\User;
 
 class MaintenanceController extends Controller
 {
@@ -107,6 +110,20 @@ class MaintenanceController extends Controller
             ]);
         }
 
+        $user_ids = User::getIdsWhereHasPermission('notification', 'maintenance');
+        if($user_ids->isNotEmpty()) {
+            $data = [
+                'title' => [
+                    'en' => 'New Maintenance'
+                ],
+                'message' => [
+                    'en' => 'New Maintenance Requested from ' . auth()->user()->name
+                ]
+            ];
+
+            NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'maintenance', $maintenance->id);
+        }
+
         DB::commit();
 
         return redirect()->to('/maintenance');
@@ -144,6 +161,8 @@ class MaintenanceController extends Controller
                                 ->get(['id', 'vehicle_id']);
 
         $vehicles = VehicleModel::all('id', 'license_plate');
+
+        NotificationUser::read('maintenance', $data->id);
 
         return view('maintenance.edit', compact('data', 'maintenance_vendors', 'vendors', 'vehicles', 'maintenance_types', 'vehicle_inspections', 'daily_inspections'));
     }
