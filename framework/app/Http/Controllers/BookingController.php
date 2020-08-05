@@ -271,17 +271,7 @@ class BookingController extends Controller
             ->where('trackingable_type', Booking::class)
             ->get();
 
-        NotificationUser::where('user_id', auth()->user()->id)
-                    ->where('user_type', User::class)
-                    ->where(function ($q) {
-                        $q->where('read', 0)
-                            ->orWhereNull('read');
-                    })
-                    ->whereHas('notification', function ($q) use ($booking) {
-                        $q->where('type', 'booking')
-                            ->where('type_id', $booking->id);
-                    })
-                    ->update(['read' => 1]);
+        NotificationUser::read('booking', $booking->id);
 
         return view('booking.edit',compact('booking', 'products', 'compartments', 'locations', 'product_compartments', 'vehicles', 'trackings', 'trip_issues'));
     }

@@ -10,6 +10,9 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use App\Core\NotificationLib;
+use App\Model\NotificationUser;
+use App\Model\User;
 
 class DailyInspectionController extends Controller
 {
@@ -64,6 +67,8 @@ class DailyInspectionController extends Controller
 
         $questions = DailyInspectionQuestion::orderBy('sort')->get();
 
+        NotificationUser::read('daily_inspection', $data->id);
+
         return view('daily-inspection.edit', compact('vehicles', 'data', 'questions', 'daily_inspection_answers'));
     }
 
@@ -98,6 +103,20 @@ class DailyInspectionController extends Controller
             }
         }
         $daily_inspection->answers()->sync($data);
+
+        $user_ids = User::getIdsWhereHasPermission('notification', 'inspection');
+        if($user_ids->isNotEmpty()) {
+            $data = [
+                'title' => [
+                    'en' => 'New Daily Inspection'
+                ],
+                'message' => [
+                    'en' => 'New Daily Inspection Requested from ' . auth()->user()->name
+                ]
+            ];
+
+            NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'daily_inspection', $daily_inspection->id);
+        }
 
         DB::commit();
         return redirect()->to('/daily-inspection');
