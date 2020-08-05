@@ -126,6 +126,8 @@
                                                 #00ad4e
                                         @elseif($list->checked_by)
                                         #3674B3
+                                         @else
+                                        #f0ad4e
                                          @endif
                                 ">
                                     @if($list->status)
@@ -133,7 +135,7 @@
                                                 Pending
                                             @elseif($list->status == 'approved')
                                                 Approved
-                                        @elseif($list->status == 'reject')
+                                        @elseif($list->status == 'rejected')
                                                 Rejected
                                             @else
                                                 Completed

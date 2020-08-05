@@ -127,18 +127,22 @@
                                         #00ad4e
                                 @elseif($list->checked_by)
                                         #3674B3
+                                @else
+                                        #f0ad4e
                                 @endif
                                         ">
-                                        @if($list->status)
-                                            @if($list->status == 'pending')
+
+                                    @if($list->status)
+                                        @if($list->status == 'pending')
                                             Pending
-                                            @if($list->status == 'approved')
-                                                Approved
-                                            @else
-                                                Completed
-                                            @endif
-                                        @endif
+                                        @elseif($list->status == 'approved')
+                                            Approved
+                                        @elseif($list->status == 'rejected')
+                                            Rejected
                                         @else
+                                            Completed
+                                        @endif
+                                    @else
                                             {{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}
                                         @endif
                                 </td>
