@@ -30,6 +30,8 @@ class RoleController extends Controller
     public function create()
     {
         $permissions = Permission::with( 'module', 'action')
+                                ->has('module')
+                                ->has('action')
                                 ->get()
                                 ->sortBy(function ($permission) {
                                     return [$permission->module->sort, $permission->id];
@@ -46,6 +48,8 @@ class RoleController extends Controller
         $data->permissions = $data->permissions()->pluck('id');
 
         $permissions = Permission::with( 'module', 'action')
+                                ->has('module')
+                                ->has('action')
                                 ->get()
                                 ->sortBy(function ($permission) {
                                     return [$permission->module->sort, $permission->id];

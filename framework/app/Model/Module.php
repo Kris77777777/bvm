@@ -9,7 +9,7 @@ class Module extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'name', 'category', 'slug'
+        'name', 'category', 'slug', 'enable_status'
     ];
 
     public function actions()

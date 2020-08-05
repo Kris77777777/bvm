@@ -22,197 +22,236 @@ class PermissionTableSeeder extends Seeder
             [
                 'sort' => 1, //1
                 'category' => 'Dashboard',
-                'slug' => 'dashboard'
+                'slug' => 'dashboard',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 10, //2
                 'category' => 'Driver Map',
-                'slug' => 'driver-map'
+                'slug' => 'driver-map',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 20, //3
                 'category' => 'User Management',
-                'slug' => 'user'
+                'slug' => 'user',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 30, //4
                 'category' => 'User Management',
-                'slug' => 'role'
+                'slug' => 'role',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 40, //5
                 'category' => 'Customer Management',
-                'slug' => 'customer'
+                'slug' => 'customer',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 50, //6
                 'category' => 'Driver Management',
-                'slug' => 'driver'
+                'slug' => 'driver',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 60, //7
                 'category' => 'Vehicle Management',
-                'slug' => 'vehicle'
+                'slug' => 'vehicle',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 70, //8
                 'category' => 'Vehicle Management',
-                'slug' => 'vehicle-type'
+                'slug' => 'vehicle-type',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 80, //9
                 'category' => 'Vehicle Management',
-                'slug' => 'driver-log'
+                'slug' => 'driver-log',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 90, //10
                 'category' => 'Vehicle Management',
-                'slug' => 'vehicle-group'
+                'slug' => 'vehicle-group',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 100, //11
                 'category' => 'Booking Management',
-                'slug' => 'booking'
+                'slug' => 'booking',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 110, //12
                 'category' => 'Booking Management',
-                'slug' => 'product'
+                'slug' => 'product',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 120, //13
                 'category' => 'Delivery Management',
-                'slug' => 'delivery'
+                'slug' => 'delivery',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 130, //14
                 'category' => 'Delivery Management',
-                'slug' => 'trip-issue'
+                'slug' => 'trip-issue',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 140, //15
                 'category' => 'Location Management',
-                'slug' => 'province'
+                'slug' => 'province',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 150, //16
                 'category' => 'Location Management',
-                'slug' => 'station'
+                'slug' => 'station',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 160, //17
                 'category' => 'Location Management',
-                'slug' => 'direction'
+                'slug' => 'direction',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 170, //18
                 'category' => 'Maintenance Management',
-                'slug' => 'maintenance'
+                'slug' => 'maintenance',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 180, //19
                 'category' => 'Maintenance Management',
-                'slug' => 'maintenance-type'
+                'slug' => 'maintenance-type',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 190, //20
                 'category' => 'Maintenance Management',
-                'slug' => 'vehicle-inspection'
+                'slug' => 'vehicle-inspection',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 200, //21
                 'category' => 'Fuel Management',
-                'slug' => 'fuel'
+                'slug' => 'fuel',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 210, //22
                 'category' => 'Vendor Management',
-                'slug' => 'vendor'
+                'slug' => 'vendor',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 220, //23
                 'category' => 'Part Management',
-                'slug' => 'part'
+                'slug' => 'part',
+                'enable_status' => 0,
             ],
             [
                 'sort' => 230, //24
                 'category' => 'Part Management',
-                'slug' => 'part-category'
+                'slug' => 'part-category',
+                'enable_status' => 0,
             ],
             [
                 'sort' => 240, //25
                 'category' => 'Service Management',
-                'slug' => 'service'
+                'slug' => 'service',
+                'enable_status' => 0,
             ],
             [
                 'sort' => 250, //26
                 'category' => 'Service Management',
-                'slug' => 'service-item'
+                'slug' => 'service-item',
+                'enable_status' => 0,
             ],
             [
                 'sort' => 260, //27
                 'category' => 'Report Management',
-                'slug' => 'report'
+                'slug' => 'report',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 270, //28
                 'category' => 'Tank Management',
-                'slug' => 'tank'
+                'slug' => 'tank',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 280, //29
                 'category' => 'Setting Management',
-                'slug' => 'setting'
+                'slug' => 'setting',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 191, //30
                 'category' => 'Inspection Question Management',
-                'slug' => 'inspection-question'
+                'slug' => 'inspection-question',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 192, //31
                 'category' => 'Inspection Question Management',
-                'slug' => 'inspection-question-group'
+                'slug' => 'inspection-question-group',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 193, //32
                 'category' => 'Daily Inspection Management',
-                'slug' => 'daily-inspection'
+                'slug' => 'daily-inspection',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 194, //33
                 'category' => 'Daily Inspection Management',
-                'slug' => 'daily-inspection-question'
+                'slug' => 'daily-inspection-question',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 111, //34
                 'category' => 'Product Management',
-                'slug' => 'product-inventory'
+                'slug' => 'product-inventory',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 121, //35
                 'category' => 'Issue Management',
-                'slug' => 'issue'
+                'slug' => 'issue',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 122, //36
                 'category' => 'Feedback Management',
-                'slug' => 'feedback'
+                'slug' => 'feedback',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 1000, //37
                 'category' => 'Notification Management',
-                'slug' => 'notification'
+                'slug' => 'notification',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 112, //38
                 'category' => 'Product Management',
-                'slug' => 'product-stock-qty-status'
+                'slug' => 'product-stock-qty-status',
+                'enable_status' => 1,
             ],
             [
                 'sort' => 91, //39
                 'category' => 'Vehicle Management',
-                'slug' => 'vehicles-&-compartments-availability-status'
+                'slug' => 'vehicles-&-compartments-availability-status',
+                'enable_status' => 1,
             ],
         ]);
 

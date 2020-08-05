@@ -46,8 +46,8 @@ editRole = new Vue({
         },
 
         checkModule(module) {
-            const checked = $('#module'+module).is(':checked');
-            const module_target = $('input[type="checkbox"][data-module='+module+']');
+            const checked = $('input[data-main-module="'+module+'"]').is(':checked');
+            const module_target = $('input[type="checkbox"][data-module="'+module+'"]');
             const module_array = module_target.map(function (idx, ele) {
                 return $(ele).val();
             });
@@ -68,7 +68,7 @@ editRole = new Vue({
         checkAction(e) {
             const module = $(e.target).data('module');
 
-            $('#module' + module).prop('checked', $('input[type="checkbox"][data-module='+module+']:checked').length === $('input[type="checkbox"][data-module='+module+']').length)
+            $('input[data-main-module="'+module+'"]').prop('checked', $('input[type="checkbox"][data-module="'+module+'"]:checked').length === $('input[type="checkbox"][data-module="'+module+'"]').length)
         }
     },
 
@@ -77,7 +77,7 @@ editRole = new Vue({
         $('input[type="checkbox"][data-main-module]').each(function() {
             let module_array = [];
 
-            $('input[type="checkbox"][data-module='+$(this).data('main-module')+']').each(function () {
+            $('input[type="checkbox"][data-module="'+$(this).data('main-module')+'"]').each(function () {
                 module_array.push(parseInt($(this).val()));
             });
 

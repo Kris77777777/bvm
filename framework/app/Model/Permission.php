@@ -12,12 +12,12 @@ class Permission extends Model
 
     public function module()
     {
-        return $this->belongsTo(Module::class);
+        return $this->belongsTo(Module::class)->where('enable_status', 1);
     }
 
     public function action()
     {
-        return $this->belongsTo(Action::class);
+        return $this->belongsTo(Action::class)->where('enable_status', 1);
     }
 
     public function roles()
