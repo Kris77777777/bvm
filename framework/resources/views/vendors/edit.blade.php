@@ -74,7 +74,7 @@
 
         {!! Form::label('type', __('fleet.vendor_type'), ['class' => 'form-label']) !!}
 
-      <select class="form-control" required id="type" name="type">
+      <select class="form-control" id="type" v-select2 required id="type" name="type">
           @foreach($vendor_types as $type)
           @if($type == $data->type)
           <option value="{{$type}}" selected>{{$type}}</option>
@@ -118,14 +118,23 @@
 </div>
 
 <div class="col-md-6">
-          <div class="form-group">
-           {!! Form::label('city',__('fleet.city'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-           {!! Form::text('city',$data->city,['class'=>'form-control','required']) !!}
-         </div>
-         <div class="form-group">
-           {!! Form::label('province',__('fleet.province'), ['class' => 'form-label']) !!}
-           {!! Form::text('province',$data->province,['class'=>'form-control']) !!}
-         </div>
+{{--          <div class="form-group">--}}
+{{--           {!! Form::label('city',__('fleet.city'), ['class' => 'form-label']) !!}<b style="color: red">*</b>--}}
+{{--           {!! Form::text('city',$data->city,['class'=>'form-control','required']) !!}--}}
+{{--         </div>--}}
+    <div class="form-group">
+        {!! Form::label('province',__('fleet.province'), ['class' => 'form-label']) !!}
+        <select id="province" name="province" v-select2 class="form-control" required>
+            @foreach($provinces as $province )
+                <option value="">-</option>
+                <option value="{{$province->name}}" @if(in_array($data->province, $provinces->pluck('name')->toArray())) selected @endif>{{$province->name}}</option>
+            @endforeach
+        </select>
+    </div>
+{{--         <div class="form-group">--}}
+{{--           {!! Form::label('province',__('fleet.province'), ['class' => 'form-label']) !!}--}}
+{{--           {!! Form::text('province',$data->province,['class'=>'form-control']) !!}--}}
+{{--         </div>--}}
 
   </div>
   <div class="col-md-6">
@@ -136,20 +145,20 @@
    </div>
   </div>
 </div>
-<hr>
-<div class="row">
-  <div class="form-group col-md-6">
-   {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
-   <div class="row">
-     <div class="col-md-8">
-      {!! Form::text('udf1', null,['class' => 'form-control']) !!}
-     </div>
-     <div class="col-md-4">
-       <button type="button" class="btn btn-info add_udf"> @lang('fleet.add')</button>
-     </div>
-   </div>
-  </div>
-</div>
+{{--<hr>--}}
+{{--<div class="row">--}}
+{{--  <div class="form-group col-md-6">--}}
+{{--   {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--   <div class="row">--}}
+{{--     <div class="col-md-8">--}}
+{{--      {!! Form::text('udf1', null,['class' => 'form-control']) !!}--}}
+{{--     </div>--}}
+{{--     <div class="col-md-4">--}}
+{{--       <button type="button" class="btn btn-info add_udf"> @lang('fleet.add')</button>--}}
+{{--     </div>--}}
+{{--   </div>--}}
+{{--  </div>--}}
+{{--</div>--}}
 @if($udfs != null)
           @foreach($udfs as $key => $value)
             <div class="row"><div class="col-md-8">  <div class="form-group"> <label class="form-label text-uppercase">{{$key}}</label> <input type="text" name="udf[{{$key}}]" class="form-control" required value="{{$value}}"></div></div><div class="col-md-4"> <div class="form-group" style="margin-top: 30px"><button class="btn btn-danger" type="button" onclick="this.parentElement.parentElement.parentElement.remove();">Remove</button> </div></div></div>
@@ -173,6 +182,8 @@
 
 @section("script")
 <script type="text/javascript">
+    $("#type").select2({placeholder: 'Select type'});
+    $("#province").select2({placeholder: 'Select province'});
   $(".add_udf").click(function () {
     // alert($('#udf').val());
     var field = $('#udf1').val();

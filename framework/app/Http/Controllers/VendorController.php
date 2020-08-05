@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Http\Requests\VendorRequest;
+use App\Model\Province;
 use App\Model\Vendor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -34,7 +35,8 @@ class VendorController extends Controller {
 		$vendor_types = Vendor::orderBy("name")->groupBy("type")->get()->pluck("type")->toArray();
 		array_push($vendor_types, "Machinaries", "Fuel", "Parts", "Add New");
 		$vendor_types = array_unique($vendor_types);
-		return view('vendors.create', compact("vendor_types"));
+		$provinces=Province::all();
+		return view('vendors.create', compact("vendor_types","provinces"));
 	}
 
 	private function upload_file($file, $field, $id) {
@@ -70,6 +72,7 @@ class VendorController extends Controller {
 		array_push($vendor_types, "Machinaries", "Fuel", "Parts");
 		$index['vendor_types'] = array_unique($vendor_types);
 		$index['udfs'] = unserialize($index['data']->udf);
+		$index['provinces']=Province::all();
 		return view("vendors.edit", $index);
 	}
 
@@ -81,7 +84,7 @@ class VendorController extends Controller {
             'phone' => 'required',
             'address1' => 'required',
             'email' => 'required|unique:vendors,email,' .$request->get("id"),
-            'city' => 'required',
+//            'city' => 'required',
         ]);
 //		$vendor = $request->get('id');
 		$vendor = Vendor::find($request->get("id"));
@@ -92,7 +95,7 @@ class VendorController extends Controller {
 		$vendor->phone = $request->get('phone');
 		$vendor->address1 = $request->get('address1');
 		$vendor->address2 = $request->get('address2');
-		$vendor->city = $request->get('city');
+//		$vendor->city = $request->get('city');
 		$vendor->province = $request->get('province');
 		$vendor->email = $request->get('email');
 		// $vendor->photo = $request->get('photo');
