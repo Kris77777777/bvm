@@ -247,18 +247,22 @@
             $('.code').select2();
             $('#vehicle_id').select2();
             $('#end_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#expiration_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#issue_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#start_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });

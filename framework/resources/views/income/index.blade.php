@@ -212,14 +212,17 @@ $(document).ready(function() {
   });
 
   $('#date').datepicker({
+      todayHighlight: true,
       autoclose: true,
       format: 'yyyy-mm-dd'
     });
   $('#date1').datepicker({
+      todayHighlight: true,
       autoclose: true,
       format: 'yyyy-mm-dd'
     });
   $('#date2').datepicker({
+      todayHighlight: true,
       autoclose: true,
       format: 'yyyy-mm-dd'
     });

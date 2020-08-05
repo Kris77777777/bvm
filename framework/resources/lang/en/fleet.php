@@ -207,7 +207,7 @@ return [
 	'after' => 'After',
 	'interval' => 'Interval',
 	'next_due' => 'Next due',
-	'last_performed' => 'Last performed',
+	'last_performed' => 'Last Performed',
 	'service_item' => 'Service Item',
 	'add_service_reminder' => 'Add Service Reminder',
 	'serviceReminders' => 'Service Reminders',

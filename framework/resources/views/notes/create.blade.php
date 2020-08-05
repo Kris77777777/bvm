@@ -112,6 +112,7 @@
             $('#vehicle_id').select2({placeholder: 'Select Vehicle'});
             $('#customer_id').select2({placeholder: 'Person in charge'});
             $('#submitted_on').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
