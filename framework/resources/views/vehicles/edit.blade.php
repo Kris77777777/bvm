@@ -762,26 +762,32 @@
                placeholder:'Select Driver'
             });
             $('#start_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#end_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#lic_exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#reg_exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });
             $('#issue_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });

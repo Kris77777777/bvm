@@ -166,26 +166,32 @@
             $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#start_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#end_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#lic_exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#reg_exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#issue_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });

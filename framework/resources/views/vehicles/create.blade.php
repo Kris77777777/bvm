@@ -488,6 +488,7 @@
             $('#engine_type').select2({placeholder: "Select Engine Type"});
 
             $('#reg_exp_date, #lic_exp_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'
             });

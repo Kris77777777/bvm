@@ -373,26 +373,31 @@
             $("#vehicle_id").select2({placeholder: 'Select Vehicle'});
             $(".status").select2({placeholder: 'Select Status'});
             $('#request_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
 
             $('#truck_broken_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
 
             $('#full_payment_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
 
             $('#expect_completed_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
 
             $('#completed_date').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });

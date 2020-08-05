@@ -123,10 +123,12 @@
             $('#vehicle_id').select2({placeholder: 'Select Vehicle'});
             $('#vendor_id').select2({placeholder: 'Select Vendor'});
             $('#required_by').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });
             $('#created_on').datepicker({
+                todayHighlight: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd'
             });

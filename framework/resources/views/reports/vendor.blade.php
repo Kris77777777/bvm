@@ -174,10 +174,12 @@ function random_color(i){
   $(document).ready(function() {
 
   $('#date1').datepicker({
+      todayHighlight: true,
       autoclose: true,
       format: 'yyyy-mm-dd'
     });
   $('#date2').datepicker({
+      todayHighlight: true,
       autoclose: true,
       format: 'yyyy-mm-dd'
     });
