@@ -110,7 +110,7 @@ class VehicleInspectionController extends Controller
 
         $vehicle_inspection->questions()->sync($data);
 
-        $user_ids = User::getIdsWhereHasPermission('notification', 'inspection');
+        $user_ids = User::getIdsWhereHasPermission('notification', 'inspection', auth()->user()->manager_id);
         if($user_ids->isNotEmpty()) {
             $data = [
                 'title' => [

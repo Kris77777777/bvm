@@ -109,9 +109,9 @@
                         </div>
                     @endif
 
-                    @php($names = explode(" ", $user->name))
-                    {!! Form::open(['route' => ['users.update',$user->id],'files'=>true,'method'=>'PATCH']) !!}
-                    {!! Form::hidden('id',$user->id) !!}
+                    @php($names = explode(" ", $data->name))
+                    {!! Form::open(['route' => ['users.update',$data->id],'files'=>true,'method'=>'PATCH']) !!}
+                    {!! Form::hidden('id',$data->id) !!}
                         <p>The<b style="color:red;">*</b> field are required</p>
                     <div class="row">
                         <div class="col-md-6">
@@ -126,20 +126,19 @@
                                 <select id="roles" name="roles[]" class="form-control" multiple>
                                     <option value="">Select Roles</option>
                                     @foreach($roles as $role)
-                                        <option value="{{$role->id}}" @if(in_array($role->id, $user->roles->pluck('id')->toArray())) selected @endif>{{$role->name}}</option>
+                                        <option value="{{$role->id}}" @if(in_array($role->id, $data->roles->pluck('id')->toArray())) selected @endif>{{$role->name}}</option>
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label>Profile Image</label>
 
-                                <br>
-                                <input class="form-control" type="file" name="profile_image" accept=".png, .jpg, .jpeg" onchange="openFileProfileImage(event)"><br>
-                                @if($user->getMeta('profile_image') != null)
-{{--                                    <a href="{{ asset('uploads/'.$user->getMeta('profile_image')) }}" target="_blank"--}}
-{{--                                       class="col-xs-3 control-label">View</a>--}}
-                                    <img src="{{asset('uploads/'.$user->getMeta('profile_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_profile_image">
-                                @endif
+                            <div class="form-group">
+                                <label>Select Manager</label>
+                                <select id="manager_id" name="manager_id" class="form-control">
+                                    <option value="">Select Manager</option>
+                                    @foreach($users as $user)
+                                        <option value="{{$user->id}}" @if($data->manager_id == $user->id) selected @endif>{{$user->name}}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -153,10 +152,22 @@
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
-{{--                                    {!! Form::email('email', $user->email,['class' => 'form-control','required']) !!}--}}
-                                <input type="email" value="{{$user->email}}" name="email" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}" required>
+{{--                                    {!! Form::email('email', $data->email,['class' => 'form-control','required']) !!}--}}
+                                <input type="email" value="{{$data->email}}" name="email" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}" required>
                                 </div>
 
+                            </div>
+
+                            <div class="form-group">
+                                <label>Profile Image</label>
+
+                                <br>
+                                <input class="form-control" type="file" name="profile_image" accept=".png, .jpg, .jpeg" onchange="openFileProfileImage(event)"><br>
+                                @if($data->getMeta('profile_image') != null)
+{{--                                    <a href="{{ asset('uploads/'.$data->getMeta('profile_image')) }}" target="_blank"--}}
+{{--                                       class="col-xs-3 control-label">View</a>--}}
+                                    <img src="{{asset('uploads/'.$data->getMeta('profile_image'))}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_profile_image">
+                                @endif
                             </div>
 
 {{--                            <div class="form-group">--}}
@@ -165,7 +176,7 @@
 {{--                                <select id="group_id" name="group_id" class="form-control">--}}
 {{--                                    <option value="">@lang('fleet.vehicleGroup')</option>--}}
 {{--                                    @foreach($groups as $group)--}}
-{{--                                        @if($group->id == $user->group_id)--}}
+{{--                                        @if($group->id == $data->group_id)--}}
 {{--                                            <option value="{{$group->id}}" selected>{{$group->name}}</option>--}}
 {{--                                        @else--}}
 {{--                                            <option value="{{$group->id}}">{{$group->name}}</option>--}}

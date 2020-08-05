@@ -154,7 +154,7 @@ class DeliveryController extends Controller
                 'message' => 'delivery.created'
             ]);
 
-            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery');
+            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->manager_id);
             if($user_ids->isNotEmpty()) {
                 $data = [
                     'title' => [

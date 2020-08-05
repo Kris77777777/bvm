@@ -55,7 +55,7 @@ class User extends Authenticatable {
         return $this->belongsToMany(Role::class, 'user_roles');
 	}
 
-    public static function listWhereHasPermission($module_slug, $action_slug)
+    public static function listWhereHasPermission($module_slug, $action_slug, $user_ids = 'all')
     {
         return self::whereHas('roles.permissions', function($q) use ($module_slug, $action_slug) {
             $q->whereHas('module', function($q) use ($module_slug) {
@@ -64,11 +64,15 @@ class User extends Authenticatable {
 			->whereHas('action', function($q) use ($action_slug) {
 				$q->where('slug', $action_slug);
 			});
-        })->get();
+		})
+		->when($user_ids != 'all', function($q) use ($user_ids) {
+			$q->whereIn('id', is_array($user_ids) ? $user_ids : [$user_ids]);
+		})
+		->get();
 	}
 
-    public static function getIdsWhereHasPermission($module_slug, $action_slug)
+    public static function getIdsWhereHasPermission($module_slug, $action_slug, $user_ids = null)
     {
-        return self::listWhereHasPermission($module_slug, $action_slug)->pluck('id');
+        return self::listWhereHasPermission($module_slug, $action_slug, $user_ids)->pluck('id');
 	}
 }

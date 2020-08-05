@@ -136,6 +136,15 @@
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label>Select Manager</label>
+                                <select id="manager_id" name="manager_id" class="form-control">
+                                    <option value="">Select Manager</option>
+                                    @foreach($users as $user)
+                                        <option value="{{$user->id}}">{{$user->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group">
                                 <label>Profile Image</label>
                                 <input class="form-control" type="file" name="profile_image"  accept=".png, .jpg, .jpeg">
                             </div>

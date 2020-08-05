@@ -193,7 +193,7 @@ class BookingController extends Controller
 
                 ProductInventoryTracking::insert($product_inventory_trackings);
             } else {
-                $user_ids = User::getIdsWhereHasPermission('notification', 'booking');
+                $user_ids = User::getIdsWhereHasPermission('notification', 'booking', auth()->user()->manager_id);
                 if($user_ids->isNotEmpty()) {
                     $data = [
                         'title' => [

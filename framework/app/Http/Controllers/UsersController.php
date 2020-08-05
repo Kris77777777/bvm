@@ -47,9 +47,11 @@ class UsersController extends Controller {
 	public function create() {
 		$groups = VehicleGroupModel::all();
 
-		$roles = Role::where('enable_status','1')->get();
+        $roles = Role::where('enable_status','1')->get(['id', 'name']);
         
-		return view("users.create", compact('groups', 'roles'));
+        $users = User::all(['id', 'name']);
+        
+		return view("users.create", compact('groups', 'roles', 'users'));
 	}
 
 	public function destroy(Request $request) {
@@ -81,6 +83,7 @@ class UsersController extends Controller {
             ]);
 
             $user->language = 'English-en';
+            $user->manager_id = $request->manager_id;
             $user->save();
 
             if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
@@ -102,9 +105,11 @@ class UsersController extends Controller {
 
 		$user->load('roles');
 
-        $roles = Role::all();
+        $roles = Role::where('enable_status','1')->get(['id', 'name']);
 
-        return view("users.edit", compact("user", 'groups', 'roles'));
+        $users = User::where('id', '<>', $user->id)->get(['id', 'name']);
+
+        return view("users.edit", ['data' => $user] + compact('groups', 'roles', 'users'));
 	}
 
 	public function update(EditUserRequest $request)
@@ -116,6 +121,7 @@ class UsersController extends Controller {
             $user->email = $request->get("email");
             $user->group_id = $request->get("group_id");
             $user->module = serialize($request->get('module'));
+            $user->manager_id = $request->manager_id;
             $user->save();
 
             if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {

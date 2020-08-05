@@ -110,7 +110,7 @@ class MaintenanceController extends Controller
             ]);
         }
 
-        $user_ids = User::getIdsWhereHasPermission('notification', 'maintenance');
+        $user_ids = User::getIdsWhereHasPermission('notification', 'maintenance', auth()->user()->manager_id);
         if($user_ids->isNotEmpty()) {
             $data = [
                 'title' => [
