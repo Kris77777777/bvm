@@ -14,7 +14,11 @@ class AddColumnStatusToVehicleInspectionsTable extends Migration
     public function up()
     {
         Schema::table('vehicle_inspections', function (Blueprint $table) {
-            $table->string('status')->default('pending');
+            $table->string('status')->nullable();
+        });
+
+        Schema::table('daily_inspections', function (Blueprint $table) {
+            $table->string('status')->nullable();
         });
     }
 
@@ -25,7 +29,11 @@ class AddColumnStatusToVehicleInspectionsTable extends Migration
      */
     public function down()
     {
-        Schema::table('maintenance_inspections', function (Blueprint $table) {
+        Schema::table('vehicle_inspections', function (Blueprint $table) {
+            $table->dropColumn('status');
+        });
+
+        Schema::table('daily_inspections', function (Blueprint $table) {
             $table->dropColumn('status');
         });
     }
