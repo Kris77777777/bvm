@@ -142,7 +142,7 @@
                                     ?>
                                     @if($url)
                                         <div class="dropdown-divider"></div>
-                                        <a href="{{url($url)}}" class="dropdown-item" style="white-space: pre-wrap"><i class="fa fa-clock-o mr-2"></i>{{ $item->notification->title_en . ': ' . $item->notification->content_en }}</a>
+                                        <a href="{{url($url)}}" class="dropdown-item" style="white-space: pre-wrap"><i class="fa fa-clock-o mr-2"></i>{{ $item->notification->content_en }}</a>
                                     @endif
                                 @endif
                             @endforeach
