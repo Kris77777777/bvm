@@ -55,6 +55,7 @@ class DriversController extends Controller {
     {
 		Driver::find($request->get('id'))->driver_data()->delete();
 		Driver::find($request->get('id'))->delete();
+		DriverVehicleModel::where('driver_id', $request->id)->delete();
 		return redirect()->route('drivers.index');
 	}
 	public function create()
@@ -310,7 +311,9 @@ class DriversController extends Controller {
 //			return redirect("drivers");
 //		}
         $driver=Driver::findOrFail($id);
-        $vehicles=VehicleModel::doesntHave('driver')->get();
+        $vehicles=VehicleModel::whereDoesntHave('driver', function ($q) use ($id){
+			$q->where('driver_id', '<>', $id);
+		})->get();
 //        $exclude = DriverVehicleModel::select('vehicle_id')->where('vehicle_id', '!=', $driver->vehicle_id)->get('vehicle_id')->pluck('vehicle_id')->toArray();
 //        $vehicles = VehicleModel::whereNotIn('id', $exclude)->get();
 		$phone_code = array('+93' => '+93',
