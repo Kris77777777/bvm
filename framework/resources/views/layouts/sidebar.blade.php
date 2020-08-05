@@ -934,7 +934,7 @@
                 {{--</li>--}}
                 {{--@endif--}}
 
-                @if(checkUserPermissionOr($user_per, ['service-read','service-create','service-item-read','report-view']))
+                @if(checkUserPermissionOr($user_per, ['service-read','service-create','service-item-read']))
                     @if((Request::is('service-reminder*')) || (Request::is('service-item*')))
                         @php($class="menu-open")
                         @php($active="active")
