@@ -40,6 +40,6 @@ class DailyInspection extends Model
 
     public function maintenance_inspection()
     {
-        return $this->morphONe(MaintenanceInspection::class, 'inspection');
+        return $this->morphOne(MaintenanceInspection::class, 'inspection');
     }
 }

@@ -65,8 +65,8 @@ class MaintenanceController extends Controller
 
     public function create()
     {
-        $vehicles = VehicleModel::all('id', 'license_plate');
-
+//        $vehicles = VehicleModel::all('id', 'license_plate');
+        $vehicles=VehicleModel::has('vehicle_inspections')->orHas('daily_inspections')->get();
         $vendors = Vendor::all('id', 'name');
 
         $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);
@@ -160,7 +160,9 @@ class MaintenanceController extends Controller
                                 })
                                 ->get(['id', 'vehicle_id']);
 
-        $vehicles = VehicleModel::all('id', 'license_plate');
+//        $vehicles = VehicleModel::all('id', 'license_plate');
+        $vehicles=VehicleModel::has('vehicle_inspections')->orHas('daily_inspections')->get();
+
 
         NotificationUser::read('maintenance', $data->id);
 

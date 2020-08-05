@@ -116,17 +116,34 @@
                                <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
                                <td class="td">{{ $list->approved_at ?formatDateTime($list->approved_at) : 'N/A' }}</td>
                                 <td class="td" style="color:
-                                    @if($list->approved_by)
+                                        @if($list->status == 'approved')
                                         #00ad4e
-                                    @elseif($list->checked_by)
+                                        @elseif($list->status == 'completed')
                                         #3674B3
-                                    @endif
+                                        @elseif($list->status == 'pending')
+                                        #f0ad4e
+                                        @elseif($list->approved_by)
+                                                #00ad4e
+                                        @elseif($list->checked_by)
+                                        #3674B3
+                                         @else
+                                        #f0ad4e
+                                         @endif
                                 ">
                                     @if($list->status)
-                                        {{$list->status}}
+                                            @if($list->status == 'pending')
+                                                Pending
+                                            @elseif($list->status == 'approved')
+                                                Approved
+                                        @elseif($list->status == 'rejected')
+                                                Rejected
+                                            @else
+                                                Completed
+                                            @endif
                                     @else
-                                        {{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}</td>
+                                        {{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}
                                     @endif
+                                </td>
                                <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
                                         <div class="btn-group">
