@@ -22,7 +22,7 @@
             'vehicle_image':'',
             'maximum_delivery_distance':'',
             'fuel_consumption':'',
-            'pump_built_in':'',
+            'pump_built_in': 1,
             'pump_consumption':'',
         },
         'fuel_for_mission':'',
