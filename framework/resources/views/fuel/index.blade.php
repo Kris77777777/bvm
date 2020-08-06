@@ -70,7 +70,7 @@
                            @foreach($data as $row)
                                <tr>
                                    <td>
-                                   @if($row->vehicle->vehicle_image != null)
+                                   @if(isset($row->vehicle->vehicle_image))
                                            <img src="{{url('uploads/'.$row->vehicle->vehicle_image)}}" height="70px" width="70px">
                                    @else
                                        <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
