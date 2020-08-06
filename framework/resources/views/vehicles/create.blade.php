@@ -352,20 +352,20 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
-                                    <div class="row">
-                                        <div class="col-md-8">
-                                            {!! Form::text('udf1', null,['class' => 'form-control']) !!}
-                                        </div>
-                                        <div class="col-md-4">
-                                            <button type="button"
-                                                    class="btn btn-info add_udf"> @lang('fleet.add')</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--                                    <div class="row">--}}
+{{--                                        <div class="col-md-8">--}}
+{{--                                            {!! Form::text('udf1', null,['class' => 'form-control']) !!}--}}
+{{--                                        </div>--}}
+{{--                                        <div class="col-md-4">--}}
+{{--                                            <button type="button"--}}
+{{--                                                    class="btn btn-info add_udf"> @lang('fleet.add')</button>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Maximum Delivery Distance</label><b style="color: red">*</b>

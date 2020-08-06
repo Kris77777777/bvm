@@ -338,39 +338,39 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <hr>
-                                    <div class="form-group">
-                                        {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}
-                                        <div class="row">
-                                            <div class="col-md-8">
-                                                {!! Form::text('udf1', null,['class' => 'form-control']) !!}
-                                            </div>
-                                            <div class="col-md-4">
-                                                <button type="button" class="btn btn-info add_udf"> @lang('fleet.add')</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="blank"></div>
-                                    @if($udfs != null)
-                                        @foreach($udfs as $key => $value)
-                                            <div class="row">
-                                                <div class="col-md-8">
-                                                    <div class="form-group"><label
-                                                                class="form-label text-uppercase">{{$key}}</label>
-                                                        <input type="text" name="udf[{{$key}}]" class="form-control"
-                                                               required value="{{$value}}"></div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="form-group" style="margin-top: 30px">
-                                                        <button class="btn btn-danger" type="button"
-                                                                onclick="this.parentElement.parentElement.parentElement.remove();">
-                                                            Remove
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    @endif
+{{--                                    <hr>--}}
+{{--                                    <div class="form-group">--}}
+{{--                                        {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}--}}
+{{--                                        <div class="row">--}}
+{{--                                            <div class="col-md-8">--}}
+{{--                                                {!! Form::text('udf1', null,['class' => 'form-control']) !!}--}}
+{{--                                            </div>--}}
+{{--                                            <div class="col-md-4">--}}
+{{--                                                <button type="button" class="btn btn-info add_udf"> @lang('fleet.add')</button>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="blank"></div>--}}
+{{--                                    @if($udfs != null)--}}
+{{--                                        @foreach($udfs as $key => $value)--}}
+{{--                                            <div class="row">--}}
+{{--                                                <div class="col-md-8">--}}
+{{--                                                    <div class="form-group"><label--}}
+{{--                                                                class="form-label text-uppercase">{{$key}}</label>--}}
+{{--                                                        <input type="text" name="udf[{{$key}}]" class="form-control"--}}
+{{--                                                               required value="{{$value}}"></div>--}}
+{{--                                                </div>--}}
+{{--                                                <div class="col-md-4">--}}
+{{--                                                    <div class="form-group" style="margin-top: 30px">--}}
+{{--                                                        <button class="btn btn-danger" type="button"--}}
+{{--                                                                onclick="this.parentElement.parentElement.parentElement.remove();">--}}
+{{--                                                            Remove--}}
+{{--                                                        </button>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                        @endforeach--}}
+{{--                                    @endif--}}
                                 </div>
                             </div>
                             <div class="card-body">

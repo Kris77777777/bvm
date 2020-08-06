@@ -138,7 +138,7 @@
    </div>
 </div>
 </div>
-<hr>
+{{--<hr>--}}
 {{--<div class="row">--}}
 {{--  <div class="form-group col-md-6">--}}
 {{--   {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}--}}
@@ -153,6 +153,7 @@
 {{--  </div>--}}
 {{--</div>--}}
 {{--  <div class="blank"></div>--}}
+    <div class="blank"></div>
 <div class="row">
 <div class="col-md-12">
 {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
