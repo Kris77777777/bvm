@@ -184,6 +184,7 @@ class DailyInspectionController extends Controller
             if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
+                'status' => 'checked',
                 'checked_by' => auth()->user()->id,
                 'checked_at' => now()
             ]);
@@ -207,6 +208,7 @@ class DailyInspectionController extends Controller
             if(!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
 
             $data->update([
+                'status' => 'approved',
                 'approved_by' => auth()->user()->id,
                 'approved_at' => now()
             ]);

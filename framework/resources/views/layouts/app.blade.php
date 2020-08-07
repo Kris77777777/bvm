@@ -317,7 +317,7 @@
                             typeAnimated: true,
                             buttons: {
                                 close: {
-                                    text: 'close',
+                                    text: 'OK',
                                 },
                             }
                         });

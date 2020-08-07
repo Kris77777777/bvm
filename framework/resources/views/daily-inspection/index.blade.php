@@ -139,6 +139,8 @@
                                             Approved
                                         @elseif($list->status == 'rejected')
                                             Rejected
+                                            @elseif($list->status == 'checked')
+                                            Checked
                                         @else
                                             Completed
                                         @endif
@@ -182,7 +184,7 @@
                                                       style="color:#275380"></span>
                                             @endif
                                         </a>
-                                        @if(checkUserPermission($user_per, 'daily-inspection-delete'))
+                                        @if(checkUserPermission($user_per, 'daily-inspection-delete') && isset($list->status) != 'approved')
                                             <i>|</i>
                                             <a data-toggle="modal" href=""
                                                data-target="#myModal-{{$list->id}}">
@@ -190,7 +192,7 @@
                                                       style="color: #dd4b39"></span>
                                             </a>
                                         @endif
-                                        @if(checkUserPermission($user_per, 'daily-inspection-delete'))
+                                        @if(checkUserPermission($user_per, 'daily-inspection-delete') && isset($list->status) != "approved")
                                             <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
                                                     <!-- Modal content-->

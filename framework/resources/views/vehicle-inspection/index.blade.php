@@ -131,15 +131,17 @@
                                          @endif
                                 ">
                                     @if($list->status)
-                                            @if($list->status == 'pending')
-                                                Pending
-                                            @elseif($list->status == 'approved')
-                                                Approved
+                                        @if($list->status == 'pending')
+                                            Pending
+                                        @elseif($list->status == 'approved')
+                                            Approved
                                         @elseif($list->status == 'rejected')
-                                                Rejected
-                                            @else
-                                                Completed
-                                            @endif
+                                            Rejected
+                                            @elseif($list->status == 'checked')
+                                            Checked
+                                        @else
+                                            Completed
+                                        @endif
                                     @else
                                         {{ $list->approved_by ? 'Approved' : ($list->checked_by ? 'Checked' : 'Pending') }}
                                     @endif
@@ -164,7 +166,7 @@
                                                         @lang('fleet.detail')
                                                     @endif
                                                 </a>
-                                                @if(checkUserPermission($user_per, 'vehicle-inspection-delete'))
+                                                @if(checkUserPermission($user_per, 'vehicle-inspection-delete') && isset($list->status) != 'approved')
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#myModal-{{$list->id}}">
                                                         <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span> @lang('fleet.delete')
@@ -173,7 +175,7 @@
                                             </div>
                                         </div>
 
-                                        @if(checkUserPermission($user_per, 'vehicle-inspection-delete'))
+                                        @if(checkUserPermission($user_per, 'vehicle-inspection-delete') && isset($list->status) != 'approved')
                                             <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">
                                                     <!-- Modal content-->
