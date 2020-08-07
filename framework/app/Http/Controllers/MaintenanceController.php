@@ -65,8 +65,12 @@ class MaintenanceController extends Controller
 
     public function create()
     {
-//        $vehicles = VehicleModel::all('id', 'license_plate');
-        $vehicles=VehicleModel::has('vehicle_inspections')->orHas('daily_inspections')->get();
+        $vehicles=VehicleModel::whereHas('vehicle_inspections', function ($query) {
+            $query->where('status', 'approved');
+        })
+            ->orwhereHas('daily_inspections', function ($query) {
+            $query->where('status', 'approved');
+        })->get();
         $vendors = Vendor::all('id', 'name');
 
         $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);

@@ -16,10 +16,28 @@ maintenance_vue = new Vue({
         button_add_new: true,
         remove_maintenance_vendor_index: null,
         maintenance_id: null,
-        vehicle_id: null
+        vehicle_id: null,
+        status:null
     },
 
     methods: {
+        checkStatus()
+        {
+            let pending = false;
+            let rejected = false;
+            this.maintenance_vendors.forEach(maintenance_vendor => {
+                if(maintenance_vendor.status == 'reject') {
+                    rejected = true;
+                    return;
+                }
+
+                if(maintenance_vendor.status == 'pending') pending = true;
+            });
+
+            if(rejected) return 'rejected';
+
+            return pending ? 'pending' : 'completed';
+        },
         uploadFile(index, event)
         {
             const input = event.target;
@@ -151,11 +169,12 @@ maintenance_vue = new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Update successfully!',
-                            type: 'orange',
+                            type: 'green',
                             typeAnimated: true,
                             buttons: {
-                                close: {
-                                    text: 'Close',
+                                ok : {
+                                    text: 'OK',
+                                    btnClass: 'btn-green',
                                 },
                             }
                         });
@@ -187,6 +206,7 @@ maintenance_vue = new Vue({
                     }
                 });
                 });
+            this.status=this.checkStatus();
         },
 
         removeMaintenanceVendor()
@@ -199,11 +219,12 @@ maintenance_vue = new Vue({
                         $.confirm({
                             title: 'Message!',
                             content: 'Delete successfully!',
-                            type: 'orange',
+                            type: 'green',
                             typeAnimated: true,
                             buttons: {
-                                close: {
-                                    text: 'Close',
+                                ok : {
+                                    text: 'OK',
+                                    btnClass: 'btn-green',
                                 },
                             }
                         });
@@ -234,6 +255,7 @@ maintenance_vue = new Vue({
                     }
                 });
             });
+            this.status=this.checkStatus();
         },
 
         removeMaintenanceType(id, value)
