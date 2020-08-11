@@ -54,7 +54,7 @@
                    <table class="table table-bordered table-striped table-responsive-stack" id="tableOne">
                        <thead>
                        <tr>
-                           <th></th>
+                           <th>Vehicle Image</th>
                            <th style="cursor:pointer;"
                                class="{{ getClassSorting('licence_plate', request('order'), request('sort')) }}"
                                onclick="location.href = '{{ getUrlOrderAndSort('licence_plate', request('order'), request('sort')) }}';">Vehicle</th>

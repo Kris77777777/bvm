@@ -237,7 +237,7 @@
                                             @if($booking->can_confirm && in_array($booking->status, ['pending', 'approved']) && checkUserPermission($user_per, 'booking-confirm'))
                                                 <a class="dropdown-item" data-id="{{$booking->id}}"
                                                    data-toggle="modal" data-target="#myModal-{{$booking->id}}">
-                                                    <span class="fa fa-check-square-o" aria-hidden="true"
+                                                    <span class="fa fa-check-square-o" aria-hidden="true" href="#"
                                                           style="color: #1e90ff;font-size:18px"></span>
                                                     @lang('fleet.confirm')
                                                 </a>
