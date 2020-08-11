@@ -40,9 +40,7 @@ class FuelController extends Controller
 
     public function create()
     {
-        $data['vehicles'] = VehicleModel::whereIn_service("1")->get();
-
-        $data['deliveries'] = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')->doesntHave('fuel')->get()
+        $data['deliveries']= Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')->doesntHave('fuel')->get()
                                         ->map(function($delivery) {
                                             $customer_locations = CustomerLocation::whereIn('id', $delivery->orders->pluck('customer_location_id'))->get();
                                             
@@ -53,6 +51,10 @@ class FuelController extends Controller
                                                 'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
                                             ];
                                         });
+
+        $vehicle_ids=array_column($data['deliveries']->toArray(), 'vehicle_id');
+
+        $data['vehicles'] = VehicleModel::whereIn('id', $vehicle_ids)->whereIn_service("1")->get();
 
         $data['users']=User::with('roles')->get();
 
@@ -67,7 +69,6 @@ class FuelController extends Controller
                 'pump_required' => 'required',
                 'vehicle_id' => 'required',
                 'delivery_id' => 'required',
-                'noted' => 'required'
             ]);
 
             DB::beginTransaction();
@@ -109,16 +110,12 @@ class FuelController extends Controller
         }
     }
 
-    public function edit($id){
-        $vehicles = VehicleModel::whereIn_service("1")->get();
-
+    public function edit($id)
+    {
         $deliveries = Delivery::with('orders')->has('orders')->where('status', '<>', 'preparation')
             ->WhereDoesntHave('fuel', function ($q) use($id) {
                 $q->where('id', '<>', $id);
             })
-//            ->doesntHave('fuel')->orWhereHas('fuel',function ($q) use($id){
-//                $q->find($id);
-//            })
             ->get()
             ->map(function($delivery) {
                 $customer_locations = CustomerLocation::whereIn('id', $delivery->orders->pluck('customer_location_id'))->get();
@@ -130,7 +127,13 @@ class FuelController extends Controller
                     'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
                 ];
             });
-         $fuel=Fuel::find($id);
+
+        $vehicle_ids=array_column($deliveries->toArray(), 'vehicle_id');
+
+        $vehicles = VehicleModel::whereIn('id', $vehicle_ids)->whereIn_service("1")->get();
+
+
+        $fuel=Fuel::find($id);
          return view('fuel.edit',['vehicles'=>$vehicles,'deliveries'=>$deliveries,'data'=>$fuel]);
     }
 

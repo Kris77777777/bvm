@@ -774,7 +774,7 @@
                             @if(checkUserPermission($user_per, 'fuel-create'))
                                 <li class="nav-item">
                                     <a href="{{ route('fuel.index') }}"
-                                        class="nav-link @if(Request::is('fuel')) active @endif">
+                                        class="nav-link @if(Request::is('fuel') || Request::is('fuel/*')) active @endif">
                                         <i class="fa fa-history nav-icon"></i>
                                         <p>@lang('fleet.manage_fuel')</p>
                                     </a>
