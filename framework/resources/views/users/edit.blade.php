@@ -202,7 +202,7 @@
 @endsection
 @section('script')
     <script type="text/javascript">
-        $("#manager_id").select2({placeholder: 'Select Delivery ID'});
+        $("#manager_id").select2({placeholder: 'Select manager'});
         $(document).ready(function () {
             // $('#group_id').select2({placeholder: "Vehicle Group"});
             $('#roles').select2({placeholder: "Roles"});
