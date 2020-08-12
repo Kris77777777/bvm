@@ -226,7 +226,7 @@
                                             </button>
                                         </div>
                                         <div class="modal-body">
-                                            <p>Are you sure you want to checked this fuel?</p>
+                                            <p>Are you sure you want to check this fuel?</p>
                                         </div>
                                         <div class="modal-footer">
                                             <form action="{{ url('fuel/checked/' . $data->id) }}"
