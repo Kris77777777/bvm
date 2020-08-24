@@ -45,7 +45,7 @@ class FuelController extends Controller
                                             $customer_locations = CustomerLocation::whereIn('id', $delivery->orders->pluck('customer_location_id'))->get();
                                             
                                             return (object) [
-                                                'id' => $delivery->id,                                                'id' => $delivery->id,
+                                                'id' => $delivery->id,
                                                 'vehicle_id' => $delivery->vehicle_id,
                                                 'km' => $customer_locations->sortByDesc('km')->first()->km ?? 0,
                                                 'mission_allowance' => $customer_locations->sortByDesc('mission_allowance')->first()->mission_allowance  ?? 0,
