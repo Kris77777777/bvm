@@ -74,7 +74,7 @@
                                 <td class="td">{{ $data->firstItem() + $index}}</td>
                                 <td class="td">{{$row->name}}</td>
                                 <td class="td">{{$row->email}}</td>
-                                <td class="td">{{$row->getMeta('mobno')}}</td>
+                                <td class="td">{{$row->phone_number ?? ""}}</td>
                                 <td class="td">{{$row->getMeta('address')}}</td>
                                 <td class="td">
                                     <div class="btn-group">

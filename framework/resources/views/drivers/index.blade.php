@@ -99,7 +99,7 @@
                             <td class="td">{{$row->name}}</td>
                             <td class="td">{{$row->email}}</td>
                             <td class="td">{{($row->getMeta('is_active')) ? "YES" : "NO"}}</td>
-                            <td class="td">{{$row->getMeta('phone')}}</td>
+                            <td class="td">{{$row->phone_number ?? ""}}</td>
 
                             <td class="td">@if($row->vehicle_id != null && $row->driver_vehicle && $row->driver_vehicle->vehicle) {{$row->driver_vehicle->vehicle->make}}
                                 -{{$row->driver_vehicle->vehicle->model}}

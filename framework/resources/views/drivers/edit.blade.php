@@ -106,7 +106,7 @@
 
                                         {!! Form::select('phone_code',$phone_code,$driver->getMeta('phone_code'),['class' => 'form-control code','required','style'=>'width:80px;']) !!}
                                     </div>
-                                    {!! Form::number('phone', $driver->getMeta('phone'),['class' => 'form-control','required']) !!}
+                                    {!! Form::number('phone', $driver->phone_number,['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>

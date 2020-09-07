@@ -22,7 +22,7 @@ class CustomerAuthController extends ApiController
             $customer = Customer::login($request);
 
             if(!$customer) {
-                return self::fail('Invalid Email or Password.');
+                return self::fail('Invalid Phone Number or Password.');
             }
 
             DB::commit();

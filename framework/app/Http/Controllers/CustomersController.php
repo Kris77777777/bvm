@@ -17,6 +17,7 @@ use Validator;
 use DB;
 use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
 class CustomersController extends Controller {
+
 	public function index()
     {
         $only_columns = ['name'];
@@ -54,7 +55,7 @@ class CustomersController extends Controller {
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
-            'phone' => 'numeric',
+            'phone' => 'numeric|unique',
             'gender' => 'required',
             'password'=> 'required_with:password_confirmation|same:password_confirmation',
             'password_confirmation' =>'required',
@@ -63,6 +64,7 @@ class CustomersController extends Controller {
                     "name" => $request->get("first_name") . " " . $request->get("last_name"),
                     "email" => $request->get("email"),
                     "password" => bcrypt($request->get("password")),
+                    "phone_number" => $request->get('phone'),
                     "user_type" => "C",
                     "api_token" => str_random(60),
                 ])->id;
@@ -93,7 +95,7 @@ class CustomersController extends Controller {
 			'first_name' => 'required',
 			'last_name' => 'required',
 			'email' => 'unique:users,email',
-			'phone' => 'numeric',
+			'phone' => 'numeric|unique',
 		]);
 
 		if ($v->fails())
@@ -104,6 +106,7 @@ class CustomersController extends Controller {
 				"name" => $request->get("first_name") . " " . $request->get("last_name"),
 				"email" => $request->get("email"),
 				"password" => bcrypt("password"),
+				"phone_number" => $request->get('phone'),
 				"user_type" => "C",
 				"api_token" => str_random(60),
 			])->id;
@@ -148,13 +151,14 @@ class CustomersController extends Controller {
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'unique:customers,email,' . ($request->id ?? 'NULL'), ',id,deleted_at,NULL',
-            'phone' => 'numeric',
+            'phone' => 'numeric|unique:customers,phone_number,' . \Request::get("id"),
             'gender' => 'required',
             'customer_no'=>['required',new UniqueCustomerNoEdit]
         ]);
 		$customer = Customer::whereId($request->get("id"))->first();
 		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
 		$customer->email = $request->get('email');
+		$customer->phone_number = $request->get('phone');
 		// $customer->password = bcrypt($request->get("password"));
 		// $customer->save();
 		$customer->first_name = $request->get("first_name");

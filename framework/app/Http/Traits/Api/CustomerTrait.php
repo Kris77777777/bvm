@@ -44,7 +44,7 @@ trait CustomerTrait
 
     public static function login($request)
     {
-        if (auth('customers')->attempt(['email' => $request->email,
+        if (auth('customers')->attempt(['phone_number' => $request->phone_number,
             'password' => $request->password
         ])) {
             return self::getLoginAccess(

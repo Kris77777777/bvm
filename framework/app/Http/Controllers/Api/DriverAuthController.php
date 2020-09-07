@@ -22,7 +22,7 @@ class DriverAuthController extends ApiController
             $driver = Driver::login($request);
 
             if(!$driver) {
-                return self::fail('Invalid Email or Password.');
+                return self::fail('Invalid Phone Number or Password.');
             }
 
             DB::commit();
