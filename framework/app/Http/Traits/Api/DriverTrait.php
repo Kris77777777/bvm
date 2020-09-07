@@ -76,7 +76,7 @@ trait DriverTrait
 
     public static function login($request)
     {
-        if (auth('drivers')->attempt(['email' => $request->email,
+        if (auth('drivers')->attempt(['phone_number' => $request->phone_number,
             'password' => $request->password
         ])) {
             return self::getLoginAccess(

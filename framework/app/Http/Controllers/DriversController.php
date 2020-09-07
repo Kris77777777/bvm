@@ -605,6 +605,7 @@ class DriversController extends Controller {
 		// dd($request->all());
 		$driver->name = $request->get("first_name") . " " . $request->get("last_name");
 		$driver->email = $request->get('email');
+		$driver->phone_number=$request->get('phone');
 		$driver->save();
 		// $driver->driver_image = $request->get('driver_image');
         $form_data=[
@@ -618,7 +619,6 @@ class DriversController extends Controller {
             "vehicle_id" => $request->vehicle_id,
             "address" => $request->address,
             "email" => $request->email,
-            "phone_code" => $request->phone_code,
             "phone" => $request->phone,
             "emp_id" => $request->employee_id,
             "contract_number" => $request->contact_number,
@@ -648,7 +648,7 @@ class DriversController extends Controller {
 			'first_name' => 'required',
 			'last_name' => 'required',
 			'address' => 'required',
-			'phone' => 'required|numeric',
+			'phone' => 'required|numeric|unique:drivers',
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
 			'expiration_date' => 'required|date|after:tomorrow',
 			'start_date' => 'date',
@@ -659,6 +659,7 @@ class DriversController extends Controller {
 		$id = Driver::create([
 			"name" => $request->get("first_name") . " " . $request->get("last_name"),
 			"email" => $request->get("email"),
+			"phone_number" => $request->get("phone"),
 			"password" => bcrypt($request->get("password")),
 			"user_type" => "D",
 			'api_token' => str_random(60),
@@ -685,8 +686,6 @@ class DriversController extends Controller {
             "vehicle_id" => $request->vehicle_id,
             "address" => $request->address,
             "email" => $request->email,
-            "phone_code" => $request->phone_code,
-            "phone" => $request->phone,
             "emp_id" => $request->employee_id,
             "contract_number" => $request->contact_number,
             "license_number" => $request->license_number,

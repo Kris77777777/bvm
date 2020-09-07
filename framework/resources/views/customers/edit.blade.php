@@ -80,7 +80,7 @@
                                             <div class="input-group-prepend date">
                                                 <span class="input-group-text"><i class="fa fa-phone"></i></span>
                                             </div>
-                                            <input type="number" name="phone" value="{{$data->getMeta('mobno')}}"
+                                            <input type="number" name="phone" value="{{$data->phone_number}}"
                                                    class="form-control" required>
                                             {{--                                    {!! Form::number('phone', $data->getMeta('mobno'),['class' => 'form-control','required']) !!}--}}
                                         </div>

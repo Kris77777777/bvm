@@ -14,7 +14,7 @@ class CustomerLoginRequest extends DefaultFormRequest
     public function rules()
     {
         return [
-            'email' => 'required',
+            'phone_number' => 'required',
             'password' => 'required',
         ];
     }
