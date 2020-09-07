@@ -4,9 +4,5 @@
     "description": "Driver BVM API Doc",
     "title": "Driver BVM API",
     "url": "http://bvm-admin-dev.codingate.com",
-    "sampleUrl": "http://bvm-admin-dev.codingate.com",
-    "template": {
-        "withCompare": false,
-        "withGenerator": false
-    }
+    "sampleUrl": "http://bvm-admin-dev.codingate.com"
 }
