@@ -444,7 +444,7 @@ class BookingsController extends Controller {
 			'journey_date' => date('d-m-Y', strtotime($booking->pickup)),
 			'journey_time' => date('H:i:s', strtotime($booking->pickup)),
 			'ride_status' => "Upcoming"),
-			'user_details' => array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->getMeta('mobno'), 'profile_pic' => $booking->customer->getMeta('profile_pic')),
+			'user_details' => array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->phone_number, 'profile_pic' => $booking->customer->getMeta('profile_pic')),
 		);
 		// dd($data);
 		$driver = User::find($booking->driver_id);

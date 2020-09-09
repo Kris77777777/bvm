@@ -14,8 +14,9 @@ class CustomerLocationCustomerResource extends JsonResource
      */
     public function toArray($request)
     {
-        return $this->only('id', 'province') + [
-            'address' => $this->village . ' ' . $this->commune . ' ' . $this->district . ' ' . $this->province
+        return $this->only('id') + [
+            'province' => app()->getLocale() == 'km' ? $this->province->name_kh : $this->province->name,
+            'address' => app()->getLocale() == 'km' ? $this->village . ' ' . $this->commune . ' ' . $this->district .' '.$this->province->name_kh : $this->village . ' ' . $this->commune . ' ' . $this->district .' '.$this->province->name,
         ];
     }
 }

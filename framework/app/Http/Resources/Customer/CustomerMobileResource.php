@@ -16,7 +16,7 @@ class CustomerMobileResource extends JsonResource
     {
         return $this->only('id', 'name', 'email') + [
             'address' => $this->getMeta('address'),
-            'phone_number' => $this->getMeta('mobno'),
+            'phone_number' => $this->phone_number,
             'gender' => !$this->getMeta('gender') ? 'Female' : 'Male',
             'customer_image' => $this->getMeta('customer_image') ? url('uploads/'.$this->getMeta('customer_image')) : null
         ];
