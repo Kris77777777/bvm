@@ -32,7 +32,7 @@ class DeliveryShowDriverResource extends JsonResource
                 'customer' => [
                     'id' => $customer_location->customer->id,
                     'name' => $customer_location->customer->name,
-                    'phone_number' => $customer_location->customer->getMeta('mobno'),
+                    'phone_number' => $customer_location->customer->phone_number,
                     'customer_image' => $customer_location->customer->getMeta('customer_image') ? url('uploads/' . $customer_location->customer->getMeta('customer_image')) : null,
                 ],
                 'product' => [

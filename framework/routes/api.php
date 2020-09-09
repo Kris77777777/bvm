@@ -94,7 +94,7 @@ Route::namespace ('Api')->group(function () {
             Route::post('/confirm', 'BookingController@confirmCustomer');
         });
 
-        Route::group(['prefix' => 'location', 'middleware' => 'customer.auth'], function () {
+        Route::group(['prefix' => 'location', 'middleware' => ['customer.auth' ,'i18n']], function () {
             Route::get('/list', 'CustomerLocationController@listCustomer');
         });
     });

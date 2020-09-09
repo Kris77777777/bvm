@@ -95,7 +95,7 @@ class DriversApi extends Controller {
 			$data['data'] = "";
 		} else {
 			if ($booking->getMeta('accept_status') == '1') {
-				$user_details = array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->getMeta('mobno'), 'profile_pic' => $booking->customer->getMeta('profile_pic'));
+				$user_details = array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->phone_number, 'profile_pic' => $booking->customer->getMeta('profile_pic'));
 			} else {
 				$user_details = array();
 			}
@@ -200,7 +200,7 @@ class DriversApi extends Controller {
 				$booking->ride_status = "Upcoming";
 				$booking->approx_timetoreach = $request->get('approx_timetoreach');
 				$booking->save();
-				$user_details = array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->getMeta('mobno'), 'profile_pic' => $booking->customer->getMeta('profile_pic'));
+				$user_details = array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->phone_number, 'profile_pic' => $booking->customer->getMeta('profile_pic'));
 				$this->accept_ride_notification($booking->id);
 				$data['success'] = 1;
 				$data['message'] = "You have Accepted the Ride  Request. Pick up the Customer on Time !";
@@ -264,7 +264,7 @@ class DriversApi extends Controller {
 				'vehicle_number' => $vehicle_number,
 				'vehicle_name' => $vehicle_name,
 				'ratings' => round($avg, 2),
-				'mobile_number' => $booking->driver->getMeta('phone'),
+				'mobile_number' => $booking->driver->phone_number,
 			),
 		);
 		if ($booking->customer->getMeta('fcm_id') != null) {
@@ -403,7 +403,7 @@ class DriversApi extends Controller {
 				$unit = 'km';
 			}
 			$ride_reviews = array('user_id' => '', 'ratings' => '', 'review_text' => '', 'date' => '');
-			$user_details = array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->getMeta('mobno'), 'profile_pic' => $booking->customer->getMeta('profile_pic'));
+			$user_details = array('user_id' => $booking->customer_id, 'user_name' => $booking->customer->name, 'mobno' => $booking->customer->phone_number, 'profile_pic' => $booking->customer->getMeta('profile_pic'));
 			$ride_info = array();
 			if ($booking->getMeta('ride_status') == "Upcoming") {
 				$ride_info = array('booking_id' => $booking->id,

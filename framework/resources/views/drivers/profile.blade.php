@@ -64,7 +64,7 @@
                     <p class="text-muted">
                         {{$data->getMeta('first_name')}} {{$data->getMeta('middle_name')}} {{$data->getMeta('last_name')}}
                         <br>
-                        {{$data->getMeta('phone')}}
+                        {{$data->phone_number}}
                         <br>
                         {{$data->email}}
                         <br>
