@@ -46,7 +46,7 @@ Route::middleware('auth:api')->post('/user', function (Request $request) {
 Route::namespace ('Api')->group(function () {
     Route::post('/authorize', 'AuthController@getAuthorizeCode');
 
-    Route::group(['prefix' => 'customer'], function () {
+    Route::group(['prefix' => 'customer' ,'middleware' => 'i18n'], function () {
         Route::group(['prefix' => 'auth'], function () {
             Route::post('login', 'CustomerAuthController@login');
             Route::post('logout', 'CustomerAuthController@logout');
@@ -94,12 +94,12 @@ Route::namespace ('Api')->group(function () {
             Route::post('/confirm', 'BookingController@confirmCustomer');
         });
 
-        Route::group(['prefix' => 'location', 'middleware' => ['customer.auth' ,'i18n']], function () {
+        Route::group(['prefix' => 'location', 'middleware' => 'customer.auth'], function () {
             Route::get('/list', 'CustomerLocationController@listCustomer');
         });
     });
 
-    Route::group(['prefix' => 'driver'], function () {
+    Route::group(['prefix' => 'driver' , 'middleware' => 'i18n'], function () {
         Route::group(['prefix' => 'auth'], function () {
             Route::post('login', 'DriverAuthController@login');
             Route::post('logout', 'DriverAuthController@logout')->middleware('driver.auth');
