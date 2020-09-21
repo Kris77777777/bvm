@@ -7,11 +7,14 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
- * @apiParam {string} status        Status = 'pending'|'confirmed'|'completed'|'canceled'
+ * @apiParam {string} status        Status = 'pending'|'confirmed'|'completed'|'canceled'|'customer_canceled'
  * @apiParam {integer} [offset]      Offset
  * @apiParam {integer} [limit]       Limit
  * @apiParam {string} [sort]         Sort. eg. order=updated_at
  * @apiParam {string} [order]        Order. eg. sort=asc|desc
+ * @apiParam {string} [from_date]    Filter   . eg. from_date=2020-08-05
+ * @apiParam {string} [to_date]      Filter. eg. to_date=2020-10-09
+ *
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request

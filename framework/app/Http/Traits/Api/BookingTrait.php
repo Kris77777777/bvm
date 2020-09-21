@@ -24,43 +24,55 @@ trait BookingTrait
     {
         $data = self::with('products')
             ->ownerCustomer()
-            ->when($params['status'] == 'confirmed', function ($q) {
-                $q->whereHas('orders.delivery', function ($q) {
-                    $q->whereNotIn('status', ['preparation']);
+            ->when(filled($params['status']), function ($query) use ($params) {
+
+                $query->when($params['status'] == 'canceled' || $params['status'] == 'customer_canceled' ,function ($q)
+                {
+                    $q->where('status' , 'canceled')->orWhere('status' ,'customer_canceled');
                 });
+
+                $query->when($params['status'] == 'confirmed' ,function ($q)
+                {
+                    $q->whereHas('orders.delivery', function ($q) {
+                        $q->whereNotIn('status', ['preparation']);
+                    });
+                });
+
+                $query->when($params['status'] != 'confirmed' && $params['status'] != 'canceled' && $params['status'] != 'customer_canceled',function ($q) use ($params)
+                {
+                    $q->whenWhere('status', $params['status']);
+                });
+
+
             })
-            ->whenWhere('status', $params['status'])
+//            ->when($params['status'] == 'confirmed', function ($q) {
+//                $q->whereHas('orders.delivery', function ($q) {
+//                    $q->whereNotIn('status', ['preparation']);
+//                });
+//            })
+//            ->when($params['status'] == 'canceled' ,function ($q)
+//            {
+//                $q->where('status' , 'canceled')->orWhere('status' ,'customer_canceled');
+//            })
+//            ->when('status', $params['status'])
             ->when(filled($params['search']), function ($query) use ($params) {
                 $query->where(function ($query) use ($params) {
                     $query->where('id', 'LIKE', '%' . filter_var($params['search'], FILTER_SANITIZE_NUMBER_INT) . '%');
                 });
             })
-            ->when($params['query'] == 'week' ,function ($q){
-                $q->whereBetween('created_at' , [now()->subDay(6),now()]);
+            ->when(filled($params['from_date']), function($q) use ($params) {
+                    $q->whereDate('created_at', '>=', $params['from_date']);
             })
-            ->when($params['query'] == 'month' ,function ($q){
-                $q->whereBetween('created_at' , [now()->subDay(29),now()]);
-            })
-            ->when(filled($params['from'] && $params['to']) ,function ($q) use ($params){
-                $q->whereBetween('created_at' , [$params['from'], $params['to']]);
+            ->when(filled($params['to_date']), function($q) use ($params) {
+                        $q->whereDate('created_at', '<=', $params['to_date']);
             });
 
         return ListingHelper::getListBySortLimit($data, $params);
     }
 
-    public static function customerCancel($id,$params)
+    public static function customerCancel($id)
     {
-        $booking = self::ownerCustomer()
-            ->when($params['query'] == 'week' ,function ($q){
-                $q->whereBetween('created_at' , [now()->subDay(6),now()]);
-            })
-            ->when($params['query'] == 'month' ,function ($q){
-                $q->whereBetween('created_at' , [now()->subDay(29),now()]);
-            })
-            ->when(filled($params['from'] && $params['to']) ,function ($q) use ($params){
-                $q->whereBetween('created_at' , [$params['from'], $params['to']]);
-            })
-            ->find($id);
+        $booking = self::ownerCustomer()->find($id);
 
         if(!$booking) {
             return [

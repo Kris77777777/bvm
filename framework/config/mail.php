@@ -9,7 +9,7 @@ return array(
 		"address" => "mengenglong333@gmail.com", // FROM_EMAIL_ADDRESS
 		"name" => env('MAIL_FROM_NAME', 'BVM'), // FROM_USERNAME
 	),
-	"username" => env('MAIL_USERNAME', 'mengenglong333@gmail.com'),
-	"password" => env('MAIL_PASSWORD', '012637840'),
+	"username" => env('MAIL_USERNAME', 'mengenglong234@gmail.com'),
+	"password" => env('MAIL_PASSWORD', 'default'),
 	"encryption" => env('MAIL_ENCRYPTION', 'ssl'), // E.G.: SSL/TLS/...
 );
