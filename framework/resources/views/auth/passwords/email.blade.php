@@ -32,9 +32,9 @@
   <!-- /.login-logo -->
   <div class="card">
     <div class="card-body login-card-body">
-      @if (session('status'))
-        <div class="alert alert-success">
-            {{ session('status') }}
+      @if (session('not_found_error'))
+        <div class="alert alert-danger">
+            {{ session('not_found_error') }}
         </div>
       @endif
       <p class="login-box-msg">Reset Password</p>
@@ -62,10 +62,6 @@
           <!-- /.col -->
         </div>
       </form>
-
-
-
-
     </div>
     <!-- /.login-card-body -->
   </div>

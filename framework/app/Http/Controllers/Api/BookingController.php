@@ -19,7 +19,9 @@ class BookingController extends ApiController
         try {
             $this->getParams();
             $this->params['status'] = request('status');
-
+            $this->params['query'] = request('query');
+            $this->params['from'] = request('from');
+            $this->params['to'] = request('to');
             return $this->ok(BookingListByStatusCustomerResource::collection(Booking::listCustomer($this->params)));
         } catch (Exception $e) {
             report($e);
@@ -47,7 +49,11 @@ class BookingController extends ApiController
     {
         try {
             DB::BeginTransaction();
-            $booking = Booking::customerCancel(request('booking_id'));
+            $this->getParams();
+            $this->params['query'] = request('query');
+            $this->params['from'] = request('from');
+            $this->params['to'] = request('to');
+            $booking = Booking::customerCancel(request('booking_id'), $this->params);
 
             if(isset($booking['error_message'])) {
                 return $this->fail($booking['error_message']);
