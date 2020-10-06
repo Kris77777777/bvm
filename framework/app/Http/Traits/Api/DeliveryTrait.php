@@ -32,18 +32,27 @@ trait DeliveryTrait
                 $status = ['completed'];
                 break;
             default:
-                $status = null;
+                $status = [];
                 break;
         }
 
         $list = self::with('direction')
                     ->ownerDriver()
-                    ->whereIn('status', $status)
+                    ->when($status ,function ($q) use($status){
+                        $q->whereIn('status', $status);
+                    })
                     ->when(filled($params['search']), function ($q) use($params) {
                         $q->whereHas('direction', function ($q) use($params) {
                             $q->where('name', 'LIKE', '%' . $params['search'] . '%');
                         });
-                    });
+                    })
+            ->when(filled($params['from_date']), function($q) use ($params) {
+                $q->whereDate('created_at', '>=', $params['from_date']);
+            })
+            ->when(filled($params['to_date']), function($q) use ($params) {
+                $q->whereDate('created_at', '<=', $params['to_date']);
+            });
+
 
         return ListingHelper::getListBySortLimit($list, $params);
     }

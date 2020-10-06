@@ -136,5 +136,10 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'NotificationController@listDriver');
             Route::get('/read/{id}', 'NotificationController@readDriver');
         });
+
+        Route::group(['prefix' => 'trip_issue', 'middleware' => 'driver.auth'], function() {
+            Route::get('/list_available', 'TripIssueController@listDriver');
+            Route::post('/create', 'TripIssueController@createDriver');
+        });
     });
 });
