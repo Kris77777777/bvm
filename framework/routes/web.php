@@ -70,7 +70,13 @@ Route::get("/clear_cache", function () {
     Artisan::call('view:clear');
 });
 
-Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth']);
+Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth'])->name('/');
+Route::get('/verify/{email}', 'ForgotPasswordController@verify');
+Route::post('/verify', 'ForgotPasswordController@submitVerify')->name('verify');
+
+Route::get('/reset/{email}/{token}', 'ForgotPasswordController@reset');
+Route::post('/reset', 'ForgotPasswordController@submitResetPassword')->name('reset');
+
 Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
     Route::prefix('reports')->group(function () {
         Route::prefix('income')->group(function () {

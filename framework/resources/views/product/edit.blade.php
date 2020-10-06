@@ -329,7 +329,7 @@
                                                                                                    name="status"
                                                                                                    value="confirmed">
                                                                                             <button class="btn btn-danger"
-                                                                                                    type="sumit"
+                                                                                                    type="submit"
                                                                                                     data-submit="">Yes
                                                                                             </button>
                                                                                             <button type="button"
@@ -369,7 +369,7 @@
                                                                                                    name="status"
                                                                                                    value="rejected">
                                                                                             <button class="btn btn-danger"
-                                                                                                    type="sumit"
+                                                                                                    type="submit"
                                                                                                     data-submit="">Yes
                                                                                             </button>
                                                                                             <button type="button"
