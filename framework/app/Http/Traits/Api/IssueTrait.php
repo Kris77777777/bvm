@@ -23,7 +23,7 @@ trait IssueTrait
 //            'user_id' => auth()->user()->id ?? null,
 //            'user_type' => Driver::class
 //        ]);
-        foreach ($request->data as $trip_issue)
+        foreach ($request->issues as $trip_issue)
         {
             self::create([
                 'user_type' => Driver::class,
