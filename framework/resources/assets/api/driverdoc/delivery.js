@@ -12,6 +12,8 @@
  * @apiParam {integer} [limit]       Limit of list driver
  * @apiParam {string} [sort]         Sort of list driver. eg. order=updated_at
  * @apiParam {string} [order]        Order of list driver. eg. sort=asc|desc
+ * @apiParam {string} [from_date]    Filter   . eg. from_date=2020-08-05
+ * @apiParam {string} [to_date]      Filter. eg. to_date=2020-10-09
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request

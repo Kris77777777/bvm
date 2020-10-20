@@ -46,6 +46,7 @@ class ProductController extends Controller
                     'code' => $request->code,
                     'description' => $request->description,
                     'name_kh' => $request->name_kh,
+                    'price' => $request->price,
                     'status' => '1',
                     'image' => MediaLib::getFileNameFromInput('image')
                 ]);
@@ -55,6 +56,7 @@ class ProductController extends Controller
                     'code' => $request->code,
                     'description' => $request->description,
                     'name_kh' => $request->name_kh,
+                    'price' => $request->price,
                     'status' => '1',
                     'image' => ""
                 ]);
@@ -88,7 +90,8 @@ class ProductController extends Controller
             $validatedData = $request->validate([
                 'product_name' => 'required',
                 'code' => 'required|unique:products,code,'.$request->id.',id',
-                'product_name_kh' => 'required'
+                'product_name_kh' => 'required',
+                'price' => 'required'
             ]);
             if ($request->product_image != null) {
                 $image = MediaLib::getFileNameFromInput('product_image');
@@ -96,7 +99,7 @@ class ProductController extends Controller
                 $image = $request->image_hidden;
             }
             Product::where('id', $request->id)
-                ->update(['name' => $request->product_name, 'code' => $request->code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh]);
+                ->update(['name' => $request->product_name, 'code' => $request->code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh,'price' => $request->price]);
 
             return redirect('/product');
         } catch (Exception $exception) {

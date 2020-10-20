@@ -16,6 +16,7 @@ class DeliveryListDriverResource extends JsonResource
     public function toArray($request)
     {
         return $this->only('id', 'status') + [
+            'bookings_count' => $this->bookings->count(),
             'direction' => $this->direction->name,
             'delivery_date' => DateLib::getMobileDateTimeString($this->delivery_date),
             'expected_date' => DateLib::getMobileDateTimeString($this->expected_date),

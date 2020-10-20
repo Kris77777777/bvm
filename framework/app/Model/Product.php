@@ -14,7 +14,7 @@ class Product extends Model
         SoftDeletes;
     
     protected $fillable = [
-        'name', 'code', 'description','name_kh','status','image', 'qty', 'reserve_qty'
+        'name', 'code', 'description','name_kh','status','image', 'qty', 'reserve_qty','price'
     ];
 
     public function inventory_trackings()

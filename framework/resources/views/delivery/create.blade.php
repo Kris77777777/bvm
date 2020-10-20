@@ -124,7 +124,25 @@
                                 </div>
                             </div>
                         </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            {!! Form::label('second_driver', 'Second Driver', ['class' => 'form-label']) !!}
+                                            <input type="text" class='form-control'>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Customs Card</label><b style="color: red">*</b>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
                         <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('second_driver', 'Seal Number', ['class' => 'form-label']) !!}
+                                    <input type="text" class='form-control'>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -136,18 +154,37 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
-                                    <div class='input-group mb-3 date'>
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                        </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Warehouse Export Card</label><b style="color: red">*</b>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {!! Form::label('deliveryDate',__('Expecte completed delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                        <div class='input-group mb-3 date'>
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                            </div>
+                                            {!! Form::text('deliveryDate',null,['class'=>'form-control','required']) !!}
                                         </div>
-                                        {!! Form::text('expectedDate',null,['class'=>'form-control','required']) !!}
                                     </div>
                                 </div>
-                            </div>
-                        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
+                                            <div class='input-group mb-3 date'>
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                                </div>
+                                                {!! Form::text('expectedDate',null,['class'=>'form-control','required']) !!}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                         <div class="row">
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">
