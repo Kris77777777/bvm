@@ -9,8 +9,10 @@ use App\Model\Booking;
 use App\Model\Compartment;
 use App\Model\Customer;
 use App\Model\CustomerLocation;
+use App\Model\Product;
 use DB;
 use Exception;
+use PDF;
 
 class BookingController extends ApiController
 {
@@ -117,6 +119,37 @@ class BookingController extends ApiController
             return $this->ok();
         } catch (Exception $e) {
             DB::rollback();
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function detail()
+    {
+        try {
+            $bookings = Booking::with('orders', 'orders.delivery')
+            ->where('customer_id',auth()->user()->id)
+                ->whereHas('orders', function ($query) {
+                    $query->where('status', 'pending')->whereHas('delivery', function ($q) {
+                        $q->where('status', 'completed');
+                    });
+                })->when(filled(request('status')), function ($q) {
+                    $q->where('status', request('status'));
+                })
+                ->when(filled(request('from_date')), function ($q) {
+                    $q->whereDate('created_at', '>=', request('from_date'));
+                })
+                ->when(filled(request('to_date')), function ($q) {
+                    $q->whereDate('created_at', '<=', request('to_date'));
+                })
+                ->get();
+            $all_products = Product::all();
+
+            $from_date=request('from_date') ?? '';
+            $to_date=request('to_date') ?? '';
+            $pdf = PDF::loadView('invoice', compact('bookings', 'all_products','from_date','to_date'));
+            return $pdf->stream('invoice.pdf');
+        } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }

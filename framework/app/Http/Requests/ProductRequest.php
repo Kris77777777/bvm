@@ -32,6 +32,7 @@ class ProductRequest extends FormRequest
             'code' => 'required|unique:products',
             'image' => 'required',
             'name_kh' => 'required',
+            'price' => 'required'
         ];
     }
 }

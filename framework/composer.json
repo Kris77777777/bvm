@@ -17,6 +17,7 @@
         "laravel/tinker": "~1.0",
         "laravelcollective/html": "^5.3.0",
         "minishlink/web-push": "^5.2",
+        "niklasravnsborg/laravel-pdf": "^4.0",
         "safestudio/firebase-laravel": "^1.0",
         "sly/notification-pusher": "^2.3"
     },

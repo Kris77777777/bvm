@@ -69,6 +69,14 @@
                         <div class="row card-body">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label class="col-xs-5 control-label">@lang('fleet.price')</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="price" value="{{old('price')}}" required class="form-control" placeholder="Enter price">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
                                         <input type="text" name="code" value="{{old('code')}}" required class="form-control" placeholder="Enter code" required >
