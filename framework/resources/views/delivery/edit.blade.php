@@ -158,6 +158,26 @@
                                     </div>
                                 </div>
                                 <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Second Driver</label>
+                                                    <select v-model="data.second_driver" v-select2 class="form-control second_driver-select2" name="second_driver">
+                                                            <option v-for="driver in drivers" :value="driver.id">@{{driver.name}}</option>
+                                                    </select>
+                                                </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Customs Card</label><b style="color: red">*</b>
+                                        <input type="text" v-model="data.customs_card" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Seal Number</label>
+                                            <input type="text" class='form-control' v-model="data.seal_number">
+                                        </div>
+                                    </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -170,6 +190,25 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label>Warehouse Export Card</label><b style="color: red">*</b>
+                                        <input type="text" class="form-control" required v-model="data.warehouse_export_cart">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            {!! Form::label('expected_completed_delivery_date',__('Expected completed delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                            <div class='input-group mb-3 date'>
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                                </div>
+                                                {!! Form::text('expected_completed_delivery_date',null,['class'=>'form-control','required']) !!}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -183,6 +222,32 @@
                                         </div>
                                     </div>
                                 </div>
+{{--                                <div class="row">--}}
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            {!! Form::label('deliveryDate',__('Delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>--}}
+{{--                                            <div class='input-group mb-3 date'>--}}
+{{--                                                <div class="input-group-prepend">--}}
+{{--                                                        <span class="input-group-text"> <span--}}
+{{--                                                                    class="fa fa-calendar"></span></span>--}}
+{{--                                                </div>--}}
+{{--                                                {!! Form::text('deliveryDate', formatDate($data->delivery_date),['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            {!! Form::label('expectedDate',__('Expected Return Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>--}}
+{{--                                            <div class='input-group mb-3 date'>--}}
+{{--                                                <div class="input-group-prepend">--}}
+{{--                                                        <span class="input-group-text"> <span--}}
+{{--                                                                    class="fa fa-calendar"></span></span>--}}
+{{--                                                </div>--}}
+{{--                                                {!! Form::text('expectedDate', formatDate($data->expected_date),['class'=>'form-control','required', $data->status == 'preparation' ? '' : 'disabled']) !!}--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 
                                 @if($data->status == 'preparation')
                                     <div class="row">
@@ -387,11 +452,20 @@
         const selected_orders = <?php echo json_encode($selected_orders) ?>;
         const vehicles = <?php echo json_encode($vehicles) ?>;
         const data = <?php echo json_encode($data) ?>;
+        const drivers=<?php echo json_encode($drivers) ?>;
         let editDelivery;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/delivery/edit.js')) }}"></script>
     <script type="text/javascript">
+     $('#expected_completed_delivery_date').datetimepicker({
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
+                previous: 'fa fa-arrow-left',
+                next: 'fa fa-arrow-right',
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down"
+            }
+        });
         $('#deliveryDate').datetimepicker({
             format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
@@ -422,6 +496,13 @@
         }).on('select2:unselect', function (e) {
             editDelivery.data.direction_id = null;
         });
+
+            $('.second_driver-select2').select2({
+                    'placeholder': ' Select Second Driver',
+                    allowClear: true
+                }).on('select2:unselect', function (e) {
+                    editDeliver.data.second_driver = null;
+                });
 
         $(document).ready(function () {
             $(".btn_detail button").click(async function () {

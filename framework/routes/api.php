@@ -92,7 +92,9 @@ Route::namespace ('Api')->group(function () {
             Route::get('/show/{id}', 'BookingController@showCustomer');
             Route::post('/cancel', 'BookingController@customerCancel');
             Route::post('/confirm', 'BookingController@confirmCustomer');
-            Route::get('detail','BookingController@detail');
+            Route::get('confirm/generate_pdf','BookingController@generatePdfConfirmBooking');
+            Route::get('cancel/generate_pdf','BookingController@generatePdfCancelBooking');
+
         });
 
         Route::group(['prefix' => 'location', 'middleware' => 'customer.auth'], function () {

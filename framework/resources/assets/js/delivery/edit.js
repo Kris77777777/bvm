@@ -4,7 +4,8 @@ editDelivery = new Vue({
         data: data,
         orders: orders,
         vehicles: vehicles,
-        selected_orders: selected_orders
+        selected_orders: selected_orders,
+        drivers:drivers,
     },
 
     methods: {
@@ -47,6 +48,7 @@ editDelivery = new Vue({
         {
             const delivery_date =  $('#deliveryDate').val();
             const expected_date =  $('#expectedDate').val();
+            const expected_completed_delivery_date= $('#expected_completed_delivery_date').val();
 
 
             if(!delivery_date || !expected_date || !this.selected_orders.length) {
@@ -67,6 +69,11 @@ editDelivery = new Vue({
             axios.post(url+"/delivery/"+data.id+"/update",{
                 'vehicle_id':this.data.vehicle_id,
                 'delivery_date':delivery_date,
+                'seal_number': this.data.seal_number,
+                'warehouse_export_cart' :this.data.warehouse_export_cart,
+                'second_driver' : this.data.second_driver,
+                'customs_card' : this.data.customs_card,
+                'expected_completed_delivery_date':expected_completed_delivery_date,
                 'expected_date':expected_date,
                 'description': this.data.description,
                 'selected_orders': this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}}),
