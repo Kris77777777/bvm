@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DeliveryStoreRequest;
+use App\Model\Driver;
 use App\Model\Order;
 use App\Model\CanceledDelivery;
 use App\Model\Compartment;
@@ -48,6 +49,7 @@ class DeliveryController extends Controller
     {
         $directions = Direction::all(['id', 'name']);
 
+        $drivers=Driver::all();
         $vehicles = VehicleModel::with('compartments')
                             ->doesntHave('compartments.deliveries')
                             ->has('compartments')
@@ -93,7 +95,7 @@ class DeliveryController extends Controller
             ->orderBy('compartments_count', 'desc')
             ->get();
 
-        return view('delivery.create', compact('directions', 'orders', 'vehicles', 'vehicles_availability'));
+        return view('delivery.create', compact('directions', 'orders', 'vehicles', 'vehicles_availability','drivers'));
     }
 
     public function store(DeliveryStoreRequest $request)
@@ -105,7 +107,12 @@ class DeliveryController extends Controller
                 'vehicle_id' => $request->vehicle_id,
                 'delivery_date' =>  formatDateTimeBack($request->delivery_date),
                 'expected_date' =>formatDateTimeBack($request->expected_date),
-                'description' =>$request->description
+                'description' =>$request->description,
+                'second_driver'=>$request->second_driver,
+                'seal_number' => $request->seal_number,
+                'warehouse_export_cart' => $request->warehouse_export_cart,
+                'customs_card' => $request->customs_card,
+                'expected_completed_delivery_date' => formatDateTimeBack($request->expected_completed_delivery_date)
             ]);
 
             foreach ($request->selected_orders as $order) {
@@ -184,11 +191,13 @@ class DeliveryController extends Controller
 
     public function edit($id)
     {
-        $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue', 'feedbacks.user')->findOrFail($id, ['id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description']);
+        $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue', 'feedbacks.user')->findOrFail($id, ['id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description','seal_number', 'warehouse_export_cart', 'customs_card', 'expected_completed_delivery_date','second_driver']);
 
         $directions = Direction::all(['id', 'name']);
 
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
+
+        $drivers=Driver::all();
 
         $vehicles = VehicleModel::with('compartments')
                                 ->when($data->status == 'preparation', function ($q)  use ($id) {
@@ -300,7 +309,7 @@ class DeliveryController extends Controller
 
         NotificationUser::read('delivery', $data->id);
 
-        return view('delivery.edit', compact('data', 'directions', 'orders', 'vehicles', 'selected_orders', 'trip_issues', 'vehicles_availability', 'trackings', 'trip_issues'));
+        return view('delivery.edit', compact('data', 'directions', 'orders', 'vehicles', 'selected_orders', 'trip_issues', 'vehicles_availability', 'trackings', 'trip_issues','drivers'));
     }
 
     public function update($id, DeliveryStoreRequest $request)
@@ -364,7 +373,12 @@ class DeliveryController extends Controller
                 'delivery_date' => formatDateTimeBack($request->delivery_date),
                 'expected_date' => formatDateTimeBack($request->expected_date),
                 'description' => $request->description,
-                'direction_id' => $direction_id
+                'direction_id' => $direction_id,
+                'second_driver'=>$request->second_driver,
+                'seal_number' => $request->seal_number,
+                'warehouse_export_cart' => $request->warehouse_export_cart,
+                'customs_card' => $request->customs_card,
+                'expected_completed_delivery_date' => formatDateTimeBack($request->expected_completed_delivery_date)
             ]);
 
             DB::commit();

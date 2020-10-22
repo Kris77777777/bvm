@@ -124,18 +124,20 @@ class BookingController extends ApiController
         }
     }
 
-    public function detail()
+    public function generatePdfConfirmBooking()
     {
         try {
-            $bookings = Booking::with('orders', 'orders.delivery')
-            ->where('customer_id',auth()->user()->id)
+            $bookings = Booking::with(['orders'=> function($q){
+                                    $q->where('status' , 'completed');
+                                }])
                 ->whereHas('orders', function ($query) {
-                    $query->where('status', 'pending')->whereHas('delivery', function ($q) {
-                        $q->where('status', 'completed');
-                    });
-                })->when(filled(request('status')), function ($q) {
-                    $q->where('status', request('status'));
+                    $query->where('status', 'completed')
+                        ->whereHas('delivery', function ($q) {
+                            $q->where('status', 'completed');
+                        });
                 })
+                ->where('customer_id',auth()->user()->id)
+                ->where('status', 'completed')
                 ->when(filled(request('from_date')), function ($q) {
                     $q->whereDate('created_at', '>=', request('from_date'));
                 })
@@ -143,12 +145,41 @@ class BookingController extends ApiController
                     $q->whereDate('created_at', '<=', request('to_date'));
                 })
                 ->get();
+
             $all_products = Product::all();
 
             $from_date=request('from_date') ?? '';
             $to_date=request('to_date') ?? '';
-            $pdf = PDF::loadView('invoice', compact('bookings', 'all_products','from_date','to_date'));
-            return $pdf->stream('invoice.pdf');
+            $pdf = PDF::loadView('booking.pdf', compact('bookings', 'all_products','from_date','to_date'));
+            return $pdf->stream('pdf.pdf');
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function generatePdfCancelBooking()
+    {
+        try {
+            $bookings = Booking::with(['orders'=> function($q){
+                $q->where('status' , 'completed');
+            }])
+                ->where('customer_id',auth()->user()->id)
+                ->where('status','cancel')
+                ->when(filled(request('from_date')), function ($q) {
+                    $q->whereDate('created_at', '>=', request('from_date'));
+                })
+                ->when(filled(request('to_date')), function ($q) {
+                    $q->whereDate('created_at', '<=', request('to_date'));
+                })
+                ->get();
+
+            $all_products = Product::all();
+
+            $from_date=request('from_date') ?? '';
+            $to_date=request('to_date') ?? '';
+            $pdf = PDF::loadView('booking.pdf', compact('bookings', 'all_products','from_date','to_date'));
+            return $pdf->stream('pdf.pdf');
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

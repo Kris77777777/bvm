@@ -12,7 +12,7 @@ class Delivery extends Model
     use DeliveryTrait;
 
     protected $fillable = [
-        'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description'
+        'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description', 'seal_number', 'warehouse_export_cart', 'second_driver:null', 'customs_card','expected_completed_delivery_date'
     ];
 
     public function orders()

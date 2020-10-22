@@ -12,7 +12,11 @@ class DeliveryStoreRequest extends DefaultFormRequest
 			'vehicle_id' => 'required',
             'selected_orders' => 'required|array',
             'delivery_date' => 'required',
-            'expected_date' => 'required'
+            'expected_date' => 'required',
+            'seal_number' => 'required',
+            'warehouse_export_cart' => 'required',
+            'customs_card' => 'required',
+            'expected_completed_delivery_date' => 'required'
 		];
 	}
 

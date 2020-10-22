@@ -47,7 +47,7 @@
  */
 
  /**
-  * @api {get} /api/customer/booking/detail detail pdf Booking
+  * @api {get} /api/customer/booking/confirm/detail/generate_pdf  PDF Confirmed Booking
   * @apiVersion 1.0.0
   * @apiName ListBooking
   * @apiGroup Booking
@@ -55,7 +55,6 @@
   * @apiHeader {String} Authorize    Authorize token for requesting API.
   * @apiHeader {String} Auth         Authentication token for requesting API.
   *
-  * @apiParam {string} status        Status = 'pending'|'confirmed'|'completed'|'canceled'|'customer_canceled'
   * @apiParam {string} [from_date]    Filter   . eg. from_date=2020-08-05
   * @apiParam {string} [to_date]      Filter. eg. to_date=2020-10-09
   *
@@ -66,6 +65,26 @@
         Get pdf file
  }
   */
+
+  /**
+    * @api {get} /api/customer/booking/cancel/detail/generate_pdf  PDF Confirmed Booking
+    * @apiVersion 1.0.0
+    * @apiName ListBooking
+    * @apiGroup Booking
+    *
+    * @apiHeader {String} Authorize    Authorize token for requesting API.
+    * @apiHeader {String} Auth         Authentication token for requesting API.
+    *
+    * @apiParam {string} [from_date]    Filter   . eg. from_date=2020-08-05
+    * @apiParam {string} [to_date]      Filter. eg. to_date=2020-10-09
+    *
+    *
+    * @apiSuccessExample  Response (example):
+    HTTP/1.1 200 Success Request
+   {
+          Get pdf file
+   }
+    */
 
 /**
  * @api {get} /api/customer/booking/show/{id} Show Booking
@@ -83,28 +102,38 @@
 {
     "success": true,
     "data": {
-        "id": 3,
-        "status": "pending",
-        "note": "Testing",
-        "expected_delivery_at": "2020-06-22 15:14:03",
-        "booked_at": "2020-06-22 15:14:05",
-        "booking_code": "# 000003",
+        "id": 7,
+        "status": "completed",
+        "note": null,
+        "expected_delivery_at": "2020-07-30 13:49:15",
+        "booked_at": "2020-07-17 13:49:31",
+        "booking_code": "# 000007",
         "orders": [
             {
-                "id": 1,
-                "status": "pending",
-                "note": "Testing",
-                "location": "112",
-                "product": "Risa Quinn",
-                "amount": "5000.00"
+                "id": 5,
+                "status": "completed",
+                "note": null,
+                "product": "pro1",
+                "product_amount": "2500.00",
+                "station": "station name",
+                "vehicle_type": null,
+                "driver": "s dsfa",
+                "driver_phone_number": "1234561",
+                "license_plate": "Alias reprehenderit",
+                "delivery_status": "completed"
             },
             {
-                "id": 2,
-                "status": "pending",
-                "note": "Testing",
-                "location": "112",
-                "product": "Risa Quinn",
-                "amount": "5000.00"
+                "id": 9,
+                "status": "completed",
+                "note": null,
+                "product": "pro2",
+                "product_amount": "500.00",
+                "station": "station name",
+                "vehicle_type": null,
+                "driver": "s dsfa",
+                "driver_phone_number": "1234561",
+                "license_plate": "Alias reprehenderit",
+                "delivery_status": "completed"
             }
         ]
     }

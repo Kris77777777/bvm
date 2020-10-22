@@ -3,7 +3,11 @@ createPrepareDeliver = new Vue({
     data: {
         data: {
             vehicle_id: null,
-            direction_id: null
+            direction_id: null,
+            seal_number:null,
+            warehouse_export_cart:null,
+            second_driver:null,
+            customs_card:null,
         },
         orders: orders,
         vehicles: vehicles,
@@ -45,6 +49,7 @@ createPrepareDeliver = new Vue({
         {
             const delivery_date =  $('#deliveryDate').val();
             const expected_date =  $('#expectedDate').val();
+            const expected_completed_delivery_date= $('#expected_completed_delivery_date').val();
 
             // if(!delivery_date || !expected_date || !this.selected_orders.length) {
                 // alert('Please fill all field and Order to delivery');
@@ -55,7 +60,12 @@ createPrepareDeliver = new Vue({
                     axios.post(url+"/delivery/store",{
                         'vehicle_id':this.data.vehicle_id,
                         'delivery_date':delivery_date,
-                        'expected_date':expected_date,
+                        'seal_number': this.data.seal_number,
+                        'warehouse_export_cart' :this.data.warehouse_export_cart,
+                        'second_driver' : this.data.second_driver,
+                        'customs_card' : this.data.customs_card,
+                        'expected_date': expected_date,
+                        'expected_completed_delivery_date':expected_completed_delivery_date,
                         'description': this.data.description,
                         'selected_orders': this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}}),
                     }).then(res => {

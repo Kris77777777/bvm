@@ -127,20 +127,24 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            {!! Form::label('second_driver', 'Second Driver', ['class' => 'form-label']) !!}
-                                            <input type="text" class='form-control'>
+                                            <label>Second Driver</label>
+                                            <select v-model="data.second_driver" v-select2 class="form-control second_driver-select2" name="second_driver">
+                                                @foreach($drivers as $driver)
+                                                    <option value="{{ $driver->id }}">{{ $driver->name }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <label>Customs Card</label><b style="color: red">*</b>
-                                        <input type="text" class="form-control" required>
+                                        <input type="text" v-model="data.customs_card" class="form-control" required>
                                     </div>
                                 </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('second_driver', 'Seal Number', ['class' => 'form-label']) !!}
-                                    <input type="text" class='form-control'>
+                                    <label>Seal Number</label>
+                                    <input type="text" class='form-control' v-model="data.seal_number">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -158,16 +162,16 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label>Warehouse Export Card</label><b style="color: red">*</b>
-                                    <input type="text" class="form-control" required>
+                                    <input type="text" class="form-control" required v-model="data.warehouse_export_cart">
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        {!! Form::label('deliveryDate',__('Expecte completed delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                        {!! Form::label('expected_completed_delivery_date',__('Expected completed delivery Date & Time'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                         <div class='input-group mb-3 date'>
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
                                             </div>
-                                            {!! Form::text('deliveryDate',null,['class'=>'form-control','required']) !!}
+                                            {!! Form::text('expected_completed_delivery_date',null,['class'=>'form-control','required']) !!}
                                         </div>
                                     </div>
                                 </div>
@@ -332,6 +336,14 @@
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/delivery/create.js')) }}"></script>
     <script type="text/javascript">
+       $('#expected_completed_delivery_date').datetimepicker({
+            format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
+                previous: 'fa fa-arrow-left',
+                next: 'fa fa-arrow-right',
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down"
+            }
+        });
         $('#deliveryDate').datetimepicker({
             format: 'DD-MM-YYYY HH:mm:ss', sideBySide: true, icons: {
                 previous: 'fa fa-arrow-left',
@@ -347,6 +359,13 @@
                 up: "fa fa-arrow-up",
                 down: "fa fa-arrow-down"
             }
+        });
+
+        $('.second_driver-select2').select2({
+            'placeholder': ' Select Second Driver',
+            allowClear: true
+        }).on('select2:unselect', function (e) {
+            createPrepareDeliver.data.second_driver = null;
         });
 
         $('.truck-select2').select2({
