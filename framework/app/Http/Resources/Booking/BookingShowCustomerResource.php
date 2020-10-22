@@ -25,9 +25,15 @@ class BookingShowCustomerResource extends JsonResource
             'booking_code' => '# ' . sprintf("%06d", $this->id),
             'orders' => $orders->map(function ($order) {
                 return $order->only('id', 'status', 'note') + [
-                    'location' => $order->customer_location->address,
+//                    'location' => $order->customer_location->address,
                     'product' => $order->product->name,
-                    'amount' => $order->amount ?? Compartment::withTrashed()->find($order->compartment_id)->amount
+                    'product_amount' => $order->amount ?? Compartment::withTrashed()->find($order->compartment_id)->amount,
+                    'station' => $order->customer_location->station->name,
+                    'vehicle_type'=>$order->delivery->vehicle->type,
+                    'driver' => $order->delivery->vehicle->driver->driver->name,
+                    'driver_phone_number' =>$order->delivery->vehicle->driver->driver->phone_number,
+                    'license_plate' =>$order->delivery->vehicle->license_plate,
+                    'delivery_status' => $order->delivery->status
                 ];
             })
         ];
