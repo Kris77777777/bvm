@@ -194,7 +194,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label>Warehouse Export Card</label><b style="color: red">*</b>
-                                        <input type="text" class="form-control" required v-model="data.warehouse_export_cart">
+                                        <input type="text" class="form-control" required v-model="data.warehouse_export_card">
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">

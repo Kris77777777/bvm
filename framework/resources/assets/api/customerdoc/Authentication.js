@@ -33,12 +33,12 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {string} [language]   Language | default 'en'
  *
- * @apiParam {String} email              Email
+ * @apiParam {String} phone_number          Phone Number
  * @apiParam {String} password              Password
  *
  * @apiExample {curl} Example usage:
 {
-    "email" : "segorow@mailinator.com",
+    "phone_number" : "012374859",
     "password" : "password"
 }
  *
@@ -46,7 +46,7 @@
  HTTP/1.1 400 Bad Request
 {
     "success": false,
-    "message": "Invalid Email or Password."
+    "message": "Invalid Phone Number or Password."
 }
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request

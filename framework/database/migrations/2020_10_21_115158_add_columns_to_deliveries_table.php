@@ -16,7 +16,7 @@ class AddColumnsToDeliveriesTable extends Migration
         Schema::table('deliveries', function (Blueprint $table) {
             $table->dateTime('expected_completed_delivery_date')->nullable();
             $table->string('seal_number');
-            $table->string('warehouse_export_cart');
+            $table->string('warehouse_export_card');
             $table->unsignedBigInteger('second_driver')->nullable();
             $table->string('customs_card');
         });
@@ -32,7 +32,7 @@ class AddColumnsToDeliveriesTable extends Migration
         Schema::table('deliveries', function (Blueprint $table) {
             $table->dropColumn('expected_completed_delivery_date');
             $table->dropColumn('seal_number');
-            $table->dropColumn('warehouse_export_cart');
+            $table->dropColumn('warehouse_export_card');
             $table->dropColumn('second_driver');
             $table->dropColumn('customs_card');
         });

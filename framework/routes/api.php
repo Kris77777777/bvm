@@ -92,8 +92,8 @@ Route::namespace ('Api')->group(function () {
             Route::get('/show/{id}', 'BookingController@showCustomer');
             Route::post('/cancel', 'BookingController@customerCancel');
             Route::post('/confirm', 'BookingController@confirmCustomer');
-            Route::get('confirm/generate_pdf','BookingController@generatePdfConfirmBooking');
-            Route::get('cancel/generate_pdf','BookingController@generatePdfCancelBooking');
+            Route::get('/generate_pdf','BookingController@generatePdfBooking');
+            Route::get('/order/{id}/detail','BookingController@detailBookingOrderCustomer');
 
         });
 
