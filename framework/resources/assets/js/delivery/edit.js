@@ -70,7 +70,7 @@ editDelivery = new Vue({
                 'vehicle_id':this.data.vehicle_id,
                 'delivery_date':delivery_date,
                 'seal_number': this.data.seal_number,
-                'warehouse_export_cart' :this.data.warehouse_export_cart,
+                'warehouse_export_card' :this.data.warehouse_export_card,
                 'second_driver' : this.data.second_driver,
                 'customs_card' : this.data.customs_card,
                 'expected_completed_delivery_date':expected_completed_delivery_date,

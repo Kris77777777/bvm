@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\Api\Booking\CustomerBookingCustomerConfirmRequest;
+use App\Http\Resources\Booking\BookingDetailCustomerResource;
 use App\Http\Resources\Booking\BookingListByStatusCustomerResource;
 use App\Http\Resources\Booking\BookingShowCustomerResource;
 use App\Model\Booking;
 use App\Model\Compartment;
 use App\Model\Customer;
 use App\Model\CustomerLocation;
+use App\Model\Order;
 use App\Model\Product;
 use DB;
 use Exception;
@@ -124,20 +126,14 @@ class BookingController extends ApiController
         }
     }
 
-    public function generatePdfConfirmBooking()
+    public function generatePdfBooking()
     {
         try {
-            $bookings = Booking::with(['orders'=> function($q){
-                                    $q->where('status' , 'completed');
-                                }])
-                ->whereHas('orders', function ($query) {
-                    $query->where('status', 'completed')
-                        ->whereHas('delivery', function ($q) {
-                            $q->where('status', 'completed');
-                        });
-                })
+            $bookings = Booking::with('orders')
                 ->where('customer_id',auth()->user()->id)
-                ->where('status', 'completed')
+                ->when(filled(request('status')) ,function ($q){
+                    $q->where('status', request('status'));
+                })
                 ->when(filled(request('from_date')), function ($q) {
                     $q->whereDate('created_at', '>=', request('from_date'));
                 })
@@ -158,28 +154,12 @@ class BookingController extends ApiController
         }
     }
 
-    public function generatePdfCancelBooking()
+    public function detailBookingOrderCustomer($id)
     {
         try {
-            $bookings = Booking::with(['orders'=> function($q){
-                $q->where('status' , 'completed');
-            }])
-                ->where('customer_id',auth()->user()->id)
-                ->where('status','cancel')
-                ->when(filled(request('from_date')), function ($q) {
-                    $q->whereDate('created_at', '>=', request('from_date'));
-                })
-                ->when(filled(request('to_date')), function ($q) {
-                    $q->whereDate('created_at', '<=', request('to_date'));
-                })
-                ->get();
+            $booking=Order::find($id);
 
-            $all_products = Product::all();
-
-            $from_date=request('from_date') ?? '';
-            $to_date=request('to_date') ?? '';
-            $pdf = PDF::loadView('booking.pdf', compact('bookings', 'all_products','from_date','to_date'));
-            return $pdf->stream('pdf.pdf');
+            return $this->ok(new BookingDetailCustomerResource($booking));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

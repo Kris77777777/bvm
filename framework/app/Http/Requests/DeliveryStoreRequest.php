@@ -14,7 +14,7 @@ class DeliveryStoreRequest extends DefaultFormRequest
             'delivery_date' => 'required',
             'expected_date' => 'required',
             'seal_number' => 'required',
-            'warehouse_export_cart' => 'required',
+            'warehouse_export_card' => 'required',
             'customs_card' => 'required',
             'expected_completed_delivery_date' => 'required'
 		];

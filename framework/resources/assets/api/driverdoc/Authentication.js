@@ -33,12 +33,12 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {string} [language]   Language | default 'en'
  *
- * @apiParam {String} email              Email
+ * @apiParam {String} phone_number          Phone Number
  * @apiParam {String} password              Password
  *
  * @apiExample {curl} Example usage:
 {
-    "email" : "segorow@mailinator.com",
+    "phone_number" : "0137474854",
     "password" : "password"
 }
  *
