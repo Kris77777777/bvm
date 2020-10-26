@@ -555,6 +555,15 @@
                                     </a>
                                 </li>
                             @endif
+                                    <li class="nav-item has-treeview {{$class}}">
+                                        <a href="{{url('discharge')}}"
+                                           class="nav-link @if(Request::is('discharge*')) active @endif">
+                                            <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
+                                            <p>
+                                                Dish Charge
+                                            </p>
+                                        </a>
+                                    </li>
                         </ul>
                     </li>
                 @endif

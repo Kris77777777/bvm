@@ -268,7 +268,17 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::post('/reserve/{id}', 'ProductBalanceController@updateReserve')->middleware('permission:product-inventory-reserve');
         });
     });
-    Route::get('chart','ChartController@index');
+
+    Route::prefix('discharge')->group(function () {
+        Route::get('/', 'DischargeController@index');
+        Route::get('/create', 'DischargeController@create');
+        Route::post('/store', 'DischargeController@store');
+        Route::get('/{id}/edit', 'DischargeController@edit');
+        Route::post('/update', 'DischargeController@update');
+        Route::delete('/{id}', 'DischargeController@destroy');
+    });
+
+        Route::get('chart','ChartController@index');
 
     Route::prefix('tank')->group(function () {
         Route::get('/', 'TankController@index')->middleware('permission:tank-read');
