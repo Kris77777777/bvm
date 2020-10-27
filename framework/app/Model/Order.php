@@ -12,6 +12,11 @@ class Order extends Model
         'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status', 'amount', 'note', 'delivery_id'
     ];
 
+    public function discharges()
+    {
+        return $this->belongsToMany(Discharge::class,'discharge_orders');
+    }
+
     public function booking()
     {
         return $this->belongsTo(Booking::class)->withTrashed();

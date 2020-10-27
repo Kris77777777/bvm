@@ -15,11 +15,6 @@ class Delivery extends Model
         'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description', 'seal_number', 'warehouse_export_card', 'second_driver', 'customs_card','expected_completed_delivery_date'
     ];
 
-    public function discharges()
-    {
-        return $this->belongsToMany(Discharge::class,'discharge_deliveries');
-    }
-
     public function orders()
     {
         return $this->hasMany(Order::class);

@@ -10,6 +10,6 @@ class Discharge extends Model
 
     public function deliveries()
     {
-        $this->belongsToMany(Delivery::class,'discharge_deliveries');
+        $this->belongsToMany(Order::class,'discharge_orders');
     }
 }

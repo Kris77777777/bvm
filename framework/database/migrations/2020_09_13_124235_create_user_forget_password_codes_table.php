@@ -31,6 +31,6 @@ class CreateUserForgetPasswordCodesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('user_forget_password_codes');
+        Schema::dropIfExists('user_forgot_password_codes');
     }
 }
