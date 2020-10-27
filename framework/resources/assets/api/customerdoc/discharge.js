@@ -30,27 +30,27 @@
 }
  */
 
- /**
-  * @api {post} {{url}}/api/customer/discharge/{id}/store Discharge Order
-  * @apiVersion 1.0.0
-  * @apiName Discharge Order
-  * @apiGroup Discharge
-  *
-  * @apiHeader {String} Authorize    Authorize token for requesting API.
-  * @apiHeader {String} Auth         Authentication token for requesting API.
-  *
-  * @apiParam {integer} id       Order ID in booking detail
-  *
-  * @apiExample {curl} Example usage:
- {
+/**
+ * @api {post} /api/customer/discharge/{id}/store Discharge Order
+ * @apiVersion 1.0.0
+ * @apiName DischargeOrder
+ * @apiGroup Discharge
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiParam {integer} id       Order ID in booking detail
+ *
+ * @apiExample {curl} Example usage:
+{
      "discharge_ids": [1,2,3]
- }
-  *
-  *
-  * @apiSuccessExample  Response (example):
+}
+ *
+ *
+ * @apiSuccessExample  Response (example):
   HTTP/1.1 200 Success Request
- {
+{
      "success": true,
      "data": null
- }
-  */
+}
+ */
