@@ -4,6 +4,7 @@ namespace App\Http\Traits\Api;
 
 use App\Core\Api\ListingHelper;
 use App\Core\NotificationLib;
+use App\Model\Order;
 
 trait DeliveryTrait
 {
@@ -59,7 +60,7 @@ trait DeliveryTrait
 
     public static function startDriver($id)
     {
-        $delivery = self::with('bookings.customer', 'direction')->ownerDriver()->where('status', 'approved')->find($id);
+        $delivery = self::with('bookings.customer', 'direction' ,'bookings')->ownerDriver()->where('status', 'approved')->find($id);
 
         if(!$delivery) {
             return false;
@@ -68,6 +69,8 @@ trait DeliveryTrait
         $delivery->update(['status' => 'start_delivery']);
 
         $customer_ids = $delivery->bookings()->distinct('customer_id')->pluck('customer_id');
+
+        Order::whereIn('id', $delivery->bookings->pluck('pivot.id'))->update(['status' => 'in_progress','start_date'=>now()]);
 
         NotificationLib::createAndSend('customer', $customer_ids, [
             'type' => 'booking',

@@ -60,7 +60,6 @@
                             </div>
                         </div>
                         <div class="tab-pane" id="khmer-tab">
-                            <div class="row card-body">
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="col-xs-5 control-label">Description</label><b style="color: red">*</b>
@@ -69,7 +68,6 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
                         </div>

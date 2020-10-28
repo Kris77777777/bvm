@@ -105,6 +105,11 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list','DischargeController@listDischargeCustomer');
             Route::post('/{id}/store','DischargeController@storeDischargeCustomer');
         });
+
+        Route::group(['prefix' => 'notification', 'middleware' => 'customer.auth'], function (){
+            Route::get('/list', 'NotificationController@listCustomer');
+            Route::get('/read/{id}', 'NotificationController@readCustomer');
+        });
     });
 
     Route::group(['prefix' => 'driver' , 'middleware' => 'i18n'], function () {

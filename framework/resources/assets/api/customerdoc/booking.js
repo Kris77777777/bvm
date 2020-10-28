@@ -101,7 +101,13 @@
                 "vehicle_type": "truck",
                 "license_plate": "Alias reprehenderit",
                 "vehicle_capacity": 15000,
-                "delivery_status": "completed"
+                "delivery_status": "completed",
+                "waiting_date": "2020-07-17 13:54:48",
+                "start_date": "2020-10-27 14:48:41",
+                "approaching_date": "2020-10-27 15:18:25",
+                "arrive_date": "2020-10-27 15:18:31",
+                "discharge_date": "2020-10-27 15:18:38",
+                "finish_date": "2020-10-27 15:18:45"
             },
             {
                 "id": 9,
@@ -115,7 +121,13 @@
                 "vehicle_type": "truck",
                 "license_plate": "Alias reprehenderit",
                 "vehicle_capacity": 15000,
-                "delivery_status": "completed"
+                "delivery_status": "completed",
+                "waiting_date": "2020-07-17 13:54:48",
+                "start_date": "2020-10-27 14:48:41",
+                "approaching_date": "2020-10-27 15:18:25",
+                "arrive_date": "2020-10-27 15:18:31",
+                "discharge_date": "2020-10-27 15:18:38",
+                "finish_date": "2020-10-27 15:18:45"
             }
         ]
     }

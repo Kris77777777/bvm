@@ -8,9 +8,12 @@ class Order extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = [
-        'booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status', 'amount', 'note', 'delivery_id'
-    ];
+    protected $fillable = ['booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status', 'amount', 'note', 'delivery_id','start_date','approaching_date','arrive_date','discharge_date','finish_date'];
+
+    public function discharges()
+    {
+        return $this->belongsToMany(Discharge::class,'discharge_orders');
+    }
 
     public function booking()
     {

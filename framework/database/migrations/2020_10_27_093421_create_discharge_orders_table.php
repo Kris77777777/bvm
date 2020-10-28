@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDischargeDeliveriesTable extends Migration
+class CreateDischargeOrdersTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateDischargeDeliveriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('discharge_deliveries', function (Blueprint $table) {
+        Schema::create('discharge_orders', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('discharge_id')->nullable();
-            $table->unsignedInteger('delivery_id')->nullable();
+            $table->unsignedInteger('order_id')->nullable();
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ class CreateDischargeDeliveriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('discharge_deliveries');
+        Schema::dropIfExists('discharge_orders');
     }
 }

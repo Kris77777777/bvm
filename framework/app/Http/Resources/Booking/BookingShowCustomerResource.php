@@ -35,7 +35,13 @@ class BookingShowCustomerResource extends JsonResource
                     'vehicle_type'=>$order->delivery->vehicle->type ?? '',
                     'license_plate' =>$order->delivery->vehicle->license_plate ?? '',
                     'vehicle_capacity' => $order->delivery->vehicle->compartments->pluck('amount')->sum(),
-                    'delivery_status' => $order->delivery->status ?? ''
+                    'delivery_status' => $order->delivery->status ?? '',
+                    'waiting_date' => DateLib::getMobileDateTimeString($order->delivery->created_at),
+                    'start_date' => $order->start_date,
+                    'approaching_date' => $order->approaching_date,
+                    'arrive_date' => $order->arrive_date,
+                    'discharge_date' => $order->discharge_date,
+                    'finish_date' => $order->finish_date
                 ];
             })
         ];
