@@ -28,7 +28,7 @@ class VehicleRequest extends FormRequest {
 			'lic_exp_date' => 'required',
 			'reg_exp_date' => 'required',
 			'license_plate' => 'required|unique:vehicles,license_plate,' . \Request::get("id") . ',id,deleted_at,NULL',
-			'int_mileage' => 'required|alpha_num',
+			// 'int_mileage' => 'required|alpha_num',
 			// 'vehicle_image' => 'image|mimes:jpg,png,gif',
 		];
 	}

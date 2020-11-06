@@ -23,18 +23,19 @@ class UserRolePermissionTableSeeder extends Seeder
             'id' => 1,
             'name' => 'Admin',
             'description' => 'Admin',
-            'enable_status' => 1,
+            'enable_status' => 1
         ]);
         $role->permissions()->sync(Permission::all()->pluck('id'));
 
         /**
          * Admin User
          */
-        $user = User::updateOrCreate(['id' => 1], [
+        $user = User::withTrashed()->updateOrCreate(['id' => 1], [
             'id' => 1,
             'name' => 'Master Admin',
             'email' => 'master@admin.com',
-            'password' => bcrypt('password')
+            'password' => bcrypt('password'),
+            'deleted_at' => null
         ]);
         $user->roles()->sync([1]);
     }
