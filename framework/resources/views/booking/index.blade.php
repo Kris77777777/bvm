@@ -550,7 +550,7 @@
                     }
                 });
             });
-        }
+        }       
 
         $(document).ready(function () {
             $(".btn_detail button").click(async function () {

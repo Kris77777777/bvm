@@ -417,10 +417,14 @@ class DeliveryController extends Controller
     {
         try{
             DB::BeginTransaction();
-            $delivery = Delivery::where('status', 'preparation')->find($id);
+            $delivery = Delivery::whereIn('status', ['preparation', 'approved'])->find($id);
 
             if(!$delivery) {
                 return $this->fail('Can not confirm delivery', 200);
+            }
+
+            if($delivery->status == 'preparation' && $delivery->compartments->count() != $delivery->vehicle->compartments->count()) {
+                return $this->fail('Truck ' . $delivery->vehicle->license_plate . ' has ' . $delivery->vehicle->compartments->count() . ' compartments please fill all compartments or approve to delivery', 200);
             }
 
             $orders = Order::where('delivery_id', $delivery->id)->get();
@@ -452,7 +456,7 @@ class DeliveryController extends Controller
     {
         try{
             DB::BeginTransaction();
-            $delivery = Delivery::where('status', 'confirmed')->find($id);
+            $delivery = Delivery::where('status', 'preparation')->find($id);
 
             if(!$delivery) {
                 return back()->with('error', 'Can not approve delivery');
@@ -521,15 +525,10 @@ class DeliveryController extends Controller
         try {
             DB::BeginTransaction();
 
-            $delivery = Delivery::with('compartments', 'vehicle.compartments', 'bookings')->whereIn('status', ['confirmed', 'approved'])->find($id);
+            $delivery = Delivery::with('compartments', 'vehicle.compartments', 'bookings')->where('status', 'confirmed')->find($id);
 
             if(!$delivery) {
                 session()->put('error', 'Delivery not found.');
-                return redirect()->to('delivery');
-            }
-
-            if($delivery->status == 'confirmed' && $delivery->compartments->count() != $delivery->vehicle->compartments->count()) {
-                session()->put('error', 'Truck ' . $delivery->vehicle->license_plate . ' has ' . $delivery->vehicle->compartments->count() . ' compartments please fill all compartments or approve to delivery');
                 return redirect()->to('delivery');
             }
 
