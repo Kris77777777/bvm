@@ -20,7 +20,7 @@ class CustomerAuthController extends ApiController
         DB::beginTransaction();
         try {
             $customer = Customer::login($request);
-
+            
             if(!$customer) {
                 return self::fail('Invalid Phone Number or Password.');
             }

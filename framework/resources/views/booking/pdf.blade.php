@@ -23,7 +23,7 @@
     </style>
 </head>
 <body>
-<p class="khmer">របាយការណ៍សង្ខេបព័ត៌ប្រេងដែលបានទទួល</p>
+<p class="khmer">របាយការណ៍សង្ខេបព័ត៌មានប្រេងដែលបានទទួល</p>
 <p class="khmer">ឈ្មោះអតិថិជន​                      {{(auth()->user()->customer_no) ?? ''}}:{{(auth()->user()->name) ?? ''}}</p>​
 <p class="khmer"> {{$from_date ? 'ចាប់ពីថ្ងៃទី:'.$from_date : ''}} {{$to_date ? 'ដល់់ថ្ងៃទី'.$to_date :''}}</p>
 
