@@ -37,7 +37,7 @@ class BookingListByStatusCustomerResource extends JsonResource
 
         return $this->only('id', 'status') + [
                 'expected_delivery_at' => $this->expected_at,
-                'booked_at' => DateLib::getMobileDateTimeString($this->created_at),
+                'booked_date' => DateLib::getMobileDateTimeString($this->created_at),
                 'booking_code' => '# ' . sprintf("%06d", $this->id),
                 'products' => $products
             ];

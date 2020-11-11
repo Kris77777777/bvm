@@ -25,7 +25,7 @@ class Compartment extends Model
 
     public function vehicle()
     {
-        return $this->belongsTo(VehicleModel::class);
+        return $this->belongsTo(VehicleModel::class, 'vehicle_id');
     }
 
     public function deliveries()

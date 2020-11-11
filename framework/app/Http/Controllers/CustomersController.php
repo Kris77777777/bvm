@@ -210,8 +210,8 @@ class CustomersController extends Controller {
         ]);
 
         if ($validator->passes()) {
-            $user = Customer::find($request->get("customer_id"));
-            $user->password = bcrypt($request->get("password"));
+            $user = Customer::find($request->customer_id);
+            $user->password = bcrypt($request->password);
             $user->save();
             return response()->json(['success'=>'Added new records.']);
         } else {

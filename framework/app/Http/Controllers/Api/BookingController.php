@@ -143,7 +143,7 @@ class BookingController extends ApiController
                 ->get();
 
             $all_products = Product::all();
-
+            
             $from_date=request('from_date') ?? '';
             $to_date=request('to_date') ?? '';
             $pdf = PDF::loadView('booking.pdf', compact('bookings', 'all_products','from_date','to_date'));
