@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('discharge')}}">Dish Charge</a></li>
-    <li class="breadcrumb-item active">New Dish Charge</li>
+    <li class="breadcrumb-item"><a href="{{ url('discharge')}}">Discharge</a></li>
+    <li class="breadcrumb-item active">New Discharge</li>
 @endsection
 @section('extra_css')
     <style>
@@ -26,7 +26,7 @@
             @endif
             <div class="card card-success" id="creatProduct">
                 <div class="card-header">
-                    <h3 class="card-title">Add Dish Charge</h3>
+                    <h3 class="card-title">Add Discharge</h3>
                 </div>
                 <div class="card-body">
                     <form  method="post" class="form-horizontal" id="should_and_should_not_do_form" action="{{url('discharge\store')}}" enctype="multipart/form-data">

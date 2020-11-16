@@ -45,7 +45,7 @@ class DischargeController extends Controller
                 'image' => $request->image ? MediaLib::getFileNameFromInput('image') : ''
             ]);
 
-            return redirect('discharge')->with('success' ,'Create Dish Charge Successfully');
+            return redirect('discharge')->with('success' ,'Create Discharge Successfully');
         } catch (Exception $exception) {
             report($exception);
         }
@@ -73,7 +73,7 @@ class DischargeController extends Controller
                     'type' =>$request->type
                 ]);
 
-            return redirect('/discharge')->with('success','Update Dish Charge successfully ');
+            return redirect('/discharge')->with('success','Update Discharge successfully ');
         } catch (Exception $exception) {
             report($exception);
         }
@@ -83,7 +83,7 @@ class DischargeController extends Controller
     {
         try {
             Discharge::where('id', $id)->delete();
-            return redirect('discharge')->with('success', 'Dish Charge is deleted!');
+            return redirect('discharge')->with('success', 'Discharge is deleted!');
         } catch (Exception $exception) {
             report($exception);
         }

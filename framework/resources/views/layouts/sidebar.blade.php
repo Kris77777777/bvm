@@ -560,7 +560,7 @@
                                            class="nav-link @if(Request::is('discharge*')) active @endif">
                                             <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
                                             <p>
-                                                Dish Charge
+                                                Discharge
                                             </p>
                                         </a>
                                     </li>
