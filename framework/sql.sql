@@ -1,0 +1,6 @@
+-- 17 Nov 2020
+ALTER TABLE `customers` ADD `created_by` BIGINT(20) NULL AFTER `phone_number`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
+ALTER TABLE `customers` ADD `is_approve` BOOLEAN NOT NULL DEFAULT FALSE AFTER `phone_number`;
+
+-- 18 Nov 2020
+ALTER TABLE `customers` ADD `id_image` VARCHAR(255) NULL AFTER `phone_number`, ADD `id_issued_date` DATE NULL AFTER `id_image`, ADD `id_expiry_date` DATE NULL AFTER `id_issued_date`, ADD `credit_term` DECIMAL NOT NULL DEFAULT '0' AFTER `id_expiry_date`, ADD `credit_limit` DECIMAL NOT NULL DEFAULT '0' AFTER `credit_term`, ADD `contract_number` INT NOT NULL DEFAULT '0' AFTER `credit_limit`, ADD `contract_expriy_date` DATE NULL AFTER `contract_number`, ADD `billing_address` TEXT NULL AFTER `contract_expriy_date`;

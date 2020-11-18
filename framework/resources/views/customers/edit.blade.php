@@ -4,6 +4,7 @@
     <li class="breadcrumb-item active"> @lang('fleet.edit_customer')</li>
 @endsection
 @section('extra_css')
+    <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
     <style>
         .custom .nav-link.active {
 
@@ -52,10 +53,10 @@
                         <br>
                         <div class="tab-pane active" id="info-tab">
                             <p>The<b style="color:red;">*</b> field are required</p>
-                            {!! Form::open(['route' => ['customers.update',$data->id],'method'=>'PATCH'])  !!}
+                            {!! Form::open(['route' => ['customers.update',$data->id],'files'=>true,'method'=>'patch'])  !!}
                             {!! Form::hidden('id',$data->id) !!}
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
 {{--                                        {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}--}}
                                         <label>First Name<h style="color: red">*</h></label>
@@ -64,7 +65,7 @@
                                         {{--                                {!! Form::text('first_name', $data->getMeta('first_name'),['class' => 'form-control','required']) !!}--}}
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
 {{--                                        {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}--}}
                                         <label>Last Name<h style="color: red">*</h></label>
@@ -72,7 +73,7 @@
                                                class="form-control" required>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
 {{--                                        {!! Form::label('phone',__('fleet.phone'), ['class' => 'form-label']) !!}--}}
                                         <label>Phone<h style="color: red">*</h></label>
@@ -80,14 +81,15 @@
                                             <div class="input-group-prepend date">
                                                 <span class="input-group-text"><i class="fa fa-phone"></i></span>
                                             </div>
-                                            <input type="number" name="phone" value="{{$data->phone_number}}"
-                                                   class="form-control" required>
+                                            <input type="text" name="phone" value="{{$data->phone_number}}"
+                                                    numberOnly="true" maxlength="10" minlength="8"
+                                                    class="form-control" required>
                                             {{--                                    {!! Form::number('phone', $data->getMeta('mobno'),['class' => 'form-control','required']) !!}--}}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
 {{--                                        {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}--}}
                                         <label>Email<h style="color: red">*</h></label>
@@ -96,24 +98,11 @@
                                                 <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                                             </div>
                                             <input type="email" value="{{$data->email}}" name="email"
-                                                   class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
-                                                   required>
+                                                   class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}">
                                         </div>
                                     </div>
                                 </div>
-{{--                                <div class="col-md-6">--}}
-{{--                                    <div class="form-group">--}}
-{{--                                        {!! Form::label('password',__('fleet.password'), ['class' => 'form-label']) !!}--}}
-{{--                                        <label>Password<h style="color: red">*</h></label>--}}
-{{--                                        <div class="input-group mb-3">--}}
-{{--                                            <div class="input-group-prepend">--}}
-{{--                                                <span class="input-group-text"><i class="fa fa-lock"></i></span>--}}
-{{--                                            </div>--}}
-{{--                                            <input type="password" name="password" class="form-control" value="{{$data->password}}" required>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Customer No<h style="color: red">*</h></label>
                                         <div class="input-group">
@@ -121,25 +110,95 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
-{{--                                        {!! Form::label('address', __('fleet.address'), ['class' => 'form-label']) !!}--}}
+                                        <label>Contract Number<h style="color:red">*</h></label>
+                                        <div class="input-group">
+                                            {!! Form::text('contract_number', $data->contract_number, ['class' => 'form-control']) !!}
+                                        </div>
+                                    </div>
+                                </div>
+        
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {!! Form::label('driver_image','ID Card', ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                        <input type="file" name="id_image" class="form-control" accept=".png, .jpg, .jpeg" onchange="openFileIDImage(event)"><br>
+                                        @if($data->id_image != null)
+                                            <img src="{{asset('uploads/'.$data->id_image)}}"  class="img-thumbnail" style='width: 70px;height: 70px;' id="show_id_image">
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {!! Form::label('contract_expriy_date',"Contract Expriy Date", ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            {!! Form::text('contract_expriy_date', formatDate($data->contract_expriy_date), ['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {!! Form::label('id_issued_date', __('fleet.issueDate'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            {!! Form::text('id_issued_date', formatDate($data->id_issued_date), ['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {!! Form::label('id_expiry_date', __('fleet.expirationDate'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            {!! Form::text('id_expiry_date', formatDate($data->id_expiry_date), ['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Credit Term<h style="color: red">*</h></label>
+                                        {!! Form::text('credit_term', $data->credit_term,['class' => 'form-control','required']) !!}
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Credit Limit<h style="color: red">*</h></label>
+                                        {!! Form::text('credit_limit', $data->credit_limit,['class' => 'form-control','required']) !!}
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label>Address<h style="color: red">*</h></label>
                                         <div class="input-group mb-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i
                                                             class="fa fa-address-book-o"></i></span>
                                             </div>
-                                            <textarea class="form-control" value="{{ $data->getMeta('address')}}"
-                                                      rows="2"
+                                            <textarea class="form-control" rows="4"
                                                       name="address" required>{{$data->getMeta('address')}}</textarea>
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
-{{--                                        {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}--}}
+                                        <label>Billing Address<h style="color: red">*</h></label>
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
+                                            </div>
+                                            <textarea class="form-control"
+                                                        rows="4" name="address" required>{{ $data->billing_address}}
+                                            </textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label>Gender<h style="color: red">*</h></label>
                                         <br>
                                         <input type="radio" name="gender" class="flat-red gender" value="1"
@@ -347,7 +406,15 @@
 @endsection
 @section('script')
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ asset('assets/js/moment.js') }}"></script>
+    <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
     <script type="text/javascript">
+        $('#id_issued_date, #id_expiry_date, #contract_expriy_date').datepicker({
+            todayHighlight: true,
+            autoclose: true,
+            format: 'dd-mm-yyyy'
+        });
+
         //Flat red color scheme for iCheck
         $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
             checkboxClass: 'icheckbox_flat-green',
@@ -403,5 +470,15 @@
                 $(this).parent('.btn_detail').toggleClass('active');
             });
         });
+        var openFileIDImage=function (event) {
+            var input = event.target;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var dataURL = reader.result;
+                var output = document.getElementById('show_id_image');
+                output.src = dataURL;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
     </script>
 @endsection

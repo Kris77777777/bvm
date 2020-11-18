@@ -19,21 +19,7 @@
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-{{--                            <form action="{{url('customers')}}" method="get" class="form-inline pull-left">--}}
-{{--                                <div class="form-group">--}}
-{{--                                    <label for="sel1">Sort By ID:</label>--}}
-{{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-{{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-{{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-{{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-{{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-{{--                                    </select>--}}
-{{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-{{--                                </div>--}}
-{{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('customers')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
@@ -65,6 +51,7 @@
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
                             <th>@lang('fleet.address')</th>
+                            <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -76,6 +63,22 @@
                                 <td class="td">{{$row->email}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>
                                 <td class="td">{{$row->getMeta('address')}}</td>
+                                <td class="td">
+                                    {{-- {{ ($row->approver->name ?? null) }} --}}
+                                    @if($row->is_approve)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$row->id}}">Approve</button>
+                                        {{-- <div class="form-group">
+                                            <label class="mt-checkbox mt-checkbox-outline">
+                                                <input type="checkbox" data-toggle="modal" id="status-{{$row->id}}" class="form control"
+                                                    data-target="#changeStatus{{$row->id}}">
+                                                <span></span>
+                                            </label>
+                                        </div> --}}
+                                    @endif
+                                    @include('customers.approve')
+                                </td>
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
@@ -97,10 +100,12 @@
                                             </a>
                                             @endif
                                             @if(checkUserPermission($user_per, 'customer-delete'))
-                                            <a class="dropdown-item" href="#" data-id="{{$row->id}}" data-toggle="modal"
-                                               data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                            style="color: #dd4b39"></span> @lang('fleet.delete')
-                                            </a>
+                                                @if(!$row->is_approve)
+                                                    <a class="dropdown-item" href="#" data-id="{{$row->id}}" data-toggle="modal"
+                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                    style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                    </a>
+                                                @endif
                                              @endif
                                         </div>
                                     </div>

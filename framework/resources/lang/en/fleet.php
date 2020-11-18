@@ -1,5 +1,6 @@
 <?php
 return [
+	'approve' => 'Approve',
 	'enable' => 'Enable',
 	'disable' => 'Disable',
 	'api_guide' => 'API Guide',

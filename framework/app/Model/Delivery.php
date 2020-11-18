@@ -2,9 +2,10 @@
 
 namespace App\Model;
 
-use App\Http\Traits\Api\DeliveryTrait;
+use App\Http\Traits\Api\DeliveryTrait; 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Core\Api\ListingHelper;
 
 class Delivery extends Model
 {
@@ -12,12 +13,27 @@ class Delivery extends Model
     use DeliveryTrait;
 
     protected $fillable = [
-        'driver_id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description', 'seal_number', 'warehouse_export_card', 'second_driver', 'customs_card','expected_completed_delivery_date'
+        'vehicle_id', 
+        'direction_id', 
+        'delivery_date', 
+        'expected_date',
+        'status', 
+        'description', 
+        'seal_number', 
+        'warehouse_export_card', 
+        'second_driver', 
+        'customs_card',
+        'expected_completed_delivery_date'
     ];
 
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function secondDriver()
+    {
+        return $this->belongsTo(Driver::class, 'second_driver');
     }
 
     public function bookings()
@@ -69,6 +85,13 @@ class Delivery extends Model
         return $this->morphMany(Feedback::class, 'from');
     }
 
+    public function scopeOwnerDriver($q)
+    {
+        return $q->whereHas('vehicle.driver', function ($q) {
+            $q->where('driver_id', auth()->user()->id);
+        });
+    }
+
     public static function listAdmin($params)
     {
         return self::select('*', 'deliveries.id as id')
@@ -89,6 +112,18 @@ class Delivery extends Model
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
+    }
+
+    public static function listDriver($params)
+    {
+        $list = self::when(filled(request('search')), function ($q) {
+                $q->whereHas('vehicle', function ($query) {
+                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
+                });
+            })
+            ->ownerDriver();
+
+        return ListingHelper::getListBySortLimit($list, $params);
     }
 
 }

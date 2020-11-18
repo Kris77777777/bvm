@@ -15,7 +15,7 @@ class CustomerUpdatePasswordRequest extends DefaultFormRequest
     {
         return [
             'old_password' => 'required',
-            'password' => 'required|min:8',
+            'password' => 'required|min:8|regex:/^.*(?=.{3,})(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[\d\x])(?=.*[!$#%]).*$/',
             'confirm_password' => 'required|same:password',
         ];
     }
