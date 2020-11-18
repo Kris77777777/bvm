@@ -42,15 +42,19 @@
         {{ csrf_field() }}
         <div class="form-group has-feedback">
           <div class="input-group {{ $errors->has('email') ? ' has-error' : '' }}">
-                      <div class="input-group-prepend">
+            <div class="input-group-prepend">
             <span class="fa fa-envelope form-control-feedback input-group-text"></span>
           </div>
           <input type="email" class="form-control" placeholder="Email" name="email" value="{{ old('email') }}" id="email" autofocus required>
-
             @if ($errors->has('email'))
-              <span class="help-block">
+              <div class="alert alert-danger" style="padding: 5px; margin: 10px 0px 0px;">
                   <strong>{{ $errors->first('email') }}</strong>
-              </span>
+              </div>
+            @endif 
+            @if(session()->has('status'))
+                <div class="alert alert-success" style="padding: 5px;margin: 10px 0px 0px;">
+                  <strong>{{ session()->get('status') }}</strong>
+                </div>
             @endif
           </div>
         </div>

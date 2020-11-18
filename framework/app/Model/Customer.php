@@ -20,10 +20,52 @@ class Customer extends Authenticatable
     protected $metaTable = 'customer_metas'; //optional.
 
     protected $fillable = [
-        'name', 'email', 'password','customer_no'
+        'name', 
+        'email', 
+        'password',
+        'phone_number',
+        'customer_no',
+        'id_image',
+        'id_issued_date',
+        'id_expiry_date',
+        'credit_term',
+        'credit_limit',
+        'contract_number',
+        'contract_expriy_date',
+        'billing_address',
+        'is_approve',
+        'created_by',
+        'updated_by',
+        'approved_by'
     ];
 
     protected $hidden = ['password'];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Boot
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+
+    }
+
+    public function scopeApproved($q)
+    {
+        return $q->where('is_approve', 1);
+    }
+    
 
     protected function getMetaKeyName() {
         return 'customer_id'; // The parent foreign key
@@ -43,4 +85,9 @@ class Customer extends Authenticatable
     public function bookings(){
         return $this->hasMany("App\Model\Booking");
     }
+
+    public function approver(){
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
 }

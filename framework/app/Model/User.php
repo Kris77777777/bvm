@@ -5,10 +5,12 @@ namespace App\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Kodeine\Metable\Metable;
+use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable {
-	use Metable;
-	use SoftDeletes;
+	use Metable,
+		Notifiable,
+		SoftDeletes;
 	protected $dates = ['deleted_at'];
 	protected $table = "users";
 	protected $metaTable = 'users_meta'; //optional.

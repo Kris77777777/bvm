@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Customers as CustomerRequest;
+use App\Core\MediaLib;
 use App\Model\Customer;
 use App\Model\CustomerLocation;
 use App\Model\CustomerLocationDirection;
@@ -24,13 +25,13 @@ class CustomersController extends Controller {
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $search = request()->get('search');
+        $search = request()->search;
 
-        $sort=request()->get('sort');
+        $sort=request()->sort;
 
         $q = Customer::where('deleted_at', null)
             ->when(filled($search), function ($q) {
-                $q->where('name','LIKE', '%' . request()->get('search') . '%');
+                $q->where('name','LIKE', '%' . request()->search . '%');
 
             })->orderBy($order ?? created_at, request('sort') ?? 'desc');
 
@@ -50,43 +51,56 @@ class CustomersController extends Controller {
 
 	public function store(Request $request)
     {
-        $request->validate([
+		$validator = Validator::make($request->all(), [
             'customer_no'=>['required',new UniqueCustomerNo],
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
-            'phone' => 'numeric|unique',
-            'gender' => 'required',
-            'password'=> 'required_with:password_confirmation|same:password_confirmation',
+            'phone' => 'numeric|unique:customers,phone_number,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
+			'gender' => 'required',
+			'password' => 'required|string|min:8|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
+			'id_image' => 'required',
+			'id_issued_date' => 'required',
+			'id_expiry_date' => 'required',
+			'credit_term'  => 'required',
+			'credit_limit' => 'required',
+			'contract_number' => 'required',
+			'contract_expriy_date' => 'required',
+			'billing_address'  => 'required',
+			// 'password'=> 'required_with:password_confirmation|same:password_confirmation|
+			// 			regex:/^.*(?=.{3,})(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[\d\x])(?=.*[!$#%]).*$/',
             'password_confirmation' =>'required',
-        ]);
-                $id = Customer::create([
-                    "name" => $request->get("first_name") . " " . $request->get("last_name"),
-                    "email" => $request->get("email"),
-                    "password" => bcrypt($request->get("password")),
-                    "phone_number" => $request->get('phone'),
-                    "user_type" => "C",
-                    "api_token" => str_random(60),
-                ])->id;
-                $customer = Customer::find($id);
-                $customer->first_name = $request->get("first_name");
-                $customer->last_name = $request->get("last_name");
-                $customer->address = $request->get("address");
-                $customer->mobno = $request->get("phone");
-                $customer->gender = $request->get('gender');
-                $customer->customer_no = $request->get('customer_no');
-                $customer->save();
+		]);
+		if(!$validator->passes()) {
+			return back()->withErrors($validator)->withInput();
+		}
+		$id = Customer::create([
+			"name"                 => $request->first_name . " " . $request->last_name,
+			"email"                => $request->email,
+			"password"             => bcrypt($request->password),
+			"phone_number"         => $request->phone,
+			"user_type"            => "C",
+			"api_token"            => str_random(60),
+			"id_image"  		   => $request->id_image ? MediaLib::getFileNameFromInput('id_image') : '',
+			"id_issued_date"       => formatDateBack($request->id_issued_date),
+			"id_expiry_date"       => formatDateBack($request->id_expiry_date),
+			"credit_term"          => $request->credit_term,
+			"credit_limit"         => $request->credit_limit,
+			"contract_number"      => $request->contract_number,
+			"contract_expriy_date" => formatDateBack($request->contract_expriy_date),
+			"billing_address"      => $request->billing_address,
+		])->id;
+		$customer              			= Customer::find($id);
+		$customer->first_name  			= $request->first_name;
+		$customer->last_name   			= $request->last_name;
+		$customer->address     			= $request->address;
+		$customer->mobno       			= $request->phone;
+		$customer->gender      			= $request->gender;
+		$customer->customer_no 			= $request->customer_no;
+		
+		$customer->save();
 
-		/*
-			$meta = new CustomerMeta();
-			$meta->user_id = $id;
-			$meta->first_name = $request->get("first_name");
-			$meta->last_name = $request->get("last_name");
-			$meta->address = $request->get("address");
-			$meta->phone = $request->get("phone");
-			$meta->save();
-		*/
-		return redirect()->route("customers.index");
+		return redirect()->route("customers.index")->with('success', 'This Customer has Created Successfully!');
 	}
 
 	public function ajax_store(Request $request)
@@ -94,7 +108,7 @@ class CustomersController extends Controller {
 		$v = Validator::make($request->all(), [
 			'first_name' => 'required',
 			'last_name' => 'required',
-			'email' => 'unique:users,email',
+			'email' => 'unique:customers|email',
 			'phone' => 'numeric|unique',
 		]);
 
@@ -103,20 +117,20 @@ class CustomersController extends Controller {
 			$d = 0;
 		} else {
 			$id = Customer::create([
-				"name" => $request->get("first_name") . " " . $request->get("last_name"),
-				"email" => $request->get("email"),
+				"name" => $request->first_name . " " . $request->last_name,
+				"email" => $request->email,
 				"password" => bcrypt("password"),
-				"phone_number" => $request->get('phone'),
+				"phone_number" => $request->phone,
 				"user_type" => "C",
 				"api_token" => str_random(60),
 			])->id;
 
 			$customer = Customer::find($id);
-			$customer->first_name = $request->get("first_name");
-			$customer->last_name = $request->get("last_name");
-			$customer->address = $request->get("address");
-			$customer->mobno = $request->get("phone");
-			$customer->gender = $request->get('gender');
+			$customer->first_name = $request->first_name;
+			$customer->last_name = $request->last_name;
+			$customer->address = $request->address;
+			$customer->mobno = $request->phone;
+			$customer->gender = $request->gender;
 			$customer->save();
 
 		}
@@ -127,11 +141,11 @@ class CustomersController extends Controller {
 
 	public function destroy(Request $request)
     {
-		// Customer::find($request->get('id'))->get_detail()->delete();
-		Customer::find($request->get('id'))->customer_datas()->delete();
-		Customer::find($request->get('id'))->delete();
+		// Customer::find($request->id)->get_detail()->delete();
+		Customer::find($request->id)->customer_datas()->delete();
+		Customer::find($request->id)->delete();
 
-		return redirect()->route('customers.index');
+		return redirect()->route('customers.index')->with('success', 'This Customer has Deleted Successfully!');
 	}
 
 	public function edit($id)
@@ -151,22 +165,38 @@ class CustomersController extends Controller {
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'unique:customers,email,' . ($request->id ?? 'NULL'), ',id,deleted_at,NULL',
-            'phone' => 'numeric|unique:customers,phone_number,' . \Request::get("id"),
+            'phone' => 'numeric|unique:customers,phone_number,' . $request->id,
             'gender' => 'required',
-            'customer_no'=>['required',new UniqueCustomerNoEdit]
+			'customer_no'=>['required',new UniqueCustomerNoEdit],
+			'id_image' => 'required',
+			'id_issued_date' => 'required',
+			'id_expiry_date' => 'required',
+			'credit_term'  => 'required',
+			'credit_limit' => 'required',
+			'contract_number' => 'required',
+			'contract_expriy_date' => 'required',
+			'billing_address'  => 'required',
         ]);
-		$customer = Customer::whereId($request->get("id"))->first();
-		$customer->name = $request->get("first_name") . " " . $request->get("last_name");
-		$customer->email = $request->get('email');
-		$customer->phone_number = $request->get('phone');
-		// $customer->password = bcrypt($request->get("password"));
-		// $customer->save();
-		$customer->first_name = $request->get("first_name");
-		$customer->last_name = $request->get("last_name");
-		$customer->address = $request->get("address");
-		$customer->mobno = $request->get("phone");
-		$customer->gender = $request->get('gender');
-		$customer->customer_no=$request->get('customer_no');
+		$customer = Customer::whereId($request->id)->first();
+		$customer->update([
+			"name"                 => $request->first_name . " " . $request->last_name,
+			"email"                => $request->email,
+			"phone_number"         => $request->phone,
+			"id_image"  		   => $request->id_image ? MediaLib::getFileNameFromInput('id_image') : '',
+			"id_issued_date"       => formatDateBack($request->id_issued_date),
+			"id_expiry_date"       => formatDateBack($request->id_expiry_date),
+			"credit_term"          => $request->credit_term,
+			"credit_limit"         => $request->credit_limit,
+			"contract_number"      => $request->contract_number,
+			"contract_expriy_date" => formatDateBack($request->contract_expriy_date),
+			"billing_address"      => $request->billing_address,
+		]);
+		$customer->first_name           = $request->first_name;
+		$customer->last_name            = $request->last_name;
+		$customer->address              = $request->address;
+		$customer->mobno                = $request->phone;
+		$customer->gender               = $request->gender;
+		$customer->customer_no          = $request->customer_no;
 		$customer->save();
 		CustomerLocation::where('customer_id',$request->id)->delete();
 //		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
@@ -180,14 +210,14 @@ class CustomersController extends Controller {
 //        }
 
 		/*
-			$meta = CustomerMeta::whereCustomer_id($request->get('id'))->first();
-			$meta->first_name = $request->get("first_name");
-			$meta->last_name = $request->get("last_name");
-			$meta->address = $request->get("address");
-			$meta->phone = $request->get("phone");
+			$meta = CustomerMeta::whereCustomer_id($request->id'))->first();
+			$meta->first_name = $request->first_name;
+			$meta->last_name = $request->last_name;
+			$meta->address = $request->address;
+			$meta->phone = $request->phone;
 			$meta->save();
 		*/
-		return redirect()->route("customers.index");
+		return redirect()->route("customers.index")->with('success', 'This Customer has Updated Successfully!');;
 	}
 
     public function listAll()
@@ -201,11 +231,33 @@ class CustomersController extends Controller {
         });
 
         return $this->ok($customers ?? []);
+	}
+	
+	public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Customer::findOrFail($id);
+			
+            $data->update($request->only('is_approve') + [
+				'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect()->route('customers.index')->with('success', 'This Customer has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
+        }
     }
 
     public function password_change(Request $request) {
         $validator = Validator::make($request->all(), [
-            'password' => 'required_with:password_confirmation|same:password_confirmation',
+			// 'password' => 'required_with:password_confirmation|same:password_confirmation|
+			// 			regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
+						// regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/',
+			'password' => 'required|string|min:6|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
             'password_confirmation' =>'required'
         ]);
 

@@ -6,10 +6,10 @@ return array(
 	"host" => env('MAIL_HOST', 'smtp.mailgun.org'),
 	"port" => env('MAIL_PORT', 465), // YOUR_MAIL_PORT
 	"from" => array(
-		"address" => "mengenglong333@gmail.com", // FROM_EMAIL_ADDRESS
+		"address" => "codingadev@gmail.com", // FROM_EMAIL_ADDRESS
 		"name" => env('MAIL_FROM_NAME', 'BVM'), // FROM_USERNAME
 	),
-	"username" => env('MAIL_USERNAME', 'mengenglong234@gmail.com'),
-	"password" => env('MAIL_PASSWORD', 'default'),
+	"username" => env('MAIL_USERNAME', 'codingadev@gmail.com'),
+	"password" => env('MAIL_PASSWORD', 'Dev12345678'),
 	"encryption" => env('MAIL_ENCRYPTION', 'ssl'), // E.G.: SSL/TLS/...
 );

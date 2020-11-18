@@ -8,8 +8,8 @@
     </style>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("/discharge")}}">Dish Charge</a></li>
-    <li class="breadcrumb-item active">Edit Dish Charge</li>
+    <li class="breadcrumb-item"><a href="{{ url("/discharge")}}">Discharge</a></li>
+    <li class="breadcrumb-item active">Edit Discharge</li>
 @endsection
 @section('content')
     <div class="row">
@@ -25,7 +25,7 @@
             @endif
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Edit Dish Charge</h3>
+                    <h3 class="card-title">Edit Discharge</h3>
                 </div>
                 <div class="card-body">
                     <div class="tab-content">

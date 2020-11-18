@@ -1,15 +1,15 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Dish Charge</li>
+    <li class="breadcrumb-item active">Discharge</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Dish Charge
+                    <h3 class="card-title">Discharge
                             <a href="{{url("discharge/create")}}" class="btn btn-warning pull-right">
-                                Add Dish Charge
+                                Add Discharge
                             </a>
                     </h3>
                 </div>

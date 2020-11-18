@@ -490,6 +490,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/', 'CustomersController@store')->middleware('permission:customer-create')->name('customers.store');
         Route::get('/create', 'CustomersController@create')->middleware('permission:customer-create')->name('customers.create');
         Route::patch('/{id}', 'CustomersController@update')->middleware('permission:customer-update')->name('customers.update');
+        Route::post('/{id}/approve', 'CustomersController@approve')->middleware('permission:customer-update');
         Route::delete('/{id}', 'CustomersController@destroy')->middleware('permission:customer-delete')->name('customers.destroy');
         Route::get('/{id}/edit', 'CustomersController@edit')->middleware('permission:customer-update')->name('customers.edit');
         Route::post('/change_password', 'CustomersController@password_change');

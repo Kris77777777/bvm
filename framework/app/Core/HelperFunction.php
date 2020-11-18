@@ -27,7 +27,7 @@ function formatDate($date){
     if(empty($date)){
         return '';
     }
-    return \Carbon\Carbon::parse($date)->format('d-m-y');
+    return \Carbon\Carbon::parse($date)->format('d-m-Y');
 }
 
 function checkUserPermissionOr($user_per, $modules)

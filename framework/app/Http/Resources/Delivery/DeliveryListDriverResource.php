@@ -17,6 +17,8 @@ class DeliveryListDriverResource extends JsonResource
     {
         return $this->only('id', 'status') + [
             'bookings_count' => $this->bookings->count(),
+            'second_driver' => $this->secondDriver->name ?? null,
+            'product_amount' => $this->compartments->sum('amount'),
             'direction' => $this->direction->name,
             'delivery_date' => DateLib::getMobileDateTimeString($this->delivery_date),
             'expected_date' => DateLib::getMobileDateTimeString($this->expected_date),
