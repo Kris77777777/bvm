@@ -3,10 +3,10 @@
     data: {
         data:{
             'model':'',
-            'color':'',
+            'brand':'',
             'make':'',
             'model_kh':'',
-            'color_kh':'',
+            'brand_kh':'',
             'year':'',
             'engine_type':'',
             'horse_power':'',
@@ -25,27 +25,27 @@
             'pump_built_in': 1,
             'pump_consumption':'',
         },
-        'fuel_for_mission':'',
+        // 'fuel_for_mission':'',
     },
-     mounted() {
-         if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1")
-         {
-             this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
-         }
-         if (this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-             this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + "(" + this.data.pump_consumption + ")";
-         }
-     },
+    //  mounted() {
+    //      if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1")
+    //      {
+    //          this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
+    //      }
+    //      if (this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
+    //          this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + "(" + this.data.pump_consumption + ")";
+    //      }
+    //  },
     methods: {
 
-        getFuelForMission(){
-            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
-                this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
-            }
-            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-                this.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
-            }
-        },
+        // getFuelForMission(){
+        //     if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
+        //         this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
+        //     }
+        //     if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
+        //         this.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
+        //     }
+        // },
 
         uploadImage(event) {
             let image = event.target.files[0];
@@ -60,10 +60,10 @@
             this.data.license_expiry_date=$('#lic_exp_date').val();
             axios.post(url+`/vehicles/store`,this.data
                 // 'model':this.data.model,
-                // 'color':this.data.color,
+                // 'brand':this.data.brand,
                 // 'make':this.data.make,
                 // 'model_kh':this.data.model_kh,
-                // 'color_kh':this.data.color_kh,
+                // 'brand_kh':this.data.brand_kh,
                 // 'year':this.data.year,
                 // 'engine_type':this.data.engine_type,
                 // 'horse_power':this.data.horse_power,

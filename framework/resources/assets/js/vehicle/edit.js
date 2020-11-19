@@ -3,26 +3,26 @@
     data: {
         data:vehicles,
         ve_image:'',
-        'fuel_for_mission':''
+        // 'fuel_for_mission':''
     },
     mounted() {
-        if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1")
-            {
-            this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
-            }
-        if (this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-            this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + "(" + this.data.pump_consumption + ")";
-            }
+        // if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1")
+        //     {
+        //     this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
+        //     }
+        // if (this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
+        //     this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + "(" + this.data.pump_consumption + ")";
+        //     }
         },
     methods: {
-        getFuelForMission(){
-            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
-                this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
-            }
-            if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-                this.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
-            }
-        },
+        // getFuelForMission(){
+        //     if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
+        //         this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
+        //     }
+        //     if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
+        //         this.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
+        //     }
+        // },
 
         uploadImage(event) {
             let image = event.target.files[0];

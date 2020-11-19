@@ -80,12 +80,13 @@
                                  onclick="location.href = '{{ getUrlOrderAndSort('displayname', request('order'), request('sort')) }}';">@lang('fleet.type')</th>
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('color', request('order'), request('sort')) }}"
-                                 onclick="location.href = '{{ getUrlOrderAndSort('color', request('order'), request('sort')) }}';">@lang('fleet.color')</th>
+                                 onclick="location.href = '{{ getUrlOrderAndSort('color', request('order'), request('sort')) }}';">@lang('fleet.brands')</th>
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('license_plate', request('order'), request('sort')) }}"
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.group')</th>
                             <th>Booking Status</th>
+                            <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -104,7 +105,7 @@
                                <td class="td">{{$row->make}}</td>
                                <td class="td">{{$row->model}}</td>
                                <td class="td">{{$row->types ? $row->types->displayname : ""}}</td>
-                               <td class="td">{{$row->color}}</td>
+                               <td class="td">{{$row->brand ?? ''}}</td>
                                <td class="td">{{$row->license_plate}}</td>
                                <td class="td">
                                     {{$row->group['name']}}
@@ -119,6 +120,14 @@
                                         Free
                                     @endif
                                 </td>
+                                <td class="td">
+                                    @if($row->is_approve)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">Approve</button>
+                                    @endif
+                                    @include('vehicles.approve')
+                                </td>
                                <td class="td">
                                    @if(checkUserPermission($user_per, 'vehicle-update'))
                                        <a href="{{ url("vehicles/".$row->id."/edit") }}">
@@ -126,13 +135,15 @@
                                                       style="color: #f0ad4e;"></span></a>
                                    @endif
                                    {!! Form::hidden("id",$row->id) !!}
-                                   @if(checkUserPermission($user_per, 'vehicle-delete'))
-                                       <i>|</i>
-                                       <a data-id="{{$row->id}}" data-toggle="modal"
-                                          data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"
-                                                                               style="color: #dd4b39"></span>
-                                       </a>
-                    @endif
+                                    @if(!$row->is_approve)
+                                        @if(checkUserPermission($user_per, 'vehicle-delete'))
+                                            <i>|</i>
+                                            <a data-id="{{$row->id}}" data-toggle="modal"
+                                                data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"
+                                                                                    style="color: #dd4b39"></span>
+                                            </a>
+                                        @endif
+                                    @endif
 
 {{--                                    <div class="btn-group">--}}
 

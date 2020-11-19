@@ -21,10 +21,8 @@ class VehicleRequest extends FormRequest {
 			'make' => 'required',
 			'model' => 'required',
 			'year' => 'required|numeric',
-			'engine_type' => 'required',
-			'horse_power' => 'integer',
-			'color' => 'required',
-
+			'horse_power' => 'nullable|integer',
+			'brand' => 'required',
 			'lic_exp_date' => 'required',
 			'reg_exp_date' => 'required',
 			'license_plate' => 'required|unique:vehicles,license_plate,' . \Request::get("id") . ',id,deleted_at,NULL',

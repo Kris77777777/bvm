@@ -163,6 +163,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}', 'VehiclesController@update')->middleware('permission:vehicle-update')->name('vehicles.update');
         Route::delete('/{id}', 'VehiclesController@destroy')->middleware('permission:vehicle-delete')->name('vehicles.destroy');
         Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
+        Route::post('/{id}/approve', 'VehiclesController@approve')->middleware('permission:vehicle-update');
     });
 
     //vehicle inspection
@@ -483,6 +484,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::patch('/{id}', 'VehicleTypeController@update')->middleware('permission:vehicle-type-update')->name('vehicle-types.update');
         Route::delete('/{id}', 'VehicleTypeController@destroy')->middleware('permission:vehicle-type-delete')->name('vehicle-types.destroy');
         Route::get('/{id}/edit', 'VehicleTypeController@edit')->middleware('permission:vehicle-type-update')->name('vehicle-types.edit');
+        Route::post('/{id}/approve', 'VehicleTypeController@approve')->middleware('permission:vehicle-type-update');
     });
 //    Route::resource('/customers', 'CustomersController');
     Route::group(['prefix' => 'customers'], function () {

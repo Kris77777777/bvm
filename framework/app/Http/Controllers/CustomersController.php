@@ -223,7 +223,7 @@ class CustomersController extends Controller {
 
     public function listAll()
     {
-        $customers=Customer::all()->map(function ($customer)
+        $customers=Customer::all()->where('is_approve', 1)->map(function ($customer)
         {
             return [
                 'id' => $customer->id,

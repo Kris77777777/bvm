@@ -136,11 +136,11 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}
+                                                    {!! Form::label('brand', __('fleet.brands'), ['class' => 'col-xs-5 control-label']) !!}
                                                     <b style="color: red">*</b>
                                                     <div class="col-xs-6">
                                                         {{--                                                    {!! Form::text('color', null,['class' => 'form-control','required']) !!}--}}
-                                                        <input type="text" class="form-control" v-model="data.color"
+                                                        <input type="text" class="form-control" v-model="data.brand"
                                                                required>
                                                     </div>
                                                 </div>
@@ -164,12 +164,12 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    {!! Form::label('color', __('fleet.color'), ['class' => 'col-xs-5 control-label']) !!}
+                                                    {!! Form::label('color', __('fleet.brands'), ['class' => 'col-xs-5 control-label']) !!}
                                                     <b style="color: red">*</b>
                                                     <div class="col-xs-6">
                                                         {{--                                                    {!! Form::text('color_kh', null,['class' => 'form-control','required']) !!}--}}
                                                         <input type="text" class="form-control" required
-                                                               v-model="data.color_kh">
+                                                               v-model="data.brand_kh">
                                                     </div>
                                                 </div>
                                             </div>
@@ -207,7 +207,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('year', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}
+                                    {!! Form::label('year', __('fleet.vehicle_year'), ['class' => 'col-xs-5 control-label']) !!}
                                     <b
                                             style="color: red">*</b>
                                     <div class="col-xs-6">
@@ -228,7 +228,7 @@
 {{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('reg_exp_date',__('fleet.reg_exp_date'), ['class' => 'col-xs-5 control-label required']) !!}
+                                    {!! Form::label('reg_exp_date',"Calibration Inspection Date", ['class' => 'col-xs-5 control-label required']) !!}
                                     <b style="color: red">*</b>
                                     <div class="col-xs-6">
                                         <div class="input-group date">
@@ -251,11 +251,10 @@
                             {{--                        </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+                                    {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
                                     <div class="col-xs-6">
-                                        {{--                                    <input type="file" @change="uploadImage" id="vehicle_image" name="vehicle_image" accept=".png, .jpg, .jpeg" class="form-control">--}}
                                         <input type="file" @change="uploadImage" id="vehicle_image" name="vehicle_image"
-                                               class="form-control" required accept=".png, .jpg, .jpeg">
+                                               class="form-control" accept=".png, .jpg, .jpeg">
                                     </div>
                                 </div>
                             </div>
@@ -278,10 +277,9 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}
-                                    <b style="color:red;">*</b>
                                     <div class="col-xs-6">
                                         <select class="form-control" id="engine_type" v-select2 name="engine_type"
-                                                v-model="data.engine_type" required>
+                                                v-model="data.engine_type">
                                             <option value="Petrol">Petrol</option>
                                             <option value="Diesel">Deisel</option>
                                         </select>
@@ -291,10 +289,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('horse_power', __('fleet.horsePower'), ['class' => 'col-xs-5 control-label']) !!}
-                                    <b style="color:red;">*</b>
                                     <div class="col-xs-6">
-                                        {{--                                    {!! Form::number('horse_power', null,['class' => 'form-control','required']) !!}--}}
-                                        <input type="number" v-model="data.horse_power" class="form-control" required>
+                                        <input type="number" v-model="data.horse_power" class="form-control">
                                     </div>
                                 </div>
                             </div>
@@ -313,7 +309,6 @@
                                     {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}
                                     <b style="color: red">*</b>
                                     <div class="col-xs-6">
-                                        {{--                                    {!! Form::text('license_plate', null,['class' => 'form-control','required']) !!}--}}
                                         <input type="text" v-model="data.license_plate" class="form-control" required>
                                     </div>
                                 </div>
@@ -368,7 +363,7 @@
 {{--                            </div>--}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Maximum Delivery Distance</label><b style="color: red">*</b>
+                                    <label>Maximum Delivery Distance</label>
                                     <input type="number" v-model="data.maximum_delivery_distance" class="form-control">
                                 </div>
                             </div>
@@ -401,12 +396,12 @@
                                     <input type="number" v-model="data.pump_consumption" class="form-control">
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fuel for Mission</label><b style="color: red">*</b>
                                     <input type="text" v-model="fuel_for_mission" id="fuel_for_mission" class="form-control">
                                 </div>
-                            </div>
+                            </div> --}}
                             <div style=" margin-bottom: 20px;" class="col-md-12">
                                 <div class="form-group" style="margin-top: 15px;">
                                     <div class="col-xs-6 col-xs-offset-3">

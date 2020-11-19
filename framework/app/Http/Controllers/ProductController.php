@@ -39,7 +39,7 @@ class ProductController extends Controller
 
     public function store(ProductRequest $request)
     {
-        try {
+        try { 
             if ($request->image != null) {
                 Product::create([
                     'name' => $request->name,
@@ -51,7 +51,7 @@ class ProductController extends Controller
                     'image' => MediaLib::getFileNameFromInput('image')
                 ]);
             } else {
-                ​​Product::create([
+                Product::create([
                     'name' => $request->name,
                     'code' => $request->code,
                     'description' => $request->description,
@@ -61,7 +61,7 @@ class ProductController extends Controller
                     'image' => ""
                 ]);
             }
-            return redirect('/product');
+            return redirect('/product')->with('success', 'This Product has Created Successfully!');
         } catch (Exception $exception) {
             report($exception);
         }
@@ -71,7 +71,7 @@ class ProductController extends Controller
     {
         try {
             Product::where('id', $id)->delete();
-            return redirect('/product');
+            return redirect('/product')->with('success', 'This Product has Deleted Successfully!');;
         } catch (Exception $exception) {
             report($exception);
         }
@@ -98,10 +98,18 @@ class ProductController extends Controller
             } else {
                 $image = $request->image_hidden;
             }
-            Product::where('id', $request->id)
-                ->update(['name' => $request->product_name, 'code' => $request->code, 'description' => $request->product_description, 'status' => 1, 'image' => $image,'name_kh' =>$request->product_name_kh,'price' => $request->price]);
 
-            return redirect('/product');
+            $product = Product::find( $request->id);
+            $product->update([
+                'name' => $request->product_name, 
+                'code' => $request->code, 
+                'description' => $request->product_description, 
+                'status' => 1, 
+                'image' => $image,
+                'name_kh' =>$request->product_name_kh,
+                'price' => $request->price]);
+
+            return redirect('/product')->with('success', 'This Product has Updated Successfully!');
         } catch (Exception $exception) {
             report($exception);
         }

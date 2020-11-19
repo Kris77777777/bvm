@@ -27,7 +27,7 @@ class CreateVehiclesTable extends Migration {
 			$table->string('vehicle_image', 255)->nullable();
 			$table->string('engine_type', 255)->nullable();
 			$table->string('horse_power', 255)->nullable();
-			$table->string('color', 255)->nullable();
+			$table->string('brand', 255)->nullable();
 			$table->string('vin', 255)->nullable();
 			$table->string('license_plate', 255);
 			$table->integer('mileage')->nullable();

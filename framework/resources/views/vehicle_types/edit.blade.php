@@ -112,8 +112,8 @@ input:checked + .slider:before {
     @endif
 </div>
  <div class="form-group col-md-4">
- {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
- {!! Form::number('seats', $vehicle_type->seats,['class' => 'form-control','required','min'=>1]) !!}
+ {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}
+ {!! Form::number('seats', $vehicle_type->seats,['class' => 'form-control','min'=>1]) !!}
  </div>
  <div class="form-group col-md-4" style="margin-top: 30px">
   <div class="row">

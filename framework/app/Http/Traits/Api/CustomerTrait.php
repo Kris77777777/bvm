@@ -45,15 +45,18 @@ trait CustomerTrait
     public static function login($request)
     {
         if (auth('customers')->attempt(['phone_number' => $request->phone_number,
-            'password' => $request->password
+            'password' => $request->password,
         ])) {
+            if(!auth('customers')->user()->is_approve){
+                return 1;
+            }
             return self::getLoginAccess(
                 $request,
                 self::find(auth('customers')->user()->id)
             );
         }
 
-        return false;
+        return 2;
     }
 
     public static function updateProfile($request)

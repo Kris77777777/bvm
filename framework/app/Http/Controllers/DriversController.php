@@ -56,7 +56,8 @@ class DriversController extends Controller {
 		Driver::find($request->id)->driver_data()->delete();
 		Driver::find($request->id)->delete();
 		DriverVehicleModel::where('driver_id', $request->id)->delete();
-		return redirect()->route('drivers.index');
+	
+		return redirect()->route('drivers.index')->with('success', 'This Driver has Deleted Successfully!');;
 	}
 	public function create()
     {

@@ -7,3 +7,9 @@ ALTER TABLE `customers` ADD `id_image` VARCHAR(255) NULL AFTER `phone_number`, A
 
 -- 19 Nov 2020
 ALTER TABLE `drivers` ADD `license_type` VARCHAR(255) NULL AFTER `phone_number`;
+
+==============================================================================
+ALTER TABLE `vehicle_types` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `seats`, ADD `approved_by` BIGINT(20) NULL AFTER `is_approve`;
+ALTER TABLE `vehicles` CHANGE `color` `brand` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
+ALTER TABLE `vehicles` CHANGE `color_kh` `brand_kh` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
+ALTER TABLE `vehicles` ADD `is_approve` BOOLEAN NOT NULL DEFAULT FALSE AFTER `fuel_for_mission`, ADD `approved_by` BIGINT(20) NULL AFTER `is_approve`;

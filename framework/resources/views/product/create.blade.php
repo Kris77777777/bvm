@@ -84,8 +84,8 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label>Image</label><b style="color: red">*</b>
-                                <input type="file" name="image" class="form-control" value="{{old('image')}}" required  accept=".png, .jpg, .jpeg">
+                                <label>Image</label>
+                                <input type="file" name="image" class="form-control" value="{{old('image')}}"  accept=".png, .jpg, .jpeg">
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
