@@ -15,7 +15,7 @@ class AddColumnsModelKhAndColorKhToVehiclesTable extends Migration
     {
         Schema::table('vehicles', function (Blueprint $table) {
             $table->string('model_kh')->nullable();
-            $table->string('color_kh')->nullable();
+            $table->string('brand_kh')->nullable();
         });
     }
 
@@ -28,7 +28,7 @@ class AddColumnsModelKhAndColorKhToVehiclesTable extends Migration
     {
         Schema::table('vehicles', function (Blueprint $table) {
             $table->dropColumn('model_kh');
-            $table->dropColumn('color_kh');
+            $table->dropColumn('brand_kh');
         });
     }
 }

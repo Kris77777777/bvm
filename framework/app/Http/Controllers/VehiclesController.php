@@ -32,7 +32,7 @@ class VehiclesController extends Controller {
 
     public function index()
     {
-        $only_columns = ['type.displayname','make','model','color','license_plate'];
+        $only_columns = ['type.displayname','make','model','brand','license_plate'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
@@ -106,7 +106,7 @@ class VehiclesController extends Controller {
 		ServiceReminderModel::where('vehicle_id', $request->get('id'))->delete();
 		FuelModel::where('vehicle_id', $request->get('id'))->delete();
 
-		return redirect()->route('vehicles.index');
+		return redirect()->route('vehicles.index')->with('success', 'This Vehicle has Deleted Successfully!');;
 	}
 
 	public function edit($id)
@@ -184,27 +184,27 @@ class VehiclesController extends Controller {
     {
         try {
             $vehicle = $request->get('id');
-            $user = VehicleModel::find($request->get("id"));
+            $vehicle = VehicleModel::find($request->get("id"));
             $form_data = $request->all();
             unset($form_data['vehicle_image']);
             unset($form_data['documents']);
             unset($form_data['udf']);
-            $user->update($form_data);
+            $vehicle->update($form_data);
 
 //		if ($request->get("in_service"))
 //		{
-//			$user->in_service = 1;
+//			$vehicle->in_service = 1;
 //		} else {
-//			$user->in_service = 0;
+//			$vehicle->in_service = 0;
 //		}
-//            $user->int_mileage = $request->get("int_mileage");
-            $user->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
-            $user->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
-            $user->udf = serialize($request->get('udf'));
+//            $vehicle->int_mileage = $request->get("int_mileage");
+            $vehicle->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
+            $vehicle->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
+            $vehicle->udf = serialize($request->get('udf'));
             if($request->ve_image) {
-                $user->vehicle_image = MediaLib::generateImageBase64($request->ve_image);
+                $vehicle->vehicle_image = MediaLib::generateImageBase64($request->ve_image);
             }
-            $user->save();
+            $vehicle->save();
 
             return $this->ok();
         } catch (Exception $e) {
@@ -215,6 +215,25 @@ class VehiclesController extends Controller {
 //		return Redirect::route("vehicles.index");
 	}
 
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = VehicleModel::findOrFail($id);
+			
+            $data->update($request->only('is_approve') + [
+				'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect()->route('vehicles.index')->with('success', 'This Vehicle has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
+        }
+    }
+    
 	public function store(Request $request)
     {
         try {
@@ -222,20 +241,15 @@ class VehiclesController extends Controller {
                 'make' => 'required',
                 'model' => 'required',
                 'year' => 'required|numeric',
-                'engine_type' => 'required',
-                'horse_power' => 'integer',
-                'color' => 'required',
+                'horse_power' => 'nullable|integer',
+                'brand' => 'required',
                 'vin' => 'required',
                 'license_expiry_date' => 'required',
                 'register_expiry_date' => 'required',
                 'license_plate' => 'required|unique:vehicles',
-//                'int_mileage' => 'required|alpha_num',
-                'maximum_delivery_distance'=>'',
                 'fuel_consumption'=>'required',
                 'pump_built_in'=>'required',
                 'pump_consumption'=>'required',
-//                'fuel_for_mission'=>'required',
-                'vehicle_image'=>'required',
                 'vehicle_type'=>'required',
                 'vehicle_group'=>'required'
             ]);
@@ -246,12 +260,12 @@ class VehiclesController extends Controller {
                 'make' => $request->get("make"),
                 'model' => $request->get("model"),
                 'model_kh' =>$request->get('model_kh'),
-                'color_kh'=>$request->get('color_kh'),
+                'brand_kh'=>$request->get('brand_kh'),
                 // 'type' => $request->get("type"),
                 'year' => $request->get("year"),
                 'engine_type' => $request->get("engine_type"),
                 'horse_power' => $request->get("horse_power"),
-                'color' => $request->get("color"),
+                'brand' => $request->get("brand"),
                 'vin' => $request->get("vin"),
                 'license_plate' => $request->get("license_plate"),
 //                'int_mileage' => $request->get("int_mileage"),
@@ -285,57 +299,6 @@ class VehiclesController extends Controller {
             DB::rollBack();
             return $this->fail('Can not add vehicle', 200);
         }
-
-
-
-//		$user_id = $request->get('user_id');
-//		$vehicle = VehicleModel::create([
-//			'make' => $request->get("make"),
-//			'model' => $request->get("model"),
-//			'model_kh' =>$request->get('model_kh'),
-//			'color_kh'=>$request->get('color_kh'),
-//			// 'type' => $request->get("type"),
-//			'year' => $request->get("year"),
-//			'engine_type' => $request->get("engine_type"),
-//			'horse_power' => $request->get("horse_power"),
-//			'color' => $request->get("color"),
-//			'vin' => $request->get("vin"),
-//			'license_plate' => $request->get("license_plate"),
-//			'int_mileage' => $request->get("int_mileage"),
-//			'group_id' => $request->get('group_id'),
-//			'user_id' => $request->get('user_id'),
-//			'lic_exp_date' => formatDateBack($request->get('lic_exp_date')),
-//			'reg_exp_date' => formatDateBack($request->get('reg_exp_date')),
-//			'in_service' => $request->get("in_service"),
-//			'type_id' => $request->get('type_id'),
-//			// 'vehicle_image' => $request->get('vehicle_image'),
-//		])->id;
-//
-//		if (Input::hasFile('vehicle_image') && Input::file('vehicle_image')->isValid())
-//		{
-//			$this->upload_file(Input::file('vehicle_image'), "vehicle_image", $vehicle);
-//		}
-//
-//		// $vehicle->insurance()->Create(
-//		// 	[
-//		// 		'ins_number' => "",
-//		// 	]
-//
-//		// );
-//		$meta = VehicleModel::find($vehicle);
-//		$meta->setMeta([
-//			'ins_number' => "",
-//			'ins_exp_date' => "",
-//			'documents' => "",
-//		]);
-//		$meta->udf = serialize($request->get('udf'));
-//
-//		$meta->save();
-//
-//		$vehicle_id = $vehicle;
-//
-////		return redirect("vehicles/" . $vehicle_id . "/edit?tab=vehicle");
-//        return Redirect::route("vehicles.index");
 	}
 
 	public function store_insurance(InsuranceRequest $request)

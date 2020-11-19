@@ -16,21 +16,7 @@
 
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('vehicle-types')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('vehicle-types')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
@@ -67,6 +53,7 @@
                                 class="{{ getClassSorting('seats', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('seats', request('order'), request('sort')) }}';">@lang('fleet.seats')</th>
                             <th>@lang('fleet.isenable')</th>
+                            <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
 
                         </tr>
@@ -93,21 +80,31 @@
                                         NO
                                     @endif
                                 </td>
+                                <td class="td">
+                                    @if($row->is_approve)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">Approve</button>
+                                    @endif
+                                    @include('vehicle_types.approve')
+                                </td>
                                <td class="td">
 
                                    @if(checkUserPermission($user_per, 'vehicle-type-update'))
-                                       <a href="{{url("vehicle-types/".$row->id."/edit") }}"> <span
-                                                   aria-hidden="true" class="fa fa-edit"
-                                                   style="color: #f0ad4e;"></span></a>
-                                   @endif
-                                   {!! Form::hidden("id",$row->id) !!}
-                                   @if(checkUserPermission($user_per, 'vehicle-type-delete'))
-                                       <i>|</i>
-                                       <a href="" data-id="{{$row->id}}" data-toggle="modal"
-                                          data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash"
-                                                                        style="color: #dd4b39"></span>
-                                       </a>
-                                   @endif
+                                        <a href="{{url("vehicle-types/".$row->id."/edit") }}"> <span
+                                                    aria-hidden="true" class="fa fa-edit"
+                                                    style="color: #f0ad4e;"></span></a>
+                                    @endif
+                                    {!! Form::hidden("id",$row->id) !!}
+                                    @if(!$row->is_approve)
+                                        @if(checkUserPermission($user_per, 'vehicle-type-delete'))
+                                            <i>|</i>
+                                            <a href="" data-id="{{$row->id}}" data-toggle="modal"
+                                                data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash"
+                                                                                style="color: #dd4b39"></span>
+                                            </a>
+                                        @endif
+                                    @endif
 {{--                                    <div class="btn-group">--}}
 
 {{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}

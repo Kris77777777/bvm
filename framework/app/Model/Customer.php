@@ -89,5 +89,5 @@ class Customer extends Authenticatable
     public function approver(){
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
-
+    
 }

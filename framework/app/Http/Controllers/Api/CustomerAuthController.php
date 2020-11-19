@@ -21,8 +21,10 @@ class CustomerAuthController extends ApiController
         try {
             $customer = Customer::login($request);
             
-            if(!$customer) {
+            if($customer == 2) {
                 return self::fail('Invalid Phone Number or Password.');
+            } else if($customer == 1) {
+                return self::fail('Customer not yet approved!!.');
             }
 
             DB::commit();

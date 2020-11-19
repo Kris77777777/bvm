@@ -30,7 +30,6 @@ class ProductRequest extends FormRequest
         return [
             'name' => 'required',
             'code' => 'required|unique:products',
-            'image' => 'required',
             'name_kh' => 'required',
             'price' => 'required'
         ];
