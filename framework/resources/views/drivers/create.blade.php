@@ -59,8 +59,8 @@
                         <div class="col-md-4">
                             <div class="form-group">
 {{--                                {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label required']) !!}--}}
-                                <label>Assign Vehicle<h style="color: red">*</h></label>
-                                <select id="vehicle_id" v-select2 name="vehicle_id" class="form-control" required>
+                                <label>Assign Vehicle
+                                <select id="vehicle_id" v-select2 name="vehicle_id" class="form-control">
                                     <option></option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}">{{$vehicle->make}}
@@ -86,13 +86,13 @@
                         <div class="col-md-4">
                             <div class="form-group">
 {{--                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label required']) !!}--}}
-                                <label>Email<h style="color: red">*</h></label>
+                                <label>Email</label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                                     </div>
 {{--                                    {!! Form::email('email', null,['class' => 'form-control','required']) !!}--}}
-                                <input type="email" name="email" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}" required>
+                                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}">
                                 </div>
                             </div>
                         </div>
@@ -104,9 +104,10 @@
                                 <label>Phone<h style="color: red">*</h></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        {!! Form::select('phone_code',$phone_code,null,['class' => 'form-control code','required','style'=>'width:80px']) !!}
+                                        <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                        {{-- {!! Form::select('phone_code',$phone_code,null,['class' => 'form-control code','required','style'=>'width:80px']) !!} --}}
                                     </div>
-                                    {!! Form::number('phone', null,['class' => 'form-control','required']) !!}
+                                    {!! Form::text('phone', null,['maxlength'=>"10", 'minlength'=>"8",'numberOnly'=>"true", 'class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -146,16 +147,28 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('expiration_date', __('fleet.expirationDate'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
+                                {!! Form::label('expiration_date', __('fleet.expirationDate'), ['class' => 'form-label'. 'required']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
                                     {!! Form::text('expiration_date', null,['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
+                            
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>License Type <span style="color: red">*</span></label>
+                                <select id="license_type" v-select2 name="license_type" class="form-control" 
+                                        style="width: 100%" required>
+                                    <option></option>
+                                    <option value="general">General</option>
+                                   
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('start_date', __('fleet.join_date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -176,25 +189,25 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('password', __('fleet.password'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
-                                    {!! Form::password('password', ['class' => 'form-control','required']) !!}
+                                    <input type="password" name="password" class="form-control" required value="{{ old('password') }}">
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Confirm Password</label><b style="color: red">*</b>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
-                                    <input type="password" name="password_confirmation" class="form-control" required>
+                                    <input type="password" name="password_confirmation" class="form-control" required value="{{ old('password_confirmation') }}">
                                 </div>
                             </div>
                         </div>
@@ -214,9 +227,9 @@
                                 <input type="file" name="driver_image" accept=".png, .jpg, .jpeg" required>
                             </div>
                             <div class="form-group">
-                                {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}
                                 {{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="documents" required>
+                                <input type="file" name="documents">
                             </div>
                             <div class="form-group">
                                 {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -252,11 +265,12 @@
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{asset('assets/js/driver/create.js')}}"></script>
+    {{-- <script src="{{asset('assets/js/driver/create.js')}}"></script> --}}
     <script type="text/javascript">
         $(document).ready(function () {
             $('.code').select2();
             $('#vehicle_id').select2({placeholder: 'Select Vehicle'});
+            $('#license_type').select2({placeholder: 'Select License Type'});
             $("#first_name").focus();
             $('#end_date').datepicker({
                 todayHighlight: true,

@@ -20,7 +20,11 @@ class Driver extends Authenticatable
     protected $metaTable = 'driver_metas'; //optional.
 
     protected $fillable = [
-        'name', 'email', 'password',
+        'name', 
+        'email', 
+        'password', 
+        'phone_number',
+        'license_type',
     ];
 
     protected $hidden = ['password'];

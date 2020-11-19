@@ -90,6 +90,7 @@ class CustomersController extends Controller {
 			"contract_expriy_date" => formatDateBack($request->contract_expriy_date),
 			"billing_address"      => $request->billing_address,
 		])->id;
+		
 		$customer              			= Customer::find($id);
 		$customer->first_name  			= $request->first_name;
 		$customer->last_name   			= $request->last_name;
@@ -257,7 +258,7 @@ class CustomersController extends Controller {
 			// 'password' => 'required_with:password_confirmation|same:password_confirmation|
 			// 			regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
 						// regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/',
-			'password' => 'required|string|min:6|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
+			'password' => 'required|string|min:8|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
             'password_confirmation' =>'required'
         ]);
 
