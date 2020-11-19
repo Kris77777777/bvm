@@ -31,14 +31,14 @@ class DriversController extends Controller {
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $search = request()->get('search');
+        $search = request()->search;
 
-        $sort=request()->get('sort');
+        $sort=request()->sort;
 
         $q =Driver::where('deleted_at', null)
             ->when(filled($search), function ($q) {
 
-                $q->where('name','LIKE', '%' . request()->get('search') . '%');
+                $q->where('name','LIKE', '%' . request()->search . '%');
 
             })->orderBy($order ?? created_at, request('sort') ?? 'desc');
 
@@ -53,14 +53,14 @@ class DriversController extends Controller {
 	}
 	public function destroy(Request $request)
     {
-		Driver::find($request->get('id'))->driver_data()->delete();
-		Driver::find($request->get('id'))->delete();
+		Driver::find($request->id)->driver_data()->delete();
+		Driver::find($request->id)->delete();
 		DriverVehicleModel::where('driver_id', $request->id)->delete();
 		return redirect()->route('drivers.index');
 	}
 	public function create()
     {
-        // $exclude = DriverVehicleModel::select('vehicle_id')->get('vehicle_id')->pluck('vehicle_id')->toArray();
+        // $exclude = DriverVehicleModel::select('vehicle_id')->vehicle_id')->pluck('vehicle_id')->toArray();
 		$data['vehicles'] = VehicleModel::doesntHave('driver')->get();//VehicleModel::orderBy('name', 'DESC')->where('id', '!=',$exclude)->get()
         $data['phone_code'] = array('+93' => '+93',
 			'+358' => '+358',
@@ -307,9 +307,6 @@ class DriversController extends Controller {
 	}
 	public function edit($id)
     {
-//        if ($driver->user_type != "D") {
-//			return redirect("drivers");
-//		}
         $driver=Driver::findOrFail($id);
         $vehicles=VehicleModel::whereDoesntHave('driver', function ($q) use ($id){
 			$q->where('driver_id', '<>', $id);
@@ -572,7 +569,8 @@ class DriversController extends Controller {
 		return view("drivers.edit", compact("driver", "phone_code", 'vehicles'));
 	}
 
-	private function upload_file($file, $field, $id) {
+	private function upload_file($file, $field, $id)
+	{
 		$destinationPath = './uploads'; // upload path
 		$extension = $file->getClientOriginalExtension();
 		$fileName1 = Str::uuid() . '.' . $extension;
@@ -581,33 +579,41 @@ class DriversController extends Controller {
 		$driver->setMeta([$field => $fileName1]);
 		$driver->save();
 	}
-	public function update(DriverRequest $request) {
-		$id = $request->get('id');
+
+	public function update(DriverRequest $request) 
+	{
+		$id = $request->id;
 		$driver = Driver::find($id);
+
 		if ($driver->vehicle_id != $request->vehicle_id) {
-			$vehicle = VehicleModel::find($request->get('vehicle_id'));
+			$vehicle = VehicleModel::find($request->vehicle_id);
 			$vehicle->driver_id = $driver->id;
 			$vehicle->save();
-			DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
-			DriverVehicleModel::updateOrCreate(['driver_id' => $driver->id], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
+			DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->vehicle_id, 'date' => date('Y-m-d H:i:s')]);
+			DriverVehicleModel::updateOrCreate(['driver_id' => $driver->id], ['vehicle_id' => $request->vehicle_id, 'driver_id' => $driver->id]);
 		}
+
 		if (Input::hasFile('driver_image') && Input::file('driver_image')->isValid()){
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
 		}
+
 		if (Input::hasFile('license_image') && Input::file('license_image')->isValid()) {
 			$this->upload_file(Input::file('license_image'), "license_image", $id);
 			$driver->id_proof_type = "License";
 			$driver->save();
 		}
+
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
 		}
-		// dd($request->all());
-		$driver->name = $request->get("first_name") . " " . $request->get("last_name");
-		$driver->email = $request->get('email');
-		$driver->phone_number=$request->get('phone');
-		$driver->save();
-		// $driver->driver_image = $request->get('driver_image');
+
+		$driver->update([
+			"name" => $request->first_name . " " . $request->last_name,
+			"email" => $request->email,
+			"phone_number" => $request->phone,
+			"license_type" => $request->license_type,
+		]);
+
         $form_data=[
             "id" =>$request->id,
             "edit" => $request->edit,
@@ -619,7 +625,6 @@ class DriversController extends Controller {
             "vehicle_id" => $request->vehicle_id,
             "address" => $request->address,
             "email" => $request->email,
-            "phone" => $request->phone,
             "emp_id" => $request->employee_id,
             "contract_number" => $request->contact_number,
             "license_number" => $request->license_number,
@@ -638,9 +643,10 @@ class DriversController extends Controller {
 		unset($form_data['license_image']);
 		$driver->setMeta($form_data);
 		$driver->save();
-		return Redirect::route("drivers.index");
+		return Redirect::route("drivers.index")->with('success', 'This Driver has Updated Successfully!');;
 	}
-	public function store(Request $request) {
+	public function store(Request $request) 
+	{
 		$request->validate([
 			'employee_id' => ['required', new UniqueEId],
 			'license_number' => ['required', new UniqueLicenceNumber],
@@ -648,23 +654,29 @@ class DriversController extends Controller {
 			'first_name' => 'required',
 			'last_name' => 'required',
 			'address' => 'required',
-			'phone' => 'required|numeric|unique:drivers',
-			'email' => 'required|email|unique:users,email,' . \Request::get("id"),
+			'phone' => 'numeric|unique:drivers,phone_number,'  . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
+			'license_type' => 'required',
+			'email' => 'email|unique:users,email,' . $request->id,
 			'expiration_date' => 'required|date|after:tomorrow',
 			'start_date' => 'date',
-            'vehicle_id' => 'required',
-            'password'=> 'required_with:password_confirmation|same:password_confirmation',
+			'vehicle_id' => 'required',
+			'password' => 'required|string|min:8|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
+            // 'password'=> 'required_with:password_confirmation|same:password_confirmation',
             'password_confirmation' => 'required'
 		]);
+			
 		$id = Driver::create([
-			"name" => $request->get("first_name") . " " . $request->get("last_name"),
-			"email" => $request->get("email"),
-			"phone_number" => $request->get("phone"),
-			"password" => bcrypt($request->get("password")),
+			"name" => $request->first_name . " " . $request->last_name,
+			"email" => $request->email,
+			"phone_number" => $request->phone,
+			"password" => bcrypt($request->password),
+			"license_type" => $request->license_type,
 			"user_type" => "D",
 			'api_token' => str_random(60),
 		])->id;
+
 		$driver = Driver::find($id);
+
 		if(Input::hasFile('driver_image') && Input::file('driver_image')->isValid()){
 			$this->upload_file(Input::file('driver_image'), "driver_image", $id);
 		}
@@ -676,7 +688,7 @@ class DriversController extends Controller {
 		if (Input::hasFile('documents')) {
 			$this->upload_file(Input::file('documents'), "documents", $id);
 		}
-//		$form_data = $request->all();
+
         $form_data=[
             "is_active" =>$request->is_active,
             "is_available" => $request->is_available,
@@ -699,36 +711,38 @@ class DriversController extends Controller {
             "driver_image" => $request->driver_image,
             "documents" =>$request->documents,
             "license_image"=>$request->license_image
-        ];
+		];
+		
 		unset($form_data['driver_image']);
 		unset($form_data['documents']);
 		unset($form_data['license_image']);
 		$driver->setMeta($form_data);
 		$driver->save();
-		$vehicle = VehicleModel::find($request->get('vehicle_id'));
+
+		$vehicle = VehicleModel::find($request->vehicle_id);
 
 		if($vehicle) {
             $vehicle->driver_id = $driver->id;
             $vehicle->save();
         }
 
-		DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
-		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $driver->id]);
-		return Redirect::route("drivers.index");
+		DriverLogsModel::create(['driver_id' => $driver->id, 'vehicle_id' => $request->vehicle_id, 'date' => date('Y-m-d H:i:s')]);
+		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->vehicle_id], ['vehicle_id' => $request->vehicle_id, 'driver_id' => $driver->id]);
+		return Redirect::route("drivers.index")->with('success', 'This Driver has Created Successfully!');
 	}
 	public function enable($id) {
 		// $driver = DriverMeta::whereDriver_id($id)->first();
 		$driver = Driver::find($id);
 		$driver->is_active = 1;
 		$driver->save();
-		return Redirect::route("drivers.index");
+		return Redirect::route("drivers.index")->with('success', 'This Driver has Enabled Successfully!');
 	}
 	public function disable($id) {
 		// $driver = DriverMeta::whereDriver_id($id)->first();
 		$driver = Driver::find($id);
 		$driver->is_active = 0;
 		$driver->save();
-		return Redirect::route("drivers.index");
+		return Redirect::route("drivers.index")->with('success', 'This Driver has Disabled Successfully!');
 	}
 	public function my_bookings() {
 		$data['data'] = Bookings::orderBy('id', 'desc')->whereDriver_id(Auth::user()->id)->get();
@@ -808,8 +822,8 @@ class DriversController extends Controller {
 			$y = ['2017', '2016'];
 		}
 		$data['vehicles'] = VehicleModel::whereIn('id', $v_id)->get();
-		$data['year_select'] = $request->get("year");
-		$data['vehicle_select'] = $request->get("vehicle_id");
+		$data['year_select'] = $request->year;
+		$data['vehicle_select'] = $request->vehicle_id;
 		$data['yearly_income'] = $this->yearly_income();
 		$data['yearly_expense'] = $this->yearly_expense();
 		$vk = "";
@@ -839,7 +853,8 @@ class DriversController extends Controller {
 		$data['result'] = "";
 		return view('drivers.yearly', $data);
 	}
-	public function monthly() {
+	public function monthly() 
+	{
 		$d_id = Auth::user()->id;
 		$bookings = Bookings::where('driver_id', $d_id)->get();
 		$v_id = array('0');
@@ -907,9 +922,9 @@ class DriversController extends Controller {
 			$y = ['2017', '2016'];
 		}
 		$data['vehicles'] = VehicleModel::whereIn('id', $v_id)->get();
-		$data['year_select'] = $request->get("year");
-		$data['month_select'] = $request->get("month");
-		$data['vehicle_select'] = $request->get("vehicle_id");
+		$data['year_select'] = $request->year;
+		$data['month_select'] = $request->month;
+		$data['vehicle_select'] = $request->vehicle_id;
 		$data['yearly_income'] = $this->yearly_income();
 		$data['yearly_expense'] = $this->yearly_expense();
 		$vk = "";
@@ -939,7 +954,8 @@ class DriversController extends Controller {
 		$data['result'] = "";
 		return view("drivers.monthly", $data);
 	}
-	private function yearly_income() {
+	private function yearly_income() 
+	{
 		$d_id = Auth::user()->id;
 		$bookings = Bookings::where('driver_id', $d_id)->get();
 		$v_id = array('0');
@@ -983,7 +999,8 @@ class DriversController extends Controller {
 	}
 
 	// driver records from firebase
-	public function firebase() {
+	public function firebase() 
+	{
 		$data = Firebase::get('/Driver_Locations/', ["orderBy" => '"user_type"', "equalTo" => '"D"']);
 		// $data = Firebase::get('/Driver_Locations/');
 		// dd($data);
@@ -1156,7 +1173,8 @@ class DriversController extends Controller {
 		return view('track_driver', $index);
 	}
 
-	public function single_driver($id) {
+	public function single_driver($id) 
+	{
         $driver = Driver::find($id);
 
         if(!$driver) {
@@ -1193,13 +1211,14 @@ class DriversController extends Controller {
     public function password_change(Request $request) {
 
         $validator = Validator::make($request->all(), [
-            'password' => 'required_with:password_confirmation|same:password_confirmation',
+			// 'password' => 'required_with:password_confirmation|same:password_confirmation',
+			'password' => 'required|string|min:8|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
             'password_confirmation' =>'required'
         ]);
 
         if ($validator->passes()) {
-            $user = Driver::find($request->get("driver_id"));
-            $user->password = bcrypt($request->get("password"));
+            $user = Driver::find($request->driver_id);
+            $user->password = bcrypt($request->password);
             $user->save();
             return response()->json(['success'=>'Added new records.']);
         } else {

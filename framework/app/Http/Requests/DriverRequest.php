@@ -21,11 +21,12 @@ class DriverRequest extends FormRequest {
 				'last_name' => 'required',
 				'address' => 'required',
 				'phone' => 'required|numeric|unique:drivers,phone_number,' . \Request::get("id"),
-				'email' => 'required|email|unique:drivers,email,' . \Request::get("id"),
+				'email' => 'email|unique:drivers,email,' . \Request::get("id"),
 				'start_date' => 'date',
                 'employee_id' => ['required', new UniqueEIdEdit],
                 'license_number' => ['required', new UniqueLicenceNumberEdit],
-                'contact_number' => ['required', new UniqueContractNumberEdit],
+				'contact_number' => ['required', new UniqueContractNumberEdit],
+				'license_type' => 'required',
 			];
 		} else {
 			return [
@@ -33,9 +34,10 @@ class DriverRequest extends FormRequest {
 				'last_name' => 'required',
 				'address' => 'required',
                 'phone' => 'required|numeric|unique:drivers,phone,'.\Request::get("id"),
-				'email' => 'required|email|unique:drivers,email,' . \Request::get("id"),
+				'email' => 'email|unique:drivers,email,' . \Request::get("id"),
 				'exp_date' => 'required|date|after:tomorrow',
 				'start_date' => 'date',
+				'license_type' => 'required',
 			];
 		}
 	}

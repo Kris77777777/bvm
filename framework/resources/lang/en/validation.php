@@ -54,7 +54,7 @@ return [
 	'not_in' => 'The selected :Attribute is invalid.',
 	'numeric' => 'The :Attribute must be a number.',
 	'present' => 'The :Attribute field must be present.',
-	'regex' => 'Your :Attribute must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.',
+	'regex' => 'Your :Attribute should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.',
 	'required' => 'The :Attribute field is required.',
 	'required_if' => 'The :Attribute field is required when :other is :value.',
 	'required_unless' => 'The :Attribute field is required unless :other is in :values.',

@@ -62,8 +62,8 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                                {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label']) !!}
+                                <select id="vehicle_id" name="vehicle_id" class="form-control">
                                     <option value="">@lang('fleet.selectVehicle')</option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}"
@@ -87,12 +87,12 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
+                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
 {{--                                    {!! Form::email('email', $driver->email,['class' => 'form-control','required']) !!}--}}
-                               <input type="email" name="email" value="{{$driver->email}}" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}" required>
+                               <input type="email" name="email" value="{{$driver->email}}" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}">
                                 </div>
                             </div>
                         </div>
@@ -103,10 +103,9 @@
                                 {!! Form::label('phone', __('fleet.phone'), ['class' => 'form-label required']) !!}<b style="color: red">*</b>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-
-                                        {!! Form::select('phone_code',$phone_code,$driver->getMeta('phone_code'),['class' => 'form-control code','required','style'=>'width:80px;']) !!}
+                                        <span class="input-group-text"><i class="fa fa-phone"></i></span>
                                     </div>
-                                    {!! Form::number('phone', $driver->phone_number,['class' => 'form-control','required']) !!}
+                                    {!! Form::number('phone', $driver->phone_number,['maxlength'=>"10", 'minlength'=>"8",'numberOnly'=>"true",'class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -154,6 +153,17 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
+                                <label>License Type <span style="color: red">*</span></label>
+                                <select id="license_type" v-select2 name="license_type" class="form-control" 
+                                        style="width: 100%" required>
+                                    <option></option>
+                                    <option value="general" @if($driver->license_type == "general") selected @endif>General</option>
+                                    
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
                                 {!! Form::label('start_date', __('fleet.join_date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
@@ -172,18 +182,18 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
-                                <input type="radio" name="gender" class="flat-red gender" value="1"
-                                       @if($driver->getMeta('gender')== 1) checked @endif required> @lang('fleet.male')<br>
-                                <input type="radio" name="gender" class="flat-red gender" value="0"
-                                       @if($driver->getMeta('gender')== 0) checked @endif required> @lang('fleet.female')
-                            </div>
-                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
+                                    <input type="radio" name="gender" class="flat-red gender" value="1"
+                                            @if($driver->getMeta('gender')== 1) checked @endif required> @lang('fleet.male')<br>
+                                    <input type="radio" name="gender" class="flat-red gender" value="0"
+                                            @if($driver->getMeta('gender')== 0) checked @endif required> @lang('fleet.female')
+                                </div>
+                            </div>
                             <div class="form-group">
                                 {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 {{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
@@ -246,6 +256,7 @@
         $(document).ready(function () {
             $('.code').select2();
             $('#vehicle_id').select2();
+            $('#license_type').select2({placeholder: 'Select License Type'});
             $('#end_date').datepicker({
                 todayHighlight: true,
                 autoclose: true,
