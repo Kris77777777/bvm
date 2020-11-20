@@ -592,7 +592,8 @@
                                        class="nav-link  @if(Request::is('province*')) active @endif">
                                         <i class="nav-icon fa fa-cubes"></i>
                                         <p>
-                                            Provinces
+                                            {{-- Provinces --}}
+                                            Location Division
                                         </p>
                                     </a>
                                 </li>
@@ -625,7 +626,8 @@
                                        class="nav-link @if(Request::is('direction*')) active @endif">
                                         <i class="nav-icon fa fa-road"></i>
                                         <p>
-                                            @lang('menu.direction')
+                                            {{-- @lang('menu.direction') --}}
+                                            Route
                                         </p>
                                     </a>
                                 </li>

@@ -107,7 +107,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('expect_completed_date',__('Expect Completed Date'), ['class' => 'form-label']) !!}
+                                {!! Form::label('expect_completed_date',__('Expected Completion Date'), ['class' => 'form-label']) !!}
                                 <div class='input-group'>
                                     <div class="input-group-prepend">
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>

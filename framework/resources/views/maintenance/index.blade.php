@@ -38,21 +38,7 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('maintenance')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('maintenance')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
@@ -88,6 +74,9 @@
                             <th>Completed Date</th>
                             <th width="125px">Amount ($)</th>
                             <th>Status</th>
+                            <th>@lang('Created By')</th>
+                            <th>@lang('Approved By')</th>
+                            <th>@lang('fleet.approve')</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -105,6 +94,16 @@
                                 <td class="td">{{ $list->completed_date == '0000-00-00' ? null :formatDate($list->completed_date) }}</td>
                                 <td class="td">{{ number_format($list->maintenance_vendors->sum('amount'),'2','.',',') }}</td>
                                 <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif" class="td">{{ $list->status == 'pending' ? 'Under Maintenance' : $list->status }}</td>
+                                <td>{{ $list->creator->name ?? 'N\A' }}</td>
+                                <td>{{ $list->approver->name ?? 'N\A' }}</td>
+                                <td class="td">
+                                    @if($list->is_approve)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">Approve</button>
+                                    @endif
+                                    @include('maintenance.approve')
+                                </td>
                                 <td class="td">
 {{--                                    @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))--}}
 {{--                                        <div class="btn-group">--}}
@@ -135,12 +134,14 @@
                                                                 aria-hidden="true" class="fa fa-edit"
                                                                 style="color: #f0ad4e;"></span></a>
                                                 @endif
-                                                @if(checkUserPermission($user_per, 'maintenance-delete'))
-                                                    <i>|</i>
-                                                    <a href="" data-toggle="modal"
-                                                       data-target="#myModal-{{$list->id}}">
-                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
-                                                    </a>
+                                                @if(!$list->is_approve)
+                                                    @if(checkUserPermission($user_per, 'maintenance-delete'))
+                                                        <i>|</i>
+                                                        <a href="" data-toggle="modal"
+                                                        data-target="#myModal-{{$list->id}}">
+                                                            <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                        </a>
+                                                    @endif
                                                 @endif
                                             </div>
                                         </div>

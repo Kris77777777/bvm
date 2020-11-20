@@ -50,7 +50,7 @@ class DailyInspectionQuestionController extends Controller
         DailyInspectionQuestion::create($request->only('name', 'sort'));
 
         DB::commit();
-        return redirect()->to('/daily-inspection-question');
+        return redirect()->to('/daily-inspection-question')->with('success', 'This Daily Inspection Question has Created Successfully!');
     }
 
     public function update($id, Request $request)
@@ -66,7 +66,26 @@ class DailyInspectionQuestionController extends Controller
         $data->update($request->only('name', 'sort'));
 
         DB::commit();
-        return redirect()->to('/daily-inspection-question');
+        return redirect()->to('/daily-inspection-question')->with('success', 'This Daily Inspection Question has Updated Successfully!');
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = DailyInspectionQuestion::findOrFail($id);
+			
+            $data->update($request->only('is_approve') + [
+				'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect()->to('/daily-inspection-question')->with('success', 'This Daily Inspection Question has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
+        }
     }
 
     public function destroy($id)
@@ -81,7 +100,7 @@ class DailyInspectionQuestionController extends Controller
             $data->delete();
 
             DB::commit();
-            return redirect()->to('/daily-inspection-question');
+            return redirect()->to('/daily-inspection-question')->with('success', 'This Daily Inspection Question has Deleted Successfully!');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['error' => 'Can not delete daily inspection question']);

@@ -26,5 +26,6 @@ class VehicleTypeModel extends Model {
 	
 	public function approver(){
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
-    }
+	}
+	
 }

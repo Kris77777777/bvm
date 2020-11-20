@@ -58,7 +58,7 @@ class InspectionQuestionController extends Controller
         InspectionQuestion::create($request->only('name', 'group_id', 'sort'));
 
         DB::commit();
-        return redirect()->to('/inspection-question');
+        return redirect()->to('/inspection-question')->with('success', 'This Inspection Question has Created Successfully!');
     }
 
     public function update($id, Request $request)
@@ -77,7 +77,26 @@ class InspectionQuestionController extends Controller
         $data->update($request->only('name', 'group_id', 'sort'));
 
         DB::commit();
-        return redirect()->to('/inspection-question');
+        return redirect()->to('/inspection-question')->with('success', 'This Inspection Question has Updated Successfully!');
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = InspectionQuestion::findOrFail($id);
+			
+            $data->update($request->only('is_approve') + [
+				'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect()->to('/inspection-question')->with('success', 'This Inspection Question has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
+        }
     }
 
     public function destroy($id)
@@ -92,7 +111,7 @@ class InspectionQuestionController extends Controller
             $data->delete();
 
             DB::commit();
-            return redirect()->to('/inspection-question');
+            return redirect()->to('/inspection-question')->with('success', 'This Inspection Question has Deleted Successfully!');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['error' => 'Can not delete inspection question']);

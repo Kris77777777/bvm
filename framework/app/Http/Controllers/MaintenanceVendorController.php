@@ -18,7 +18,7 @@ class MaintenanceVendorController extends Controller
     public function store(Request $request)
     {
         $validation = Validator::make($request->all(), [
-            'vendor_id' => 'required',
+            // 'vendor_id' => 'required',
             'maintenance_id' => 'required',
             'amount' => 'required|numeric|min:0',
         ]);
@@ -66,7 +66,7 @@ class MaintenanceVendorController extends Controller
     public function update($id, Request $request)
     {
         $validation = Validator::make($request->all(), [
-            'vendor_id' => 'required',
+            // 'vendor_id' => 'required',
             'amount' => 'required|numeric|min:0',
         ]);
 

@@ -182,7 +182,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{--                                        fleet.make--}}
-                                    {!! Form::label('make', __('Vehicle Plate'), ['class' => 'col-xs-5 control-label']) !!}
+                                    {!! Form::label('make', __('fleet.make'), ['class' => 'col-xs-5 control-label']) !!}
                                     <b style="color: red">*</b>
 
                                     <div class="col-xs-6">

@@ -51,6 +51,8 @@
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
                             <th>@lang('fleet.address')</th>
+                            <th>Created By</th>
+                            <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -63,6 +65,8 @@
                                 <td class="td">{{$row->email}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>
                                 <td class="td">{{$row->getMeta('address')}}</td>
+                                <td>{{ $row->creator->name ?? 'N\A' }}</td>
+                                <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
                                     {{-- {{ ($row->approver->name ?? null) }} --}}
                                     @if($row->is_approve)

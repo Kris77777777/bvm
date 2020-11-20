@@ -78,10 +78,10 @@ maintenance_vue = new Vue({
 
         addMaintenanceVendor()
         {
-            if(!this.temp.vendor_id || !this.temp.amount) {
+            if(!this.temp.amount) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill vendor or amount field!',
+                    content: 'Please fill amount field!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -146,10 +146,10 @@ maintenance_vue = new Vue({
 
         saveMaintenanceVendor(id)
         {
-            if(!this.maintenance_vendors[id] || !this.maintenance_vendors[id].vendor_id || !this.maintenance_vendors[id].amount) {
+            if(!this.maintenance_vendors[id].vendor_id || !this.maintenance_vendors[id].amount) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill vendor or amount field!',
+                    content: 'Please fill amount field!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {

@@ -18,6 +18,10 @@ class CreateInspectionQuestionsTable extends Migration
             $table->string('name');
             $table->unsignedBigInteger('group_id');
             $table->integer('sort')->default(0);
+            $table->boolean('is_approve')->default(0);
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

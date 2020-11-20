@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("direction")}}">Direction</a></li>
-    <li class="breadcrumb-item active">Edit Direction</li>
+    <li class="breadcrumb-item"><a href="{{ url("direction")}}">Route</a></li>
+    <li class="breadcrumb-item active">Edit Route</li>
 @endsection
 @section('extra_css')
     <style>
@@ -17,7 +17,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Update Customer Direction</h3>
+                    <h3 class="card-title">Update Customer Route</h3>
                 </div>
                 <div class="card-body">
                     @if (count($errors) > 0)
@@ -50,7 +50,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Direction<h style="color:red">*</h></label>
+                                        <label>Route<h style="color:red">*</h></label>
                                         <input type="hidden" value="{{$direction->id}}" name="id">
                                         <input type="text" class="form-control" name="name" value="{{$direction->name}}" required>
                                     </div>

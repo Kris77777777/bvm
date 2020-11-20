@@ -59,7 +59,7 @@
                             <th>No</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('code', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('code', request('order'), request('sort')) }}';">Station Code</th>
+                                onclick="location.href = '{{ getUrlOrderAndSort('code', request('order'), request('sort')) }}';">Location Code</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Station Name</th>

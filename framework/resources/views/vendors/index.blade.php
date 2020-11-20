@@ -65,7 +65,7 @@
                                 onclick="location.href = '{{ getUrlOrderAndSort('type', request('order'), request('sort')) }}';">@lang('fleet.vendor_type')</th>
                             <th>@lang('fleet.phone')</th>
                             <th>@lang('fleet.address')</th>
-                            <th>@lang('fleet.email')</th>
+                            <th>@lang('Email')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>

@@ -13,3 +13,15 @@ ALTER TABLE `vehicle_types` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `s
 ALTER TABLE `vehicles` CHANGE `color` `brand` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
 ALTER TABLE `vehicles` CHANGE `color_kh` `brand_kh` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
 ALTER TABLE `vehicles` ADD `is_approve` BOOLEAN NOT NULL DEFAULT FALSE AFTER `fuel_for_mission`, ADD `approved_by` BIGINT(20) NULL AFTER `is_approve`;
+
+-- 20 Nov 2020 
+ALTER TABLE `vehicles` CHANGE `license_plate` `license_plate` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL;
+ALTER TABLE `provinces` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `noted`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
+ALTER TABLE `maintenances` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `note`;
+ALTER TABLE `maintenances` ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
+
+ALTER TABLE `maintenance_vendors` CHANGE `vendor_id` `vendor_id` BIGINT(20) UNSIGNED NULL;
+ALTER TABLE `maintenance_types` CHANGE `icon` `icon` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL;
+ALTER TABLE `inspection_questions` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `sort`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
+ALTER TABLE `inspection_question_groups` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `sort`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
+ALTER TABLE `daily_inspection_questions` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `sort`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;

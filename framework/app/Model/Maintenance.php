@@ -10,7 +10,20 @@ class Maintenance extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'vehicle_id', 'km_reading', 'request_date', 'truck_broken_date', 'full_payment_date', 'completed_date', 'status', 'note', 'deleted_at', 'requested_by', 'expect_completed_date'
+        'vehicle_id', 
+        'km_reading', 
+        'request_date', 
+        'truck_broken_date', 
+        'full_payment_date', 
+        'completed_date', 
+        'status', 
+        'note', 
+        'is_approve',
+        'deleted_at', 
+        'created_by',
+        'updated_by', 
+        'approved_by',
+        'expect_completed_date'
     ];
 
     protected static function boot()
@@ -20,6 +33,23 @@ class Maintenance extends Model
         static::creating(function($table) {
             $table->created_by = auth()->user()->id ?? null;
         });
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+    }
+
+    public function scopeApproved($q)
+    {
+        return $q->where('is_approve', 1);
+	}
+	
+	public function approver(){
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
+    public function creator(){
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
     public function vehicle()
@@ -30,11 +60,6 @@ class Maintenance extends Model
     public function maintenance_vendors()
     {
         return $this->hasMany(MaintenanceVendor::class);
-    }
-
-    public function creator()
-    {
-        return $this->belongsTo(User::class, 'created_by');
     }
 
     public static function checkStatus($id)

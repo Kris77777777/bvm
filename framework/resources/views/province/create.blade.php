@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('province')}}">Province</a></li>
-    <li class="breadcrumb-item active">New Province</li>
+    <li class="breadcrumb-item"><a href="{{ url('province')}}">Location Division</a></li>
+    <li class="breadcrumb-item active">New Location Division</li>
 @endsection
 @section('extra_css')
     <style>
@@ -17,7 +17,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Add Province</h3>
+                    <h3 class="card-title">Add Location Division</h3>
                 </div>
                 <div class="card-body">
                     @if (count($errors) > 0)

@@ -41,7 +41,6 @@ class MaintenanceTypeController extends Controller
     {
             $request->validate([
                 'name' => 'required',
-                'icon' => 'required'
             ]);
 
         DB::beginTransaction();

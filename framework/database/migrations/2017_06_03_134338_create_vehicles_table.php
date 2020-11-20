@@ -13,7 +13,7 @@ class CreateVehiclesTable extends Migration {
 	 * Run the migrations.
 	 *
 	 * @return void
-	 */
+	 */ 
 	public function up() {
 		Schema::create('vehicles', function (Blueprint $table) {
 			$table->increments('id');
@@ -29,7 +29,7 @@ class CreateVehiclesTable extends Migration {
 			$table->string('horse_power', 255)->nullable();
 			$table->string('brand', 255)->nullable();
 			$table->string('vin', 255)->nullable();
-			$table->string('license_plate', 255);
+			$table->string('license_plate', 255)->nullable();
 			$table->integer('mileage')->nullable();
 
 			$table->tinyInteger('in_service')->default(0)->nullable();
@@ -37,7 +37,8 @@ class CreateVehiclesTable extends Migration {
 			$table->nullableTimestamps();
 			$table->softDeletes();
 			$table->integer('int_mileage')->nullable();
-
+			$table->boolean('is_approve')->default(0);
+			$table->unsignedBigInteger('approved_by')->nullable();
 		});
 	}
 

@@ -16,8 +16,9 @@ class CreateMaintenanceTypesTable extends Migration
         Schema::create('maintenance_types', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->string('icon');
+            $table->string('icon')->nullable();
             $table->string('description')->nullable();
+
             $table->timestamps();
         });
     }

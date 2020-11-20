@@ -1,16 +1,16 @@
 @extends('layouts.app')
 @section("breadcrumb")
 {{--    <li class="breadcrumb-item active"><a href="{{url('/customers')}}">@lang('fleet.customers')</a></li>--}}
-    <li class="breadcrumb-item active">Direction</li>
+    <li class="breadcrumb-item active">Route</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Customer Location Direction')
+                    <h3 class="card-title">@lang('Customer Route')
                         @if(checkUserPermission($user_per, 'direction-create'))
-                            <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right">Add Direction</a>
+                            <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right">Add Route</a>
                         @endif
                     </h3>
                     {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
@@ -19,25 +19,11 @@
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('direction')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('direction')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Direction Name">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Route Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
@@ -61,7 +47,7 @@
                             <th>No</th>
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('Direction Name')</th>
+                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('Route')</th>
                             <th>@lang('Description')</th>
                             <th>Action</th>
                         </tr>

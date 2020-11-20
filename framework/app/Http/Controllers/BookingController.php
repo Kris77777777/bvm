@@ -44,8 +44,8 @@ class BookingController extends Controller
                             'order' => request('order'),
                         ]);
 
-
-        $products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->get();
+ 
+        // $products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->get();
 
         $vehicles = VehicleModel::withCount('compartments')
                                 ->with('driver.driver', 'compartments')
@@ -57,7 +57,7 @@ class BookingController extends Controller
                                 ->orderBy('compartments_count', 'desc')
                                 ->get();
 
-        return view('booking.index',compact('bookings', 'products', 'vehicles'));
+        return view('booking.index',compact('bookings', 'vehicles'));
     }
 
     public function create()

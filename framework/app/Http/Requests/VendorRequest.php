@@ -28,10 +28,9 @@ class VendorRequest extends FormRequest {
 		return [
 			'name' => 'required',
 			'type' => 'required',
-			'website' => 'required',
 			'phone' => 'required',
 			'address1' => 'required',
-			'email' => 'required|unique:vendors',
+			'email' => 'nullable|unique:vendors',
 //			'city' => 'required',
 		];
 	}

@@ -1,41 +1,27 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Provinces</li>
+    <li class="breadcrumb-item active">Location Divisions</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Province
+                    <h3 class="card-title">Location Division
                         @if(checkUserPermission($user_per, 'province-create'))
                             <a href="{{url("province/create")}}" class="btn btn-warning pull-right">
-                                Add Province
+                                Add Location Division
                             </a>
                         @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('province')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('province')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Province Name">
+                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Location Division Name">
                                     <input type="hidden" name="order" value="{{request('order')}}">
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
@@ -64,6 +50,9 @@
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Province Name</th>
                             <th>Noted</th>
+                            <th>@lang('Created By')</th>
+                            <th>@lang('Approved By')</th>
+                            <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -74,6 +63,16 @@
                                <td class="td">{{$province->code}}</td>
                                <td class="td">{{$province->name}}</td>
                                <td class="td">{{$province->noted}}</td>
+                                <td>{{ $province->creator->name ?? 'N\A' }}</td>
+                                <td>{{ $province->approver->name ?? 'N\A' }}</td>
+                               <td class="td">
+                                @if($province->is_approve)
+                                    <button disabled="disabled" class="btn btn-info">Approved</button>
+                                @else
+                                    <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$province->id}}">Approve</button>
+                                @endif
+                                @include('province.approve')
+                            </td>
                                <td class="td">
                                    @if(checkUserPermission($user_per, 'province-update'))
                                        <a href="{{ url("/province/".$province->id."/edit")}}"><span
@@ -82,13 +81,15 @@
                                                    style="color: #f0ad4e;"></span>
                                        </a>
                                    @endif
-                                   @if(checkUserPermission($user_per, 'province-delete'))
-                                       <i>|</i>
-                                       <a href="" data-id="{{$province->id}}" data-toggle="modal"
-                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                       style="color: #dd4b39"></span>
-                                       </a>
-                                   @endif
+                                @if(!$province->is_approve)
+                                    @if(checkUserPermission($user_per, 'province-delete'))
+                                        <i>|</i>
+                                        <a href="" data-id="{{$province->id}}" data-toggle="modal"
+                                            data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                        style="color: #dd4b39"></span>
+                                        </a>
+                                    @endif
+                                @endif
 {{--                                    <div class="btn-group">--}}
 {{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
 {{--                                                data-toggle="dropdown">--}}

@@ -23,6 +23,9 @@ class CreateMaintenancesTable extends Migration
             $table->date('completed_date')->nullable();
             $table->string('status')->default('pending');
             $table->text('note')->nullable();
+            $table->boolean('is_approve')->default(0);
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

@@ -28,21 +28,7 @@
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('vehicles')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('vehicles')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
@@ -86,6 +72,7 @@
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.group')</th>
                             <th>Booking Status</th>
+                            <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -120,6 +107,7 @@
                                         Free
                                     @endif
                                 </td>
+                                <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
                                     @if($row->is_approve)
                                         <button disabled="disabled" class="btn btn-info">Approved</button>
