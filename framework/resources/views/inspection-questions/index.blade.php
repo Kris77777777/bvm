@@ -37,21 +37,7 @@
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('inspection-question')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('inspection-question')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
@@ -82,6 +68,9 @@
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Name</th>
                             <th>Group</th>
                             <th>Sort</th>
+                            <th>Created By</th>
+                            <th>Approve By</th>
+                            <th>@lang('fleet.approve')</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -92,6 +81,16 @@
                                <td class="td">{{ $list->name }}</td>
                                <td class="td">{{ $list->group->name ?? null }}</td>
                                <td class="td">{{ $list->sort }}</td>
+                               <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
+                               <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                               <td class="td">
+                                    @if($list->is_approve)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
+                                    @endif
+                                    @include('inspection-questions.approve')
+                                </td>
                                <td class="td">
                                     @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
 {{--                                        <div class="btn-group">--}}
@@ -120,14 +119,15 @@
                                                        aria-hidden="true" class="fa fa-edit"
                                                        style="color: #f0ad4e;"></span></a>
                                        @endif
-                                       @if(checkUserPermission($user_per, 'inspection-question-delete'))
-                                           <i>|</i>
-                                           <a data-toggle="modal" href=""
-                                              data-target="#myModal-{{$list->id}}">
-                                               <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
-                                           </a>
-                                       @endif
-
+                                       @if(!$list->is_approve)
+                                            @if(checkUserPermission($user_per, 'inspection-question-delete'))
+                                                <i>|</i>
+                                                <a data-toggle="modal" href=""
+                                                    data-target="#myModal-{{$list->id}}">
+                                                    <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                </a>
+                                            @endif
+                                        @endif
                                         @if(checkUserPermission($user_per, 'inspection-question-delete'))
                                             <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
                                                 <div class="modal-dialog">

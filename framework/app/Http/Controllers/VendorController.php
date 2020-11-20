@@ -36,6 +36,7 @@ class VendorController extends Controller {
 		array_push($vendor_types, "Machinaries", "Fuel", "Parts", "Add New");
 		$vendor_types = array_unique($vendor_types);
 		$provinces=Province::all();
+		
 		return view('vendors.create', compact("vendor_types","provinces"));
 	}
 
@@ -80,10 +81,9 @@ class VendorController extends Controller {
 	    $request->validate([
             'name' => 'required',
             'type' => 'required',
-            'website' => 'required',
             'phone' => 'required',
             'address1' => 'required',
-            'email' => 'required|unique:vendors,email,' .$request->get("id"),
+            'email' => 'nullable|unique:vendors,email,' .$request->get("id"),
 //            'city' => 'required',
         ]);
 //		$vendor = $request->get('id');

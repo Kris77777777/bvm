@@ -28,21 +28,7 @@
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('vehicles')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('vehicles')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">

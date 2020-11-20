@@ -6,6 +6,7 @@ use App\Model\Expense;
 use App\Model\IncomeModel;
 use App\Model\ReviewModel;
 use App\Model\User;
+use App\Model\Product;
 use App\Model\VehicleModel;
 use App\Model\Vendor;
 use Auth;
@@ -51,6 +52,8 @@ class HomeController extends Controller
 			$vv[$key->id] = $key->make . "-" . $key->model . "-" . $key->license_plate;
 		}
 		$index['vehicle_name'] = $vv;
+		$products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->get();
+		$index['products'] = $products;
 		return view('home', $index);
 	}
 

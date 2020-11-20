@@ -18,6 +18,8 @@ class CreateVehicleTypesTable extends Migration {
 			$table->string('icon', 255)->nullable();
 			$table->integer('isenable')->nullable();
 			$table->integer('seats')->nullable();
+			$table->boolean('is_approve')->default(0);
+			$table->unsignedBigInteger('approved_by')->nullable();
 			$table->nullableTimestamps();
 			$table->softDeletes();
 		});

@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProvinceRequest;
+use Illuminate\Http\Request;
 use App\Model\Province;
 use League\Flysystem\Exception;
+use DB;
 
 class ProvinceController extends Controller
 {
-    public function index(){
+    public function index(){ 
 //        $data=Province::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 
         $only_columns = ['code','name'];
@@ -42,7 +44,7 @@ class ProvinceController extends Controller
     public function store(ProvinceRequest $request){
         try {
             Province::create($request->only(['code', 'name', 'noted','name_kh']));
-            return redirect('/province');
+            return redirect('/province')->with('success', 'This Province has Created Successfully!');
         }catch (Exception $exception){
             report($exception);
         }
@@ -66,10 +68,29 @@ class ProvinceController extends Controller
             if($province) {
                 $province->update($request->only(['code','name','noted','name_kh']));
 
-                return redirect('/province');
+                return redirect('/province')->with('success', 'This Province has Updated Successfully!');
             }
         }catch (Exception $exception){
             report($exception);
+        }
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Province::findOrFail($id);
+			
+            $data->update($request->only('is_approve') + [
+				'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect('/province')->with('success', 'This Province has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
         }
     }
 
@@ -77,7 +98,7 @@ class ProvinceController extends Controller
         try {
             Province::where('id', $id)->delete();
 
-            return redirect('/province');
+            return redirect('/province')->with('success', 'This Province has Deleted Successfully!');
         } catch (Exception $exception) {
             report($exception);
         }

@@ -36,7 +36,7 @@ class Customer extends Authenticatable
         'is_approve',
         'created_by',
         'updated_by',
-        'approved_by'
+        'approved_by'  
     ];
 
     protected $hidden = ['password'];
@@ -84,6 +84,10 @@ class Customer extends Authenticatable
 
     public function bookings(){
         return $this->hasMany("App\Model\Booking");
+    }
+
+    public function creator(){
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
     public function approver(){

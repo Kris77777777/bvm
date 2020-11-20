@@ -27,10 +27,10 @@
 <div class="row">
   <div class="col-md-6">
 <div class="form-group">
- {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+ {!! Form::label('photo', __('fleet.picture'), ['class' => 'form-label']) !!}
 <br>
 {{-- {!! Form::file('photo',null,['class' => 'form-control','required']) !!}--}}
-    <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg" required>
+    <input type="file" class="form-control" name="photo" accept=".png, .jpg, .jpeg">
 </div>
 </div>
 
@@ -47,7 +47,7 @@
    <div class="input-group mb-3">
   <div class="input-group-prepend">
   <span class="input-group-text"><i class="fa fa-phone"></i></span></div>
-   {!! Form::number('phone',null,['class'=>'form-control','required']) !!}
+   {!! Form::text('phone',null,['numberOnly' => 'true','minlength'=>"8",'maxlength' => "10",'class'=>'form-control','required']) !!}
   </div>
 
  </div>
@@ -55,11 +55,11 @@
 
 <div class="col-md-6">
   <div class="form-group">
-     {!! Form::label('email',__('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+     {!! Form::label('email',__('Email'), ['class' => 'form-label']) !!}
      <div class="input-group mb-3">
     <div class="input-group-prepend">
     <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
-     {!! Form::email('email',null,['class'=>'form-control','required']) !!}
+     {!! Form::email('email',null,['class'=>'form-control']) !!}
     </div>
 
   </div>
@@ -80,8 +80,8 @@
 
 <div class="col-md-6">
       <div class="form-group">
-     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}<b style="color:red;">*</b>
-     {!! Form::text('website',null,['class'=>'form-control','required']) !!}
+     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}
+     {!! Form::text('website',null,['class'=>'form-control']) !!}
 
     </div>
 </div>
@@ -117,7 +117,7 @@
 {{--           {!! Form::text('city',null,['class'=>'form-control','required']) !!}--}}
 {{--         </div>--}}
     <div class="form-group">
-        {!! Form::label('province',__('fleet.province'), ['class' => 'form-label']) !!}
+        {!! Form::label('province',__('fleet.province'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
         <select id="province" name="province" v-select2 class="form-control" required>
             @foreach($provinces as $province )
                 <option value="">-</option>

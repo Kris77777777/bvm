@@ -10,9 +10,47 @@ class InspectionQuestionGroup extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name', 'sort'
+        'name', 
+        'sort',
+        'is_approve',
+        'created_by',
+        'updated_by',
+        'approved_by' 
     ];
 
+     /*
+    |--------------------------------------------------------------------------
+    | Boot
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+
+    }
+
+    public function scopeApproved($q)
+    {
+        return $q->where('is_approve', 1);
+    }
+
+    public function creator(){
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function approver(){
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+    
     public function questions()
     {
         return $this->hasMany(InspectionQuestion::class, 'group_id');

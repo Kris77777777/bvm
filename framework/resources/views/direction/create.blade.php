@@ -1,14 +1,14 @@
 @extends('layouts.app')
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("/direction")}}">Direction</a></li>
-    <li class="breadcrumb-item active">Add Direction</li>
+    <li class="breadcrumb-item"><a href="{{ url("/direction")}}">Route</a></li>
+    <li class="breadcrumb-item active">Add Route</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Add Customer Direction</h3>
+                    <h3 class="card-title">Add Customer Route</h3>
                 </div>
                 <div class="card-body">
                     @if (count($errors) > 0)
@@ -26,7 +26,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
 {{--                                {!! Form::label('name', __('fleet.direction_name'), ['class' => 'form-label']) !!}--}}
-                                <label>Direction<h style="color:red">*</h></label>
+                                <label>Route<h style="color:red">*</h></label>
                                 <input type="text" class="form-control" name="name" required>
                             </div>
                         </div>
@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="col-md-12">
-                        {!! Form::submit(__('Add Direction'), ['class' => 'btn btn-success']) !!}
+                        {!! Form::submit(__('Add Route'), ['class' => 'btn btn-success']) !!}
                         <a href="{{url("direction")}}"><button type="button" class="btn btn-secondary">Back</button></a>
                     </div>
                     {!! Form::close() !!}

@@ -54,18 +54,18 @@
           <div class="input-group mb-3">
           <div class="input-group-prepend">
           <span class="input-group-text"><i class="fa fa-phone"></i></span></div>
-           {!! Form::number('phone',$data->phone,['class'=>'form-control','required']) !!}
+           {!! Form::text('phone',$data->phone,['numberOnly' => 'true','minlength'=>"8",'maxlength' => "10",'class'=>'form-control','required']) !!}
           </div>
          </div>
 </div>
 
 <div class="col-md-6">
    <div class="form-group">
-   {!! Form::label('email',__('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+   {!! Form::label('email',__('Email'), ['class' => 'form-label']) !!}
   <div class="input-group mb-3">
   <div class="input-group-prepend">
   <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
-   {!! Form::email('email',$data->email,['class'=>'form-control','required']) !!}
+   {!! Form::email('email',$data->email,['class'=>'form-control']) !!}
   </div>
  </div>
 </div>
@@ -88,8 +88,8 @@
 
 <div class="col-md-6">
       <div class="form-group">
-     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-     {!! Form::text('website',$data->website,['class'=>'form-control','required']) !!}
+     {!! Form::label('website',__('fleet.website'), ['class' => 'form-label']) !!}
+     {!! Form::text('website',$data->website,['class'=>'form-control']) !!}
 
     </div>
 </div>

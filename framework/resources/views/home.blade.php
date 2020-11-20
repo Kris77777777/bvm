@@ -140,6 +140,10 @@ o-box">--}}
                                                     data-toggle="tab">Option<i
                                             class="fa"></i></a>
                             </li>
+                            <li class="nav-item"><a class="nav-link" href="#booking-tab"
+                                                    data-toggle="tab">Booking<i
+                                            class="fa"></i></a>
+                            </li>
                         </ul>
                     </div>
                     <div class="tab-content col-md-12">
@@ -297,6 +301,41 @@ c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="tab-pane" id="booking-tab">
+                            @if(checkUserPermission($user_per, 'product-stock-qty-status-read'))
+                                <div class="row card-body">
+                                    <div class="col-md-12">
+                                        <div class="card card-success collapsed-card">
+                                            <div class="card-header">
+                                                <h3 class="card-title">
+                                                    Products Stock Qty Status
+                                                    <span class="pull-right" style="cursor: pointer;" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
+                                                        <i class="fa fa-chevron-down"></i></span>
+                                                </h3>
+                                            </div>
+                                            <div class="card-body table-responsive" style="display: none;">
+                                                <div class="row">
+                                                    @foreach($products as $product)
+                                                        <div class="col-lg-4 col-xs-6">
+                                                            <a href="{{ url('product/'. $product->id . '/edit') }}" style="color:black">
+                                                                <div class="info-box" style="background: #ebecec">
+                                                                    <img src="{{ $product->image ? url('./uploads') . '/' .$product->image : asset("img/no-user.jpg")}}" alt="" style="width: 134px; height: 130px">
+                                                                    <div class="info-box-content">
+                                                                        <span class="info-box-text" style="white-space: pre-line;"><b>{{ $product->name }}</b></span>
+                                                                        <span class="info-box-text" style="white-space: pre-line;">Physical stock: <b>{{number_format( $product->qty,'2','.',',') }}</b><br>Actual stock: <b>{{number_format($product->qty + $product->inventory_trackings->sum('qty'),'2','.',',') }}</b><br>Reserve stock: <b>{{number_format($product->reserve_qty,'2','.',',') }}</b><br>Unassigned Stock For Delivery: <b>{{number_format($product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty,'2','.',',')}}</b></span>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                    
                         </div>
                     </div>
                 </div>

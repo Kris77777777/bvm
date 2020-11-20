@@ -16,7 +16,7 @@ class CreateMaintenanceVendorsTable extends Migration
         Schema::create('maintenance_vendors', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('maintenance_id');
-            $table->unsignedBigInteger('vendor_id');
+            $table->unsignedBigInteger('vendor_id')->nullable();
             $table->decimal('amount');
             $table->text('note')->nullable();
             $table->string('status')->default('pending');

@@ -10,7 +10,7 @@ use App\Model\MaintenanceType;
 use App\Model\MaintenanceVendor;
 use App\Model\VehicleInspection;
 use App\Model\VehicleModel;
-use App\Model\Vendor;
+use App\Model\Vendor; 
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,6 +22,7 @@ class MaintenanceController extends Controller
 {
     public function index()
     {
+        // dd(Maintenance::find(25));
 //        $data = Maintenance::with('vehicle', 'maintenance_vendors.maintenance_vendor_files')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
 //                            ->paginate(request('limit') ?? 15);
 
@@ -29,8 +30,8 @@ class MaintenanceController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'maintenances.created_at';
 
-        $data=Maintenance::select('*', 'maintenances.id as id')
-                        ->join('vehicles', 'vehicles.id', 'maintenances.vehicle_id')
+        $data = Maintenance::select('*', 'maintenances.id as id')
+                        // ->join('vehicles', 'vehicles.id', 'maintenances.vehicle_id')
                         ->with('vehicle','maintenance_vendors.maintenance_vendor_files', 'creator')
                         ->when(filled(request('search')), function ($q) {
                             $q->whereHas('vehicle', function ($query) {
@@ -46,19 +47,6 @@ class MaintenanceController extends Controller
                             'sort' => request('sort'),
                             'order' => request('order'),
                         ]);
-
-//        $data=Maintenance::with('vehicle','maintenance_vendors.maintenance_vendor_files')
-//            ->when(filled(request('search')), function ($q) {
-//
-//                $q->whereHas('vehicle', function ($query) {
-//
-//                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
-//
-//                });
-//            })
-//            ->orderBy($order, request('sort') ?? 'desc')
-//
-//            ->paginate(request('limit') ?? 15);
 
         return view('maintenance.index', compact('data'));
     }
@@ -130,7 +118,7 @@ class MaintenanceController extends Controller
 
         DB::commit();
 
-        return redirect()->to('/maintenance');
+        return redirect()->to('/maintenance')->with('success', 'This Maintenance has Created Successfully!');
     }
 
     public function edit($id)
@@ -213,7 +201,26 @@ class MaintenanceController extends Controller
 
         DB::commit();
 
-        return redirect()->to('/maintenance');
+        return redirect()->to('/maintenance')->with('success', 'This Maintenance has Updated Successfully!');
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Maintenance::findOrFail($id);
+			
+            $data->update($request->only('is_approve') + [
+				'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect('/maintenance')->with('success', 'This Maintenance has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
+        }
     }
 
     public function destroy($id)
@@ -224,7 +231,7 @@ class MaintenanceController extends Controller
             Maintenance::where('id', $id)->delete();
 
             DB::commit();
-            return redirect()->to('/maintenance');
+            return redirect()->to('/maintenance')->with('success', 'This Maintenance has Deleted Successfully!');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors('Can not delete maintenance');

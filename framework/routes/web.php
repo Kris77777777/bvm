@@ -186,6 +186,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'InspectionQuestionController@show')->middleware('permission:inspection-question-update');
         Route::patch('/{id}', 'InspectionQuestionController@update')->middleware('permission:inspection-question-update');
         Route::delete('/{id}', 'InspectionQuestionController@destroy')->middleware('permission:inspection-question-delete');
+        Route::post('/{id}/approve', 'InspectionQuestionController@approve')->middleware('permission:inspection-question-update');
     });
 
     //inspection question group
@@ -196,6 +197,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'InspectionQuestionGroupController@show')->middleware('permission:inspection-question-group-update');
         Route::patch('/{id}', 'InspectionQuestionGroupController@update')->middleware('permission:inspection-question-group-update');
         Route::delete('/{id}', 'InspectionQuestionGroupController@destroy')->middleware('permission:inspection-question-group-delete');
+        Route::post('/{id}/approve', 'InspectionQuestionGroupController@approve')->middleware('permission:inspection-question-group-update');
     });
 
     //daily inspection
@@ -218,6 +220,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'DailyInspectionQuestionController@show')->middleware('permission:daily-inspection-question-update');
         Route::patch('/{id}', 'DailyInspectionQuestionController@update')->middleware('permission:daily-inspection-question-update');
         Route::delete('/{id}', 'DailyInspectionQuestionController@destroy')->middleware('permission:daily-inspection-question-delete');
+        Route::post('/{id}/approve', 'DailyInspectionQuestionController@approve')->middleware('permission:daily-inspection-question-update');
     });
 
     Route::prefix('customers')->group(function () {
@@ -306,6 +309,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/create', 'ProvinceController@create')->middleware('permission:province-create');
         Route::post('/store', 'ProvinceController@store')->middleware('permission:province-create');
         Route::get('/{id}/edit', 'ProvinceController@edit')->middleware('permission:province-update');
+        Route::post('/{id}/approve', 'ProvinceController@approve')->middleware('permission:province-update');
         Route::post('/update', 'ProvinceController@update')->middleware('permission:province-update');
         Route::delete('/{id}', 'ProvinceController@destroy')->middleware('permission:province-delete');
     });
@@ -632,6 +636,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::patch('/{id}', 'MaintenanceController@update')->middleware('permission:maintenance-update')->name('maintenance.update');
         Route::delete('/{id}', 'MaintenanceController@destroy')->middleware('permission:maintenance-delete')->name('maintenance.destroy');
         Route::get('/{user}/edit', 'MaintenanceController@edit')->middleware('permission:maintenance-update')->name('maintenance.edit');
+        Route::post('/{id}/approve', 'MaintenanceController@approve')->middleware('permission:maintenance-update');
     });
 
     Route::group(['prefix' => 'maintenance_type'], function () {

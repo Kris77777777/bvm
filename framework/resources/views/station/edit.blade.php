@@ -87,10 +87,10 @@
                             <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="col-xs-5 control-label">Station Code</label><b style="color: red">*</b>
+                                <label class="col-xs-5 control-label">Location Code</label><b style="color: red">*</b>
                                 <div class="col-xs-6">
                                     <input type="text" name="code" value="{{$station->code}}" required
-                                           class="form-control" placeholder="Enter station code">
+                                           class="form-control" placeholder="Enter location code">
                                     <input type="hidden" name="id" value="{{$station->id}}">
                                 </div>
                             </div>
