@@ -72,6 +72,7 @@
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.group')</th>
                             <th>Booking Status</th>
+                            <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -106,6 +107,7 @@
                                         Free
                                     @endif
                                 </td>
+                                <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
                                     @if($row->is_approve)
                                         <button disabled="disabled" class="btn btn-info">Approved</button>

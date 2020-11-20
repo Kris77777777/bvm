@@ -53,6 +53,7 @@
                                 class="{{ getClassSorting('seats', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('seats', request('order'), request('sort')) }}';">@lang('fleet.seats')</th>
                             <th>@lang('fleet.isenable')</th>
+                            <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
 
@@ -80,6 +81,7 @@
                                         NO
                                     @endif
                                 </td>
+                                <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
                                     @if($row->is_approve)
                                         <button disabled="disabled" class="btn btn-info">Approved</button>

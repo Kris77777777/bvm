@@ -74,6 +74,8 @@
                             <th>Completed Date</th>
                             <th width="125px">Amount ($)</th>
                             <th>Status</th>
+                            <th>@lang('Created By')</th>
+                            <th>@lang('Approved By')</th>
                             <th>@lang('fleet.approve')</th>
                             <th>Action</th>
                         </tr>
@@ -92,6 +94,8 @@
                                 <td class="td">{{ $list->completed_date == '0000-00-00' ? null :formatDate($list->completed_date) }}</td>
                                 <td class="td">{{ number_format($list->maintenance_vendors->sum('amount'),'2','.',',') }}</td>
                                 <td style="text-transform: capitalize; @if($list->status=='completed')color:#00ad4e;@endif" class="td">{{ $list->status == 'pending' ? 'Under Maintenance' : $list->status }}</td>
+                                <td>{{ $list->creator->name ?? 'N\A' }}</td>
+                                <td>{{ $list->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
                                     @if($list->is_approve)
                                         <button disabled="disabled" class="btn btn-info">Approved</button>
