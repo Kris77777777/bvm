@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Vehicle Inspection</li>
+    <li class="breadcrumb-item active">Schedule Inspection</li>
 @endsection
 @section('extra_css')
     <style>
@@ -28,30 +28,16 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Vehicle Inspection
+                    <h3 class="card-title">Manage Schedule Inspection
                         @if(checkUserPermission($user_per, 'vehicle-inspection-create'))
                             <a href="{{url("vehicle-inspection/create")}}" class="btn btn-warning pull-right">Add
-                                Vehicle Inspection</a>
+                                Schedule Inspection</a>
                         @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
                     <div class="row">
-                        <div class="col-md-7">
-                            {{--                            <form action="{{url('vehicle-inspection')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        </div>
+                        <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('vehicle-inspection')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
