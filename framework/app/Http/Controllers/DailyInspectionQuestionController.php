@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Model\DailyInspectionQuestion;
+use App\Model\InspectionQuestionGroup;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -16,27 +17,30 @@ class DailyInspectionQuestionController extends Controller
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
         $data = DailyInspectionQuestion::whenSearch(request('search'))
-            ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
-            ->paginate(request('limit') ?? 15)
-            ->appends([
-                'search' => request('search'),
-                'sort' => request('sort'),
-                'order' => request('order'),
-            ]);
+                                        ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
+                                        ->paginate(request('limit') ?? 15)
+                                        ->appends([
+                                            'search' => request('search'),
+                                            'sort' => request('sort'),
+                                            'order' => request('order'),
+                                        ]);
 
         return view('daily-inspection-questions.index', compact('data'));
     }
 
     public function create()
     {
-        return view('daily-inspection-questions.create');
+        $groups = InspectionQuestionGroup::orderBy('sort')->get(['name', 'id']);
+
+        return view('daily-inspection-questions.create', compact('groups'));
     }
 
     public function show($id)
     {
         $data = DailyInspectionQuestion::findOrFail($id);
+        $groups = InspectionQuestionGroup::orderBy('sort')->get(['name', 'id']);
 
-        return view('daily-inspection-questions.edit', compact('data'));
+        return view('daily-inspection-questions.edit', compact('data', 'groups'));
     }
 
     public function store(Request $request)
@@ -44,10 +48,11 @@ class DailyInspectionQuestionController extends Controller
         DB::beginTransaction();
         $request->validate([
             'name' => 'required',
+            'group_id' => 'required',
             'sort' => 'numeric'
         ]);
 
-        DailyInspectionQuestion::create($request->only('name', 'sort'));
+        DailyInspectionQuestion::create($request->only('name', 'group_id', 'sort'));
 
         DB::commit();
         return redirect()->to('/daily-inspection-question')->with('success', 'This Daily Inspection Question has Created Successfully!');
@@ -58,12 +63,13 @@ class DailyInspectionQuestionController extends Controller
         DB::beginTransaction();
         $request->validate([
             'name' => 'required',
+            'group_id' => 'required',
             'sort' => 'numeric'
         ]);
 
         $data = DailyInspectionQuestion::findOrFail($id);
 
-        $data->update($request->only('name', 'sort'));
+        $data->update($request->only('name', 'group_id', 'sort'));
 
         DB::commit();
         return redirect()->to('/daily-inspection-question')->with('success', 'This Daily Inspection Question has Updated Successfully!');

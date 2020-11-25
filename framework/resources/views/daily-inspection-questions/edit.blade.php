@@ -42,6 +42,20 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('group_id', 'Select Group', ['class' => 'form-label']) !!}<b
+                                        style="color: red">*</b>
+                                <select id="group_id" name="group_id" class="form-control select2-group" required>
+                                    <option></option>
+                                    @foreach($groups as $group)
+                                        <option value="{{$group->id}}" @if(old('group_id') ?? $data->group_id == $group->id) selected @endif>{{$group->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Sort</label><b style="color: red">*</b>

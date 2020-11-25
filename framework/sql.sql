@@ -25,3 +25,6 @@ ALTER TABLE `maintenance_types` CHANGE `icon` `icon` VARCHAR(255) CHARACTER SET 
 ALTER TABLE `inspection_questions` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `sort`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
 ALTER TABLE `inspection_question_groups` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `sort`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
 ALTER TABLE `daily_inspection_questions` ADD `is_approve` BOOLEAN NULL DEFAULT FALSE AFTER `sort`, ADD `created_by` BIGINT(20) NULL AFTER `is_approve`, ADD `updated_by` BIGINT(20) NULL AFTER `created_by`, ADD `approved_by` BIGINT(20) NULL AFTER `updated_by`;
+
+-- 24 Nov 2020
+ALTER TABLE `daily_inspection_questions` ADD `group_id` BIGINT(20) NULL AFTER `name`;
