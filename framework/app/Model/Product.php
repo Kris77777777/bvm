@@ -21,4 +21,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductInventoryTracking::class);
     }
+
+    function getImageAttribute($value)
+    {
+        return url('/uploads') . '/' . $value;
+    }
 }

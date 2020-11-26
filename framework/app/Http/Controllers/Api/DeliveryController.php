@@ -28,7 +28,7 @@ class DeliveryController extends ApiController
     public function showDriver($id)
     {
         try {
-            $delivery = Delivery::with('bookings', 'direction')->ownerDriver()->find($id);
+            $delivery = Delivery::with('orders', 'direction')->withCount('orders')->ownerDriver()->find($id);
 
             if(!$delivery) {
                 return $this->fail('Delivery not found');

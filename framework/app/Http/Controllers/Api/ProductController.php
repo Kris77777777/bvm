@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\Customer\CustomerMobileResource;
-use App\Http\Resources\Prodcut\CustomerProductResource;
+use App\Http\Resources\Product\CustomerProductResource;
 use App\Model\Customer;
 use App\Model\Product;
 use DB;
