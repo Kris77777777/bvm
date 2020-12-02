@@ -118,6 +118,30 @@ new Vue({
     computed: {
         filtered_deliveries() {
             return this.deliveries.filter(delivery => delivery.vehicle_id == this.data.vehicle_id);
+        },
+
+        total_mission_allowance() {
+            let amount = 0;
+
+            if(this.data.default_mission_allowance)
+                amount += parseFloat(this.data.default_mission_allowance);
+
+            if(this.data.extra_mission_allowance)
+                amount += parseFloat(this.data.extra_mission_allowance);
+
+            return amount;
+        },
+
+        total_fuel_mission() {
+            let amount = 0;
+
+            if(this.data.fuel_for_mission)
+                amount += parseFloat(this.data.fuel_for_mission);
+
+            if(this.data.fuel_for_mission)
+                amount += parseFloat(this.data.request_extra_fuel_mission);
+
+            return amount;
         }
     }
 });

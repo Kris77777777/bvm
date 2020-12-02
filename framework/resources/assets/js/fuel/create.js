@@ -2,21 +2,21 @@ new Vue({
     el: '#create_fuel',
     data: {
         data:{
-            'pump_consumption':'',
-            'default_mission_allowance':'',
-            'pump_built_in':'',
-            'fuel_consumption':'',
-            'fuel_for_mission':'',
-            'extra_mission_allowance':'',
-            'request_extra_fuel_mission':'',
-            'pump_required':'',
-            'vehicle_id':'',
-            'delivery_id':'',
-            'noted':'',
-            'trip_distance':'',
+            pump_consumption: null,
+            default_mission_allowance: null,
+            pump_built_in: null,
+            fuel_consumption: null,
+            fuel_for_mission: null,
+            extra_mission_allowance: null,
+            request_extra_fuel_mission: null,
+            pump_required: 0,
+            vehicle_id: null,
+            delivery_id: null,
+            noted: null,
+            trip_distance: null,
         },
-        'vehicles':vehicles,
-        'deliveries':deliveries,
+        vehicles:vehicles,
+        deliveries:deliveries,
     },
 
     methods: {
@@ -106,6 +106,30 @@ new Vue({
     computed: {
         filtered_deliveries() {
             return this.deliveries.filter(delivery => delivery.vehicle_id == this.data.vehicle_id);
-        }
+        },
+
+        total_mission_allowance() {
+            let amount = 0;
+
+            if(this.data.default_mission_allowance)
+                amount += parseFloat(this.data.default_mission_allowance);
+
+            if(this.data.extra_mission_allowance)
+                amount += parseFloat(this.data.extra_mission_allowance);
+
+            return amount;
+        },
+
+        total_fuel_mission() {
+            let amount = 0;
+
+            if(this.data.fuel_for_mission)
+                amount += parseFloat(this.data.fuel_for_mission);
+
+            if(this.data.fuel_for_mission)
+                amount += parseFloat(this.data.request_extra_fuel_mission);
+
+            return amount;
+        },
     }
 });
