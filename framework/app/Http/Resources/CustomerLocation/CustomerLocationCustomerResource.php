@@ -16,7 +16,7 @@ class CustomerLocationCustomerResource extends JsonResource
     {
         return $this->only('id') + [
             'province' => app()->getLocale() == 'km' ? $this->province->name_kh : $this->province->name,
-            'address' => app()->getLocale() == 'km' ? $this->village . ' ' . $this->commune . ' ' . $this->district .' '.$this->province->name_kh : $this->village . ' ' . $this->commune . ' ' . $this->district .' '.$this->province->name,
+            'address' => app()->getLocale() == 'km' ? $this->village->name . ' ' . $this->commune->name . ' ' . $this->district->name .' '.$this->province->name_kh : $this->village->name . ' ' . $this->commune->name . ' ' . $this->district->name .' '.$this->province->name,
         ];
     }
 }

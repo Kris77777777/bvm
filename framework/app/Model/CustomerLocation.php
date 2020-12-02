@@ -11,7 +11,29 @@ class CustomerLocation extends Model
     use SoftDeletes, CustomerLocationTrait;
 
     protected $fillable = [
-        'customer_id','sub_customer_id', 'direction_id', 'latitude', 'longitude','village','commune','district','province','home_number','location_code','client_no','number_of_location','client_no_shortcut','station_id','province_id','delivery_location_no','sub_client','street_no','km','contact_no','nature_of_truck_delivery','address','logo','mission_allowance'
+        'customer_id',
+        'sub_customer_id', 
+        'direction_id', 
+        'latitude', 
+        'longitude',
+        'village_id',
+        'commune_id',
+        'district_id',
+        'province_id',
+        'home_number',
+        'location_code',
+        'client_no',
+        'number_of_location',
+        'client_no_shortcut',
+        'station_id',
+        'delivery_location_no',
+        'sub_client',
+        'street_no',
+        'km','contact_no',
+        'nature_of_truck_delivery',
+        'address',
+        'logo',
+        'mission_allowance'
     ];
 
     public function direction()
@@ -23,9 +45,23 @@ class CustomerLocation extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+
     public function province(){
         return $this->belongsTo(Province::class);
     }
+
+    public function district(){
+        return $this->belongsTo(District::class);
+    }
+
+    public function commune(){
+        return $this->belongsTo(Commune::class);
+    }
+
+    public function village(){
+        return $this->belongsTo(Village::class);
+    }
+
     public function station(){
         return $this->belongsTo(Station::class);
     }

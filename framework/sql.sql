@@ -28,3 +28,13 @@ ALTER TABLE `daily_inspection_questions` ADD `is_approve` BOOLEAN NULL DEFAULT F
 
 -- 24 Nov 2020
 ALTER TABLE `daily_inspection_questions` ADD `group_id` BIGINT(20) NULL AFTER `name`;
+
+-- 01 Dec 2020
+ALTER TABLE `provinces` CHANGE `name_kh` `name_kh` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL;
+ALTER TABLE `provinces` CHANGE `code` `code` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL;
+
+UPDATE `customer_locations` SET `district`=NULL,`commune`=NULL,`village`=NULL WHERE id IS NOT NULL;
+ALTER TABLE `customer_locations` CHANGE `district` `district_id` BIGINT(20) NULL DEFAULT NULL;
+ALTER TABLE `customer_locations` CHANGE `commune` `commune_id` BIGINT(20) NULL DEFAULT NULL;
+ALTER TABLE `customer_locations` CHANGE `village` `village_id` BIGINT(20) NULL DEFAULT NULL;
+
