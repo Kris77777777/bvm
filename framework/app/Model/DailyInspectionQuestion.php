@@ -10,7 +10,8 @@ class DailyInspectionQuestion extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name', 
+        'name',
+        'group_id', 
         'sort',
         'is_approve',
         'created_by',
@@ -56,5 +57,10 @@ class DailyInspectionQuestion extends Model
         $query->when(filled($search), function ($query) use ($search) {
             $query->where('name', 'LIKE', '%' . $search . '%');
         });
+    }
+
+    public function group()
+    {
+        return $this->belongsTo(InspectionQuestionGroup::class, 'group_id');
     }
 }

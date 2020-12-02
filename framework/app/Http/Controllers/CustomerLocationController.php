@@ -9,23 +9,31 @@ use App\Model\Customer;
 use App\Model\Direction;
 use App\Model\CustomerLocationDirection;
 use App\Model\Province;
+use App\Model\District;
+use App\Model\Commune;
+use App\Model\Village;
 use App\Model\Station;
 use App\Model\SubCustomer;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\ExcelLocationImport;
 
 class CustomerLocationController extends Controller
 {
     public function create($id)
     {
-        $customer =Customer::find($id);
-        $provinces=Province::all();
-        $stations=Station::all();
-        $directions=Direction::all();
-        $sub_customers=SubCustomer::where('customer_id',$id)->get();
+        $customer = Customer::find($id);
+        $provinces = Province::all();
+        $districts = District::all();
+        $communes = Commune::all();
+        $villages = Village::all();
+        $stations = Station::all();
+        $directions = Direction::all();
+        $sub_customers = SubCustomer::where('customer_id',$id)->get();
 
-          return view('customerLocation.create',compact('customer','provinces','stations','directions','sub_customers'));
+        return view('customerLocation.create',compact('customer','provinces','districts', 'communes', 'villages','stations','directions','sub_customers'));
     }
 
     public function store()
@@ -43,9 +51,9 @@ class CustomerLocationController extends Controller
                 'delivery_location_no'=>Request()->delivery_location_no,
                 'sub_customer_id'=>Request()->sub_customer_id,
                 'street_no'=>Request()->street_no,
-                'village'=>Request()->village,
-                'district'=>Request()->district,
-                'commune'=>Request()->commune,
+                'village_id'=>Request()->village_id,
+                'district_id'=>Request()->district_id,
+                'commune_id'=>Request()->commune_id,
                 'km'=>Request()->km,
                 'contact_no'=>Request()->contact_no,
                 'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
@@ -81,11 +89,15 @@ class CustomerLocationController extends Controller
     public function edit($id)
     {
         $provinces=Province::all();
+        $districts = District::all();
+        $communes = Commune::all();
+        $villages = Village::all();
         $stations=Station::all();
         $directions=Direction::all();
         $customer_location = CustomerLocation::with('customer')->find($id);
         $sub_customers=SubCustomer::where('customer_id',$customer_location->customer->id)->get();
-        return view('customerLocation/edit',compact('sub_customers','customer_location','stations','provinces','directions'));
+        
+        return view('customerLocation/edit',compact('sub_customers','customer_location','stations','provinces', 'districts', 'communes', 'villages','directions'));
     }
 
     public function update($id)
@@ -114,9 +126,9 @@ class CustomerLocationController extends Controller
                         'delivery_location_no'=>Request()->delivery_location_no,
                         'sub_customer_id'=>Request()->sub_customer_id,
                         'street_no'=>Request()->street_no,
-                        'village'=>Request()->village,
-                        'district'=>Request()->district,
-                        'commune'=>Request()->commune,
+                        'village_id'=>Request()->village_id,
+                        'district_id'=>Request()->district_id,
+                        'commune_id'=>Request()->commune_id,
                         'km'=>Request()->km,
                         'contact_no'=>Request()->contact_no,
                         'nature_of_truck_delivery'=>Request()->nature_of_truck_delivery,
@@ -176,5 +188,17 @@ class CustomerLocationController extends Controller
 
          return $this->fail($e->getMessage(), 500);
         }
+    }
+
+
+    public function exportLocation()
+    {
+        ini_set('memory_limit', '-1');
+
+        $file = public_path('/images/Cambodia_Location_Update_Aug 2020 (1).xlsx');
+
+        Excel::import(new ExcelLocationImport, $file);
+        
+        echo "Success";
     }
 }

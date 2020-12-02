@@ -66,6 +66,7 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Name</th>
+                            <th>Group</th>
                             <th>Sort</th>
                             <th>Created By</th>
                             <th>Approve By</th>
@@ -78,6 +79,7 @@
                             <tr>
                                <td class="td">{{ $data->firstItem() + $key }}</td>
                                <td class="td">{{ $list->name }}</td>
+                               <td class="td">{{ $list->group->name ?? null }}</td>
                                <td class="td">{{ $list->sort }}</td>
                                <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
                                <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>

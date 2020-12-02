@@ -10,7 +10,17 @@ class VehicleInspection extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'vehicle_id', 'registration_number', 'meter_reading_outgoing', 'meter_reading_incoming', 'created_by', 'approved_by', 'checked_by', 'approved_at', 'checked_at', 'note','status'
+        'vehicle_id', 
+        'registration_number', 
+        'meter_reading_outgoing', 
+        'meter_reading_incoming', 
+        'created_by', 
+        'approved_by', 
+        'checked_by', 
+        'approved_at', 
+        'checked_at', 
+        'note',
+        'status'
     ];
 
     public function questions()

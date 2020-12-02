@@ -165,6 +165,7 @@ return [
         Cornford\Backup\Providers\BackupServiceProvider::class,
         SafeStudio\Firebase\FirebaseServiceProvider::class,
         niklasravnsborg\LaravelPdf\PdfServiceProvider::class,
+        Maatwebsite\Excel\ExcelServiceProvider::class,
     ],
 
 	'aliases' => [

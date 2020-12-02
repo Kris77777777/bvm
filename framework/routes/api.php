@@ -59,7 +59,6 @@ Route::namespace ('Api')->group(function () {
 
             Route::group(['prefix' => 'profile', 'middleware' => 'customer.auth'], function () {
                 Route::get('/', 'CustomerController@getProfile');
-                Route::post('/', 'CustomerController@updateProfile');
             });
 
             Route::post('/password', 'CustomerController@updatePassword')->middleware('customer.auth');

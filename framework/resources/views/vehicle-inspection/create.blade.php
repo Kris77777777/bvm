@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('/vehicle-inspection') }}">Vehicle Inspection</a></li>
-    <li class="breadcrumb-item active">Add Vehicle Inspection</li>
+    <li class="breadcrumb-item"><a href="{{ url('/vehicle-inspection') }}">Schedule Inspection</a></li>
+    <li class="breadcrumb-item active">Add Schedule Inspection</li>
 @endsection
 
 @section('content')
@@ -10,7 +10,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Vehicle Inspection</h3>
+                    <h3 class="card-title">Manage Schedule Inspection</h3>
                 </div>
                 <div class="card-body">
                     @if (count($errors) > 0)
@@ -23,44 +23,28 @@
                         </div>
                     @endif
                     <p>The<b style="color:red;">*</b> field are required</p>
-                    {!! Form::open(['url' => url('/vehicle-inspection'), 'method'=>'post']) !!}
+                    {!! Form::open(['url' => url('/vehicle-inspection'), 'method'=>'post', 'name' => 'form1']) !!}
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::label('vehicle_id',__('fleet.selectSchedule'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <select id="vehicle_id" name="vehicle_id" class="form-control select2-vehicle" required>
                                     <option value=""></option>
                                     @foreach($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}"
-                                                @if(old('vehicle_id') == $vehicle->id) selected @endif>{{$vehicle->license_plate}}</option>
+                                        @if(old('vehicle_id') == $vehicle->id) selected @endif>{{$vehicle->license_plate}}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
-{{--                        <div class="col-md-6">--}}
-{{--                            <div class="form-group">--}}
-{{--                                <label>Registration Number</label><b style="color: red">*</b>--}}
-{{--                                <div class="input-group">--}}
-{{--                                    {!! Form::text('registration_number',old('registration_number'),['class'=>'form-control', 'required']) !!}--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                        <div class="col-md-6">--}}
-{{--                            <div class="form-group">--}}
-{{--                                <label>Meter Reading Outgoing (km)</label><b style="color: red">*</b>--}}
-{{--                                <div class="input-group">--}}
-{{--                                    {!! Form::number('meter_reading_outgoing', old('meter_reading_outgoing'),['class'=>'form-control', 'required']) !!}--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                        <div class="col-md-6">--}}
-{{--                            <div class="form-group">--}}
-{{--                                <label>Meter Reading Incoming (km)</label><b style="color: red">*</b>--}}
-{{--                                <div class="input-group">--}}
-{{--                                    {!! Form::number('meter_reading_incoming', old('meter_reading_incoming'),['class'=>'form-control', 'required']) !!}--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Meter Reading (km)</label><b style="color: red">*</b>
+                                <div class="input-group">
+                                    {!! Form::number('meter_reading_outgoing', old('meter_reading_outgoing'),['class'=>'form-control', 'required']) !!}
+                                </div>
+                            </div>
+                        </div>
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Note</label>
@@ -70,17 +54,19 @@
                             </div>
                         </div>
 
-                        @foreach($groups as $group)
+                        @foreach($groups as $index => $group)
                             <div class="col-md-12">
                                 <b>{{ $group->name }}</b>
+                                &nbsp; &nbsp; &nbsp;<input type="radio" class="flat-red selectAll" name="group[{{$group->id}}]" onchange="selectAll({{$group->id}}, 1);" value="1" > All Yes
+                                &nbsp; &nbsp; &nbsp;<input type="radio" class="flat-red selectAll" name="group[{{$group->id}}]" onchange="selectAll({{$group->id}}, 0);" value="0" > All No
                                 <hr>
                             </div>
                             @foreach($group->questions as $question)
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <p>{{ $question->name }}</p>
-                                    <input type="radio" name="question_ids[{{$question->id}}]" class="flat-red" value="1" @if(old("question_ids." . $question->id) === "1") checked @endif> Yes &nbsp; &nbsp; &nbsp;
-                                    <input type="radio" name="question_ids[{{$question->id}}]" class="flat-red" value="0" @if(old("question_ids." . $question->id) === "0") checked @endif> No &nbsp; &nbsp; &nbsp;
+                                    <input type="radio" name="question_ids[{{$question->id}}]" class="flat-red question_radio" data-group="{{$group->id}}" value="1" @if(old("question_ids." . $question->id) === "1") checked @endif> Yes &nbsp; &nbsp; &nbsp;
+                                    <input type="radio" name="question_ids[{{$question->id}}]" class="flat-red question_radio" data-group="{{$group->id}}" value="0" @if(old("question_ids." . $question->id) === "0") checked @endif> No &nbsp; &nbsp; &nbsp;
                                     <input type="text" name="question_notes[{{$question->id}}]" value="{{old("question_notes." . $question->id)}}" style="width: 300px; margin-top:5px;">
                                 </div>
                             </div>
@@ -89,7 +75,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! Form::submit('Add Vehicle Inspection', ['class' => 'btn btn-success']) !!}&nbsp
+                            {!! Form::submit('Add Schedule Inspection', ['class' => 'btn btn-success']) !!}&nbsp
                             <a href="{{ url('/vehicle-inspection') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
@@ -104,8 +90,18 @@
 @endsection
 
 @section('script')
-    <script type="text/javascript">
+    <script>
+        $('.selectAll').on('ifChanged', function (event) {
+             $(event.target).trigger('change'); 
+        });
+
+        function selectAll(group_id, val) {
+            // $('input[data-group="'+group_id+'"][value="'+val+'"].question_radio').prop('checked', true);
+            $('input[data-group="'+group_id+'"][value="'+val+'"].question_radio').iCheck('check', true);
+        }
+
         $(document).ready(function () {
+
             $(".select2-vehicle").select2({placeholder: 'Select Vehicle'});
 
             $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
@@ -113,19 +109,19 @@
                 radioClass: 'iradio_flat-green'
             });
         });
-            <?php if(session()->has('warning')): ?>
-            $.confirm({
-                title: 'Message!',
-                content: 'Please select at least one  ' +
-                    'ផ្នែកខាងក្នុងការប៊ីន ឬ​ ផ្នែកម៉ាស៊ីនរថយន្ត ឬក៏ ផ្នែកខាងក្រោមរថយន្ត!',
-                type: 'orange',
-                typeAnimated: true,
-                buttons: {
-                    close: {
-                        text: 'close',
-                    },
-                }
-            });
+        <?php if(session()->has('warning')): ?>
+        $.confirm({
+            title: 'Message!',
+            content: 'Please select at least one  ' +
+                'ផ្នែកខាងក្នុងការប៊ីន ឬ​ ផ្នែកម៉ាស៊ីនរថយន្ត ឬក៏ ផ្នែកខាងក្រោមរថយន្ត!',
+            type: 'orange',
+            typeAnimated: true,
+            buttons: {
+                close: {
+                    text: 'close',
+                },
+            }
+        });
         <?php (session()->forget('warning')); ?>
         <?php endif; ?>
     </script>

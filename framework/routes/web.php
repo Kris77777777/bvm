@@ -234,6 +234,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::get('/list_by_customer', 'CustomerLocationController@listLocationByCustomer');
             Route::get('/list_province','CustomerLocationController@listProvince');
             Route::get('/list_station','CustomerLocationController@listStation');
+            Route::get('/import_location', 'CustomerLocationController@exportLocation');
+            
         });
 
         Route::get('/{id}/sub-customer','SubCustomerController@create');

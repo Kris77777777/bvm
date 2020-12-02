@@ -710,7 +710,8 @@
                                 <a href="{{ url('vehicle-inspection')}}"
                                    class="nav-link @if(Request::is('vehicle-inspection*')) active @endif">
                                     <i class="fa fa-briefcase nav-icon"></i>
-                                    <p>@lang('fleet.vehicle_inspection')</p>
+                                    {{-- <p>@lang('fleet.vehicle_inspection')</p> --}}
+                                    <p>Schedule Inspection</p>
                                 </a>
                             </li>
                         @endif
