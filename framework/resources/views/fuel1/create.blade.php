@@ -112,8 +112,8 @@
                                         style="color:red;">*</b>
                                 <div class='input-group'>
                                     <div class="input-group-prepend">
-  <span class="input-group-text"><span class="fa fa-calendar"></span>
-  </span>
+                                        <span class="input-group-text"><span class="fa fa-calendar"></span>
+                                  
                                     </div>
                                     {!! Form::text('date',date("Y-m-d"),['class'=>'form-control','required']) !!}
 

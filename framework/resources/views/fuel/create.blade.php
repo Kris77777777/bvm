@@ -38,7 +38,10 @@
                                     </select>
                                 </div>
                             </div>
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b
@@ -58,6 +61,16 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Trip Distance</label><b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="trip_distance" v-model="data.trip_distance" readonly required class="form-control" placeholder="Enter Trip Distance" >
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Pump Required</label><b style="color: red">*</b>

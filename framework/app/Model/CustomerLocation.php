@@ -51,15 +51,15 @@ class CustomerLocation extends Model
     }
 
     public function district(){
-        return $this->belongsTo(District::class);
+        return $this->belongsTo(District::class, 'district_id');
     }
 
     public function commune(){
-        return $this->belongsTo(Commune::class);
+        return $this->belongsTo(Commune::class, 'commune_id');
     }
 
     public function village(){
-        return $this->belongsTo(Village::class);
+        return $this->belongsTo(Village::class, 'village_id');
     }
 
     public function station(){

@@ -16,7 +16,7 @@ class CustomerLocationDriverResource extends JsonResource
     {
         return $this->only('id', 'latitude', 'longitude') + [
                 'province' => app()->getLocale() == 'km' ? $this->province->name_kh : $this->province->name,
-                'address' => app()->getLocale() == 'km' ? $this->village->name . ' ' . $this->commune->name . ' ' . $this->district->name .' '.$this->province->name_kh : $this->village->name . ' ' . $this->commune->name . ' ' . $this->district->name .' '.$this->province->name,
+                'address' => app()->getLocale() == 'km' ? optional($this->village)->name . ' ' . optional($this->commune)->name . ' ' . optional($this->district)->name .' '. optional($this->province)->name_kh : optional($this->village)->name . ' ' . optional($this->commune)->name . ' ' . optional($this->district)->name .' '. optional($this->province)->name,
                 ];
     }
 }

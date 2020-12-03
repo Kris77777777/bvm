@@ -184,7 +184,7 @@ class DeliveryController extends Controller
                     ]
                 ];
 
-                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery->id);
+                // NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery->id);
             }
 
             DB::commit();

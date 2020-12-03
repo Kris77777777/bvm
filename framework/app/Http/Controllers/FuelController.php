@@ -56,6 +56,7 @@ class FuelController extends Controller
 
         $data['vehicles'] = VehicleModel::whereIn('id', $vehicle_ids)->whereIn_service("1")->get();
 
+        // $data['vehicles'] = VehicleModel::all();
         $data['users']=User::with('roles')->get();
 
         return view('fuel.create', $data);
