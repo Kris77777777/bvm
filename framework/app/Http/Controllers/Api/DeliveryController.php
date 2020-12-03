@@ -15,8 +15,7 @@ class DeliveryController extends ApiController
         try {
             $this->getParams();
             $this->params['status'] = request('status');
-            $this->params['from_date'] = request('from_date');
-            $this->params['to_date'] = request('to_date');
+            $this->params['is_next_day'] = request('is_next_day');
 
             return $this->ok(DeliveryListDriverResource::collection(Delivery::listDriver($this->params)));
         } catch (Exception $e) {

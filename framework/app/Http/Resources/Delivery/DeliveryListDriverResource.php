@@ -15,7 +15,7 @@ class DeliveryListDriverResource extends JsonResource
      */
     public function toArray($request) 
     {
-        return $this->only('id', 'status') + [
+        return $this->only('id', 'status', 'delivery_date') + [
             'bookings_count' => $this->bookings->count(),
             'warehouse_export_card' => !empty($this->warehouse_export_card),
             'customs_card' => !empty($this->customs_card),
@@ -23,7 +23,6 @@ class DeliveryListDriverResource extends JsonResource
             'distance' => $this->fuel->trip_distance ?? null,
             'fuel_commision' => $this->fuel->fuel_for_mission + $this->fuel->request_extra_fuel_mission,
             'money_commision' => ($this->fuel->extra_mission_allowance + $this->fuel->default_mission_allowance) ?? null, 
-            // 'product_amount' => $this->compartments->sum('amount'),
             'direction' => $this->direction->name,
         ];
     }

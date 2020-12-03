@@ -132,7 +132,7 @@ class DeliveryController extends Controller
                 }
 
                 $selected_compartment = Compartment::withTrashed()->select('amount')->find($order->compartment_id);
-
+                
                 if(!$selected_compartment) return $this->fail('Cannot find compartment match order amount.', 200);
 
                 // Compartment::where('id', $order->compartment_id)->update([
@@ -141,12 +141,12 @@ class DeliveryController extends Controller
 
                 $compartment = Compartment::select('id')
                                         ->where('vehicle_id', $request->vehicle_id)
-                                        ->whereDoesntHave('deliveries', function ($q) use ($delivery) {
-                                            $q->where('deliveries.id', '<>', $delivery->id);
-                                        })
+                                        // ->whereDoesntHave('deliveries', function ($q) use ($delivery) {
+                                        //     $q->where('deliveries.id', '<>', $delivery->id);
+                                        // })
                                         ->where('amount', $selected_compartment->amount)
                                         ->first();
-
+                                    
                 if(!$compartment) return $this->fail('Cannot find compartment match order amount.', 200);
 
                 Order::where('booking_id', $order->booking_id)
@@ -355,9 +355,9 @@ class DeliveryController extends Controller
 
                 $compartment = Compartment::select('id')
                                             ->where('vehicle_id', $request->vehicle_id)
-                                            ->whereDoesntHave('deliveries', function ($q) use ($id) {
-                                                $q->where('deliveries.id', '<>', $id);
-                                            })
+                                            // ->whereDoesntHave('deliveries', function ($q) use ($id) {
+                                            //     $q->where('deliveries.id', '<>', $id);
+                                            // })
                                             ->where('amount', $selected_compartment->amount)
                                             ->first();
 

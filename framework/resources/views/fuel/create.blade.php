@@ -38,10 +38,6 @@
                                     </select>
                                 </div>
                             </div>
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('delivery_id',__('Delivery ID'), ['class' => 'form-label']) !!}<b

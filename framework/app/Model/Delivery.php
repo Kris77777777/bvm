@@ -116,12 +116,10 @@ class Delivery extends Model
 
     public static function listDriver($params)
     {
-        $list = self::when(filled(request('search')), function ($q) {
-                $q->whereHas('vehicle', function ($query) {
-                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
-                });
-            })
-            ->ownerDriver();
+        $date_operation = $params['is_next_day'] ? ">" : "<=";
+
+        $list = self::whereDate('delivery_date', $date_operation, now())
+                ->whereNotIn('status', ['arrived_in_parking', 'return'])->ownerDriver();
 
         return ListingHelper::getListBySortLimit($list, $params);
     }
