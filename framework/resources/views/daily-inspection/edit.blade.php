@@ -97,7 +97,7 @@
                             {!! Form::submit('Update', ['class' => 'btn btn-success']) !!}
                             @endif
                             @if(!$data->checked_by)
-                                <buttaon class="btn btn-primary" type="button" data-target="#checkedModal" data-toggle="modal">Checked</buttaon>
+                                <button class="btn btn-primary" type="button" data-target="#checkedModal" data-toggle="modal">Checked</button>
                             @elseif(!$data->approved_by)
                                 <button class="btn btn-success" type="button" data-target="#approveModal" data-toggle="modal">Approve</button>
                             @endif

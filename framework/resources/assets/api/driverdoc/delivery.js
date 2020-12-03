@@ -12,8 +12,7 @@
  * @apiParam {integer} [limit]       Limit of list driver
  * @apiParam {string} [sort]         Sort of list driver. eg. order=updated_at
  * @apiParam {string} [order]        Order of list driver. eg. sort=asc|desc
- * @apiParam {string} [from_date]    Filter   . eg. from_date=2020-08-05
- * @apiParam {string} [to_date]      Filter. eg. to_date=2020-10-09
+ * @apiParam {string} [is_next_day]      Filter. Boolean True|False
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
@@ -21,13 +20,17 @@
     "success": true,
     "data": [
         {
-            "id": 12,
-            "bookings_count": 1,
-            "status": "preparation",
-            "direction": "Test",
-            "delivery_date": "2020-03-20 04:08:42",
-            "expected_date": "2020-03-20 04:08:42",
-            "created_at": "2020-03-20 04:08:57"
+            "id": 32,
+            "status": "confirmed",
+            "delivery_date": "2020-12-03 11:41:16",
+            "bookings_count": 2,
+            "warehouse_export_card": true,
+            "customs_card": true,
+            "second_driver": "Tith Sereysambath",
+            "distance": 0,
+            "fuel_commision": 130,
+            "money_commision": 200,
+            "direction": "Route 3"
         }
     ]
 }
@@ -47,40 +50,77 @@
 {
     "success": true,
     "data": {
-        "id": 12,
-        "status": "preparation",
-        "direction": "Test",
-        "delivery_date": "2020-03-20 04:08:42",
-        "expected_date": "2020-03-20 04:08:42",
-        "created_at": "2020-03-20 04:08:57",
-        "more_data": [
+        "id": 32,
+        "status": "confirmed",
+        "direction": "Route 3",
+        "delivery_date": "2020-12-03 11:41:16",
+        "expected_date": "2020-12-06 11:41:35",
+        "created_at": "2020-12-02 11:43:11",
+        "order_total": 2,
+        "orders": [
             {
-                "amount": "10000.00",
-                "compartment_name": "Compartment 1",
+                "id": 28,
+                "status": "pending",
+                "amount": "9000.00",
+                "start_date": "2020-12-03 11:31:10",
+                "approaching_date": "2020-12-03 11:31:10",
+                "arrive_date": "2020-12-03 11:31:10",
+                "discharge_date": "2020-12-03 11:31:10",
+                "finish_date": "2020-12-03 11:31:10",
                 "customer_location": {
-                    "id": 2,
-                    "latitude": "11.54898933",
-                    "longitude": "104.83924571",
-                    "province": "Voluptatem quis et q",
-                    "district": "Voluptatibus molesti",
-                    "commune": "Iure rerum blanditii",
-                    "village": "Delectus autem ut q",
-                    "home_number": "876"
+                    "id": 67,
+                    "latitude": "11.63416252",
+                    "longitude": "104.98873582",
+                    "province": "កំពង់ចាម",
+                    "address": "   កំពង់ចាម"
                 },
                 "customer": {
-                    "id": 1,
-                    "name": "Alexa Jones",
-                    "phone_number": "0966523286",
-                    "customer_image": "http://bvm-dev.test/uploads/f57f6653-b271-4a07-af16-080ebf4ab1da.png"
+                    "id": 20,
+                    "name": "chirom yin",
+                    "phone_number": "016778899"
                 },
                 "product": {
-                    "id": 1,
-                    "name": "Risa Quinn",
-                    "image": "http://bvm-dev.test/uploads/f1c68734-b94b-42ba-9df3-7275076fb5ae.jpg"
+                    "id": 2,
+                    "name": "DO"
+                },
+                "compartment": {
+                    "id": 11,
+                    "name": "Compartment 2",
+                    "amount": "9000.00"
+                }
+            },
+            {
+                "id": 35,
+                "status": "pending",
+                "amount": "3000.00",
+                "start_date": "2020-12-03 11:31:10",
+                "approaching_date": "2020-12-03 11:31:10",
+                "arrive_date": "2020-12-03 11:31:10",
+                "discharge_date": "2020-12-03 11:31:10",
+                "finish_date": "2020-12-03 11:31:10",
+                "customer_location": {
+                    "id": 67,
+                    "latitude": "11.63416252",
+                    "longitude": "104.98873582",
+                    "province": "កំពង់ចាម",
+                    "address": "   កំពង់ចាម"
+                },
+                "customer": {
+                    "id": 20,
+                    "name": "chirom yin",
+                    "phone_number": "016778899"
+                },
+                "product": {
+                    "id": 3,
+                    "name": "EA92"
+                },
+                "compartment": {
+                    "id": 45,
+                    "name": "Compartment 2",
+                    "amount": "3000.00"
                 }
             }
-        ],
-        "total": 10000
+        ]
     }
 }
  */
