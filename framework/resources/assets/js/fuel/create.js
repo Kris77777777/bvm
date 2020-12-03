@@ -33,25 +33,25 @@ new Vue({
                 }
             }
 
-            if(this.data.trip_distance && this.data.fuel_consumption &&this.data.pump_required=="0") {
+            if(this.data.trip_distance && this.data.fuel_consumption &&this.data.pump_required == "0") {
 
                 this.data.fuel_for_mission = parseFloat(this.data.trip_distance) * parseFloat(this.data.fuel_consumption);
             }
         },
         getFuelConsumption() {
-            let fuelConsumption=this.vehicles.find(x=>x.id==this.data.vehicle_id);
-            this.data.fuel_consumption=fuelConsumption.fuel_consumption;
+            let fuelConsumption = this.vehicles.find(x=>x.id == this.data.vehicle_id);
+            this.data.fuel_consumption = fuelConsumption.fuel_consumption;
             this.data.pump_built_in = fuelConsumption.pump_built_in;
-            this.data.pump_consumption=fuelConsumption.pump_consumption;
+            this.data.pump_consumption = fuelConsumption.pump_consumption;
         },
 
         getTripDistance(){
-            let delivery=this.deliveries.find(x=>x.id==this.data.delivery_id);
-            this.data.trip_distance=delivery.km;
-            this.data.default_mission_allowance=delivery.mission_allowance;
+            let delivery = this.deliveries.find(x=>x.id == this.data.delivery_id);
+            this.data.trip_distance = delivery.km;
+            this.data.default_mission_allowance = delivery.mission_allowance;
         },
         submit() {
-            this.data.fuel_for_mission=$('#fuel_for_mission').val();
+            this.data.fuel_for_mission = $('#fuel_for_mission').val();
             axios.post(url+`/fuel/store`,this.data
             ).then(res => {
                 if(res.data.success) {
@@ -99,7 +99,7 @@ new Vue({
             this.getFuelForMission();
         },
         'data.vehicle_id' () {
-            this.data.delivery_id =null;
+            this.data.delivery_id = null;
             $("#delivery_id").val(null).trigger('change');
         }
     },
