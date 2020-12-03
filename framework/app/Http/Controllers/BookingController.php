@@ -66,11 +66,11 @@ class BookingController extends Controller
 
         $vehicles = VehicleModel::withCount('compartments')
             ->with('driver.driver', 'compartments')
-            ->when(!request('show_all_vehicles'), function ($q) {
-                $q->whereHas('compartments', function ($q) {
-                    $q->where('is_booked', '<>', 1);
-                });
-            })
+            // ->when(!request('show_all_vehicles'), function ($q) {
+            //     $q->whereHas('compartments', function ($q) {
+            //         $q->where('is_booked', '<>', 1);
+            //     });
+            // })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
@@ -78,13 +78,13 @@ class BookingController extends Controller
 
         $compartments = Compartment::with('vehicle.compartments.pending_bookings')
                                     ->has('vehicle')
-                                    ->where(function ($q) {
-                                        $q->where('is_booked', 0)
-                                            ->orWhereNull('is_booked');
-                                    })
+                                    // ->where(function ($q) {
+                                    //     $q->where('is_booked', 0)
+                                    //         ->orWhereNull('is_booked');
+                                    // })
                                     ->get()
                                     ->map(function ($compartment) {
-                                        $direction_id = Compartment::getDirectionOfVehicle($compartment);
+                                        // $direction_id = Compartment::getDirectionOfVehicle($compartment);
 
                                         return [
                                             'id' => $compartment->id,
@@ -92,7 +92,7 @@ class BookingController extends Controller
                                             'amount' => $compartment->amount,
                                             'vehicle_id' => $compartment->vehicle->id,
                                             'license_plate' => $compartment->vehicle->license_plate,
-                                            'original_direction_id' => $direction_id
+                                            // 'original_direction_id' => $direction_id
                                         ];
                                     });
 
@@ -117,29 +117,35 @@ class BookingController extends Controller
 
             foreach (request()->product_compartments as $product_compartment )
             {
-                $compartment = Compartment::has('vehicle')->where('is_booked', 0)->where('id', $product_compartment['compartment_id'])->get();
+                $compartment = Compartment::has('vehicle')
+                                            // ->where('is_booked', 0)
+                                            ->where('id', $product_compartment['compartment_id'])
+                                            ->get();
 
                 if(!count($compartment)) {
-                    if($compartment->vehciel) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
+                    if($compartment->vehicle) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
 
                     return $this->fail('Compartment has been booked');
                 }
 
-                Compartment::has('vehicle')->where('is_booked', 0)->where('id', $product_compartment['compartment_id'])->update(['is_booked' => 1]);
+                // Compartment::has('vehicle')
+                //             ->where('is_booked', 0)
+                //             ->where('id', $product_compartment['compartment_id'])
+                //             ->update(['is_booked' => 1]);
 
                 $compartment = Compartment::with('vehicle.compartments.pending_bookings')->has('vehicle')->find($product_compartment['compartment_id']);
 
                 if(!$compartment) {
-                    if($compartment->vehciel) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
+                    if($compartment->vehicle) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
 
                     return $this->fail('Compartment has been booked');
                 }
 
-                $direction_id = Compartment::getDirectionOfVehicle($compartment);
+                // $direction_id = Compartment::getDirectionOfVehicle($compartment);
 
-                $customer_location = CustomerLocation::find($product_compartment['location_id']);
+                // $customer_location = CustomerLocation::find($product_compartment['location_id']);
 
-                if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
+                // if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
 
                 $orders[$product_compartment['compartment_id']] = [
                     'product_id' => $product_compartment['product_id'],
@@ -243,16 +249,17 @@ class BookingController extends Controller
         $compartments = Compartment::withTrashed()->with('vehicle.compartments.pending_bookings')
                                     ->has('vehicle')
                                     ->where(function ($q) use ($id) {
-                                        $q->where('is_booked', 0)
+                                        $q
+                                            // ->where('is_booked', 0)
                                             ->whereNull('deleted_at')
-                                            ->orWhereNull('is_booked')
+                                            // ->orWhereNull('is_booked')
                                             ->orWhereHas('bookings', function ($q) use ($id){
                                                 $q->where('bookings.id', $id);
                                             });
                                     })
                                     ->get()
                                     ->map(function ($compartment) {
-                                        $direction_id = Compartment::getDirectionOfVehicle($compartment);
+                                        // $direction_id = Compartment::getDirectionOfVehicle($compartment);
 
                                         return [
                                             'id' => $compartment->id,
@@ -260,7 +267,7 @@ class BookingController extends Controller
                                             'amount' => $compartment->amount,
                                             'vehicle_id' => $compartment->vehicle->id,
                                             'license_plate' => $compartment->vehicle->license_plate,
-                                            'original_direction_id' => $direction_id
+                                            // 'original_direction_id' => $direction_id
                                         ];
                                     });
 
@@ -305,29 +312,35 @@ class BookingController extends Controller
 
             foreach (request()->product_compartments as $product_compartment )
             {
-                $compartment = Compartment::has('vehicle')->where('is_booked', 0)->where('id', $product_compartment['compartment_id'])->get();
+                $compartment = Compartment::has('vehicle')
+                                            // ->where('is_booked', 0)
+                                            ->where('id', $product_compartment['compartment_id'])
+                                            ->get();
 
                 if(!count($compartment)) {
-                    if($compartment->vehciel) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
+                    if($compartment->vehicle) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
 
                     return $this->fail('Compartment has been booked');
                 }
 
-                Compartment::has('vehicle')->where('is_booked', 0)->where('id', $product_compartment['compartment_id'])->update(['is_booked' => 1]);
+                Compartment::has('vehicle')
+                            // ->where('is_booked', 0)
+                            ->where('id', $product_compartment['compartment_id'])
+                            ->update(['is_booked' => 1]);
 
                 $compartment = Compartment::withTrashed()->with('vehicle.compartments.pending_bookings')->has('vehicle')->find($product_compartment['compartment_id']);
 
                 if(!$compartment) {
-                    if($compartment->vehciel) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
+                    if($compartment->vehicle) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' or more has been booked');
 
                     return $this->fail('Compartment has been booked');
                 }
 
-                $direction_id = Compartment::getDirectionOfVehicle($compartment);
+                // $direction_id = Compartment::getDirectionOfVehicle($compartment);
 
-                $customer_location = CustomerLocation::find($product_compartment['location_id']);
+                // $customer_location = CustomerLocation::find($product_compartment['location_id']);
 
-                if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
+                // if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
 
                 $orders[$product_compartment['compartment_id']] = [
                     'product_id' => $product_compartment['product_id'],

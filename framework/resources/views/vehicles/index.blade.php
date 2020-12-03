@@ -99,13 +99,14 @@
                                 </td>
 
                                <td class="td">
-                                    @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
+                                    {{-- @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
                                         Booked
                                     @elseif($row->compartments->where('is_booked', 1)->count())
                                         Booking
                                     @else
                                         Free
-                                    @endif
+                                    @endif --}}
+                                    Free
                                 </td>
                                 <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">

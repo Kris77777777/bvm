@@ -27,9 +27,10 @@ trait VehicleTrait
                                    return false;
                                 }
 
-                                $direction_id = Compartment::getDirectionOfVehicle($compartment);
+                                // $direction_id = Compartment::getDirectionOfVehicle($compartment);
 
-                                return $direction_id == null || $customer_location->direction_id == $direction_id;
+                                // return $direction_id == null || $customer_location->direction_id == $direction_id;
+                                return true;
                             });
     }
 }

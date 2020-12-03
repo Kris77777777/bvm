@@ -18,11 +18,12 @@ class DriverListSuggestionAdminResource extends JsonResource
         $available_compartments = $this
                                     ->driver_vehicle
                                     ->vehicle
-                                    ->compartments()
-                                    ->where(function ($query) use ($request) {
-                                        $query->where('is_booked', 0)
-                                            ->orWhereNull('is_booked');
-                                    });
+                                    ->compartments;
+                                    // ->compartments()
+                                    // ->where(function ($query) use ($request) {
+                                    //     $query->where('is_booked', 0)
+                                    //         ->orWhereNull('is_booked');
+                                    // });
 
         return [
             'driver_id' => $this->id,

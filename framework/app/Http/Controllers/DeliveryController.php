@@ -49,21 +49,18 @@ class DeliveryController extends Controller
     {
         $directions = Direction::all(['id', 'name']);
 
-        $drivers=Driver::get()->map(function ($driver){
-                if( $driver->getMeta('is_active') == 1){
-                    return (object) [
-                        'id' => $driver->id,
-                        'name' =>$driver->name
-                    ];
-                }
-                return (object) [
-                        'id' => '',
-                        'name' => ''];
-
-         });
+        $drivers = Driver::all(['id', 'name'])->filter(function($driver) {
+                        return $driver->getMeta('is_active');
+                    })
+                    ->map(function ($driver){
+                        return (object) [
+                            'id' => $driver->id,
+                            'name' =>$driver->name
+                        ];
+                    });
 
         $vehicles = VehicleModel::with('compartments')
-                            ->doesntHave('compartments.deliveries')
+                            // ->doesntHave('compartments.deliveries')
                             ->has('compartments')
                             ->get()
                             ->map(function ($vehicle) {
@@ -99,11 +96,11 @@ class DeliveryController extends Controller
 
         $vehicles_availability = VehicleModel::withCount('compartments')
             ->with('driver.driver', 'compartments')
-            ->when(!request('show_all_vehicles'), function ($q) {
-                $q->whereHas('compartments', function ($q) {
-                    $q->where('is_booked', '<>', 1);
-                });
-            })
+            // ->when(!request('show_all_vehicles'), function ($q) {
+            //     $q->whereHas('compartments', function ($q) {
+            //         $q->where('is_booked', '<>', 1);
+            //     });
+            // })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
@@ -138,9 +135,9 @@ class DeliveryController extends Controller
 
                 if(!$selected_compartment) return $this->fail('Cannot find compartment match order amount.', 200);
 
-                Compartment::where('id', $order->compartment_id)->update([
-                    'is_booked' => 0
-                ]);
+                // Compartment::where('id', $order->compartment_id)->update([
+                //     'is_booked' => 0
+                // ]);
 
                 $compartment = Compartment::select('id')
                                         ->where('vehicle_id', $request->vehicle_id)
@@ -156,9 +153,9 @@ class DeliveryController extends Controller
                                     ->where('compartment_id', $order->compartment_id)
                                     ->update(['delivery_id' => $delivery->id, 'delivery_compartment_id' => $compartment->id]);
 
-                Compartment::where('id', $compartment->id)->update([
-                    'is_booked' => 1
-                ]);
+                // Compartment::where('id', $compartment->id)->update([
+                //     'is_booked' => 1
+                // ]);
 
                 $direction_id = $order->customer_location->direction_id;
             }
@@ -209,29 +206,17 @@ class DeliveryController extends Controller
 
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
 
-        $drivers=Driver::get()->map(function ($driver){
-            if( $driver->getMeta('is_active') == 1){
-                return (object)[
-                    'id' => $driver->id,
-                    'name' =>$driver->name
-                ];
-            }
-            return (object)[
-                'id' => '',
-                'name' => ''];
-
-        });
+        $drivers = Driver::all(['id', 'name'])->filter(function($driver) {
+                        return $driver->getMeta('is_active');
+                    })
+                    ->map(function ($driver){
+                        return (object) [
+                            'id' => $driver->id,
+                            'name' =>$driver->name
+                        ];
+                    });
 
         $vehicles = VehicleModel::with('compartments')
-                                ->when($data->status == 'preparation', function ($q)  use ($id) {
-                                    $q->where(function ($q) use ($id) {
-                                        $q
-                                            ->doesntHave('compartments.deliveries')
-                                            ->orWhereHas('compartments.deliveries', function ($q) use ($id) {
-                                                $q->where('deliveries.id', $id);
-                                            });
-                                    });
-                                })
                                 ->has('compartments')
                                 ->get()
                                 ->map(function ($vehicle) {
@@ -317,11 +302,11 @@ class DeliveryController extends Controller
 
         $vehicles_availability = VehicleModel::withCount('compartments')
             ->with('driver.driver', 'compartments')
-            ->when(!request('show_all_vehicles'), function ($q) {
-                $q->whereHas('compartments', function ($q) {
-                    $q->where('is_booked', '<>', 1);
-                });
-            })
+            // ->when(!request('show_all_vehicles'), function ($q) {
+            //     $q->whereHas('compartments', function ($q) {
+            //         $q->where('is_booked', '<>', 1);
+            //     });
+            // })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
@@ -347,14 +332,14 @@ class DeliveryController extends Controller
             Order::where('delivery_id', $id)->update(['delivery_id' => null]);
             foreach ($request->selected_orders as $order) {
                 $order = Order::with('customer_location')
-                                                        ->where('booking_id', $order['booking_id'])
-                                                        ->where('compartment_id', $order['compartment_id'])
-                                                        ->where(function ($q) use ($id) {
-                                                            $q
-                                                                ->whereNull('delivery_id')
-                                                                ->orWhere('delivery_id', $id);
-                                                        })
-                                                        ->first();
+                                ->where('booking_id', $order['booking_id'])
+                                ->where('compartment_id', $order['compartment_id'])
+                                ->where(function ($q) use ($id) {
+                                    $q
+                                        ->whereNull('delivery_id')
+                                        ->orWhere('delivery_id', $id);
+                                })
+                                ->first();
 
                 if(!$order) {
                     return $this->fail('Booking is already delivery.', 200);
@@ -364,9 +349,9 @@ class DeliveryController extends Controller
 
                 if(!$selected_compartment) return $this->fail('Cannot find compartment match order amount.', 200);
 
-                Compartment::where('id', $order->compartment_id)->update([
-                    'is_booked' => 0
-                ]);
+                // Compartment::where('id', $order->compartment_id)->update([
+                //     'is_booked' => 0
+                // ]);
 
                 $compartment = Compartment::select('id')
                                             ->where('vehicle_id', $request->vehicle_id)
@@ -382,9 +367,9 @@ class DeliveryController extends Controller
                     ->where('compartment_id', $order->compartment_id)
                     ->update(['delivery_id' => $id, 'delivery_compartment_id' => $compartment->id]);
 
-                Compartment::where('id', $compartment->id)->update([
-                    'is_booked' => 1
-                ]);
+                // Compartment::where('id', $compartment->id)->update([
+                //     'is_booked' => 1
+                // ]);
 
                 $direction_id = $order->customer_location->direction_id;
             }

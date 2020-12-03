@@ -16,11 +16,12 @@ class DriverListSuggestionCustomerResource extends JsonResource
     {
         $compartments = $this->driver_vehicle->vehicle->compartments();
 
-        $available_compartments = $this->driver_vehicle->vehicle->compartments()
-                                    ->where(function ($query) {
-                                        $query->where('is_booked', 0)
-                                            ->orWhereNull('is_booked');
-                                    });
+        $available_compartments = $this->driver_vehicle->vehicle->compartments;
+                                    // ->compartments()
+                                    // ->where(function ($query) {
+                                    //     $query->where('is_booked', 0)
+                                    //         ->orWhereNull('is_booked');
+                                    // });
         return [
             'driver_id' => $this->id,
             'license_plate' => $this->driver_vehicle->vehicle->license_plate ?? '',

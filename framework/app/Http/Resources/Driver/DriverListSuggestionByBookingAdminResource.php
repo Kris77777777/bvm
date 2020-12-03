@@ -17,8 +17,9 @@ class DriverListSuggestionByBookingAdminResource extends JsonResource
     {
         $available_compartments = $this->driver_vehicle->vehicle->compartments()
                                         ->where(function ($query) use ($request) {
-                                            $query->where('is_booked', 0)
-                                                ->orWhereNull('is_booked')
+                                            $query
+                                                // ->where('is_booked', 0)
+                                                // ->orWhereNull('is_booked')
                                                 ->orwhereHas('bookings', function ($query) use ($request) {
                                                     $query->where('bookings.id', $request->booking_id)
                                                         ->whereIn('bookings.status', ['pending']);

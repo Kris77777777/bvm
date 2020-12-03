@@ -16,12 +16,12 @@ class DriverShowSuggestionCustomerResource extends JsonResource
     public function toArray($request)
     {
         $available_compartments = $this->driver_vehicle
-                                        ->vehicle
-                                        ->compartments()
-                                        ->where(function ($query) {
-                                            $query->where('is_booked', 0)
-                                                ->orWhereNull('is_booked');
-                                        });
+                                        ->vehicle->compartments;
+                                        // ->compartments()
+                                        // ->where(function ($query) {
+                                        //     $query->where('is_booked', 0)
+                                        //         ->orWhereNull('is_booked');
+                                        // });
 
         return [
             'driver_id' => $this->id,

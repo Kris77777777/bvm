@@ -86,21 +86,27 @@ class BookingController extends ApiController
             {
                 if(!auth()->user()->customer_locations()->where('id', $order['location_id'])->first()) return $this->fail('Location not found');
 
-                $compartment = Compartment::has('vehicle')->where('is_booked', 0)->where('id', $order['compartment_id'])->get();
+                $compartment = Compartment::has('vehicle')
+                                            // ->where('is_booked', 0)
+                                            ->where('id', $order['compartment_id'])
+                                            ->get();
 
                 if(!count($compartment)) return $this->fail('Truck or compartment has been booked');
 
-                Compartment::has('vehicle')->where('is_booked', 0)->where('id', $order['compartment_id'])->update(['is_booked' => 1]);
+                // Compartment::has('vehicle')
+                //             ->where('is_booked', 0)
+                //             ->where('id', $order['compartment_id'])
+                //             ->update(['is_booked' => 1]);
 
                 $compartment = Compartment::with('vehicle.compartments.pending_bookings')->has('vehicle')->find($order['compartment_id']);
 
                 if(!$compartment) return $this->fail('Truck or compartment has been booked');
 
-                $direction_id = Compartment::getDirectionOfVehicle($compartment);
+                // $direction_id = Compartment::getDirectionOfVehicle($compartment);
 
-                $customer_location = CustomerLocation::find($order['location_id']);
+                // $customer_location = CustomerLocation::find($order['location_id']);
 
-                if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
+                // if(!$customer_location || ($direction_id && $customer_location->direction_id != $direction_id)) return $this->fail('Compartment: ' . $compartment->vehicle->license_plate . ' - ' . $compartment->name . ' has wrong direction.');
 
                 $orders[$order['compartment_id']] = [
                     'product_id' => $order['product_id'],

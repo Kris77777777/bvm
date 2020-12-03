@@ -61,11 +61,12 @@
                                                 </th>
                                             @endforeach
                                             <th>
-                                                @if($vehicle->compartments->where('is_booked', 1)->count() && $vehicle->compartments->count() === $vehicle->compartments->where('is_booked', 1)->count())
+                                                {{-- @if($vehicle->compartments->where('is_booked', 1)->count() && $vehicle->compartments->count() === $vehicle->compartments->where('is_booked', 1)->count())
                                                     <i class="fa fa-lg fa-times" style="color: red"></i>
                                                 @else
                                                     <i class="fa fa-lg fa-check" style="color: green"></i>
-                                                @endif
+                                                @endif --}}
+                                                <i class="fa fa-lg fa-check" style="color: green"></i>
                                             </th>
                                         </tr>
                                     @endforeach
