@@ -20,8 +20,8 @@ class DeliveryListDriverResource extends JsonResource
             'warehouse_export_card' => !empty($this->warehouse_export_card),
             'customs_card' => !empty($this->customs_card),
             'second_driver' => $this->secondDriver->name ?? null,
-            'distance' => $this->fuel->trip_distance ?? null,
-            'fuel_commision' => $this->fuel->fuel_for_mission + $this->fuel->request_extra_fuel_mission,
+            'distance' => optional($this->fuel)->trip_distance ?? null,
+            'fuel_commision' => optional($this->fuel)->fuel_for_mission + optional($this->fuel)->request_extra_fuel_mission,
             'money_commision' => ($this->fuel->extra_mission_allowance + $this->fuel->default_mission_allowance) ?? null, 
             'direction' => $this->direction->name,
         ];

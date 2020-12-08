@@ -118,7 +118,8 @@ class Delivery extends Model
     {
         $date_operation = $params['is_next_day'] ? ">" : "<=";
 
-        $list = self::whereDate('delivery_date', $date_operation, now())
+        $list = self::has('fuel')->with('fuel')->whereDate('delivery_date', $date_operation, now())
+                ->where('status', 'confirmed')
                 ->whereNotIn('status', ['arrived_in_parking', 'return'])->ownerDriver();
 
         return ListingHelper::getListBySortLimit($list, $params);

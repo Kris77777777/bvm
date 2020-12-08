@@ -40,12 +40,12 @@ class NotificationLib
         curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 
-        $response = curl_exec($ch);
+            $response = curl_exec($ch);
 
-        Log::info("One Signal Response", [
-            'response' => $response,
-        ]);
-
+            Log::info("One Signal Response", [
+                'response' => $response,
+            ]);
+     
         curl_close($ch);
     }
 
@@ -115,7 +115,8 @@ class NotificationLib
 
     public static function create($user_type, $user_ids, $data, $type = null, $type_id = null)
     {
-        $user_ids = (array) $user_ids;
+        if(!is_array($user_ids))
+            $user_ids = $user_ids->toArray();
 
         switch ($user_type) {
             case 'user':
