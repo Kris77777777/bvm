@@ -61,7 +61,7 @@
                                     @endif
                                 </td>
                                <td class="td">{{$row->description}}</td>
-                               <td class="td">{{$row->type}}</td>
+                               <td class="td" style="text-transform: capitalize;">{{str_replace('_', ' ', $row->type)}}</td>
                                <td class="td">
 
                                        <a href="{{ url("/discharge/".$row->id."/edit")}}"><span

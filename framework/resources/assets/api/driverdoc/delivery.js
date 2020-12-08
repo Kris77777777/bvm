@@ -1,5 +1,5 @@
 /**
- * @api {get} /api/driver/delivery/list List Delivery
+ * @api {get} /api/driver/delivery/list 1.List Delivery
  * @apiVersion 1.0.0
  * @apiName ListDelivery
  * @apiGroup Delivery
@@ -37,7 +37,7 @@
  */
 
 /**
- * @api {get} /api/driver/delivery/show/{id} Show Delivery
+ * @api {get} /api/driver/delivery/show/{id} 2.Show Delivery
  * @apiVersion 1.0.0
  * @apiName ShowDelivery
  * @apiGroup Delivery
@@ -126,9 +126,43 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/start/{id} Start Delivery
+ * @api {post} /api/driver/delivery/start/{id} 3.Start Delivery
  * @apiVersion 1.0.0
  * @apiName StartDelivery
+ * @apiGroup Delivery
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": ""
+}
+ */
+
+/**
+ * @api {post} /api/driver/delivery/return/:delivery_id 4.Return
+ * @apiVersion 1.0.0
+ * @apiName ReturnDelivery
+ * @apiGroup Delivery
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": ""
+}
+ */
+
+/**
+ * @api {post} /api/driver/delivery/arrive_parking/:delivery_id 5.Arrived parking
+ * @apiVersion 1.0.0
+ * @apiName ArrivedParkingDelivery
  * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.

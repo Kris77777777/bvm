@@ -94,7 +94,11 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Type</label><b style="color: red">*</b>
-                                            <input type="text" name="type" class="form-control" value="{{$data->type}}" required>
+                                            <select name="type" id="type" class="form-control" required>
+                                                <option value="should_do" @if($data->type == "should_do") selected @endif>- Should Do</option>
+                                                <option value="should_not_do" @if($data->type == "should_not_do") selected @endif>- Should Not Do</option>
+                                            </select>
+                                            {{-- <input type="text" name="type" class="form-control" value="{{$data->type}}" required> --}}
                                         </div>
                                     </div>
                                     <div class="col-md-12">

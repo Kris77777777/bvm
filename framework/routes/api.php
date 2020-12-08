@@ -147,6 +147,8 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'DeliveryController@listDriver');
             Route::get('/show/{id}', 'DeliveryController@showDriver');
             Route::post('/start/{id}', 'DeliveryController@startDriver');
+            Route::post('/return/{id}', 'DeliveryController@returnDriver');
+            Route::post('/arrive_parking/{id}', 'DeliveryController@arrivedInParking');
         });
 
         Route::group(['prefix' => 'order', 'middleware' => 'driver.auth'], function() {

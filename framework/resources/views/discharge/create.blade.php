@@ -80,7 +80,11 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Type</label><b style="color: red">*</b>
-                                    <input type="text" class="form-control" name="type" required>
+                                    <select name="type" id="type" class="form-control" required>
+                                        <option value="should_do">- Should Do</option>
+                                        <option value="should_not_do">- Should Not Do</option>
+                                    </select>
+                                    {{-- <input type="text" class="form-control" name="type" required> --}}
                                 </div>
                             </div>
                         <div class="col-md-12">

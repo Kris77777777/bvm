@@ -12,7 +12,7 @@ class DischargeController extends Controller
     public function listDischargeCustomer()
     {
         try{
-            $discharge=Discharge::when(filled( request('type')) ,function($q){
+            $discharge = Discharge::when(filled( request('type')) ,function($q){
                 $q->where('type',request('type'));
             })->get();
 
