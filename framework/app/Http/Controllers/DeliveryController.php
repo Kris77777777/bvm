@@ -536,7 +536,7 @@ class DeliveryController extends Controller
             ProductInventoryTracking::whereIn('able_id', $delivery->bookings->pluck('pivot.id'))
                 ->where('able_type', Order::class)->where('status', 'pending')->update(['status' => 'confirmed']);
 
-            Order::whereIn('id', $delivery->bookings->pluck('pivot.id'))->update(['status' => 'in_progress','start_date'=>now()]);
+            $delivery->orders()->update(['status' => 'in_progress','start_date'=>now()]);
 
             $delivery->update(['status' => 'start_delivery']);
 
