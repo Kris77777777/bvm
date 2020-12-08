@@ -16,6 +16,7 @@ use App\Model\VehicleModel;
 use DB;
 use Exception;
 use App\Core\NotificationLib;
+use App\Model\DriverVehicleModel;
 use App\Model\NotificationUser;
 
 class DeliveryController extends Controller
@@ -114,6 +115,7 @@ class DeliveryController extends Controller
 
             $delivery = Delivery::create([
                 'vehicle_id' => $request->vehicle_id,
+                'driver_id' => DriverVehicleModel::where('vehicle_id', $request->vehicle_id)->first()->driver_id ?? null,
                 'delivery_date' =>  formatDateTimeBack($request->delivery_date),
                 'expected_date' =>formatDateTimeBack($request->expected_date),
                 'description' =>$request->description,
@@ -378,6 +380,7 @@ class DeliveryController extends Controller
 
             $delivery->update([
                 'vehicle_id' => $request->vehicle_id,
+                'driver_id' => DriverVehicleModel::where('vehicle_id', $request->vehicle_id)->first()->driver_id ?? null,
                 'delivery_date' => formatDateTimeBack($request->delivery_date),
                 'expected_date' => formatDateTimeBack($request->expected_date),
                 'description' => $request->description,

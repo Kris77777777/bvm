@@ -109,6 +109,11 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'NotificationController@listCustomer');
             Route::get('/read/{id}', 'NotificationController@readCustomer');
         });
+
+        Route::group(['prefix' => 'order', 'middleware' => 'customer.auth'], function() {
+            Route::post('/complete/{id}', 'OrderController@completeCustomer');
+            Route::post('/check_discharge/{id}', 'OrderController@checkDischargeCustomer');
+        });
     });
 
     Route::group(['prefix' => 'driver' , 'middleware' => 'i18n'], function () {
@@ -142,6 +147,11 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'DeliveryController@listDriver');
             Route::get('/show/{id}', 'DeliveryController@showDriver');
             Route::post('/start/{id}', 'DeliveryController@startDriver');
+        });
+
+        Route::group(['prefix' => 'order', 'middleware' => 'driver.auth'], function() {
+            Route::post('/arrive/{id}', 'OrderController@arriveDriver');
+            Route::post('/discharge/{id}', 'OrderController@dischargeDriver');
         });
 
         Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){

@@ -39,7 +39,7 @@ class Order extends Model
     {
         return $this->belongsTo(CustomerLocation::class)->withTrashed();
     }
-
+    
     public function trackings()
     {
         return $this->morphMany(Tracking::class, 'trackingable');
@@ -53,5 +53,19 @@ class Order extends Model
     public function feedbacks()
     {
         return $this->morphMany(Feedback::class, 'from');
+    }
+
+    public function scopeOwnerDriver($q)
+    {
+        return $q->whereHas('delivery', function($q) {
+            $q->where('driver_id', auth()->user()->id);
+        });
+    }
+
+    public function scopeOwnerCustomer($q)
+    {
+        return $q->whereHas('booking', function($q) {
+            $q->where('customer_id', auth()->user()->id);
+        });
     }
 }

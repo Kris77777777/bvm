@@ -16,6 +16,7 @@ class CreateDeliveriesTable extends Migration
         Schema::create('deliveries', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('vehicle_id');
+            $table->unsignedBigInteger('driver_id');
             $table->unsignedBigInteger('direction_id');
             $table->dateTime('delivery_date')->nullable();
             $table->dateTime('expected_date')->nullable();

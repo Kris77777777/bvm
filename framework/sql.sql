@@ -38,3 +38,5 @@ ALTER TABLE `customer_locations` CHANGE `district` `district_id` BIGINT(20) NULL
 ALTER TABLE `customer_locations` CHANGE `commune` `commune_id` BIGINT(20) NULL DEFAULT NULL;
 ALTER TABLE `customer_locations` CHANGE `village` `village_id` BIGINT(20) NULL DEFAULT NULL;
 
+-- 04 Dec 2020
+ALTER TABLE `deliveries` ADD `driver_id` BIGINT NULL DEFAULT NULL AFTER `vehicle_id`;

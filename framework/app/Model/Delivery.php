@@ -14,6 +14,7 @@ class Delivery extends Model
 
     protected $fillable = [
         'vehicle_id', 
+        'driver_id', 
         'direction_id', 
         'delivery_date', 
         'expected_date',
@@ -23,7 +24,8 @@ class Delivery extends Model
         'warehouse_export_card', 
         'second_driver', 
         'customs_card',
-        'expected_completed_delivery_date'
+        'expected_completed_delivery_date',
+        'driver_id'
     ];
 
     public function orders()
@@ -87,9 +89,7 @@ class Delivery extends Model
 
     public function scopeOwnerDriver($q)
     {
-        return $q->whereHas('vehicle.driver', function ($q) {
-            $q->where('driver_id', auth()->user()->id);
-        });
+        return $q->where('driver_id', auth()->user()->id);
     }
 
     public static function listAdmin($params)
