@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Model\Order;
+use App\Model\Driver;
+use App\Model\Customer;
 
 class OrderController extends ApiController
 {
@@ -30,7 +32,7 @@ class OrderController extends ApiController
 
     public function dischargeDriver($id)
     {
-        $order = Order::whereIn('status', ['in_progress', 'approaching'])->ownerDriver()->find($id);
+        $order = Order::where('status', 'arrived')->ownerDriver()->find($id);
 
         if(!$order)
             return $this->fail('Order not found');
