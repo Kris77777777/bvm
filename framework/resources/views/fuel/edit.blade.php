@@ -166,11 +166,13 @@
                                     @if(checkUserPermission($user_per, 'fuel-update') && !$data->checked_by && !$data->approved_by)
                                         {!! Form::submit('Update', ['class' => 'btn btn-success']) !!}
                                     @endif
+                                    
                                     @if(!$data->checked_by)
                                         <button class="btn btn-primary" type="button" data-target="#checkedModal" data-toggle="modal">Check</button>
                                     @elseif(!$data->approved_by)
                                         <button class="btn btn-success" type="button" data-target="#approveModal" data-toggle="modal">Approve</button>
                                     @endif
+                                    
                                     <a href="{{route('fuel.index')}}">&nbsp
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>

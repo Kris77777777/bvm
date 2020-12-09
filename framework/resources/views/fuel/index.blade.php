@@ -20,17 +20,7 @@
                </div>
                <div class="card-body">
                    <div class="row">
-                       <div class="col-md-6">
-{{--                           <form action="{{route('fuel.index')}}" method="get" class="form-inline pull-left">--}}
-{{--                               <div class="form-group">--}}
-{{--                               <label for="sel1">Sort By ID:</label>--}}
-{{--                               <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-{{--                                   <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-{{--                                   <option value="desc" {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-{{--                               </select>--}}
-{{--                               </div>--}}
-{{--                           </form>--}}
-                       </div>
+                       <div class="col-md-6"></div>
                        <div class="col-md-6" >
                            <form action="{{route('fuel.index')}}" method="GET" class="form-inline pull-right" id="search_form">
                                <div class="input-group">
@@ -82,12 +72,13 @@
                                    <td>{{$row->checker->name ?? 'N/A'}}</td>
                                    <td>{{$row->approver->name  ?? 'N/A'}}</td>
                                    <td class="td" style="color:
-                                   @if($row->approved_by)
-                                           #00ad4e
-                                   @elseif($row->checked_by)
-                                           #3674B3
-                                   @endif
-                                           ">{{ $row->approved_by ? 'Approved' : ($row->checked_by ? 'Checked' : 'Pending') }}
+                                        @if($row->approved_by)
+                                                #00ad4e
+                                        @elseif($row->checked_by)
+                                                #3674B3
+                                        @endif
+                                    ">
+                                        {{ $row->approved_by ? 'Approved' : ($row->checked_by ? 'Checked' : 'Pending') }}
                                    </td>
                                    <td>
                                            <a href="{{ url("fuel/".$row->id."/edit")}}">
@@ -98,14 +89,14 @@
                                                          style="color:#275380"></span>
                                                @endif
                                            </a>
-                                           @if(checkUserPermission($user_per, 'fuel-delete'))
+                                           {{-- @if(checkUserPermission($user_per, 'fuel-delete'))
                                                <i>|</i>
                                                <a data-id="" data-toggle="modal"
                                                   data-target="#myModal" href="#"><span class="fa fa-trash"
                                                                                aria-hidden="true"
                                                                                style="color: #dd4b39"></span>
                                                </a>
-                                           @endif
+                                           @endif --}}
 
 
 {{--                                       <div class="btn-group">--}}
