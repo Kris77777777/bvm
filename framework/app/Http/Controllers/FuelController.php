@@ -19,9 +19,7 @@ class FuelController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'fuels.created_at';
 
-        $data['data'] =Fuel::select('*', 'fuels.id as id')
-        ->join('vehicles','vehicles.id', '=','fuels.vehicle_id')
-            ->with('creator', 'checker', 'approver')
+        $data['data'] =Fuel::with('vehicle', 'creator', 'checker', 'approver')
             ->when(filled(request('search')), function ($q) {
                 $q->whereHas('vehicle', function ($q) {
 
@@ -35,6 +33,7 @@ class FuelController extends Controller
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
+
         return view('fuel.index', $data);
     }
 
@@ -58,7 +57,7 @@ class FuelController extends Controller
 
         $data['vehicles'] = VehicleModel::all();
         
-        $data['users']=User::with('roles')->get();
+        $data['users'] = User::with('roles')->get();
 
         return view('fuel.create', $data);
     }
@@ -132,7 +131,9 @@ class FuelController extends Controller
 
         $vehicle_ids=array_column($deliveries->toArray(), 'vehicle_id');
 
-        $vehicles = VehicleModel::whereIn('id', $vehicle_ids)->whereIn_service("1")->get();
+        // $vehicles = VehicleModel::whereIn('id', $vehicle_ids)->whereIn_service("1")->get();
+
+        $vehicles = VehicleModel::all();
 
 
         $fuel=Fuel::find($id);

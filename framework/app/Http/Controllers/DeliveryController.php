@@ -513,10 +513,16 @@ class DeliveryController extends Controller
         try {
             DB::BeginTransaction();
 
-            $delivery = Delivery::with('compartments', 'vehicle.compartments', 'bookings')->where('status', 'confirmed')->find($id);
+            $delivery = Delivery::with('compartments', 'vehicle.compartments', 'bookings')
+                                ->where('status', 'confirmed')->find($id);
 
             if(!$delivery) {
                 session()->put('error', 'Delivery not found.');
+                return redirect()->to('delivery');
+            }
+            
+            if(!isset($delivery->fuel->approved_by)){
+                session()->put('error', 'Cannot start Delivery. Delivery not yet have Fuel!');
                 return redirect()->to('delivery');
             }
 
