@@ -59,7 +59,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
 {{--                                {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label required']) !!}--}}
-                                <label>Assign Vehicle
+                                <label>Assign Vehicle</label>
                                 <select id="vehicle_id" v-select2 name="vehicle_id" class="form-control">
                                     <option></option>
                                     @foreach($vehicles as $vehicle)
@@ -242,19 +242,33 @@
                             </div>
                         </div>
                     </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
-                                    {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
-                                </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Employment Status <span style="color: red">*</span></label>
+                                <select id="employment_status" v-select2 name="employment_status" class="form-control" style="width: 100%" required>
+                                    <option></option>
+                                    <option value="resigned">Resigned</option>
+                                    <option value="desmissed">Desmissed</option>
+                                </select>
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
+                                {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
                             </div>
                         </div>
-                    <div class="col-md-12">
-                        {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                        <a href="{{url('drivers')}}">
-                            <button type="button" class="btn btn-secondary">Back</button>
-                        </a>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{url('drivers')}}">
+                                <button type="button" class="btn btn-danger">Back</button>
+                            </a>
+                        </div>
                     </div>
                         {!! Form::close() !!}
                     {!! Form::close() !!}
@@ -275,6 +289,7 @@
             $('.code').select2();
             $('#vehicle_id').select2({placeholder: 'Select Vehicle'});
             $('#license_type').select2({placeholder: 'Select License Type'});
+            $('#employment_status').select2({placeholder: 'Select Employment Status'});
             $("#first_name").focus();
             $('#end_date').datepicker({
                 todayHighlight: true,

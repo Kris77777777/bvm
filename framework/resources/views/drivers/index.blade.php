@@ -17,9 +17,9 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manage_drivers') &nbsp;
+                    <h3 class="card-title" style="line-height: 35px;">@lang('fleet.manage_drivers') &nbsp;
                         @if(checkUserPermission($user_per, 'driver-create'))
-                        <a href="{{ route('drivers.create')}}" class="btn btn-warning pull-right">@lang('fleet.addDriver')</a>
+                        <a href="{{ route('drivers.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('fleet.addDriver')</a>
                         @endif
                     </h3>
                 </div>
@@ -48,11 +48,11 @@
                                 <input type="hidden" name="sort" value="{{request('sort')}}">
                                 <div class="input-group-append">
                                     <button class="btn btn-success" type="submit" title="Search">
-                                        <i class="icon-magnifier"></i>
+                                        <i class="fa fa-search"></i>
                                         <span>Search</span>
                                     </button>
                                     <a href="{{url('drivers')}}" style="color: white" class="btn btn-danger">
-                                        <i class="icon-refresh"></i>
+                                        <i class="fa fa-refresh"></i>
                                         <span>Clear</span>
                                     </a>
                                 </div>
@@ -61,7 +61,7 @@
                     </div>
                 </div>
                 <br>
-                <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                     <thead class="thead-inverse" id="tbl_head">
                     <tr>
                         <th style="cursor:pointer;"
@@ -79,7 +79,7 @@
                         <th>@lang('fleet.action')</th>
                     </tr>
                     </thead>
-                    <tbody id="tbl_body">
+                    <tbody>
                     @forelse($data as $index => $row)
                         <tr>
                             <td class="td">{{ $data->firstItem() + $index}}</td>
