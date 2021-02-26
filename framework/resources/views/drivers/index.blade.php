@@ -9,6 +9,11 @@
         }
     </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.drivers')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">@lang('fleet.drivers')</li>
 @endsection

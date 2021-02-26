@@ -8,6 +8,11 @@
 {{--        }--}}
 {{--    </style>--}}
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.drivers')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.addDriver')</li>
@@ -262,7 +267,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row float-right">
                         <div class="col-md-12">
                             {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
                             <a href="{{url('drivers')}}">
