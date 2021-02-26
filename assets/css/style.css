@@ -25,13 +25,13 @@
 }
 
 .sidebar-dark-success .nav-sidebar>.nav-item>.nav-link:hover .nav-icon{
+  box-shadow: none;
   border: 1px solid #21bc6c;
-  box-shadow: 0px 0px 10px#21bc6c;
 }
 
 .sidebar-dark-success .nav-sidebar>.nav-item>.nav-link.active .nav-icon{
   border: 1px solid #21bc6c;
-  box-shadow: 0px 0px 10px#21bc6c;
+  box-shadow: none;
   background-color: #343a40;
   border-radius: 5px;
   padding-top: 10px;
