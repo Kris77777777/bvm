@@ -269,7 +269,7 @@
                             <i class="nav-icon fa fa-users"></i>
                             <p>
                                 @lang('menu.users')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-2"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview">
@@ -310,7 +310,7 @@
                     <li class="nav-item has-treeview @if(request()->is('drivers*')) menu-open @endif">
                         <a href="{{ route('drivers.index') }}"
                            class="nav-link @if(request()->is('drivers*')) active @endif">
-                            <i class="nav-icon fa fa-address-card"></i>
+                            <i class="nav-icon fas fa-people-carry"></i>
                             <p>
                                 Drivers
                             </p>
@@ -366,7 +366,7 @@
                             <i class="nav-icon fa fa-taxi"></i>
                             <p>
                                 @lang('menu.vehicles_management')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-2"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -469,7 +469,7 @@
                             <i class="nav-icon fa fa-address-card"></i>
                             <p>
                                 @lang('menu.bookings_management')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-2"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -529,7 +529,7 @@
                             <i class="nav-icon fas fa-truck"></i>
                             <p>
                                 Delivery
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-2"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -579,10 +579,10 @@
                     @endif
                     <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-shopping-cart" style='font-size:24px'></i>
+                            <i class="nav-icon fas fa-map-marker-alt" style='font-size:24px'></i>
                             <p>
                                 @lang('fleet.location_management')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-3"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -651,7 +651,7 @@
                             <i class="nav-icon fa fa-cogs" style='font-size:24px'></i>
                             <p>
                                 @lang('fleet.maintenance_management')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-3"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -701,7 +701,7 @@
                         <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
                         <p>
                             Inspection
-                            <i class="right fa fa-angle-left"></i>
+                            <i class="right fa fa-angle-left mt-3"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -770,7 +770,7 @@
                             <i class="nav-icon fa fa-filter" style='font-size:24px'></i>
                             <p>
                                 @lang('fleet.fuel_management')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-3"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -1010,7 +1010,7 @@
                             <i class="nav-icon fa fa-book"></i>
                             <p>
                                 @lang('menu.reports')
-                                <i class="right fa fa-angle-left"></i>
+                                <i class="right fa fa-angle-left mt-2"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
@@ -1256,7 +1256,7 @@
                                 <i class="nav-icon fa fa-gear"></i>
                                 <p>
                                     @lang('menu.settings')
-                                    <i class="right fa fa-angle-left"></i>
+                                    <i class="right fa fa-angle-left mt-2"></i>
                                 </p>
                             </a>
                             <ul class="nav nav-treeview" style="padding-left: 10px;">

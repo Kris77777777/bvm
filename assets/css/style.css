@@ -1,0 +1,59 @@
+.sidebar-dark-success .nav-sidebar>.nav-item>.nav-link .nav-icon{
+  border: 1px solid #000;
+  box-shadow: 0px 0px 10px #000;
+  background-color: #2c303b;
+  border-radius: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  padding-right: 30px;
+  margin-right: 10px;
+}
+
+.sidebar-dark-success .nav-sidebar>.nav-item>.nav-link.active {
+  background: transparent;
+  box-shadow: none;
+  color:#21bc6c;
+}
+
+.sidebar-dark-success .nav-sidebar>.nav-item>.nav-link:hover {
+  background: transparent;
+  box-shadow: none;
+  color:#21bc6c;
+  transition: transform 0.5s ease;
+  transform: translateX(4px);
+}
+
+.sidebar-dark-success .nav-sidebar>.nav-item>.nav-link:hover .nav-icon{
+  border: 1px solid #21bc6c;
+  box-shadow: 0px 0px 10px#21bc6c;
+}
+
+.sidebar-dark-success .nav-sidebar>.nav-item>.nav-link.active .nav-icon{
+  border: 1px solid #21bc6c;
+  box-shadow: 0px 0px 10px#21bc6c;
+  background-color: #343a40;
+  border-radius: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  padding-right: 30px;
+  margin-right: 10px;
+}
+
+.sidebar-dark-success .nav-treeview>.nav-item>.nav-link.active {
+  background: transparent;
+  color:#21bc6c;
+}
+
+.sidebar-dark-success .nav-treeview>.nav-item>.nav-link.active:hover {
+  background: transparent;
+  color:#21bc6c;
+}
+
+.sidebar-dark-success .nav-treeview>.nav-item>.nav-link:hover {
+  background: transparent;
+  color:#21bc6c;
+  transition: transform 0.5s ease;
+  transform: translateX(4px);
+}
