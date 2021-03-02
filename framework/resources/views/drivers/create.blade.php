@@ -220,7 +220,7 @@
                             <div class="form-group">
                                 {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
                                 <input type="radio" name="gender" class="flat-red gender" value="1"
-                                       checked required> @lang('fleet.male')<br>
+                                       checked required> @lang('fleet.male')&nbsp;
                                 <input type="radio" name="gender" class="flat-red gender"
                                        value="0" required> @lang('fleet.female')
                             </div>
@@ -248,7 +248,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label>Employment Status <span style="color: red">*</span></label>
                                 <select id="employment_status" v-select2 name="employment_status" class="form-control" style="width: 100%" required>
@@ -257,21 +257,19 @@
                                     <option value="desmissed">Desmissed</option>
                                 </select>
                             </div>
-                        </div>                            
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
+                        </div>    
+                        <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
                                 {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
                             </div>
-                        </div>
+                        </div>                        
                     </div>
-                    <div class="row float-right">
+                    <div class="row">
                         <div class="col-md-12">
                             {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
                             <a href="{{url('drivers')}}">
-                                <button type="button" class="btn btn-danger">Back</button>
+                                <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
                     </div>

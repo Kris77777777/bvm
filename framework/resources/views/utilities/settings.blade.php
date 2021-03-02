@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.settings')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item">@lang('menu.settings')</li>
 <li class="breadcrumb-item active">@lang('menu.general_settings')</li>
@@ -140,10 +145,12 @@ Hyvikk::get('invoice_text'),['class'=>"form-control",'size'=>'30x3']) !!}
 </div>
 </div>
 
-<div class="col-md-2">
-<div class="form-group">
-<input type="submit"  class="form-control btn btn-success"  value="@lang('fleet.save')" />
-</div>
+<div class="row">
+  <div class="col-md-2">
+    <div class="form-group">
+    <input type="submit"  class="form-control btn btn-success"  value="@lang('fleet.save')" />
+    </div>
+    </div>
 </div>
 {!! Form::close()!!}
 </div>

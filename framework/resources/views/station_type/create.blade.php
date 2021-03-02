@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.station_type')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('station_type')}}">Station Type</a></li>
     <li class="breadcrumb-item active">New Station Type</li>

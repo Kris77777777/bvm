@@ -1,5 +1,11 @@
 @extends('layouts.app')
 
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.inspection_question_group')</h1>
+    </div>
+@endsection
+
 @section("breadcrumb")
     <li class="breadcrumb-item active">Inspection Question Group</li>
 @endsection
@@ -30,8 +36,8 @@
                 <div class="card-header">
                     <h3 class="card-title">Manage Inspection Question Group
                         @if(checkUserPermission($user_per, 'inspection-question-group-create'))
-                            <a href="{{url("inspection-question-group/create")}}" class="btn btn-warning pull-right">Add
-                                Inspection Question Group</a>
+                            <a href="{{url("inspection-question-group/create")}}" class="btn btn-warning pull-right">
+                                <i class="fa fa-plus"></i> Add Inspection Question Group</a>
                         @endif
                     </h3>
                 </div>
@@ -46,11 +52,11 @@
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="icon-magnifier"></i>
+                                            <i class="fa fa-search"></i>
                                             <span>Search</span>
                                         </button>
                                         <a href="{{url('inspection-question-group')}}" style="color: white" class="btn btn-danger">
-                                            <i class="icon-refresh"></i>
+                                            <i class="fa fa-refresh"></i>
                                             <span>Clear</span>
                                         </a>
                                     </div>
@@ -59,7 +65,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>No</th>

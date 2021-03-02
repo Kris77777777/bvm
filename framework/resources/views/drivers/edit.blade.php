@@ -11,6 +11,12 @@
 
 @endsection
 
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.drivers')</h1>
+    </div>
+@endsection
+
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.edit_driver')</li>
@@ -185,15 +191,6 @@
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
-                                    <input type="radio" name="gender" class="flat-red gender" value="1"
-                                            @if($driver->getMeta('gender')== 1) checked @endif required> @lang('fleet.male')<br>
-                                    <input type="radio" name="gender" class="flat-red gender" value="0"
-                                            @if($driver->getMeta('gender')== 0) checked @endif required> @lang('fleet.female')
-                                </div>
-                            </div>
                             <div class="form-group">
                                 {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
 {{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
@@ -228,17 +225,39 @@
                             </div>
                         </div>
                     </div>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
-                                    {!! Form::textarea('econtact',$driver->getMeta('econtact'),['class' => 'form-control']) !!}
-                                </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
+                                <input type="radio" name="gender" class="flat-red gender" value="1"
+                                        @if($driver->getMeta('gender')== 1) checked @endif required> @lang('fleet.male')&nbsp;
+                                <input type="radio" name="gender" class="flat-red gender" value="0"
+                                        @if($driver->getMeta('gender')== 0) checked @endif required> @lang('fleet.female')
                             </div>
                         </div>
-                    <div class="col-md-12">
-                        {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
-                        <a href="{{route("drivers.index")}}" class="btn btn-secondary">@lang('fleet.back')</a>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Employment Status <span style="color: red">*</span></label>
+                                <select id="employment_status" v-select2 name="employment_status" class="form-control" style="width: 100%" required>
+                                    <option></option>
+                                    <option value="resigned">Resigned</option>
+                                    <option value="desmissed">Desmissed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
+                                {!! Form::textarea('econtact',$driver->getMeta('econtact'),['class' => 'form-control']) !!}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            {!! Form::submit(__('fleet.update'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{route("drivers.index")}}" class="btn btn-secondary">@lang('fleet.back')</a>
+                        </div>
                     </div>
                     {!! Form::close() !!}
                 </div>
@@ -257,6 +276,7 @@
             $('.code').select2();
             $('#vehicle_id').select2();
             $('#license_type').select2({placeholder: 'Select License Type'});
+            $('#employment_status').select2({placeholder: 'Select Employment Status'});
             $('#end_date').datepicker({
                 todayHighlight: true,
                 autoclose: true,

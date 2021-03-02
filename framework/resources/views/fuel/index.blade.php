@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.fuel')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">Fuel</li>
 @endsection
@@ -13,7 +18,7 @@
                    <h3 class="card-title">Fuel
                        @if(checkUserPermission($user_per, 'fuel-create'))
                            <a href="{{url("fuel/create")}}" class="btn btn-warning pull-right">
-                               Add Fuel
+                            <i class="fa fa-plus"></i> Add Fuel
                            </a>
                        @endif
                    </h3>
@@ -28,11 +33,11 @@
                                           value="{{ request()->get('search') }}" placeholder="Search">
                                    <div class="input-group-append">
                                        <button class="btn btn-success" type="submit" title="Search">
-                                           <i class="icon-magnifier"></i>
+                                           <i class="fa fa-search"></i>
                                            <span>Search</span>
                                        </button>
                                            <a href="{{route('fuel.index')}}" style="color: white" class="btn btn-danger">
-                                               <i class="icon-refresh"></i>
+                                               <i class="fa fa-refresh"></i>
                                                <span>Clear</span>
                                            </a>
                                    </div>

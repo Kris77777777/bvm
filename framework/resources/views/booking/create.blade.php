@@ -2,6 +2,11 @@
 @section('extra_css')
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.bookings')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item "><a href="{{ url("/booking")}}">@lang('menu.bookings')</a></li>
     <li class="breadcrumb-item active">Add Booking</li>
@@ -144,7 +149,7 @@
 {{--                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
                                     <label>Select Customer<span style="color: red">*</span></label>
                                     <div class="col-xs-6">
-                                    <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" @change='getLocation()'>
+                                    <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" style="width: 100%" @change='getLocation()'>
                                         @foreach($customers as $customer)
                                             <option value='{{$customer->id}}'>{{ $customer->name }}</option>
                                         @endforeach
@@ -245,10 +250,12 @@
                             </div>
                         <br>
                         <div class="blank"></div>
-                        <div class="col-md-12">
-                            <button type="submit" @click="is_confirm = false;" class="btn btn-info">Save</button>
-                            <button type="submit" @click="is_confirm = true;" class="btn btn-success">Confirm</button>
-                            <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" @click="is_confirm = false;" class="btn btn-info">Save</button>
+                                <button type="submit" @click="is_confirm = true;" class="btn btn-success">Confirm</button>
+                                <a href="{{ url('booking') }}" type="button" class="btn btn-secondary">Back</a>
+                            </div>
                         </div>
                     </div>
                 </div>

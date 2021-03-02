@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.products')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('product')}}">@lang('fleet.products')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.newProduct')</li>
@@ -67,7 +72,7 @@
                         </div>
                     </div>
                         <div class="row card-body">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">@lang('fleet.price')</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
@@ -75,7 +80,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
@@ -83,7 +88,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label>Image</label>
                                 <input type="file" name="image" class="form-control" value="{{old('image')}}"  accept=".png, .jpg, .jpeg">
                             </div>

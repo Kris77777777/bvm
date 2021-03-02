@@ -85,6 +85,11 @@
         }
     </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.users')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("users.index")}}"> @lang('fleet.users') </a></li>
     <li class="breadcrumb-item active">@lang('fleet.addUser')</li>
@@ -109,6 +114,91 @@
                         <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['route' => 'users.store','files'=>true,'method'=>'post']) !!}
                     <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::text('first_name', null,['class' => 'form-control','required']) !!}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::text('last_name', null,['class' => 'form-control','required']) !!}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('password', __('fleet.password'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                    {!! Form::password('password', ['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Confirm Password</label><b style="color: red">*</b>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
+                                    <input type="password" name="password_confirmation" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-envelope"></i></span></div>
+{{--                                    {!! Form::email('email', null,['class' => 'form-control','required']) !!}--}}
+                                    <input type="email" name="email" class="form-control" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('roles', 'Roles', ['class' => 'form-label']) !!}
+
+                                <select id="roles" name="roles[]" class="form-control" style="width: 100%" multiple>
+                                    <option value="">Select Roles</option>
+                                    @foreach($roles as $role)
+                                        <option value="{{$role->id}}">{{$role->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Select Manager</label>
+                                <select id="manager_id" name="manager_id" class="form-control" style="width: 100%">
+                                    <option>Select Manager</option>
+                                    @foreach($users as $user)
+                                        <option value="{{$user->id}}">{{$user->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Profile Image</label>
+                                <input class="form-control"  type="file" name="profile_image"  accept=".png, .jpg, .jpeg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('first_name', __('fleet.firstname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -189,11 +279,13 @@
 {{--                                </select>--}}
 {{--                            </div>--}}
                         </div>
-                    </div>
+                    </div> -->
 
-                    <div class="col-md-12">
-                        {!! Form::submit(__('fleet.addUser'), ['class' => 'btn btn-success']) !!}
-                        <a href="{{route("users.index")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                    <div class="row">
+                        <div class="col-md-12">
+                            {!! Form::submit(__('fleet.addUser'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{route("users.index")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                        </div>
                     </div>
                     {!! Form::close() !!}
                 </div>

@@ -2,6 +2,11 @@
 @section('extra_css')
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.delivery')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">Delivery</a></li>
     <li class="breadcrumb-item active">Create</li>
@@ -309,11 +314,13 @@
                             </div>
                         </div>
                         <div class="blank"></div>
-                        <div class="col-md-12">
-                            <button type="submit" class="btn btn-success">Save</button>
-                            <a href="{{ url('delivery')}}">
-                                <button type="button" class="btn btn-secondary">Back</button>
-                            </a>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="{{ url('delivery')}}">
+                                    <button type="button" class="btn btn-secondary">Back</button>
+                                </a>
+                            </div>
                         </div>
                             </form>
                     </div>

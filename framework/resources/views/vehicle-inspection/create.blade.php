@@ -1,5 +1,11 @@
 @extends('layouts.app')
 
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.schedule_inspection')</h1>
+    </div>
+@endsection
+
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('/vehicle-inspection') }}">Schedule Inspection</a></li>
     <li class="breadcrumb-item active">Add Schedule Inspection</li>

@@ -1,4 +1,9 @@
 @extends("layouts.app")
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vendors')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">@lang('fleet.vendors')</li>
 @endsection
@@ -11,7 +16,7 @@
                         @lang('fleet.vendors')
                         &nbsp;@if(checkUserPermission($user_per, 'vendor-create'))
                             <a href="{{ route('vendors.create')}}"
-                               class="btn btn-warning pull-right">@lang('Add Vendor')</a></h3>
+                               class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('Add Vendor')</a></h3>
                          @endif
                 </div>
 
@@ -40,11 +45,11 @@
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="icon-magnifier"></i>
+                                            <i class="fa fa-search"></i>
                                             <span>Search</span>
                                         </button>
                                         <a href="{{url('vendors')}}" style="color: white" class="btn btn-danger">
-                                            <i class="icon-refresh"></i>
+                                            <i class="fa fa-refresh"></i>
                                             <span>Clear</span>
                                         </a>
                                     </div>
@@ -53,7 +58,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>@lang('fleet.picture')</th>

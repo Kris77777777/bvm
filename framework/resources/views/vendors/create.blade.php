@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vendors')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item"><a href="{{ route("vendors.index")}}"> @lang('fleet.vendors') </a></li>
 <li class="breadcrumb-item active">@lang('fleet.add_vendor')</li>
@@ -69,7 +74,7 @@
       <div class="form-group">
         {!! Form::label('type', __('fleet.vendor_type'), ['class' => 'form-label']) !!}<b style="color:red;;">*</b>
         <div id="nothing">
-          <select class="form-control" v-select2 required onchange="select_type()" id="type" name="type">
+          <select class="form-control" v-select2 required onchange="select_type()" id="type" name="type" style="width: 100%">
             @foreach($vendor_types as $type)
             <option value="{{$type}}">{{$type}}</option>
             @endforeach
@@ -118,7 +123,7 @@
 {{--         </div>--}}
     <div class="form-group">
         {!! Form::label('province',__('fleet.province'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-        <select id="province" name="province" v-select2 class="form-control" required>
+        <select id="province" name="province" v-select2 class="form-control" style="width: 100%" required>
             @foreach($provinces as $province )
                 <option value="">-</option>
                 <option value="{{$province->name}}">{{$province->name}}</option>

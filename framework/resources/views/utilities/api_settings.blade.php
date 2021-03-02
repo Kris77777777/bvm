@@ -68,6 +68,11 @@ input:checked + .slider:before {
 
 </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.api_settings')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item">@lang('menu.settings')</li>
 <li class="breadcrumb-item active">@lang('menu.api_settings')</li>
@@ -179,10 +184,12 @@ Hyvikk::api('region_availability'),['class'=>"form-control"]) !!}
 @endif
 </div>
 
-<div class="col-md-2">
-<div class="form-group">
-<input type="submit" class="form-control btn btn-success api_btn" value="@lang('fleet.save')" />
-</div>
+<div class="row">
+  <div class="col-md-2">
+    <div class="form-group">
+    <input type="submit" class="form-control btn btn-success api_btn" value="@lang('fleet.save')" />
+    </div>
+    </div>
 </div>
 
 {!! Form::close()!!}

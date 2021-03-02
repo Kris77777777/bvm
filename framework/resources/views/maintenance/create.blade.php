@@ -1,5 +1,11 @@
 @extends('layouts.app')
 
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.maintenance')</h1>
+    </div>
+@endsection
+
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('/maintenance') }}">Maintenance</a></li>
     <li class="breadcrumb-item active">Add Maintenance</li>
@@ -131,7 +137,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('',__('Status'), ['class' => 'form-label']) !!}
+                                {{-- {!! Form::label('',__('Status'), ['class' => 'form-label']) !!} --}}
+                                <label class="form-label">Status</label>
                                 <input type="text" class="form-control" v-model="status" readonly>
                             </div>
                         </div>
