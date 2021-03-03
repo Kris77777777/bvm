@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.fuel')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">Fuel</li>
 @endsection
@@ -13,7 +18,7 @@
                    <h3 class="card-title">Fuel
                        @if(checkUserPermission($user_per, 'fuel-create'))
                            <a href="{{url("fuel/create")}}" class="btn btn-warning pull-right">
-                               Add Fuel
+                            <i class="fa fa-plus"></i> Add Fuel
                            </a>
                        @endif
                    </h3>
@@ -28,11 +33,11 @@
                                           value="{{ request()->get('search') }}" placeholder="Search">
                                    <div class="input-group-append">
                                        <button class="btn btn-success" type="submit" title="Search">
-                                           <i class="icon-magnifier"></i>
+                                           <i class="fa fa-search"></i>
                                            <span>Search</span>
                                        </button>
                                            <a href="{{route('fuel.index')}}" style="color: white" class="btn btn-danger">
-                                               <i class="icon-refresh"></i>
+                                               <i class="fa fa-refresh"></i>
                                                <span>Clear</span>
                                            </a>
                                    </div>
@@ -80,15 +85,24 @@
                                     ">
                                         {{ $row->approved_by ? 'Approved' : ($row->checked_by ? 'Checked' : 'Pending') }}
                                    </td>
-                                   <td>
-                                           <a href="{{ url("fuel/".$row->id."/edit")}}">
+                                   <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                                <a class="dropdown-item" href="{{ url("fuel/".$row->id."/edit")}}">
                                                @if(checkUserPermission($user_per, 'fuel-update') && !$row->checked_by && !$row->approved_by)
                                                    <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                   @lang('fleet.edit')
                                                @else
                                                    <span class="fa fa-info-circle" aria-hidden="true"
                                                          style="color:#275380"></span>
+                                                         @lang('fleet.edit')
                                                @endif
-                                           </a>
+                                                </a>
                                            {{-- @if(checkUserPermission($user_per, 'fuel-delete'))
                                                <i>|</i>
                                                <a data-id="" data-toggle="modal"
@@ -145,7 +159,8 @@
                                                </div>
                                            </div>
                                        </div>
-
+                                            </div>
+                                        </div>
                                    </td>
                                </tr>
                            @endforeach

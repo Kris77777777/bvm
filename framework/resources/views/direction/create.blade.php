@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.customer_route')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url("/direction")}}">Route</a></li>
     <li class="breadcrumb-item active">Add Route</li>
@@ -37,9 +42,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12">
-                        {!! Form::submit(__('Add Route'), ['class' => 'btn btn-success']) !!}
-                        <a href="{{url("direction")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                    <div class="row">
+                        <div class="col-md-12">
+                            {!! Form::submit(__('Add Route'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{url("direction")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                        </div>
                     </div>
                     {!! Form::close() !!}
                 </div>

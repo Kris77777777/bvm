@@ -1,4 +1,9 @@
 @extends("layouts.app")
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vehicle_group')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">@lang('fleet.vehicleGroup')</li>
 @endsection
@@ -11,7 +16,7 @@
                         @lang('fleet.vehicleGroup')
                         &nbsp; @if(checkUserPermission($user_per, 'vehicle-group-create'))
                             <a href="{{ route('vehicle_group.create')}}"
-                               class="btn btn-warning pull-right">@lang('Add Group')</a></h3>
+                               class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('Add Group')</a></h3>
                     @endif
                 </div>
 
@@ -40,11 +45,11 @@
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="icon-magnifier"></i>
+                                            <i class="fa fa-search"></i>
                                             <span>Search</span>
                                         </button>
                                         <a href="{{url('vehicle_group')}}" style="color: white" class="btn btn-danger">
-                                            <i class="icon-refresh"></i>
+                                            <i class="fa fa-refresh"></i>
                                             <span>Clear</span>
                                         </a>
                                     </div>
@@ -53,7 +58,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
@@ -79,19 +84,28 @@
                                    {{$row->vehicles_count}}
                                 </td>
                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                    @if(checkUserPermission($user_per, 'vehicle-group-update'))
-                                       <a href="{{ url("vehicle_group/".$row->id."/edit") }}"> <span
+                                       <a class="dropdown-item" href="{{ url("vehicle_group/".$row->id."/edit") }}"> <span
                                                    aria-hidden="true" class="fa fa-edit"
-                                                   style="color: #f0ad4e;"></span></a>
+                                                   style="color: #f0ad4e;"></span>
+                                                   @lang('fleet.edit')
+                                                </a>
                                    @endif
                                    {!! Form::hidden("id",$row->id) !!}
                                    @if($row->id != '1')
                                        @if(checkUserPermission($user_per, 'vehicle-group-delete'))
-                                           <i>|</i>
-                                           <a href="" data-id="{{$row->id}}" data-toggle="modal"
+                                           <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
                                               data-target="#myModal"><span aria-hidden="true"
                                                                            class="fa fa-trash"
                                                                            style="color: #dd4b39"></span>
+                                                                           @lang('fleet.delete')
                                            </a>
                                        @endif
                                    @endif
@@ -127,6 +141,8 @@
                                     {!! Form::hidden("id",$row->id) !!}
 
                                     {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 </td>
 
                             </tr>

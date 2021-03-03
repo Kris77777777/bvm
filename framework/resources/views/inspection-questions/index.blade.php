@@ -1,5 +1,11 @@
 @extends('layouts.app')
 
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.inspection_question')</h1>
+    </div>
+@endsection
+
 @section("breadcrumb")
     <li class="breadcrumb-item active">Inspection Question</li>
 @endsection
@@ -30,8 +36,8 @@
                 <div class="card-header">
                     <h3 class="card-title">Manage Inspection Question
                         @if(checkUserPermission($user_per, 'inspection-question-create'))
-                            <a href="{{url("inspection-question/create")}}" class="btn btn-warning pull-right">Add
-                                Inspection Question</a>
+                            <a href="{{url("inspection-question/create")}}" class="btn btn-warning pull-right">
+                                <i class="fa fa-plus"></i> Add nspection Question</a>
                         @endif
                     </h3>
                 </div>
@@ -46,11 +52,11 @@
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="icon-magnifier"></i>
+                                            <i class="fa fa-search"></i>
                                             <span>Search</span>
                                         </button>
                                         <a href="{{url('inspection-question')}}" style="color: white" class="btn btn-danger">
-                                            <i class="icon-refresh"></i>
+                                            <i class="fa fa-refresh"></i>
                                             <span>Clear</span>
                                         </a>
                                     </div>
@@ -59,7 +65,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>No</th>
@@ -92,6 +98,13 @@
                                     @include('inspection-questions.approve')
                                 </td>
                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                     @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
 {{--                                        <div class="btn-group">--}}
 {{--                                            <button type="button" class="btn btn-success dropdown-toggle"--}}
@@ -115,16 +128,17 @@
 {{--                                            </div>--}}
 {{--                                        </div>--}}
                                        @if(checkUserPermission($user_per, 'inspection-question-update'))
-                                           <a href="{{ url("/inspection-question/".$list->id."/edit") }}"> <span
+                                           <a class="dropdown-item" href="{{ url("/inspection-question/".$list->id."/edit") }}"> <span
                                                        aria-hidden="true" class="fa fa-edit"
-                                                       style="color: #f0ad4e;"></span></a>
+                                                       style="color: #f0ad4e;"></span>
+                                                       @lang('fleet.edit')</a>
                                        @endif
                                        @if(!$list->is_approve)
                                             @if(checkUserPermission($user_per, 'inspection-question-delete'))
-                                                <i>|</i>
-                                                <a data-toggle="modal" href=""
+                                                <a class="dropdown-item" data-toggle="modal" href=""
                                                     data-target="#myModal-{{$list->id}}">
-                                                    <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                    <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39">
+                                                        @lang('fleet.delete')</span>
                                                 </a>
                                             @endif
                                         @endif
@@ -158,6 +172,8 @@
                                             </div>
                                         @endif
                                     @endif
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

@@ -95,6 +95,11 @@
         }
     </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.roles')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('roles') }}"> Roles </a></li>
     <li class="breadcrumb-item active">Add Role</li>

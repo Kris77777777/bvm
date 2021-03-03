@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.customer_report')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item"><a href="#">@lang('menu.reports')</a></li>
 <li class="breadcrumb-item active">@lang('fleet.customerReport')</li>

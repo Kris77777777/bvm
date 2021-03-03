@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.customers')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
@@ -154,6 +159,16 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
+{{--                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>--}}
+                                <label>Gender<h style="color:red">*</h></label><br>
+                                <input type="radio" name="gender" class="flat-red gender" value="1"
+                                       checked required> @lang('fleet.male')&nbsp;
+                                <input type="radio" name="gender" class="flat-red gender"
+                                       value="0" required> @lang('fleet.female')
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
                                 <label>Address<h style="color:red">*</h></label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
@@ -174,23 +189,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-{{--                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>--}}
-                                <label>Gender<h style="color:red">*</h></label><br>
-                                <input type="radio" name="gender" class="flat-red gender" value="1"
-                                       checked required> @lang('fleet.male')<br>
-                                <input type="radio" name="gender" class="flat-red gender"
-                                       value="0" required> @lang('fleet.female')
-                            </div>
-                        </div>
-                    </div>
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-success">Save</button>&nbsp;
                             <a href="{{url('customers')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>
                         </div>
+                    </div>
                 </div>
                 {!! Form::close() !!}
             </div>

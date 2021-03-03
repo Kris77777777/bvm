@@ -63,6 +63,11 @@ input:checked + .slider:before {
 
 </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vehicle_types')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item">{{ link_to_route('vehicle-types.index', __('fleet.vehicle_types'))}}</li>
 <li class="breadcrumb-item active">@lang('fleet.add_vehicle_type')</li>
@@ -90,36 +95,37 @@ input:checked + .slider:before {
     <p>The<b style="color:red;">*</b> field are required</p>
 {!! Form::open(['route' => 'vehicle-types.store','method'=>'post','files'=>true]) !!}
 <div class="row">
- <div class="form-group col-md-6">
- {!! Form::label('vehicletype', __('fleet.vehicle_type'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
- {!! Form::text('vehicletype', null,['class' => 'form-control','required']) !!}
- </div>
+  <div class="form-group col-md-6">
+    {!! Form::label('vehicletype', __('fleet.vehicle_type'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+    {!! Form::text('vehicletype', null,['class' => 'form-control','required']) !!}
+  </div>
 
   <div class="form-group col-md-6">
- {!! Form::label('displayname', __('fleet.displayname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
- {!! Form::text('displayname', null,['class' => 'form-control','required']) !!}
+    {!! Form::label('displayname', __('fleet.displayname'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+    {!! Form::text('displayname', null,['class' => 'form-control','required']) !!}
  </div>
-<div class="form-group col-md-4">
+<div class="form-group col-md-6">
  {!! Form::label('icon', __('fleet.icon_img'), ['class' => 'form-label']) !!}
 <br>
 {{-- {!! Form::file('icon',null,['class' => 'form-control']) !!}--}}
     <input type="file" name="icon" class="form-control" accept=".png, .jpg, .jpeg">
 </div>
- <div class="form-group col-md-4">
+ <div class="form-group col-md-6">
  {!! Form::label('seats', __('fleet.seats'), ['class' => 'form-label']) !!}
  {!! Form::number('seats', null,['class' => 'form-control','min'=>1]) !!}
  </div>
  <div class="form-group col-md-4" style="margin-top: 30px">
   <div class="row">
-  <div class="col-md-3">
+  <div class="col-md-6">
+  <h4>@lang('fleet.isenable')</h4>
   <label class="switch">
     <input type="checkbox" name="isenable" value="1">
     <span class="slider round"></span>
   </label>
 </div>
-<div class="col-md-9" style="margin-top: 5px">
+<!-- <div class="col-md-9" style="margin-top: 5px">
    <h4>@lang('fleet.isenable')</h4>
- </div>
+ </div> -->
 </div>
 </div>
 </div>

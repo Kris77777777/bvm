@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.roles')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item active">Roles</li>
 @endsection
@@ -9,7 +14,7 @@
                 <div class="card-header">
                     <h3 class="card-title">Manage Roles
                         @if(checkUserPermission($user_per, 'role-create'))
-                        <a href="{{ url('roles/create') }}" class="btn btn-warning pull-right">Add Role</a>
+                        <a href="{{ url('roles/create') }}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> Add Role</a>
                         @endif
                     </h3>
                 </div>
@@ -38,11 +43,11 @@
                                     <input type="hidden" name="sort" value="{{request('sort')}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="icon-magnifier"></i>
+                                            <i class="fa fa-search"></i>
                                             <span>Search</span>
                                         </button>
                                         <a href="{{url('roles')}}" style="color: white" class="btn btn-danger">
-                                            <i class="icon-refresh"></i>
+                                            <i class="fa fa-refresh"></i>
                                             <span>Clear</span>
                                         </a>
                                     </div>
@@ -51,7 +56,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
@@ -91,17 +96,25 @@
 {{--                                                        @endif--}}
 {{--                                            </div>--}}
 {{--                                        </div>--}}
-
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
                                         @if(checkUserPermission($user_per, 'role-update'))
-                                            <a href="{{ url("/roles/".$list->id."/edit") }}"> <span
+                                            <a class="dropdown-item" href="{{ url("/roles/".$list->id."/edit") }}"> <span
                                                         aria-hidden="true" class="fa fa-edit"
-                                                        style="color: #f0ad4e;"></span></a>
+                                                        style="color: #f0ad4e;"></span>
+                                                        @lang('fleet.edit')
+                                                    </a>
                                         @endif
                                         @if(checkUserPermission($user_per, 'role-delete') && App\Model\Role::find($list->id)->users->isEmpty())
-                                            <i>|</i>
-                                            <a data-toggle="modal" href=""
+                                            <a class="dropdown-item" data-toggle="modal" href=""
                                                data-target="#myModal-{{$list->id}}"><span aria-hidden="true" class="fa fa-trash"
                                                                                           style="color: #dd4b39"></span>
+                                                                                          @lang('fleet.delete')
                                             </a>
 
                                         @endif
@@ -127,6 +140,8 @@
                                                         </form>
                                                     </div>
                                                 </div>
+                                            </div>
+                                        </div>
                                             </div>
                                         </div>
                                     </td>

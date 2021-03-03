@@ -8,6 +8,11 @@
     </style>
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.daily_inspection_question')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item "><a href="{{ url('/daily-inspection-question') }}"> Daily Inspection Question </a></li>
     <li class="breadcrumb-item active">Edit Daily Inspection Question</li>

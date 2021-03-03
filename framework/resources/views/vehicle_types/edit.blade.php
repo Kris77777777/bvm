@@ -63,6 +63,11 @@ input:checked + .slider:before {
 
 </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vehicle_types')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item">{{ link_to_route('vehicle-types.index', __('fleet.vehicle_types'))}}</li>
 <li class="breadcrumb-item active">@lang('fleet.edit_vehicle_type')</li>

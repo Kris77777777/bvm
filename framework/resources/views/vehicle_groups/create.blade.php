@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vehicle_group')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("vehicle_group.index")}}">@lang('fleet.vehicleGroup') </a></li>
     <li class="breadcrumb-item active">@lang('fleet.createGroup')</li>
@@ -27,7 +32,7 @@
                     {!! Form::hidden('user_id',Auth::user()->id)!!}
 
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="form-group">
                                 {!! Form::label('name',__('fleet.groupName'), ['class' => 'form-label']) !!}<b
                                         style="color: red">*</b>
@@ -42,7 +47,7 @@
 {{--                        </div>--}}
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
 {{--                            <div class="form-group">--}}
 {{--                                {!! Form::label('note',__('fleet.note'), ['class' => 'form-label']) !!}--}}
 {{--                                {!! Form::textarea('note',null,['class'=>'form-control','size'=>'30x3']) !!}--}}
@@ -54,17 +59,16 @@
                         </div>
 
                     </div>
-
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
-                        <a href="{{route("vehicle_group.index")}}">
-                            <button type="button" class="btn btn-secondary">Back</button>
-                        </a>
-
+                    <div class="row">
+                        <div class="col-md-12">
+                            {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                            <a href="{{route("vehicle_group.index")}}">
+                                <button type="button" class="btn btn-secondary">Back</button>
+                            </a>
+                        </div>
                     </div>
                 </div>
+                
             </div>
         </div>
 

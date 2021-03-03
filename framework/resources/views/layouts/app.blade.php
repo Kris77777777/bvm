@@ -249,9 +249,9 @@
                 <strong>@lang('fleet.copyright') &copy; 2017-{{date("Y")}} <a href="https://codingate.com">Codingate
                         technology</a>.</strong>
                 @lang('fleet.all_rights_reserved')
-                <div class="float-right d-none d-sm-inline-block">
+                {{-- <div class="float-right d-none d-sm-inline-block">
                     <b>@lang('fleet.version')</b> 4.0.0
-                </div>
+                </div> --}}
             </footer>
 
             <!-- Control Sidebar -->

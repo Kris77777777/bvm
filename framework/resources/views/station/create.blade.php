@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.stations')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('station')}}">Station</a></li>
     <li class="breadcrumb-item active">New Station</li>
@@ -119,11 +124,13 @@
                                 </div>
                             </div>
                             </div>
-                            <div class="col-md-12">
-                                <button type="submit" id="submitButton" class="btn btn-success">Save</button>
-                                <a href="{{url('station')}}">
-                                    <button type="button" class="btn btn-secondary">Back</button>
-                                </a>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button type="submit" id="submitButton" class="btn btn-success">Save</button>
+                                    <a href="{{url('station')}}">
+                                        <button type="button" class="btn btn-secondary">Back</button>
+                                    </a>
+                                </div>
                             </div>
                             </div>
                         </form>
