@@ -261,7 +261,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
-                                {!! Form::textarea('econtact',null,['class' => 'form-control']) !!}
+                                {!! Form::textarea('econtact',null,['class' => 'form-control', 'rows' => '1']) !!}
                             </div>
                         </div>                        
                     </div>

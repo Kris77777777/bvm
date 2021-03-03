@@ -85,19 +85,27 @@
                                <td class="td">{{$trip_issue->name}}</td>
                                <td class="td">{{$trip_issue->noted}}</td>
                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                    @if(checkUserPermission($user_per, 'trip-issue-update'))
-                                       <a href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span
+                                       <a class="dropdown-item" href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span
                                                    aria-hidden="true"
                                                    class="fa fa-edit"
                                                    style="color: #f0ad4e;"></span>
+                                                   @lang('fleet.edit')
                                        </a>
                                    @endif
                                    @if(checkUserPermission($user_per, 'trip-issue-delete'))
-                                       <i>|</i>
-                                       <a data-id="{{$trip_issue->id}}"
+                                       <a class="dropdown-item" data-id="{{$trip_issue->id}}"
                                           data-toggle="modal" href=""
                                           data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                        style="color: #dd4b39"></span>
+                                                                       @lang('fleet.delete')
                                        </a>
                                    @endif
 {{--                                    <div class="btn-group">--}}
@@ -130,6 +138,8 @@
                                     {!! Form::hidden("id",$trip_issue->id) !!}
 
                                     {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                             @empty

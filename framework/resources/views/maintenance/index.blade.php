@@ -133,19 +133,26 @@
 {{--                                                @endif--}}
 {{--                                            </div>--}}
 {{--                                        </div>--}}
-
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                     @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
                                                 @if(checkUserPermission($user_per, 'maintenance-update'))
-                                                    <a href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
+                                                    <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
                                                                 aria-hidden="true" class="fa fa-edit"
-                                                                style="color: #f0ad4e;"></span></a>
+                                                                style="color: #f0ad4e;"></span>
+                                                                @lang('fleet.edit')</a>
                                                 @endif
                                                 @if(!$list->is_approve)
                                                     @if(checkUserPermission($user_per, 'maintenance-delete'))
-                                                        <i>|</i>
-                                                        <a href="" data-toggle="modal"
+                                                        <a class="dropdown-item" href="" data-toggle="modal"
                                                         data-target="#myModal-{{$list->id}}">
                                                             <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                            @lang('fleet.delete')
                                                         </a>
                                                     @endif
                                                 @endif

@@ -8,6 +8,11 @@
     </style>
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.daily_inspection')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item "><a href="{{ url('/daily-inspection') }}"> Daily Inspection </a></li>
     <li class="breadcrumb-item active">{{ !checkUserPermission($user_per, 'daily-inspection-update') || $data->checked_by || $data->approved_by ? 'Detail' : 'Edit' }} Daily Inspection</li>

@@ -74,14 +74,21 @@
                                <td class="td">{{$station_type->name}}</td>
                                <td class="td">{{$station_type->noted}}</td>
                                <td class="td">
-                                   <a href="{{ url("/station_type/".$station_type->id."/edit")}}">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
+                                   <a class="dropdown-item" href="{{ url("/station_type/".$station_type->id."/edit")}}">
                                        <span aria-hidden="true"
                                              class="fa fa-edit" style="color: #f0ad4e;"></span>
+                                             @lang('fleet.edit')
                                    </a>
-                                   <i>|</i>
-                                   <a href="" data-id="{{$station_type->id}}" data-toggle="modal"
+                                   <a class="dropdown-item" href="" data-id="{{$station_type->id}}" data-toggle="modal"
                                       data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                    style="color: #dd4b39"></span>
+                                                                   @lang('fleet.delete')
                                    </a>
 {{--                                    <div class="btn-group">--}}
 {{--                                        <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">--}}
@@ -106,6 +113,8 @@
                                     {!! Form::hidden("id",$station_type->id) !!}
 
                                     {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

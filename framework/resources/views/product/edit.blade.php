@@ -7,6 +7,11 @@
         }
     </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.products')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url("/product")}}">@lang('fleet.products')</a></li>
     <li class="breadcrumb-item active">Edit Product</li>

@@ -85,6 +85,11 @@
         }
     </style>
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.users')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("users.index")}}"> @lang('fleet.users') </a></li>
     <li class="breadcrumb-item active">@lang('fleet.editUser')</li>

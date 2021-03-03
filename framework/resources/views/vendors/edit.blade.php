@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('menu.vendors')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item"><a href="{{ route("vendors.index")}}"> @lang('fleet.vendors') </a></li>
 <li class="breadcrumb-item active"> @lang('fleet.edit_vendor')</li>

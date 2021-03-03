@@ -68,25 +68,33 @@
                                <td class="td">{{$row->description}}</td>
                                <td class="td" style="text-transform: capitalize;">{{str_replace('_', ' ', $row->type)}}</td>
                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
 
-                                       <a href="{{ url("/discharge/".$row->id."/edit")}}"><span
-                                                   aria-hidden="true"
-                                                   class="fa fa-edit"
-                                                   style="color: #f0ad4e;"></span>
-                                       </a>
+                                            <a class="dropdown-item" href="{{ url("/discharge/".$row->id."/edit")}}"><span
+                                                        aria-hidden="true"
+                                                        class="fa fa-edit"
+                                                        style="color: #f0ad4e;"></span>
+                                                        @lang('fleet.edit')
+                                            </a>
+                                            <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
+                                                data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                            style="color: #dd4b39"></span>
+                                                                            @lang('fleet.delete')
+                                            </a>
 
+                                            {!! Form::open(['url' => 'discharge/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
 
-                                           <i>|</i>
-                                       <a href="" data-id="{{$row->id}}" data-toggle="modal"
-                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                       style="color: #dd4b39"></span>
-                                       </a>
+                                            {!! Form::hidden("id",$row->id) !!}
 
-                                    {!! Form::open(['url' => 'discharge/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
-
-                                    {!! Form::hidden("id",$row->id) !!}
-
-                                    {!! Form::close() !!}
+                                            {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

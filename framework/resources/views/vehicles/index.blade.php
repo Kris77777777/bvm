@@ -123,18 +123,26 @@
                                     @include('vehicles.approve')
                                 </td>
                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                    @if(checkUserPermission($user_per, 'vehicle-update'))
-                                       <a href="{{ url("vehicles/".$row->id."/edit") }}">
+                                       <a class="dropdown-item" href="{{ url("vehicles/".$row->id."/edit") }}">
                                                 <span aria-hidden="true" class="fa fa-edit"
-                                                      style="color: #f0ad4e;"></span></a>
+                                                      style="color: #f0ad4e;"></span>
+                                                      @lang('fleet.edit')</a>
                                    @endif
                                    {!! Form::hidden("id",$row->id) !!}
                                     @if(!$row->is_approve)
                                         @if(checkUserPermission($user_per, 'vehicle-delete'))
-                                            <i>|</i>
-                                            <a data-id="{{$row->id}}" data-toggle="modal"
+                                            <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
                                                 data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"
                                                                                     style="color: #dd4b39"></span>
+                                                                                    @lang('fleet.delete')
                                             </a>
                                         @endif
                                     @endif

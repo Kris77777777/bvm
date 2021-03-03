@@ -1,4 +1,9 @@
 @extends("layouts.app")
+@section("page-tile")
+    <div class="page-title">
+        <h1>@lang('fleet.maps')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item active">@lang('fleet.maps')</li>
 @endsection

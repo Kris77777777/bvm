@@ -84,16 +84,24 @@
                                <td class="td">{{number_format($tank->the_amount_of_oil_in_the_air,2,'.',',')}}L</td>
                                <td class="td">{{number_format($tank->mt,2,'.',',')}}</td>
                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                    @if(checkUserPermission($user_per, 'tank-update'))
-                                       <a href="{{ url("/tank/".$tank->id."/edit")}}">
+                                       <a class="dropdown-item" href="{{ url("/tank/".$tank->id."/edit")}}">
                                            <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span>
+                                           @lang('fleet.edit')
                                        </a>
                                    @endif
                                    @if(checkUserPermission($user_per, 'tank-delete'))
-                                       <i>|</i>
-                                       <a href="" data-id="{{$tank->id}}" data-toggle="modal"
+                                       <a class="dropdown-item" href="" data-id="{{$tank->id}}" data-toggle="modal"
                                           data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                        style="color: #dd4b39"></span>
+                                                                       @lang('fleet.delete')
                                        </a>
                                    @endif
 {{--                                    <div class="btn-group">--}}
@@ -122,6 +130,8 @@
                                     {!! Form::hidden("id",$tank->id) !!}
 
                                     {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

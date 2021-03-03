@@ -96,19 +96,26 @@
                                     @include('vehicle_types.approve')
                                 </td>
                                <td class="td">
-
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
                                    @if(checkUserPermission($user_per, 'vehicle-type-update'))
-                                        <a href="{{url("vehicle-types/".$row->id."/edit") }}"> <span
+                                        <a class="dropdown-item" href="{{url("vehicle-types/".$row->id."/edit") }}"> <span
                                                     aria-hidden="true" class="fa fa-edit"
-                                                    style="color: #f0ad4e;"></span></a>
+                                                    style="color: #f0ad4e;"></span>
+                                                    @lang('fleet.edit')</a>
                                     @endif
                                     {!! Form::hidden("id",$row->id) !!}
                                     @if(!$row->is_approve)
                                         @if(checkUserPermission($user_per, 'vehicle-type-delete'))
-                                            <i>|</i>
-                                            <a href="" data-id="{{$row->id}}" data-toggle="modal"
+                                            <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
                                                 data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash"
                                                                                 style="color: #dd4b39"></span>
+                                                                                @lang('fleet.delete')
                                             </a>
                                         @endif
                                     @endif
@@ -141,6 +148,8 @@
                                     {!! Form::hidden("id",$row->id) !!}
 
                                     {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 </td>
 
 

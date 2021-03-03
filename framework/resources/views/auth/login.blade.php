@@ -27,8 +27,9 @@
   </script>
 
 </head>
-<body class="hold-transition login-page"  style="background-image: url('{{asset('filegs/background_img.jpg')}}'); background-repeat: no-repeat;
-        background-size: 100%;">
+{{-- <body class="hold-transition login-page"  style="background-image: url('{{asset('filegs/background_img.jpg')}}'); background-repeat: no-repeat;
+        background-size: 100%;"> --}}
+<body class="login" style="background: url('{{ asset('assets/images/logo/banner.jpg')  }}') no-repeat center center fixed; background-size: cover;">
 <div class="login-box">
   <div class="login-logo">
     <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}" style="height: 75px;"/> </center>

@@ -155,7 +155,14 @@
                                         @endif
                                 </td>
                                 <td class="td">
-                                    @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete']))
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermissionOr($user_per, ['daily-inspection-update', 'daily-inspection-delete']))
                                         {{--                                        <div class="btn-group">--}}
                                         {{--                                            <button type="button" class="btn btn-success dropdown-toggle"--}}
                                         {{--                                                    data-toggle="dropdown">--}}
@@ -182,52 +189,56 @@
                                         {{--                                                @endif--}}
                                         {{--                                            </div>--}}
                                         {{--                                        </div>--}}
-                                        <a href="{{url('daily-inspection/'.$list->id.'/edit')}}">
-                                            @if(checkUserPermission($user_per, 'daily-inspection-update') && !$list->checked_by && !$list->approved_by)
-                                                <span class="fa fa-edit" style="color:#f0ad4e"></span>
-                                            @else
-                                                <span class="fa fa-info-circle" aria-hidden="true"
-                                                      style="color:#275380"></span>
-                                            @endif
-                                        </a>
-                                        @if(checkUserPermission($user_per, 'daily-inspection-delete') && isset($list->status) != 'approved')
-                                            <i>|</i>
-                                            <a data-toggle="modal" href=""
-                                               data-target="#myModal-{{$list->id}}">
-                                                <span aria-hidden="true" class="fa fa-trash"
-                                                      style="color: #dd4b39"></span>
-                                            </a>
-                                        @endif
-                                        @if(checkUserPermission($user_per, 'daily-inspection-delete') && isset($list->status) != "approved")
-                                            <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                            <button type="button" class="close" data-dismiss="modal">
-                                                                &times;
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            <p>@lang('fleet.confirm_delete')</p>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <form action="{{ url('daily-inspection/' . $list->id) }}"
-                                                                  method="post">
-                                                                @csrf
-                                                                {{ method_field('delete') }}
-                                                                <button class="btn btn-danger" type="sumit"
-                                                                        data-submit="">@lang('fleet.delete')</button>
-                                                                <button type="button" class="btn btn-default"
-                                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                                            </form>
+                                                <a class="dropdown-item" href="{{url('daily-inspection/'.$list->id.'/edit')}}">
+                                                    @if(checkUserPermission($user_per, 'daily-inspection-update') && !$list->checked_by && !$list->approved_by)
+                                                        <span class="fa fa-edit" style="color:#f0ad4e"></span>
+                                                        @lang('fleet.edit')
+                                                    @else
+                                                        <span class="fa fa-info-circle" aria-hidden="true"
+                                                            style="color:#275380"></span>
+                                                            @lang('fleet.edit')
+                                                    @endif
+                                                </a>
+                                                @if(checkUserPermission($user_per, 'daily-inspection-delete') && isset($list->status) != 'approved')
+                                                    <a class="dropdown-item" data-toggle="modal" href=""
+                                                    data-target="#myModal-{{$list->id}}">
+                                                        <span aria-hidden="true" class="fa fa-trash"
+                                                            style="color: #dd4b39"></span>
+                                                            @lang('fleet.delete')
+                                                    </a>
+                                                @endif
+                                                @if(checkUserPermission($user_per, 'daily-inspection-delete') && isset($list->status) != "approved")
+                                                    <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
+                                                        <div class="modal-dialog">
+                                                            <!-- Modal content-->
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                    <button type="button" class="close" data-dismiss="modal">
+                                                                        &times;
+                                                                    </button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <p>@lang('fleet.confirm_delete')</p>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <form action="{{ url('daily-inspection/' . $list->id) }}"
+                                                                        method="post">
+                                                                        @csrf
+                                                                        {{ method_field('delete') }}
+                                                                        <button class="btn btn-danger" type="sumit"
+                                                                                data-submit="">@lang('fleet.delete')</button>
+                                                                        <button type="button" class="btn btn-default"
+                                                                                data-dismiss="modal">@lang('fleet.close')</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    @endif
+                                                @endif
+                                            @endif
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
