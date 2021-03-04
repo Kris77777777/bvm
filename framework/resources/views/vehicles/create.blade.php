@@ -87,7 +87,7 @@
 
 @endsection
 @section('content')
-    <div class="row">
+    <div class="row" id="vehicle_create">
         <div class="col-md-12">
             @if (count($errors) > 0)
                 <div class="alert alert-danger">
@@ -183,20 +183,34 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-body row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {{--                                        fleet.make--}}
-                                    {!! Form::label('make', __('fleet.make'), ['class' => 'col-xs-5 control-label']) !!}
-                                    <b style="color: red">*</b>
 
-                                    <div class="col-xs-6">
-                                        {{--                                    {!! Form::text('make', null,['class' => 'form-control','required']) !!}--}}
-                                        <input type="text" class="form-control" v-model="data.make" required>
-                                    </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label>Vehicle Type <span style="color: red">*</span></label>
+                                    <select id="vehicle_type" name="vehicle_type" class="form-control" 
+                                            style="width: 100%" required v-model="data.vehicle_type">
+                                        <option value="tanker_truck">Tanker Truck</option>
+                                        <option value="prime_mover">Prime Mover</option>
+                                    </select>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                        </div>
+
+                        <div class="card-body row">
+                            {{-- <div class="col-md-6"> --}}
+                                {{-- <div class="form-group"> --}}
+                                    {{--                                        fleet.make--}}
+                                    {{-- {!! Form::label('make', __('fleet.make'), ['class' => 'col-xs-5 control-label']) !!} --}}
+                                    {{-- <b style="color: red">*</b> --}}
+
+                                    {{-- <div class="col-xs-6"> --}}
+                                        {{--                                    {!! Form::text('make', null,['class' => 'form-control','required']) !!}--}}
+                                        {{-- <input type="text" class="form-control" v-model="data.make" required> --}}
+                                    {{-- </div> --}}
+                                {{-- </div> --}}
+                            {{-- </div> --}}
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('type_id', __('fleet.type'), ['class' => 'col-xs-5 control-label']) !!}
                                     <b style="color: red">*</b>
@@ -209,8 +223,8 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
+                            </div> --}}
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
                                 <div class="form-group">
                                     {!! Form::label('year', __('fleet.vehicle_year'), ['class' => 'col-xs-5 control-label']) !!}
                                     <b
@@ -231,7 +245,52 @@
 {{--                                    </div>--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
-                            <div class="col-md-6">
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Vehicle Registration ID</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="vehicle_registration_id" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Chassis/Frame Number</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="chassis_frame_number" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Engine Number</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="engine_number" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Vehicle Weight</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="number" name="vehicle_weight" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Gross Weight</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="number" name="gross_weight" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
                                 <div class="form-group">
                                     {!! Form::label('reg_exp_date',"Calibration Inspection Date", ['class' => 'col-xs-5 control-label required']) !!}
                                     <b style="color: red">*</b>
@@ -246,6 +305,127 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('reg_ins_exp_date',"Calibration Inspection Expiry Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="reg_ins_exp_date" name="register_inspection_expiry_date"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" v-model="data.license_plate" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Maximum Delivery Distance</label>
+                                    <input type="number" v-model="data.maximum_delivery_distance" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('tran_calib_date',"Transportation Calibration Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="tran_calib_date" name="transportation_calibration_date"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('tran_calib_exp_date',"Transportation Calibration Expiry Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="tran_calib_exp_date" name="transportation_calibration_exp_date"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('road_tax_pay_date',"Road Tax Payment Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="road_tax_pay_date" name="road_tax_payment_date"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Fuel Transportation Vehicle ID Number</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="fuel_transportation_number" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('fuel_tran_date',"Fuel Vehicle Transportation ID Issue Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="fuel_tran_date" name="fuel_tran_veh_date"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Pump built-in</label><b style="color: red">*</b>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="radio" id="pump_build_in_1" class="form-check-input" v-model="data.pump_built_in"
+                                                   value="1">Yes
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="radio" class="form-check-input" id="pump_build_in_0" v-model="data.pump_built_in"
+                                                   value="0">No
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Servicing Status <span style="color: red">*</span></label>
+                                    <select id="servicing_status" name="servicing_status" class="form-control" 
+                                            style="width: 100%" required>
+                                        <option value="active">Active</option>
+                                        <option value="disposed">Disposed</option>
+                                    </select>
+                                </div>
+                            </div>
                             {{--                        <div class="col-md-6">--}}
                             {{--                            <div class="form-group">--}}
                             {{--                                <label>Capacity</label><b style="color: red">*</b>--}}
@@ -254,7 +434,7 @@
                             {{--                                </div>--}}
                             {{--                            </div>--}}
                             {{--                        </div>--}}
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('vehicle_image', __('fleet.vehicleImage'), ['class' => 'col-xs-5 control-label']) !!}
                                     <div class="col-xs-6">
@@ -262,7 +442,7 @@
                                                class="form-control" accept=".png, .jpg, .jpeg">
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 {{--                            <div class="col-md-6">--}}
 {{--                                <div class="form-group">--}}
 {{--                                    <div class="row">--}}
@@ -279,7 +459,7 @@
 {{--                                    </div>--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('engine_type', __('fleet.engine'), ['class' => 'col-xs-5 control-label']) !!}
                                     <div class="col-xs-6">
@@ -298,23 +478,14 @@
                                         <input type="number" v-model="data.horse_power" class="form-control">
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
+                            </div> --}}
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     {!! Form::label('vin', __('fleet.vin'), ['class' => 'col-xs-5 control-label']) !!}<b
                                             style="color:red;">*</b>
-                                    <div class="col-xs-6">
+                                    <div class="col-xs-6"> --}}
                                         {{--                                    {!! Form::text('vin', null,['class' => 'form-control','required']) !!}--}}
-                                        <input type="text" v-model="data.vin" class="form-control" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('license_plate', __('fleet.licensePlate'), ['class' => 'col-xs-5 control-label']) !!}
-                                    <b style="color: red">*</b>
-                                    <div class="col-xs-6">
-                                        <input type="text" v-model="data.license_plate" class="form-control" required>
+                                        {{-- <input type="text" v-model="data.vin" class="form-control" required>
                                     </div>
                                 </div>
                             </div>
@@ -325,9 +496,9 @@
                                     <div class="col-xs-6">
                                         <div class="input-group date">
                                             <div class="input-group-prepend"><span class="input-group-text"><i
-                                                            class="fa fa-calendar"></i></span></div>
+                                                            class="fa fa-calendar"></i></span></div> --}}
                                             {{--                                        {!! Form::text('lic_exp_date', null,['class' => 'form-control','required']) !!}--}}
-                                            <input type="text" name="license_expiry_date" id="lic_exp_date"
+                                            {{-- <input type="text" name="license_expiry_date" id="lic_exp_date"
                                                    class="form-control" required>
                                         </div>
                                     </div>
@@ -351,7 +522,7 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 {{--                            <div class="col-md-6">--}}
 {{--                                <div class="form-group">--}}
 {{--                                    {!! Form::label('udf1',__('fleet.add_udf'), ['class' => 'col-xs-5 control-label']) !!}--}}
@@ -366,48 +537,112 @@
 {{--                                    </div>--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Maximum Delivery Distance</label>
-                                    <input type="number" v-model="data.maximum_delivery_distance" class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
                                 <div class="form-group">
                                     <label>Fuel Consumption</label><b style="color: red">*</b>
                                     <input type="number" v-model="data.fuel_consumption" class="form-control">
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
                                 <div class="form-group">
-                                    <label>Pump built-in</label><b style="color: red">*</b>
-                                    <div class="form-check">
-                                        <label class="form-check-label">
-                                            <input type="radio" id="pump_build_in_1" class="form-check-input" v-model="data.pump_built_in"
-                                                   value="1">Yes
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <label class="form-check-label">
-                                            <input type="radio" class="form-check-input" id="pump_build_in_0" v-model="data.pump_built_in"
-                                                   value="0">No
-                                        </label>
+                                    <label>Mileage</label><b style="color: red">*</b>
+                                    <input type="number" name="mileage" v-model="data.Mileage" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('ins_poli_iss_date',"Insurance Policy Issue Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="ins_poli_iss_date" name="ins_policy_issue_date"
+                                                   class="form-control" required>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Scheduled Inspection Interval</label><b style="color: red">*</b>
+                                    <input type="number" name="inspection_interval" v-model="data.inspection_interval" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Next Scheduled Inspection Mileage</label><b style="color: red">*</b>
+                                    <input type="number" name="inspection_mileage" v-model="data.inspection_mileage" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Semitrailer Model</label><b style="color: red">*</b>
+                                    <input type="text" name="semitrailer_model" v-model="data.semitrailer_model" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Semitrailer Brand</label><b style="color: red">*</b>
+                                    <input type="text" name="semitrailer_brand" v-model="data.semitrailer_brand" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Semitrailer Plate Number</label><b style="color: red">*</b>
+                                    <input type="text" name="semitrailer_plate" v-model="data.semitrailer_plate" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    <label>Semitrailer VIN</label>
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="semitrailer_vin" v-model="data.semitrailer_vin" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('semi_manu_year',"Semitrailer Manufacturing Year", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="semi_manu_year" name="semi_manufac_year"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" v-show="data.vehicle_type == 'prime_mover'">
+                                <div class="form-group">
+                                    {!! Form::label('semi_cali_date',"Semitrailer Calibration Date", ['class' => 'col-xs-5 control-label required']) !!}
+                                    <b style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <div class="input-group date">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                            class="fa fa-calendar"></i></span></div>
+                                            <input type="text" id="semi_cali_date" name="semi_calibra_date"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     <label id="pump_consumtion">Pump Consumption (DO)</label><b style="color: red">*</b>
                                     <input type="number" v-model="data.pump_consumption" class="form-control">
                                 </div>
-                            </div>
+                            </div> --}}
                             {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fuel for Mission</label><b style="color: red">*</b>
                                     <input type="text" v-model="fuel_for_mission" id="fuel_for_mission" class="form-control">
                                 </div>
                             </div> --}}
-                            <div style=" margin-bottom: 20px;" class="col-md-12">
+                            <div style=" margin-bottom: 20px;" class="col-md-12" v-show="data.vehicle_type == 'tanker_truck' || data.vehicle_type == 'prime_mover'">
                                 <div class="form-group" style="margin-top: 15px;">
                                     <div class="col-xs-6 col-xs-offset-3">
                                         {{--                                    {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}--}}
@@ -487,7 +722,7 @@
             $('#type_id').select2({placeholder: "Select Vehicle Type"});
             $('#engine_type').select2({placeholder: "Select Engine Type"});
 
-            $('#reg_exp_date, #lic_exp_date').datepicker({
+            $('#reg_exp_date, #lic_exp_date, #reg_ins_exp_date, #tran_calib_date, #tran_calib_exp_date, #road_tax_pay_date, #fuel_tran_date, #ins_poli_iss_date, #semi_manu_year, #semi_cali_date').datepicker({
                 todayHighlight: true,
                 autoclose: true,
                 format: 'dd-mm-yyyy'

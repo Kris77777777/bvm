@@ -1,9 +1,4 @@
 @extends('layouts.app')
-@section("page-tile")
-    <div class="page-title">
-        <h1>@lang('menu.customers')</h1>
-    </div>
-@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
     <li class="breadcrumb-item active"> @lang('fleet.edit_customer')</li>
@@ -207,7 +202,7 @@
                                         <label>Gender<h style="color: red">*</h></label>
                                         <br>
                                         <input type="radio" name="gender" class="flat-red gender" value="1"
-                                               @if($data->gender == 1) checked @endif required> @lang('fleet.male')<br>
+                                               @if($data->gender == 1) checked @endif required> @lang('fleet.male')&nbsp;
 
                                         <input type="radio" name="gender" class="flat-red gender" value="0"
                                                @if($data->gender == 0) checked @endif required> @lang('fleet.female')

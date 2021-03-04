@@ -40,5 +40,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
 
     .js('resources/assets/js/fuel/create','dist/js/fuel')
     .js('resources/assets/js/fuel/edit','dist/js/fuel')
+
+    // Customer
+    .js('resources/assets/js/customer/create','dist/js/customer')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();
