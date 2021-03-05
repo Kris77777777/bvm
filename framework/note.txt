@@ -22,3 +22,6 @@ Add new field :
   Semitrailer VIN,
   Semitrailer Manufacturing Year,
   Semitrailer Calibration Date,
+  Inspection Type,
+  Inspection Date,
+  Vehicle,

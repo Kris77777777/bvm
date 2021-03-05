@@ -11,6 +11,10 @@
     <li class="breadcrumb-item active">Add Schedule Inspection</li>
 @endsection
 
+@section('extra_css')
+    <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
+@endsection
+
 @section('content')
     <div class="row">
         <div class="col-md-12">
@@ -31,7 +35,36 @@
                     <p>The<b style="color:red;">*</b> field are required</p>
                     {!! Form::open(['url' => url('/vehicle-inspection'), 'method'=>'post', 'name' => 'form1']) !!}
                     <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Inspection Type <span style="color: red">*</span></label>
+                                <select id="inspection_type" name="inspection_type" class="form-control" 
+                                        style="width: 100%" required v-model="data.inspection_type">
+                                        <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('ins_date',"Inspection Date", ['class' => 'form-label']) !!}
+                                <b style="color: red">*</b>
+                                <div class="input-group date">
+                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                    class="fa fa-calendar"></i></span></div>
+                                    {!! Form::text('ins_date', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Vehicle <span style="color: red">*</span></label>
+                                <select id="customer_type" name="customer_type" class="form-control" 
+                                        style="width: 100%" required v-model="data.customer_type">
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        {{-- <div class="col-md-6">
                             <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.selectSchedule'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <select id="vehicle_id" name="vehicle_id" class="form-control select2-vehicle" required>
@@ -42,15 +75,15 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
-                        <div class="col-md-6">
+                        </div> --}}
+                        {{-- <div class="col-md-6">
                             <div class="form-group">
                                 <label>Meter Reading (km)</label><b style="color: red">*</b>
                                 <div class="input-group">
                                     {!! Form::number('meter_reading_outgoing', old('meter_reading_outgoing'),['class'=>'form-control', 'required']) !!}
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Note</label>
@@ -96,6 +129,14 @@
 @endsection
 
 @section('script')
+    <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
+    <script type="text/javascript">
+        $('#ins_date').datepicker({
+            todayHighlight: true,
+            autoclose: true,
+            format: 'dd-mm-yyyy'
+        });
+    </script>
     <script>
         $('.selectAll').on('ifChanged', function (event) {
              $(event.target).trigger('change'); 
