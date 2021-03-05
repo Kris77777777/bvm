@@ -50,7 +50,7 @@ class CustomersController extends Controller {
 	}
 
 	public function store(Request $request)
-    {
+	{
 		$validator = Validator::make($request->all(), [
             'customer_no'=>['required',new UniqueCustomerNo],
             'first_name' => 'required',
