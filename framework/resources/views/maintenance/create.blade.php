@@ -41,6 +41,15 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label>Truck License Plate Number</label>
+                                <b style="color: red">*</b>
+                                <select id="truck_license_plate_num" name="truck_license_plate_num" class="form-control" required>
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        {{-- <div class="col-md-6">
+                            <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b
                                         style="color: red">*</b>
                                 <select id="vehicle_id" name="vehicle_id" v-model="vehicle_id" v-select2 class="form-control" required>
@@ -50,7 +59,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
+                        </div> --}}
 {{--                        <div class="col-md-6">--}}
 {{--                            <div class="form-group">--}}
 {{--                                <label>KM Reading</label><b style="color: red">*</b>--}}
@@ -101,6 +110,15 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label>Repair Issue</label>
+                                <b style="color: red">*</b>
+                                <select id="repair_issue" name="repair_issue" class="form-control" required>
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        {{-- <div class="col-md-6">
+                            <div class="form-group">
                                 {!! Form::label('full_payment_date',__('Full Payment Date'), ['class' => 'form-label']) !!}
                                 <div class='input-group'>
                                     <div class="input-group-prepend">
@@ -134,7 +152,7 @@
                                     {!! Form::text('completed_date', null,['class'=>'form-control']) !!}
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="col-md-6">
                             <div class="form-group">
                                 {{-- {!! Form::label('',__('Status'), ['class' => 'form-label']) !!} --}}
@@ -142,16 +160,28 @@
                                 <input type="text" class="form-control" v-model="status" readonly>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
                             <div class="form-group">
                                 <label>Total Amount</label>
                                 <input type="text" class="form-control" v-model="total_amount" readonly>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label>Noted</label>
                                 {!! Form::textarea('note', null,['class' => 'form-control','rows'=>5]) !!}
+                            </div>
+                        </div> --}}
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Maintenance Description</label>
+                                {!! Form::textarea('mainten_desc', null,['class' => 'form-control','rows'=>5]) !!}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Completion Note</label>
+                                {!! Form::textarea('complet_note', null,['class' => 'form-control','rows'=>5]) !!}
                             </div>
                         </div>
 
@@ -161,10 +191,14 @@
                                 <tr>
                                     <th width="1%">No</th>
                                     <th width="15%">Vendor</th>
-                                    <th width="11%">Amount ($)</th>
+                                    <th width="15%">Repair Item</th>
+                                    <th width="15%">Unit Cost</th>
+                                    <th width="15%">Number of Unit</th>
+                                    <th width="15%">Expense</th>
+                                    {{-- <th width="11%">Amount ($)</th>
                                     <th width="20%">Note</th>
                                     <th width="20%">Maintenance Types</th>
-                                    <th width="15%">Reference</th>
+                                    <th width="15%">Reference</th> --}}
                                     <th width="15%">Status</th>
                                     <th width="3%">Action</th>
                                 </tr>
@@ -182,7 +216,8 @@
                                     </td>
                                     <td>
                                         <input class="form-control" type="number" min="0" v-model="item.amount">
-                                    </td><td>
+                                    </td>
+                                    <td>
                                         <textarea class="form-control" v-model="item.note" rows="1" style="resize: vertical">
                                         </textarea>
                                     </td>
@@ -246,6 +281,18 @@
                                         </select>
                                     </td>
                                     <td>
+                                        <input class="form-control" type="text" name="repair_item" id="repair_item">
+                                    </td>
+                                    <td>
+                                        <input class="form-control" type="number" name="unit_cost" id="unit_cost">
+                                    </td>
+                                    <td>
+                                        <input class="form-control" type="number" name="number_of_unit" id="number_of_unit">
+                                    </td>
+                                    <td>
+                                        <input class="form-control" type="number" name="expense" id="expense">
+                                    </td>
+                                    {{-- <td>
                                         <input class="form-control" type="number" min="0" v-model="temp.amount">
                                     </td>
                                     <td>
@@ -287,7 +334,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </td>
+                                    </td> --}}
                                     <td>
                                         <select class="form-control status" v-select2 v-model="temp.status">
                                             <option value="pending">Under Maintenance</option>
@@ -344,6 +391,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             {!! Form::submit('Add Maintenance', ['class' => 'btn btn-success']) !!}&nbsp
+                            <button class="btn btn-success" type="button">Completed</button>&nbsp
                             <a href="{{ url('/maintenance') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>

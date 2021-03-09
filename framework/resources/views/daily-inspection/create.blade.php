@@ -11,6 +11,10 @@
     <li class="breadcrumb-item active">Add Daily Inspection</li>
 @endsection
 
+@section('extra_css')
+    <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
+@endsection
+
 @section('content')
     <div class="row">
         <div class="col-md-12">
@@ -34,6 +38,35 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
+                                <label>Inspection Type <span style="color: red">*</span></label>
+                                <select id="inspection_type" name="inspection_type" class="form-control" 
+                                        style="width: 100%" required v-model="data.inspection_type">
+                                        <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {!! Form::label('ins_date',"Inspection Date", ['class' => 'form-label']) !!}
+                                <b style="color: red">*</b>
+                                <div class="input-group date">
+                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                    class="fa fa-calendar"></i></span></div>
+                                    {!! Form::text('ins_date', null,['class' => 'form-control','required']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Vehicle <span style="color: red">*</span></label>
+                                <select id="customer_type" name="customer_type" class="form-control" 
+                                        style="width: 100%" required v-model="data.customer_type">
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        {{-- <div class="col-md-12">
+                            <div class="form-group">
                                 {!! Form::label('vehicle_id',__('fleet.selectVehicle'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <select id="vehicle_id" name="vehicle_id" class="form-control select2-vehicle" required>
                                     <option value=""></option>
@@ -43,7 +76,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
+                        </div> --}}
 {{--                        <div class="col-md-6">--}}
 {{--                            <div class="form-group">--}}
 {{--                                <label>Registration Number</label><b style="color: red">*</b>--}}
@@ -104,6 +137,7 @@
 @endsection
 
 @section('script')
+    <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
     <script type="text/javascript">
         $(document).ready(function () {
             $(".select2-vehicle").select2({placeholder: 'Select Vehicle'});
@@ -112,6 +146,12 @@
                 checkboxClass: 'icheckbox_flat-green',
                 radioClass: 'iradio_flat-green'
             });
+        });
+
+        $('#ins_date').datepicker({
+            todayHighlight: true,
+            autoclose: true,
+            format: 'dd-mm-yyyy'
         });
 
         <?php if(session()->has('warning')): ?>

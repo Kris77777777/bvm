@@ -97,6 +97,46 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">District<span style="color: red">*</span></label>
+                                    <select id="district" name="district" class="form-control" 
+                                            style="width: 100%" required>
+                                        <option value="">-- Please Select District --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">District Code</label><b
+                                            style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="district_code" required class="form-control"
+                                               placeholder="Enter province code">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Commune<span style="color: red">*</span></label>
+                                    <select id="commune" name="commune" class="form-control" 
+                                            style="width: 100%" required>
+                                        <option value="">-- Please Select Commune --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label">Commune Code</label><b
+                                            style="color: red">*</b>
+                                    <div class="col-xs-6">
+                                        <input type="text" name="district_code" required class="form-control"
+                                               placeholder="Enter province code">
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">Noted</label>

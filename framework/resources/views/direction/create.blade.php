@@ -42,6 +42,24 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Region<h style="color:red">*</h></label>
+                                <input type="text" class="form-control" name="Region" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Main Road<h style="color:red">*</h></label>
+                                <select name="main_road" id="main_road" class="form-control" style="width: 100%" required>
+                                <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <div class="col-md-12">
                             {!! Form::submit(__('Add Route'), ['class' => 'btn btn-success']) !!}
