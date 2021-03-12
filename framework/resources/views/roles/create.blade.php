@@ -161,7 +161,7 @@
                             </ul>
                         </div>
 
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-4 mb-4">
                             {!! Form::submit('Add Role', ['class' => 'btn btn-success', ':readonly' => '!button_submit', '@click' => 'button_submit = false']) !!}
                             <a href="{{ url('roles') }}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>

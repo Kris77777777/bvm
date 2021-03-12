@@ -11,7 +11,9 @@
 @endsection
 @section("page-tile")
     <div class="page-title">
-        <h1>@lang('menu.drivers')</h1>
+        <h1>
+            <i class="nav-icon fas fa-people-carry mr-3"></i>@lang('menu.drivers')
+        </h1>
     </div>
 @endsection
 @section("breadcrumb")

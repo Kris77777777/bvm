@@ -62,7 +62,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-3">
                             {!! Form::submit('Add Inspection Question', ['class' => 'btn btn-success']) !!}&nbsp
                             <a href="{{ url('/inspection-question') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>

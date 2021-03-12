@@ -389,9 +389,8 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-3">
                             {!! Form::submit('Add Maintenance', ['class' => 'btn btn-success']) !!}&nbsp
-                            <button class="btn btn-success" type="button">Completed</button>&nbsp
                             <a href="{{ url('/maintenance') }}">
                                 <button type="button" class="btn btn-secondary">Back</button>
                             </a>

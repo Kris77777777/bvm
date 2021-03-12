@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @section("page-tile")
     <div class="page-title">
-        <h1>@lang('menu.customers')</h1>
+        <h1>
+            <i class="nav-icon fas fa-address-card mr-3"></i>@lang('menu.customers')
+        </h1>
     </div>
 @endsection
 @section("breadcrumb")
@@ -47,7 +49,7 @@
                     </div>
                     <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
+                        <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
                         <tr>
                             <th>No</th>
                             <th style="cursor:pointer;"
@@ -62,7 +64,7 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody id="tbl_body">
+                        <tbody>
                         @forelse($data as $index => $row)
                             <tr>
                                 <td class="td">{{ $data->firstItem() + $index}}</td>

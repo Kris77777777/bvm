@@ -327,7 +327,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
+                        <div class="col-md-12 mt-3 mb-3" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
                             <button type="submit" class="btn btn-success">Save</button>&nbsp;
                             <a href="{{url('customers')}}">
                                 <button type="button" class="btn btn-secondary">Back</button>

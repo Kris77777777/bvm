@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("page-tile")
     <div class="page-title">
-        <h1>@lang('menu.products')</h1>
+        <h1><i class="nav-icon fa fa-cubes mr-3"></i>@lang('menu.products')</h1>
     </div>
 @endsection
 @section("breadcrumb")
@@ -74,7 +74,7 @@
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
-                        <tbody id="tbl_body">
+                        <tbody>
                         @forelse($data as $index => $row)
                             <tr>
                                <td class="td">{{$data->firstItem()+$index}}</td>
