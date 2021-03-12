@@ -169,7 +169,7 @@
                                     <textarea class="form-control" name="noted" v-model="data.noted" rows="5"></textarea>
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-12 mt-3">
                                 <button type="submit" class="btn btn-success">Save</button>
                                 <a href="{{route('fuel.index')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                             </div>

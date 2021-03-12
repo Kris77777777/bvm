@@ -61,7 +61,7 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-3 mb-3">
                             {!! Form::submit(__('Add Route'), ['class' => 'btn btn-success']) !!}
                             <a href="{{url("direction")}}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>

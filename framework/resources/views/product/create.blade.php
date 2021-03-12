@@ -98,7 +98,7 @@
                                     <textarea class="form-control" name="description" value="{{old('descript')}}" rows="5" v-model="product.description" ></textarea>
                                 </div>
                             </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-3 mb-3">
                             <button type="submit" class="btn btn-success" id="submitButton">@lang(('fleet.saveProduct'))</button>
                             <a href="{{url('product')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>

@@ -2,7 +2,7 @@
 
 @section("page-tile")
     <div class="page-title">
-        <h1>@lang('menu.inspection_question_group')</h1>
+        <h1><i class="nav-icon fa fa-briefcase mr-3"></i>@lang('menu.inspection_question_group')</h1>
     </div>
 @endsection
 
@@ -79,7 +79,7 @@
                             <th>Action</th>
                         </tr>
                         </thead>
-                        <tbody id="tbl_body">
+                        <tbody>
                         @forelse($data as $key => $list)
                             <tr>
                                <td class="td">{{ $data->firstItem() + $key }}</td>

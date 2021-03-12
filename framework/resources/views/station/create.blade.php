@@ -235,7 +235,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-12">
+                                <div class="col-md-12 mt-3">
                                     <button type="submit" id="submitButton" class="btn btn-success">Save</button>
                                     <a href="{{url('station')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>

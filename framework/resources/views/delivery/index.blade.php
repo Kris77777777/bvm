@@ -2,7 +2,7 @@
 
 @section("page-tile")
     <div class="page-title">
-        <h1>@lang('menu.delivery')</h1>
+        <h1><i class="nav-icon fas fa-truck mr-3"></i>@lang('menu.delivery')</h1>
     </div>
 @endsection
 
@@ -134,7 +134,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-striped table-bordered table-responsive-stack" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
                             <th>#</th>

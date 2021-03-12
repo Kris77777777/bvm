@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <h1><i class="nav-icon fa fa-id-card mr-3"></i>@lang('menu.drivers')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
 <li class="breadcrumb-item"><a href="#">@lang('menu.reports')</a></li>
 <li class="breadcrumb-item active">@lang('fleet.driverReport')</li>

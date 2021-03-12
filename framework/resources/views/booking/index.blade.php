@@ -2,7 +2,7 @@
 
 @section("page-tile")
     <div class="page-title">
-        <h1>@lang('menu.bookings')</h1>
+        <h1><i class="nav-icon fa fa-address-book mr-3"></i>@lang('menu.bookings')</h1>
     </div>
 @endsection
 

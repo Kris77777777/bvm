@@ -143,7 +143,7 @@
                                     <textarea class="form-control" name="noted" rows="5"></textarea>
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-12 mt-3">
                                 <button type="submit" id="submitButton"class="btn btn-success">Save</button>
                                 <a href="{{url('province')}}">
                                     <button type="button" class="btn btn-secondary">Cancel</button>

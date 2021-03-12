@@ -92,7 +92,7 @@
                                     {{-- <input type="text" class="form-control" name="type" required> --}}
                                 </div>
                             </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-3">
                             <button type="submit" class="btn btn-success" id="submitButton">Save</button>
                             <a href="{{url('discharge')}}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>

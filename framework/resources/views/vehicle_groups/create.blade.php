@@ -60,7 +60,7 @@
 
                     </div>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 mt-3 mb-3">
                             {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
                             <a href="{{route("vehicle_group.index")}}">
                                 <button type="button" class="btn btn-secondary">Back</button>
