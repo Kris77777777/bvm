@@ -98,7 +98,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                {!! Form::label('truck_broken_date',__('Truck Broken Date'), ['class' => 'form-label']) !!}
+                                {!! Form::label('truck_broken_date',__('Truck Broken Date'), ['class' => 'form-label']) !!}<b
+                                style="color:red;">*</b>
                                 <div class='input-group'>
                                     <div class="input-group-prepend">
                                      <span class="input-group-text"><span class="fa fa-calendar"></span>
@@ -174,7 +175,8 @@
                         </div> --}}
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Maintenance Description</label>
+                                <label>Maintenance Description<b
+                                    style="color:red;">*</b></label>
                                 {!! Form::textarea('mainten_desc', null,['class' => 'form-control','rows'=>5]) !!}
                             </div>
                         </div>
@@ -191,9 +193,9 @@
                                 <tr>
                                     <th width="1%">No</th>
                                     <th width="15%">Vendor</th>
-                                    <th width="15%">Repair Item</th>
+                                    <th width="15%">Repair Item<b style="color:red;">*</b></th>
                                     <th width="15%">Unit Cost</th>
-                                    <th width="15%">Number of Unit</th>
+                                    <th width="15%">Number of Unit<b style="color:red;">*</b></th>
                                     <th width="15%">Expense</th>
                                     {{-- <th width="11%">Amount ($)</th>
                                     <th width="20%">Note</th>

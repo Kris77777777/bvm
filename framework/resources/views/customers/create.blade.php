@@ -73,7 +73,7 @@
                         </div>
                         <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
                             <div class="form-group">
-                                <label>Phone<h style="color: red">*</h></label>
+                                <label>Phone Number<h style="color: red">*</h></label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-phone"></i></span>
@@ -84,7 +84,7 @@
                         </div>
                         <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
                             <div class="form-group">
-                                <label>Email</label>
+                                <label>Email Address</label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-envelope"></i></span>
@@ -155,7 +155,7 @@
                                 {!! Form::text('patent_number', null,['class' => 'form-control','required', 'v-model'=>'data.patent_number']) !!}
                             </div>
                         </div>
-                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
+                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer'">
                             <div class="form-group">
                                 <label>ID Type<span style="color: red">*</span></label>
                                 <select id="id_type" name="id_type" class="form-control" 
@@ -165,31 +165,37 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
+                        <div class="col-md-4" v-show="data.customer_type == 'entity_customer'">
+                            <div class="form-group">
+                                <label>Representative Legal ID Type<span style="color: red">*</span></label>
+                                <select id="represent_legal_id_type" name="represent_legal_id_type" class="form-control" 
+                                        style="width: 100%" required>
+                                    <option value="NID">National ID</option>
+                                    <option value="passport">Passport</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4" v-show="data.customer_type == 'entity_customer'">
+                            <div class="form-group">
+                                <label>Representative’s Legal ID Number</label>
+                                <input type="text" name="represent_legal_id_number" id="represent_legal_id_number" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-4" v-show="data.customer_type == 'entity_customer'">
+                            <div class="form-group">
+                                {!! Form::label('represent_legal_id_date', __('Representative’s ID Issue Date'), ['class' => 'form-label']) !!}
+                                <div class="input-group date">
+                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                    class="fa fa-calendar"></i></span></div>
+                                    {!! Form::text('represent_legal_id_date', null,['class' => 'form-control']) !!}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer'">
                             <div class="form-group">
                                 <label>ID Number<span style="color: red">*</span></label>
                                 <div class="input-group">
                                     <input type="text" name="id_number" class="form-control" required value="{{ old('id_number') }}">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
-                            <div class="form-group">
-                                {!! Form::label('id_issued_date', __('fleet.issueDate'), ['class' => 'form-label']) !!}<span style="color: red">*</span>
-                                <div class="input-group date">
-                                    <div class="input-group-prepend"><span class="input-group-text"><i
-                                                    class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('id_issued_date', null,['class' => 'form-control','required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
-                            <div class="form-group">
-                                {!! Form::label('id_expiry_date', __('fleet.expirationDate'), ['class' => 'form-label']) !!}<span style="color: red">*</span>
-                                <div class="input-group date">
-                                    <div class="input-group-prepend"><span class="input-group-text"><i
-                                                    class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('id_expiry_date', null,['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
                         </div>
@@ -298,6 +304,17 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-md-8" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
+                            <div class="form-group">
+                                <label>BIlling Address</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
+                                    </div>
+                                    {!! Form::textarea('billing_address', null,['class' => 'form-control','size'=>'30x4','required']) !!}
+                                </div>
+                            </div>
+                        </div>
                         <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
                             <div class="form-group">
                                 <label>Wholesaler's CID</label>
@@ -320,16 +337,10 @@
                                 {!! Form::text('customer_location_code', null,['class' => 'form-control']) !!}
                             </div>
                         </div>
-                        <div class="col-md-12" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
-                            <div class="form-group">
-                                <label>BIlling Address</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
-                                    </div>
-                                    {!! Form::textarea('billing_address', null,['class' => 'form-control','size'=>'30x4','required']) !!}
-                                </div>
-                            </div>
+                        <div class="col-md-4" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
+                            {!! Form::label('customer_refer', __('Customer Referance'), ['class' => 'form-label','required']) !!}<span style="color: red">*</span>
+                           <br>
+                               <input type="file" name="icon" class="form-control" accept=".png, .jpg, .jpeg">
                         </div>
                         <div class="col-md-12 mt-3 mb-3" v-show="data.customer_type == 'individual_customer' || data.customer_type == 'entity_customer'">
                             <button type="submit" class="btn btn-success">Save</button>&nbsp;
@@ -351,7 +362,7 @@
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer/create.js')) }}"></script>
     <script type="text/javascript">
-        $('#id_issued_date, #id_expiry_date, #contract_expriy_date').datepicker({
+        $('#id_issued_date, #id_expiry_date, #contract_expriy_date, #represent_legal_id_date').datepicker({
             todayHighlight: true,
             autoclose: true,
             format: 'dd-mm-yyyy'

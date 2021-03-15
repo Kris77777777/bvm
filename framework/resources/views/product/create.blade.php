@@ -34,7 +34,7 @@
                     <h3 class="card-title">@lang('menu.addProduct')</h3>
                 </div>
                 <div class="card-body">
-                    <form  method="post" class="form-horizontal" id="product_form" action="{{url('product\store')}}" enctype="multipart/form-data">
+                    {{-- <form  method="post" class="form-horizontal" id="product_form" action="{{url('product\store')}}" enctype="multipart/form-data">
                     <div class="card card-success">
                         <div class="card-header">
                             <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
@@ -70,7 +70,7 @@
                         </div>
                     </div>
                         </div>
-                    </div>
+                    </div> --}}
                         <div class="row card-body">
                             <div class="col-md-4">
                                 <div class="form-group">
