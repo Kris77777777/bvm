@@ -146,52 +146,6 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-{{--                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
-                                    <label>Select Customer<span style="color: red">*</span></label>
-                                    <div class="col-xs-6">
-                                    <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" style="width: 100%" @change='getLocation()'>
-                                        @foreach($customers as $customer)
-                                            <option value='{{$customer->id}}'>{{ $customer->name }}</option>
-                                        @endforeach
-                                    </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Tel<span style="color: red">*</span></label>
-                                    {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-if' => '!customer_id']) !!}
-                                    @foreach($customers as $customer)
-                                        {!! Form::text('customer_tel', $customer->mobno, ['class'=>'form-control', 'readonly', 'required', 'v-else-if' => 'customer_id == ' . $customer->id]) !!}
-                                    @endforeach
-                                    {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-else']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {!! Form::label('expected_at',__('Expected Delivery Date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                    <div class='input-group mb-3 date'>
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
-                                        </div>
-                                        {!! Form::text('expected_at',null,['class'=>'form-control','required']) !!}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Status<span style="color: red">*</span></label>
-                                    <input type="text" id="status" name="status" value="Pending" class="form-control" readonly>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
                                     {!! Form::label('booking_date',__('Booking Date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     <div class='input-group mb-3 date'>
                                         <div class="input-group-prepend">
@@ -208,7 +162,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -220,47 +173,53 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
+{{--                                    {!! Form::label('customer_id',__('fleet.selectCustomer'), ['class' => 'form-label']) !!}--}}
+                                    <label>Select Customer<span style="color: red">*</span></label>
+                                    <div class="col-xs-6">
+                                    <select id="customer_id" name="customer_id" required class="form-control customer-select2" v-select2 v-model="customer_id" style="width: 100%" @change='getLocation()'>
+                                        @foreach($customers as $customer)
+                                            <option value='{{$customer->id}}'>{{ $customer->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label>Station Name</label>
                                     <input type="text" id="station_name" name="station_name" class="form-control">
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Driver Name</label>
-                                    <input type="text" id="driver_name" name="driver_name" class="form-control">
+                                    <select name="driver_name" id="driver_name" class="form-control">
+                                        <option>-- Please Select --</option>
+                                    </select>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Distance</label>
                                     <input type="number" id="distance" name="distance" class="form-control">
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fuel for Mission<span style="color: red">*</span></label>
                                     <input type="text" id="fuel_miss" name="fuel_miss" class="form-control">
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Mission Allowance<span style="color: red">*</span></label>
                                     <input type="number" id="miss_allow" name="miss_allow" class="form-control">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Allowance for Pump<span style="color: red">*</span></label>
-                                    <input type="number" name="allow_pump" id="allow_pump" required class="form-control">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -272,27 +231,46 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Allowance for Pump<span style="color: red">*</span></label>
+                                    <input type="number" name="allow_pump" id="allow_pump" required class="form-control">
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Allowance for City Detour</label>
                                     <input type="number" name="allow_city" id="allow_city" class="form-control">
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Secondary Driver Name</label>
-                                    <input type="number" name="second_driver_name" id="second_driver_name" class="form-control">
+                                    <select name="second_driver_name" id="second_driver_name" class="form-control">
+                                        <option>Mengly</option>
+                                        <option>Saorin</option>
+                                        <option>Lyly</option>
+                                    </select>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Extra mission allowance for Secondary Driver</label>
                                     <input type="number" name="extra_second_driver" id="extra_second_driver" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Specific Offloading Time</label>
+                                    <select name="specific_time" id="specific_time" class="form-control" style="width: 100%">
+                                        <option value="">Day Time Offloading</option>
+                                        <option value="">Night Time Offloading</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -302,17 +280,39 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="row">
+                            {{-- <div class="col-md-6">
+                                <div class="form-group">
+                                    {!! Form::label('expected_at',__('Expected Delivery Date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                    <div class='input-group mb-3 date'>
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"> <span class="fa fa-calendar"></span></span>
+                                        </div>
+                                        {!! Form::text('expected_at',null,['class'=>'form-control','required']) !!}
+                                    </div>
+                                </div>
+                            </div> --}}
+
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Specific Offloading Time</label>
-                                    <select name="specific_time" id="specific_time" class="form-control" style="width: 100%">
-                                        <option value="">-- Please Select --</option>
-                                    </select>
+                                    <label>Status<span style="color: red">*</span></label>
+                                    <input type="text" id="status" name="status" value="Pending" class="form-control" readonly>
                                 </div>
                             </div>
                         </div>
+                        
+                        {{-- <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Tel<span style="color: red">*</span></label>
+                                    {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-if' => '!customer_id']) !!}
+                                    @foreach($customers as $customer)
+                                        {!! Form::text('customer_tel', $customer->mobno, ['class'=>'form-control', 'readonly', 'required', 'v-else-if' => 'customer_id == ' . $customer->id]) !!}
+                                    @endforeach
+                                    {!! Form::text('customer_tel', '', ['class'=>'form-control', 'readonly', 'required', 'v-else']) !!}
+                                </div>
+                            </div>
+                        </div> --}}
 
                         <h3> Orders</h3>
                             <div class="row">

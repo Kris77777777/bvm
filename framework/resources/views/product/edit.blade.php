@@ -174,7 +174,11 @@
                                                             <td>{{ number_format($product->qty,'2','.',',') }}</td>
                                                         </tr>
                                                         <tr>
-                                                            <th width="350px">Actual Stock</th>
+                                                            <th width="350px">Stock Booked for Delivery</th>
+                                                            <td>{{ number_format($product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty'),'2','.',',') }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th width="350px">Available Stock</th>
                                                             <td>{{ number_format($product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty'),'2','.',',') }}</td>
                                                         </tr>
                                                         <tr>
@@ -200,13 +204,13 @@
                                                                 </div>
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        {{-- <tr>
                                                             <th width="350px">Unassigned Stock For Delivery</th>
                                                             <td>{{ number_format($product->qty + $product->inventory_trackings->where('status', 'pending')->sum('qty') - $product->reserve_qty,'2','.',',') }}</td>
-                                                        </tr>
+                                                        </tr> --}}
                                                         @if(checkUserPermission($user_per, 'product-inventory-create'))
                                                             <tr>
-                                                                <th width="350px">Inventory To Add/Subtract<b
+                                                                <th width="350px">Physical Stock Adjustment<b
                                                                             style="color:red;">*</b></th>
                                                                 <td>
                                                                     <input type="number" class="form-control" name="qty"
@@ -214,7 +218,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th width="350px">Note<b style="color:red;">*</b></th>
+                                                                <th width="350px">Adjustment Note<b style="color:red;">*</b></th>
                                                                 <td>
                                                                     <textarea rows="3" class="form-control"
                                                                               value="{{old('note')}}" name="note"

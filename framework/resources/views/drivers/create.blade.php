@@ -48,22 +48,13 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('middle_name', __('fleet.middlename'), ['class' => 'form-label']) !!}
-                                {!! Form::text('middle_name', null,['class' => 'form-control']) !!}
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
 {{--                                {!! Form::label('last_name', __('fleet.lastname'), ['class' => 'form-label required']) !!}--}}
                                 <label>Last Name<h style="color: red">*</h></label>
                                 {!! Form::text('last_name', null,['class' => 'form-control','required']) !!}
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-{{--                                {!! Form::label('vehicle_id',__('fleet.assign_vehicle'), ['class' => 'form-label required']) !!}--}}
                                 <label>Assign Vehicle</label>
                                 <select id="vehicle_id" v-select2 name="vehicle_id" class="form-control">
                                     <option></option>
@@ -76,37 +67,12 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-{{--                                {!! Form::label('address', __('fleet.address'), ['class' => 'form-label required']) !!}--}}
-                                <label>Address<h style="color: red">*</h></label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
-                                    </div>
-                                    {!! Form::text('address', null,['class' => 'form-control','required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-{{--                                {!! Form::label('email', __('fleet.email'), ['class' => 'form-label required']) !!}--}}
-                                <label>Email</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                                    </div>
-{{--                                    {!! Form::email('email', null,['class' => 'form-control','required']) !!}--}}
-                                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}">
-                                </div>
-                            </div>
-                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
 {{--                                {!! Form::label('phone', __('fleet.phone'), ['class' => 'form-label required']) !!}--}}
-                                <label>Phone<h style="color: red">*</h></label>
+                                <label>Phone Number<h style="color: red">*</h></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-phone"></i></span>
@@ -118,31 +84,33 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-{{--                                {!! Form::label('emp_id', __('fleet.employee_id'), ['class' => 'form-label']) !!}--}}
-                                <label>Employee ID<h style="color: red">*</h></label>
-                                {!! Form::text('employee_id', null,['class' => 'form-control','required']) !!}
+{{--                                {!! Form::label('license_number', __('fleet.licenseNumber'), ['class' => 'form-label required']) !!}--}}
+                                <label>License Number<h style="color: red">*</h></label>
+                                {!! Form::text('license_number', null,['class' => 'form-control','required']) !!}
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-{{--                                {!! Form::label('contract_number', __('fleet.contract'), ['class' => 'form-label']) !!}--}}
-                                <label>Contact Number<h style="color: red">*</h></label>
-                                {!! Form::text('contact_number', null,['class' => 'form-control','required']) !!}
+                                <label>License Type <span style="color: red">*</span></label>
+                                <select id="license_type" name="license_type" class="form-control" 
+                                        style="width: 100%" required>
+                                    <option value="">A1 (ក1)</option>
+                                    <option value="">A2 (ក2)</option>
+                                    <option value="">B (ខ)</option>
+                                    <option value="">C (គ)</option>
+                                    <option value="">D1 (ឃ2)</option>
+                                    <option value="">D2 (ឃ២)</option>
+                                    <option value="">BE (ងខ)</option>
+                                    <option value="">CE (ងគ)</option>
+                                    <option value="">DE (ងឃ)</option>
+                                </select>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-{{--                                {!! Form::label('license_number', __('fleet.licenseNumber'), ['class' => 'form-label required']) !!}--}}
-                                <label>License Number<h style="color: red">*</h></label>
-                                {!! Form::text('license_number', null,['class' => 'form-control','required']) !!}
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('issue_date', __('fleet.issueDate'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                {!! Form::label('issue_date', __('License Issue Date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
@@ -152,50 +120,14 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('expiration_date', __('fleet.expirationDate'), ['class' => 'form-label'. 'required']) !!}<b style="color: red">*</b>
+                                {!! Form::label('expiration_date', __('License Expiry Date'), ['class' => 'form-label'. 'required']) !!}<b style="color: red">*</b>
                                 <div class="input-group date">
                                     <div class="input-group-prepend"><span class="input-group-text"><i
                                                     class="fa fa-calendar"></i></span></div>
                                     {!! Form::text('expiration_date', null,['class' => 'form-control','required']) !!}
                                 </div>
                             </div>
-                            
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label>License Type <span style="color: red">*</span></label>
-                                <select id="license_type" v-select2 name="license_type" class="form-control" 
-                                        style="width: 100%" required>
-                                    <option></option>
-                                    <option value="general">General</option>
-                                   
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('start_date', __('fleet.join_date'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                <div class="input-group date">
-                                    <div class="input-group-prepend"><span class="input-group-text"><i
-                                                    class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('start_date', null,['class' => 'form-control','required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('end_date', __('fleet.leave_date'), ['class' => 'form-label']) !!}
-                                <div class="input-group date">
-                                    <div class="input-group-prepend"><span class="input-group-text"><i
-                                                    class="fa fa-calendar"></i></span></div>
-                                    {!! Form::text('end_date', null,['class' => 'form-control']) !!}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
                                 {!! Form::label('password', __('fleet.password'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
@@ -206,6 +138,8 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Confirm Password</label><b style="color: red">*</b>
@@ -218,38 +152,6 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<b style="color: red">*</b><br>
-                                <input type="radio" name="gender" class="flat-red gender" value="1"
-                                       checked required> @lang('fleet.male')&nbsp;
-                                <input type="radio" name="gender" class="flat-red gender"
-                                       value="0" required> @lang('fleet.female')
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('driver_image', __('fleet.driverImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                {{--                                {!! Form::file('driver_image',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="driver_image" class="form-control" accept=".png, .jpg, .jpeg" required>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('documents', __('fleet.documents'), ['class' => 'form-label']) !!}
-                                {{--                                {!! Form::file('documents',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" class="form-control" name="documents">
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                {!! Form::label('license_image', __('fleet.licenseImage'), ['class' => 'form-label']) !!}<b style="color: red">*</b>
-                                {{--                                {!! Form::file('license_image',null,['class' => 'form-control','required']) !!}--}}
-                                <input type="file" name="license_image" class="form-control" accept=".png, .jpg, .jpeg" required>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group">
                                 <label>Employment Status <span style="color: red">*</span></label>
                                 <select id="employment_status" v-select2 name="employment_status" class="form-control" style="width: 100%" required>
                                     <option></option>
@@ -257,13 +159,25 @@
                                     <option value="desmissed">Desmissed</option>
                                 </select>
                             </div>
-                        </div>    
+                        </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                {!! Form::label('econtact', __('fleet.emergency_details'), ['class' => 'form-label']) !!}
-                                {!! Form::textarea('econtact',null,['class' => 'form-control', 'rows' => '1']) !!}
+                                {!! Form::label('gender', __('fleet.gender') , ['class' => 'form-label']) !!}<br>
+                                <input type="radio" name="gender" class="flat-red gender" value="1"
+                                       checked required> @lang('fleet.male')&nbsp;
+                                <input type="radio" name="gender" class="flat-red gender"
+                                       value="0" required> @lang('fleet.female')
                             </div>
-                        </div>                        
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                {!! Form::label('driver_refer', __('Driver Referance'), ['class' => 'form-label','required']) !!}<span style="color: red">*</span>
+                           <br>
+                               <input type="file" name="icon" class="form-control" accept=".png, .jpg, .jpeg">
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 mt-3 mb-3">
@@ -291,7 +205,7 @@
         $(document).ready(function () {
             $('.code').select2();
             $('#vehicle_id').select2({placeholder: 'Select Vehicle'});
-            $('#license_type').select2({placeholder: 'Select License Type'});
+            // $('#license_type').select2({placeholder: 'Select License Type'});
             $('#employment_status').select2({placeholder: 'Select Employment Status'});
             $("#first_name").focus();
             $('#end_date').datepicker({

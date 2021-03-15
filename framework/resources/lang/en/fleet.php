@@ -467,7 +467,7 @@ return [
 	'engine' => 'Vehicle Engine Type',
 	'horsePower' => 'Vehicle Horse Power',
 	'color' => 'Color',
-	'licensePlate' => 'License Plate',
+	'licensePlate' => 'License Plate Number',
 	'service' => 'In Service?',
 	'saveVehicle' => 'Save Vehicle',
 	'acquisitionCategories' => 'Acquisition Categories',
