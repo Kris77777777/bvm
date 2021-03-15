@@ -70,6 +70,15 @@ table.tbl-maintenance tr.breakrow:nth-child(4n-1) {
   background-color: #ffffff;
 }
 
+.icons {
+  border: 1px solid #000;
+  border-radius: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
 table.tbl-delivery tr.breakrow:nth-child(4n-1) {
   background-color: #ffffff;
 }
