@@ -73,9 +73,3 @@ table.tbl-maintenance tr.breakrow:nth-child(4n-1) {
 table.tbl-delivery tr.breakrow:nth-child(4n-1) {
   background-color: #ffffff;
 }
-
-.fa-lock-padding {
-  background-color: red;
-  padding-right: 15px;
-  padding-left: 15px;
-}
