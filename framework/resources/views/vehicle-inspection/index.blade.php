@@ -2,7 +2,7 @@
 
 @section("page-tile")
     <div class="page-title">
-        <h1><i class="nav-icon fa fa-briefcase mr-3"></i>@lang('menu.schedule_inspection')</h1>
+        <h1><i class="nav-icon fa fa-briefcase mr-3 mb-3" style="font-size: 26px"></i>@lang('menu.schedule_inspection')</h1>
     </div>
 @endsection
 
