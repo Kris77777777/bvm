@@ -2,7 +2,7 @@
 
 @section("page-tile")
     <div class="page-title">
-        <h1><i class="nav-icon fa fa-cogs mr-3"></i>@lang('menu.maintenance')</h1>
+        <h1><i class="nav-icon fa fa-cogs mr-3 mb-3" style="font-size: 26px"></i>@lang('menu.maintenance')</h1>
     </div>
 @endsection
 
@@ -66,7 +66,7 @@
                         </div>
                     </div>
                     <br>
-                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
+                    <table class="tbl-maintenance table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>#</th>

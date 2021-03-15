@@ -2,7 +2,7 @@
 @section("page-tile")
     <div class="page-title">
         <h1>
-            <i class="nav-icon fa fa-key mr-3"></i>@lang('menu.roles')
+            <i class="nav-icon fa fa-key mr-3 mb-3" style="font-size: 25px"></i>@lang('menu.roles')
         </h1>
     </div>
 @endsection

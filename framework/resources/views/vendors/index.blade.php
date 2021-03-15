@@ -1,7 +1,7 @@
 @extends("layouts.app")
 @section("page-tile")
     <div class="page-title">
-        <h1><i class="nav-icon fa fa-cube mr-3"></i>@lang('menu.vendors')</h1>
+        <h1><i class="nav-icon fa fa-cube mr-3 mb-3"></i>@lang('menu.vendors')</h1>
     </div>
 @endsection
 @section("breadcrumb")

@@ -32,7 +32,7 @@
 <body class="login" style="background: url('{{ asset('assets/images/logo/banner.jpg')  }}') no-repeat center center fixed; background-size: cover;">
 <div class="login-box">
   <div class="login-logo">
-    <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}" style="height: 75px;"/> </center>
+    <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}" style="height: 100px;"/> </center>
   </div>
   <!-- /.login-logo -->
   <div class="card">
@@ -57,7 +57,7 @@
         <div class="form-group has-feedback">
           <div class="input-group {{ $errors->has('password') ? ' has-error' : '' }}">
           <div class="input-group-prepend">
-            <span class="fa fa-lock form-control-feedback input-group-text"></span>
+            <span class="fa fa-lock form-control-feedback input-group-text pr-3 pl-3"></span>
           </div>
           <input type="password" class="form-control" placeholder="Password" id="password" name="password" required>
             @if ($errors->has('password'))

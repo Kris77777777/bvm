@@ -13,7 +13,7 @@
 @section("page-tile")
     <div class="page-title">
         <h1>
-            <i class="nav-icon fa fa-truck mr-3"></i>@lang('menu.vehicles')
+            <i class="nav-icon fa fa-truck mr-3 mb-3"></i>@lang('menu.vehicles')
         </h1>
     </div>
 @endsection

@@ -2,7 +2,7 @@
 @section("page-tile")
     <div class="page-title">
         <h1>
-            <i class="nav-icon fa fa-users mr-3"></i>@lang('menu.users')
+            <i class="nav-icon fa fa-user mr-3 mb-3" style="font-size: 25px"></i>@lang('menu.users')
         </h1>
     </div>
 @endsection
