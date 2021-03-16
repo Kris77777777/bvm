@@ -35,9 +35,68 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
-                    <div class="row">
+
+                    <div class="row card-body">
+                        <div class="col-md-12">
+                            <div class="card card-success collapsed-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">
+                                        Search
+                                        <span class="pull-right" style="cursor: pointer;"
+                                                        data-widget="collapse" data-toggle="tooltip" title=""
+                                                        data-original-title="Collapse">
+                                                    <i class="fa fa-chevron-down"></i></span>
+                                    </h3>
+                                </div>
+                                <div class="card-body table-responsive" style="display: none">
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <label for="">Vehicle Model</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="">Vehicle Type</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="">Vehicle Brand</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <label for="">License Plate Number</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="">Approved By</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2" style="margin-left: 1320px;">
+                                        <div class="col-md-12">
+                                            <div class="input-group">
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                        <i class="fa fa-search"></i>
+                                                        <span>Search</span>
+                                                    </button>&nbsp;
+                                                    <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                        <i class="fa fa-refresh"></i>
+                                                        <span>Clear</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- <div class="row">
                         <div class="col-md-7"></div>
-                        <div class="col-md-5" >
+                        <div class="col-md-5">
                             <form action="{{url('vehicles')}}" method="GET" class="form-inline pull-right" id="search_form">
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Vehicle Model">
@@ -56,16 +115,13 @@
                                 </div>
                             </form>
                         </div>
-                    </div>
+                    </div> --}}
                     <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>No</th>
                             <th>@lang('fleet.vehicleImage')</th>
-                            <th  style="cursor:pointer;"
-                                 class="{{ getClassSorting('make', request('order'), request('sort')) }}"
-                                 onclick="location.href = '{{ getUrlOrderAndSort('make', request('order'), request('sort')) }}';">@lang('fleet.make')</th>
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('model', request('order'), request('sort')) }}"
                                  onclick="location.href = '{{ getUrlOrderAndSort('model', request('order'), request('sort')) }}';">@lang('fleet.model')</th>
@@ -78,7 +134,6 @@
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('license_plate', request('order'), request('sort')) }}"
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
-                            <th>@lang('fleet.group')</th>
                             <th>Booking Status</th>
                             <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
@@ -97,15 +152,10 @@
                                         <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
                                     @endif
                                 </td>
-                               <td class="td">{{$row->make}}</td>
                                <td class="td">{{$row->model}}</td>
                                <td class="td">{{$row->types ? $row->types->displayname : ""}}</td>
                                <td class="td">{{$row->brand ?? ''}}</td>
                                <td class="td">{{$row->license_plate}}</td>
-                               <td class="td">
-                                    {{$row->group['name']}}
-                                </td>
-
                                <td class="td">
                                     {{-- @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
                                         Booked

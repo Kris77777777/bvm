@@ -77,6 +77,7 @@
 @endsection
 @section("page-tile")
     <div class="page-title">
+        <i class="nav-icon fa fa-truck float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.vehicles')</h1>
     </div>
 @endsection
@@ -108,7 +109,7 @@
                     <form action="#" method="post" @submit.prevent="submit" id="vehicle_form">
                         {!! Form::hidden('user_id',Auth::user()->id) !!}
 
-                        <div class="nav-tabs-custom">
+                        {{-- <div class="nav-tabs-custom">
                             <ul class="nav nav-pills custom">
                                 <li class="nav-item"><a class="nav-link active" href="#info-tab"
                                                         data-toggle="tab"> @lang('fleet.general_info') <i
@@ -128,7 +129,6 @@
                             <div class="tab-pane active" id="info-tab">
                                 <form action="#" method="POST" @submit.prevent="submit" id="vehicle_form">
                                 {!! Form::hidden('user_id',Auth::user()->id) !!}
-                                {{-- {!! Form::hidden('id',$vehicle->id) !!} --}}
                                 <div class="card card-success">
                                     <div class="card-header">
                                         <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
@@ -261,7 +261,7 @@
     
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
 
                         
 

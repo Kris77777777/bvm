@@ -2,6 +2,7 @@
 
 @section("page-tile")
     <div class="page-title">
+        <i class="nav-icon fa fa-briefcase float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.schedule_inspection')</h1>
     </div>
 @endsection
@@ -40,7 +41,8 @@
                                 <label>Inspection Type <span style="color: red">*</span></label>
                                 <select id="inspection_type" name="inspection_type" class="form-control" 
                                         style="width: 100%" required v-model="data.inspection_type">
-                                        <option value="">-- Please Select --</option>
+                                        <option value="">Schedule Inspection</option>
+                                        <option value="">Daily Inspection</option>
                                 </select>
                             </div>
                         </div>

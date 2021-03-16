@@ -1,4 +1,10 @@
 @extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <i class="nav-icon fa fa-address-card float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.customers')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
     <li class="breadcrumb-item active"> @lang('fleet.edit_customer')</li>
