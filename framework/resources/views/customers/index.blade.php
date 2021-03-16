@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section("page-tile")
-    <i class="nav-icon fa fa-address-card float-left icons mt-2 mr-3" style="font-size: 27px;"></i>
+    <i class="nav-icon fa fa-address-card float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
     <div class="page-title">
         <h1>
             @lang('menu.customers')

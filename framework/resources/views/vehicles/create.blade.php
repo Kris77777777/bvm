@@ -107,7 +107,165 @@
                     {{--                    {!! Form::open(['route' => 'vehicles.store','files'=>true, 'method'=>'post','class'=>'form-horizontal','id'=>'vehicle_form']) !!}--}}
                     <form action="#" method="post" @submit.prevent="submit" id="vehicle_form">
                         {!! Form::hidden('user_id',Auth::user()->id) !!}
-                        <div class="card card-success">
+
+                        <div class="nav-tabs-custom">
+                            <ul class="nav nav-pills custom">
+                                <li class="nav-item"><a class="nav-link active" href="#info-tab"
+                                                        data-toggle="tab"> @lang('fleet.general_info') <i
+                                                class="fa"></i></a></li>
+                                <li class="nav-item"><a class="nav-link" href="#insurance"
+                                                        data-toggle="tab"> @lang('fleet.insurance') <i class="fa"></i></a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="#compartment"
+                                                        data-toggle="tab">Compartment <i class="fa"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-content">
+                            <br>
+                            <p>The<b style="color: red">*</b> field are required</p>
+                            <div class="tab-pane active" id="info-tab">
+                                <form action="#" method="POST" @submit.prevent="submit" id="vehicle_form">
+                                {!! Form::hidden('user_id',Auth::user()->id) !!}
+                                {{-- {!! Form::hidden('id',$vehicle->id) !!} --}}
+                                <div class="card card-success">
+                                    <div class="card-header">
+                                        <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="nav-tabs-custom">
+                                            <ul class="nav nav-pills custom">
+                                                <li class="nav-item"><a class="nav-link active" href="#english-tab"
+                                                                        data-toggle="tab">English<i
+                                                                class="fa"></i></a></li>
+                                                <li class="nav-item"><a class="nav-link" href="#khmer-tab"
+                                                                        data-toggle="tab">Khmer<i
+                                                                class="fa"></i></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p>The<b style="color:red;">*</b> field are required</p>
+                                        <div class="tab-content">
+                                            <div class="tab-pane active" id="english-tab">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            {!! Form::label('model', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+    
+                                                            <div class="col-xs-6">
+                                                             <input type="text" class="form-control" v-model="data.model" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            {!! Form::label('brand', __('fleet.brands'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                                            <div class="col-xs-6">
+                                                            <input type="text" class="form-control" v-model="data.brand" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane" id="khmer-tab">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            {!! Form::label('model_kh', __('fleet.model'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+    
+                                                            <div class="col-xs-6">
+                                                            <input type="text" v-model="data.model_kh" class="form-control" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            {!! Form::label('brand_kh', __('fleet.brands'), ['class' => 'col-xs-5 control-label']) !!}<b style="color:red;">*</b>
+                                                            <div class="col-xs-6">
+                                                                 <input type="text" v-model="data.brand_kh" class="form-control">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="insurance">
+                                <div class="row card-body">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label class="control-label">Insurance Number<b style="color: red">*</b></label>
+                                            <input type="text" name="ins_number" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="documents" class="control-label">@lang('fleet.inc_doc')
+                                            </label>
+                                            <a href="#" target="_blank"></a>
+                                            {!! Form::file('documents',null,['class' => 'form-control']) !!}
+                                        </div>
+            
+                                        <div class="form-group">
+                                            <label>Insurance Expiration Date<b style="color: red">*</b></label>
+                                            <div class="input-group date">
+                                                <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="fa fa-calendar"></i></span></div>
+                                                <input type="text" name="ins_exp_date" class="form-control" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style=" margin-bottom: 20px;">
+                                    <div class="form-group" style="margin-top: 15px;">
+            
+                                        {!! Form::submit(__('Save'), ['class' => 'btn btn-success']) !!}
+                                        <a href="{{url("vehicles")}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                                    </div>
+                                </div>
+                                {!! Form::close() !!}
+                            </div>
+                            <div class="tab-pane " id="compartment">
+                                <div class="row card-body">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label>Vehicle Compartment</label>
+                                            <table class="table">
+                                                <thead>
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Compartment Name</th>
+                                                    <th>Capacity</th>
+                                                    <th>Booking Status</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                        <tr>
+                                                            <td>1</td>
+                                                            <td>Golden</td>
+                                                            <td>10</td>
+                                                            <td>Booked Free</td>
+                                                            <td>
+                                                                <a href="#" class="fa fa-edit"></a> |
+                                                                <a href="#" class="fa fa-trash" style="color: red"></a>
+                                                            </td>
+                                                        </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <a href="#">
+                                            <button class="btn btn-success"><i class="fa fa-plus-square" style="font-size:18px;"></i>&nbsp;Add New</button></a>
+                                    </div>
+    
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                        {{-- <div class="card card-success"> --}}
                             {{-- <div class="card-header">
                                 <i class="fa fa-globe"></i>&nbsp;&nbsp;<span>Language</span>
                             </div>
@@ -182,7 +340,7 @@
                                     </div>
                                 </div>
                             </div> --}}
-                        </div>
+                        {{-- </div> --}}
 
                         <div class="row">
                             <div class="col-md-12">

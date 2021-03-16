@@ -2,7 +2,8 @@
 
 @section("page-tile")
     <div class="page-title">
-        <h1><i class="nav-icon fa fa-cogs mr-3 mb-3" style="font-size: 26px"></i>@lang('menu.maintenance')</h1>
+        <i class="nav-icon fa fa-cogs float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.maintenance')</h1>
     </div>
 @endsection
 

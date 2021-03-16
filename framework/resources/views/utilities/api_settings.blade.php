@@ -70,7 +70,8 @@ input:checked + .slider:before {
 @endsection
 @section("page-tile")
     <div class="page-title">
-        <h1><i class="nav-icon fa fa-gear mr-3 mb-3"></i>@lang('menu.api_settings')</h1>
+        <i class="nav-icon fa fa-gear float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.api_settings')</h1>
     </div>
 @endsection
 @section("breadcrumb")
