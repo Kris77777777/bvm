@@ -4,7 +4,8 @@
 @endsection
 @section("page-tile")
     <div class="page-title">
-        <h1><i class="nav-icon fa fa-cubes mr-3 mb-3" style="font-size: 26px"></i>@lang('menu.vendor_report')</h1>
+        <i class="nav-icon fa fa-cubes float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.vendor_report')</h1>
     </div>
 @endsection
 @section("breadcrumb")

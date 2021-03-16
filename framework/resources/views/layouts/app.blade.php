@@ -227,7 +227,7 @@
                             <div class="col-sm-12">
                                 <ol class="breadcrumb float-left">
                                     @if(!(Request::is('/')))
-                                        <li class="breadcrumb-item"><a href="{{ url('/')}}">@lang('fleet.home')</a></li>
+                                        <li class="breadcrumb-item"><a href="{{ url('/')}}"  style="margin-left: -5px">@lang('fleet.home')</a></li>
                                     @endif
                                     @yield('breadcrumb')
                                 </ol>

@@ -12,8 +12,9 @@
 @endsection
 @section("page-tile")
     <div class="page-title">
+        <i class="nav-icon fa fa-truck float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i> 
         <h1>
-            <i class="nav-icon fa fa-truck mr-3 mb-3"></i>@lang('menu.vehicles')
+            @lang('menu.vehicles')
         </h1>
     </div>
 @endsection

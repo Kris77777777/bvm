@@ -1,7 +1,8 @@
 @extends("layouts.app")
 @section("page-tile")
+    <i class="nav-icon fa fa-map float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>  
     <div class="page-title">
-      <h1><i class="nav-icon fa fa-map mr-3 mb-3" style="font-size: 25px"></i>@lang('fleet.maps')</h1>
+      <h1>@lang('fleet.maps')</h1>
     </div>
 @endsection
 @section("breadcrumb")
