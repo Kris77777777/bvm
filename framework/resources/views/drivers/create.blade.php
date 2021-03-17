@@ -10,6 +10,7 @@
 @endsection
 @section("page-tile")
     <div class="page-title">
+        <i class="nav-icon fas fa-people-carry float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.drivers')</h1>
     </div>
 @endsection

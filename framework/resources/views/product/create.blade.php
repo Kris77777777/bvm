@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section("page-tile")
     <div class="page-title">
+        <i class="nav-icon fa fa-cubes float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.products')</h1>
     </div>
 @endsection
@@ -34,7 +35,7 @@
                     <h3 class="card-title">@lang('menu.addProduct')</h3>
                 </div>
 
-                <div class="card-body">
+                {{-- <div class="card-body">
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-pills custom">
                             <li class="nav-item"><a class="nav-link active" href="#info-tab"
@@ -253,7 +254,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="card-body">
                     {{-- <form  method="post" class="form-horizontal" id="product_form" action="{{url('product\store')}}" enctype="multipart/form-data">
@@ -302,14 +303,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="col-xs-5 control-label">@lang('fleet.product_code')</label><b style="color: red">*</b>
                                     <div class="col-xs-6">
                                         <input type="text" name="code" value="{{old('code')}}" required class="form-control" placeholder="Enter code" required >
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-md-4">
                                 <label>Image</label>
                                 <input type="file" name="image" class="form-control" value="{{old('image')}}"  accept=".png, .jpg, .jpeg">

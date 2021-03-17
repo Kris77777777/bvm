@@ -8,6 +8,12 @@
     </style>
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/bootstrap-datetimepicker.min.css')}}">
 @endsection
+@section("page-tile")
+    <div class="page-title">
+        <i class="nav-icon fas fa-truck float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.delivery')</h1>
+    </div>
+@endsection
 @section("breadcrumb")
     <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">Delivery</a></li>
     <li class="breadcrumb-item active">Edit</li>

@@ -4,6 +4,7 @@
 @endsection
 @section("page-tile")
     <div class="page-title">
+        <i class="nav-icon fa fa-address-book float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.bookings')</h1>
     </div>
 @endsection

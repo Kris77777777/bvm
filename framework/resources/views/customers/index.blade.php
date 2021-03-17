@@ -26,7 +26,63 @@
                     {{--                  </h3>--}}
                 </div>
                 <div class="card-body table-responsive">
-                    <div class="row">
+                    
+                    <div class="row card-body">
+                        <div class="col-md-12">
+                            <div class="card card-success collapsed-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">
+                                        Search
+                                        <span class="pull-right" style="cursor: pointer;"
+                                                        data-widget="collapse" data-toggle="tooltip" title=""
+                                                        data-original-title="Collapse">
+                                                    <i class="fa fa-chevron-down"></i></span>
+                                    </h3>
+                                </div>
+                                <div class="card-body table-responsive" style="display: none">
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <label for="">Name</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="">Email Address</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="">Phone Number</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <label for="">Approved By</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2" style="margin-left: 1330px;">
+                                        <div class="col-md-12">
+                                            <div class="input-group">
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                        <i class="fa fa-search"></i>
+                                                        <span>Search</span>
+                                                    </button>&nbsp;
+                                                    <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                        <i class="fa fa-refresh"></i>
+                                                        <span>Clear</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     
+
+                    {{-- <div class="row">
                         <div class="col-md-7"></div>
                         <div class="col-md-5" >
                             <form action="{{url('customers')}}" method="GET" class="form-inline pull-right" id="search_form">
@@ -47,18 +103,18 @@
                                 </div>
                             </form>
                         </div>
-                    </div>
+                    </div> --}}
                     <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
                         <tr>
                             <th>No</th>
+                            <th>Image</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
-                            <th>@lang('fleet.address')</th>
                             <th>Created By</th>
                             <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
@@ -69,10 +125,10 @@
                         @forelse($data as $index => $row)
                             <tr>
                                 <td class="td">{{ $data->firstItem() + $index}}</td>
+                                <td><img src="{{ asset("img/no-user.jpg") }}" alt="" height="70px" width="70px"></td>
                                 <td class="td">{{$row->name}}</td>
                                 <td class="td">{{$row->email}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>
-                                <td class="td">{{$row->getMeta('address')}}</td>
                                 <td>{{ $row->creator->name ?? 'N\A' }}</td>
                                 <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">

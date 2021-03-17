@@ -25,7 +25,56 @@
                    </h3>
                </div>
                <div class="card-body">
-                   <div class="row">
+
+                <div class="row card-body">
+                    <div class="col-md-12">
+                        <div class="card card-success collapsed-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    Search
+                                    <span class="pull-right" style="cursor: pointer;"
+                                                    data-widget="collapse" data-toggle="tooltip" title=""
+                                                    data-original-title="Collapse">
+                                                <i class="fa fa-chevron-down"></i></span>
+                                </h3>
+                            </div>
+                            <div class="card-body table-responsive" style="display: none">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <label for="">Vehicle</label>
+                                        <input type="text" name="name" class="form-control">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="">Check By</label>
+                                        <input type="text" name="name" class="form-control">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="">Approved By</label>
+                                        <input type="text" name="name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row mb-2" style="margin-left: 1320px;">
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                    <i class="fa fa-search"></i>
+                                                    <span>Search</span>
+                                                </button>&nbsp;
+                                                <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                    <i class="fa fa-refresh"></i>
+                                                    <span>Clear</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                   {{-- <div class="row">
                        <div class="col-md-6"></div>
                        <div class="col-md-6" >
                            <form action="{{route('fuel.index')}}" method="GET" class="form-inline pull-right" id="search_form">
@@ -45,7 +94,7 @@
                                </div>
                            </form>
                        </div>
-                   </div>
+                   </div> --}}
                    <br>
                    <table class="table table-bordered table-striped table-responsive-stack" id="tableOne">
                        <thead>
@@ -101,7 +150,7 @@
                                                @else
                                                    <span class="fa fa-info-circle" aria-hidden="true"
                                                          style="color:#275380"></span>
-                                                         @lang('fleet.edit')
+                                                         @lang('fleet.detail')
                                                @endif
                                                 </a>
                                            {{-- @if(checkUserPermission($user_per, 'fuel-delete'))
