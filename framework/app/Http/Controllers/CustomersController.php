@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use DB;
 use Validator;
+use App\Model\User;
 use App\Core\MediaLib;
 use App\Model\Commune;
 use App\Model\Village;
@@ -29,28 +30,38 @@ class CustomersController extends Controller {
 
 	public function index()
     {
-        $only_columns = ['name'];
+        $only_columns = ['name', 'phone_number', 'email', 'approved_by'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $search = request()->search;
+		$search = request()->search;
+		$approved_by = request()->approved_by;
 
         $sort=request()->sort;
 
         $q = Customer::where('deleted_at', null)
             ->when(filled($search), function ($q) {
-                $q->where('name','LIKE', '%' . request()->search . '%');
+				$q->where('name','LIKE', '%' . request()->search . '%')
+					->orWhere('email', 'LIKE', '%' . request()->search . '%')
+					->orWhere('phone_number', 'LIKE', '%' . request()->search . '%');
 
-            })->orderBy($order ?? created_at, request('sort') ?? 'desc');
+			})
+			->when(filled($approved_by), function($q) use ($approved_by){
+				$q->where('approved_by', $approved_by);
+			})
+			->orderBy($order ?? created_at, request('sort') ?? 'desc');
 
-        $data['data']= $q->paginate(request('limit') ?? 15)
+        $data['data'] = $q->paginate(request('limit') ?? 15)
             ->appends([
-                'search' => request('search'),
+				'search' => request('search'),
+				'approved_by' => request('approved_by'),
                 'sort' => request('sort'),
                 'order' => request('order'),
 			]);
 
-		return view("customers.index", $data);
+		$users = User::get();
+
+		return view("customers.index", compact('users'), $data);
 	}
 
 	public function create()

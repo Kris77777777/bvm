@@ -20,10 +20,6 @@
                         <a href="{{ route('customers.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('fleet.addCustomer')</a>
                         @endif
                     </h3>
-
-                    {{--                  <h3 class="card-title">@lang('fleet.manage_customers')--}}
-                    {{--                    &nbsp; <a href="{{route("customers.create")}}" class="btn btn-success">@lang('fleet.add_new')</a>--}}
-                    {{--                  </h3>--}}
                 </div>
                 <div class="card-body table-responsive">
                     
@@ -40,42 +36,49 @@
                                     </h3>
                                 </div>
                                 <div class="card-body table-responsive" style="display: none">
-                                    <div class="row form-group">
-                                        <div class="col-md-4">
-                                            <label for="">Name</label>
-                                            <input type="text" name="name" class="form-control">
+                                    <form action="/customers" method="get">
+                                        <div class="row form-group">
+                                            <div class="col-md-6">
+                                                <label for="search">Search</label>
+                                                <input type="text" 
+                                                        id="search" 
+                                                        name="search" 
+                                                        placeholder="Search by name, phone, email"
+                                                        value="{{ request()->search }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="approved_by">Approved By</label>
+                                                <select class="form-control select2-data"
+                                                    id="approved_by"
+                                                    name="approved_by">
+                                                    <option value="">All</option>
+                                                    @foreach($users as $user)
+                                                    <option value="{{$user->id}}" @if(request()->approved_by == $user->id) selected @endif>
+                                                        {{ $user->name }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <label for="">Email Address</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label for="">Phone Number</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="row form-group">
-                                        <div class="col-md-4">
-                                            <label for="">Approved By</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="row mb-2" style="margin-left: 1330px;">
-                                        <div class="col-md-12">
-                                            <div class="input-group">
-                                                <div class="input-group-append">
-                                                    <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
-                                                        <i class="fa fa-search"></i>
-                                                        <span>Search</span>
-                                                    </button>&nbsp;
-                                                    <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
-                                                        <i class="fa fa-refresh"></i>
-                                                        <span>Clear</span>
-                                                    </a>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <div class="input-group">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                            <i class="fa fa-search"></i>
+                                                            <span>Search</span>
+                                                        </button>&nbsp;
+                                                        <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                            <i class="fa fa-refresh"></i>
+                                                            <span>Clear</span>
+                                                        </a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </form>
+                                    
                                 </div>
                             </div>
                         </div>
@@ -277,6 +280,9 @@
 @section("script")
 
     <script type="text/javascript">
+        $('.select2-data').select2({
+            width: '100%'
+        })
 
         $("#del_btn").on("click", function () {
             var id = $(this).data("submit");
