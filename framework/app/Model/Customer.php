@@ -118,5 +118,8 @@ class Customer extends Authenticatable
     public function customer_additional_informations(){
         return $this->hasMany(CustomerAdditionalInformation::class, 'customer_id');
     }
-    
+
+    public function province(){
+        return $this->belongsTo(Province::class, 'province_id');
+    }
 }

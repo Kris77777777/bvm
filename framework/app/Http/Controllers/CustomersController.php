@@ -36,6 +36,7 @@ class CustomersController extends Controller {
 
 		$search = request()->search;
 		$approved_by = request()->approved_by;
+		$province = request()->province;
 
         $sort=request()->sort;
 
@@ -43,25 +44,33 @@ class CustomersController extends Controller {
             ->when(filled($search), function ($q) {
 				$q->where('name','LIKE', '%' . request()->search . '%')
 					->orWhere('email', 'LIKE', '%' . request()->search . '%')
+					->orWhere('wholesaler_name', 'LIKE', '%' . request()->search . '%')
 					->orWhere('phone_number', 'LIKE', '%' . request()->search . '%');
 
 			})
 			->when(filled($approved_by), function($q) use ($approved_by){
 				$q->where('approved_by', $approved_by);
 			})
+			->when(filled($province), function($q) use ($province){
+				$q->where('province_id', $province);
+			})
 			->orderBy($order ?? created_at, request('sort') ?? 'desc');
 
-        $data['data'] = $q->paginate(request('limit') ?? 15)
+		$data['data'] = $q
+			->with('province')
+			->paginate(request('limit') ?? 15)
             ->appends([
 				'search' => request('search'),
 				'approved_by' => request('approved_by'),
+				'province' => request('province'),
                 'sort' => request('sort'),
                 'order' => request('order'),
 			]);
 
 		$users = User::get();
+		$provinces = Province::select('id', 'name')->get();
 
-		return view("customers.index", compact('users'), $data);
+		return view("customers.index", compact('users', 'provinces'), $data);
 	}
 
 	public function create()
