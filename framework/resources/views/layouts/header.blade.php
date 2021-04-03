@@ -92,5 +92,9 @@
             height: 40px;
             right: 3px;
         }
+
+        .mx-datepicker-range, .mx-datepicker {
+            width: 100% !important;
+        }
     </style>
 </head>

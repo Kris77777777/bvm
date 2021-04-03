@@ -1,6 +1,200 @@
-new Vue({
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleImageUploader from '../components/SingleImageUploader'
+
+const customer = new Vue({
   el : '#createCustomer',
+  components: {
+    DatePicker,
+    SingleImageUploader
+  },
   data: {
-      data: {}
+      data: {
+          customer_type: '',
+          customer_no: '',
+          customer_category_id: '',
+          first_name: '',
+          last_name: '',    
+          entity_name: '', 
+          email: '',       
+          password: '',
+          confirm_password: '',         
+          phone_number: '',       
+          id_issued_date: '',   
+          id_expiry_date: '',  
+          id_number: '',
+          id_type: '',
+          credit_term: '',
+          credit_limit: '',     
+          gender: 'male',
+          contract_number: '',    
+          contract_expriy_date: '',
+          billing_address: '',
+          province_id: '',
+          district_id: '',
+          commune_id: '',
+          village_id: '',
+          st_house_number: '',
+          represent_legal_id_date: '',
+          represent_legal_id_expiry_date: '',
+          represent_legal_id_number: '',
+          represent_legal_id_type: '',
+          representative_full_name: '',
+          patent_number: '',
+          registration_number: '',
+          wholesaler_name: '',
+          customer_location_code: '',
+          customer_reference: '',
+          image: '',
+          phone_numbers: [],
+          emails: [],
+          is_approve: false,
+      },
+      error: '',
+      image: '',
+      is_pdf: '',
+      customer_reference: '',
+      categories: categories,
+      provinces: provinces,
+      districts: districts,
+      communes: communes, 
+      villages: villages,
+      last_customer: last_customer,
+  },
+  mounted() {
+    $('.flat-red').iCheck({
+        checkboxClass: 'icheckbox_flat-green',
+        radioClass: 'iradio_flat-green'
+    });
+
+    $('.flat-red').on('ifChecked', function(e) {
+        customer.data.gender = e.target.value
+    })
+
+    this.data.customer_no = this.generateNumber(last_customer ? last_customer.customer_no : null)
+    this.addPhoneNumber()
+    this.addEmail()
+  },
+  methods: {
+    save() {
+       axios.post(`/customers`, this.data)
+       .then(response => {
+           if (response.data.success) {
+               window.location.href = '/customers';
+           } else {
+              $.confirm({
+                title: 'Message!',
+                content:  response.data.message,
+                type: 'orange',
+                typeAnimated: true,
+                buttons: {
+                    close: {
+                        text: 'Close',
+                    },
+                }
+            });
+           }
+       }).catch(error => {
+            this.errors.add({
+                field: 'id_number',
+                msg: error.response.data.errors.id_number[0] || ''
+          })
+       });
+   },
+
+   submit() {
+       this.$validator.validateAll().then((result) => {
+           let save = true;
+           if (result && save) { // result and save are true
+               this.save();
+           } else {
+            //    hideLoading();
+               //set Window location to top
+               window.scrollTo(0, 0);
+           }
+
+       })
+   },
+    getDistrict(){
+        let result_districts = districts.filter(x=>x.province_id == this.data.province_id);
+        this.districts = result_districts;
+        this.data.district_id = '';
+        this.data.commune_id = '';
+        this.data.village_id = '';
+        $('.district_select2').trigger('change').val(null);
+        $('.commune_select2').trigger('change').val(null);
+        $('.village_select2').trigger('change').val(null);
+        this.getCommune();
+
+        let pro = this.provinces.find(x=>x.id == this.data.province_id);
+        this.data.province_code=pro.code
+    },
+
+    getCommune(){
+        let result_communes = communes.filter(x=>x.district_id == this.data.district_id);
+        this.communes = result_communes;
+        this.data.commune_id = '';
+        this.data.village_id = '';
+        $('.commune_select2').trigger('change').val(null);
+        $('.village_select2').trigger('change').val(null);
+        this.getVillage();
+    },
+
+    getVillage(){
+        let result_villages = villages.filter(x=>x.commune_id == this.data.commune_id);
+        this.villages = result_villages
+    },
+    generateNumber(customer_no) {
+        let num_generated;
+        var customer_number = customer_no.replace ( /[^\d.]/g, '' ); // ex: 0000001
+        var num = parseInt(customer_number);
+        var new_value = num+1;
+        if(!customer_no) {
+            num_generated = '0000001'
+        }else{
+            num_generated = customer_no.replace ( new RegExp(num), new_value ); 
+        }
+
+        return num_generated
+    },
+
+    uploadImage(event) {
+        var input = event.target;
+
+        if (input.files && input.files[0]) {
+            let that = this
+            var reader = new FileReader()
+                reader.onload = (e) => {
+                    const type = e.target.result.split(';')[0].split('/')[1];
+                    if(type == 'pdf') {
+                        that.is_pdf = true
+                    }else {
+                        that.is_pdf = false
+                    }
+                    
+                    that.data.customer_reference = e.target.result
+                }
+                reader.readAsDataURL(input.files[0]);
+        }
+    },
+
+    addPhoneNumber() {
+        this.data.phone_numbers.push({
+            'additional_value': '',
+            'type': 'phone'
+        })
+    },
+    removePhoneNumber(index) {
+        this.$delete(this.data.phone_numbers, index)
+    },
+    addEmail() {
+        this.data.emails.push({
+            'additional_value': '',
+            'type': 'email'
+        })
+    },
+    removeEmail(index) {
+        this.$delete(this.data.emails, index)
+    }
   }
 });

@@ -43,6 +43,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
 
     // Customer
     .js('resources/assets/js/customer/create','dist/js/customer')
+    .js('resources/assets/js/customer/edit','dist/js/customer')
 
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

@@ -34,6 +34,27 @@ class Customer extends Authenticatable
         'contract_expriy_date',
         'billing_address',
         'is_approve',
+        'customer_type',
+        'customer_category_id', 
+        'id_number',
+        'id_type',   
+        'gender',
+        'billing_address',
+        'province_id',
+        'district_id',
+        'commune_id',
+        'village_id',
+        'st_house_number',
+        'represent_legal_id_date',
+        'represent_legal_id_number',
+        'represent_legal_id_type',
+        'representative_full_name',
+        'patent_number',
+        'registration_number',
+        'wholesaler_name',
+        'customer_location_code',
+        'customer_reference',
+        'image',
         'created_by',
         'updated_by',
         'approved_by'  
@@ -92,6 +113,10 @@ class Customer extends Authenticatable
 
     public function approver(){
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
+    public function customer_additional_informations(){
+        return $this->hasMany(CustomerAdditionalInformation::class, 'customer_id');
     }
     
 }
