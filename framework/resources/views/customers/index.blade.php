@@ -38,16 +38,29 @@
                                 <div class="card-body table-responsive" style="display: none">
                                     <form action="/customers" method="get">
                                         <div class="row form-group">
-                                            <div class="col-md-6">
+                                            <div class="col-md-4">
                                                 <label for="search">Search</label>
                                                 <input type="text" 
                                                         id="search" 
                                                         name="search" 
-                                                        placeholder="Search by name, phone, email"
+                                                        placeholder="Search by name, phone, email, wholesaler name"
                                                         value="{{ request()->search }}" 
                                                         class="form-control"/>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-4">
+                                                <label for="province">Province</label>
+                                                <select class="form-control select2-data"
+                                                    id="province"
+                                                    name="province">
+                                                    <option value="">All</option>
+                                                    @foreach($provinces as $province)
+                                                    <option value="{{$province->id}}" @if(request()->province == $province->id) selected @endif>
+                                                        {{ $province->name }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
                                                 <label for="approved_by">Approved By</label>
                                                 <select class="form-control select2-data"
                                                     id="approved_by"
@@ -118,6 +131,8 @@
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
+                            <th>Province</th>
+                            <th>Wholesaler Name</th>
                             <th>Created By</th>
                             <th>Approved By</th>
                             <th>@lang('fleet.approve')</th>
@@ -132,6 +147,8 @@
                                 <td class="td">{{$row->name}}</td>
                                 <td class="td">{{$row->email}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>
+                                <td class="td">{{$row->province->name ?? ""}}</td>
+                                <td class="td">{{$row->wholesaler_name ?? ""}}</td>
                                 <td>{{ $row->creator->name ?? 'N\A' }}</td>
                                 <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
