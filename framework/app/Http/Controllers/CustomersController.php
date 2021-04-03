@@ -2,21 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Customers as CustomerRequest;
+use DB;
+use Validator;
 use App\Core\MediaLib;
+use App\Model\Commune;
+use App\Model\Village;
 use App\Model\Customer;
-use App\Model\CustomerLocation;
-use App\Model\CustomerLocationDirection;
+use App\Model\District;
+use App\Model\Province;
 use App\Model\Direction;
 use App\Model\SubCustomer;
-use App\Rules\UniqueCustomerNoEdit;
 use Illuminate\Http\Request;
-use League\Flysystem\Exception;
-use PhpParser\Node\Scalar\MagicConst\Dir;
+use App\Model\CustomerCategory;
+use App\Model\CustomerLocation;
 use App\Rules\UniqueCustomerNo;
-use Validator;
-use DB;
+use League\Flysystem\Exception;
+use App\Rules\UniqueCustomerNoEdit;
+use App\Model\CustomerLocationDirection;
+use PhpParser\Node\Scalar\MagicConst\Dir;
+use App\Model\CustomerAdditionalInformation;
+use App\Http\Requests\Customers as CustomerRequest;
+use App\Http\Requests\Customer\StoreCustomerRequest;
 use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
+
 class CustomersController extends Controller {
 
 	public function index()
@@ -40,68 +48,99 @@ class CustomersController extends Controller {
                 'search' => request('search'),
                 'sort' => request('sort'),
                 'order' => request('order'),
-            ]);
+			]);
+
 		return view("customers.index", $data);
 	}
 
 	public function create()
     {
-		return view("customers.create");
+		$provinces = Province::select('id', 'name')->get();
+        $districts = District::select('id', 'name', 'province_id')->get();
+        $communes = Commune::select('id', 'name', 'district_id')->get();
+		$villages = Village::select('id', 'name', 'commune_id')->get();
+		$last_customer = Customer::latest()->first();
+		$categories = CustomerCategory::get();
+		
+		return view("customers.create", compact(
+			'provinces', 
+			'districts',
+			'communes',
+			'villages',
+			'last_customer',
+			'categories'
+		));
 	}
 
-	public function store(Request $request)
+	public function store(StoreCustomerRequest $request)
 	{
-		$validator = Validator::make($request->all(), [
-            'customer_no'=>['required',new UniqueCustomerNo],
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'email' => 'unique:customers,email,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
-            'phone' => 'numeric|unique:customers,phone_number,' . ($this->id ?? 'NULL'), ',id,deleted_at,NULL',
-			'gender' => 'required',
-			'password' => 'required|string|min:8|confirmed|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/',
-			'id_image' => 'required',
-			'id_issued_date' => 'required',
-			'id_expiry_date' => 'required',
-			'credit_term'  => 'required',
-			'credit_limit' => 'required',
-			'contract_number' => 'required',
-			'contract_expriy_date' => 'required',
-			'billing_address'  => 'required',
-			// 'password'=> 'required_with:password_confirmation|same:password_confirmation|
-			// 			regex:/^.*(?=.{3,})(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[\d\x])(?=.*[!$#%]).*$/',
-            'password_confirmation' =>'required',
-		]);
-		if(!$validator->passes()) {
-			return back()->withErrors($validator)->withInput();
-		}
-		$id = Customer::create([
-			"name"                 => $request->first_name . " " . $request->last_name,
-			"email"                => $request->email,
-			"password"             => bcrypt($request->password),
-			"phone_number"         => $request->phone,
-			"user_type"            => "C",
-			"api_token"            => str_random(60),
-			"id_image"  		   => $request->id_image ? MediaLib::getFileNameFromInput('id_image') : '',
-			"id_issued_date"       => formatDateBack($request->id_issued_date),
-			"id_expiry_date"       => formatDateBack($request->id_expiry_date),
-			"credit_term"          => $request->credit_term,
-			"credit_limit"         => $request->credit_limit,
-			"contract_number"      => $request->contract_number,
-			"contract_expriy_date" => formatDateBack($request->contract_expriy_date),
-			"billing_address"      => $request->billing_address,
-		])->id;
-		
-		$customer              			= Customer::find($id);
-		$customer->first_name  			= $request->first_name;
-		$customer->last_name   			= $request->last_name;
-		$customer->address     			= $request->address;
-		$customer->mobno       			= $request->phone;
-		$customer->gender      			= $request->gender;
-		$customer->customer_no 			= $request->customer_no;
-		
-		$customer->save();
+		try{
+			DB::beginTransaction();
+			$customer = Customer::create([
+				"name"                 => $request->entity_name ? $request->entity_name : $request->first_name . " " . $request->last_name,
+				"email"                => $request->email,
+				"password"             => bcrypt($request->password),
+				"phone_number"         => $request->phone_number,
+				"customer_type"        => $request->customer_type,
+				"id_issued_date"       => $request->id_issued_date ? formatDateBack($request->id_issued_date) : null,
+				"id_expiry_date"       => $request->id_expiry_date ? formatDateBack($request->id_expiry_date) : null,
+				"credit_term"          => $request->credit_term ?? 0,
+				"credit_limit"         => $request->credit_limit ?? 0,
+				"contract_number"      => $request->contract_number ?? null,
+				"contract_expriy_date" => $request->contract_expriy_date ? formatDateBack($request->contract_expriy_date) : null,
+				"billing_address"      => $request->billing_address ?? null,
+				"customer_no"		   => $request->customer_no,
+				"customer_category_id" => $request->customer_category_id,
+				"id_number"			   => $request->id_number,
+				"id_type"			   => $request->id_type,
+				"gender"			   => $request->gender,
+				"contract_number"	   => $request->contract_number,
+				"billing_address"	   => $request->billing_address,
+				"province_id"		   => $request->province_id,
+				"district_id"		   => $request->district_id,
+				"commune_id"		   => $request->commune_id,
+				"village_id"		   => $request->village_id,
+				"st_house_number"	   => $request->st_house_number,
+				"represent_legal_id_date" => $request->represent_legal_id_date ? formatDateBack($request->represent_legal_id_date) : null,
+				"represent_legal_id_expiry_date" => $request->represent_legal_id_expiry_date ? formatDateBack($request->represent_legal_id_expiry_date) : null,
+				"represent_legal_id_number" => $request->represent_legal_id_number,
+				"represent_legal_id_type" => $request->represent_legal_id_type,
+				"representative_full_name" => $request->representative_full_name,
+				"patent_number"		   => $request->patent_number,
+				"registration_number"  => $request->registration_number,
+				"wholesaler_name"	   => $request->wholesaler_name,
+				"customer_location_code" => $request->customer_location_code,
+				"image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
+			]);
+	
+			if(filled($request->customer_reference)) {
+				$customer_reference = '';
+				if(explode('/', $request->customer_reference)[0] == 'data:image') {
+					$customer_reference = MediaLib::generateImageBase64($request->customer_reference);
+				}else {
+					$customer_reference = MediaLib::generateFileBase64($request->customer_reference, 'pdf');
+				}
+	
+				$customer->update([
+					'customer_reference' => $customer_reference
+				]);
+			}
 
-		return redirect()->route("customers.index")->with('success', 'This Customer has Created Successfully!');
+			if($customer) {
+				if($request->phone_numbers) {
+					CustomerAdditionalInformation::store($request->phone_numbers, $customer->id);
+				}
+
+				if($request->emails) {
+					CustomerAdditionalInformation::store($request->emails, $customer->id);
+				}
+			}
+	
+			DB::commit();
+			return $this->ok($customer);
+		}catch(Exception $e) {
+			return $this->fail($e->getMessage());
+		}
 	}
 
 	public function ajax_store(Request $request)
@@ -142,8 +181,9 @@ class CustomersController extends Controller {
 
 	public function destroy(Request $request)
     {
-		// Customer::find($request->id)->get_detail()->delete();
-		Customer::find($request->id)->customer_datas()->delete();
+		$customer = Customer::findOrFail($request->id);
+		$customer->customer_datas()->delete();
+		$customer->customer_additional_informations()->delete();
 		Customer::find($request->id)->delete();
 
 		return redirect()->route('customers.index')->with('success', 'This Customer has Deleted Successfully!');
@@ -152,73 +192,125 @@ class CustomersController extends Controller {
 	public function edit($id)
     {
 		$data = Customer::findOrFail($id);
+		$sub_customers = SubCustomer::where('customer_id',$id)->get();
+		$provinces = Province::select('id', 'name')->get();
+        $districts = District::select('id', 'name', 'province_id')->get();
+        $communes = Commune::select('id', 'name', 'district_id')->get();
+		$villages = Village::select('id', 'name', 'commune_id')->get();
+		$categories = CustomerCategory::get();
+		$customerLocations = CustomerLocation::with('province','station','sub_customer')->where('customer_id',$id)->get();
 
-		$sub_customers=SubCustomer::where('customer_id',$id)->get();
+		if($data->customer_type == 'individual_customer'){
+			$name = explode(' ', $data->name);
+			$data['first_name'] = $name[0];
+			$data['last_name'] = $name[1];
+		}else {
+			$data['entity_name'] = $data->name;
+		}
+		$data['is_pdf'] = false;
+		$data->image = asset($data->image);
+		$data['phone_numbers'] = CustomerAdditionalInformation::where('customer_id', $id)->where('type', 'phone')->get();
+		$data['emails'] = CustomerAdditionalInformation::where('customer_id', $id)->where('type', 'email')->get();
+		$data->customer_reference = asset($data->customer_reference);
+		$ext = pathinfo($data->customer_reference, PATHINFO_EXTENSION);
+		if($ext == 'pdf') {
+			$data['is_pdf'] = true;
+		}
 
-		$customerLocations=CustomerLocation::with('province','station','sub_customer')->where('customer_id',$id)->get();
-
-        return view("customers.edit", compact('data','customerLocations','sub_customers'));
+        return view("customers.edit", compact(
+			'data',
+			'customerLocations',
+			'sub_customers',
+			'provinces', 
+			'districts',
+			'communes',
+			'villages',
+			'categories'
+		));
 	}
 
-	public function update(Request $request)
+	public function update(StoreCustomerRequest $request, $id)
     {
-        $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'email' => 'unique:customers,email,' . ($request->id ?? 'NULL'), ',id,deleted_at,NULL',
-            'phone' => 'numeric|unique:customers,phone_number,' . $request->id,
-            'gender' => 'required',
-			'customer_no'=>['required',new UniqueCustomerNoEdit],
-			'id_image' => 'required',
-			'id_issued_date' => 'required',
-			'id_expiry_date' => 'required',
-			'credit_term'  => 'required',
-			'credit_limit' => 'required',
-			'contract_number' => 'required',
-			'contract_expriy_date' => 'required',
-			'billing_address'  => 'required',
-        ]);
-		$customer = Customer::whereId($request->id)->first();
-		$customer->update([
-			"name"                 => $request->first_name . " " . $request->last_name,
-			"email"                => $request->email,
-			"phone_number"         => $request->phone,
-			"id_image"  		   => $request->id_image ? MediaLib::getFileNameFromInput('id_image') : '',
-			"id_issued_date"       => formatDateBack($request->id_issued_date),
-			"id_expiry_date"       => formatDateBack($request->id_expiry_date),
-			"credit_term"          => $request->credit_term,
-			"credit_limit"         => $request->credit_limit,
-			"contract_number"      => $request->contract_number,
-			"contract_expriy_date" => formatDateBack($request->contract_expriy_date),
-			"billing_address"      => $request->billing_address,
-		]);
-		$customer->first_name           = $request->first_name;
-		$customer->last_name            = $request->last_name;
-		$customer->address              = $request->address;
-		$customer->mobno                = $request->phone;
-		$customer->gender               = $request->gender;
-		$customer->customer_no          = $request->customer_no;
-		$customer->save();
-		CustomerLocation::where('customer_id',$request->id)->delete();
-//		CustomerLocationDirection::where('customer_location_id',$request->id)->delete();
-        CustomerLocation::create(['customer_id'=>$request->id,'latitude'=>$request->latitude,'longitude'=>$request->longitude,'address'=>$request->address]);
-//        $num=count($request->direction);
-//        for($i=0;$i<$num;$i++){
-//            CustomerLocationDirection::create([
-//                "customer_location_id" =>$request->id,
-//                "direction_id" => $request->direction[$i]
-//            ]);
-//        }
+		try{
+			$customer = Customer::find($id);
 
-		/*
-			$meta = CustomerMeta::whereCustomer_id($request->id'))->first();
-			$meta->first_name = $request->first_name;
-			$meta->last_name = $request->last_name;
-			$meta->address = $request->address;
-			$meta->phone = $request->phone;
-			$meta->save();
-		*/
-		return redirect()->route("customers.index")->with('success', 'This Customer has Updated Successfully!');;
+			if(!$customer) {
+				return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'customer'
+					])
+				);
+			}
+	
+			if(filled($request->image)) {
+				$customer->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
+			}
+	
+			if(filled($request->customer_reference)) {
+				$customer_reference = '';
+				if(explode('/', $request->customer_reference)[0] == 'data:image') {
+					$customer_reference = MediaLib::generateImageBase64($request->customer_reference);
+				}else {
+					$customer_reference = MediaLib::generateFileBase64($request->customer_reference, 'pdf');
+				}
+	
+				$customer->update([
+					'customer_reference' => $customer_reference
+				]);
+			}
+	
+			$result = $customer->update([
+				"name"                 => $request->entity_name ? $request->entity_name : $request->first_name . " " . $request->last_name,
+				"email"                => $request->email,
+				"password"             => bcrypt($request->password),
+				"phone_number"         => $request->phone_number,
+				"customer_type"        => $request->customer_type,
+				"id_issued_date"       => $request->id_issued_date ? formatDateBack($request->id_issued_date) : null,
+				"id_expiry_date"       => $request->id_expiry_date ? formatDateBack($request->id_expiry_date) : null,
+				"credit_term"          => $request->credit_term ?? 0,
+				"credit_limit"         => $request->credit_limit ?? 0,
+				"contract_number"      => $request->contract_number ?? null,
+				"contract_expriy_date" => $request->contract_expriy_date ? formatDateBack($request->contract_expriy_date) : null,
+				"billing_address"      => $request->billing_address ?? null,
+				"customer_no"		   => $request->customer_no,
+				"customer_category_id" => $request->customer_category_id,
+				"id_number"			   => $request->id_number,
+				"id_type"			   => $request->id_type,
+				"gender"			   => $request->gender,
+				"contract_number"	   => $request->contract_number,
+				"billing_address"	   => $request->billing_address,
+				"province_id"		   => $request->province_id,
+				"district_id"		   => $request->district_id,
+				"commune_id"		   => $request->commune_id,
+				"village_id"		   => $request->village_id,
+				"st_house_number"	   => $request->st_house_number,
+				"represent_legal_id_date" => $request->represent_legal_id_date ? formatDateBack($request->represent_legal_id_date) : null,
+				"represent_legal_id_expiry_date" => $request->represent_legal_id_expiry_date ? formatDateBack($request->represent_legal_id_expiry_date) : null,
+				"represent_legal_id_number" => $request->represent_legal_id_number,
+				"represent_legal_id_type" => $request->represent_legal_id_type,
+				"representative_full_name" => $request->representative_full_name,
+				"patent_number"		   => $request->patent_number,
+				"registration_number"  => $request->registration_number,
+				"wholesaler_name"	   => $request->wholesaler_name,
+				"customer_location_code" => $request->customer_location_code,
+			]);
+	
+			if($result) {
+				if($request->phone_numbers) {
+					CustomerAdditionalInformation::store($request->phone_numbers, $id, $type = 'phone');
+				}
+	
+				if($request->emails) {
+					CustomerAdditionalInformation::store($request->emails, $id, $type = 'email');
+				}
+			}
+	
+			return $this->ok($result);
+		}catch(Exception $e) {
+			return $this->fail($e->getMessage());
+		}
 	}
 
     public function listAll()
@@ -271,5 +363,5 @@ class CustomersController extends Controller {
             return response()->json(['error'=>$validator->errors()->all()]);
 
         }
-    }
+	}
 }

@@ -125,7 +125,7 @@
                         @forelse($data as $index => $row)
                             <tr>
                                 <td class="td">{{ $data->firstItem() + $index}}</td>
-                                <td><img src="{{ asset("img/no-user.jpg") }}" alt="" height="70px" width="70px"></td>
+                                <td><img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px"></td>
                                 <td class="td">{{$row->name}}</td>
                                 <td class="td">{{$row->email}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>

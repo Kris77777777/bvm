@@ -1,0 +1,155 @@
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleImageUploader from '../components/SingleImageUploader'
+
+
+const customer = new Vue({
+  el : '#editCustomer',
+  components: {
+    DatePicker,
+    SingleImageUploader
+  },
+  data: {
+      data: data,
+      error: '',
+      is_pdf: data.is_pdf || false,
+      customer_reference: data.customer_reference,
+      image: data.image || null,
+      categories: categories,
+      provinces: provinces,
+      districts: districts,
+      communes: communes, 
+      villages: villages,
+  },
+  mounted() {
+    $('.flat-red').iCheck({
+        checkboxClass: 'icheckbox_flat-green',
+        radioClass: 'iradio_flat-green'
+    });
+
+    $('.flat-red').on('ifChecked', function(e) {
+        customer.data.gender = e.target.value
+    })
+
+    this.data.customer_reference = ""
+    this.data.image = ''
+    this.data.phone_numbers = data.phone_numbers
+    this.data.emails = data.emails
+    this.data.id_issued_date = moment(this.data.id_issued_date).format('DD-MM-YYYY')
+    this.data.id_expiry_date = moment(this.data.id_expiry_date).format('DD-MM-YYYY')
+    this.data.contract_expriy_date = this.data.contract_expriy_date ? moment(this.data.contract_expriy_date).format('DD-MM-YYYY') : ''
+    this.data.represent_legal_id_date = this.data.contract_expriy_date ? moment(this.data.represent_legal_id_date).format('DD-MM-YYYY') : ''
+
+    if(data.phone_numbers.length <= 0) {
+        this.addPhoneNumber()
+    }
+    if(data.emails.length <= 0) {
+        this.addEmail()
+    }
+  },
+  methods: {
+    save() {
+       axios.patch(`/customers/`+this.data.id, this.data)
+       .then(response => {
+           if (response.data.success) {
+               window.location.href = '/customers';
+           } else {
+              $.confirm({
+                title: 'Message!',
+                content:  response.data.message,
+                type: 'orange',
+                typeAnimated: true,
+                buttons: {
+                    close: {
+                        text: 'Close',
+                    },
+                }
+            });
+           }
+       }).catch(error => {
+           
+       });
+   },
+
+   submit() {
+       this.$validator.validateAll().then((result) => {
+           let save = true;
+           if (result && save) { // result and save are true
+               this.save();
+           } else {
+            //    hideLoading();
+               //set Window location to top
+               window.scrollTo(0, 0);
+           }
+
+       })
+   },
+    getDistrict(){
+        let result_districts = districts.filter(x=>x.province_id == this.data.province_id);
+        this.districts = result_districts;
+        this.data.district_id = '';
+        this.data.commune_id = '';
+        this.data.village_id = '';
+        $('.district_select2').trigger('change').val(null);
+        $('.commune_select2').trigger('change').val(null);
+        $('.village_select2').trigger('change').val(null);
+        this.getCommune();
+
+        let pro = this.provinces.find(x=>x.id == this.data.province_id);
+        this.data.province_code=pro.code
+    },
+
+    getCommune(){
+        let result_communes = communes.filter(x=>x.district_id == this.data.district_id);
+        this.communes = result_communes;
+        this.data.commune_id = '';
+        this.data.village_id = '';
+        $('.commune_select2').trigger('change').val(null);
+        $('.village_select2').trigger('change').val(null);
+        this.getVillage();
+    },
+
+    getVillage(){
+        let result_villages = villages.filter(x=>x.commune_id == this.data.commune_id);
+        this.villages = result_villages
+    },
+
+    uploadImage(event) {
+        var input = event.target;
+
+        if (input.files && input.files[0]) {
+            let that = this
+            var reader = new FileReader()
+                reader.onload = (e) => {
+                    const type = e.target.result.split(';')[0].split('/')[1];
+                    if(type == 'pdf') {
+                        that.is_pdf = true
+                    }else {
+                        that.is_pdf = false
+                    }
+                    
+                    that.data.customer_reference = e.target.result
+                }
+                reader.readAsDataURL(input.files[0]);
+        }
+    },
+    addPhoneNumber() {
+        this.data.phone_numbers.push({
+            'additional_value': '',
+            'type': 'phone'
+        })
+    },
+    removePhoneNumber(index) {
+        this.$delete(this.data.phone_numbers, index)
+    },
+    addEmail() {
+        this.data.emails.push({
+            'additional_value': '',
+            'type': 'email'
+        })
+    },
+    removeEmail(index) {
+        this.$delete(this.data.emails, index)
+    }
+  }
+});

@@ -10,12 +10,14 @@ class MediaLib
 {
     public static function generateImageBase64($data, $type = 'png')
     {
+        $media_id = null;
         try {
             $filename  = Str::uuid() . '.' . $type;
+            $temp = 'uploads/';
 
-            file_put_contents('./uploads/'. $filename, base64_decode(explode(',', $data)[1]));
+            file_put_contents($temp. $filename, base64_decode(explode(',', $data)[1]));
 
-            return $filename;
+            return $temp.$filename;
         }catch (Exception $e) {
             report($e);
             return '';
@@ -26,10 +28,13 @@ class MediaLib
     {
         try {
             $filename  = Str::uuid() . '.' . $ext;
+            $temp = 'uploads/';
 
-            file_put_contents('./uploads/'.$filename, base64_decode(explode(',', $data)[1]));
+            file_put_contents($temp.$filename, base64_decode(preg_replace('#^data:\w+/\w+;base64,#i', '', $data)));
 
-            return $filename;
+            // file_put_contents($temp.$filename, base64_decode(explode(',', $data)[1]));
+
+            return $temp.$filename;
         }catch (Exception $e) {
             report($e);
             return '';

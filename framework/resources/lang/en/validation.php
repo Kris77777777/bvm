@@ -87,6 +87,10 @@ return [
         'password_confirmation' => 'Password Confirmation',
         'employee_id' => 'Employee ID',
         'license_number' => 'License Number',
-    ],
+	],
+	
+	'validate' => [
+		'not_found' => 'The :attribute is not found.'
+	]
 
 ];

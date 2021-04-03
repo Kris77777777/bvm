@@ -194,7 +194,7 @@ class CustomerLocationController extends Controller
     public function exportLocation()
     {
         if(!config('import.cambodia_location')){
-            echo "fail";
+            echo "fail"; 
         }else{
             ini_set('memory_limit', '-1');
 

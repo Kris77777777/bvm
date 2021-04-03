@@ -10,6 +10,7 @@ class DatabaseSeeder extends Seeder {
 		$this->call(SettingSeed::class);
 		$this->call(UserRolePermissionTableSeeder::class);
 		$this->call(InspectionQuestionTableSeeder::class);
+		$this->call(CustomerCategoryTableSeeder::class);
 
 		// factory(App\Model\WorkOrders::class, 2)->create()->each(function ($order) {
 		// 	App\Model\WorkOrderLogs::create([

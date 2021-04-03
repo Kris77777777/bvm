@@ -40,3 +40,31 @@ ALTER TABLE `customer_locations` CHANGE `village` `village_id` BIGINT(20) NULL D
 
 -- 04 Dec 2020
 ALTER TABLE `deliveries` ADD `driver_id` BIGINT NULL DEFAULT NULL AFTER `vehicle_id`;
+
+-- ================== 24-03-2021 ====================
+ALTER TABLE `customers` ADD `customer_type` VARCHAR(255) NOT NULL AFTER `id`;
+ALTER TABLE `customers` ADD `customer_no` VARCHAR(255) NULL DEFAULT NULL AFTER `customer_type`;
+
+ALTER TABLE `customers`  
+    ADD `district_id` INT NULL DEFAULT NULL  AFTER `billing_address`,  
+    ADD `commune_id` INT NULL DEFAULT NULL  AFTER `district_id`,  
+    ADD `village_id` INT NULL DEFAULT NULL  AFTER `commune_id`,  
+    ADD `customer_category_id` INT NULL DEFAULT NULL  AFTER `village_id`,  
+    ADD `id_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `customer_category_id`,  
+    ADD `id_type` CHAR(20) NULL DEFAULT NULL  AFTER `id_number`,  
+    ADD `gender` CHAR(20) NULL DEFAULT NULL  AFTER `id_type`,  
+    ADD `st_house_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `gender`,  
+    ADD `represent_legal_id_date` DATE NULL DEFAULT NULL  AFTER `st_house_number`,  
+    ADD `represent_legal_id_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `represent_legal_id_date`,  
+    ADD `represent_legal_id_type` CHAR(20) NULL DEFAULT NULL  AFTER `represent_legal_id_number`,  
+    ADD `representative_full_name` VARCHAR(255) NULL DEFAULT NULL  AFTER `represent_legal_id_type`,  
+    ADD `patent_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `representative_full_name`,  
+    ADD `registration_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `patent_number`,  
+    ADD `wholesaler_name` VARCHAR(255) NULL DEFAULT NULL  AFTER `registration_number`,  
+    ADD `customer_location_code` VARCHAR(255) NULL DEFAULT NULL  AFTER `wholesaler_name`,  
+    ADD `customer_reference` VARCHAR(255) NULL DEFAULT NULL  AFTER `customer_location_code`;
+
+ALTER TABLE `customers` ADD `province_id` INT NULL AFTER `billing_address`;
+ALTER TABLE `customers` CHANGE `contract_number` `contract_number` VARCHAR(255) NULL DEFAULT NULL;
+ALTER TABLE `customers` CHANGE `credit_term` `credit_term` INT NOT NULL DEFAULT '0';
+ALTER TABLE `customers` ADD `represent_legal_id_expiry_date` DATE NULL AFTER `represent_legal_id_date`;
