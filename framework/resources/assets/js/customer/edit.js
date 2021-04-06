@@ -112,6 +112,7 @@ const customer = new Vue({
     getVillage(){
         let result_villages = villages.filter(x=>x.commune_id == this.data.commune_id);
         this.villages = result_villages
+        this.setBillingAddress()
     },
 
     uploadImage(event) {
@@ -150,6 +151,18 @@ const customer = new Vue({
     },
     removeEmail(index) {
         this.$delete(this.data.emails, index)
+    },
+    setBillingAddress() {
+        let province = $("#province option:selected").text()
+        let district = $("#district option:selected").text()
+        let commune = $("#commune option:selected").text()
+
+        this.data.billing_address = this.data.st_house_number + ' ' + commune +' '+ district + ' ' + province
+    }
+  },
+watch: {
+    'data.customer_type': function() {
+        this.errors.clear()
     }
   }
 });
