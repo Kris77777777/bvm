@@ -31,9 +31,6 @@
         </div>
     </div>
 
-    <!-- <template v-if="data.customer_type == 'individual_customer'">
-        
-    </template> -->
     <div class="row form-group">
         <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
             <label for="first_name">First Name<span style="color: red">*</span></label>
@@ -62,6 +59,7 @@
         </div>
 
         <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+            <span >
             <label for="entity_name">Entity Name<span style="color: red">*</span></label>
             <input type="text" 
                 id="entity_name"
@@ -70,11 +68,13 @@
                 v-model="data.entity_name"
                 name="entity_name"
                 v-validate="'required|alpha_num'"/>
+            </span>
 
             <span class="text-danger"> @{{errors.first('entity_name')}} </span>  
         </div>
 
         <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+            <span>
             <label for="representative_full_name">Representative Full Name<span style="color: red">*</span></label>
             <input type="text" 
                 id="representative_full_name"
@@ -84,6 +84,7 @@
                 name="representative_full_name"
                 v-validate="'required|alpha'"/>
 
+            </span>
             <span class="text-danger"> @{{errors.first('representative_full_name')}} </span>
         </div>
 
@@ -362,14 +363,14 @@
             <label for="gender">Gender<span style="color:red">*</span></label><br>
             <input type="radio" 
                     name="gender" 
-                    id="gender"
+                    id="male"
                     v-model="data.gender" 
                     class="flat-red" 
                     value="male"
                     checked> <label for="male">@lang('fleet.male')</label>&nbsp;
             <input type="radio" 
                     name="gender" 
-                    id="gender"
+                    id="female"
                     v-model="data.gender" 
                     class="flat-red"
                     value="female"> <label for="female">@lang('fleet.female')</label>
@@ -382,6 +383,7 @@
                     class="form-control"
                     data-vv-as="St Number / Customer's House Number"
                     v-model="data.st_house_number"
+                    @change="setBillingAddress"
                     v-validate="'alpha_num'"
                     name="st_house_number"/>
 
@@ -447,6 +449,7 @@
                     v-model="data.village_id"
                     v-validate="'required'"
                     data-vv-as="Village"
+                    @change="setBillingAddress"
                     style="width: 100%">
                 <option value="">-- Please Select Village --</option>
                 <option v-for="village in villages" :value="village.id">@{{ village.name }}</option>
@@ -467,6 +470,7 @@
                     v-validate="'alpha_num'"
                     rows="4"
                     name="billing_address"
+                    disabled
                     v-model="data.billing_address">
                 </textarea>
             </div>
@@ -534,8 +538,9 @@
                     v-model="mail.additional_value"
                     :name="'email' + index"
                     v-validate="'email'">
+
+                <span class="text-danger"> @{{errors.first('email' + index)}} </span>
             </div>
-            <span class="text-danger"> @{{errors.first('email' + index)}} </span>
             <button class="btn btn-primary"
                 type="button"
                 @click="addEmail">
@@ -561,8 +566,9 @@
                     v-model="phone_number.additional_value"
                     :name="'additional_phone'+index"
                     v-validate="'numeric'">
+
+                <span class="text-danger"> @{{errors.first('additional_phone' + index)}} </span>
             </div>
-            <span class="text-danger"> @{{errors.first('additional_phone' + index)}} </span>
             <button class="btn btn-primary"
                 type="button"
                 @click="addPhoneNumber">
