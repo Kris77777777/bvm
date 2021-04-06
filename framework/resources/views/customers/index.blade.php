@@ -129,6 +129,7 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
+                            <th>Customer Number</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
                             <th>Province</th>
@@ -145,6 +146,7 @@
                                 <td class="td">{{ $data->firstItem() + $index}}</td>
                                 <td><img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px"></td>
                                 <td class="td">{{$row->name}}</td>
+                                <td class="td">{{$row->customer_no ?? ""}}</td>
                                 <td class="td">{{$row->email}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>
                                 <td class="td">{{$row->province->name ?? ""}}</td>

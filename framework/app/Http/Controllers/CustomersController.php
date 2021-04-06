@@ -79,7 +79,7 @@ class CustomersController extends Controller {
         $districts = District::select('id', 'name', 'province_id')->get();
         $communes = Commune::select('id', 'name', 'district_id')->get();
 		$villages = Village::select('id', 'name', 'commune_id')->get();
-		$last_customer = Customer::latest()->first();
+		$last_customer_no = Customer::latest()->first()->customer_no;
 		$categories = CustomerCategory::get();
 		
 		return view("customers.create", compact(
@@ -87,7 +87,7 @@ class CustomersController extends Controller {
 			'districts',
 			'communes',
 			'villages',
-			'last_customer',
+			'last_customer_no',
 			'categories'
 		));
 	}
