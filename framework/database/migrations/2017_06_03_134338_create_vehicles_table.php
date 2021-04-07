@@ -17,28 +17,43 @@ class CreateVehiclesTable extends Migration {
 	public function up() {
 		Schema::create('vehicles', function (Blueprint $table) {
 			$table->increments('id');
-			$table->string('make', 255)->nullable();
+			$table->string('vehicle_type', 255);
+			$table->string('image', 255)->nullable();
 			$table->string('model', 255)->nullable();
-			$table->string('type', 255)->nullable();
-			$table->string('year', 255)->nullable();
-			$table->integer('group_id')->nullable();
-			$table->date('lic_exp_date')->nullable();
-			$table->date('reg_exp_date')->nullable();
-			$table->string('vehicle_image', 255)->nullable();
-			$table->string('engine_type', 255)->nullable();
-			$table->string('horse_power', 255)->nullable();
 			$table->string('brand', 255)->nullable();
-			$table->string('vin', 255)->nullable();
-			$table->string('license_plate', 255)->nullable();
-			$table->integer('mileage')->nullable();
-
-			$table->tinyInteger('in_service')->default(0)->nullable();
-			$table->integer('user_id')->nullable();
-			$table->nullableTimestamps();
-			$table->softDeletes();
-			$table->integer('int_mileage')->nullable();
+			$table->char('vehicle_made_year', 10)->nullable();
+			$table->string('vehicle_registration_id', 255)->nullable();
+			$table->string('frame_number', 255)->nullable();
+			$table->string('engine_number', 255)->nullable();
+			$table->integer('vehicle_weight')->nullable();
+			$table->integer('gross_weight')->nullable();
+			$table->date('inspection_date')->nullable();
+			$table->date('inspection_expiry_date')->nullable();
+			$table->string('plate_number', 255)->nullable();
+			$table->integer('maximum_delivery_distance')->nullable();
+			$table->date('transportation_date')->nullable();
+			$table->date('transportation_expiry_date')->nullable();
+			$table->char('road_tax_payment_date', 10)->nullable();
+			$table->string('fuel_transport_vehicle_id', 255)->nullable();
+			$table->char('fuel_vehicle_transport_issue_date', 10)->nullable();
+			$table->boolean('pump_built_in')->default(1);
+			$table->char('service_status', 10)->nullable();
+			$table->integer('fuel_consumption_rate')->nullable();
+			$table->decimal('mileage', 8, 8)->nullable();
+			$table->char('insurance_policy_issue_date', 10)->nullable();
+			$table->integer('schedule_inspection_interval')->nullable();
+			$table->integer('next_schedule_inspection_mile')->nullable();
+			$table->string('semitrailer_model', 255)->nullable();
+			$table->string('semitrailer_brand', 255)->nullable();
+			$table->string('semitrailer_plate_number', 255)->nullable();
+			$table->char('semitrailer_made_year', 10)->nullable();
+			$table->date('semitrailer_calibration_date')->nullable();
+			$table->string('semitrailer_vin', 255)->nullable();
+			$table->string('vehicle_reference', 255)->nullable();
 			$table->boolean('is_approve')->default(0);
 			$table->unsignedBigInteger('approved_by')->nullable();
+			$table->timestamps();
+			$table->softDeletes();
 		});
 	}
 
