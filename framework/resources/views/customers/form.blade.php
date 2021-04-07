@@ -159,16 +159,18 @@
         </div>
 
         <div class="col-md-4" v-if="data.customer_type">
-            <label for="customer_no">Customer Number<span style="color:red">*</span></label>
-            <div class="input-group">
-                <input type="text" 
-                    id="customer_no"
-                    class="form-control"
-                    v-model="data.customer_no"
-                    data-vv-as="Customer Number"
-                    v-validate="'required|numeric'"
-                    name="customer_no" disabled/>
-            </div>
+            <span>
+                <label for="customer_no">Customer Number<span style="color:red">*</span></label>
+                <div class="input-group">
+                    <input type="text" 
+                        id="customer_no"
+                        class="form-control"
+                        v-model="data.customer_no"
+                        data-vv-as="Customer Number"
+                        v-validate="'required|numeric'"
+                        name="customer_no" disabled/>
+                </div>
+            </span>
 
             <span class="text-danger"> @{{errors.first('customer_no')}} </span>
         </div>

@@ -39,12 +39,30 @@
                                     <form action="/customers" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-4">
-                                                <label for="search">Search</label>
+                                                <label for="name">Name</label>
                                                 <input type="text" 
-                                                        id="search" 
-                                                        name="search" 
-                                                        placeholder="Search by name, phone, email, wholesaler name"
-                                                        value="{{ request()->search }}" 
+                                                        id="name" 
+                                                        name="name" 
+                                                        placeholder="Search by name"
+                                                        value="{{ request()->name }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="phone">Phone Number</label>
+                                                <input type="text" 
+                                                        id="phone" 
+                                                        name="phone" 
+                                                        placeholder="Search by phone number"
+                                                        value="{{ request()->phone }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="wholesaler">Wholesaler Name</label>
+                                                <input type="text" 
+                                                        id="wholesaler" 
+                                                        name="wholesaler" 
+                                                        placeholder="Search by wholesaler name"
+                                                        value="{{ request()->wholesaler }}" 
                                                         class="form-control"/>
                                             </div>
                                             <div class="col-md-4">

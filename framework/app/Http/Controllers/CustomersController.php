@@ -30,23 +30,28 @@ class CustomersController extends Controller {
 
 	public function index()
     {
-        $only_columns = ['name', 'phone_number', 'email', 'approved_by'];
+        $only_columns = ['name'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-		$search = request()->search;
+		$name = request()->name;
 		$approved_by = request()->approved_by;
 		$province = request()->province;
+		$phone_number = request()->phone;
+		$wholesaler_name = request()->wholesaler;
 
         $sort=request()->sort;
 
         $q = Customer::where('deleted_at', null)
-            ->when(filled($search), function ($q) {
-				$q->where('name','LIKE', '%' . request()->search . '%')
-					->orWhere('email', 'LIKE', '%' . request()->search . '%')
-					->orWhere('wholesaler_name', 'LIKE', '%' . request()->search . '%')
-					->orWhere('phone_number', 'LIKE', '%' . request()->search . '%');
+            ->when(filled($name), function ($q) use ($name){
+				$q->where('name','LIKE', '%' . $name . '%');
 
+			})
+			->when(filled($phone_number), function($q) use ($phone_number){
+				$q->where('phone_number', 'LIKE', '%' . $phone_number . '%');
+			})
+			->when(filled($wholesaler_name), function($q) use ($wholesaler_name){
+				$q->where('wholesaler_name', 'LIKE', '%' . $wholesaler_name . '%');
 			})
 			->when(filled($approved_by), function($q) use ($approved_by){
 				$q->where('approved_by', $approved_by);
@@ -60,7 +65,9 @@ class CustomersController extends Controller {
 			->with('province')
 			->paginate(request('limit') ?? 15)
             ->appends([
-				'search' => request('search'),
+				'name' => request('name'),
+				'phone' => request('phone'),
+				'wholesaler' => request('wholesaler'),
 				'approved_by' => request('approved_by'),
 				'province' => request('province'),
                 'sort' => request('sort'),
