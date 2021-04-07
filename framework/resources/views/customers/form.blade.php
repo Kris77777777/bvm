@@ -90,7 +90,7 @@
 
         <div class="col-md-4" v-if="data.customer_type">
             <label for="phone_number">Phone Number<span style="color: red">*</span></label>
-            <div class="input-group mb-3">
+            <div class="input-group">
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-phone"></i></span>
                 </div>
@@ -108,7 +108,7 @@
 
         <div class="col-md-4" v-if="data.customer_type">
             <label for="email">Email Address</label>
-            <div class="input-group mb-3">
+            <div class="input-group">
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                 </div>
@@ -125,25 +125,26 @@
 
         <div class="col-md-4" v-if="data.customer_type">
             <label for="password">Password<span v-if="!data.id" style="color:red">*</span></label>
-            <div class="input-group mb-3">
+            <div class="input-group">
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-lock"></i></span>
                 </div>
                 <input type="password" 
+                    ref="password"
                     id="password"
                     class="form-control"
                     data-vv-as="Password"
                     v-model="data.password"
                     name="password"
                     v-validate="data.id ? '' : 'required|alpha_num'"/>
-
             </div>
+
             <span class="text-danger"> @{{errors.first('password')}} </span>
         </div>
 
         <div class="col-md-4" v-if="data.customer_type">
             <label for="confirm_password">Confirm Password<span v-if="!data.id" style="color: red">*</span></label>
-            <div class="input-group mb-3">
+            <div class="input-group">
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-lock"></i></span></div>
                     <input type="password" 
@@ -152,25 +153,23 @@
                         data-vv-as="Confirm Password"
                         v-model="data.confirm_password"
                         name="confirm_password"
-                        v-validate="{confirmed: data.password}"/>
+                        v-validate="data.id ? 'confirmed:password' : 'required|confirmed:password'"/>
             </div>
 
             <span class="text-danger"> @{{errors.first('confirm_password')}} </span>
         </div>
 
         <div class="col-md-4" v-if="data.customer_type">
-            <span>
-                <label for="customer_no">Customer Number<span style="color:red">*</span></label>
-                <div class="input-group">
-                    <input type="text" 
-                        id="customer_no"
-                        class="form-control"
-                        v-model="data.customer_no"
-                        data-vv-as="Customer Number"
-                        v-validate="'required|numeric'"
-                        name="customer_no" disabled/>
-                </div>
-            </span>
+            <label for="customer_no">Customer Number<span style="color:red">*</span></label>
+            <div class="input-group">
+                <input type="text" 
+                    id="customer_no"
+                    class="form-control"
+                    v-model="data.customer_no"
+                    data-vv-as="Customer Number"
+                    v-validate="'required|numeric'"
+                    name="customer_no" disabled/>
+            </div>
 
             <span class="text-danger"> @{{errors.first('customer_no')}} </span>
         </div>
