@@ -1,108 +1,74 @@
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleImageUploader from '../components/SingleImageUploader' 
+ 
  new Vue({
-    el: '#vehicle_create',
+    el: '#createVehicle',
+    components: {
+        DatePicker,
+        SingleImageUploader
+    },
     data: {
         data:{
-            'model':'',
-            'brand':'',
-            'make':'',
-            'model_kh':'',
-            'brand_kh':'',
-            'year':'',
-            'engine_type':'',
-            'horse_power':'',
-            'vin':'',
-            'license_plate':'',
-            'int_mileage':'',
-            'vehicle_group':'',
-            'user_id':'',
-            'licence_expiry_date':'',
-            'register_expiry_date' : '',
-            'in_service':'',
-            'type_id' :'',
-            'vehicle_image':'',
-            'maximum_delivery_distance':'',
-            'fuel_consumption':'',
-            'pump_built_in': 1,
-            'pump_consumption':'',
+            brand: '',
+            vehicle_type: '',
+            model: '',
+            vehicle_made_year: '',
+            vehicle_registration_id: '',
+            frame_number: '',
+            engine_number: '',
+            vehicle_weight: '',
+            gross_weight: '',
+            inspection_date: '',
+            inspection_expiry_date: '',
+            plate_number: '',
+            maximum_delivery_distance: '',
+            transportation_date: '',
+            transportation_expiry_date: '',
+            road_tax_payment_date: '',
+            fuel_transport_vehicle_id: '',
+            fuel_vehicle_transport_issue_date: '',
+            pump_built_in: 1,
+            service_status: 'active',
+            fuel_consumption_rate: '',
+            mileage: '',
+            insurance_policy_issue_date: '',
+            schedule_inspection_interval: '',
+            next_schedule_inspection_mile: '',
+            semitrailer_model: '',
+            semitrailer_brand: '',
+            semitrailer_plate_number: '',
+            semitrailer_made_year: '',
+            semitrailer_calibration_date: '',
+            semitrailer_vin: '',
+            image: ''
         },
-        // 'fuel_for_mission':'',
+        error: '',
+        image: ''
     },
-    //  mounted() {
-    //      if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1")
-    //      {
-    //          this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
-    //      }
-    //      if (this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-    //          this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + "(" + this.data.pump_consumption + ")";
-    //      }
-    //  },
     methods: {
-
-        // getFuelForMission(){
-        //     if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "1") {
-        //         this.fuel_for_mission = parseFloat(this.data.fuel_consumption) + parseFloat(this.data.pump_consumption);
-        //     }
-        //     if(this.data.fuel_consumption && this.data.pump_consumption && this.data.pump_built_in == "0") {
-        //         this.fuel_for_mission = parseFloat(this.data.fuel_consumption) +"("+this.data.pump_consumption+")";
-        //     }
-        // },
-
-        uploadImage(event) {
-            let image = event.target.files[0];
-            let reader = new FileReader();
-            reader.readAsDataURL(image);
-            reader.onload = event =>{
-                this.data.vehicle_image = event.target.result
-            }
-        },
-        submit() {
-            this.data.register_expiry_date=$('#reg_exp_date').val();
-            this.data.license_expiry_date=$('#lic_exp_date').val();
-            axios.post(url+`/vehicles/store`,this.data
-                // 'model':this.data.model,
-                // 'brand':this.data.brand,
-                // 'make':this.data.make,
-                // 'model_kh':this.data.model_kh,
-                // 'brand_kh':this.data.brand_kh,
-                // 'year':this.data.year,
-                // 'engine_type':this.data.engine_type,
-                // 'horse_power':this.data.horse_power,
-                // 'vin':this.data.vin,
-                // 'license_plate':this.data.license_plate,
-                // 'int_mileage':this.data.int_mileage,
-                // 'vehicle_group':this.data.vehicle_group,
-                // 'user_id':this.data.user_id,
-                // 'lic_exp_date':this.data.license_expiry_date,
-                // 'reg_exp_date' : this.data.register_expiry_date,
-                // 'in_service':this.data.in_service,
-                // 'type_id' :this.data.vehicle_type,
-                // 'vehicle_image':this.data.vehicle_image,
-                // 'maximum_delivery_distance':this.data.maximum_delivery_distance,
-                // 'fuel_consumption':this.data.fuel_consumption,
-                // 'pump_built_in':this.data.pump_built_in,
-                // 'pump_consumption':this.data.pump_consumption,
-                // 'fuel_for_mission':this.data.fuel_for_mission,
-            ).then(res => {
-                if(res.data.success) {
-                    window.location.replace(url + '/vehicles');
+        save() {
+            axios.post(`/vehicles`, this.data)
+            .then(response => {
+                if (response.data.success) {
+                    window.location.href = '/vehicles';
                 } else {
-                    $.confirm({
-                        title: 'Message!',
-                        content: 'Can not create vehicle!',
-                        type: 'orange',
-                        typeAnimated: true,
-                        buttons: {
-                            close: {
-                                text: 'Close',
-                            },
-                        }
-                    });
+                   $.confirm({
+                     title: 'Message!',
+                     content:  response.data.message,
+                     type: 'orange',
+                     typeAnimated: true,
+                     buttons: {
+                         close: {
+                             text: 'Close',
+                         },
+                     }
+                 });
                 }
-            }).catch(err => {
-
+            }).catch(error => {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Can not create vehicle!',
+                    content:  'Cannot create vehicle.',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -113,17 +79,44 @@
                 });
             });
         },
+     
+        submit() {
+            this.$validator.validateAll().then((result) => {
+                let save = true;
+                if (result && save) { // result and save are true
+                    this.save();
+                } else {
+                 //    hideLoading();
+                    //set Window location to top
+                    window.scrollTo(0, 0);
+                }
+     
+            })
+        },
     },
 
     watch: {
-        'data.pump_consumption'(){
-            this.getFuelForMission();
+        'data.inspection_expiry_date': function(val) {
+            if(val < this.data.inspection_date) {
+                this.errors.add({
+                    field: 'inspection_date_error',
+                    msg: 'Vehicle Calibration Inspection Expiry Date cannot smaller than Vehicle Calibration Inspection Date.'
+              })
+            }
         },
-        'data.fuel_consumption' (){
-            this.getFuelForMission();
+        'data.transportation_expiry_date': function(val) {
+            if(val < this.data.transportation_date) {
+                this.errors.add({
+                    field: 'transportation_date_error',
+                    msg: 'Transportation Calibration Expiry Date cannot smaller than Transportation Calibration Date.'
+              })
+            }
         },
-        'data.pump_built_in' (){
-            this.getFuelForMission();
+        'data.maximum_delivery_distance': function(val) {
+            this.data.mileage = (!isNaN(val) ? parseFloat(val) : 0 ) * 0.621371
+        },
+        'data.vehicle_type': function() {
+            this.errors.clear()
         }
     }
     });
