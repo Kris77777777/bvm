@@ -10,7 +10,11 @@ class Compartment extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name', 'vehicle_id', 'amount', 'is_booked'
+        'name', 
+        'vehicle_id', 
+        'amount', 
+        'is_booked', 
+        'description'
     ];
 
     public function bookings()

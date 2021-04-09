@@ -68,3 +68,6 @@ ALTER TABLE `customers` ADD `province_id` INT NULL AFTER `billing_address`;
 ALTER TABLE `customers` CHANGE `contract_number` `contract_number` VARCHAR(255) NULL DEFAULT NULL;
 ALTER TABLE `customers` CHANGE `credit_term` `credit_term` INT NOT NULL DEFAULT '0';
 ALTER TABLE `customers` ADD `represent_legal_id_expiry_date` DATE NULL AFTER `represent_legal_id_date`;
+
+/**==================== 09-04-2021 ================*/
+ALTER TABLE `compartments` ADD `description` TEXT NULL DEFAULT NULL AFTER `is_booked`;

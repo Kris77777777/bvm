@@ -19,6 +19,7 @@ class CreateCompartmentsTable extends Migration
             $table->unsignedBigInteger('vehicle_id');
             $table->decimal('amount');
             $table->boolean('is_booked')->default(0)->nullable();
+            $table->text('description')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

@@ -35,8 +35,7 @@
                     </h3>
                 </div>
                 <div class="card-body table-responsive">
-
-                    <div class="row card-body">
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="card card-success collapsed-card">
                                 <div class="card-header">
@@ -49,78 +48,80 @@
                                     </h3>
                                 </div>
                                 <div class="card-body table-responsive" style="display: none">
-                                    <div class="row form-group">
-                                        <div class="col-md-4">
-                                            <label for="">Vehicle Model</label>
-                                            <input type="text" name="name" class="form-control">
+                                    <form action="/vehicles" method="get">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <label for="model">Vehicle Model</label>
+                                                <input type="text" 
+                                                        id="model" 
+                                                        name="model" 
+                                                        placeholder="Search by model"
+                                                        value="{{ request()->model }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="brand">Vehicle Brand</label>
+                                                <input type="text" 
+                                                        id="brand" 
+                                                        name="brand" 
+                                                        placeholder="Search by brand"
+                                                        value="{{ request()->brand }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="wholesaler">Vehicle Type</label>
+                                                <select class="form-control"
+                                                    name="type">
+                                                    <option value="">All</option>
+                                                    <option value="tanker_truck" @if(request()->type == 'tanker_truck') selected @endif>
+                                                        @lang('fleet.tanker_truck')
+                                                    </option>
+                                                    <option value="prime_mover" @if(request()->type == 'prime_mover') selected @endif>
+                                                        @lang('fleet.prime_mover')
+                                                    </option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="approved_by">Approved By</label>
+                                                <select class="form-control select2-data"
+                                                    id="approved_by"
+                                                    name="approved_by">
+                                                    <option value="">All</option>
+                                                    @foreach($users as $user)
+                                                    <option value="{{$user->id}}" @if(request()->approved_by == $user->id) selected @endif>
+                                                        {{ $user->name }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <label for="">Vehicle Type</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label for="">Vehicle Brand</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="row form-group">
-                                        <div class="col-md-4">
-                                            <label for="">License Plate Number</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label for="">Approved By</label>
-                                            <input type="text" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="row mb-2" style="margin-left: 1320px;">
-                                        <div class="col-md-12">
-                                            <div class="input-group">
-                                                <div class="input-group-append">
-                                                    <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
-                                                        <i class="fa fa-search"></i>
-                                                        <span>Search</span>
-                                                    </button>&nbsp;
-                                                    <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
-                                                        <i class="fa fa-refresh"></i>
-                                                        <span>Clear</span>
-                                                    </a>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <div class="input-group">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                            <i class="fa fa-search"></i>
+                                                            <span>Search</span>
+                                                        </button>&nbsp;
+                                                        <a href="{{url('vehicles')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                            <i class="fa fa-refresh"></i>
+                                                            <span>Clear</span>
+                                                        </a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </form>
+                                    
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {{-- <div class="row">
-                        <div class="col-md-7"></div>
-                        <div class="col-md-5">
-                            <form action="{{url('vehicles')}}" method="GET" class="form-inline pull-right" id="search_form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Vehicle Model">
-                                    <input type="hidden" name="order" value="{{request('order')}}">
-                                    <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="fa fa-search"></i>
-                                            <span>Search</span>
-                                        </button>
-                                        <a href="{{url('vehicles')}}" style="color: white" class="btn btn-danger">
-                                            <i class="fa fa-refresh"></i>
-                                            <span>Clear</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div> --}}
-                    <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
-                            <th>No</th>
+                            <th>@lang('fleet.no')</th>
                             <th>@lang('fleet.vehicleImage')</th>
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('model', request('order'), request('sort')) }}"
@@ -134,8 +135,8 @@
                             <th  style="cursor:pointer;"
                                  class="{{ getClassSorting('license_plate', request('order'), request('sort')) }}"
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
-                            <th>Booking Status</th>
-                            <th>Approved By</th>
+                            <th>@lang('fleet.booking_status')</th>
+                            <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -146,16 +147,18 @@
                             <tr>
                                <td class="td">{{$data->firstItem() + $index}}</td>
                                <td class="td">
-                                    @if($row->vehicle_image != null)
-                                        <img src="{{url('uploads/'.$row->vehicle_image)}}" height="70px" width="70px">
-                                    @else
-                                        <img src="{{ asset("img/vehicle.jpeg")}}" height="70px" width="70px">
-                                    @endif
+                                    <img src="{{ $row->image ? asset($row->image) : asset('img/vehicle.jpeg') }}" height="70px" width="70px">
                                 </td>
                                <td class="td">{{$row->model}}</td>
-                               <td class="td">{{$row->types ? $row->types->displayname : ""}}</td>
+                               <td class="td">
+                                    @if($row->vehicle_type == 'tanker_truck')
+                                        @lang('fleet.tanker_truck')
+                                    @else
+                                        @lang('fleet.prime_mover')
+                                    @endif
+                               </td>
                                <td class="td">{{$row->brand ?? ''}}</td>
-                               <td class="td">{{$row->license_plate}}</td>
+                               <td class="td">{{$row->plate_number}}</td>
                                <td class="td">
                                     {{-- @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
                                         Booked

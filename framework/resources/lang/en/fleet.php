@@ -602,5 +602,12 @@ return [
     'edit_maintenance' => 'Edit Maintenance',
     'manage_maintenance' => 'Manage Maintenance',
     'maintenance_logs' => 'Maintenance History',
-
+	'tanker_truck' => 'Tanker Truck',
+	'prime_mover' => 'Prime Mover',
+	'booking' => 'Booking',
+	'booking_status' => 'Booking Status',
+	'approved_by' => 'Approved By',
+	'no' => 'No',
+	'compartment' => 'Compartment',
+	'capacity' => 'Capacity',
 ];

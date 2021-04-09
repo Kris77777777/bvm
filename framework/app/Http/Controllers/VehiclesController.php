@@ -1,32 +1,33 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Core\MediaLib;
-use App\Http\Requests\InsuranceRequest;
-use App\Http\Requests\VehicleRequest;
-use App\Http\Requests\VehiclReviewRequest;
-// use App\Model\AcquisitionModel;
-use App\Model\Compartment;
-use App\Model\Driver;
-use App\Model\DriverLogsModel;
-// use App\Model\InsuranceModel;
-use App\Model\DriverVehicleModel;
-use App\Model\FuelModel;
-use App\Model\NotificationUser;
-use App\Model\ServiceReminderModel;
-use App\Model\User;
-use App\Model\VehicleGroupModel;
-use App\Model\VehicleModel;
-use App\Model\VehicleReviewModel;
-use App\Model\VehicleTypeModel;
-use Auth;
 use DB;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
+use Auth;
 use Input;
-use League\Flysystem\Exception;
 use Redirect;
+// use App\Model\AcquisitionModel;
+use App\Model\User;
+use App\Model\Driver;
+use App\Core\MediaLib;
+// use App\Model\InsuranceModel;
+use App\Model\FuelModel;
+use App\Model\Compartment;
+use App\Model\VehicleModel;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Model\DriverLogsModel;
+use App\Model\NotificationUser;
+use App\Model\VehicleTypeModel;
+use League\Flysystem\Exception;
+use App\Model\VehicleGroupModel;
+use App\Model\DriverVehicleModel;
+use App\Model\VehicleReviewModel;
+use App\Model\ServiceReminderModel;
+use App\Http\Requests\VehicleRequest;
+use App\Http\Requests\InsuranceRequest;
+use Illuminate\Support\Facades\Validator;
+use App\Http\Requests\VehiclReviewRequest;
+use App\Http\Requests\Vehicle\StoreVehicleRequest;
 
 class VehiclesController extends Controller {
 
@@ -36,29 +37,38 @@ class VehiclesController extends Controller {
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $search = request()->get('search');
+        $type = request()->type;
+		$approved_by = request()->approved_by;
+		$model = request()->model;
+		$brand = request()->brand;
 
         $sort=request()->get('sort');
 
-        $q =VehicleModel::with('compartments')->where('deleted_at', null)
-            ->when(filled($search), function ($q) {
-
-                $q->where('model','LIKE', '%' . request()->get('search') . '%');
-
-            })->orderBy($order, request('sort') ?? 'desc');
+        $q = VehicleModel::with('compartments')->where('deleted_at', null)
+            ->when(filled($model), function ($q) use ($model){
+                $q->where('model', 'LIKE', '%' . $model . '%');
+			})
+			->when(filled($type), function ($q) use ($type){
+                $q->where('vehicle_type', $type);
+			})
+			->when(filled($brand), function ($q) use ($brand){
+                $q->where('brand', 'LIKE', '%' . $brand . '%');
+			})
+			->orderBy($order, request('sort') ?? 'desc');
 
         $index['data']= $q->paginate(request('limit') ?? 15)
             ->appends([
-                'search' => request('search'),
+				'model' => request('model'),
+				'type' => request('type'),
+				'brand' => request('brand'),
+				'approved_by' => request('approved_by'),
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
         ;
+		$users = User::get();
 
-
-//        $index['data'] = VehicleModel::with('compartments')->paginate(request('limit') ?? 15);
-
-		return view("vehicles.index", $index);
+		return view("vehicles.index", $index, compact('users'));
 	}
 
 	public function driver_logs() {
@@ -150,7 +160,15 @@ class VehiclesController extends Controller {
                             $q->whereIn('type', ['renew_vehicle_insurance', 'renew_vehicle_licence', 'renew_vehicle_register'])
                                 ->where('type_id', $vehicle->id);
                         })
-                        ->update(['read' => 1]);
+						->update(['read' => 1]);
+						
+		$vehicle['is_pdf'] = false;
+		$vehicle->image = asset($vehicle->image);
+		$vehicle->vehicle_reference = asset($vehicle->vehicle_reference);
+		$ext = pathinfo($vehicle->vehicle_reference, PATHINFO_EXTENSION);
+		if($ext == 'pdf') {
+			$vehicle['is_pdf'] = true;
+		}
 
         return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
 	}
@@ -180,33 +198,72 @@ class VehiclesController extends Controller {
 
 	}
 
-	public function update(VehicleRequest $request)
+	public function update(StoreVehicleRequest $request, $id)
     {
         try {
-            $vehicle = $request->get('id');
-            $vehicle = VehicleModel::find($request->get("id"));
-            $form_data = $request->all();
-            unset($form_data['vehicle_image']);
-            unset($form_data['documents']);
-            unset($form_data['udf']);
-            $vehicle->update($form_data);
+			$vehicle = VehicleModel::find($id);
 
-//		if ($request->get("in_service"))
-//		{
-//			$vehicle->in_service = 1;
-//		} else {
-//			$vehicle->in_service = 0;
-//		}
-//            $vehicle->int_mileage = $request->get("int_mileage");
-            $vehicle->lic_exp_date = formatDateBack($request->get('lic_exp_date'));
-            $vehicle->reg_exp_date = formatDateBack($request->get('reg_exp_date'));
-            $vehicle->udf = serialize($request->get('udf'));
-            if($request->ve_image) {
-                $vehicle->vehicle_image = MediaLib::generateImageBase64($request->ve_image);
-            }
-            $vehicle->save();
+			if(!$vehicle) {
+				return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'vehicle'
+					])
+				);
+			}
+            $vehicle->update([
+                'brand' => $request->brand,
+                'vehicle_type' => $request->vehicle_type,
+                'model' => $request->model,
+                'vehicle_made_year' => $request->vehicle_made_year ?? null,
+                'vehicle_registration_id' => $request->vehicle_registration_id ?? null,
+                'frame_number' => $request->frame_number ?? null,
+                'engine_number' => $request->engine_number ?? null,
+                'vehicle_weight' => $request->vehicle_weight ?? null,
+                'gross_weight' => $request->gross_weight ?? null,
+                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
+                'inspection_expiry_date' => formatDateBack($request->inspection_expiry_date) ?? null,
+                'plate_number' => $request->plate_number ?? null,
+                'maximum_delivery_distance' => $request->maximum_delivery_distance ?? null,
+                'transportation_date' => formatDateBack($request->transportation_date) ?? null,
+                'transportation_expiry_date' => formatDateBack($request->transportation_expiry_date) ?? null,
+                'road_tax_payment_date' => $request->road_tax_payment_date ?? null,
+                'fuel_transport_vehicle_id' => $request->fuel_transport_vehicle_id ?? null,
+                'fuel_vehicle_transport_issue_date' => $request->fuel_vehicle_transport_issue_date ?? null,
+                'pump_built_in' => $request->pump_built_in ?? true,
+                'service_status' => $request->service_status ?? null,
+                'fuel_consumption_rate' => $request->fuel_consumption_rate ?? null,
+                'mileage' => $request->mileage ?? 0,
+                'insurance_policy_issue_date' => $request->insurance_policy_issue_date ?? null,
+                'schedule_inspection_interval' => $request->schedule_inspection_interval ?? null,
+                'next_schedule_inspection_mile' => $request->next_schedule_inspection_mile ?? null,
+                'semitrailer_model' => $request->semitrailer_model ?? null,
+                'semitrailer_brand' => $request->semitrailer_brand ?? null,
+                'semitrailer_plate_number' => $request->semitrailer_plate_number ?? null,
+                'semitrailer_made_year' => $request->semitrailer_made_year ?? null,
+                'semitrailer_calibration_date' => $request->semitrailer_calibration_date ?? null,
+                'semitrailer_vin' => $request->semitrailer_vin ?? null,
+			]);
+			
+			if(filled($request->image)) {
+				$vehicle->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
+			}
 
-            return $this->ok();
+            if(filled($request->vehicle_reference)) {
+				$vehicle_reference = '';
+				if(explode('/', $request->vehicle_reference)[0] == 'data:image') {
+					$vehicle_reference = MediaLib::generateImageBase64($request->vehicle_reference);
+				}else {
+					$vehicle_reference = MediaLib::generateFileBase64($request->vehicle_reference, 'pdf');
+				}
+	
+				$vehicle->update([
+					'vehicle_reference' => $vehicle_reference
+				]);
+			}
+
+            return $this->ok($vehicle);
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
@@ -234,67 +291,61 @@ class VehiclesController extends Controller {
         }
     }
     
-	public function store(Request $request)
+	public function store(StoreVehicleRequest $request)
     {
         try {
-            $request->validate([
-                'make' => 'required',
-                'model' => 'required',
-                'year' => 'required|numeric',
-                'horse_power' => 'nullable|integer',
-                'brand' => 'required',
-                'vin' => 'required',
-                'license_expiry_date' => 'required',
-                'register_expiry_date' => 'required',
-                'license_plate' => 'required|unique:vehicles',
-                'fuel_consumption'=>'required',
-                'pump_built_in'=>'required',
-                'pump_consumption'=>'required',
-                'vehicle_type'=>'required',
-                'vehicle_group'=>'required'
-            ]);
-
-                \Illuminate\Support\Facades\DB::beginTransaction();
-            $user_id = $request->get('user_id');
+			DB::beginTransaction();
             $vehicle = VehicleModel::create([
-                'make' => $request->get("make"),
-                'model' => $request->get("model"),
-                'model_kh' =>$request->get('model_kh'),
-                'brand_kh'=>$request->get('brand_kh'),
-                // 'type' => $request->get("type"),
-                'year' => $request->get("year"),
-                'engine_type' => $request->get("engine_type"),
-                'horse_power' => $request->get("horse_power"),
-                'brand' => $request->get("brand"),
-                'vin' => $request->get("vin"),
-                'license_plate' => $request->get("license_plate"),
-//                'int_mileage' => $request->get("int_mileage"),
-                'group_id' => $request->get('vehicle_group'),
-                'user_id' => $request->get('user_id'),
-                'lic_exp_date' => formatDateBack($request->get('license_expiry_date')),
-                'reg_exp_date' => formatDateBack($request->get('register_expiry_date')),
-                'in_service' => $request->get("in_service"),
-                'type_id' => $request->get('vehicle_type'),
-                 'maximum_delivery_distance'=>$request->get('maximum_delivery_distance'),
-                 'fuel_consumption'=>$request->get('fuel_consumption'),
-                 'pump_built_in' =>$request->get('pump_built_in'),
-                 'pump_consumption'=>$request->get('pump_consumption'),
-//                 'fuel_for_mission'=>$request->get('fuel_for_mission'),
-                 'vehicle_image' => MediaLib::generateImageBase64($request->vehicle_image),
-            ])->id;
-
-            $meta = VehicleModel::find($vehicle);
-            $meta->setMeta([
-                'ins_number' => "",
-                'ins_exp_date' => "",
-                'documents' => "",
+                'brand' => $request->brand,
+                'vehicle_type' => $request->vehicle_type,
+                'model' => $request->model,
+                'vehicle_made_year' => $request->vehicle_made_year ?? null,
+                'vehicle_registration_id' => $request->vehicle_registration_id ?? null,
+                'frame_number' => $request->frame_number ?? null,
+                'engine_number' => $request->engine_number ?? null,
+                'vehicle_weight' => $request->vehicle_weight ?? null,
+                'gross_weight' => $request->gross_weight ?? null,
+                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
+                'inspection_expiry_date' => formatDateBack($request->inspection_expiry_date) ?? null,
+                'plate_number' => $request->plate_number ?? null,
+                'maximum_delivery_distance' => $request->maximum_delivery_distance ?? null,
+                'transportation_date' => formatDateBack($request->transportation_date) ?? null,
+                'transportation_expiry_date' => formatDateBack($request->transportation_expiry_date) ?? null,
+                'road_tax_payment_date' => $request->road_tax_payment_date ?? null,
+                'fuel_transport_vehicle_id' => $request->fuel_transport_vehicle_id ?? null,
+                'fuel_vehicle_transport_issue_date' => $request->fuel_vehicle_transport_issue_date ?? null,
+                'pump_built_in' => $request->pump_built_in ?? true,
+                'service_status' => $request->service_status ?? null,
+                'fuel_consumption_rate' => $request->fuel_consumption_rate ?? null,
+                'mileage' => $request->mileage ?? 0,
+                'insurance_policy_issue_date' => $request->insurance_policy_issue_date ?? null,
+                'schedule_inspection_interval' => $request->schedule_inspection_interval ?? null,
+                'next_schedule_inspection_mile' => $request->next_schedule_inspection_mile ?? null,
+                'semitrailer_model' => $request->semitrailer_model ?? null,
+                'semitrailer_brand' => $request->semitrailer_brand ?? null,
+                'semitrailer_plate_number' => $request->semitrailer_plate_number ?? null,
+                'semitrailer_made_year' => $request->semitrailer_made_year ?? null,
+                'semitrailer_calibration_date' => $request->semitrailer_calibration_date ?? null,
+                'semitrailer_vin' => $request->semitrailer_vin ?? null,
+                "image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
             ]);
-            $meta->udf = serialize($request->get('udf'));
 
-            $meta->save();
+            if(filled($request->vehicle_reference)) {
+				$vehicle_reference = '';
+				if(explode('/', $request->vehicle_reference)[0] == 'data:image') {
+					$vehicle_reference = MediaLib::generateImageBase64($request->vehicle_reference);
+				}else {
+					$vehicle_reference = MediaLib::generateFileBase64($request->vehicle_reference, 'pdf');
+				}
+	
+				$vehicle->update([
+					'vehicle_reference' => $vehicle_reference
+				]);
+			}
 
             DB::commit();
-            return $this->ok();
+
+            return $this->ok($vehicle);
         } catch (Exception $e) {
             DB::rollBack();
             return $this->fail('Can not add vehicle', 200);
@@ -575,42 +626,72 @@ class VehiclesController extends Controller {
 	    return view('vehicles.compartment',compact('vehicleIds'));
     }
 
-    public function createCompartment(Request $request)
+    public function storeCompartment(Request $request)
     {
         $request->validate([
             'name'=>'required',
-            'vehicleId'=>'required',
+            'vehicle_id'=>'required',
             'capacity'=>'required'
         ]);
 	    try{
-            Compartment::create(['name'=>$request->name,'vehicle_id'=>$request->vehicleId,'amount'=>$request->capacity]);
+			if(!Compartment::where('vehicle_id', $request->vehicle_id)->first()) {
+				return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'compartment'
+					])
+				);
+			}
 
-            return redirect('vehicles/'.$request->vehicleId.'/edit#compartment');
+            $compartment = Compartment::create([
+				'name' => $request->name,
+				'vehicle_id' => $request->vehicle_id,
+				'amount' => $request->capacity,
+				'description' => $request->description,
+			]);
+
+			return $this->ok($compartment);
 	    }catch (Exception $e){
 	        report($e);
         }
+	}
+	
+	public function createCompartment()
+	{
+		return view('vehicles.create_compartment');
+	}
+
+	public function editCompartment($vehicle_id, $id)
+	{
+		$compartment = Compartment::where('id',$id)->first();
+		if(!$compartment) {
+			return redirect()->back()->withInput()->with(['error' => 'Compartment not found']);
+		}
+
+	    return view('vehicles.edit_compartment',compact('compartment'));
     }
 
-    public function editCompartment($id){
-	    $compartment=Compartment::where('id',$id)->first();
-	    $vehicleModel=VehicleModel::where('id',$compartment->vehicle_id)->first();
-
-	    return view('vehicles.editCompartment',compact('compartment','vehicleModel'));
-    }
-
-    public function updateCompartment($id,Request $request){
+	public function updateCompartment($id,Request $request)
+	{
 	    try {
             DB::BeginTransaction();
+			$compartment = Compartment::find($id);
 
-            $vehicle_compartment=Compartment::find($id);
+			if(!$compartment) {
+				return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'compartment'
+					])
+				);
+			}
 
-            if(!$vehicle_compartment)
-            {
-                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
-            }
-            $vehicle_compartment->update($request->only('name', 'vehicle_id', 'amount'));
-            DB::commit();
-            return redirect('vehicles/'.$request->vehicle_id.'/edit#compartment');
+            $compartment->update([
+				'name' => $request->name,
+				'amount' => $request->capacity,
+				'description' => $request->description
+			]);
+			DB::commit();
+			
+            return $this->ok($compartment);
         } catch (Exception $e) {
             DB::rollback();
 

@@ -147,10 +147,9 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('permission:vehicle-inspection-create');
         Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('permission:vehicle-inspection-delete');
         Route::get('/{id}/compartment', 'VehiclesController@compartment');
-        Route::post('vehicle-compartment/add', 'VehiclesController@createCompartment');
 
         Route::prefix('compartment')->group(function () {
-            Route::get('/{id}/edit', 'VehiclesController@editCompartment');
+            Route::post('/add', 'VehiclesController@storeCompartment');
             Route::post('/{id}/update', 'VehiclesController@updateCompartment');
             Route::post('/{id}/delete', 'VehiclesController@destroyCompartment');
         });
@@ -160,10 +159,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/', 'VehiclesController@index')->middleware('permission:vehicle-read')->name('vehicles.index');
         Route::post('/store', 'VehiclesController@store')->middleware('permission:vehicle-create')->name('vehicles.store');
         Route::get('/create', 'VehiclesController@create')->middleware('permission:vehicle-create')->name('vehicles.create');
-        Route::post('/{id}', 'VehiclesController@update')->middleware('permission:vehicle-update')->name('vehicles.update');
+        Route::patch('/{id}', 'VehiclesController@update')->middleware('permission:vehicle-update')->name('vehicles.update');
         Route::delete('/{id}', 'VehiclesController@destroy')->middleware('permission:vehicle-delete')->name('vehicles.destroy');
         Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
         Route::post('/{id}/approve', 'VehiclesController@approve')->middleware('permission:vehicle-update');
+        Route::get('/{id}/compartment/create', 'VehiclesController@createCompartment');
+        Route::get('/{id}/compartment/{compartment_id}/edit', 'VehiclesController@editCompartment');
+
     });
 
     //vehicle inspection

@@ -23,7 +23,7 @@
                 </div>
                 <div class="card-body table-responsive">
                     
-                    <div class="row card-body">
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="card card-success collapsed-card">
                                 <div class="card-header">
@@ -115,30 +115,6 @@
                         </div>
                     </div>
                      
-
-                    {{-- <div class="row">
-                        <div class="col-md-7"></div>
-                        <div class="col-md-5" >
-                            <form action="{{url('customers')}}" method="GET" class="form-inline pull-right" id="search_form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Name">
-                                    <input type="hidden" name="order" value="{{request('order')}}">
-                                    <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="fa fa-search"></i>
-                                            <span>Search</span>
-                                        </button>
-                                        <a href="{{url('customers')}}" style="color: white" class="btn btn-danger">
-                                            <i class="fa fa-refresh"></i>
-                                            <span>Clear</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div> --}}
-                    <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
                         <tr>

@@ -41,14 +41,17 @@ import SingleImageUploader from '../components/SingleImageUploader'
             semitrailer_made_year: '',
             semitrailer_calibration_date: '',
             semitrailer_vin: '',
+            vehicle_reference: '',
             image: ''
         },
         error: '',
-        image: ''
+        image: '',
+        is_pdf: '',
+        vehicle_reference: '',
     },
     methods: {
         save() {
-            axios.post(`/vehicles`, this.data)
+            axios.post(`/vehicles/store`, this.data)
             .then(response => {
                 if (response.data.success) {
                     window.location.href = '/vehicles';
@@ -93,30 +96,66 @@ import SingleImageUploader from '../components/SingleImageUploader'
      
             })
         },
+        uploadImage(event) {
+            var input = event.target;
+    
+            if (input.files && input.files[0]) {
+                let that = this
+                var reader = new FileReader()
+                reader.onload = (e) => {
+                    const type = e.target.result.split(';')[0].split('/')[1];
+                    if(type == 'pdf') {
+                        that.is_pdf = true
+                    }else {
+                        that.is_pdf = false
+                    }
+                    
+                    that.data.vehicle_reference = e.target.result
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        },
     },
 
     watch: {
-        'data.inspection_expiry_date': function(val) {
-            if(val < this.data.inspection_date) {
+        'data.inspection_expiry_date': function() {
+            let from_date = moment(this.data.inspection_date, 'DD-MM-YYYY')
+            let count_from_date = moment().diff(from_date, 'days')
+            let to_date = moment(this.data.inspection_expiry_date, 'DD-MM-YYYY')
+            let count_to_date = moment().diff(to_date, 'days')
+
+            if(Math.abs(count_to_date) < Math.abs(count_from_date)) {
                 this.errors.add({
                     field: 'inspection_date_error',
-                    msg: 'Vehicle Calibration Inspection Expiry Date cannot smaller than Vehicle Calibration Inspection Date.'
+                    msg: 'Vehicle Calibration Inspection Expiry Date cannot smaller than Vehicle Calibration Inspection Date.',
               })
+            }else{
+                this.errors.remove('inspection_date_error')
             }
         },
-        'data.transportation_expiry_date': function(val) {
-            if(val < this.data.transportation_date) {
+        'data.transportation_expiry_date': function() {
+            let from_date = moment(this.data.transportation_date, 'DD-MM-YYYY')
+            let count_from_date = moment().diff(from_date, 'days')
+            let to_date = moment(this.data.transportation_expiry_date, 'DD-MM-YYYY')
+            let count_to_date = moment().diff(to_date, 'days')
+
+            if(Math.abs(count_to_date) < Math.abs(count_from_date)) {
                 this.errors.add({
                     field: 'transportation_date_error',
                     msg: 'Transportation Calibration Expiry Date cannot smaller than Transportation Calibration Date.'
               })
+            }else{
+                this.errors.remove('transportation_date_error')
             }
         },
         'data.maximum_delivery_distance': function(val) {
-            this.data.mileage = (!isNaN(val) ? parseFloat(val) : 0 ) * 0.621371
+            this.data.mileage = (!isNaN(val) ? parseFloat(val) : 0 ) * 0.621371 //1km = 0.621371 mile
         },
         'data.vehicle_type': function() {
             this.errors.clear()
-        }
+        },
+        'data.schedule_inspection_interval': function(val) {
+            this.data.next_schedule_inspection_mile = parseFloat(this.data.mileage) + parseFloat(val)
+        },
     }
-    });
+});

@@ -37,6 +37,8 @@ mix.js('resources/assets/js/app.js', 'dist/js')
 
     .js('resources/assets/js/vehicle/create','dist/js/vehicle')
     .js('resources/assets/js/vehicle/edit','dist/js/vehicle')
+    .js('resources/assets/js/vehicle/compartment','dist/js/vehicle')
+    .js('resources/assets/js/vehicle/edit_compartment','dist/js/vehicle')
 
     .js('resources/assets/js/fuel/create','dist/js/fuel')
     .js('resources/assets/js/fuel/edit','dist/js/fuel')
