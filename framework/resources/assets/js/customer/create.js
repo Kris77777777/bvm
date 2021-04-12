@@ -71,7 +71,7 @@ const customer = new Vue({
         customer.data.gender = e.target.value
     })
 
-    this.data.customer_no = this.generateNumber(last_customer_no)
+    this.data.customer_no = this.generateNumber(last_customer_no ? last_customer_no.customer_no : '')
     this.addPhoneNumber()
     this.addEmail()
   },
