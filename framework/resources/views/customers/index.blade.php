@@ -25,7 +25,7 @@
                     
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="card card-success collapsed-card">
+                            <div class="card card-success collapsed-card" >
                                 <div class="card-header">
                                     <h3 class="card-title">
                                         Search
@@ -35,7 +35,9 @@
                                                     <i class="fa fa-chevron-down"></i></span>
                                     </h3>
                                 </div>
-                                <div class="card-body table-responsive" style="display: none">
+                                <div class="card-body table-responsive" 
+                                    style="@if(request('name') || request('phone') || request('wholesaler') || request('province') || request('approved_by')) 
+                                        display: block; @else display: none @endif">
                                     <form action="/customers" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-4">

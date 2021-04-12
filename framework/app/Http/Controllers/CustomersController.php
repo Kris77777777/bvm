@@ -141,15 +141,8 @@ class CustomersController extends Controller {
 			]);
 	
 			if(filled($request->customer_reference)) {
-				$customer_reference = '';
-				if(explode('/', $request->customer_reference)[0] == 'data:image') {
-					$customer_reference = MediaLib::generateImageBase64($request->customer_reference);
-				}else {
-					$customer_reference = MediaLib::generateFileBase64($request->customer_reference, 'pdf');
-				}
-	
 				$customer->update([
-					'customer_reference' => $customer_reference
+					'customer_reference' => generateReference($request->customer_reference)
 				]);
 			}
 
@@ -276,15 +269,8 @@ class CustomersController extends Controller {
 			}
 	
 			if(filled($request->customer_reference)) {
-				$customer_reference = '';
-				if(explode('/', $request->customer_reference)[0] == 'data:image') {
-					$customer_reference = MediaLib::generateImageBase64($request->customer_reference);
-				}else {
-					$customer_reference = MediaLib::generateFileBase64($request->customer_reference, 'pdf');
-				}
-	
 				$customer->update([
-					'customer_reference' => $customer_reference
+					'customer_reference' => generateReference($request->customer_reference)
 				]);
 			}
 	

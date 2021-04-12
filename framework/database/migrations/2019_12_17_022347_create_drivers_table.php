@@ -15,9 +15,20 @@ class CreateDriversTable extends Migration
     {
         Schema::create('drivers', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('name', 255)->nullable();
-            $table->string('email', 255)->nullable();
+            $table->string('first_name', 255)->nullable();
+            $table->string('last_name', 255)->nullable();
             $table->string('password', 255)->nullable();
+            $table->bigInteger('vehicle_id')->nullable();
+            $table->string('phone_number', 255)->nullable();
+            $table->string('license_number', 255)->nullable();
+            $table->char('license_type', 10)->nullable();
+            $table->date('license_issue_date')->nullable();
+            $table->date('license_expiry_date')->nullable();
+            $table->char('gender', 10)->nullable();
+            $table->boolean('status')->default(1);
+            $table->string('image')->nullable();
+            $table->string('reference')->nullable();
+            $table->boolean('is_active')->default(1);
             $table->softDeletes();
             $table->timestamps();
         });

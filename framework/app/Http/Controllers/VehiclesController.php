@@ -251,15 +251,8 @@ class VehiclesController extends Controller {
 			}
 
             if(filled($request->vehicle_reference)) {
-				$vehicle_reference = '';
-				if(explode('/', $request->vehicle_reference)[0] == 'data:image') {
-					$vehicle_reference = MediaLib::generateImageBase64($request->vehicle_reference);
-				}else {
-					$vehicle_reference = MediaLib::generateFileBase64($request->vehicle_reference, 'pdf');
-				}
-	
 				$vehicle->update([
-					'vehicle_reference' => $vehicle_reference
+					'vehicle_reference' => generateReference($request->vehicle_reference)
 				]);
 			}
 
@@ -331,15 +324,8 @@ class VehiclesController extends Controller {
             ]);
 
             if(filled($request->vehicle_reference)) {
-				$vehicle_reference = '';
-				if(explode('/', $request->vehicle_reference)[0] == 'data:image') {
-					$vehicle_reference = MediaLib::generateImageBase64($request->vehicle_reference);
-				}else {
-					$vehicle_reference = MediaLib::generateFileBase64($request->vehicle_reference, 'pdf');
-				}
-	
 				$vehicle->update([
-					'vehicle_reference' => $vehicle_reference
+					'vehicle_reference' => generateReference($request->vehicle_reference)
 				]);
 			}
 

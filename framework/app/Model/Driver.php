@@ -20,11 +20,24 @@ class Driver extends Authenticatable
     protected $metaTable = 'driver_metas'; //optional.
 
     protected $fillable = [
-        'name', 
-        'email', 
+        'first_name', 
+        'last_name', 
+        'vehicle_id',
         'password', 
         'phone_number',
         'license_type',
+        'license_number',
+        'license_issue_date',
+        'license_expiry_date',
+        'gender',
+        'status',
+        'image',
+        'reference',
+        'is_active'
+    ];
+
+    public $casts = [
+        'is_active' => 'boolean'
     ];
 
     protected $hidden = ['password'];
@@ -53,5 +66,10 @@ class Driver extends Authenticatable
     public function bookings()
     {
         return $this->hasMany(Booking::class);
+    }
+
+    public function vehicle()
+    {
+        return $this->belongsTo(VehicleModel::class, 'vehicle_id');
     }
 }

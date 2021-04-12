@@ -60,7 +60,7 @@ class DriversController extends Controller {
 		return redirect()->route('drivers.index')->with('success', 'This Driver has Deleted Successfully!');;
 	}
 	public function create()
-    {
+    { 
         // $exclude = DriverVehicleModel::select('vehicle_id')->vehicle_id')->pluck('vehicle_id')->toArray();
 		$data['vehicles'] = VehicleModel::doesntHave('driver')->get();//VehicleModel::orderBy('name', 'DESC')->where('id', '!=',$exclude)->get()
         $data['phone_code'] = array('+93' => '+93',

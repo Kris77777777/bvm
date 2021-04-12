@@ -47,7 +47,9 @@
                                                     <i class="fa fa-chevron-down"></i></span>
                                     </h3>
                                 </div>
-                                <div class="card-body table-responsive" style="display: none">
+                                <div class="card-body table-responsive" 
+                                    style="@if(request('model') || request('brand') || request('type') || request('approved_by')) 
+                                    display: block; @else display: none @endif">
                                     <form action="/vehicles" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-4">

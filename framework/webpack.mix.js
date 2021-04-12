@@ -24,7 +24,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
 
     //Driver
     .js('resources/assets/js/driver/create.js', 'dist/js/driver')
-    // .js('resources/assets/js/driver/edit.js', 'dist/js/driver')
+    .js('resources/assets/js/driver/edit.js', 'dist/js/driver')
     .js('resources/assets/js/product/create.js','dist/js/product')
     .js('resources/assets/js/booking/create.js','dist/js/booking')
     .js('resources/assets/js/booking/edit.js','dist/js/booking')

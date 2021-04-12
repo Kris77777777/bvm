@@ -68,6 +68,21 @@ ALTER TABLE `customers` ADD `province_id` INT NULL AFTER `billing_address`;
 ALTER TABLE `customers` CHANGE `contract_number` `contract_number` VARCHAR(255) NULL DEFAULT NULL;
 ALTER TABLE `customers` CHANGE `credit_term` `credit_term` INT NOT NULL DEFAULT '0';
 ALTER TABLE `customers` ADD `represent_legal_id_expiry_date` DATE NULL AFTER `represent_legal_id_date`;
+ALTER TABLE `customers` ADD `image` VARCHAR(255) NULL DEFAULT NULL AFTER `customer_reference`;
 
 /**==================== 09-04-2021 ================*/
 ALTER TABLE `compartments` ADD `description` TEXT NULL DEFAULT NULL AFTER `is_booked`;
+
+ALTER TABLE `drivers` CHANGE `name` `first_name` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL, 
+    CHANGE `email` `last_name` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
+
+ALTER TABLE `drivers` ADD `vehicle_id` BIGINT NULL DEFAULT NULL AFTER `phone_number`, 
+    ADD `license_number` VARCHAR(255) NULL DEFAULT NULL AFTER `vehicle_id`, 
+    ADD `license_type` CHAR(10) NULL DEFAULT NULL AFTER `license_number`, 
+    ADD `license_issue_date` DATE NULL DEFAULT NULL AFTER `license_type`, 
+    ADD `license_expiry_date` DATE NULL DEFAULT NULL AFTER `license_issue_date`, 
+    ADD `gender` CHAR(10) NULL DEFAULT NULL AFTER `license_expiry_date`, 
+    ADD `status` BOOLEAN NOT NULL DEFAULT TRUE AFTER `gender`;
+
+    ALTER TABLE `drivers` ADD `image` VARCHAR(255) NULL DEFAULT NULL AFTER `status`, ADD `reference` VARCHAR(255) NULL DEFAULT NULL AFTER `image`;
+    ALTER TABLE `drivers` ADD `is_active` BOOLEAN NOT NULL DEFAULT TRUE AFTER `reference`;

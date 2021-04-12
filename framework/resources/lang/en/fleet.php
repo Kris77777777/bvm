@@ -336,8 +336,8 @@ return [
 	'delete_fuel' => 'Delete Fuel',
 	'manage_fuel' => 'Fuel History',
 	'all' => 'All (active and inactive)',
-	'active' => 'Active (Records from active vehicles only)',
-	'inactive' => 'Inactive (Records from inactive vehicles only)',
+	'active' => 'Active',
+	'inactive' => 'Inactive',
 	'meter_reading' => 'Meter reading at time of fuel-up',
 	'gallon' => 'gallon',
 	'unit' => 'Unit',
@@ -610,4 +610,6 @@ return [
 	'no' => 'No',
 	'compartment' => 'Compartment',
 	'capacity' => 'Capacity',
+	'in_service' => 'In Service',
+	'resigned' => 'Resigned'
 ];

@@ -1,4 +1,6 @@
 <?php
+
+use App\Core\MediaLib;
 function mediaSize($name, $type){
     return config('media_size.'.$name.'.'.$type);
 }
@@ -74,4 +76,16 @@ function getUrlOrderAndSort($name, $order, $sort)
 function getClassSorting($name, $order, $sort)
 {
     return $order == $name ? ($sort == 'desc' ? 'original_sorting_desc' : 'original_sorting_asc') : 'original_sorting';
+}
+
+function generateReference($base64)
+{
+    $file_ext = '';
+    if(explode('/', $base64)[0] == 'data:image') {
+        $file_ext = MediaLib::generateImageBase64($base64);
+    }else {
+        $file_ext = MediaLib::generateFileBase64($base64, 'pdf');
+    }
+
+    return $file_ext;
 }

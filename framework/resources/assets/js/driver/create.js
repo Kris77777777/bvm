@@ -1,56 +1,113 @@
-createDriver=new Vue({
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleImageUploader from '../components/SingleImageUploader'
+
+const driver = new Vue({
     el:'#createDriver',
+    components: {
+        DatePicker,
+        SingleImageUploader
+    },
     data:{
        data:{
-            first_name:'',
-            middle_name:'',
-            last_name:'',
-            assign_vehicle:'',
-            address:'',
-            email:'',
-            phone_number:'',
-            employee_id:'',
-            contact_number:'',
-            license_number:'',
-            issue_date:'',
-            expiration_date:'',
-            join_date:'',
-            leave_date:'',
-            password:'',
-            gender:'',
-            emergency_contact_detail:'',
-            driver_image:'',
-            documents:[],
-            license_image:''
+            first_name : '',
+            last_name : '',
+            vehicle_id : '',
+            phone_number : '',
+            license_number : '',
+            license_type : '',
+            license_issue_date : '',
+            license_expiry_date : '',
+            password : '',
+            confirm_password: '',
+            gender : 'male',
+            status: '1',
+            image: '',
+            reference: ''
         },
+        error: '',
+        image: '',
+        is_pdf: '',
+        reference: '',
+        types: types,
+        vehicles: vehicles
     },
-    method:{
+    mounted() {
+        $('.flat-red').on('ifChecked', function(e) {
+            driver.data.gender = e.target.value
+        })
+    },
+    methods: {
         save() {
-            axios.post(`/drivers`, this.data
-            ).then(response => {
+            axios.post(`/drivers`, this.data)
+            .then(response => {
                 if (response.data.success) {
                     window.location.href = '/drivers';
                 } else {
-                    console.log(error);
-                     //showAlertError(response.data.message);
-                    // hideLoading();
+                   $.confirm({
+                     title: 'Message!',
+                     content:  response.data.message,
+                     type: 'orange',
+                     typeAnimated: true,
+                     buttons: {
+                         close: {
+                             text: 'Close',
+                         },
+                     }
+                 });
                 }
             }).catch(error => {
-                // hideLoading();
-                // showAlertError('Can not add Driver');
-                console.log(error);
+                console.log('error')
             });
-        }
-    },
+        },
+     
         submit() {
             this.$validator.validateAll().then((result) => {
-                if(result) {
+                let save = true;
+                if (result && save) { // result and save are true
                     this.save();
                 } else {
-                    //hideLoading();
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }
+     
             })
         },
-    })
+        uploadImage(event) {
+            var input = event.target;
+    
+            if (input.files && input.files[0]) {
+                let that = this
+                var reader = new FileReader()
+                    reader.onload = (e) => {
+                        const type = e.target.result.split(';')[0].split('/')[1];
+                        if(type == 'pdf') {
+                            that.is_pdf = true
+                        }else {
+                            that.is_pdf = false
+                        }
+                        
+                        that.data.reference = e.target.result
+                    }
+                    reader.readAsDataURL(input.files[0]);
+            }
+        },
+    },
+    watch: {
+        'data.license_expiry_date': function() {
+            let from_date = moment(this.data.license_issue_date, 'DD-MM-YYYY')
+            let count_from_date = moment().diff(from_date, 'days')
+            let to_date = moment(this.data.license_expiry_date, 'DD-MM-YYYY')
+            let count_to_date = moment().diff(to_date, 'days')
+
+            if(Math.abs(count_to_date) < Math.abs(count_from_date)) {
+                this.errors.add({
+                    field: 'license_date_error',
+                    msg: 'License Expiry Date cannot smaller than License Issue Date.',
+              })
+            }else{
+                this.errors.remove('license_date_error')
+            }
+        },
+    }
+})
