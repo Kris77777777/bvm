@@ -10,7 +10,7 @@
     <li class="breadcrumb-item active">@lang('fleet.editDriver')</li>
 @endsection
 @section('content')
-    <div class="row" id="editDriver">
+    <div class="row" id="editDriver" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">

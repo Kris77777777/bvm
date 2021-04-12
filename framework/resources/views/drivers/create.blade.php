@@ -10,7 +10,7 @@
     <li class="breadcrumb-item active">@lang('fleet.addDriver')</li>
 @endsection
 @section('content')
-    <div class="row" id="createDriver">
+    <div class="row" id="createDriver" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">

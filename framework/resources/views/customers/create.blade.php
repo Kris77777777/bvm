@@ -15,7 +15,7 @@
 @section('content')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"/>
     <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>
-    <div class="row" id="createCustomer">
+    <div class="row" id="createCustomer" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">

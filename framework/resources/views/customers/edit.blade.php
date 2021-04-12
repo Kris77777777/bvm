@@ -20,7 +20,7 @@
     </style>
 @endsection
 @section('content')
-    <div class="row" id="editCustomer">
+    <div class="row" id="editCustomer" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">

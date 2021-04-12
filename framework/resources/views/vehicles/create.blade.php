@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
 @endsection
 @section('content')
-    <div class="row" id="createVehicle">
+    <div class="row" id="createVehicle" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">

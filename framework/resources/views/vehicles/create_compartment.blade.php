@@ -13,7 +13,7 @@
     
 @endsection
 @section('content')
-    <div class="row" id="createCompartment">
+    <div class="row" id="createCompartment" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">

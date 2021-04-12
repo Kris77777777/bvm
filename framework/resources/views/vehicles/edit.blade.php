@@ -56,7 +56,7 @@
                         </ul>
                     </div>
                     <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab">
+                        <div class="tab-pane active" id="info-tab" v-cloak>
                             <p>The<b style="color:red;">*</b> field are required</p>
                             <form action="#" @submit.prevent="submit">
                                 @include('vehicles.form')
@@ -71,7 +71,7 @@
                                 </div>
                             </form>
                         </div>
-                        <div class="tab-pane" id="compartment">
+                        <div class="tab-pane" id="compartment" v-cloak>
                             <a href="/vehicles/{{ $vehicle->id }}/compartment/create" 
                                 class="btn btn-warning mt-3 mb-3">
                                     <i class="fa fa-plus"></i> @lang('fleet.addNew')
