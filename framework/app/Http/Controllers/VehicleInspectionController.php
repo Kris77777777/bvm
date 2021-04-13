@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Model\VehicleInspection;
-use App\Model\InspectionQuestionGroup;
-use App\Model\VehicleInspectionQuestion;
-use App\Model\VehicleModel;
 use Exception;
+use App\Model\User;
+use App\Model\VehicleModel;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Session;
 use App\Core\NotificationLib;
 use App\Model\NotificationUser;
-use App\Model\User;
+use App\Model\VehicleInspection;
+use Illuminate\Support\Facades\DB;
+use App\Model\InspectionQuestionGroup;
+use Illuminate\Support\Facades\Session;
+use App\Model\VehicleInspectionQuestion;
+use App\Http\Requests\Inspection\StoreInspectionRequest;
 
 class VehicleInspectionController extends Controller
 {
@@ -51,13 +52,14 @@ class VehicleInspectionController extends Controller
 
     public function create()
     {
-        $vehicles = VehicleModel::get(['license_plate', 'id']);
+        $vehicles = VehicleModel::get(['plate_number', 'id']);
 
         $groups = InspectionQuestionGroup::with(['questions' => function ($q) {
             $q->orderBy('sort');
         }])->orderBy('sort')->get();
+        $vehicles = VehicleModel::select('id', 'model')->get();
 
-        return view('vehicle-inspection.create', compact('vehicles', 'groups'));
+        return view('vehicle-inspection.create', compact('vehicles', 'groups', 'vehicles'));
     }
 
     public function show($id)
@@ -77,7 +79,40 @@ class VehicleInspectionController extends Controller
         return view('vehicle-inspection.edit', compact('vehicles', 'data', 'groups', 'vehicle_inspection_questions'));
     }
 
-    public function store(Request $request)
+    public function store(StoreInspectionRequest $request)
+    {
+        try{
+            DB::beginTransaction();
+            $inspection = VehicleInspection::create([
+                'vehicle_id' => $request->vehicle_id,
+                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
+                'mileage' => $request->mileage,
+                'note' => $request->note,
+            ]);
+
+            if($inspection) {
+                foreach($request->question_groups as $gruop) {
+                    foreach($gruop['questions'] as $question) {
+                        VehicleInspectionQuestion::create([
+                            'vehicle_inspection_id' => $inspection->id,
+                            'inspection_question_id' => $question['id'],
+                            'answer' => $question['answer'] ? $question['answer'] : false,
+                            'note' => $question['note'] ?? null
+                        ]);
+                    }
+                }
+            }
+
+            DB::commit();
+
+            return $this->ok($inspection);
+        }catch(Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function store1(Request $request)
     {   
         DB::beginTransaction();
         $request->validate([

@@ -11,16 +11,16 @@ class VehicleInspection extends Model
 
     protected $fillable = [
         'vehicle_id', 
-        'registration_number', 
-        'meter_reading_outgoing', 
-        'meter_reading_incoming', 
+        'type',  
         'created_by', 
         'approved_by', 
         'checked_by', 
         'approved_at', 
         'checked_at', 
         'note',
-        'status'
+        'status',
+        'inspection_date',
+        'mileage'
     ];
 
     public function questions()

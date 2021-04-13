@@ -50,13 +50,13 @@ class DeliveryController extends Controller
     {
         $directions = Direction::all(['id', 'name']);
 
-        $drivers = Driver::all(['id', 'name'])->filter(function($driver) {
+        $drivers = Driver::all(['id', 'first_name', 'last_name'])->filter(function($driver) {
                         return $driver->getMeta('is_active');
                     })
                     ->map(function ($driver){
                         return (object) [
                             'id' => $driver->id,
-                            'name' =>$driver->name
+                            'name' => $driver->first_name.' '.$driver->last_name
                         ];
                     });
 

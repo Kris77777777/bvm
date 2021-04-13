@@ -47,5 +47,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/customer/create','dist/js/customer')
     .js('resources/assets/js/customer/edit','dist/js/customer')
 
+    // Inspection
+    .js('resources/assets/js/inspection/create','dist/js/inspection')
+    .js('resources/assets/js/inspection/edit','dist/js/inspection')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

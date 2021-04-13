@@ -86,3 +86,14 @@ ALTER TABLE `drivers` ADD `vehicle_id` BIGINT NULL DEFAULT NULL AFTER `phone_num
 
     ALTER TABLE `drivers` ADD `image` VARCHAR(255) NULL DEFAULT NULL AFTER `status`, ADD `reference` VARCHAR(255) NULL DEFAULT NULL AFTER `image`;
     ALTER TABLE `drivers` ADD `is_active` BOOLEAN NOT NULL DEFAULT TRUE AFTER `reference`;
+
+/**==================== 13-04-2021 ================*/
+ALTER TABLE `vehicle_inspections`
+  DROP `registration_number`,
+  DROP `meter_reading_outgoing`,
+  DROP `meter_reading_incoming`;
+
+ALTER TABLE `vehicle_inspections` 
+    ADD `inspection_date` DATE NULL DEFAULT NULL AFTER `status`, 
+    ADD `mileage` VARCHAR(255) NULL DEFAULT NULL AFTER `inspection_date`;
+ALTER TABLE `vehicle_inspections` ADD `type` VARCHAR(255) NULL DEFAULT NULL AFTER `vehicle_id`;
