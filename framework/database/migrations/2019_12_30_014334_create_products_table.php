@@ -16,10 +16,12 @@ class CreateProductsTable extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->string('code');
+            $table->decimal('price', 10, 2)->default(0);
+            $table->bigInteger('qty')->default(0);
+            $table->bigInteger('reserved_qty')->default(0);
             $table->text('description')->nullable();
             $table->boolean('status')->default(1);
-            $table->string('image');
+            $table->string('image')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

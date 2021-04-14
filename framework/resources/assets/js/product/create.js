@@ -1,51 +1,55 @@
-createDriver = new Vue({
-    el: '#creatProduct',
+import SingleImageUploader from '../components/SingleImageUploader'
+
+new Vue({
+    el: '#createProduct',
+    components: {
+        SingleImageUploader
+    },
     data: {
-        product: {
-            product_name: '',
-            product_code: '',
+        data: {
+            name: '',
+            price: 0,
+            qty: 0,
+            reserve_qty: 0,
             description: '',
-            image: '',
+            image: ''
         },
+        error: '',
+        image: ''
     },
     methods: {
         save() {
-            axios.post(`/product/store`, this.product
-            ).then(response => {
+            axios.post(`/product/store`, this.data)
+            .then(response => {
                 if (response.data.success) {
                     window.location.href = '/product';
                 } else {
-                    //showAlertError(response.data.message);
-                    // hideLoading();
+                    $.confirm({
+                        title: 'Message!',
+                        content:  response.data.message,
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
                 }
             }).catch(error => {
-                // hideLoading();
-                //showAlertError('Can not add Product');
-                console.log(error);
+                showAlertError('Can not add Product');
             });
         },
         submit() {
-            alert('test');
             this.$validator.validateAll().then((result) => {
                 if (result) {
                     this.save();
                 } else {
-                    // hideLoading();
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }
             })
-        },
-        onImageChange(event){
-            let image = event.target.files[0];
-            this.image = event.target.files[0];
-            let reader = new FileReader();
-            reader.readAsDataURL(image);
-            reader.onload = event =>{
-                this.data.image = event.target.result
-                // this.data.image = event.target.result
-            }
-        },
+        }
     }
 });
 

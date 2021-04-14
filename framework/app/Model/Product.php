@@ -14,16 +14,17 @@ class Product extends Model
         SoftDeletes;
     
     protected $fillable = [
-        'name', 'code', 'description','name_kh','status','image', 'qty', 'reserve_qty','price'
+        'name', 
+        'description',
+        'status',
+        'image', 
+        'qty', 
+        'reserved_qty',
+        'price'
     ];
 
     public function inventory_trackings()
     {
         return $this->hasMany(ProductInventoryTracking::class);
-    }
-
-    function getImageAttribute($value)
-    {
-        return url('/uploads') . '/' . $value;
     }
 }

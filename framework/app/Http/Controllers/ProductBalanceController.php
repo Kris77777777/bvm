@@ -3,37 +3,41 @@
 namespace App\Http\Controllers;
 
 use App\Model\Product;
-use App\Model\ProductInventoryTracking;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use League\Flysystem\Exception;
+use Illuminate\Support\Facades\DB;
+use App\Model\ProductInventoryTracking;
+use App\Http\Requests\Product\StoreInventoryTrackRequest;
 
 class ProductBalanceController extends Controller
 {
-    public function store(Request $request)
+    public function store(StoreInventoryTrackRequest $request)
     {
-        $request->validate([
-            'product_id' => 'required',
-            'qty' => 'required'
-        ]);
-
         DB::beginTransaction();
 
         $product = Product::find($request->product_id);
+        if(!$product) {
+            return $this->fail(
+                __('validation.validate.not_found', [
+                    'attribute' => 'product'
+                ])
+            );
+        }
 
-        if(!$product) return back()->withInput()->with(['error' => 'Can not add new Inventory Tracking']);
+        $stock_qty = $product->inventory_trackings()->where('status', 'pending')->sum('qty') ?? 0;
 
-        ProductInventoryTracking::create([
+        $inventory_track = ProductInventoryTracking::create([
             'product_id' => $request->product_id,
             'qty' => $request->qty,
             'note' => $request->note,
             'created_by' => auth()->user()->id,
             'physical_stock' => $product->qty,
-            'actual_stock' => $product->qty + ProductInventoryTracking::where('status', 'pending')->where('product_id', $request->product_id)->sum('qty')
+            'actual_stock' => $product->qty + $stock_qty
         ]);
 
         DB::commit();
-        return redirect()->to('product/'. $request->product_id . '/edit#inventory-tracking-tab');
+
+        return $this->ok($inventory_track);
     }
 
     public function destroy($id)
@@ -45,24 +49,28 @@ class ProductBalanceController extends Controller
         $product_inventory_tracking->delete();
 
         DB::commit();
-        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit#inventory-tracking-tab');
+        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit#stock_tracking');
     }
 
     public function updateStatus($id, Request $request)
     {
-        DB::beginTransaction();
+        try{
+            DB::beginTransaction();
 
-        $status = request('status');
-        if($status == 'rejected' || $status == 'confirmed') {
-            if($status == 'rejected') {
+            $status = request('status');
+            $product_inventory_tracking = ProductInventoryTracking::where('status', config('product.status.pending'))->findOrFail($id);
+            if(!$product_inventory_tracking) {
+    
+                return redirect()->back()->withErrors('Can not update inventory tracking');
+            }
+
+            if($status == config('product.status.rejected')) {
                 if(!checkUserPermission($request->get('user_per'), 'product-inventory-reject')) abort(403);
             } else {
                 if(!checkUserPermission($request->get('user_per'), 'product-inventory-confirm')) abort(403);
             }
 
-            $product_inventory_tracking = ProductInventoryTracking::where('status', 'pending')->findOrFail($id);
-
-            if($status == 'confirmed') {
+            if($status == config('product.status.confirmed')) {
                 $product = $product_inventory_tracking->product;
 
                 if($product) {
@@ -73,12 +81,14 @@ class ProductBalanceController extends Controller
             }
 
             $product_inventory_tracking->update(['status' => request('status')]);
-        } else {
-            return redirect()->back()->withErrors('Can not update inventory tracking');
-        }
+            DB::commit();
 
-        DB::commit();
-        return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit#inventory-tracking-tab');
+            return redirect()->to('product/'. $product_inventory_tracking->product_id . '/edit#stock_tracking');
+        }catch(Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    
     }
 
     public function updateReserve($id, Request $request)
@@ -88,22 +98,28 @@ class ProductBalanceController extends Controller
 
             $product = Product::find($id);
 
-            if(!$product) return $this->fail('Product not found', 200);
+            if(!$product) {
+                return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'product'
+					])
+				);
+            };
 
-            if($request->value < 0) return $this->fail('Reserve stock can not less than 0', 200);
+            if($request->reserved_qty < 0) return $this->fail('Reserve stock can not less than 0', 200);
 
             $product->update([
-                'reserve_qty' => $request->value
+                'reserved_qty' => $request->reserved_qty
             ]);
 
             session()->put('success', 'Reserve stock update successfully');
 
             DB::commit();
-            return $this->ok();
+            return $this->ok($product);
         } catch (Exception $exception) {
             DB::rollBack();
             report($exception);
-            return $this->fail('Can not save reserve', 200);
+            return $this->fail($e->getMessage(), 500);
         }
     }
 }

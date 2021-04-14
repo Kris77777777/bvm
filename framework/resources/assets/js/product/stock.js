@@ -1,0 +1,99 @@
+new Vue({
+    el: '#stock_tracking',
+    data: {
+        data: {
+            qty: data.qty,
+            reserved_qty: data.reserved_qty,
+            available_qty: 0,
+            booked_qty: data.booked_qty,
+            adjustment: {
+                product_id: data.id,
+                qty: '',
+                note: ''
+            }
+        },
+    },
+    mounted() {
+        this.calculateStock()
+    },
+    methods: {
+        calculateStock() {
+            this.data.available_qty = parseInt(this.data.qty) - (parseInt(this.data.booked_qty) + parseInt(this.data.reserved_qty))
+        },
+        save() {
+            axios.post(`/product/balance/store`, this.data.adjustment)
+            .then(response => {
+                if (response.data.success) {
+                    location.reload();
+                } else {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  response.data.message,
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
+                }
+            }).catch(error => {
+                showAlertError('Can not add stock');
+            });
+        },
+        submit() {
+            this.$validator.validateAll().then((result) => {
+                if (result) {
+                    this.save();
+                } else {
+                    //set Window location to top
+                    window.scrollTo(0, 0);
+                }
+            })
+        },
+        saveReserveStock() {
+            if(!this.data.reserved_qty) {
+                return this.errors.add({
+                    field: 'reserve_stock',
+                    msg: 'The Reserve Stock field is required'
+                })
+            }
+            axios.post(`/product/balance/reserve/${this.data.adjustment.product_id}`, this.data)
+            .then(response => {
+                if (response.data.success) {
+                    location.reload();
+                } else {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  response.data.message,
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
+                }
+            }).catch(error => {
+                showAlertError('Can not add stock');
+            });
+        },
+        switchReserveButton()
+        {
+            $('#reserve_stock').attr("disabled", false);
+            $('#button_update').attr('hidden', true)
+            $('#button_save').attr('hidden', false)
+        }
+    },
+    watch: {
+        'data.adjustment.qty': function(val) {
+            $('#reserve_stock').attr("disabled", true);
+            $('#button_update').attr('hidden', false)
+            $('#button_save').attr('hidden', true)
+
+            this.errors.clear()
+        }
+    }
+});

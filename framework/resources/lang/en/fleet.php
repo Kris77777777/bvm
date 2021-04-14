@@ -611,5 +611,14 @@ return [
 	'compartment' => 'Compartment',
 	'capacity' => 'Capacity',
 	'in_service' => 'In Service',
-	'resigned' => 'Resigned'
+	'resigned' => 'Resigned',
+	'stock_tracking' => 'Stock Tracking History',
+	'edit_product' => 'Edit Product',
+	'physical_stock' => 'Physical Stock',
+	'reserve_stock' => 'Reserve Stock',
+	'physical_stock' => 'Physical Stock',
+	'stock_booked' => 'Stock Booked for Delivery',
+	'available_stock' => 'Available Stock',
+	'physical_stock_adjustment' => 'Physical Stock Adjustment',
+	'adjustment_note' => 'Adjustment Note',
 ];

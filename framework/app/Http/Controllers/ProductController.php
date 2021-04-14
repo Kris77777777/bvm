@@ -12,58 +12,51 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $only_columns = ['name','code'];
+        $only_columns = ['name'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $index['data'] =Product::when(request()->has('search'), function ($q) {
+        $index['data'] = Product::when(request()->has('name'), function ($q) {
 
-            $q->where('name','LIKE', '%' . request()->get('search') . '%');
+            $q->where('name','LIKE', '%' . request()->get('name') . '%');
 
         })->orderBy($order ?? created_at, request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15)
             ->appends([
-                'search' => request('search'),
+                'name' => request('name'),
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
-//        $data['data'] = Product::orderBy('created_at', 'desc')->paginate(request('limit') ?? 15 );
-        return view("product.index", $index);
+
+        return view("products.index", $index);
     }
 
     public function create()
     {
-        return view('product.create');
+        return view('products.create');
     }
 
     public function store(ProductRequest $request)
     {
         try { 
-            if ($request->image != null) {
-                Product::create([
-                    'name' => $request->name,
-                    'code' => $request->code,
-                    'description' => $request->description,
-                    'name_kh' => $request->name_kh,
-                    'price' => $request->price,
-                    'status' => '1',
-                    'image' => MediaLib::getFileNameFromInput('image')
-                ]);
-            } else {
-                Product::create([
-                    'name' => $request->name,
-                    'code' => $request->code,
-                    'description' => $request->description,
-                    'name_kh' => $request->name_kh,
-                    'price' => $request->price,
-                    'status' => '1',
-                    'image' => ""
-                ]);
+            $product = Product::create([
+                'name' => $request->name,
+                'description' => $request->description,
+                'price' => $request->price,
+                'status' => true,
+            ]);
+
+            if(filled($request->image)) {
+				$product->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
             }
-            return redirect('/product')->with('success', 'This Product has Created Successfully!');
+
+            return $this->ok($product);
         } catch (Exception $exception) {
             report($exception);
+            return $this->fail($e->getMessage());
         }
     }
 
@@ -74,44 +67,47 @@ class ProductController extends Controller
             return redirect('/product')->with('success', 'This Product has Deleted Successfully!');;
         } catch (Exception $exception) {
             report($exception);
+            return $this->fail($e->getMessage());
         }
     }
 
     public function edit($id)
     {
-        $product = Product::with('inventory_trackings.created_user')->where('id', $id)->first();
+        $product = Product::with('inventory_trackings')->where('id', $id)->first();
+        $product->image = asset($product->image);
+        $product->booked_qty = 0; //It's static
 
-        return view('product.edit', ['product' => $product]);
+        return view('products.edit', compact('product'));
     }
 
-    public function update(Request $request)
+    public function update(ProductRequest $request)
     {
         try {
-            $validatedData = $request->validate([
-                'product_name' => 'required',
-                'code' => 'required|unique:products,code,'.$request->id.',id',
-                'product_name_kh' => 'required',
-                'price' => 'required'
-            ]);
-            if ($request->product_image != null) {
-                $image = MediaLib::getFileNameFromInput('product_image');
-            } else {
-                $image = $request->image_hidden;
+            $product = Product::find($request->id);
+            if(!$product) {
+				return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'product'
+					])
+				);
             }
 
-            $product = Product::find( $request->id);
             $product->update([
-                'name' => $request->product_name, 
-                'code' => $request->code, 
-                'description' => $request->product_description, 
-                'status' => 1, 
-                'image' => $image,
-                'name_kh' =>$request->product_name_kh,
-                'price' => $request->price]);
+                'name' => $request->name,
+                'description' => $request->description,
+                'price' => $request->price,
+            ]);
 
-            return redirect('/product')->with('success', 'This Product has Updated Successfully!');
+            if(filled($request->image)) {
+				$product->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
+            }
+
+            return $this->ok($product);
         } catch (Exception $exception) {
             report($exception);
+            return $this->fail($e->getMessage());
         }
     }
 

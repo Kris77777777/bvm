@@ -261,12 +261,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('product')->group(function () {
-        Route::get('/', 'ProductController@index');
-        Route::get('/create', 'ProductController@create');
-        Route::post('/store', 'ProductController@store');
-        Route::get('/{id}/edit', 'ProductController@edit');
-        Route::post('/update', 'ProductController@update');
-        Route::delete('/{id}', 'ProductController@destroy');
+        Route::get('/', 'ProductController@index')->middleware('permission:product-read')->name('product.index');
+        Route::get('/create', 'ProductController@create')->middleware('permission:product-create')->name('product.create');
+        Route::post('/store', 'ProductController@store')->middleware('permission:product-create')->name('product.create');
+        Route::get('/{id}/edit', 'ProductController@edit')->middleware('permission:product-update')->name('product.update');
+        Route::post('/update', 'ProductController@update')->middleware('permission:product-update')->name('product.update');
+        Route::delete('/{id}', 'ProductController@destroy')->middleware('permission:product-delete')->name('product.delete');
         Route::get('/list', 'ProductController@list');
 
         Route::prefix('balance')->group(function () {
