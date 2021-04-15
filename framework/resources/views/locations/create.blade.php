@@ -1,0 +1,50 @@
+@extends('layouts.app')
+@section("page-tile")
+    <div class="page-title">
+        <i class="nav-icon fa fa-address-card float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.locations')</h1>
+    </div>
+@endsection
+@section("breadcrumb")
+    <li class="breadcrumb-item"><a href="/location">@lang('fleet.locations')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.new_location')</li>
+@endsection
+@section('content')
+    <div class="row" id="createLocation" v-cloak>
+        <div class="col-md-12">
+            <div class="card card-success">
+                <div class="card-header">
+                    <h3 class="card-title">@lang('fleet.new_location')
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <p>The<b style="color:red;">*</b> field are required</p>
+                    <form action="#" @submit.prevent="submit">
+                        @include('locations.form')
+                        
+                        <div class="row">
+                            <div class="col-md-12 mt-3 mb-3">
+                                <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                                <a href="{{url('location')}}">
+                                    <button type="button" class="btn btn-secondary">Back</button>
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section("script")
+    <script>
+        const provinces = <?php echo json_encode($provinces) ?>;
+        const districts = <?php echo json_encode($districts) ?>;
+        const communes = <?php echo json_encode($communes) ?>;
+    </script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/location/create.js')) }}"></script>
+    <script>
+        $('.select2').select2()
+    </script>
+@endsection

@@ -106,7 +106,7 @@ class PermissionTableSeeder extends Seeder
             [
                 'sort' => 140, //15
                 'category' => 'Location Management',
-                'slug' => 'province',
+                'slug' => 'location',
                 'enable_status' => 1,
             ],
             [

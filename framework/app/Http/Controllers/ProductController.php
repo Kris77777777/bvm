@@ -64,7 +64,7 @@ class ProductController extends Controller
     {
         try {
             Product::where('id', $id)->delete();
-            return redirect('/product')->with('success', 'This Product has Deleted Successfully!');;
+            return redirect('/product')->with('success', 'This Product has Deleted Successfully!');
         } catch (Exception $exception) {
             report($exception);
             return $this->fail($e->getMessage());

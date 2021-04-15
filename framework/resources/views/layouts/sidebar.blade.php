@@ -569,7 +569,7 @@
                 @endif
 
                 @if(checkUserPermissionOr($user_per,['province-read','station-read','direction-read']))
-                    @if(Request::is('province*') || Request::is('station*') || Request::is('direction*'))
+                    @if(Request::is('location*') || Request::is('station*') || Request::is('direction*'))
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -586,13 +586,12 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            @if(checkUserPermission($user_per,'province-read'))
+                            @if(checkUserPermission($user_per,'location-read'))
                                 <li class="nav-item has-treeview">
-                                    <a href="{{url('province')}}"
-                                       class="nav-link  @if(Request::is('province*')) active @endif">
-                                        <i class="nav-icon fa fa-cubes"></i>
+                                    <a href="{{url('location')}}"
+                                       class="nav-link  @if(Request::is('location*')) active @endif">
+                                        <i class="nav-icon fa fa-map-marker"></i>
                                         <p>
-                                            {{-- Provinces --}}
                                             Location Division
                                         </p>
                                     </a>

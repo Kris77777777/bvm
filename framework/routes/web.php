@@ -308,14 +308,14 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/status', 'RoleController@updateStatus');
     });
 
-    Route::prefix('province')->group(function () {
-        Route::get('/', 'ProvinceController@index')->middleware('permission:province-read');
-        Route::get('/create', 'ProvinceController@create')->middleware('permission:province-create');
-        Route::post('/store', 'ProvinceController@store')->middleware('permission:province-create');
-        Route::get('/{id}/edit', 'ProvinceController@edit')->middleware('permission:province-update');
-        Route::post('/{id}/approve', 'ProvinceController@approve')->middleware('permission:province-update');
-        Route::post('/update', 'ProvinceController@update')->middleware('permission:province-update');
-        Route::delete('/{id}', 'ProvinceController@destroy')->middleware('permission:province-delete');
+    Route::prefix('location')->group(function () {
+        Route::get('/', 'LocationController@index')->middleware('permission:location-read');
+        Route::get('/create', 'LocationController@create')->middleware('permission:location-create');
+        Route::post('/store', 'LocationController@store')->middleware('permission:location-create');
+        Route::get('/{id}/edit', 'LocationController@edit')->middleware('permission:location-update');
+        Route::post('/{id}/approve', 'LocationController@approve')->middleware('permission:location-update');
+        Route::post('/update', 'LocationController@update')->middleware('permission:location-update');
+        Route::delete('/{id}', 'LocationController@destroy')->middleware('permission:location-delete');
     });
 
     Route::prefix('trip_issue')->group(function () {

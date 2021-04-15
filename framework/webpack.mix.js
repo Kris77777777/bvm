@@ -56,5 +56,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/product/edit','dist/js/product')
     .js('resources/assets/js/product/stock','dist/js/product')
 
+    // Location
+    .js('resources/assets/js/location/create','dist/js/location')
+    .js('resources/assets/js/location/edit','dist/js/location')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

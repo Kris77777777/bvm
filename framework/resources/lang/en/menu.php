@@ -75,4 +75,6 @@ return [
 	'vendor_report' => 'Vendor Report',
 	'yearly_report' => 'Yearly Report',
 	'tank' => 'Tank',
+	'location' => 'Location Division',
+	'locations' => 'Location Division'
 ];
