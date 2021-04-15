@@ -201,8 +201,9 @@ const customer = new Vue({
         let province = $("#province option:selected").text()
         let district = $("#district option:selected").text()
         let commune = $("#commune option:selected").text()
+        let village = $("#village option:selected").text()
 
-        this.data.billing_address = this.data.st_house_number + ' ' + commune +' '+ district + ' ' + province
+        this.data.billing_address = this.data.st_house_number + ' ភូមិ ' + village + ' ឃុំ ' + commune +' ស្រុក '+ district + ' ខេត្ត ' + province
     }
   },
   watch: {
