@@ -255,11 +255,7 @@ class CustomersController extends Controller {
 			$customer = Customer::find($id);
 
 			if(!$customer) {
-				return $this->fail(
-					__('validation.validate.not_found', [
-						'attribute' => 'customer'
-					])
-				);
+				return $this->showNotFound();
 			}
 	
 			if(filled($request->image)) {

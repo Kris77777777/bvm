@@ -379,7 +379,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per,'vehicle-type-read'))
+                            <!-- @if(checkUserPermission($user_per,'vehicle-type-read'))
                                 <li class="nav-item">
                                     <a href="{{ route('vehicle-types.index')}}"
                                         class="nav-link @if(Request::is('vehicle-types*')) active @endif">
@@ -387,7 +387,7 @@
                                         <p>@lang('fleet.manage_vehicle_types')</p>
                                     </a>
                                 </li>
-                            @endif
+                            @endif -->
                             @if(checkUserPermission($user_per,'driver-log-read'))
                                 <li class="nav-item">
                                     <a href="{{ url('driver-logs')}}"
@@ -397,7 +397,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per,'vehicle-group-read'))
+                            <!-- @if(checkUserPermission($user_per,'vehicle-group-read'))
                                 <li class="nav-item">
                                     <a href="{{ route('vehicle_group.index')}}"
                                         class="nav-link @if(Request::is('vehicle_group*')) active @endif">
@@ -405,7 +405,7 @@
                                         <p>@lang('fleet.manageGroup')</p>
                                     </a>
                                 </li>
-                            @endif
+                            @endif -->
                             {{--                                                        <li class="nav-item">--}}
                             {{--                                                            <a href="{{ url('vehicle-compartment')}}"--}}
                             {{--                                                               class="nav-link @if((Request::is('vehicle-compartment*'))) active @endif">--}}

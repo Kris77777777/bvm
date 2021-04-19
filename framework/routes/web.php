@@ -648,12 +648,12 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::group(['prefix' => 'station_type'], function () {
-        Route::get('/', 'StationTypeController@index')->name('station_type.index');
-        Route::get('/create','StationTypeController@create')->name('station_type.create');;
-        Route::post('/', 'StationTypeController@store')->name('station_type.store');
-        Route::post('/update', 'StationTypeController@update')->name('station_type.update');
-        Route::delete('/{id}', 'StationTypeController@destroy')->name('station_type.destroy');
-        Route::get('/{id}/edit', 'StationTypeController@edit')->name('station_type.edit');
+        Route::get('/', 'StationTypeController@index')->middleware('permission:location-read');
+        Route::get('/create','StationTypeController@create')->middleware('permission:location-create');
+        Route::post('/', 'StationTypeController@store')->middleware('permission:location-create');
+        Route::post('/update', 'StationTypeController@update')->middleware('permission:location-update');
+        Route::delete('/{id}', 'StationTypeController@destroy')->middleware('permission:location-delete');
+        Route::get('/{id}/edit', 'StationTypeController@edit')->middleware('permission:location-update');
     });
 
     Route::group(['prefix' => 'maintenance_vendor'], function () {

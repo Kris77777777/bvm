@@ -102,11 +102,7 @@ class DriverController extends Controller
         $driver = Driver::find($id);
 
         if(!$driver) {
-            return $this->fail(
-                __('validation.validate.not_found', [
-                    'attribute' => 'driver'
-                ])
-            );
+            return $this->showNotFound();
         }
         $driver['is_pdf'] = false;
         $driver->image = asset($driver->image);

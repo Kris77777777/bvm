@@ -69,4 +69,12 @@ class Controller extends BaseController
         }
         return $msg;
     }
+
+    /*
+     * Show not found
+    */
+    public function showNotFound()
+    {
+        return view('errors.404');
+    }
 }

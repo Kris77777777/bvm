@@ -85,11 +85,7 @@ class ProductController extends Controller
         try {
             $product = Product::find($request->id);
             if(!$product) {
-				return $this->fail(
-					__('validation.validate.not_found', [
-						'attribute' => 'product'
-					])
-				);
+				return $this->showNotFound();
             }
 
             $product->update([

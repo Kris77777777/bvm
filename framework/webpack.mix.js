@@ -60,5 +60,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/location/create','dist/js/location')
     .js('resources/assets/js/location/edit','dist/js/location')
 
+    // Station Type
+    .js('resources/assets/js/station_type/create','dist/js/station_type')
+    .js('resources/assets/js/station_type/edit','dist/js/station_type')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

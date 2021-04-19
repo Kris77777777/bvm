@@ -6,50 +6,29 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('station_type')}}">Station Type</a></li>
+    <li class="breadcrumb-item"><a href="/station_type">Station Type</a></li>
     <li class="breadcrumb-item active">New Station Type</li>
 @endsection
 @section('content')
-    <div class="row">
+    <div class="row" id="createStationType" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Add Station Type</h3>
                 </div>
                 <div class="card-body">
-                    @if (count($errors) > 0)
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
                     <div class="tab-content">
                         <div class="tab-pane active" id="info-tab">
                             <p>The<b style="color:red;">*</b> field are required</p>
-                            <form  method="post" class="form-horizontal" action="{{url('station_type')}}" enctype="multipart/form-data">
-                                {{ csrf_field() }}
-                                {{--                                <input type="hidden" value="{{$maintenance->id}}" name="maintenance_id">--}}
-                                <div class="row card-body">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Name</label><b style="color: red">*</b>
-                                            <div class="col-xs-6">
-                                                <input type="text" name="name" required class="form-control" placeholder="Name">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-xs-5 control-label">Description</label>
-                                            <textarea class="form-control" name="noted" rows="5"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12 mt-3">
-                                        <button type="submit" class="btn btn-success">Save</button>
-                                        <a href="{{url('station_type')}}"><button type="button" class="btn btn-secondary">Back</button></a>
+                            <form action="#" @submit.prevent="submit">
+                                @include('station_type.form')
+                                
+                                <div class="row">
+                                    <div class="col-md-12 mt-3 mb-3">
+                                        <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                                        <a href="{{url('station_type')}}">
+                                            <button type="button" class="btn btn-secondary">Back</button>
+                                        </a>
                                     </div>
                                 </div>
                             </form>
@@ -60,4 +39,7 @@
         </div>
     </div>
 @endsection
-n
+@section("script")
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/station_type/create.js')) }}"></script>
+@endsection

@@ -89,11 +89,7 @@ class LocationController extends Controller
         $location = Location::find($id);
 
         if(!$location) {
-            return $this->fail(
-                __('validation.validate.not_found', [
-                    'attribute' => 'location'
-                ])
-            );
+            return $this->showNotFound();
         }
         $provinces = Province::select('id', 'name', 'code')->get();
         $districts = District::select('id', 'name', 'province_id', 'code')->get();

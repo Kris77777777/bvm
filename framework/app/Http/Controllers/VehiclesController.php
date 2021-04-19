@@ -204,12 +204,9 @@ class VehiclesController extends Controller {
 			$vehicle = VehicleModel::find($id);
 
 			if(!$vehicle) {
-				return $this->fail(
-					__('validation.validate.not_found', [
-						'attribute' => 'vehicle'
-					])
-				);
+				return $this->showNotFound();
 			}
+			
             $vehicle->update([
                 'brand' => $request->brand,
                 'vehicle_type' => $request->vehicle_type,
@@ -621,11 +618,7 @@ class VehiclesController extends Controller {
         ]);
 	    try{
 			if(!Compartment::where('vehicle_id', $request->vehicle_id)->first()) {
-				return $this->fail(
-					__('validation.validate.not_found', [
-						'attribute' => 'compartment'
-					])
-				);
+				return $this->showNotFound();
 			}
 
             $compartment = Compartment::create([
@@ -663,11 +656,7 @@ class VehiclesController extends Controller {
 			$compartment = Compartment::find($id);
 
 			if(!$compartment) {
-				return $this->fail(
-					__('validation.validate.not_found', [
-						'attribute' => 'compartment'
-					])
-				);
+				return $this->showNotFound();
 			}
 
             $compartment->update([
