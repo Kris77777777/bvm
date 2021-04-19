@@ -648,12 +648,12 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
     });
 
     Route::group(['prefix' => 'station_type'], function () {
-        Route::get('/', 'StationTypeController@index')->middleware('permission:location-read');
-        Route::get('/create','StationTypeController@create')->middleware('permission:location-create');
-        Route::post('/', 'StationTypeController@store')->middleware('permission:location-create');
-        Route::post('/update', 'StationTypeController@update')->middleware('permission:location-update');
-        Route::delete('/{id}', 'StationTypeController@destroy')->middleware('permission:location-delete');
-        Route::get('/{id}/edit', 'StationTypeController@edit')->middleware('permission:location-update');
+        Route::get('/', 'StationTypeController@index')->middleware('permission:station-type-read');
+        Route::get('/create','StationTypeController@create')->middleware('permission:station-type-create');
+        Route::post('/store', 'StationTypeController@store')->middleware('permission:station-type-create');
+        Route::post('/update', 'StationTypeController@update')->middleware('permission:station-type-update');
+        Route::delete('/{id}', 'StationTypeController@destroy')->middleware('permission:station-type-delete');
+        Route::get('/{id}/edit', 'StationTypeController@edit')->middleware('permission:station-type-update');
     });
 
     Route::group(['prefix' => 'maintenance_vendor'], function () {

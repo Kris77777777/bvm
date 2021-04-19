@@ -23,7 +23,7 @@
                 </div>
                 <div class="card-body table-responsive">
 
-                    <div class="row card-body">
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="card card-success collapsed-card">
                                 <div class="card-header">
@@ -35,74 +35,52 @@
                                                     <i class="fa fa-chevron-down"></i></span>
                                     </h3>
                                 </div>
-                                <div class="card-body table-responsive" style="display: none">
-                                    <div class="row form-group">
-                                        <div class="col-md-4">
-                                            <label for="">Location Code</label>
-                                            <input type="text" name="name" class="form-control">
+                                <div class="card-body table-responsive" 
+                                    style="@if(request('name') || request('location_code')) display: block; @else display: none @endif">
+                                    <form action="/station" method="get">
+                                        <div class="row form-group">
+                                            <div class="col-md-6">
+                                                <label for="name">@lang('fleet.name')</label>
+                                                <input type="text" 
+                                                        id="name" 
+                                                        name="name" 
+                                                        placeholder="Search by name"
+                                                        value="{{ request()->name }}" 
+                                                        class="form-control"/>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="location_code">@lang('fleet.location_code')</label>
+                                                <input type="text" 
+                                                        id="location_code" 
+                                                        name="location_code" 
+                                                        placeholder="Search by location code"
+                                                        value="{{ request()->location_code }}" 
+                                                        class="form-control"/>
+                                            </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <label for="">Station Name</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="row mb-2" style="margin-left: 1320px;">
-                                        <div class="col-md-12">
-                                            <div class="input-group">
-                                                <div class="input-group-append">
-                                                    <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
-                                                        <i class="fa fa-search"></i>
-                                                        <span>Search</span>
-                                                    </button>&nbsp;
-                                                    <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
-                                                        <i class="fa fa-refresh"></i>
-                                                        <span>Clear</span>
-                                                    </a>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <div class="input-group">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                            <i class="fa fa-search"></i>
+                                                            <span>Search</span>
+                                                        </button>&nbsp;
+                                                        <a href="{{url('product')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                            <i class="fa fa-refresh"></i>
+                                                            <span>Clear</span>
+                                                        </a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {{-- <div class="row">
-                        <div class="col-md-7"> --}}
-                            {{--                            <form action="{{url('station')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        {{-- </div>
-                        <div class="col-md-5" >
-                            <form action="{{url('station')}}" method="GET" class="form-inline pull-right" id="search_form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Name">
-                                    <input type="hidden" name="order" value="{{request('order')}}">
-                                    <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="fa fa-search"></i>
-                                            <span>Search</span>
-                                        </button>
-                                        <a href="{{url('station')}}" style="color: white" class="btn btn-danger">
-                                            <i class="fa fa-refresh"></i>
-                                            <span>Clear</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div> --}}
                     <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
@@ -114,7 +92,10 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Station Name</th>
-                            <th>Maximum Storage Capacity</th>
+                            <th>@lang('fleet.customer')</th>
+                            <th>@lang('fleet.division_code')</th>
+                            <th>@lang('fleet.station_type')</th>
+                            <th>@lang('fleet.route')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -122,34 +103,13 @@
                         @forelse($data as $index => $station)
                             <tr>
                                <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{$station->code}}</td>
+                               <td class="td">{{$station->location_code}}</td>
                                <td class="td">{{$station->name}}</td>
-                               <td class="td">{{number_format($station->maximum_storage_capacity,2,'.',',')}}</td>
+                               <td class="td">{{$station->customer->name ?? ''}}</td>
+                               <td class="td">{{$station->location->division_code ?? ''}}</td>
+                               <td class="td">{{$station->station_type->name ?? ''}}</td>
+                               <td class="td">{{$station->route->name ?? ''}}</td>
                                <td class="td">
-{{--                                    <div class="btn-group">--}}
-{{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
-{{--                                                data-toggle="dropdown">--}}
-{{--                                            <span class="fa fa-gear"></span>--}}
-{{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
-{{--                                        </button>--}}
-{{--                                        <div class="dropdown-menu custom" role="menu">--}}
-{{--                                            @if(checkUserPermission($user_per, 'station-update'))--}}
-{{--                                                <a class="dropdown-item"--}}
-{{--                                                   href="{{ url("/station/".$station->id."/edit")}}"><span--}}
-{{--                                                            aria-hidden="true"--}}
-{{--                                                            class="fa fa-edit"--}}
-{{--                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')--}}
-{{--                                                </a>--}}
-{{--                                            @endif--}}
-{{--                                            @if(checkUserPermission($user_per, 'station-delete'))--}}
-{{--                                                <a class="dropdown-item" href="" data-id="{{$station->id}}" data-toggle="modal"--}}
-{{--                                                   data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"--}}
-{{--                                                                                style="color: #dd4b39"></span> @lang('fleet.delete')--}}
-{{--                                                </a>--}}
-{{--                                            @endif--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">

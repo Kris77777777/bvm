@@ -17,23 +17,19 @@
                     <h3 class="card-title">Add Station Type</h3>
                 </div>
                 <div class="card-body">
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab">
-                            <p>The<b style="color:red;">*</b> field are required</p>
-                            <form action="#" @submit.prevent="submit">
-                                @include('station_type.form')
-                                
-                                <div class="row">
-                                    <div class="col-md-12 mt-3 mb-3">
-                                        <button type="submit" class="btn btn-success">Save</button>&nbsp;
-                                        <a href="{{url('station_type')}}">
-                                            <button type="button" class="btn btn-secondary">Back</button>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
+                    <p>The<b style="color:red;">*</b> field are required</p>
+                    <form action="#" @submit.prevent="submit">
+                        @include('station_type.form')
+                        
+                        <div class="row">
+                            <div class="col-md-12 mt-3 mb-3">
+                                <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                                <a href="{{url('station_type')}}">
+                                    <button type="button" class="btn btn-secondary">Back</button>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>

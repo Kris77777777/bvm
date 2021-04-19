@@ -147,11 +147,11 @@ class CustomersController extends Controller {
 			}
 
 			if($customer) {
-				if($request->phone_numbers) {
+				if(filled($request->phone_numbers)) {
 					CustomerAdditionalInformation::store($request->phone_numbers, $customer->id);
 				}
 
-				if($request->emails) {
+				if(filled($request->emails)) {
 					CustomerAdditionalInformation::store($request->emails, $customer->id);
 				}
 			}

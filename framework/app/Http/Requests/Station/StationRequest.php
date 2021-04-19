@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Station;
 use Auth;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -28,10 +28,17 @@ class StationRequest extends FormRequest
     public function rules()
     {
         return [
-            'code' => 'required|unique:stations',
+            'location_code' => 'required|unique:stations,location_code,'.$this->id.',id,deleted_at,NULL',
             'name' => 'required',
-            'maximum_storage_capacity' => 'required|regex:/^\d*(\.\d{2})?$/',
-            'name_kh' => 'required',
+            'do_storage_type' => 'required',
+            'ea92_storage_type' => 'required',
+            'ea95_storage_type' => 'required',
+            'location_id' => 'required',
+            'distance' => 'required',
+            'customer_id' => 'required',
+            'station_contact_number' => 'required',
+            'station_type_id' => 'required',
+            'mission_allowance' => 'required',
         ];
     }
 }

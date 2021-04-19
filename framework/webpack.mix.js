@@ -33,7 +33,6 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Delivery
     .js('resources/assets/js/delivery/create','dist/js/delivery')
     .js('resources/assets/js/delivery/edit','dist/js/delivery')
-    .js('resources/assets/js/station/edit','dist/js/station')
 
     .js('resources/assets/js/vehicle/create','dist/js/vehicle')
     .js('resources/assets/js/vehicle/edit','dist/js/vehicle')
@@ -63,6 +62,10 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     // Station Type
     .js('resources/assets/js/station_type/create','dist/js/station_type')
     .js('resources/assets/js/station_type/edit','dist/js/station_type')
+
+    // Station
+    .js('resources/assets/js/station/create','dist/js/station')
+    .js('resources/assets/js/station/edit','dist/js/station')
 
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

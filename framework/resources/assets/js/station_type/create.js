@@ -9,7 +9,7 @@ new Vue({
     },
     methods: {
         save() {
-            axios.post(`/station_type`, this.data)
+            axios.post(`/station_type/store`, this.data)
             .then(response => {
                 if (response.data.success) {
                     window.location.href = '/station_type';

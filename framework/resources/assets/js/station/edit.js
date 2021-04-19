@@ -1,28 +1,23 @@
 new Vue({
-    el: '#EditStation',
+    el: '#editStation',
     data: {
-        id: station.id,
-        code: station.code,
-        name: station.name,
-        maximum_storage_capacity: station.maximum_storage_capacity,
-        station_types:station_types,
-        station_type_id:station.station_types
+        data: data,
+        station_types: station_types,
+        premise_types: premise_types,
+        routes: routes,
+        customers: customers,
+        locations: locations
     },
     methods: {
-        updateStation()
-        {
-            axios.post(url+`station/update`,{
-                'id':this.id,
-                'name':this.name,
-                'code':this.code,
-                'maximum_storage_capacity':this.maximum_storage_capacity
-            }).then(res => {
-                if(res.data.success) {
-                    window.location.replace(url + '/stations');
+        save() {
+            axios.post(`/station/update`, this.data)
+            .then(response => {
+                if (response.data.success) {
+                    window.location.href = '/station';
                 } else {
                     $.confirm({
                         title: 'Message!',
-                        content: 'Something went wrong!',
+                        content:  response.data.message,
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {
@@ -32,19 +27,19 @@ new Vue({
                         }
                     });
                 }
-            }).catch(err => {
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Something went wrong!',
-                    type: 'orange',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'Close',
-                        },
-                    }
-                });
+            }).catch(error => {
+                showAlertError('Can not update station');
             });
         },
-    },
+        submit() {            
+            this.$validator.validateAll().then((result) => {
+                if (result) {
+                    this.save();
+                } else {
+                    //set Window location to top
+                    window.scrollTo(0, 0);
+                }
+            })
+        },
+    }
 });
