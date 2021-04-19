@@ -650,4 +650,6 @@ return [
 	'storage_type' => 'Storage Type',
 	'underground' => 'Underground',
 	'float' => 'Float',
+	'main_road' => 'Main Road',
+	'region' => 'Region',
 ];

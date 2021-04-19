@@ -29,6 +29,8 @@ class DirectionRequest extends FormRequest
     {
         return [
             'name' => 'required',
+            'region' => 'required',
+            'main_route_id' => 'required'
         ];
     }
 }

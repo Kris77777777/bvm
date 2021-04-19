@@ -253,6 +253,12 @@ class PermissionTableSeeder extends Seeder
                 'slug' => 'vehicles-&-compartments-availability-status',
                 'enable_status' => 1,
             ],
+            [
+                'sort' => 161, //40
+                'category' => 'Location Management',
+                'slug' => 'station-type',
+                'enable_status' => 1,
+            ],
         ]);
 
         /**
@@ -324,5 +330,6 @@ class PermissionTableSeeder extends Seeder
         Module::find(37)->actions()->sync([15,16,18,19]);//notification
         Module::find(38)->actions()->sync([1]);//product-stock-qty-status
         Module::find(39)->actions()->sync([1]);//vehicles-&-compartments-availability-status
+        Module::find(40)->actions()->sync([1, 2, 3, 4]);
     }
 }

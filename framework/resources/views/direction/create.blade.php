@@ -10,67 +10,38 @@
     <li class="breadcrumb-item active">Add Route</li>
 @endsection
 @section('content')
-    <div class="row">
+    <div class="row" id="createDirection" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">Add Customer Route</h3>
                 </div>
                 <div class="card-body">
-                    @if (count($errors) > 0)
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                        <p>The<b style="color:red;">*</b> field are required</p>
-                    {!! Form::open(['url' => 'direction/add','method'=>'post']) !!}
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-{{--                                {!! Form::label('name', __('fleet.direction_name'), ['class' => 'form-label']) !!}--}}
-                                <label>Route<h style="color:red">*</h></label>
-                                <input type="text" class="form-control" name="name" required>
+                    <p>The<b style="color:red;">*</b> field are required</p>
+                    <form action="#" @submit.prevent="submit">
+                        @include('direction.form')
+                        
+                        <div class="row">
+                            <div class="col-md-12 mt-3 mb-3">
+                                <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                                <a href="{{url('direction')}}">
+                                    <button type="button" class="btn btn-secondary">Back</button>
+                                </a>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('descript', __('fleet.description'), ['class' => 'form-label']) !!}
-                                <input type="text" class="form-control" name="description">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Region<h style="color:red">*</h></label>
-                                <input type="text" class="form-control" name="Region" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Main Road<h style="color:red">*</h></label>
-                                <select name="main_road" id="main_road" class="form-control" style="width: 100%" required>
-                                <option value="">-- Please Select --</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 mt-3 mb-3">
-                            {!! Form::submit(__('Add Route'), ['class' => 'btn btn-success']) !!}
-                            <a href="{{url("direction")}}"><button type="button" class="btn btn-secondary">Back</button></a>
-                        </div>
-                    </div>
-                    {!! Form::close() !!}
+                    </form>
                 </div>
             </div>
         </div>
     </div>
-
+@endsection
+@section("script")
+    <script>
+        const main_roads = <?php echo json_encode($main_roads) ?>;
+    </script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/direction/create.js')) }}"></script>
+    <script>
+        $('.select2').select2()
+    </script>
 @endsection

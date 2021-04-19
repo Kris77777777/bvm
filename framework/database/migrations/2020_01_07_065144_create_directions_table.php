@@ -15,7 +15,9 @@ class CreateDirectionsTable extends Migration
     {
         Schema::create('directions', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->integer('main_route_id');
             $table->string('name');
+            $table->string('region');
             $table->text('description')->nullable();
             $table->softDeletes();
             $table->timestamps();

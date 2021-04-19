@@ -67,5 +67,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/station/create','dist/js/station')
     .js('resources/assets/js/station/edit','dist/js/station')
 
+    // Direction
+    .js('resources/assets/js/direction/create','dist/js/direction')
+    .js('resources/assets/js/direction/edit','dist/js/direction')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();
