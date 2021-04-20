@@ -28,120 +28,6 @@
 
 <div class="row form-group">
     <div class="col-md-6">
-        <label for="maximum_do_storage">@lang('fleet.maximum_do_storage')</label>
-        <input type="text" 
-            id="maximum_do_storage"
-            class="form-control"
-            data-vv-as="@lang('fleet.maximum_do_storage')"
-            v-model="data.maximum_do_storage"
-            name="maximum_do_storage"
-            v-validate="'numeric'"/>
-
-        <span class="text-danger"> @{{errors.first('maximum_do_storage')}} </span>
-    </div>
-    <div class="col-md-6">
-    <label for="do_storage_type">@lang('fleet.storage_type')<span style="color: red">*</span></label>
-        <br/>
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" 
-                name="do_storage_type" 
-                v-model="data.do_storage_type"
-                class="question_radio custom-control-input" 
-                id="do_underground"
-                checked
-                value="underground"> 
-            <label class="custom-control-label" for="do_underground"> @lang('fleet.underground') </label>
-        </div>
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" 
-                name="do_storage_type" 
-                v-model="data.do_storage_type"
-                class="question_radio custom-control-input" 
-                id="do_float"
-                value="float"> 
-            <label class="custom-control-label" for="do_float"> @lang('fleet.float') </label>
-        </div>
-    </div>
-</div>
-
-<div class="row form-group">
-    <div class="col-md-6">
-        <label for="maximum_ea92_storage">@lang('fleet.maximum_ea92_storage')</label>
-        <input type="text" 
-            id="maximum_ea92_storage"
-            class="form-control"
-            data-vv-as="@lang('fleet.maximum_ea92_storage')"
-            v-model="data.maximum_ea92_storage"
-            name="maximum_ea92_storage"
-            v-validate="'numeric'"/>
-
-        <span class="text-danger"> @{{errors.first('maximum_ea92_storage')}} </span>
-    </div>
-    <div class="col-md-6">
-        <label for="ea92_storage_type">@lang('fleet.storage_type')<span style="color: red">*</span></label>
-        <br/>
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" 
-                name="ea92_storage_type" 
-                v-model="data.ea92_storage_type"
-                class="question_radio custom-control-input" 
-                id="ea92_underground"
-                checked
-                value="underground"> 
-            <label class="custom-control-label" for="ea92_underground"> @lang('fleet.underground') </label>
-        </div>
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" 
-                name="ea92_storage_type" 
-                v-model="data.ea92_storage_type"
-                class="question_radio custom-control-input" 
-                id="ea92_float"
-                value="float"> 
-            <label class="custom-control-label" for="ea92_float"> @lang('fleet.float') </label>
-        </div>
-    </div>
-</div>
-
-<div class="row form-group">
-    <div class="col-md-6">
-        <label for="maximum_ea95_storage">@lang('fleet.maximum_ea95_storage')</label>
-        <input type="text" 
-            id="maximum_ea95_storage"
-            class="form-control"
-            data-vv-as="@lang('fleet.maximum_ea95_storage')"
-            v-model="data.maximum_ea95_storage"
-            name="maximum_ea95_storage"
-            v-validate="'numeric'"/>
-
-        <span class="text-danger"> @{{errors.first('maximum_ea95_storage')}} </span>
-    </div>
-    <div class="col-md-6">
-        <label for="ea95_storage_type">@lang('fleet.storage_type')<span style="color: red">*</span></label>
-        <br/>
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" 
-                name="ea95_storage_type" 
-                v-model="data.ea95_storage_type"
-                class="question_radio custom-control-input" 
-                id="ea95_underground"
-                checked
-                value="underground"> 
-            <label class="custom-control-label" for="ea95_underground"> @lang('fleet.underground') </label>
-        </div>
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" 
-                name="ea95_storage_type" 
-                v-model="data.ea95_storage_type"
-                class="question_radio custom-control-input" 
-                id="ea95_float"
-                value="float"> 
-            <label class="custom-control-label" for="ea95_float"> @lang('fleet.float') </label>
-        </div>
-    </div>
-</div>
-
-<div class="row form-group">
-    <div class="col-md-6">
         <label for="division_code">@lang('fleet.division_code')<span style="color: red">*</span></label>
         <select 
             v-select2
@@ -218,21 +104,19 @@
         <span class="text-danger"> @{{errors.first('station_type')}} </span>
     </div>
 
-    <div class="col-md-6" v-if="data.station_type_id">
-        <label for="premise_type">@lang('fleet.premise_type')<span style="color: red">*</span></label>
+    <div class="col-md-6">
+        <label for="premise_type">@lang('fleet.premise_type')
+        </label>
         <select 
             v-select2
             id="premise_type"
             class="form-control select2"
-            data-vv-as="@lang('fleet.premise_type')"
             v-model="data.premise_type_id"
-            name="premise_type"
-            v-validate="'required'">
+            name="premise_type">
             <option value="">-- Select @lang('fleet.premise_type') --</option>
             <option :value="premise_type.id" v-for="premise_type in premise_types">@{{ premise_type.name }}</option>
         </select>
 
-        <span class="text-danger"> @{{errors.first('premise_type')}} </span>
     </div>
 
     <div class="col-md-6">
@@ -259,5 +143,87 @@
             v-validate="'numeric|required'"/>
 
             <span class="text-danger"> @{{errors.first('mission_allowance')}} </span>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">@lang('fleet.products')</h4>
+            </div>
+            <div class="card-body">
+                <div class="row form-group" v-for="(storage, index) in data.storages">
+                    <div class="col-md-4">
+                        <label :for="'product' + index">@lang('fleet.product')<span style="color: red">*</span></label>
+                        <select 
+                            v-select2
+                            :id="'product' + index"
+                            class="form-control select2"
+                            data-vv-as="@lang('fleet.product')"
+                            v-model="storage.product_id"
+                            v-validate="'required'"
+                            :name="'product' + index">
+                            <option value="">-- Select @lang('fleet.product') --</option>
+                            <option :value="product.id" v-for="product in products">@{{ product.name }}</option>
+                        </select>
+
+                        <span class="text-danger"> @{{errors.first('product' + index)}} </span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label :for="'maximum_storage' + index">@lang('fleet.maximum_storage')</label>
+                        <input type="text" 
+                            :id="'maximum_storage' + index"
+                            class="form-control"
+                            data-vv-as="@lang('fleet.maximum_storage')"
+                            v-model="storage.maximum_storage"
+                            :name="'maximum_storage' + index"
+                            v-validate="'numeric'"/>
+
+                        <span class="text-danger"> @{{errors.first('maximum_storage' + index)}} </span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label :for="'storage_type' + index">@lang('fleet.storage_type')<span style="color: red">*</span></label>
+                        <br/>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" 
+                                :name="'storage_type' + index" 
+                                v-model="storage.storage_type"
+                                class="question_radio custom-control-input" 
+                                :id="'underground' + index"
+                                checked
+                                value="underground"> 
+                            <label class="custom-control-label" :for="'underground' + index"> @lang('fleet.underground') </label>
+                        </div>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" 
+                                :name="'storage_type' + index" 
+                                v-model="storage.storage_type"
+                                class="question_radio custom-control-input" 
+                                :id="'float' + index"
+                                value="float"> 
+                            <label class="custom-control-label" :for="'float' + index"> @lang('fleet.float') </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1">
+                        <button class="btn btn-danger"
+                            type="button"
+                            v-if="index > 0"
+                            @click="removeStorage(index)">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+                <button class="btn btn-success"
+                    v-if="data.storages.length < products.length"
+                    type="button"
+                    @click="addStorage">
+                    <i class="fa fa-plus"></i>
+                </button>
+            </div>
+        </div>
     </div>
 </div>

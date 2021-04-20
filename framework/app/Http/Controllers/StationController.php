@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use DB;
+use App\Model\Product;
 use App\Model\Station;
 use App\Model\Customer;
 use App\Model\Location;
@@ -11,6 +12,7 @@ use App\Model\MainRoute;
 use App\Model\PremiseType;
 use App\Model\StationType;
 use League\Flysystem\Exception;
+use App\Model\StationProductStorage;
 use App\Http\Requests\Station\StationRequest;
 
 class StationController extends Controller
@@ -47,12 +49,14 @@ class StationController extends Controller
         $routes = Direction::select('id', 'name')->get();
         $customers = Customer::select('id', 'name')->get();
         $locations = Location::select('id', 'division_code')->get();
+        $products = Product::select('id', 'name')->get();
 
         return view('station.create',compact(
             'station_types',
             'premise_types',
             'routes',
             'customers',
+            'products',
             'locations'
         ));
     }
@@ -64,12 +68,6 @@ class StationController extends Controller
             $station = Station::create([
                 'name' => $request->name,
                 'location_code' => $request->location_code,
-                'maximum_do_storage' => $request->maximum_do_storage ?? null,
-                'do_storage_type' => $request->do_storage_type,
-                'maximum_ea92_storage' => $request->maximum_ea92_storage ?? null,
-                'ea92_storage_type' => $request->ea92_storage_type,
-                'maximum_ea95_storage' => $request->maximum_ea95_storage,
-                'ea95_storage_type' => $request->ea95_storage_type,
                 'location_id' => $request->location_id,
                 'distance' => $request->distance,
                 'customer_id' => $request->customer_id,
@@ -79,6 +77,10 @@ class StationController extends Controller
                 'route_id' => $request->route_id,
                 'mission_allowance' => $request->mission_allowance,
             ]);
+
+            if($station) {
+                StationProductStorage::store($request->storages, $station->id);
+            }
 
             DB::commit();
 
@@ -91,7 +93,7 @@ class StationController extends Controller
 
     public function edit($id)
     {
-        $station = Station::find($id);
+        $station = Station::with('storages')->find($id);
         if(!$station) {
             return $this->showNotFound();
         }
@@ -101,6 +103,7 @@ class StationController extends Controller
         $routes = Direction::select('id', 'name')->get();
         $customers = Customer::select('id', 'name')->get();
         $locations = Location::select('id', 'division_code')->get();
+        $products = Product::select('id', 'name')->get();
 
         return view('station.edit',compact(
             'station',
@@ -108,7 +111,8 @@ class StationController extends Controller
             'premise_types',
             'routes',
             'customers',
-            'locations'
+            'locations',
+            'products'
         ));
     }
 
@@ -124,12 +128,6 @@ class StationController extends Controller
             $station->update([
                 'name' => $request->name,
                 'location_code' => $request->location_code,
-                'maximum_do_storage' => $request->maximum_do_storage ?? null,
-                'do_storage_type' => $request->do_storage_type,
-                'maximum_ea92_storage' => $request->maximum_ea92_storage ?? null,
-                'ea92_storage_type' => $request->ea92_storage_type,
-                'maximum_ea95_storage' => $request->maximum_ea95_storage,
-                'ea95_storage_type' => $request->ea95_storage_type,
                 'location_id' => $request->location_id,
                 'distance' => $request->distance,
                 'customer_id' => $request->customer_id,
@@ -139,6 +137,10 @@ class StationController extends Controller
                 'route_id' => $request->route_id,
                 'mission_allowance' => $request->mission_allowance,
             ]);
+
+            if($station) {
+                StationProductStorage::store($request->storages, $request->id);
+            }
 
             DB::commit();
 

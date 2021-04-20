@@ -96,10 +96,10 @@
                         @forelse($data as $index => $direction)
                             <tr>
                                <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{$direction->name}}</td>
-                               <td class="td">{{$direction->region}}</td>
-                               <td class="td">{{$direction->main_route->name}}</td>
-                               <td class="td">{{$direction->description}}</td>
+                               <td class="td">{{$direction->name ?? ''}}</td>
+                               <td class="td">{{$direction->region ?? ''}}</td>
+                               <td class="td">{{$direction->main_route->name ?? ''}}</td>
+                               <td class="td">{{$direction->description ?? ''}}</td>
                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"

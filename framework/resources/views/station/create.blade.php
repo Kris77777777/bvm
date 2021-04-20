@@ -52,6 +52,7 @@
         const routes = <?php echo json_encode($routes) ?>;
         const customers = <?php echo json_encode($customers) ?>;
         const locations = <?php echo json_encode($locations) ?>;
+        const products = <?php echo json_encode($products) ?>;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/station/create.js')) }}"></script>

@@ -30,15 +30,16 @@ class StationRequest extends FormRequest
         return [
             'location_code' => 'required|unique:stations,location_code,'.$this->id.',id,deleted_at,NULL',
             'name' => 'required',
-            'do_storage_type' => 'required',
-            'ea92_storage_type' => 'required',
-            'ea95_storage_type' => 'required',
             'location_id' => 'required',
             'distance' => 'required',
             'customer_id' => 'required',
             'station_contact_number' => 'required',
             'station_type_id' => 'required',
             'mission_allowance' => 'required',
+            'storages' => 'array',
+            'storages.*.product_id' => 'required',
+            'storages.*.maximum_storage' => 'required',
+            'storages.*.storage_type' => 'required',
         ];
     }
 }

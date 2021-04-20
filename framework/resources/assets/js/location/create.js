@@ -18,6 +18,31 @@ new Vue({
     },
     methods: {
         save() {
+            if(!this.data.province_code) {
+                return this.errors.add({
+                    field: 'province_code',
+                    msg: 'The Provsince Code filed is required'
+                })
+            }
+            if(!this.data.district_code) {
+                return this.errors.add({
+                    field: 'district_code',
+                    msg: 'The District Code filed is required'
+                })
+            }
+            if(!this.data.commune_code) {
+                return this.errors.add({
+                    field: 'commune_code',
+                    msg: 'The Commune Code filed is required'
+                })
+            }
+            if(!this.data.division_code) {
+                return this.errors.add({
+                    field: 'division_code',
+                    msg: 'The Division Code filed is required'
+                })
+            }
+
             axios.post(`/location/store`, this.data)
             .then(response => {
                 if (response.data.success) {
@@ -40,31 +65,6 @@ new Vue({
             });
         },
         submit() {
-            if(!this.data.province_code) {
-                return this.errors.add({
-                    field: 'province_code',
-                    msg: 'The Province Code filed is required'
-                })
-            }
-            if(!this.data.district_code) {
-                return this.errors.add({
-                    field: 'district_code',
-                    msg: 'The District Code filed is required'
-                })
-            }
-            if(!this.data.commune_code) {
-                this.errors.add({
-                    field: 'commune_code',
-                    msg: 'The Commune Code filed is required'
-                })
-            }
-            if(!this.data.division_code) {
-                this.errors.add({
-                    field: 'division_code',
-                    msg: 'The Division Code filed is required'
-                })
-            }
-            
             this.$validator.validateAll().then((result) => {
                 if (result) {
                     this.save();

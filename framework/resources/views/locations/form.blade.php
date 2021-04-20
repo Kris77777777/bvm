@@ -75,7 +75,7 @@
             class="form-control"
             id="district_code" 
             data-vv-as="@lang('fleet.district_code')"
-            v-validate="'required'"
+            v-validate.disable="'required'"
             v-model="data.district_code"
             disabled
             name="district_code"/>
@@ -114,7 +114,7 @@
 
 <div class="row form-group">
     <div class="col-md-12">
-        <label for="note">@lang('fleet.note') <span style="color: red">*</span></label>
+        <label for="note">@lang('fleet.note')</label>
         <textarea
             class="form-control"
             id="note"

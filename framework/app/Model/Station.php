@@ -9,12 +9,6 @@ class Station extends Model
     protected $fillable = [ 
         'name',
         'location_code',
-        'maximum_do_storage',
-        'do_storage_type',
-        'maximum_ea92_storage',
-        'ea92_storage_type',
-        'maximum_ea95_storage',
-        'ea95_storage_type',
         'location_id',
         'distance',
         'customer_id',
@@ -55,5 +49,10 @@ class Station extends Model
     public function location()
     {
         return $this->belongsTo(Location::class, 'location_id');
+    }
+
+    public function storages()
+    {
+        return $this->hasMany(StationProductStorage::class, 'station_id');
     }
 }

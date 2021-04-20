@@ -6,7 +6,8 @@ new Vue({
         premise_types: premise_types,
         routes: routes,
         customers: customers,
-        locations: locations
+        locations: locations,
+        products: products
     },
     methods: {
         save() {

@@ -4,12 +4,6 @@ new Vue({
         data: {
             name: '',
             location_code: '',
-            maximum_do_storage: '',
-            do_storage_type: 'underground',
-            maximum_ea92_storage: '',
-            ea92_storage_type: 'underground',
-            maximum_ea95_storage: '',
-            ea95_storage_type: 'underground',
             location_id: '',
             distance: '',
             customer_id: '',
@@ -18,12 +12,17 @@ new Vue({
             premise_type_id: '',
             route_id: '',
             mission_allowance: '',
+            storages: []
         },
         station_types: station_types,
         premise_types: premise_types,
         routes: routes,
         customers: customers,
-        locations: locations
+        locations: locations,
+        products: products
+    },
+    mounted() {
+        this.addStorage()
     },
     methods: {
         save() {
@@ -58,5 +57,16 @@ new Vue({
                 }
             })
         },
+        addStorage() {
+            this.data.storages.push({
+                'product_id': '',
+                'station_id': '',
+                'maximum_storage': '',
+                'storage_type': 'underground'
+            })
+        },
+        removeStorage(index) {
+            this.$delete(this.data.storages, index)
+        }
     }
 });
