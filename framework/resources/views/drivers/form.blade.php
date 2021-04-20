@@ -129,6 +129,7 @@
             v-model="data.license_issue_date"
             name="license_issue_date"
             value-type="DD-MM-YYYY"
+            data-vv-as="License Issue Date"
             v-validate="'required'"
         ></date-picker>
 
@@ -143,6 +144,7 @@
             v-model="data.license_expiry_date"
             name="license_expiry_date"
             value-type="DD-MM-YYYY"
+            data-vv-as="License Expiry Date"
             v-validate="'required'"
         ></date-picker>
 
