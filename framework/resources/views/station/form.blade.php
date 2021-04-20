@@ -158,13 +158,17 @@
                         <select 
                             v-select2
                             :id="'product' + index"
-                            class="form-control select2"
+                            class="form-control"
                             data-vv-as="@lang('fleet.product')"
                             v-model="storage.product_id"
                             v-validate="'required'"
                             :name="'product' + index">
                             <option value="">-- Select @lang('fleet.product') --</option>
-                            <option :value="product.id" v-for="product in products">@{{ product.name }}</option>
+                            <option :value="product.id" 
+                                v-if="isExist(index, product.id)"
+                                v-for="product in products">
+                                @{{ product.name }}
+                            </option>
                         </select>
 
                         <span class="text-danger"> @{{errors.first('product' + index)}} </span>

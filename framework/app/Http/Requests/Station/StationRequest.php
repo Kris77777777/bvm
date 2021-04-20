@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Station;
 use Auth;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class StationRequest extends FormRequest
 {
@@ -18,6 +20,17 @@ class StationRequest extends FormRequest
         } else {
             abort(404);
         }
+    }
+
+    /**
+     * Returns validations errors.
+     *
+     * @param Validator $validator
+     * @throws  HttpResponseException
+     */
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json(['success' => false, 'message' => $validator->errors()], 412));
     }
 
     /**
@@ -38,7 +51,6 @@ class StationRequest extends FormRequest
             'mission_allowance' => 'required',
             'storages' => 'array',
             'storages.*.product_id' => 'required',
-            'storages.*.maximum_storage' => 'required',
             'storages.*.storage_type' => 'required',
         ];
     }

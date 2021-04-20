@@ -29,7 +29,12 @@ new Vue({
                     });
                 }
             }).catch(error => {
-                showAlertError('Can not update station');
+                if(error.response.data.message.location_code) [
+                    this.errors.add({
+                        field: 'location_code',
+                        msg: error.response.data.message.location_code[0]
+                    })
+                ]                
             });
         },
         submit() {            
@@ -41,6 +46,25 @@ new Vue({
                     window.scrollTo(0, 0);
                 }
             })
+        },
+        addStorage() {
+            this.data.storages.push({
+                'product_id': '',
+                'station_id': '',
+                'maximum_storage': '',
+                'storage_type': 'underground'
+            })
+        },
+        removeStorage(index) {
+            this.$delete(this.data.storages, index)
+        },
+        isExist(index, id){
+            for(var j=0; j < this.data.storages.length; j++){
+                if(j != index && this.data.storages[j].product_id == id){
+                    return false;
+                }
+            }
+            return true;
         },
     }
 });

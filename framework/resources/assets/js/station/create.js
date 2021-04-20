@@ -25,7 +25,7 @@ new Vue({
         this.addStorage()
     },
     methods: {
-        save() {
+        save() {    
             axios.post(`/station/store`, this.data)
             .then(response => {
                 if (response.data.success) {
@@ -67,6 +67,14 @@ new Vue({
         },
         removeStorage(index) {
             this.$delete(this.data.storages, index)
-        }
+        },
+        isExist(index, id){
+            for(var j=0; j < this.data.storages.length; j++){
+                if(j != index && this.data.storages[j].product_id == id){
+                    return false;
+                }
+            }
+            return true;
+        },
     }
 });
