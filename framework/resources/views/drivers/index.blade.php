@@ -132,8 +132,8 @@
                             <td class="td">{{$row->phone_number ?? ""}}</td>
 
                             <td class="td">
-                                {{$row->vehicle->model}}
-                                -{{$row->vehicle->plate_number}} 
+                                {{$row->vehicle->model ?? ""}}
+                                -{{$row->vehicle->plate_number ?? ""}} 
                             </td>
                             <td>
                                 @if($row->status)
