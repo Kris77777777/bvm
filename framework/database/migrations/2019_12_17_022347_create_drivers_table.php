@@ -29,6 +29,11 @@ class CreateDriversTable extends Migration
             $table->string('image')->nullable();
             $table->string('reference')->nullable();
             $table->boolean('is_active')->default(1);
+            $table->boolean('is_approved')->default(0); 
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
+            $table->dateTime('approved_at')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

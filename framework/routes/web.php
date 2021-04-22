@@ -513,6 +513,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::patch('/{id}', 'DriverController@update')->middleware('permission:driver-update')->name('drivers.update');
         Route::delete('/{id}', 'DriverController@destroy')->middleware('permission:driver-delete')->name('drivers.destroy');
         Route::get('/{id}/edit', 'DriverController@edit')->middleware('permission:driver-update')->name('drivers.edit');
+        Route::post('/{id}/approve', 'DriverController@approve')->middleware('permission:driver-approve');
     });
 //    Route::resource('/parts', 'PartsController');
     Route::group(['prefix' => 'parts'], function () {

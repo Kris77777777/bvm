@@ -116,8 +116,13 @@
                             onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
                         <th>@lang('fleet.phone')</th>
                         <th>@lang('fleet.assigned_vehicle')</th>
-                        <th>Employment Status</th>
+                        <th>@lang('fleet.status')</th>
                         <th>@lang('fleet.active')</th>
+                        <th>@lang('fleet.created_by')</th>
+                        <th>@lang('fleet.created_at')</th>
+                        <th>@lang('fleet.approved_by')</th>
+                        <th>@lang('fleet.approved_at')</th>
+                        <th>@lang('fleet.approve')</th>
                         <th>@lang('fleet.action')</th>
                     </tr>
                     </thead>
@@ -147,6 +152,27 @@
                                     <span class="badge badge-primary">@lang('fleet.active')</span>
                                 @else
                                 <span class="badge badge-danger">@lang('fleet.inactive')</span>
+                                @endif
+                            </td>
+                            <td class="td">{{ $row->creator->name ?? 'N/A' }}</td>
+                            <td class="td">{{ formatDateTime($row->created_at) }}</td>
+                            <td class="td">{{ $row->approver->name ?? 'N/A' }}</td>
+                            <td class="td">{{ $row->approved_at ?formatDateTime($row->approved_at) : 'N/A' }}</td>
+                               
+                            <td class="td">
+                                @if(checkUserPermission($user_per, 'driver-approve'))
+                                    @if($row->is_approved)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">Approve</button>
+                                    @endif
+                                    @include('drivers.approve')
+                                @else 
+                                    @if($row->is_approved)
+                                        <span class="badge badge-info">@lang('fleet.approved')</span>
+                                    @else 
+                                        <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                    @endif
                                 @endif
                             </td>
                             <td class="td">

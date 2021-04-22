@@ -120,11 +120,10 @@ import SingleImageUploader from '../components/SingleImageUploader'
     watch: {
         'data.inspection_expiry_date': function() {
             let from_date = moment(this.data.inspection_date, 'DD-MM-YYYY')
-            let count_from_date = moment().diff(from_date, 'days')
             let to_date = moment(this.data.inspection_expiry_date, 'DD-MM-YYYY')
-            let count_to_date = moment().diff(to_date, 'days')
+            let count_to_date = from_date.diff(to_date, 'days')
 
-            if(Math.abs(count_to_date) < Math.abs(count_from_date)) {
+            if(parseInt(count_to_date) * -1 < 0) {
                 this.errors.add({
                     field: 'inspection_date_error',
                     msg: 'Vehicle Calibration Inspection Expiry Date cannot smaller than Vehicle Calibration Inspection Date.',
@@ -135,11 +134,10 @@ import SingleImageUploader from '../components/SingleImageUploader'
         },
         'data.transportation_expiry_date': function() {
             let from_date = moment(this.data.transportation_date, 'DD-MM-YYYY')
-            let count_from_date = moment().diff(from_date, 'days')
             let to_date = moment(this.data.transportation_expiry_date, 'DD-MM-YYYY')
-            let count_to_date = moment().diff(to_date, 'days')
+            let count_to_date = from_date.diff(to_date, 'days')
 
-            if(Math.abs(count_to_date) < Math.abs(count_from_date)) {
+            if(parseInt(count_to_date) * -1 < 0 ) {
                 this.errors.add({
                     field: 'transportation_date_error',
                     msg: 'Transportation Calibration Expiry Date cannot smaller than Transportation Calibration Date.'

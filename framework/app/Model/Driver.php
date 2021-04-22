@@ -33,7 +33,12 @@ class Driver extends Authenticatable
         'status',
         'image',
         'reference',
-        'is_active'
+        'is_active',
+        'is_approved',
+        'approved_by',
+        'approved_at',
+        'created_by',
+        'updated_by'
     ];
 
     public $casts = [
@@ -41,6 +46,25 @@ class Driver extends Authenticatable
     ];
 
     protected $hidden = ['password'];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Events
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+    }
 
     protected function getMetaKeyName() {
         return 'driver_id'; // The parent foreign key
@@ -71,5 +95,15 @@ class Driver extends Authenticatable
     public function vehicle()
     {
         return $this->belongsTo(VehicleModel::class, 'vehicle_id');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
 }

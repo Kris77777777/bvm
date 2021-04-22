@@ -7,14 +7,14 @@
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.editDriver')</li>
+    <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.driver')</li>
 @endsection
 @section('content')
     <div class="row" id="editDriver" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.editDriver')
+                    <h3 class="card-title">@lang('fleet.edit') @lang('fleet.driver')
                     </h3>
                 </div>
                 <div class="card-body">

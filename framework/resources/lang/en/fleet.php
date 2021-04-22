@@ -657,4 +657,7 @@ return [
 	'actions' => 'Actions',
 	'approved' => 'Approved',
 	'rejected' => 'Rejected',
+	'driver' => 'Driver',
+	'edit' => 'Edit',
+	'pending' => 'Pending',
 ];

@@ -84,11 +84,24 @@ import SingleImageUploader from '../components/SingleImageUploader'
     watch: {
         'data.license_expiry_date': function() {
             let from_date = moment(this.data.license_issue_date, 'DD-MM-YYYY')
-            let count_from_date = moment().diff(from_date, 'days')
             let to_date = moment(this.data.license_expiry_date, 'DD-MM-YYYY')
-            let count_to_date = moment().diff(to_date, 'days')
+            let count_to_date = from_date.diff(to_date, 'days')
 
-            if(Math.abs(count_to_date) < Math.abs(count_from_date)) {
+            if(parseInt(count_to_date) * -1 < 0) {
+                this.errors.add({
+                    field: 'license_date_error',
+                    msg: 'License Expiry Date cannot smaller than License Issue Date.',
+              })
+            }else{
+                this.errors.remove('license_date_error')
+            }
+        },
+        'data.license_issue_date': function() {
+            let from_date = moment(this.data.license_issue_date, 'DD-MM-YYYY')
+            let to_date = moment(this.data.license_expiry_date, 'DD-MM-YYYY')
+            let count_to_date = from_date.diff(to_date, 'days')
+
+            if(parseInt(count_to_date) * -1 < 0) {
                 this.errors.add({
                     field: 'license_date_error',
                     msg: 'License Expiry Date cannot smaller than License Issue Date.',

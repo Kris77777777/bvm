@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use DB;
 use Redirect;
 use Exception;
 use Validator;
@@ -106,11 +107,13 @@ class DriverController extends Controller
         }
         $driver['is_pdf'] = false;
         $driver->image = asset($driver->image);
-        $driver->reference = asset($driver->reference);
-		$ext = pathinfo($driver->reference, PATHINFO_EXTENSION);
-		if($ext == 'pdf') {
-			$driver['is_pdf'] = true;
-		}
+        if($driver->reference) {
+            $driver->reference = asset($driver->reference);
+            $ext = pathinfo($driver->reference, PATHINFO_EXTENSION);
+            if($ext == 'pdf') {
+                $driver['is_pdf'] = true;
+            }
+        }
         $vehicles = VehicleModel::select('id', 'model')->get();
         $types = config('license.types');
 
@@ -153,7 +156,13 @@ class DriverController extends Controller
 				$driver->update([
 					'reference' => generateReference($request->reference)
 				]);
-			}
+            }
+            
+            if($driver->status == false) {
+                $driver->update([
+                    'is_active' => false
+                ]);
+            }
 
             return $this->ok($driver);
         }catch(Exception $e) {
@@ -201,6 +210,33 @@ class DriverController extends Controller
         } else {
             return response()->json(['error'=>$validator->errors()->all()]);
 
+        }
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Driver::find($id);
+
+            if(!$data) {
+                return $this->showNotFound();
+            }
+
+            $data->update([
+                'is_approved' => $request->is_approved,
+                'approved_by' => auth()->user()->id,
+                'approved_at' => now()
+            ]);
+
+            session()->put('success', 'Update driver approve status successfully');
+            DB::commit();
+
+            return redirect()->to('/drivers');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return $this->fail($e->getMessage(), 500);
         }
     }
 }
