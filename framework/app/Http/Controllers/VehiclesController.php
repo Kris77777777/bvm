@@ -38,21 +38,34 @@ class VehiclesController extends Controller {
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
         $type = request()->type;
-		$approved_by = request()->approved_by;
-		$model = request()->model;
+		$total_load = request()->total_load;
+		$plate_number = request()->plate_number;
 		$brand = request()->brand;
+		$status = filled(request()->status) ? request()->status == 'approved' ? true : false : '';
+		$pump_built_in = filled(request()->pump_built_in) ? request()->pump_built_in == 'yes' ? true : false : '';
 
         $sort=request()->get('sort');
 
         $q = VehicleModel::with('compartments')->where('deleted_at', null)
-            ->when(filled($model), function ($q) use ($model){
-                $q->where('model', 'LIKE', '%' . $model . '%');
+            ->when(filled($plate_number), function ($q) use ($plate_number){
+                $q->where('plate_number', 'LIKE', '%' . $plate_number . '%');
 			})
 			->when(filled($type), function ($q) use ($type){
                 $q->where('vehicle_type', $type);
 			})
 			->when(filled($brand), function ($q) use ($brand){
                 $q->where('brand', 'LIKE', '%' . $brand . '%');
+			})
+			->when(filled($pump_built_in), function ($q) use ($pump_built_in){
+                $q->where('pump_built_in', $pump_built_in);
+			})
+			->when(filled($status), function ($q) use ($status){
+                $q->where('is_approve', $status);
+			})
+			->when(filled($total_load), function ($q) use ($total_load){
+				$q->whereHas('compartments', function($q) use ($total_load){
+					$q->where('amount', $total_load);
+				});
 			})
 			->orderBy($order, request('sort') ?? 'desc');
 
@@ -75,7 +88,6 @@ class VehiclesController extends Controller {
          $only_columns = ['vehicles.license_plate','drivers.name'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'driver_logs.created_at';
-//        $data = DriverLogsModel::paginate(request('limit') ?? 15);
         $data=DriverLogsModel::select('*', 'driver_logs.id as id')
             ->join('vehicles', 'vehicles.id', 'driver_logs.vehicle_id')
             ->join('drivers', 'drivers.id', 'driver_logs.driver_id')
@@ -111,7 +123,6 @@ class VehiclesController extends Controller {
 		VehicleModel::find($request->get('id'))->income()->delete();
 		VehicleModel::find($request->get('id'))->expense()->delete();
 		VehicleModel::find($request->get('id'))->delete();
-//		VehicleReviewModel::where('vehicle_id', $request->get('id'))->delete();
 
 		ServiceReminderModel::where('vehicle_id', $request->get('id'))->delete();
 		FuelModel::where('vehicle_id', $request->get('id'))->delete();
@@ -130,23 +141,16 @@ class VehiclesController extends Controller {
 		}
 
 		$data = DriverVehicleModel::where('vehicle_id', $id)->first();
-		// $except = array_diff($did, array($data->driver_id));
-
         if ($data != null)
         {
 			$except = array_diff($did, array($data->driver_id));
 		} else { $except = $did;}
 
-		//$drivers = User::whereUser_type("D")->whereNotIn('id', $except)->get();
 		$drivers=Driver::whereNotIn('id',$except)->get();
         $groups = VehicleGroupModel::all();
 		$vehicle = VehicleModel::where('id', $id)->get()->first();
 		$udfs = unserialize($vehicle->getMeta('udf'));
-		// dd($udfs);
-		// foreach ($udfs as $key => $value) {
-		// 	# code...
-		// 	echo $key . " - " . $value . "<br>";
-		// }
+
 		$types = VehicleTypeModel::all();
         $compartments=VehicleModel::where('id',$id)->with('compartments')->first();
 

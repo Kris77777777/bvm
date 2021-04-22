@@ -660,4 +660,5 @@ return [
 	'driver' => 'Driver',
 	'edit' => 'Edit',
 	'pending' => 'Pending',
+	'yes' => 'Yes',
 ];

@@ -41,24 +41,29 @@
                                 <div class="card-header">
                                     <h3 class="card-title">
                                         Search
-                                        <span class="pull-right" style="cursor: pointer;"
-                                                        data-widget="collapse" data-toggle="tooltip" title=""
-                                                        data-original-title="Collapse">
-                                                    <i class="fa fa-chevron-down"></i></span>
+                                        <span class="pull-right" 
+                                            style="cursor: pointer;"
+                                                data-widget="collapse" 
+                                                data-toggle="tooltip"
+                                                data-original-title="Collapse">
+                                            <i class="fa fa-chevron-down"></i>
+                                        </span>
                                     </h3>
                                 </div>
                                 <div class="card-body table-responsive" 
-                                    style="@if(request('model') || request('brand') || request('type') || request('approved_by')) 
+                                    style="@if(request('plate_number') || request('brand') 
+                                        || request('type') || request('status') || request('pump_built_in')
+                                        || request('total_load'))
                                     display: block; @else display: none @endif">
                                     <form action="/vehicles" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-4">
-                                                <label for="model">Vehicle Model</label>
+                                                <label for="plate_number">Plate Number</label>
                                                 <input type="text" 
-                                                        id="model" 
-                                                        name="model" 
-                                                        placeholder="Search by model"
-                                                        value="{{ request()->model }}" 
+                                                        id="plate_number" 
+                                                        name="plate_number" 
+                                                        placeholder="Search by plate number"
+                                                        value="{{ request()->plate_number }}" 
                                                         class="form-control"/>
                                             </div>
                                             <div class="col-md-4">
@@ -70,8 +75,18 @@
                                                         value="{{ request()->brand }}" 
                                                         class="form-control"/>
                                             </div>
+
                                             <div class="col-md-4">
-                                                <label for="wholesaler">Vehicle Type</label>
+                                                <label for="total_load">Total Load</label>
+                                                <input type="text" 
+                                                        id="total_load" 
+                                                        name="total_load" 
+                                                        placeholder="Search by total load"
+                                                        value="{{ request()->total_load }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="type">Vehicle Type</label>
                                                 <select class="form-control"
                                                     name="type">
                                                     <option value="">All</option>
@@ -84,16 +99,30 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-4">
-                                                <label for="approved_by">Approved By</label>
-                                                <select class="form-control select2-data"
-                                                    id="approved_by"
-                                                    name="approved_by">
+                                                <label for="pump_built_in">Pump Built In</label>
+                                                <select class="form-control"
+                                                    name="pump_built_in">
                                                     <option value="">All</option>
-                                                    @foreach($users as $user)
-                                                    <option value="{{$user->id}}" @if(request()->approved_by == $user->id) selected @endif>
-                                                        {{ $user->name }}
+                                                    <option value="yes" @if(request()->pump_built_in == 'yes') selected @endif>
+                                                        @lang('fleet.yes')
                                                     </option>
-                                                    @endforeach
+                                                    <option value="no" @if(request()->pump_built_in == 'no') selected @endif>
+                                                        @lang('fleet.no')
+                                                    </option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="status">Status</label>
+                                                <select class="form-control select2-data"
+                                                    id="status"
+                                                    name="status">
+                                                    <option value="">All</option>
+                                                    <option value="pending" @if(request()->status == 'pending') selected @endif>
+                                                        @lang('fleet.pending')
+                                                    </option>
+                                                    <option value="approved" @if(request()->status == 'approved') selected @endif>
+                                                        @lang('fleet.approved')
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -198,9 +227,12 @@
                                     @if(!$row->is_approve)
                                         @if(checkUserPermission($user_per, 'vehicle-delete'))
                                             <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
-                                                data-target="#myModal" href=""><span aria-hidden="true" class="fa fa-trash"
-                                                                                    style="color: #dd4b39"></span>
-                                                                                    @lang('fleet.delete')
+                                                data-target="#myModal" href="">
+                                                <span aria-hidden="true" 
+                                                    class="fa fa-trash"
+                                                    style="color: #dd4b39">
+                                                </span>
+                                                    @lang('fleet.delete')
                                             </a>
                                         @endif
                                     @endif
