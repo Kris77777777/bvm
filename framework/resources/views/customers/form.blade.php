@@ -394,8 +394,9 @@
         <div class="col-md-4" v-if="data.customer_type">
             <label for="province">City / Province <span style="color: red">*</span></label>
             <select id="province" 
+                    v-select2
                     name="province"
-                    class="form-control" 
+                    class="form-control select2" 
                     v-model="data.province_id"
                     v-validate="'required'"
                     data-vv-as="City / Province"
@@ -411,8 +412,9 @@
         <div class="col-md-4" v-if="data.customer_type">
             <label for="district">District <span style="color: red">*</span></label>
             <select id="district" 
-                    name="district" 
-                    class="form-control" 
+                    name="district"
+                    v-select2 
+                    class="form-control select2" 
                     v-model="data.district_id"
                     v-validate="'required'"
                     data-vv-as="District"
@@ -428,8 +430,9 @@
         <div class="col-md-4" v-if="data.customer_type">
             <label for="commune">Commune <span style="color: red">*</span></label>
             <select id="commune" 
+                    v-select2
                     name="commune" 
-                    class="form-control" 
+                    class="form-control select2" 
                     v-model="data.commune_id"
                     v-validate="'required'"
                     data-vv-as="Commune"
@@ -445,8 +448,9 @@
         <div class="col-md-4" v-if="data.customer_type">
             <label for="village">Village <span style="color: red">*</span></label>
             <select id="village" 
+                    v-select2
                     name="village" 
-                    class="form-control" 
+                    class="form-control select2" 
                     v-model="data.village_id"
                     v-validate="'required'"
                     data-vv-as="Village"

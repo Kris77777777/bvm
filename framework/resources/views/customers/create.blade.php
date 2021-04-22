@@ -64,14 +64,6 @@
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer/create.js')) }}"></script>
     <script type="text/javascript">
-        $( document ).ready(function() {
-            $('.datepicker').datepicker({
-            todayHighlight: true,
-            autoclose: true,
-            format: 'dd-mm-yyyy'
-        });
-        });
-        
-        
+        $(".select2").select2()        
     </script>
 @endsection
