@@ -20,7 +20,7 @@
 </div>
 
 <div class="row form-group">
-    <div class="col-md-6">
+    <div class="col-md-12">
         <label for="name">Name<span style="color: red">*</span></label>
         <input type="text" 
             id="name"
@@ -28,27 +28,9 @@
             data-vv-as="Name"
             v-model="data.name"
             name="name"
-            v-validate="'required|alpha'"/>
+            v-validate="'required|alpha_num'"/>
 
         <span class="text-danger"> @{{errors.first('name')}} </span>
-    </div>
-
-    <div class="col-md-6">
-        <label for="name">Price<span style="color: red">*</span></label>
-        <div class="input-group">
-            <div class="input-group-prepend">
-                <span class="input-group-text"><i class="fa fa-usd"></i></span>
-            </div>
-            <input type="text" 
-                id="price"
-                class="form-control"
-                data-vv-as="Price"
-                v-model="data.price"
-                name="price"
-                v-validate="'required|decimal:2|max:10'"/>
-        </div>
-        
-        <span class="text-danger"> @{{errors.first('price')}} </span>
     </div>
 
     <div class="col-md-12">

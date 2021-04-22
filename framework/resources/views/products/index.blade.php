@@ -82,7 +82,6 @@
                                     class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                     onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.product_name')</th>
                                 <th>QTY</th>
-                                <th>Price</th>
                                 <th>@lang('fleet.description')</th>
                                 <th>@lang('fleet.action')</th>
                             </tr>
@@ -97,7 +96,6 @@
                                 </td>
                                 <td class="td">{{$row->name}}</td>
                                 <td class="td">{{number_format($row->qty,'2','.',',')}}</td>
-                                <td class="td">$ {{$row->price}}</td>
                                 <td class="td">{{$row->description}}</td>
                                 <td class="td">
                                     <div class="btn-group">

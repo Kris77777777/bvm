@@ -205,39 +205,28 @@
                         @php($active="")
                     @endif
 
-                    <li class="nav-item has-treeview {{$class}}">
-                        <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-address-card"></i>
+                    @if(checkUserPermission($user_per, 'product-read'))
+                    <li class="nav-item has-treeview @if(request()->is('product*')) menu-open @endif">
+                        <a href="{{url('product')}}"
+                            class="nav-link @if(request()->is('product*')) active @endif">
+                            <i class="nav-icon fa fa-cubes"></i>
                             <p>
-                                @lang('menu.bookings_management')
-                                <i class="right fa fa-angle-left mt-2"></i>
+                                @lang('menu.products')
                             </p>
                         </a>
-                        <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            @if(checkUserPermission($user_per,'booking-read'))
-                                <li class="nav-item">
-                                    <a href="{{ url('booking')}}"
-                                        class="nav-link @if(Request::is('booking') || Request::is('booking/*')) active @endif">
-                                        <i class="fa fa-address-book nav-icon "></i>
-                                        <p>
-                                            @lang('menu.bookings')</p>
-                                    </a>
-                                </li>
-                            @endif
-                            
-                            @if(checkUserPermission($user_per,'product-read'))
-                                <li class="nav-item has-treeview @if(request()->is('product*')) active @endif">
-                                    <a href="{{url('product')}}"
-                                        class="nav-link @if(request()->is('product*')) active @endif">
-                                        <i class="nav-icon fa fa-cubes"></i>
-                                        <p>
-                                            @lang('menu.productManagement')
-                                        </p>
-                                    </a>
-                                </li>
-                            @endif
-                        </ul>
                     </li>
+                    @endif
+
+                    @if(checkUserPermission($user_per,'booking-read'))
+                        <li class="nav-item has-treeview @if(request()->is('booking*')) menu-open @endif">
+                            <a href="{{ url('booking')}}"
+                                class="nav-link @if(Request::is('booking') || Request::is('booking/*')) active @endif">
+                                <i class="fa fa-address-book nav-icon "></i>
+                                <p>
+                                    @lang('menu.bookings')</p>
+                            </a>
+                        </li>
+                    @endif
                 @endif
                 {{--    Daily Transaction                --}}
                 @if(checkUserPermissionOr($user_per,['delivery-read','trip-issue-read']))
@@ -280,15 +269,15 @@
                                     </a>
                                 </li>
                             @endif
-                                    <li class="nav-item has-treeview {{$class}}">
-                                        <a href="{{url('discharge')}}"
-                                           class="nav-link @if(Request::is('discharge*')) active @endif">
-                                            <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
-                                            <p>
-                                                Discharge
-                                            </p>
-                                        </a>
-                                    </li>
+                            <li class="nav-item has-treeview {{$class}}">
+                                <a href="{{url('discharge')}}"
+                                    class="nav-link @if(Request::is('discharge*')) active @endif">
+                                    <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
+                                    <p>
+                                        Discharge
+                                    </p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endif

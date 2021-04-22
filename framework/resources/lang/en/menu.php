@@ -27,7 +27,7 @@ return [
 	'addExpense' => 'Add Expense',
 	'partTransaction' => 'Part Transaction',
 	'bookings_management' => 'Booking',
-	'bookings' => 'Booking',
+	'bookings' => 'Bookings',
 	'manage_customers' => 'Manage Customers',
 	'manage_bookings' => 'Manage Bookings',
 	'reports' => 'Reports',
@@ -76,5 +76,5 @@ return [
 	'yearly_report' => 'Yearly Report',
 	'tank' => 'Tank',
 	'location' => 'Location Division',
-	'locations' => 'Location Division'
+	'locations' => 'Location Division',
 ];
