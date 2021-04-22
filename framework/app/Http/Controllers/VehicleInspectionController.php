@@ -22,61 +22,81 @@ class VehicleInspectionController extends Controller
         $only_columns = ['vehicles.license_plate'];
         $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicle_inspections.created_at';
         $data = VehicleInspection::select('*', 'vehicle_inspections.id as id','vehicle_inspections.created_at as created_at')
-            ->join('vehicles','vehicles.id', 'vehicle_inspections.vehicle_id')
             ->with('vehicle','creator', 'checker', 'approver')
-            ->when(filled(request('search')), function ($q) {
-                $q->whereHas('vehicle', function ($q) {
-
-                    $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
-                });
-            })->orderBy($order, request('sort') ?? 'desc')
+            ->when(filled(request('type')), function ($q) {
+                $q->where('type', request('type'));
+            })
+            ->when(filled(request('to_date')), function($q) {
+                $q->whereBetween('inspection_date', [request('from_date'), request('to_date')]);
+            })
+            ->orderBy($order, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15)
             ->appends([
-                'search' => request('search'),
+                'type' => request('type'),
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
-//        $data = VehicleInspection::select('*', 'vehicle_inspections.id as :select('*', 'vehicle_inspections.id as id')
-//            ->join('vehicles', 'vehicles.id', 'vehicle_inspections.id')
-//            ->with('vehicle', 'creator', 'checker', 'approver')
-//            ->when(filled(request('search')), function ($q) {
-//                $q->whereHas('vehicle', function ($q) {
-//
-//                    $q->where('license_plate', 'LIKE', '%' . request('search') . '%');
-//                });
-//
-//            })->orderBy($order, request('sort') ?? 'desc')
-//            ->paginate(request('limit') ?? 15);
-        return view('vehicle-inspection.index', compact('data'));
+
+        $query_string = request()->input();
+
+        return view('vehicle-inspection.index', compact('data', 'query_string'));
     }
 
     public function create()
     {
-        $vehicles = VehicleModel::get(['plate_number', 'id']);
-
-        $groups = InspectionQuestionGroup::with(['questions' => function ($q) {
+        $groups = InspectionQuestionGroup::with(['inspection_questions' => function ($q) {
             $q->orderBy('sort');
         }])->orderBy('sort')->get();
         $vehicles = VehicleModel::select('id', 'model')->get();
 
-        return view('vehicle-inspection.create', compact('vehicles', 'groups', 'vehicles'));
+        $groups = $groups->map(function($group){
+            $group['questions'] = $group['inspection_questions'];
+
+            return $group;
+        });
+
+        return view('vehicle-inspection.create', compact('vehicles', 'groups'));
     }
 
     public function show($id)
     {
-        $data = VehicleInspection::findOrFail($id);
+        $data = VehicleInspection::find($id);
+        if(!$data) {
+            return $this->showNotFound();
+        }
 
-        $vehicle_inspection_questions = VehicleInspectionQuestion::where('vehicle_inspection_id', $id)->get();
-
-        $vehicles = VehicleModel::get(['license_plate', 'id']);
-
-        $groups = InspectionQuestionGroup::with(['questions' => function ($q) {
+        $groups = InspectionQuestionGroup::with(['inspection_questions' => function ($q) {
             $q->orderBy('sort');
         }])->orderBy('sort')->get();
+        $vehicles = VehicleModel::select('id', 'model')->get();
 
-        NotificationUser::read('vehicle_inspection', $data->id);
+        $data['question_groups'] = $groups->map(function($group) use ($id){
+            $vehicle_inspection_questions = VehicleInspectionQuestion::where('inspection_question_group_id', $group->id)
+                        ->where('vehicle_inspection_id', $id)
+                        ->get();
+            $answers = array_unique($vehicle_inspection_questions->pluck('answer')->toArray());
+            
+            $group['is_all'] = '';
+            if(count($answers) == 1) {
+                $group['is_all'] = current($answers);
+            }
 
-        return view('vehicle-inspection.edit', compact('vehicles', 'data', 'groups', 'vehicle_inspection_questions'));
+            $group['questions'] = $group['inspection_questions']->map(function($question, $key) use ($vehicle_inspection_questions){
+                return [
+                    'id' => $question->id,
+                    'name' => $question->name,
+                    'answer' => $vehicle_inspection_questions[$key]->answer,
+                    'note' => $vehicle_inspection_questions[$key]->note
+                ];
+            });
+
+            return $group;
+        });
+
+        return view('vehicle-inspection.edit', compact(
+            'data',
+            'vehicles'
+        ));
     }
 
     public function store(StoreInspectionRequest $request)
@@ -84,6 +104,7 @@ class VehicleInspectionController extends Controller
         try{
             DB::beginTransaction();
             $inspection = VehicleInspection::create([
+                'type' => $request->type,
                 'vehicle_id' => $request->vehicle_id,
                 'inspection_date' => formatDateBack($request->inspection_date) ?? null,
                 'mileage' => $request->mileage,
@@ -91,12 +112,13 @@ class VehicleInspectionController extends Controller
             ]);
 
             if($inspection) {
-                foreach($request->question_groups as $gruop) {
-                    foreach($gruop['questions'] as $question) {
+                foreach($request->question_groups as $group) {
+                    foreach($group['questions'] as $question) {
                         VehicleInspectionQuestion::create([
                             'vehicle_inspection_id' => $inspection->id,
+                            'inspection_question_group_id' => $group['id'],
                             'inspection_question_id' => $question['id'],
-                            'answer' => $question['answer'] ? $question['answer'] : false,
+                            'answer' => isset($question['answer']) ? $question['answer'] : '',
                             'note' => $question['note'] ?? null
                         ]);
                     }
@@ -112,85 +134,45 @@ class VehicleInspectionController extends Controller
         }
     }
 
-    public function store1(Request $request)
-    {   
-        DB::beginTransaction();
-        $request->validate([
-            'vehicle_id' => 'required',
-           'meter_reading_outgoing' => 'required|numeric',
-//            'registration_number' => 'required',
-//            'meter_reading_incoming' => 'required|numeric',
-        ], [
-            'vehicle_id.required' => 'The vehicle field is required.'
-        ]);
-
-        $vehicle_inspection = VehicleInspection::create($request->only('vehicle_id','meter_reading_outgoing',
-//                'registration_number', 'meter_reading_incoming',
-                'note') + ['created_by' => auth()->user()->id]);
-
-        if(blank($request->question_ids )){
-            Session::put('warning', true);
-
-            return  back()->withInput($request->input());
-        }
-        $data = [];
-        if(isset($request->question_ids )) {
-            foreach ($request->question_ids as $key => $question_id) {
-                $data[$key] = [
-                    'answer' => $question_id,
-                    'note' => $request->question_notes[$key]
-                ];
-            }
-        }
-
-        $vehicle_inspection->questions()->sync($data);
-
-        $user_ids = User::getIdsWhereHasPermission('notification', 'inspection', auth()->user()->manager_id);
-        if($user_ids->isNotEmpty()) {
-            $data = [
-                'title' => [
-                    'en' => 'New Vehicle Inspection'
-                ],
-                'message' => [
-                    'en' => 'New Vehicle Inspection Requested from ' . auth()->user()->name
-                ]
-            ];
-
-            NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'vehicle_inspection', $vehicle_inspection->id);
-        }
-
-        DB::commit();
-        return redirect()->to('/vehicle-inspection');
-    }
-
-    public function update($id, Request $request)
+    public function update($id, StoreInspectionRequest $request)
     {
         DB::beginTransaction();
-        $request->validate([
-            'vehicle_id' => 'required',
-            'meter_reading_outgoing' => 'required|numeric',
-        ], [
-            'vehicle_id.required' => 'The vehicle field is required.'
-        ]);
-
-        $vehicle_inspection = VehicleInspection::whereNull('checked_by')->whereNull('approved_by')->findOrFail($id);
-
-        $vehicle_inspection->update($request->only('vehicle_id', 'meter_reading_outgoing', 'note'));
-
-        $data = [];
-        if(isset($request->question_ids )){
-            foreach ($request->question_ids as $key => $question_id) {
-                $data[$key] = [
-                    'answer' => $question_id,
-                    'note' => $request->question_notes[$key]
-                ];
+        try{
+            $inspection = VehicleInspection::find($id);
+            if(!$inspection) {
+                return $this->showNotFound();
             }
+
+            $inspection->update([
+                'type' => $request->type,
+                'vehicle_id' => $request->vehicle_id,
+                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
+                'mileage' => $request->mileage,
+                'note' => $request->note,
+            ]);
+
+            if($inspection) {
+                foreach($request->question_groups as $group) {
+                    VehicleInspectionQuestion::where('inspection_question_group_id', $group['id'])->delete();
+                    foreach($group['questions'] as $question) {
+                        VehicleInspectionQuestion::create([
+                            'vehicle_inspection_id' => $inspection->id,
+                            'inspection_question_group_id' => $group['id'],
+                            'inspection_question_id' => $question['id'],
+                            'answer' => isset($question['answer']) ? $question['answer'] : '',
+                            'note' => $question['note'] ?? null
+                        ]);
+                    }
+                }
+            }
+
+            DB::commit();
+
+            return $this->ok($inspection);
+        }catch(Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
         }
-
-        $vehicle_inspection->questions()->sync($data);
-
-        DB::commit();
-        return redirect()->to('/vehicle-inspection');
     }
 
     public function destroy($id)
@@ -200,8 +182,10 @@ class VehicleInspectionController extends Controller
 
             $data = VehicleInspection::find($id);
 
-            if (!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
-
+            if (!$data) {
+                return $this->showNotFound();
+            }
+            $data->vehicle_inspection_questions()->delete();
             $data->delete();
 
             DB::commit();
@@ -236,24 +220,27 @@ class VehicleInspectionController extends Controller
         }
     }
 
-    public function approve($id)
+    public function approve(Request $request, $id)
     {
         try {
             DB::beginTransaction();
 
-            $data = VehicleInspection::whereNull('approved_by')->find($id);
+            $data = VehicleInspection::find($id);
 
-            if (!$data) return back()->with(['error' => 'Vehicle inspection not found.']);
+            if(!$data) {
+                return $this->showNotFound();
+            }
 
             $data->update([
-                'status' => 'approved',
+                'is_approved' => $request->is_approved,
                 'approved_by' => auth()->user()->id,
                 'approved_at' => now()
             ]);
 
-            session()->put('success', 'Vehicle inspection update status successfully');
+            session()->put('success', 'Vehicle inspection update approve status successfully');
             DB::commit();
-            return redirect()->to('/vehicle-inspection/' . $id . '/edit');
+
+            return redirect()->to('/vehicle-inspection');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with(['error' => 'Can not delete vehicle inspection']);

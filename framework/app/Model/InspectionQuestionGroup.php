@@ -51,7 +51,7 @@ class InspectionQuestionGroup extends Model
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
     
-    public function questions()
+    public function inspection_questions()
     {
         return $this->hasMany(InspectionQuestion::class, 'group_id');
     }

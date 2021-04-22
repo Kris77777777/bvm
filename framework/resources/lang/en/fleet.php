@@ -649,4 +649,12 @@ return [
 	'main_road' => 'Main Road',
 	'region' => 'Region',
 	'product' => 'Product',
+	'inspection_type' => 'Inspection Type',
+	'inspection_date' => 'Inspection Date',
+	'created_at' => 'Created Date',
+	'created_by'=> 'Created By',
+	'approved_at' => 'Approved Date',
+	'actions' => 'Actions',
+	'approved' => 'Approved',
+	'rejected' => 'Rejected',
 ];

@@ -10,9 +10,6 @@ new Vue({
        data:{
             vehicle_id: '',
             type: '',
-            inspection_type : '',
-            questionaire_group : '',
-            inspection_question : '',
             mileage : '',
             inspection_date : '',
             note: '',
@@ -26,7 +23,7 @@ new Vue({
     },
     methods: {
         save() {
-            axios.post(`/vehicle-inspection`, this.data)
+            axios.post(`/vehicle-inspection/store`, this.data)
             .then(response => {
                 if (response.data.success) {
                     window.location.href = '/vehicle-inspection';

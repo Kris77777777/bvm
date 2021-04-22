@@ -8,15 +8,14 @@ new Vue({
     },
     data:{
        data: data,
-        groups: groups,
-        vehciles: vehciles,
+        vehicles: vehicles,
     },
     mounted() {
-
+        this.data.inspection_date = moment(this.data.inspection_date).format('DD-MM-YYYY')
     },
     methods: {
         save() {
-            axios.post(`/vehicle-inspection`, this.data)
+            axios.patch(`/vehicle-inspection/${this.data.id}`, this.data)
             .then(response => {
                 if (response.data.success) {
                     window.location.href = '/vehicle-inspection';
@@ -50,5 +49,11 @@ new Vue({
      
             })
         },
+
+        checkAll(index) {
+            this.data.question_groups[index].questions.forEach(question => {
+                return question.answer = this.data.question_groups[index].is_all
+            })
+        }
     },
 })

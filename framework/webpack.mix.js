@@ -49,6 +49,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     // Inspection
     .js('resources/assets/js/inspection/create','dist/js/inspection')
     .js('resources/assets/js/inspection/edit','dist/js/inspection')
+    .js('resources/assets/js/inspection/index','dist/js/inspection')
 
     // Product
     .js('resources/assets/js/product/create','dist/js/product')

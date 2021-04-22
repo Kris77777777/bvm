@@ -15,8 +15,9 @@ class CreateVehicleInspectionQuestionsTable extends Migration
     {
         Schema::create('vehicle_inspection_questions', function (Blueprint $table) {
             $table->unsignedInteger('vehicle_inspection_id');
+            $table->integer('inspection_question_group_id');
             $table->unsignedInteger('inspection_question_id');
-            $table->boolean('answer')->default(0);
+            $table->char('answer', 10)->nullable();
             $table->text('note')->nullable();
         });
     }

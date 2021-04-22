@@ -20,7 +20,8 @@ class VehicleInspection extends Model
         'note',
         'status',
         'inspection_date',
-        'mileage'
+        'mileage',
+        'is_approved'
     ];
 
     public function questions()
@@ -51,5 +52,10 @@ class VehicleInspection extends Model
     public function maintenance_inspection()
     {
         return $this->morphOne(MaintenanceInspection::class, 'inspection');
+    }
+
+    public function vehicle_inspection_questions()
+    {
+        return $this->hasMany(VehicleInspectionQuestion::class, 'vehicle_inspection_id');
     }
 }

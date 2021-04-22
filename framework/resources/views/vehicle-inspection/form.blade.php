@@ -7,8 +7,8 @@
                 style="width: 100%" 
                 v-validate="'required'" 
                 v-model="data.type">
-            <option value="schedule_inspection">Schedule Inspection</option>
-            <option value="daily_inspection">Daily Inspection</option>
+            <option value="schedule">Schedule Inspection</option>
+            <option value="daily">Daily Inspection</option>
         </select>
 
         <span class="text-danger"> @{{errors.first('vehicle')}} </span>
@@ -74,7 +74,7 @@
     </div>
 </div>
 
-<div class="row" v-for="(group, index) in groups">
+<div class="row" v-for="(group, index) in data.question_groups">
     <div class="col-md-12">
         <b>@{{ group.name }}</b>
         &nbsp;&nbsp;&nbsp;&nbsp;
@@ -85,7 +85,7 @@
                 class="question_radio custom-control-input" 
                 :id="'all_yes' + index"
                 @change="checkAll(index)"
-                value="1"> 
+                value="yes"> 
             <label class="custom-control-label" :for="'all_yes' + index"> All Yes </label>
         </div>
         <div class="custom-control custom-radio custom-control-inline">
@@ -95,7 +95,7 @@
                 class="question_radio custom-control-input" 
                 :id="'all_no' + index"
                 @change="checkAll(index)"
-                value="0"> 
+                value="no"> 
             <label class="custom-control-label" :for="'all_no' + index"> All No </label>
         </div>
     </div>
@@ -105,26 +105,27 @@
             <p>@{{ question.name }}</p>
             <div class="custom-control custom-radio custom-control-inline">
                 <input type="radio" 
-                    :name="'answer' + i" 
+                    :name="'answer' + index + i" 
                     v-model="data.question_groups[index].questions[i].answer"
                     class="question_radio custom-control-input" 
-                    :id="'yes' + i"
-                    value="1"> 
-                <label class="custom-control-label" :for="'yes' + i"> Yes </label>
+                    :id="'yes' + index + i"
+                    value="yes"> 
+                <label class="custom-control-label" :for="'yes' + index + i"> Yes </label>
             </div>
             <div class="custom-control custom-radio custom-control-inline">
                 <input type="radio" 
-                    :name="'answer' + i" 
+                    :name="'answer' + index + i" 
                     class="question_radio custom-control-input"
                     v-model="data.question_groups[index].questions[i].answer"
-                    :id="'no' + i"
-                    value="0">
-                <label class="custom-control-label" :for="'no' + i"> No </label>
+                    :id="'no' + index + i"
+                    value="no">
+                <label class="custom-control-label" :for="'no' + index + i"> No </label>
             </div>
             
             <input type="text"
+                class="form-control"
                 v-model="data.question_groups[index].questions[i].note"
-                :name="'question_notes' + i">
+                :name="'question_notes' + index + i">
         </div>
     </div>
 </div>

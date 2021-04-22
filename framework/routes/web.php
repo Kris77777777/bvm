@@ -172,12 +172,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::group(['prefix' => 'vehicle-inspection'], function () {
         Route::get('/', 'VehicleInspectionController@index')->middleware('permission:vehicle-inspection-read');
         Route::get('/create', 'VehicleInspectionController@create')->middleware('permission:vehicle-inspection-create');
-        Route::post('/', 'VehicleInspectionController@store')->middleware('permission:vehicle-inspection-create');
+        Route::post('/store', 'VehicleInspectionController@store')->middleware('permission:vehicle-inspection-create');
         Route::get('/{id}/edit', 'VehicleInspectionController@show')->middleware('permission:vehicle-inspection-read');
         Route::patch('/{id}', 'VehicleInspectionController@update')->middleware('permission:vehicle-inspection-update');
         Route::delete('/{id}', 'VehicleInspectionController@destroy')->middleware('permission:vehicle-inspection-delete');
         Route::post('/checked/{id}', 'VehicleInspectionController@checked')->middleware('permission:vehicle-inspection-checked');
-        Route::post('/approve/{id}', 'VehicleInspectionController@approve')->middleware('permission:vehicle-inspection-approve');
+        Route::post('/{id}/approve', 'VehicleInspectionController@approve')->middleware('permission:vehicle-inspection-approve');
     });
 
     //inspection question
