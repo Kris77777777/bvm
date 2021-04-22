@@ -7,7 +7,7 @@
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("vehicles.index")}}">@lang('fleet.vehicles')</a></li>
-    <li class="breadcrumb-item active"> @lang('fleet.edit_vehicle')</li>
+    <li class="breadcrumb-item active"> @lang('fleet.edit') @lang('fleet.vehicle')</li>
 @endsection
 @section('extra_css')
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
@@ -20,24 +20,15 @@
     </style>
 @endsection
 @section('content')
-    <div class="row">
+    <div class="row" id="editVehicle" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">
-                        @lang('fleet.edit_vehicle')
+                        @lang('fleet.edit') @lang('fleet.vehicle')
                     </h3>
                 </div>
                 <div class="card-body">
-                    @if (count($errors) > 0)
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-pills custom">
                             <li class="nav-item">
@@ -56,7 +47,7 @@
                         </ul>
                     </div>
                     <div class="tab-content">
-                        <div class="tab-pane active" id="info-tab" v-cloak>
+                        <div class="tab-pane active" id="info-tab">
                             <p>The<b style="color:red;">*</b> field are required</p>
                             <form action="#" @submit.prevent="submit">
                                 @include('vehicles.form')
@@ -71,7 +62,7 @@
                                 </div>
                             </form>
                         </div>
-                        <div class="tab-pane" id="compartment" v-cloak>
+                        <div class="tab-pane" id="compartment" >
                             <a href="/vehicles/{{ $vehicle->id }}/compartment/create" 
                                 class="btn btn-warning mt-3 mb-3">
                                     <i class="fa fa-plus"></i> @lang('fleet.addNew')

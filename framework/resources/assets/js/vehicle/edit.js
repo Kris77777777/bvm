@@ -3,7 +3,7 @@ import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader' 
  
 new Vue({
-    el: '#info-tab',
+    el: '#editVehicle',
     components: {
         DatePicker,
         SingleImageUploader

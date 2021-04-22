@@ -7,9 +7,9 @@
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("vehicles.index")}}">@lang('fleet.vehicles')</a></li>
-    <li class="breadcrumb-item"><a href="/vehicles/{{ request()->segment(2) }}/edit#compartment"> @lang('fleet.edit_vehicle')</a></li>
-    <li class="breadcrumb-item active"> @lang('fleet.compartment')</li>
-    <li class="breadcrumb-item active">@lang('fleet.update_compartment')</li>
+    <li class="breadcrumb-item"><a href="/vehicles/{{ request()->segment(2) }}/edit"> @lang('fleet.edit') @lang('fleet.vehicle')</a></li>
+    <li class="breadcrumb-item"><a href="/vehicles/{{ request()->segment(2) }}/edit#compartment"> @lang('fleet.compartment')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.compartment')</li>
     
 @endsection
 @section('content')
@@ -17,7 +17,8 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.update_compartment')
+                    <h3 class="card-title">
+                    @lang('fleet.edit') @lang('fleet.compartment')
                     </h3>
                 </div>
                 <div class="card-body">

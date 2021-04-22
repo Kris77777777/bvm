@@ -7,7 +7,7 @@
 @endsection
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ route("vehicles.index")}}">@lang('fleet.vehicles')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.vehicle')</li>
 @endsection
 @section('extra_css')
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
@@ -17,7 +17,8 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.add_new')
+                    <h3 class="card-title">
+                    @lang('fleet.add') @lang('fleet.vehicle')
                     </h3>
                 </div>
                 <div class="card-body">
