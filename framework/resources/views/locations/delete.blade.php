@@ -8,7 +8,7 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
             </div>
             <div class="modal-body">
-                <p>@lang('fleet.confirm_delete')</p>
+                <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.location')])</p>
             </div>
             <div class="modal-footer">
                 <form action="/location/{{$row->id}}" method="post">

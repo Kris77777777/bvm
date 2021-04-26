@@ -47,7 +47,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
         error: '',
         image: '',
         is_pdf: '',
-        vehicle_reference: '',
+        vehicle_reference: ''
     },
     methods: {
         save() {
@@ -58,7 +58,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
                 } else {
                    $.confirm({
                      title: 'Message!',
-                     content:  response.data.message,
+                     content:  'Oop! Something went wrong.',
                      type: 'orange',
                      typeAnimated: true,
                      buttons: {
@@ -89,7 +89,6 @@ import SingleImageUploader from '../components/SingleImageUploader'
                 if (result && save) { // result and save are true
                     this.save();
                 } else {
-                 //    hideLoading();
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }
@@ -100,19 +99,36 @@ import SingleImageUploader from '../components/SingleImageUploader'
             var input = event.target;
     
             if (input.files && input.files[0]) {
-                let that = this
-                var reader = new FileReader()
-                reader.onload = (e) => {
-                    const type = e.target.result.split(';')[0].split('/')[1];
-                    if(type == 'pdf') {
-                        that.is_pdf = true
-                    }else {
-                        that.is_pdf = false
+                const size = input.files[0].size / 1024 / 1024
+                if(size < 2) {
+                    let that = this
+                    var reader = new FileReader()
+                    reader.onload = (e) => {
+                        const type = e.target.result.split(';')[0].split('/')[1];
+                        if(type == 'pdf') {
+                            that.is_pdf = true
+                        }else {
+                            that.is_pdf = false
+                        }
+                        
+                        that.data.vehicle_reference = e.target.result
                     }
-                    
-                    that.data.vehicle_reference = e.target.result
+
+                    reader.readAsDataURL(input.files[0]);
+                }else {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  'File size cannot greater than 2 MB.',
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
                 }
-                reader.readAsDataURL(input.files[0]);
+                
             }
         },
     },

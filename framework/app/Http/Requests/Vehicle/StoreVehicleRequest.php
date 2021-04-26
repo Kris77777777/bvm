@@ -59,7 +59,6 @@ class StoreVehicleRequest extends FormRequest
             $rules['semitrailer_brand'] = 'required';
             $rules['semitrailer_plate_number'] = 'required';
             $rules['semitrailer_made_year'] = 'required';
-            $rules['semitrailer_calibration_date'] = 'required';
             $rules['semitrailer_vin'] = 'required';
         }
 

@@ -154,7 +154,7 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete')</p>
+                    <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.product')])</p>
                 </div>
                 <div class="modal-footer">
                     <button id="del_btn" class="btn btn-danger" type="button"

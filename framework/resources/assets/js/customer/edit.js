@@ -56,7 +56,7 @@ const customer = new Vue({
            } else {
               $.confirm({
                 title: 'Message!',
-                content:  response.data.message,
+                content: 'Oop! Something went wrong.',
                 type: 'orange',
                 typeAnimated: true,
                 buttons: {
@@ -77,7 +77,6 @@ const customer = new Vue({
            if (result && save) { // result and save are true
                this.save();
            } else {
-            //    hideLoading();
                //set Window location to top
                window.scrollTo(0, 0);
            }
@@ -117,10 +116,11 @@ const customer = new Vue({
 
     uploadImage(event) {
         var input = event.target;
-
         if (input.files && input.files[0]) {
-            let that = this
-            var reader = new FileReader()
+            const size = input.files[0].size / 1024 / 1024
+            if(size < 2) {
+                let that = this
+                var reader = new FileReader()
                 reader.onload = (e) => {
                     const type = e.target.result.split(';')[0].split('/')[1];
                     if(type == 'pdf') {
@@ -131,9 +131,25 @@ const customer = new Vue({
                     
                     that.data.customer_reference = e.target.result
                 }
+
                 reader.readAsDataURL(input.files[0]);
+            }else {
+                $.confirm({
+                    title: 'Message!',
+                    content:  'File size cannot greater than 2 MB.',
+                    type: 'orange',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'Close',
+                        },
+                    }
+                });
+            }
+            
         }
     },
+
     addPhoneNumber() {
         this.data.phone_numbers.push({
             'additional_value': '',

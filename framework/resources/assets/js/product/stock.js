@@ -28,7 +28,7 @@ new Vue({
                 } else {
                     $.confirm({
                         title: 'Message!',
-                        content:  response.data.message,
+                        content:  'Oop! Something went wrong.',
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {

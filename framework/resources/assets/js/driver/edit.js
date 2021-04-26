@@ -34,7 +34,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
                 } else {
                    $.confirm({
                      title: 'Message!',
-                     content:  response.data.message,
+                     content: 'Oop! Something went wrong.',
                      type: 'orange',
                      typeAnimated: true,
                      buttons: {
@@ -63,10 +63,11 @@ import SingleImageUploader from '../components/SingleImageUploader'
         },
         uploadImage(event) {
             var input = event.target;
-    
             if (input.files && input.files[0]) {
-                let that = this
-                var reader = new FileReader()
+                const size = input.files[0].size / 1024 / 1024
+                if(size < 2) {
+                    let that = this
+                    var reader = new FileReader()
                     reader.onload = (e) => {
                         const type = e.target.result.split(';')[0].split('/')[1];
                         if(type == 'pdf') {
@@ -77,7 +78,22 @@ import SingleImageUploader from '../components/SingleImageUploader'
                         
                         that.data.reference = e.target.result
                     }
+
                     reader.readAsDataURL(input.files[0]);
+                }else {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  'File size cannot greater than 2 MB.',
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
+                }
+                
             }
         },
     },

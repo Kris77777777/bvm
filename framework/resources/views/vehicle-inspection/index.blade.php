@@ -199,7 +199,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body">
-                                                            <p>@lang('fleet.confirm_delete')</p>
+                                                            <p>@lang('fleet.confirm_delete', ['attribute' => __('vehilce_inspection')])</p>
                                                         </div>
                                                         <div class="modal-footer">
                                                             <form action="{{ url('vehicle-inspection/' . $list->id) }}"

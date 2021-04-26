@@ -169,30 +169,7 @@
                                             </a>
                                         @endif
                                     @endif
-{{--                                    <div class="btn-group">--}}
 
-{{--                                        <button type="button" class="btn btn-success dropdown-toggle"--}}
-{{--                                                data-toggle="dropdown">--}}
-{{--                                            <span class="fa fa-gear"></span>--}}
-{{--                                            <span class="sr-only">Toggle Dropdown</span>--}}
-{{--                                        </button>--}}
-{{--                                        <div class="dropdown-menu custom" role="menu">--}}
-{{--                                            @if(checkUserPermission($user_per, 'vehicle-type-update'))--}}
-{{--                                                <a class="dropdown-item"--}}
-{{--                                                   href="{{url("vehicle-types/".$row->id."/edit") }}"> <span--}}
-{{--                                                            aria-hidden="true" class="fa fa-edit"--}}
-{{--                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>--}}
-{{--                                            @endif--}}
-{{--                                            {!! Form::hidden("id",$row->id) !!}--}}
-{{--                                            @if(checkUserPermission($user_per, 'vehicle-type-delete'))--}}
-{{--                                                <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"--}}
-{{--                                                   data-target="#myModal"> <span aria-hidden="true" class="fa fa-trash"--}}
-{{--                                                                                 style="color: #dd4b39"></span> @lang('fleet.delete')--}}
-{{--                                                </a>--}}
-{{--                                            @endif--}}
-
-{{--                                        </div>--}}
-{{--                                    </div>--}}
                                     {!! Form::open(['url' => 'vehicle-types/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
 
                                     {!! Form::hidden("id",$row->id) !!}
@@ -230,7 +207,7 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete')</p>
+                    <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.vehicle_type')])</p>
                 </div>
                 <div class="modal-footer">
 

@@ -1,6 +1,16 @@
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+
 new Vue({
-    el: '#createCompartment',
+    el: '#createBooking',
+    components: {
+        DatePicker
+    },
     data: {
+        data: {
+            booking_date: '',
+            plate_number: '',
+        },
         locations: '',
         products: products,
         compartments: compartments,
@@ -44,10 +54,6 @@ new Vue({
 
         submit(){
             this.expected_at= $('#expected_at').val();
-            // if(!this.expected_at || !this.customer_id || !this.product_compartments.length) {
-            //     alert('Please fill all field and Order to submit booking');
-            //     return false;
-            // }
             if(!this.expected_at){
                 $.confirm({
                     title: 'Message!',
@@ -220,7 +226,27 @@ new Vue({
             const compartment_select2 = $('.compartment-select2');
             compartment_select2.val(null).trigger('change');
             this.resetSelect2Options(compartment_select2);
-        }
+        },
+
+        'data.booking_date': function() {
+            let booking_date = moment(this.data.booking_date, 'DD-MM-YYYY')
+            let count_from_booking_date = moment().diff(booking_date, 'days')
+
+            if((parseInt(count_from_booking_date) * -1) + 1 > 2) { // Calculate date greater than 3 days from today
+                this.errors.add({
+                    field: 'booking_date_error',
+                    msg: 'Booking date cannot greater than 3 days from today.',
+              })
+            }else if((parseInt(count_from_booking_date) * -1) < 0) { //Calculate date smaller than today
+                this.errors.add({
+                    field: 'booking_date_error',
+                    msg: 'Booking date cannot smaller than today.',
+              })
+            }
+            else{
+                this.errors.remove('booking_date_error')
+            }
+        },
     },
 
     computed: {

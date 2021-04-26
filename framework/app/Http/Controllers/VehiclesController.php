@@ -241,7 +241,7 @@ class VehiclesController extends Controller {
                 'semitrailer_brand' => $request->semitrailer_brand ?? null,
                 'semitrailer_plate_number' => $request->semitrailer_plate_number ?? null,
                 'semitrailer_made_year' => $request->semitrailer_made_year ?? null,
-                'semitrailer_calibration_date' => $request->semitrailer_calibration_date ?? null,
+                'semitrailer_calibration_date' => formatDateBack($request->semitrailer_calibration_date) ?? null,
                 'semitrailer_vin' => $request->semitrailer_vin ?? null,
 			]);
 			
@@ -319,7 +319,7 @@ class VehiclesController extends Controller {
                 'semitrailer_brand' => $request->semitrailer_brand ?? null,
                 'semitrailer_plate_number' => $request->semitrailer_plate_number ?? null,
                 'semitrailer_made_year' => $request->semitrailer_made_year ?? null,
-                'semitrailer_calibration_date' => $request->semitrailer_calibration_date ?? null,
+                'semitrailer_calibration_date' => formatDateBack($request->semitrailer_calibration_date) ?? null,
                 'semitrailer_vin' => $request->semitrailer_vin ?? null,
                 "image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
             ]);

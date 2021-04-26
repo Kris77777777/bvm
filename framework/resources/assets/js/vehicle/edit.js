@@ -32,7 +32,7 @@ new Vue({
                 } else {
                    $.confirm({
                      title: 'Message!',
-                     content:  response.data.message,
+                     content:  'Oop! Something went wrong.',
                      type: 'orange',
                      typeAnimated: true,
                      buttons: {
@@ -64,19 +64,36 @@ new Vue({
             var input = event.target;
     
             if (input.files && input.files[0]) {
-                let that = this
-                var reader = new FileReader()
-                reader.onload = (e) => {
-                    const type = e.target.result.split(';')[0].split('/')[1];
-                    if(type == 'pdf') {
-                        that.is_pdf = true
-                    }else {
-                        that.is_pdf = false
+                const size = input.files[0].size / 1024 / 1024
+                if(size < 2) {
+                    let that = this
+                    var reader = new FileReader()
+                    reader.onload = (e) => {
+                        const type = e.target.result.split(';')[0].split('/')[1];
+                        if(type == 'pdf') {
+                            that.is_pdf = true
+                        }else {
+                            that.is_pdf = false
+                        }
+                        
+                        that.data.vehicle_reference = e.target.result
                     }
-                    
-                    that.data.vehicle_reference = e.target.result
+
+                    reader.readAsDataURL(input.files[0]);
+                }else {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  'File size cannot greater than 2 MB.',
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
                 }
-                reader.readAsDataURL(input.files[0]);
+                
             }
         },
     },
