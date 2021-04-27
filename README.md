@@ -60,4 +60,14 @@ npm num development
 http://bvm-dev.test
 ```
 
+**To import region code run command:**
+```
+php artisan region:import
+```
+
+**To give permission to store excel file run command:**
+```
+sudo chmod -R 777 storage/framework/*
+```
+
 **Happy Coding!**
