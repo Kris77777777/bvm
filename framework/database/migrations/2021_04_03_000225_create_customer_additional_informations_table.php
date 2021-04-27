@@ -16,7 +16,7 @@ class CreateCustomerAdditionalInformationsTable extends Migration
         Schema::create('customer_additional_informations', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('customer_id');
-            $table->string('additional_value');
+            $table->string('additional_value')->nullable();
             $table->char('type');
         });
     }

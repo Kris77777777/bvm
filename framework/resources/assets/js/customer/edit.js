@@ -67,7 +67,15 @@ const customer = new Vue({
             });
            }
        }).catch(error => {
-           
+            var errors = error.response.data.errors
+            if(errors) {
+                for(let key in errors) {
+                    that.errors.add({
+                        field: key,
+                        msg: errors[key][0]
+                    })
+                }
+            }
        });
    },
 

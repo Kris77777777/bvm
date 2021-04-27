@@ -26,7 +26,7 @@ class StoreDriverRequest extends FormRequest
         return [
             'first_name' => 'required',
             'last_name' => 'required',
-            'phone_number' => 'required',
+            'phone_number' => 'required|unique:drivers,phone_number,'.$this->id.',id,deleted_at,NULL',
             'license_number' => 'required',
             'license_type' => 'required',
             'license_issue_date' => 'required',

@@ -106,4 +106,8 @@ class Driver extends Authenticatable
     {
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
+
+    public function driver_additional_informations(){
+        return $this->hasMany(DriverAdditionalInformation::class, 'driver_id');
+    }
 }

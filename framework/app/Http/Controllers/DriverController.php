@@ -11,6 +11,7 @@ use App\Core\MediaLib;
 use App\Model\VehicleModel;
 use Illuminate\Http\Request;
 use App\Model\DriverVehicleModel;
+use App\Model\DriverAdditionalInformation;
 use App\Http\Requests\Driver\StoreDriverRequest;
 
 class DriverController extends Controller
@@ -90,7 +91,14 @@ class DriverController extends Controller
 				$driver->update([
 					'reference' => generateReference($request->reference)
 				]);
-			}
+            }
+
+            if($driver) {
+                if(filled($request->phone_numbers)) {
+					DriverAdditionalInformation::store($request->phone_numbers, $driver->id);
+				}
+            }
+            
 
             return $this->ok($driver);
         }catch(Exception $e) {
@@ -116,6 +124,7 @@ class DriverController extends Controller
         }
         $vehicles = VehicleModel::select('id', 'model')->get();
         $types = config('license.types');
+        $driver['phone_numbers'] = DriverAdditionalInformation::where('Driver_id', $id)->where('type', 'phone')->get();
 
         return view('drivers.edit', compact('vehicles', 'types', 'driver'));
     }
@@ -164,6 +173,12 @@ class DriverController extends Controller
                 ]);
             }
 
+            if($driver) {
+                if(filled($request->phone_numbers)) {
+					DriverAdditionalInformation::store($request->phone_numbers, $id, $type = 'phone');
+				}
+            }
+
             return $this->ok($driver);
         }catch(Exception $e) {
             return $this->fail($e->getMessage());
@@ -172,9 +187,15 @@ class DriverController extends Controller
 
     public function destroy(Request $request)
     {
-		Driver::find($request->id)->driver_data()->delete();
-		Driver::find($request->id)->delete();
-		DriverVehicleModel::where('driver_id', $request->id)->delete();
+        $driver = Driver::find($request->id);
+        if(!$driver) {
+            return $this->showNotFound();
+        }
+
+        $driver->driver_data()->delete();
+        $driver->driver_additional_informations()->delete();
+		$driver->delete();
+		$driver->driver_vehicle()->delete();
 	
 		return redirect()->route('drivers.index')->with('success', 'This Driver has Deleted Successfully!');;
     }

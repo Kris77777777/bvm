@@ -23,7 +23,8 @@ const driver = new Vue({
             gender : 'male',
             status: '1',
             image: '',
-            reference: ''
+            reference: '',
+            phone_numbers: []
         },
         error: '',
         image: '',
@@ -36,9 +37,12 @@ const driver = new Vue({
         $('.flat-red').on('ifChecked', function(e) {
             driver.data.gender = e.target.value
         })
+
+        this.addPhoneNumber()
     },
     methods: {
         save() {
+            var that = this
             axios.post(`/drivers`, this.data)
             .then(response => {
                 if (response.data.success) {
@@ -57,7 +61,15 @@ const driver = new Vue({
                  });
                 }
             }).catch(error => {
-                console.log('error')
+                var errors = error.response.data.errors
+                if(errors) {
+                    for(let key in errors) {
+                        that.errors.add({
+                            field: key,
+                            msg: errors[key][0]
+                        })
+                    }
+                }
             });
         },
      
@@ -107,6 +119,15 @@ const driver = new Vue({
                 }
                 
             }
+        },
+        addPhoneNumber() {
+            this.data.phone_numbers.push({
+                'additional_value': '',
+                'type': 'phone'
+            })
+        },
+        removePhoneNumber(index) {
+            this.$delete(this.data.phone_numbers, index)
         },
     },
     watch: {

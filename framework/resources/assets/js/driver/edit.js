@@ -22,6 +22,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
         this.data.reference = ""
         this.data.image = ''
         this.data.status = data.status ? '1' : '0'
+        this.data.phone_numbers = data.phone_numbers
         this.data.license_issue_date = moment(this.data.license_issue_date).format('DD-MM-YYYY')
         this.data.license_expiry_date = moment(this.data.license_expiry_date).format('DD-MM-YYYY')
     },
@@ -45,7 +46,15 @@ import SingleImageUploader from '../components/SingleImageUploader'
                  });
                 }
             }).catch(error => {
-                console.log('error')
+                var errors = error.response.data.errors
+                if(errors) {
+                    for(let key in errors) {
+                        that.errors.add({
+                            field: key,
+                            msg: errors[key][0]
+                        })
+                    }
+                }
             });
         },
      
@@ -95,6 +104,15 @@ import SingleImageUploader from '../components/SingleImageUploader'
                 }
                 
             }
+        },
+        addPhoneNumber() {
+            this.data.phone_numbers.push({
+                'additional_value': '',
+                'type': 'phone'
+            })
+        },
+        removePhoneNumber(index) {
+            this.$delete(this.data.phone_numbers, index)
         },
     },
     watch: {

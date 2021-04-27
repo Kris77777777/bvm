@@ -86,10 +86,15 @@ const customer = new Vue({
                 });
             }
         }).catch(error => {
-                this.errors.add({
-                    field: 'id_number',
-                    msg: error.response.data.errors.id_number[0] || ''
-            })
+            var errors = error.response.data.errors
+            if(errors) {
+                for(let key in errors) {
+                    that.errors.add({
+                        field: key,
+                        msg: errors[key][0]
+                    })
+                }
+            }
         });
     },
 
