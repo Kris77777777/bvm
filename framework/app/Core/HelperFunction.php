@@ -89,3 +89,12 @@ function generateReference($base64)
 
     return $file_ext;
 }
+
+function checkValidDate($date)
+{
+    if(strtotime($date)) {
+        return true;
+    }
+
+    return false;
+}

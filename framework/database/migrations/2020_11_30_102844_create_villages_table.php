@@ -17,7 +17,8 @@ class CreateVillagesTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('commune_id');
             $table->string('name');
-            $table->string('government_code')->nullable();
+            $table->string('name_kh');
+            $table->string('code', 10);
         });
     }
 

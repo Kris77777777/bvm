@@ -10,6 +10,7 @@ class Commune extends Model
 
     protected $fillable = [
         'name', 
+        'name_kh',
         'district_id',
         'code',
     ];

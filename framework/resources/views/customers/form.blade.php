@@ -246,7 +246,7 @@
                 data-vv-as="Representative’s Legal ID Number"
                 v-model="data.represent_legal_id_number"
                 name="represent_legal_id_number"
-                v-validate="'required'"/>
+                v-validate="'alpha_num'"/>
 
             <span class="text-danger"> @{{errors.first('represent_legal_id_number')}} </span>
         </div>
@@ -418,6 +418,7 @@
                     v-model="data.district_id"
                     v-validate="'required'"
                     data-vv-as="District"
+                    :disabled="!data.province_id"
                     @change="getCommune"
                     style="width: 100%">
                 <option value="">-- Please Select District --</option>
@@ -437,6 +438,7 @@
                     v-validate="'required'"
                     data-vv-as="Commune"
                     @change="getVillage"
+                    :disabled="!data.district_id"
                     style="width: 100%">
                 <option value="">-- Please Select Commune --</option>
                 <option v-for="commune in communes" :value="commune.id">@{{ commune.name }}</option>
@@ -454,6 +456,7 @@
                     v-model="data.village_id"
                     v-validate="'required'"
                     data-vv-as="Village"
+                    :disabled="!data.commune_id"
                     @change="setBillingAddress"
                     style="width: 100%">
                 <option value="">-- Please Select Village --</option>

@@ -17,12 +17,7 @@ class CreateProvincesTable extends Migration
             $table->bigIncrements('id');
             $table->string('code');
             $table->string('name');
-            $table->string('noted')->nullable();
-            $table->boolean('is_approve')->default(0);
-            $table->unsignedBigInteger('created_by')->nullable();
-            $table->unsignedBigInteger('updated_by')->nullable();
-            $table->unsignedBigInteger('approved_by')->nullable();
-            $table->timestamps();
+            $table->string('name_kh');
         });
     }
 

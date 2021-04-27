@@ -10,7 +10,8 @@ class Village extends Model
 
     protected $fillable = [
         'name', 
+        'name_kh',
         'commune_id',
-        'government_code'
+        'code'
     ];
 }

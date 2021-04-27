@@ -169,17 +169,18 @@ const customer = new Vue({
         this.$delete(this.data.emails, index)
     },
     setBillingAddress() {
+        let st_house_number = this.data.st_house_number ? this.data.st_house_number + ', ' : ''
         let province = this.data.province_id ? ' ខេត្ត ' + $("#province option:selected").text() : ''
         let district = this.data.district_id ? ' ស្រុក ' + $("#district option:selected").text() + ',' : ''
         let commune = this.data.commune_id ? ' ឃុំ ' + $("#commune option:selected").text() + ',' : ''
         let village = this.data.village_id ? ' ភូមិ ' + $("#village option:selected").text() + ',' : ''
 
-        this.data.billing_address = this.data.st_house_number + ', ' + village + commune + district + province
+        this.data.billing_address = st_house_number + village + commune + district + province
     }
   },
-watch: {
-    'data.customer_type': function() {
-        this.errors.clear()
+    watch: {
+        'data.customer_type': function() {
+            this.errors.clear()
+        }
     }
-  }
 });

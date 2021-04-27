@@ -10,6 +10,7 @@ class District extends Model
 
     protected $fillable = [
         'name', 
+        'name_kh',
         'province_id',
         'code',
     ];

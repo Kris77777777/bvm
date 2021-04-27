@@ -189,20 +189,4 @@ class CustomerLocationController extends Controller
          return $this->fail($e->getMessage(), 500);
         }
     }
-
-
-    public function exportLocation()
-    {
-        if(!config('import.cambodia_location')){
-            echo "fail"; 
-        }else{
-            ini_set('memory_limit', '-1');
-
-            $file = public_path('/images/Cambodia_Location_Update_Aug 2020 (1).xlsx');
-
-            Excel::import(new ExcelLocationImport, $file);
-            
-            echo "Success";
-        }
-    }
 }

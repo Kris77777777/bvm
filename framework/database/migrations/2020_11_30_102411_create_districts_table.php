@@ -17,6 +17,8 @@ class CreateDistrictsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('province_id');
             $table->string('name');
+            $table->string('name_kh');
+            $table->string('code', 10);
         });
     }
 
