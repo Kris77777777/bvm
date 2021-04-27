@@ -2,18 +2,18 @@
 @section("page-tile")
     <div class="page-title">
         <i class="nav-icon fa fa-road float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
-        <h1>@lang('menu.customer_route')</h1>
+        <h1>@lang('menu.route')</h1>
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Route</li>
+    <li class="breadcrumb-item active">@lang('fleet.route')</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Customer Route')
+                    <h3 class="card-title">@lang('fleet.route')
                         @if(checkUserPermission($user_per, 'direction-create'))
                             <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> Add Route</a>
                         @endif

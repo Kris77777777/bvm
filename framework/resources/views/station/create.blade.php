@@ -6,8 +6,8 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('station')}}">Station</a></li>
-    <li class="breadcrumb-item active">New Station</li>
+    <li class="breadcrumb-item"><a href="{{ url('station')}}">@lang('fleet.station')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.station')</li>
 @endsection
 @section('extra_css')
     <style>
@@ -23,7 +23,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Add Station</h3>
+                    <h3 class="card-title">@lang('fleet.add') @lang('fleet.station')</h3>
                 </div>
 
                 <div class="card-body">

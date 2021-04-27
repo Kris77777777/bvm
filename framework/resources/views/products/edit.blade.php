@@ -20,8 +20,8 @@
 </style>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ route('product.index')}}">@lang('fleet.products')</a></li>
-    <li class="breadcrumb-item active"> @lang('fleet.edit_product')</li>
+    <li class="breadcrumb-item"><a href="{{ route('product.index')}}">@lang('fleet.product')</a></li>
+    <li class="breadcrumb-item active"> @lang('fleet.edit') @lang('fleet.product')</li>
 @endsection
 @section('content')
 <div class="row">
@@ -29,7 +29,7 @@
         <div class="card card-success">
             <div class="card-header">
                 <h3 class="card-title">
-                    @lang('fleet.edit_product')
+                    @lang('fleet.edit') @lang('fleet.product')
                 </h3>
             </div>
             <div class="card-body">

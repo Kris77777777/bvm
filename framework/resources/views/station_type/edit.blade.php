@@ -6,15 +6,15 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('station_type')}}">Station Edit</a></li>
-    <li class="breadcrumb-item active">Edit Station Type</li>
+    <li class="breadcrumb-item"><a href="{{ url('station_type')}}">@lang('fleet.station_type')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.station_type')</li>
 @endsection
 @section('content')
     <div class="row" id="editStationType" v-cloak>
         <div class="col-md-12">
             <div class="card card-success" >
                 <div class="card-header">
-                    <h3 class="card-title">Edit Station</h3>
+                    <h3 class="card-title">@lang('fleet.edit') @lang('fleet.station_type')</h3>
                 </div>
                 <div class="card-body">
                     <div class="tab-content">

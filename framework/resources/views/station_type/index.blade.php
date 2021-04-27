@@ -6,16 +6,16 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Station Type</li>
+    <li class="breadcrumb-item active">@lang('fleet.station_type')</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Station Type
+                    <h3 class="card-title">@lang('fleet.station_type')
                         <a href="{{url("station_type/create")}}" class="btn btn-warning pull-right">
-                        <i class="fa fa-plus"></i> Add Station Type
+                        <i class="fa fa-plus"></i>@lang('fleet.add') @lang('fleet.station_type')
                         </a>
                     </h3>
                 </div>

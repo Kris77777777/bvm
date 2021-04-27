@@ -6,15 +6,16 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ route('product.index')}}">@lang('fleet.products')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.newProduct')</li>
+    <li class="breadcrumb-item"><a href="{{ route('product.index')}}">@lang('fleet.product')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.product')</li>
 @endsection
 @section('content')
     <div class="row" id="createProduct" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.newProduct')
+                    <h3 class="card-title">
+                    @lang('fleet.add') @lang('fleet.product')
                     </h3>
                 </div>
                 <div class="card-body">

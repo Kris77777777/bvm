@@ -25,9 +25,10 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manage_drivers') &nbsp;
+                    <h3 class="card-title">@lang('fleet.driver') &nbsp;
                         @if(checkUserPermission($user_per, 'driver-create'))
-                        <a href="{{ route('drivers.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('fleet.addDriver')</a>
+                        <a href="{{ route('drivers.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> 
+                            @lang('fleet.add') @lang('fleet.driver')</a>
                         @endif
                     </h3>
                 </div>

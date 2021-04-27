@@ -13,10 +13,10 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manage_products')
+                    <h3 class="card-title">@lang('fleet.product')
                         @if(checkUserPermission($user_per, 'product-create'))
                             <a href="{{url('product/create')}}" class="btn btn-warning pull-right">
-                            <i class="fa fa-plus"></i> @lang('fleet.new_product')
+                            <i class="fa fa-plus"></i> @lang('fleet.add') @lang('fleet.product')
                             </a>
                         @endif
                     </h3>

@@ -16,7 +16,7 @@
                     <h3 class="card-title">@lang('fleet.manage_locations')
                         @if(checkUserPermission($user_per, 'location-create'))
                             <a href="{{url('location/create')}}" class="btn btn-warning pull-right">
-                            <i class="fa fa-plus"></i> @lang('fleet.new_location')
+                            <i class="fa fa-plus"></i> @lang('fleet.add') @lang('fleet.location')
                             </a>
                         @endif
                     </h3>

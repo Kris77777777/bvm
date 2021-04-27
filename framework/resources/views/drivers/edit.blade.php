@@ -6,7 +6,7 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
+    <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.driver')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.driver')</li>
 @endsection
 @section('content')

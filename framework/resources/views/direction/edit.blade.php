@@ -2,12 +2,12 @@
 @section("page-tile")
     <div class="page-title">
         <i class="nav-icon fa fa-road float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
-        <h1>@lang('menu.customer_route')</h1>
+        <h1>@lang('menu.route')</h1>
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url("/direction")}}">Route</a></li>
-    <li class="breadcrumb-item active">Update Route</li>
+    <li class="breadcrumb-item"><a href="{{ url("/direction")}}">@lang('fleet.route')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.route')</li>
 @endsection
 @section('extra_css')
     <style>
@@ -23,7 +23,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Update Customer Route</h3>
+                    <h3 class="card-title">@lang('fleet.edit') @lang('fleet.route')</h3>
                 </div>
                 <div class="card-body">
                     <p>The<b style="color:red;">*</b> field are required</p>

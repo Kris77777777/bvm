@@ -6,15 +6,15 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="/station_type">Station Type</a></li>
-    <li class="breadcrumb-item active">New Station Type</li>
+    <li class="breadcrumb-item"><a href="/station_type">@lang('fleet.station_type')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.station_type')</li>
 @endsection
 @section('content')
     <div class="row" id="createStationType" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Add Station Type</h3>
+                    <h3 class="card-title">@lang('fleet.add') @lang('fleet.station_type')</h3>
                 </div>
                 <div class="card-body">
                     <p>The<b style="color:red;">*</b> field are required</p>

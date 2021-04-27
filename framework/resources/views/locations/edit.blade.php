@@ -8,7 +8,7 @@
 
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="/location">@lang('fleet.locations')</a></li>
-    <li class="breadcrumb-item active"> @lang('fleet.edit_location')</li>
+    <li class="breadcrumb-item active"> @lang('fleet.edit') @lang('fleet.location')</li>
 @endsection
 @section('content')
 <div class="row" id="editLocation" v-cloak>
@@ -16,7 +16,7 @@
         <div class="card card-success">
             <div class="card-header">
                 <h3 class="card-title">
-                    @lang('fleet.edit_location')
+                    @lang('fleet.edit') @lang('fleet.location')
                 </h3>
             </div>
             <div class="card-body">

@@ -6,15 +6,15 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.drivers')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.addDriver')</li>
+    <li class="breadcrumb-item"><a href="{{ route("drivers.index")}}">@lang('fleet.driver')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.driver')</li>
 @endsection
 @section('content')
     <div class="row" id="createDriver" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.addDriver')
+                    <h3 class="card-title">@lang('fleet.add') @lang('fleet.driver')
                     </h3>
                 </div>
                 <div class="card-body">

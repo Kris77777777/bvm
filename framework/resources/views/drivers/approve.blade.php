@@ -3,7 +3,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-left">Approve Driver</h4>
+                <h4 class="modal-title text-left">@lang('fleet.approve') @lang('fleet.driver')</h4>
             </div>
             <div class="modal-body">
                 Are you sure want to approve this driver ?

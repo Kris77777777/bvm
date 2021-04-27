@@ -8,16 +8,17 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item active">@lang('fleet.customers')</li>
+    <li class="breadcrumb-item active">@lang('fleet.customer')</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manage_customers')
+                    <h3 class="card-title">@lang('fleet.customer')
                         @if(checkUserPermission($user_per, 'customer-create'))
-                        <a href="{{ route('customers.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('fleet.addCustomer')</a>
+                        <a href="{{ route('customers.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> 
+                        @lang('fleet.add') @lang('fleet.customer')</a>
                         @endif
                     </h3>
                 </div>

@@ -6,8 +6,8 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customers')</a></li>
-    <li class="breadcrumb-item active">@lang('fleet.add_new')</li>
+    <li class="breadcrumb-item"><a href="{{ route("customers.index")}}">@lang('fleet.customer')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.customer')</li>
 @endsection
 @section('extra_css')
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
@@ -19,20 +19,11 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.add_new')
+                    <h3 class="card-title">@lang('fleet.add') @lang('fleet.customer')
                     </h3>
                 </div>
                 <div class="card-body">
-                    @if (count($errors) > 0)
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                        <p>The<b style="color:red;">*</b> field are required</p>
+                    <p>The<b style="color:red;">*</b> field are required</p>
                     <form action="#" @submit.prevent="submit">
                         @include('customers.form')
                         

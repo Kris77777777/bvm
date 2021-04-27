@@ -61,7 +61,7 @@ return [
 	'location_divisions' => 'Location Divisions',
 	'stations' => 'Stations',
 	'station_type' => 'Station Type',
-	'customer_route' => 'Customer Route',
+	'route' => 'Routes',
 	'customer_report' => 'Customer Report',
 	'maintenance_type' => 'Maintenance Type',
 	'schedule_inspection' => 'Schedule Inspection',

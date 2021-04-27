@@ -6,17 +6,17 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item active">Stations</li>
+    <li class="breadcrumb-item active">@lang('fleet.station')</li>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Station
+                    <h3 class="card-title">@lang('fleet.station')
                         @if(checkUserPermission($user_per, 'station-create'))
                             <a href="{{url("station/create")}}" class="btn btn-warning pull-right">
-                            <i class="fa fa-plus"></i> Add Station
+                            <i class="fa fa-plus"></i> @lang('fleet.add') @lang('fleet.station')
                             </a>
                         @endif
                     </h3>
