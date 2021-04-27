@@ -450,7 +450,7 @@ class VehiclesController extends Controller {
             'capacity'=>'required'
         ]);
 	    try{
-			if(!Compartment::where('vehicle_id', $request->vehicle_id)->first()) {
+			if(!VehicleModel::where('id', $request->vehicle_id)->first()) {
 				return $this->showNotFound();
 			}
 
