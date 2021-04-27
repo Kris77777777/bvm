@@ -139,23 +139,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post("delinquent", "ReportsController@delinquent_post")->name("reports.delinquent");
     });
 
-    Route::prefix('vehicle')->group(function () {
-        Route::get('print-vehicle-review/{id}', 'VehiclesController@print_vehicle_review')->middleware('permission:vehicle-inspection-read');
-        Route::get('view-vehicle-review/{id}', 'VehiclesController@view_vehicle_review')->middleware('permission:vehicle-inspection-read');
-        Route::get('vehicle-reviews-create', 'VehiclesController@vehicle_review')->middleware('permission:vehicle-inspection-create');
-        Route::post('vehicle-review-update', 'VehiclesController@update_vehicle_review')->middleware('permission:vehicle-inspection-update');
-        Route::post('store-vehicle-review', 'VehiclesController@store_vehicle_review')->middleware('permission:vehicle-inspection-create');
-        Route::delete('delete-vehicle-review/{id}', 'VehiclesController@destroy_vehicle_review')->middleware('permission:vehicle-inspection-delete');
-        Route::get('/{id}/compartment', 'VehiclesController@compartment');
-
-        Route::prefix('compartment')->group(function () {
-            Route::post('/add', 'VehiclesController@storeCompartment');
-            Route::post('/{id}/update', 'VehiclesController@updateCompartment');
-            Route::post('/{id}/delete', 'VehiclesController@destroyCompartment');
-        });
-    });
-
-    Route::group(['prefix' => 'vehicles'], function () {
+    Route::group(['prefix' => 'vehicles'], function () { 
         Route::get('/', 'VehiclesController@index')->middleware('permission:vehicle-read')->name('vehicles.index');
         Route::post('/store', 'VehiclesController@store')->middleware('permission:vehicle-create')->name('vehicles.store');
         Route::get('/create', 'VehiclesController@create')->middleware('permission:vehicle-create')->name('vehicles.create');
@@ -163,8 +147,10 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::delete('/{id}', 'VehiclesController@destroy')->middleware('permission:vehicle-delete')->name('vehicles.destroy');
         Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
         Route::post('/{id}/approve', 'VehiclesController@approve')->middleware('permission:vehicle-update');
-        Route::get('/{id}/compartment/create', 'VehiclesController@createCompartment');
-        Route::get('/{id}/compartment/{compartment_id}/edit', 'VehiclesController@editCompartment');
+        Route::get('/{id}/compartment/create', 'VehiclesController@createCompartment')->middleware('permission:vehicle-create');
+        Route::get('/{id}/compartment/{compartment_id}/edit', 'VehiclesController@editCompartment')->middleware('permission:vehicle-update');
+        Route::post('/{id}/compartment/store', 'VehiclesController@storeCompartment')->middleware('permission:vehicle-create');
+        Route::post('/{id}/compartment/{compartment_id}/update', 'VehiclesController@updateCompartment')->middleware('permission:vehicle-update');
 
     });
 

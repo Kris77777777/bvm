@@ -11,7 +11,7 @@ new Vue({
     },
     methods: {
         save() {
-            axios.post(`/vehicle/compartment/` + this.data.id + `/update`, this.data)
+            axios.post(`/vehicles/${this.data.vehicle_id}/compartment/${this.data.id}/update`, this.data)
             .then(response => {
                 if (response.data.success) {
                     window.location.href = '/vehicles/'+ this.data.vehicle_id + '/edit#compartment';
