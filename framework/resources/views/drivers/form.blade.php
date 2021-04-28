@@ -87,7 +87,7 @@
                 data-vv-as="Phone Number"
                 v-model="data.phone_number"
                 name="phone_number"
-                v-validate="'required|numeric'"/>
+                v-validate="'required|numeric|max:10|min:9'"/>
         </div>
 
         <span class="text-danger"> @{{errors.first('phone_number')}} </span>
@@ -205,25 +205,28 @@
 
     <div class="col-md-4">
         <label for="additional_phone">Additional Phone Number</label>
-        <div class="input-group mb-3" v-for="(phone_number, index) in data.phone_numbers">
-            <div class="input-group-prepend">
-                <span class="input-group-text" v-if="index == 0"><i class="fa fa-phone"></i></span>
-                <button class="btn btn-danger" 
-                    @click="removePhoneNumber(index)"
-                    type="button" v-else>
-                    <i class="fa fa-minus"></i>
-                </button>
+        <span v-for="(phone_number, index) in data.phone_numbers">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" v-if="index == 0"><i class="fa fa-phone"></i></span>
+                    <button class="btn btn-danger" 
+                        @click="removePhoneNumber(index)"
+                        type="button" v-else>
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <input type="text" 
+                    id="additional_phone"
+                    class="form-control"
+                    data-vv-as="Additional Phone Number"
+                    v-model="phone_number.additional_value"
+                    :name="'additional_phone'+index"
+                    v-validate="'numeric|max:10|min:9'">
             </div>
-            <input type="text" 
-                id="additional_phone"
-                class="form-control"
-                data-vv-as="Additional Phone Number"
-                v-model="phone_number.additional_value"
-                :name="'additional_phone'+index"
-                v-validate="'numeric'">
-
+            
             <span class="text-danger"> @{{errors.first('additional_phone' + index)}} </span>
-        </div>
+            <br v-if="errors.first('additional_phone' + index)"/>
+        </span>
         <button class="btn btn-primary"
             type="button"
             @click="addPhoneNumber">

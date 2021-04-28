@@ -211,10 +211,10 @@ const customer = new Vue({
         },
         setBillingAddress() {
             let st_house_number = this.data.st_house_number ? this.data.st_house_number + ', ' : ''
-            let province = this.data.province_id ? ' ខេត្ត ' + $("#province option:selected").text() : ''
-            let district = this.data.district_id ? ' ស្រុក ' + $("#district option:selected").text() + ',' : ''
-            let commune = this.data.commune_id ? ' ឃុំ ' + $("#commune option:selected").text() + ',' : ''
-            let village = this.data.village_id ? ' ភូមិ ' + $("#village option:selected").text() + ',' : ''
+            let province = this.data.province_id ? $("#province option:selected").text() + ' Province' : ''
+            let district = this.data.district_id ? $("#district option:selected").text() + ' District, ' : ''
+            let commune = this.data.commune_id ? $("#commune option:selected").text() + ' Commune, ' : ''
+            let village = this.data.village_id ? $("#village option:selected").text() + ' Village, ' : ''
 
             this.data.billing_address = st_house_number + village + commune + district + province
         }

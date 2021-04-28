@@ -68,7 +68,7 @@ class ExcelLocationImport implements ToCollection, WithStartRow, WithCalculatedF
                 'commune_id' => $commune->id,
                 'code' => $code[3]
             ], [
-                'name' => $row[3],
+                'name' => $row[9],
                 'commune_id' => $commune->id,
                 'code' => $code[3]
             ]);
