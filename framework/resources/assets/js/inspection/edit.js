@@ -11,7 +11,7 @@ new Vue({
         vehicles: vehicles,
     },
     mounted() {
-        this.data.inspection_date = moment(this.data.inspection_date).format('DD-MM-YYYY')
+        this.data.inspection_date = moment(this.data.inspection_date).format('DD-MM-YYYY HH:mm:ss')
     },
     methods: {
         save() {

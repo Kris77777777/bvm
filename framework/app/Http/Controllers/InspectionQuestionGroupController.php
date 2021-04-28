@@ -16,11 +16,11 @@ class InspectionQuestionGroupController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $data = InspectionQuestionGroup::whenSearch(request('search'))
+        $data = InspectionQuestionGroup::whenSearch(request('name'))
                                     ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
                                     ->paginate(request('limit') ?? 15)
                                     ->appends([
-                                        'search' => request('search'),
+                                        'name' => request('name'),
                                         'sort' => request('sort'),
                                         'order' => request('order'),
                                     ]);
@@ -35,40 +35,60 @@ class InspectionQuestionGroupController extends Controller
 
     public function show($id)
     {
-        $data = InspectionQuestionGroup::findOrFail($id);
+        $data = InspectionQuestionGroup::find($id);
+        if(!$data) {
+            return $this->showNotFound();
+        }
 
         return view('inspection-question-groups.edit', compact('data'));
     }
 
     public function store(Request $request)
     {
-        DB::beginTransaction();
-        $request->validate([
-            'name' => 'required',
-            'sort' => 'numeric'
-        ]);
+        try{
+            DB::beginTransaction();
+            $request->validate([
+                'name' => 'required',
+                'sort' => 'numeric'
+            ]);
+    
+            $data = InspectionQuestionGroup::create([
+                'name' => $request->name,
+                'sort' => $request->sort
+            ]);
+    
+            DB::commit();
 
-        InspectionQuestionGroup::create($request->only('name', 'sort'));
-
-        DB::commit();
-
-        return redirect()->to('/inspection-question-group')->with('success', 'This Inspection Question Group has Created Successfully!');
+            return $this->ok($data);
+        }catch(Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
     }
 
     public function update($id, Request $request)
     {
-        DB::beginTransaction();
-        $request->validate([
-            'name' => 'required',
-            'sort' => 'numeric'
-        ]);
+        try {
+            DB::beginTransaction();
+            $request->validate([
+                'name' => 'required',
+                'sort' => 'numeric'
+            ]);
 
-        $data = InspectionQuestionGroup::findOrFail($id);
+            $data = InspectionQuestionGroup::find($id);
+            if(!$data) {
+                return $this->showNotFound();
+            }
 
-        $data->update($request->only('name', 'sort'));
+            $data->update($request->only('name', 'sort'));
 
-        DB::commit();
-        return redirect()->to('/inspection-question-group')->with('success', 'This Inspection Question Group has Updated Successfully!');
+            DB::commit();
+            
+            return $this->ok($data);
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
     }
 
     public function approve(Request $request, $id)

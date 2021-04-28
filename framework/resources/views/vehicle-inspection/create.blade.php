@@ -9,7 +9,7 @@
 
 @section("breadcrumb")
     <li class="breadcrumb-item"><a href="{{ url('/vehicle-inspection') }}">@lang('fleet.vehicle_inspection')</a></li>
-    <li class="breadcrumb-item active">Add @lang('fleet.vehicle_inspection')</li>
+    <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.vehicle_inspection')</li>
 @endsection
 
 @section('content')
@@ -17,7 +17,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Manage @lang('fleet.vehicle_inspection')</h3>
+                    <h3 class="card-title">@lang('fleet.add') @lang('fleet.vehicle_inspection')</h3>
                 </div>
                 <div class="card-body">
                     <p>The<b style="color:red;">*</b> field are required</p>
@@ -45,6 +45,7 @@
         const groups = <?php echo json_encode($groups) ?>;
         const vehicles = <?php echo json_encode($vehicles) ?>;
     </script>
+    <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/inspection/create.js')) }}"></script>
     <script>

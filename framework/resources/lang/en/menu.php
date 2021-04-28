@@ -65,10 +65,8 @@ return [
 	'customer_report' => 'Customer Report',
 	'maintenance_type' => 'Maintenance Type',
 	'schedule_inspection' => 'Schedule Inspection',
-	'inspection_question' => 'Inspection Question',
-	'inspection_question_group' => 'Inspection Question Group',
-	'daily_inspection' => 'Daily Inspection',
-	'daily_inspection_question'	=> 'Daily Inspection Question',
+	'inspection_question' => 'Question',
+	'inspection_question_group' => 'Question Group',
 	'fuel' => 'Fuel',
 	'fuel_report' => 'Fuel Report',
 	'vendors' => 'Vendors',
@@ -77,4 +75,5 @@ return [
 	'tank' => 'Tank',
 	'location' => 'Location Division',
 	'locations' => 'Location Division',
+	'inspection' => 'Inspection',
 ];

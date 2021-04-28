@@ -6,7 +6,7 @@
                 <h4 class="modal-title text-left">Approve Inspection Question</h4>
             </div>
             <div class="modal-body">
-                Are you sure want to approve this inspection question ?
+                <p>@lang('fleet.confirm_approve', ['attribute' => __('fleet.question')])</p>
             </div>
             <div class="modal-footer">
                 <form action="{{ url('inspection-question/' . $list->id . '/approve') }}" method="post">

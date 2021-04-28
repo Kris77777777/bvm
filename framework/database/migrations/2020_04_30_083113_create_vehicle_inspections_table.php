@@ -24,7 +24,7 @@ class CreateVehicleInspectionsTable extends Migration
             $table->unsignedBigInteger('approved_by')->nullable();
             $table->dateTime('approved_at')->nullable();
             $table->text('note')->nullable();
-            $table->date('inspection_date')->nullable();
+            $table->dateTime('inspection_date')->nullable();
             $table->string('mileage')->default(0);
             $table->boolean('is_approved')->default(0);
             $table->softDeletes();

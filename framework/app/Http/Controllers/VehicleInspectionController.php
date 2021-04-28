@@ -75,7 +75,7 @@ class VehicleInspectionController extends Controller
                         ->where('vehicle_inspection_id', $id)
                         ->get();
             $answers = array_unique($vehicle_inspection_questions->pluck('answer')->toArray());
-            
+
             $group['is_all'] = '';
             if(count($answers) == 1) {
                 $group['is_all'] = current($answers);
@@ -83,10 +83,10 @@ class VehicleInspectionController extends Controller
 
             $group['questions'] = $group['inspection_questions']->map(function($question, $key) use ($vehicle_inspection_questions){
                 return [
-                    'id' => $question->id,
-                    'name' => $question->name,
-                    'answer' => $vehicle_inspection_questions[$key]->answer,
-                    'note' => $vehicle_inspection_questions[$key]->note
+                    'id' => $question->id ?? '',
+                    'name' => $question->name ?? '',
+                    'answer' => $vehicle_inspection_questions[$key]->answer ?? '',
+                    'note' => $vehicle_inspection_questions[$key]->note ?? ''
                 ];
             });
 
@@ -106,7 +106,7 @@ class VehicleInspectionController extends Controller
             $inspection = VehicleInspection::create([
                 'type' => $request->type,
                 'vehicle_id' => $request->vehicle_id,
-                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
+                'inspection_date' => formatDateTimeBack($request->inspection_date) ?? null,
                 'mileage' => $request->mileage,
                 'note' => $request->note,
             ]);
@@ -146,7 +146,6 @@ class VehicleInspectionController extends Controller
             $inspection->update([
                 'type' => $request->type,
                 'vehicle_id' => $request->vehicle_id,
-                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
                 'mileage' => $request->mileage,
                 'note' => $request->note,
             ]);

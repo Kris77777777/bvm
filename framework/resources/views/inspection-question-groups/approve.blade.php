@@ -3,10 +3,11 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-left">Approve Inspection Question Group</h4>
+                <h4 class="modal-title text-left">@lang('fleet.approve')</h4>
             </div>
             <div class="modal-body">
-                Are you sure want to approve this inspection question group ?
+                <p>@lang('fleet.confirm_approve', ['attribute' => __('fleet.question_group')])</p>
+
             </div>
             <div class="modal-footer">
                 <form action="{{ url('inspection-question-group/' . $list->id . '/approve') }}" method="post">

@@ -1,0 +1,28 @@
+<div class="row form-group">
+    <div class="col-md-6">
+        <label for="name">Name<span style="color: red">*</span></label>
+        <input type="text" 
+            id="name"
+            class="form-control"
+            data-vv-as="Name"
+            v-model="data.name"
+            name="name"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('name')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label for="sort">Sort<span style="color: red">*</span></label>
+        <input type="number" 
+            id="sort"
+            class="form-control"
+            data-vv-as="Sort"
+            v-model="data.sort"
+            min="1"
+            name="sort"
+            v-validate="'required|numeric'"/>
+
+        <span class="text-danger"> @{{errors.first('sort')}} </span>
+    </div>
+</div>

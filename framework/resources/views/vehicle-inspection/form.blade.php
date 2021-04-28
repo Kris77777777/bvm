@@ -56,7 +56,10 @@
             name="inspection_date"
             data-vv-as="Inspection Date"
             v-validate="'required'"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YYYY HH:mm:ss"
+            format="DD-MM-YYYY HH:mm:ss"
+            type="datetime"
+            disabled
         ></date-picker>
 
         <span class="text-danger"> @{{errors.first('inspection_date')}} </span>

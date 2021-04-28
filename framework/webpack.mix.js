@@ -72,5 +72,13 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/direction/create','dist/js/direction')
     .js('resources/assets/js/direction/edit','dist/js/direction')
 
+    // Inspection Question Group
+    .js('resources/assets/js/inspection_question_group/create','dist/js/inspection_question_group')
+    .js('resources/assets/js/inspection_question_group/edit','dist/js/inspection_question_group')
+
+    // Inspection Question
+    .js('resources/assets/js/inspection_question/create','dist/js/inspection_question')
+    .js('resources/assets/js/inspection_question/edit','dist/js/inspection_question')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

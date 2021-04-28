@@ -35,10 +35,10 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Manage @lang('fleet.vehicle_inspection')
+                    <h3 class="card-title">@lang('fleet.vehicle_inspection')
                         @if(checkUserPermission($user_per, 'vehicle-inspection-create'))
                             <a href="{{url("vehicle-inspection/create")}}" class="btn btn-warning pull-right">
-                                <i class="fa fa-plus"></i> Add @lang('fleet.vehicle_inspection')</a>
+                                <i class="fa fa-plus"></i> @lang('fleet.add') @lang('fleet.vehicle_inspection')</a>
                         @endif
                     </h3>
                 </div>
@@ -61,17 +61,17 @@
                                     <form action="/vehicle-inspection" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-6">
-                                                <label for="type">type</label>
+                                                <label for="type">@lang('fleet.inspection_type')</label>
                                                 <select id="type" 
                                                         name="type" 
                                                         v-model="type"
                                                         class="form-control">
                                                         <option value=" ">All</option>
                                                         <option value="schedule" @if(request()->type == 'schedule') selected @endif>
-                                                            Schedule Inspection
+                                                            @lang('fleet.schedule_inspection')
                                                         </option>
                                                         <option value="daily" @if(request()->type == 'daily') selected @endif>
-                                                            Daily Inspection
+                                                            @lang('fleet.daily_inspection')
                                                         </option>
                                                 </select>
                                             </div>
@@ -122,7 +122,6 @@
                             <th>@lang('fleet.mileage')</th>
                             <th>@lang('fleet.inspection_date')</th>
                             <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.created_at')</th>
                             <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approved_at')</th>
                             <th>@lang('fleet.status')</th>
@@ -132,22 +131,26 @@
                         <tbody>
                         @forelse($data as $key => $list)
                             <tr>
-                               <td class="td">{{ $data->firstItem() + $key }}</td>
-                               <td class="td">{{ $list->type ?? '' }}</td>
-                               <td class="td">{{ $list->vehicle->model ?? '' }}</td>
-                               <td class="td">{{ $list->mileage ?? '' }}</td>
-                               <td class="td">{{ formatDateTime($list->inspection_date) ?? null }}</td>
-                               <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
-                               <td class="td">{{ formatDateTime($list->created_at) }}</td>
-                               <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
-                               <td class="td">{{ $list->approved_at ?formatDateTime($list->approved_at) : 'N/A' }}</td>
-                               
+                                <td class="td">{{ $data->firstItem() + $key }}</td>
+                                <td class="td">
+                                    @if($list->type == 'schedule')
+                                        <strong> @lang('fleet.schedule_inspection') </strong>
+                                    @else
+                                        <strong> @lang('fleet.daily_inspection') </strong>
+                                    @endif
+                                </td>
+                                <td class="td">{{ $list->vehicle->model ?? '' }}</td>
+                                <td class="td">{{ $list->mileage ?? '' }}</td>
+                                <td class="td">{{ formatDateTime($list->inspection_date) ?? null }}</td>
+                                <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->approved_at ?formatDateTime($list->approved_at) : 'N/A' }}</td>
                                 <td class="td">
                                 @if(checkUserPermission($user_per, 'vehicle-inspection-approve'))
                                     @if($list->is_approved)
-                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                        <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
                                     @else
-                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">Approve</button>
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
                                     @endif
                                     @include('vehicle-inspection.approve')
                                 @else 
@@ -199,7 +202,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body">
-                                                            <p>@lang('fleet.confirm_delete', ['attribute' => __('vehilce_inspection')])</p>
+                                                            <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.vehilce_inspection')])</p>
                                                         </div>
                                                         <div class="modal-footer">
                                                             <form action="{{ url('vehicle-inspection/' . $list->id) }}"

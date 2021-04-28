@@ -8,69 +8,32 @@
 @endsection
 
 @section("breadcrumb")
-    <li class="breadcrumb-item"><a href="{{ url('/inspection-question') }}">Inspection Question</a></li>
-    <li class="breadcrumb-item active">Add Inspection Question</li>
+    <li class="breadcrumb-item"><a href="{{ url('/inspection-question') }}">@lang('fleet.question')</a></li>
+    <li class="breadcrumb-item active"> @lang('fleet.add') @lang('fleet.question')</li>
 @endsection
 
 @section('content')
-    <div class="row">
+    <div class="row" id="createInspectionQuestion" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Inspection Question</h3>
+                    <h3 class="card-title">@lang('fleet.add') @lang('fleet.question')</h3>
                 </div>
 
                 <div class="card-body">
-                    @if (count($errors) > 0)
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
                     <p>The<b style="color:red;">*</b> field are required</p>
-                    {!! Form::open(['url' => url('/inspection-question'), 'method'=>'post']) !!}
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Name</label><b style="color: red">*</b>
-                                <div class="input-group">
-                                    {!! Form::text('name',null,['class'=>'form-control', 'required']) !!}
-                                </div>
+                    <form action="#" @submit.prevent="submit">
+                        @include('inspection-questions.form')
+                        
+                        <div class="row">
+                            <div class="col-md-12 mt-3 mb-3">
+                                <button type="submit" class="btn btn-success">@lang('fleet.save')</button>&nbsp;
+                                <a href="{{url('inspection-question')}}">
+                                    <button type="button" class="btn btn-secondary">@lang('fleet.back')</button>
+                                </a>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                {!! Form::label('group_id', 'Select Group', ['class' => 'form-label']) !!}<b
-                                        style="color: red">*</b>
-                                <select id="group_id" name="group_id" class="form-control select2-group" required>
-                                    <option></option>
-                                    @foreach($groups as $group)
-                                        <option value="{{$group->id}}" @if(old('group_id') == $group->id) selected @endif>{{$group->name}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Sort</label><b style="color: red">*</b>
-                                <div class="input-group">
-                                    {!! Form::number('sort', 1,['class'=>'form-control', 'required']) !!}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 mt-3">
-                            {!! Form::submit('Add Inspection Question', ['class' => 'btn btn-success']) !!}&nbsp
-                            <a href="{{ url('/inspection-question') }}">
-                                <button type="button" class="btn btn-secondary">Back</button>
-                            </a>
-                        </div>
-                    </div>
-                    {!! Form::close() !!}
+                    </form>
                 </div>
             </div>
         </div>
@@ -78,10 +41,12 @@
 @endsection
 
 @section('script')
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $(".select2-group").select2({placeholder: 'Select Group'});
-        });
+    <script>
+        const groups = <?php echo json_encode($groups) ?>;
+    </script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/inspection_question/create.js')) }}"></script>
+    <script>
+    $('.select2').select2()
     </script>
 @endsection
-

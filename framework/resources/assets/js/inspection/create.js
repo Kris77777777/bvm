@@ -20,6 +20,7 @@ new Vue({
     },
     mounted() {
         this.data.question_groups = groups
+        this.data.inspection_date = moment().format('DD-MM-YYYY HH:mm:ss')
     },
     methods: {
         save() {

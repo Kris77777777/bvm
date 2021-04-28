@@ -312,6 +312,7 @@ return [
 	'confirm_delete' => 'Are you sure you want to delete this :attribute ?',
 	'confirm_reject' => 'Are you sure you want to reject this :attribute ?',
 	'confirm_okay' => 'Are you sure you want to confirm this :attribute ?',
+	'confirm_approve' => 'Are you sure you want to approve this :attribute ?',
 	'renew_driving_licence' => 'Renew Driving Licence',
 	'selectDriver' => 'Select Driver',
 	'myProfile' => 'My Profile',
@@ -587,7 +588,8 @@ return [
     'confirm_cancel'=>'Are sure to cancel booking?',
     'cancel_booking'=>'Cancel Booking',
 
-    'new_issue' => 'New Issue',
+	'new_issue' => 'New Issue',
+	'check' => 'Check',
     'issue' => 'Issue',
     'approve' => 'Approve',
     'approval' => 'Approval',
@@ -662,4 +664,10 @@ return [
 	'yes' => 'Yes',
 	'location' => 'Location',
 	'station' => 'Station',
+	'vehilce_inspection' => 'Vehicle Inspection',
+	'schedule_inspection' => 'Schedule Inspection',
+	'daily_inspection' => 'Daily Inspection',
+	'question_group' => 'Question Group',
+	'question' => 'Question',
+	'sort' => 'Sort',
 ];

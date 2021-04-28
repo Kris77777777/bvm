@@ -397,7 +397,7 @@
                     <a href="#" class="nav-link @if(request()->is('inspection-question*', 'vehicle-inspection*', 'daily-inspection*')) active @endif">
                         <i class="nav-icon fa fa-briefcase" style='font-size:24px'></i>
                         <p>
-                            Inspection
+                            @lang('menu.inspection')
                             <i class="right fa fa-angle-left mt-3"></i>
                         </p>
                     </a>
@@ -416,7 +416,7 @@
                                 <a href="{{ url('inspection-question')}}"
                                    class="nav-link @if(request()->is('inspection-question*') && !request()->is('inspection-question-group*')) active @endif">
                                     <i class="fa fa-briefcase nav-icon"></i>
-                                    Inspection Question
+                                    @lang('menu.inspection_question')
                                 </a>
                             </li>
                         @endif
@@ -425,7 +425,7 @@
                                 <a href="{{ url('inspection-question-group')}}"
                                    class="nav-link @if(request()->is('inspection-question-group*')) active @endif">
                                     <i class="fa fa-briefcase nav-icon"></i>
-                                    Inspection Question Group
+                                    @lang('menu.inspection_question_group')
                                 </a>
                             </li>
                         @endif

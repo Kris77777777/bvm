@@ -170,9 +170,9 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::group(['prefix' => 'inspection-question'], function () {
         Route::get('/', 'InspectionQuestionController@index')->middleware('permission:inspection-question-read');
         Route::get('/create', 'InspectionQuestionController@create')->middleware('permission:inspection-question-create');
-        Route::post('/', 'InspectionQuestionController@store')->middleware('permission:inspection-question-create');
+        Route::post('/store', 'InspectionQuestionController@store')->middleware('permission:inspection-question-create');
         Route::get('/{id}/edit', 'InspectionQuestionController@show')->middleware('permission:inspection-question-update');
-        Route::patch('/{id}', 'InspectionQuestionController@update')->middleware('permission:inspection-question-update');
+        Route::post('/{id}', 'InspectionQuestionController@update')->middleware('permission:inspection-question-update');
         Route::delete('/{id}', 'InspectionQuestionController@destroy')->middleware('permission:inspection-question-delete');
         Route::post('/{id}/approve', 'InspectionQuestionController@approve')->middleware('permission:inspection-question-update');
     });
@@ -181,34 +181,11 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     Route::group(['prefix' => 'inspection-question-group'], function () {
         Route::get('/', 'InspectionQuestionGroupController@index')->middleware('permission:inspection-question-group-read');
         Route::get('/create', 'InspectionQuestionGroupController@create')->middleware('permission:inspection-question-group-create');
-        Route::post('/', 'InspectionQuestionGroupController@store')->middleware('permission:inspection-question-group-create');
+        Route::post('/store', 'InspectionQuestionGroupController@store')->middleware('permission:inspection-question-group-create');
         Route::get('/{id}/edit', 'InspectionQuestionGroupController@show')->middleware('permission:inspection-question-group-update');
-        Route::patch('/{id}', 'InspectionQuestionGroupController@update')->middleware('permission:inspection-question-group-update');
+        Route::post('/{id}', 'InspectionQuestionGroupController@update')->middleware('permission:inspection-question-group-update');
         Route::delete('/{id}', 'InspectionQuestionGroupController@destroy')->middleware('permission:inspection-question-group-delete');
         Route::post('/{id}/approve', 'InspectionQuestionGroupController@approve')->middleware('permission:inspection-question-group-update');
-    });
-
-    //daily inspection
-    Route::group(['prefix' => 'daily-inspection'], function () {
-        Route::get('/', 'DailyInspectionController@index')->middleware('permission:daily-inspection-read');
-        Route::get('/create', 'DailyInspectionController@create')->middleware('permission:daily-inspection-create');
-        Route::post('/', 'DailyInspectionController@store')->middleware('permission:daily-inspection-create');
-        Route::get('/{id}/edit', 'DailyInspectionController@show')->middleware('permission:daily-inspection-read');
-        Route::patch('/{id}', 'DailyInspectionController@update')->middleware('permission:daily-inspection-update');
-        Route::delete('/{id}', 'DailyInspectionController@destroy')->middleware('permission:daily-inspection-delete');
-        Route::post('/checked/{id}', 'DailyInspectionController@checked')->middleware('permission:daily-inspection-checked');
-        Route::post('/approve/{id}', 'DailyInspectionController@approve')->middleware('permission:daily-inspection-approve');
-    });
-
-    //daily inspection question
-    Route::group(['prefix' => 'daily-inspection-question'], function () {
-        Route::get('/', 'DailyInspectionQuestionController@index')->middleware('permission:daily-inspection-question-read');
-        Route::get('/create', 'DailyInspectionQuestionController@create')->middleware('permission:daily-inspection-question-create');
-        Route::post('/', 'DailyInspectionQuestionController@store')->middleware('permission:daily-inspection-question-create');
-        Route::get('/{id}/edit', 'DailyInspectionQuestionController@show')->middleware('permission:daily-inspection-question-update');
-        Route::patch('/{id}', 'DailyInspectionQuestionController@update')->middleware('permission:daily-inspection-question-update');
-        Route::delete('/{id}', 'DailyInspectionQuestionController@destroy')->middleware('permission:daily-inspection-question-delete');
-        Route::post('/{id}/approve', 'DailyInspectionQuestionController@approve')->middleware('permission:daily-inspection-question-update');
     });
 
     Route::prefix('customers')->group(function () {

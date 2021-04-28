@@ -28,9 +28,12 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.manageVehicles') &nbsp;
+                    <h3 class="card-title">@lang('fleet.vehicles') &nbsp;
                         @if(checkUserPermission($user_per, 'vehicle-create'))
-                        <a href="{{ route('vehicles.create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> @lang('fleet.addNew')</a>
+                        <a href="{{ route('vehicles.create')}}" class="btn btn-warning pull-right">
+                            <i class="fa fa-plus"></i> 
+                            @lang('fleet.add') @lang('fleet.vehicle')
+                        </a>
                         @endif
                     </h3>
                 </div>
