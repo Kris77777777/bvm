@@ -152,11 +152,13 @@
                                                             </a>
                                                         @endif
                                                     @endif
-                                                    <a class="dropdown-item" data-toggle="modal"
+                                                    <a class="dropdown-item"
+                                                        href="#"
+                                                        data-toggle="modal"
                                                         data-target="#deleteInventoryModal-{{$list->id}}"><span
-                                                                class="fa fa-trash" href="#"
-                                                                aria-hidden="true"
-                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                        class="fa fa-trash" 
+                                                        aria-hidden="true"
+                                                        style="color: #dd4b39"></span> @lang('fleet.delete')
                                                     </a>
                                                 </div>
                                             </div>
@@ -169,8 +171,7 @@
                                                             <!-- Modal content-->
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
-                                                                    <h4 class="modal-title">Confirm
-                                                                        Inventory</h4>
+                                                                    <h4 class="modal-title">@lang('fleet.confirm')</h4>
                                                                     <button type="button"
                                                                             class="close"
                                                                             data-dismiss="modal">
@@ -178,8 +179,7 @@
                                                                     </button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <p>Do you want to confirm
-                                                                        Inventory?</p>
+                                                                        <p>@lang('fleet.confirm_okay', ['attribute' => __('fleet.stock_tracking')])</p>
                                                                 </div>
                                                                 <div class="modal-footer">
                                                                     <form action="{{ url('product/balance/status/' . $list->id) }}"
@@ -209,8 +209,7 @@
                                                             <!-- Modal content-->
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
-                                                                    <h4 class="modal-title">Reject
-                                                                        Inventory</h4>
+                                                                    <h4 class="modal-title">@lang('fleet.reject')</h4>
                                                                     <button type="button"
                                                                             class="close"
                                                                             data-dismiss="modal">
@@ -218,8 +217,7 @@
                                                                     </button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <p>Do you want to reject
-                                                                        Inventory?</p>
+                                                                        <p>@lang('fleet.confirm_reject', ['attribute' => __('fleet.stock_tracking')])</p>
                                                                 </div>
                                                                 <div class="modal-footer">
                                                                     <form action="{{ url('product/balance/status/' . $list->id) }}"
@@ -256,7 +254,7 @@
                                                                 </button>
                                                             </div>
                                                             <div class="modal-body">
-                                                                <p>@lang('fleet.confirm_delete')</p>
+                                                                <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.stock_tracking')])</p>
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <form action="{{ url('product/balance/' . $list->id) }}"
