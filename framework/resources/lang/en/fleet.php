@@ -661,4 +661,5 @@ return [
 	'pending' => 'Pending',
 	'yes' => 'Yes',
 	'location' => 'Location',
+	'station' => 'Station',
 ];

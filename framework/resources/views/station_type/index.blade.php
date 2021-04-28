@@ -15,7 +15,8 @@
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.station_type')
                         <a href="{{url("station_type/create")}}" class="btn btn-warning pull-right">
-                        <i class="fa fa-plus"></i>@lang('fleet.add') @lang('fleet.station_type')
+                        <i class="fa fa-plus"></i>
+                        @lang('fleet.add') @lang('fleet.station_type')
                         </a>
                     </h3>
                 </div>
@@ -57,7 +58,7 @@
                                                             <i class="fa fa-search"></i>
                                                             <span>Search</span>
                                                         </button>&nbsp;
-                                                        <a href="{{url('location')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                        <a href="{{url('station_type')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
                                                             <i class="fa fa-refresh"></i>
                                                             <span>Clear</span>
                                                         </a>
@@ -157,7 +158,7 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete')</p>
+                    <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.station_type')])</p>
                 </div>
                 <div class="modal-footer">
                     <button id="del_btn" class="btn btn-danger" type="button"
@@ -170,15 +171,4 @@
 
     <!-- Modal -->
 @endsection
-@section("script")
-    <script type="text/javascript">
-        $("#del_btn").on("click", function () {
-            var id = $(this).data("submit");
-            $("#form_" + id).submit();
-        });
-        $('#myModal').on('show.bs.modal', function (e) {
-            var id = e.relatedTarget.dataset.id;
-            $("#del_btn").attr("data-submit", id);
-        });
-    </script>
-@endsection
+

@@ -146,6 +146,7 @@
                                         @if(!$row->is_approved)
                                             @if(checkUserPermission($user_per, 'location-delete'))
                                                 <a class="dropdown-item" 
+                                                    href="#"
                                                     data-toggle="modal"
                                                     data-target="#myModal_{{$row->id}}">
                                                     <span class="fa fa-trash" 

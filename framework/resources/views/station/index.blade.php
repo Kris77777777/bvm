@@ -67,7 +67,7 @@
                                                             <i class="fa fa-search"></i>
                                                             <span>Search</span>
                                                         </button>&nbsp;
-                                                        <a href="{{url('product')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                        <a href="{{url('station')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
                                                             <i class="fa fa-refresh"></i>
                                                             <span>Clear</span>
                                                         </a>

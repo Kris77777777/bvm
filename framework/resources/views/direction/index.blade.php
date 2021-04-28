@@ -15,7 +15,10 @@
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.route')
                         @if(checkUserPermission($user_per, 'direction-create'))
-                            <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right"><i class="fa fa-plus"></i> Add Route</a>
+                            <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right">
+                                <i class="fa fa-plus"></i> 
+                                @lang('fleet.add') @lang('fleet.route')
+                            </a>
                         @endif
                     </h3>
                 </div>
@@ -64,7 +67,7 @@
                                                             <i class="fa fa-search"></i>
                                                             <span>Search</span>
                                                         </button>&nbsp;
-                                                        <a href="{{url('product')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                        <a href="{{url('direction')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
                                                             <i class="fa fa-refresh"></i>
                                                             <span>Clear</span>
                                                         </a>
@@ -157,7 +160,7 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.direction')])</p>
+                    <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.route')])</p>
                 </div>
                 <div class="modal-footer">
                     <button id="del_btn" class="btn btn-danger" type="button"
