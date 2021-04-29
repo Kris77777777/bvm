@@ -13,6 +13,7 @@ class VehicleInspection extends Model
         'vehicle_id', 
         'type',  
         'created_by', 
+        'updated_by',
         'approved_by', 
         'checked_by', 
         'approved_at', 

@@ -19,6 +19,7 @@ class CreateVehicleInspectionsTable extends Migration
             $table->unsignedInteger('vehicle_id');
             $table->string('type')->nullable();
             $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('checked_by')->nullable();
             $table->dateTime('checked_at')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
