@@ -34,11 +34,11 @@ const driver = new Vue({
         vehicles: vehicles
     },
     mounted() {
+        this.addPhoneNumber()
+
         $('.flat-red').on('ifChecked', function(e) {
             driver.data.gender = e.target.value
         })
-
-        this.addPhoneNumber()
     },
     methods: {
         save() {
