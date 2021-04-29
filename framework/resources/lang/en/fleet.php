@@ -670,4 +670,6 @@ return [
 	'question_group' => 'Question Group',
 	'question' => 'Question',
 	'sort' => 'Sort',
+	'stations' => 'Stations',
+	'station' => 'Station',
 ];

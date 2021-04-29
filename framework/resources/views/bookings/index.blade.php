@@ -1,0 +1,160 @@
+@extends('layouts.app')
+
+@section("page-tile")
+    <div class="page-title">
+        <i class="nav-icon fa fa-briefcase float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <h1>@lang('menu.bookings')</h1>
+    </div>
+@endsection
+
+@section("breadcrumb")
+    <li class="breadcrumb-item active">@lang('fleet.booking')</li>
+@endsection
+
+@section('content')
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success">
+                <div class="card-header">
+                    <h3 class="card-title">@lang('fleet.booking')
+                        @if(checkUserPermission($user_per, 'booking-create'))
+                            <a href="{{url("booking/create")}}" class="btn btn-warning pull-right">
+                                <i class="fa fa-plus"></i> @lang('fleet.add') @lang('fleet.booking')</a>
+                        @endif
+                    </h3>
+                </div>
+                <div class="card-body table-responsive">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-success collapsed-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">
+                                        Search
+                                        <span class="pull-right" 
+                                            style="cursor: pointer;"
+                                            data-widget="collapse" data-toggle="tooltip" title=""
+                                            data-original-title="Collapse">
+                                            <i class="fa fa-chevron-down"></i>
+                                        </span>
+                                    </h3>
+                                </div>
+                                <div class="card-body table-responsive" 
+                                    style="@if(request('name') || request('approved_by') || request('question_group')) display: block; @else display: none @endif">
+                                    <form action="/booking" method="get">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <label for="name">@lang('fleet.name')</label>
+                                                <input type="text" 
+                                                        id="name" 
+                                                        name="name" 
+                                                        placeholder="Search by name"
+                                                        value="{{ request()->name }}" 
+                                                        class="form-control"/>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <div class="input-group">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                            <i class="fa fa-search"></i>
+                                                            <span>Search</span>
+                                                        </button>&nbsp;
+                                                        <a href="{{url('booking')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                            <i class="fa fa-refresh"></i>
+                                                            <span>Clear</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
+                        <thead class="thead-inverse">
+                            <tr id="tbl_head">
+                                <th>@lang('fleet.n_o')</th>
+                                <th>@lang('fleet.vehicle')</th>
+                                <th>@lang('fleet.driver')</th>
+                                <th>@lang('fleet.capacity')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
+                                <th>@lang('fleet.action')</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @forelse($data as $key => $list)
+                            <tr>
+                               <td class="td">{{ $data->firstItem() + $key }}</td>
+                               <td class="td">{{ $list->name }}</td>
+                               <td class="td">{{ $list->group->name ?? null }}</td>
+                               <td class="td">{{ $list->sort }}</td>
+                               <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
+                               <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                               <td class="td">
+                                    @if($list->is_approve)
+                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                    @else
+                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
+                                    @endif
+                                    @include('bookings.approve')
+                                </td>
+                               <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermissionOr($user_per, ['booking-update', 'booking-delete']))
+                                            @if(checkUserPermission($user_per, 'booking-update'))
+                                                <a class="dropdown-item" href="{{ url("/booking/".$list->id."/edit") }}"> <span
+                                                            aria-hidden="true" class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span>
+                                                            @lang('fleet.edit')</a>
+                                            @endif
+                                            @if(!$list->is_approve)
+                                                    @if(checkUserPermission($user_per, 'booking-delete'))
+                                                        <a class="dropdown-item" 
+                                                            data-toggle="modal" 
+                                                            href="#"
+                                                            data-target="#myModal_{{$list->id}}">
+                                                            <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                            @lang('fleet.delete')
+                                                        </a>
+                                                    @endif
+                                                @endif
+                                            @endif
+                                        </div>
+                                    </div>
+
+                                    @include('bookings.delete')
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                    <br>
+                    @include('layouts.paginate')
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section("script")
+    <script>
+        $('.select2').select2({
+            width: '100%'
+        })
+    </script>
+@endsection

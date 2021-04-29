@@ -10,6 +10,12 @@ new Vue({
         data: {
             booking_date: '',
             plate_number: '',
+            allowance_city_detour: '',
+            secondary_driver_name: '',
+            extra_mission_allowance: '',
+            specific_offloading_time: '',
+            specific_contact_number: '',
+            booking_stations: []
         },
         locations: '',
         products: products,
@@ -19,10 +25,14 @@ new Vue({
         description:'',
         product_compartments:[],
         temp_product_compartment:{},
+        stations: stations,
         is_confirm: true
     },
 
     methods: {
+        disableDate(date) {
+            return date < new Date();
+        },
         getLocation: function () {
             while(this.product_compartments.length) {
                 this.removeCompartment(0);
@@ -212,6 +222,37 @@ new Vue({
             const location = this.locations.find(location => location.id == location_id);
             if(!location) return null;
             return location.location_code + ' - ' + location.direction_name;
+        },
+        addStation() {
+            this.data.booking_stations.push({
+                'station_id': '',
+                'customer_name': '',
+                'station_name': '',
+                'driver_name': '',
+                'distance': '',
+                'fuel_mission': '',
+                'mission_allowance': '',
+                'allowance_pump_type': ''
+            })
+
+            $('.select2').select2()
+        },
+        removeStation(index) {
+            this.$delete(this.data.booking_stations, index)
+
+            $('.select2').select2()
+        },
+        isExist(index, id){
+            for(var j=0; j < this.data.booking_stations.length; j++){
+                if(j != index && this.data.booking_stations[j].station_id == id){
+                    return false;
+                }
+            }
+            return true;
+        },
+        getInformation(index) {
+            let station = this.stations.filter(x=>x.id == this.data.booking_stations[index].station_id);
+            this.data.booking_stations[index].customer_name = station[index].customer.name
         }
     },
 
@@ -237,13 +278,7 @@ new Vue({
                     field: 'booking_date_error',
                     msg: 'Booking date cannot greater than 3 days from today.',
               })
-            }else if((parseInt(count_from_booking_date) * -1) < 0) { //Calculate date smaller than today
-                this.errors.add({
-                    field: 'booking_date_error',
-                    msg: 'Booking date cannot smaller than today.',
-              })
-            }
-            else{
+            }else{
                 this.errors.remove('booking_date_error')
             }
         },

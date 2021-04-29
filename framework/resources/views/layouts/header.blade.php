@@ -96,5 +96,8 @@
         .mx-datepicker-range, .mx-datepicker {
             width: 100% !important;
         }
+        .mx-input {
+            height: 37px !important;
+        }
     </style>
 </head>

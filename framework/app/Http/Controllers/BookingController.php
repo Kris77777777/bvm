@@ -1,23 +1,24 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
-use App\Http\Resources\Driver\DriverListSuggestionByBookingAdminResource;
-use App\Model\Booking;
+use DB;
+use Exception;
+use App\Model\User;
 use App\Model\Order;
-use App\Model\Customer;
-use App\Model\CustomerLocation;
+use App\Model\Booking;
 use App\Model\Product;
-use App\Model\ProductInventoryTracking;
+use App\Model\Station;
+use App\Model\Customer;
 use App\Model\Tracking;
 use App\Model\TripIssue;
-use App\Model\User;
-use App\Model\VehicleModel;
-use DB;
 use App\Model\Compartment;
-use Exception;
+use App\Model\VehicleModel;
 use App\Core\NotificationLib;
+use App\Model\CustomerLocation;
 use App\Model\NotificationUser;
+use App\Model\ProductInventoryTracking;
+use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
+use App\Http\Resources\Driver\DriverListSuggestionByBookingAdminResource;
 
 class BookingController extends Controller
 {
@@ -27,7 +28,7 @@ class BookingController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'bookings.created_at';
 
-        $bookings = Booking::select('*', 'bookings.id as id')
+        $data = Booking::select('*', 'bookings.id as id')
                             ->join('customers', 'customers.id', 'bookings.customer_id')
                             ->when(filled(request('search')), function ($q) {
                                 $q->whereHas('customer', function ($query) {
@@ -45,8 +46,6 @@ class BookingController extends Controller
                         ]);
 
  
-        // $products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->get();
-
         $vehicles = VehicleModel::withCount('compartments')
                                 ->with('driver.driver', 'compartments')
                                 ->when(!request('show_all_vehicles'), function ($q) {
@@ -57,7 +56,7 @@ class BookingController extends Controller
                                 ->orderBy('compartments_count', 'desc')
                                 ->get();
 
-        return view('booking.index',compact('bookings', 'vehicles'));
+        return view('bookings.index',compact('data', 'vehicles'));
     }
 
     public function create()
@@ -66,37 +65,31 @@ class BookingController extends Controller
 
         $vehicles = VehicleModel::withCount('compartments')
             ->with('driver.driver', 'compartments')
-            // ->when(!request('show_all_vehicles'), function ($q) {
-            //     $q->whereHas('compartments', function ($q) {
-            //         $q->where('is_booked', '<>', 1);
-            //     });
-            // })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
+        $stations = Station::with('customer')->get();
         $customers = Customer::all();
 
         $compartments = Compartment::with('vehicle.compartments.pending_bookings')
                                     ->has('vehicle')
-                                    // ->where(function ($q) {
-                                    //     $q->where('is_booked', 0)
-                                    //         ->orWhereNull('is_booked');
-                                    // })
                                     ->get()
                                     ->map(function ($compartment) {
-                                        // $direction_id = Compartment::getDirectionOfVehicle($compartment);
-
                                         return [
                                             'id' => $compartment->id,
                                             'name' => $compartment->name,
                                             'amount' => $compartment->amount,
                                             'vehicle_id' => $compartment->vehicle->id,
                                             'license_plate' => $compartment->vehicle->license_plate,
-                                            // 'original_direction_id' => $direction_id
                                         ];
                                     });
 
-        return view('booking.create', compact('products', 'customers', 'compartments', 'vehicles'));
+        return view('bookings.create', compact(
+                'products', 
+                'customers', 
+                'compartments', 
+                'stations',
+                'vehicles'));
     }
 
     public function store()
@@ -280,7 +273,7 @@ class BookingController extends Controller
 
         NotificationUser::read('booking', $booking->id);
 
-        return view('booking.edit',compact('booking', 'products', 'compartments', 'locations', 'product_compartments', 'vehicles', 'trackings', 'trip_issues'));
+        return view('bookings.edit',compact('booking', 'products', 'compartments', 'locations', 'product_compartments', 'vehicles', 'trackings', 'trip_issues'));
     }
 
     public function update($id)

@@ -3,7 +3,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-left">Approve Inspection Question</h4>
+                <h4 class="modal-title text-left">@lang('fleet.approve')</h4>
             </div>
             <div class="modal-body">
                 <p>@lang('fleet.confirm_approve', ['attribute' => __('fleet.question')])</p>
