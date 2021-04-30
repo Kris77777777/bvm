@@ -21,13 +21,16 @@ class VehicleInspectionController extends Controller
     {
         $only_columns = ['vehicles.license_plate'];
         $order = in_array(request('order'), $only_columns) ? request('order') : 'vehicle_inspections.created_at';
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+
         $data = VehicleInspection::select('*', 'vehicle_inspections.id as id','vehicle_inspections.created_at as created_at')
             ->with('vehicle','creator', 'checker', 'approver')
             ->when(filled(request('type')), function ($q) {
                 $q->where('type', request('type'));
             })
-            ->when(filled(request('to_date')), function($q) {
-                $q->whereBetween('inspection_date', [request('from_date'), request('to_date')]);
+            ->when(filled($to_date), function($q) use ($from_date, $to_date) {
+                $q->whereBetween('inspection_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
             })
             ->orderBy($order, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15)
