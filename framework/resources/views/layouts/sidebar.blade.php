@@ -363,7 +363,7 @@
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-cogs" style='font-size:24px'></i>
                             <p>
-                                @lang('fleet.maintenance_management')
+                                @lang('menu.maintenances')
                                 <i class="right fa fa-angle-left mt-3"></i>
                             </p>
                         </a>

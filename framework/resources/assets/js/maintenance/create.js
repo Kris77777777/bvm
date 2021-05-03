@@ -1,5 +1,13 @@
-maintenance_vue = new Vue({
-    el: '#CreateMaintenance',
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleSelect from '../components/SingleSelect'
+
+new Vue({
+    el: '#createMaintenance',
+    components: {
+        DatePicker,
+        SingleSelect
+    },
     data: {
         maintenance_vendors: [],
         temp: {
@@ -17,10 +25,23 @@ maintenance_vue = new Vue({
         remove_maintenance_vendor_index: null,
         maintenance_id: null,
         vehicle_id: null,
-        status:null
+        status:null,
+        data: {
+            truck_id: '',
+            plate_number: '',
+            request_date: '',
+            broken_date: '',
+        }
+    },
+
+    mounted() {
+        this.data.request_date = moment().format('DD-MM-YYYY')
     },
 
     methods: {
+        disableDate(date) {
+            return date > new Date();
+        },
         checkStatus()
         {
             let pending = false;
