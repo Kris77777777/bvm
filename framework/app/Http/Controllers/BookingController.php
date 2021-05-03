@@ -47,7 +47,7 @@ class BookingController extends Controller
 
  
         $vehicles = VehicleModel::withCount('compartments')
-                                ->with('driver.driver', 'compartments')
+                                ->with('driver', 'compartments')
                                 ->when(!request('show_all_vehicles'), function ($q) {
                                     $q->whereHas('compartments', function ($q) {
                                             $q->where('is_booked', '<>', 1);
@@ -63,11 +63,12 @@ class BookingController extends Controller
     {
         $products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->where('status', 1)->get();
 
-        $vehicles = VehicleModel::withCount('compartments')
-            ->with('driver.driver', 'compartments')
-            ->orderBy('compartments_count', 'desc')
-            ->get();
-
+        // $vehicles = VehicleModel::withCount('compartments')
+        //     ->with('driver.driver', 'compartments')
+        //     ->orderBy('compartments_count', 'desc')
+        //     ->get();
+        $vehicles = VehicleModel::with('driver')->get();
+        // dd($vehicles);
         $stations = Station::with('customer')->get();
         $customers = Customer::all();
 
@@ -80,7 +81,7 @@ class BookingController extends Controller
                                             'name' => $compartment->name,
                                             'amount' => $compartment->amount,
                                             'vehicle_id' => $compartment->vehicle->id,
-                                            'license_plate' => $compartment->vehicle->license_plate,
+                                            'is_booked' => $compartment->is_booked,
                                         ];
                                     });
 

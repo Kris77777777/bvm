@@ -45,6 +45,7 @@
         const products = <?php echo json_encode($products) ?>;
         const compartments = <?php echo json_encode($compartments) ?>;
         const stations = <?php echo json_encode($stations) ?>;
+        const vehicles = <?php echo json_encode($vehicles) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

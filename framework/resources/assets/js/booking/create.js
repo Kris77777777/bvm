@@ -1,21 +1,26 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
+import SingleSelect from '../components/SingleSelect';
 
 new Vue({
     el: '#createBooking',
     components: {
-        DatePicker
+        DatePicker,
+        SingleSelect
     },
     data: {
         data: {
             booking_date: '',
+            vehcle_id: '',
             plate_number: '',
             allowance_city_detour: '',
             secondary_driver_name: '',
             extra_mission_allowance: '',
             specific_offloading_time: '',
             specific_contact_number: '',
-            booking_stations: []
+            driver_name: '',
+            booking_stations: [],
+            vehicle_booked_compartments: []
         },
         locations: '',
         products: products,
@@ -26,7 +31,12 @@ new Vue({
         product_compartments:[],
         temp_product_compartment:{},
         stations: stations,
+        vehicles: vehicles,
         is_confirm: true
+    },
+
+    mounted() {
+        this.addStation()
     },
 
     methods: {
@@ -234,26 +244,23 @@ new Vue({
                 'mission_allowance': '',
                 'allowance_pump_type': ''
             })
-
-            $('.select2').select2()
         },
         removeStation(index) {
             this.$delete(this.data.booking_stations, index)
-
-            $('.select2').select2()
-        },
-        isExist(index, id){
-            for(var j=0; j < this.data.booking_stations.length; j++){
-                if(j != index && this.data.booking_stations[j].station_id == id){
-                    return false;
-                }
-            }
-            return true;
         },
         getInformation(index) {
             let station = this.stations.filter(x=>x.id == this.data.booking_stations[index].station_id);
             this.data.booking_stations[index].customer_name = station[index].customer.name
-        }
+            this.data.booking_stations[index].distance = station[index].distance
+            this.data.booking_stations[index].station_name = station[index].name
+        },
+        getCompartments() {
+            let compartment = compartments.filter(x=>x.vehicle_id == this.data.vehicle_id);
+            this.compartments = compartment
+
+            let vehicle = vehicles.filter(x=>x.id == this.data.vehicle_id);
+            this.data.driver_name = vehicle[0].driver ? vehicle[0].driver.first_name + ' ' + vehicle[0].driver.last_name : ''
+        },
     },
 
     watch: {

@@ -17,6 +17,12 @@ class Compartment extends Model
         'description'
     ];
 
+    protected $casts = [
+        'is_booked' => 'boolean'
+    ];
+
+    /** ========================== Relationships =========================== */
+
     public function bookings()
     {
         return $this->belongsToMany(Booking::class, 'orders');
@@ -36,22 +42,4 @@ class Compartment extends Model
     {
         return $this->belongsToMany(Delivery::class, 'orders', 'delivery_compartment_id', 'delivery_id')->whereNotIN('deliveries.status', ['completed', 'arrived_in_parking']);
     }
-
-    // public static function getDirectionOfVehicle($compartment)
-    // {
-    //     $direction_id = null;
-    //     foreach ($compartment->vehicle->compartments as $all_compartment)
-    //     {
-    //         if(!$all_compartment->is_booked) continue;
-    //         foreach ($all_compartment->pending_bookings as $booking) {
-    //             $customer_location = CustomerLocation::find($booking->pivot->customer_location_id);
-
-    //             if($customer_location) $direction_id = $customer_location->direction_id;
-    //         }
-
-    //         if($direction_id) break;
-    //     }
-
-    //     return $direction_id;
-    // }
 }

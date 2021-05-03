@@ -19,19 +19,6 @@
     </div>
 
     <div class="col-md-6">
-        <label for="plate_number">Truck License Plate Number<span style="color: red">*</span></label>
-        <input type="text" 
-            id="plate_number"
-            class="form-control"
-            data-vv-as="Truck License Plate Number"
-            v-model="data.plate_number"
-            name="plate_number"
-            v-validate="'required|alpha_num'"/>
-
-        <span class="text-danger"> @{{errors.first('plate_number')}} </span>
-    </div>
-
-    <div class="col-md-6">
         <label for="allowance_city_detour">Allowance for City Detour</label>
         <input type="text" 
             id="allowance_city_detour"
@@ -43,7 +30,7 @@
 
         <span class="text-danger"> @{{errors.first('allowance_city_detour')}} </span>
     </div>
-
+ 
     <div class="col-md-6">
         <label for="secondary_driver_name">Secondary Driver Name</label>
         <input type="text" 
@@ -94,6 +81,44 @@
             v-validate="'numeric'"/>
 
         <span class="text-danger"> @{{errors.first('specific_contact_number')}} </span>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-md-6">
+        <label for="plate_number">Truck License Plate Number<span style="color: red">*</span></label>
+        <select id="plate_number"
+            v-select2
+            class="form-control select2"
+            data-vv-as="Truck License Plate Number"
+            v-model="data.vehicle_id"
+            name="plate_number"
+            @change="getCompartments"
+            v-validate="'required'">
+            <option v-for="(vehicle, index) in vehicles" :value="vehicle.id">
+                @{{ vehicle.plate_number }}
+            </option>
+        </select>
+
+        <span class="text-danger"> @{{errors.first('plate_number')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label for="driver">Driver Name</label>
+        <input type="text" 
+            id="driver"
+            class="form-control"
+            data-vv-as="Driver Name"
+            v-model="data.driver_name"
+            name="driver"
+            disabled
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('driver')}} </span>
+    </div>
+    
+    <div class="col-md-12" v-if="data.vehicle_id">
+        <label for="compartment">Compartment<span style="color: red">*</span></label>
+        @include('bookings.compartment')
     </div>
 </div>
 

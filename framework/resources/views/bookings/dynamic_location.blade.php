@@ -16,38 +16,21 @@
                 <div class="row form-group">
                     <div class="col-md-4">
                         <label :for="'location_code' + index">@lang('fleet.location_code')<span style="color: red">*</span></label>
-                        <select 
-                            v-select2
-                            :id="'location_code' + index"
-                            class="form-control select2"
-                            data-vv-as="@lang('fleet.location_code')"
-                            v-model="station.station_id"
-                            v-validate="'required'"
-                            @change="getInformation(index)"
-                            :name="'location_code' + index">
-                            <option value="">-- Select @lang('fleet.location_code') --</option>
-                            <option :value="station.id" 
-                                v-if="isExist(index, station.id)"
-                                v-for="station in stations">
-                                @{{ station.location_code }}
-                            </option>
-                        </select>
+                        <single-select
+                                :id="'location_code' + index"
+                                data-vv-as="@lang('fleet.location_code')"
+                                v-model="station.station_id"
+                                :options="stations"
+                                label="station"
+                                v-validate="'required'"
+                                @input="getInformation(index)"
+                                :name="'location_code' + index"
+                                :placeholder="'Select {{ __('fleet.location_code') }}'"
+                                track-by="id"
+                                :custom-label-fields="['location_code']"
+                        ></single-select>
 
                         <span class="text-danger"> @{{errors.first('station' + index)}} </span>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label :for="'customer' + index">Customer Name</label>
-                        <input type="text" 
-                            :id="'customer' + index"
-                            class="form-control"
-                            data-vv-as="Customer Name"
-                            v-model="station.customer_name"
-                            :name="'customer' + index"
-                            disabled
-                            v-validate="'required'"/>
-
-                        <span class="text-danger"> @{{errors.first('customer' + index)}} </span>
                     </div>
 
                     <div class="col-md-4">
@@ -76,20 +59,6 @@
                             v-validate="'required'"/>
 
                         <span class="text-danger"> @{{errors.first('station' + index)}} </span>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label :for="'driver' + index">Driver Name</label>
-                        <input type="text" 
-                            :id="'driver' + index"
-                            class="form-control"
-                            data-vv-as="Driver Name"
-                            v-model="station.driver_name"
-                            :name="'driver' + index"
-                            disabled
-                            v-validate="'required'"/>
-
-                        <span class="text-danger"> @{{errors.first('driver' + index)}} </span>
                     </div>
 
                     <div class="col-md-4">

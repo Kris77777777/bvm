@@ -672,4 +672,8 @@ return [
 	'sort' => 'Sort',
 	'stations' => 'Stations',
 	'station' => 'Station',
+	'free' => 'Free',
+	'booked' => 'Booked',
+	'lite' => 'Lite',
+	'lites' => 'Lites',
 ];

@@ -66,6 +66,16 @@ class Driver extends Authenticatable
         });
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Accessor & Mutator
+    |--------------------------------------------------------------------------
+    */
+    public function getNameAttribute()
+    {
+        return "{$this->first_name} {$this->last_name}";
+    }
+
     protected function getMetaKeyName() {
         return 'driver_id'; // The parent foreign key
     }

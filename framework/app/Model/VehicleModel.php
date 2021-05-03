@@ -67,7 +67,7 @@ class VehicleModel extends Model
 	}
 
 	function driver() {
-		return $this->hasOne("App\Model\DriverVehicleModel", "vehicle_id", "id");
+		return $this->hasOne(Driver::class, "vehicle_id", "id");
 	}
 
 	function income() {
