@@ -19,6 +19,8 @@ new Vue({
             specific_offloading_time: '',
             specific_contact_number: '',
             driver_name: '',
+            fuel_mission: '',
+            priority: '',
             booking_stations: [],
             vehicle_booked_compartments: []
         },
@@ -242,24 +244,38 @@ new Vue({
                 'distance': '',
                 'fuel_mission': '',
                 'mission_allowance': '',
-                'allowance_pump_type': ''
+                'allowance_pump_type': '',
+                'allowance_for_pump': 0,
             })
         },
         removeStation(index) {
             this.$delete(this.data.booking_stations, index)
         },
         getInformation(index) {
-            let station = this.stations.filter(x=>x.id == this.data.booking_stations[index].station_id);
-            this.data.booking_stations[index].customer_name = station[index].customer.name
-            this.data.booking_stations[index].distance = station[index].distance
-            this.data.booking_stations[index].station_name = station[index].name
+            let station = stations.filter(x=>x.id == this.data.booking_stations[index].station_id);
+            
+            this.data.booking_stations[index].customer_name = station[0].customer ? station[0].customer.name : ''
+            this.data.booking_stations[index].distance = station[0].distance
+            this.data.booking_stations[index].station_name = station[0].name
+
+            this.getTruckInfomation()
         },
-        getCompartments() {
+        getTruckInfomation() {
             let compartment = compartments.filter(x=>x.vehicle_id == this.data.vehicle_id);
             this.compartments = compartment
 
             let vehicle = vehicles.filter(x=>x.id == this.data.vehicle_id);
-            this.data.driver_name = vehicle[0].driver ? vehicle[0].driver.first_name + ' ' + vehicle[0].driver.last_name : ''
+            let distances = []
+            let max_distance = 0
+            this.data.booking_stations.forEach((val) => {
+                distances.push(val.distance)
+            })
+            if(this.data.vehicle_id) {
+                this.data.driver_name = vehicle[0].driver ? vehicle[0].driver.first_name + ' ' + vehicle[0].driver.last_name : ''
+                max_distance = Math.max.apply(Math, distances)
+                //Calculate fuel mission by max distance
+                this.data.fuel_mission = parseInt(max_distance) * parseInt(vehicle[0].fuel_consumption_rate)
+            }
         },
     },
 

@@ -19,6 +19,24 @@
     </div>
 
     <div class="col-md-6">
+        <label class="form-label" for="expect_return_date">Expect Return Date
+            <span style="color: red">*</span>
+        </label>
+        <br/>
+        <date-picker
+            id="expect_return_date"
+            v-model="data.expect_return_date"
+            name="expect_return_date"
+            data-vv-as="Expect Return Date"
+            v-validate="'required'"
+            value-type="DD-MM-YYYY"
+            :disabled-date="disableDate"
+        ></date-picker>
+
+        <span class="text-danger"> @{{errors.first('expect_return_date')}} </span>
+    </div>
+
+    <div class="col-md-6">
         <label for="allowance_city_detour">Allowance for City Detour</label>
         <input type="text" 
             id="allowance_city_detour"
@@ -84,7 +102,7 @@
     </div>
 </div>
 <div class="row form-group">
-    <div class="col-md-6">
+    <!-- <div class="col-md-6">
         <label for="plate_number">Truck License Plate Number<span style="color: red">*</span></label>
         <select id="plate_number"
             v-select2
@@ -92,7 +110,7 @@
             data-vv-as="Truck License Plate Number"
             v-model="data.vehicle_id"
             name="plate_number"
-            @change="getCompartments"
+            @change="getTruckInfomation"
             v-validate="'required'">
             <option v-for="(vehicle, index) in vehicles" :value="vehicle.id">
                 @{{ vehicle.plate_number }}
@@ -114,7 +132,35 @@
             v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('driver')}} </span>
+    </div> -->
+
+    <div class="col-md-6">
+        <label for="fuel_mission">Fuel for Mission</label>
+        <input type="text" 
+            id="fuel_mission"
+            class="form-control"
+            data-vv-as="Fuel for Mission"
+            v-model="data.fuel_mission"
+            name="fuel_mission"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('fuel_mission')}} </span>
     </div>
+
+    <div class="col-md-6">
+        <label for="priority">Priority</label>
+        <input type="number" 
+            id="priority"
+            class="form-control"
+            data-vv-as="Fuel for Mission"
+            v-model="data.priority"
+            name="priority"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('priority')}} </span>
+    </div>
+
+    @include('bookings.capacity')
     
     <div class="col-md-12" v-if="data.vehicle_id">
         <label for="compartment">Compartment<span style="color: red">*</span></label>

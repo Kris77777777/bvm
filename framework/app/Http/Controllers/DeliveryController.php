@@ -34,7 +34,7 @@ class DeliveryController extends Controller
         ]);
 
         $vehicles = VehicleModel::withCount('compartments')
-            ->with('driver.driver', 'compartments')
+            ->with('driver', 'compartments')
             ->when(!request('show_all_vehicles'), function ($q) {
                 $q->whereHas('compartments', function ($q) {
                     $q->where('is_booked', '<>', 1);
@@ -96,7 +96,7 @@ class DeliveryController extends Controller
                                                     });
 
         $vehicles_availability = VehicleModel::withCount('compartments')
-            ->with('driver.driver', 'compartments')
+            ->with('driver', 'compartments')
             // ->when(!request('show_all_vehicles'), function ($q) {
             //     $q->whereHas('compartments', function ($q) {
             //         $q->where('is_booked', '<>', 1);

@@ -56,7 +56,7 @@ class BookingController extends Controller
                                 ->orderBy('compartments_count', 'desc')
                                 ->get();
 
-        return view('bookings.index',compact('data', 'vehicles'));
+        return view('booking.index',compact('data', 'vehicles'));
     }
 
     public function create()
@@ -85,7 +85,7 @@ class BookingController extends Controller
                                         ];
                                     });
 
-        return view('bookings.create', compact(
+        return view('booking.create', compact(
                 'products', 
                 'customers', 
                 'compartments', 

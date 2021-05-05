@@ -400,7 +400,7 @@
         <span class="text-danger"> @{{errors.first('semitrailer_vin')}} </span>
     </div>
 
-    <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
+    <div class="col-md-6" v-if="data.vehicle_type">
         <label for="fuel_consumption_rate">Fuel Consumption Rate/km<span style="color: red">*</span></label>
         <input type="text" 
             id="fuel_consumption_rate"

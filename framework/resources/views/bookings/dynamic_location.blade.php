@@ -76,20 +76,6 @@
                     </div>
 
                     <div class="col-md-4">
-                        <label :for="'fuel_mission' + index">Fuel for Mission</label>
-                        <input type="text" 
-                            :id="'fuel_mission' + index"
-                            class="form-control"
-                            data-vv-as="Fuel for Mission"
-                            v-model="station.fuel_mission"
-                            :name="'fuel_mission' + index"
-                            disabled
-                            v-validate="'required'"/>
-
-                        <span class="text-danger"> @{{errors.first('fuel_mission' + index)}} </span>
-                    </div>
-
-                    <div class="col-md-4">
                         <label :for="'mission_allowance' + index">Mission Allowance</label>
                         <input type="text" 
                             :id="'mission_allowance' + index"
@@ -105,16 +91,31 @@
 
                     <div class="col-md-4">
                         <label :for="'allowance_pump_type' + index">Allowance Type for Pump</label>
-                        <input type="text" 
-                            :id="'allowance_pump_type' + index"
+                        <select :id="'allowance_pump_type' + index"
                             class="form-control"
                             data-vv-as="Allowance Type for Pump"
                             v-model="station.allowance_pump_type"
                             :name="'allowance_pump_type' + index"
-                            disabled
-                            v-validate="'required'"/>
+                            v-validate="'required'">
+                            <option v-for="product in products" :value="product.id">
+                                @{{ product.name }}
+                            </option>
+                        </select>
 
                         <span class="text-danger"> @{{errors.first('allowance_pump_type' + index)}} </span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label :for="'allowance_for_pump' + index">Mission Allowance</label>
+                        <input type="text" 
+                            :id="'allowance_for_pump' + index"
+                            class="form-control"
+                            data-vv-as="Mission Allowance"
+                            v-model="station.allowance_for_pump"
+                            :name="'allowance_for_pump' + index"
+                            v-validate="'required|numeric'"/>
+
+                        <span class="text-danger"> @{{errors.first('allowance_for_pump' + index)}} </span>
                     </div>
                 </div>
             </div>
