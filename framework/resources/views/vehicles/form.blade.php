@@ -179,7 +179,7 @@
             data-vv-as="License Plate Number"
             v-model="data.plate_number"
             name="plate_number"
-            v-validate="'required|alpha_num'"/>
+            v-validate="'required|alpha_dash'"/>
 
         <span class="text-danger"> @{{errors.first('plate_number')}} </span>
     </div>
@@ -408,21 +408,22 @@
             data-vv-as="Fuel Consumption Rate/km"
             v-model="data.fuel_consumption_rate"
             name="fuel_consumption_rate"
-            v-validate="'required|alpha_num'"/>
+            v-validate="'required|decimal:2|max:4'"/>
 
         <span class="text-danger"> @{{errors.first('fuel_consumption_rate')}} </span>
     </div>
 
     <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
-        <label for="mileage">Mileage</label>
+        <label for="mileage">Mileage
+            <span style="color:red">*</span>
+        </label>
         <input type="text" 
             id="mileage"
             class="form-control"
             data-vv-as="Mileage"
             v-model="data.mileage"
             name="mileage"
-            disabled
-            v-validate="'required|numeric'"/>
+            v-validate="'required|decimal:2|max:10'"/>
 
         <span class="text-danger"> @{{errors.first('mileage')}} </span>
     </div>

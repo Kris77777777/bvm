@@ -88,6 +88,7 @@ class CustomersController extends Controller {
 		$villages = Village::select('id', 'name', 'commune_id')->get();
 		$last_customer_no = Customer::latest()->first();
 		$categories = CustomerCategory::get();
+		$wholesalers = Customer::where('customer_category_id', 1)->get(); //Get only wholesaler
 		
 		return view("customers.create", compact(
 			'provinces', 
@@ -95,7 +96,8 @@ class CustomersController extends Controller {
 			'communes',
 			'villages',
 			'last_customer_no',
-			'categories'
+			'categories',
+			'wholesalers'
 		));
 	}
 
@@ -135,6 +137,7 @@ class CustomersController extends Controller {
 				"representative_full_name" => $request->representative_full_name,
 				"patent_number"		   => $request->patent_number,
 				"registration_number"  => $request->registration_number,
+				"wholesaler_id"	   => $request->wholesaler_id,
 				"wholesaler_name"	   => $request->wholesaler_name,
 				"customer_location_code" => $request->customer_location_code,
 				"image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
@@ -219,6 +222,7 @@ class CustomersController extends Controller {
 		$villages = Village::select('id', 'name', 'commune_id')->get();
 		$categories = CustomerCategory::get();
 		$customerLocations = CustomerLocation::with('province','station','sub_customer')->where('customer_id',$id)->get();
+		$wholesalers = Customer::where('customer_category_id', 1)->get(); //Get only wholesaler
 
 		if($data->customer_type == 'individual_customer'){
 			$name = explode(' ', $data->name);
@@ -245,7 +249,8 @@ class CustomersController extends Controller {
 			'districts',
 			'communes',
 			'villages',
-			'categories'
+			'categories',
+			'wholesalers'
 		));
 	}
 
@@ -302,6 +307,7 @@ class CustomersController extends Controller {
 				"representative_full_name" => $request->representative_full_name,
 				"patent_number"		   => $request->patent_number,
 				"registration_number"  => $request->registration_number,
+				"wholesaler_id"	   => $request->wholesaler_id,
 				"wholesaler_name"	   => $request->wholesaler_name,
 				"customer_location_code" => $request->customer_location_code,
 			]);

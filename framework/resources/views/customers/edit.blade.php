@@ -55,6 +55,7 @@
         const districts = <?php echo json_encode($districts) ?>;
         const communes = <?php echo json_encode($communes) ?>;
         const villages = <?php echo json_encode($villages) ?>;
+        const wholesalers = <?php echo json_encode($wholesalers) ?>;
         const data = <?php echo json_encode($data) ?>;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

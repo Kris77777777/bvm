@@ -193,7 +193,6 @@
         <select id="status"
             class="form-control"
             name="status"
-            :disabled="!data.id"
             v-model="data.status">
             <option value="">-- Select Employment Status --</option>
             <option value="1">@lang('fleet.in_service')</option>

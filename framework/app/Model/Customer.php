@@ -50,6 +50,7 @@ class Customer extends Authenticatable
         'representative_full_name',
         'patent_number',
         'registration_number',
+        'wholesaler_id',
         'wholesaler_name',
         'customer_location_code',
         'customer_reference',

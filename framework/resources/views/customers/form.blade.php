@@ -503,16 +503,23 @@
         </div>
 
         <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id != 1">
-            <label for="wholesaler_name">Wholesaler's Name</label>
-            <input type="text" 
-                    id="wholesaler_name"
-                    class="form-control"
-                    data-vv-as="Wholesaler's Name"
-                    v-model="data.wholesaler_name"
-                    v-validate="'alpha'"
-                    name="wholesaler_name"/>
+            <label for="wholesaler">Wholesaler</label>
 
-            <span class="text-danger"> @{{errors.first('wholesaler_name')}} </span>
+            <single-select
+                id="wholesaler"
+                data-vv-as="Wholesaler"
+                v-model="data.wholesaler_id"
+                :options="wholesalers"
+                @input="getWholesalerName"
+                label="wholesaler"
+                v-validate="'required'"
+                name="wholesaler"
+                placeholder="Select Wholesaler"
+                track-by="id"
+                :custom-label-fields="['name']"
+            ></single-select>
+ 
+            <span class="text-danger"> @{{errors.first('wholesaler')}} </span>
         </div>
 
         <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id != 1">

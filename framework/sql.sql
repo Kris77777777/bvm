@@ -60,7 +60,8 @@ ALTER TABLE `customers`
     ADD `representative_full_name` VARCHAR(255) NULL DEFAULT NULL  AFTER `represent_legal_id_type`,  
     ADD `patent_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `representative_full_name`,  
     ADD `registration_number` VARCHAR(255) NULL DEFAULT NULL  AFTER `patent_number`,  
-    ADD `wholesaler_name` VARCHAR(255) NULL DEFAULT NULL  AFTER `registration_number`,  
+    ADD `wholesaler_id` BIGINT(255) NULL DEFAULT NULL  AFTER `registration_number`,  
+    ADD `wholesaler_name` VARCHAR(255) NULL DEFAULT NULL  AFTER `wholesaler_id`,  
     ADD `customer_location_code` VARCHAR(255) NULL DEFAULT NULL  AFTER `wholesaler_name`,  
     ADD `customer_reference` VARCHAR(255) NULL DEFAULT NULL  AFTER `customer_location_code`;
 

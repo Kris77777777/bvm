@@ -1,13 +1,14 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
-
+import SingleSelect from '../components/SingleSelect'
 
 const customer = new Vue({
   el : '#editCustomer',
   components: {
     DatePicker,
-    SingleImageUploader
+    SingleImageUploader,
+    SingleSelect
   },
   data: {
       data: data,
@@ -20,6 +21,7 @@ const customer = new Vue({
       districts: districts,
       communes: communes, 
       villages: villages,
+      wholesalers: wholesalers
   },
   mounted() {
     $('.flat-red').iCheck({
@@ -184,8 +186,12 @@ const customer = new Vue({
         let village = this.data.village_id ? $("#village option:selected").text() + ' Village, ' : ''
 
         this.data.billing_address = st_house_number + village + commune + district + province
+    },
+    getWholesalerName() {
+        let wholesaler = wholesalers.filter(x=>x.id == this.data.wholesaler_id);
+        this.data.wholesaler_name = wholesaler[0].name || ''
     }
-  },
+},
     watch: {
         'data.customer_type': function() {
             this.errors.clear()

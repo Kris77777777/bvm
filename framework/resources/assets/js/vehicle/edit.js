@@ -126,9 +126,6 @@ new Vue({
                 this.errors.remove('transportation_date_error')
             }
         },
-        'data.maximum_delivery_distance': function(val) {
-            this.data.mileage = (!isNaN(val) ? parseFloat(val) : 0 ) * 0.621371 //1km = 0.621371 mile
-        },
         'data.vehicle_type': function() {
             this.errors.clear()
         },

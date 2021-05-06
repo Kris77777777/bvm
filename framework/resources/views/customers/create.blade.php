@@ -49,6 +49,7 @@
         const communes = <?php echo json_encode($communes) ?>;
         const villages = <?php echo json_encode($villages) ?>;
         const last_customer_no = <?php echo json_encode($last_customer_no) ?>;
+        const wholesalers = <?php echo json_encode($wholesalers) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>

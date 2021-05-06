@@ -44,9 +44,9 @@ class CreateCustomersTable extends Migration
             $table->string('representative_full_name')->nullable();
             $table->string('patent_number')->nullable();
             $table->string('registration_number')->nullable();
+            $table->bigInteger('wholesaler_id')->nullable();
             $table->string('wholesaler_name')->nullable();
             $table->string('customer_location_code')->nullable();
-            $table->string('wholesaler_name')->nullable();
             $table->string('customer_reference')->nullable();
             $table->boolean('is_approve')->default(0);
             $table->unsignedBigInteger('created_by')->nullable();
