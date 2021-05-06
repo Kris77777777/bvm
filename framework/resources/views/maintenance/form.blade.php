@@ -91,20 +91,20 @@
 
         <span class="text-danger"> @{{errors.first('description')}} </span>
     </div>
-
+ 
     <div class="col-md-4">
         <label for="status">Status<span style="color: red">*</span></label>
         <single-select
                 id="status"
                 data-vv-as="@lang('fleet.status')"
-                v-model="data.status_id"
+                v-model="data.state_id"
                 :options="states"
                 label="status"
                 v-validate="'required'"
                 name="status"
-                placeholder="'Select {{ __('fleet.status') }}'"
+                placeholder="Select {{ __('fleet.status') }}"
                 track-by="id"
-                :custom-label-fields="['status']"
+                :custom-label-fields="['name']"
         ></single-select>
 
         <span class="text-danger"> @{{errors.first('status')}} </span>

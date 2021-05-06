@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
+use App\Model\User;
 use App\Core\DateLib;
-use App\Model\DailyInspection;
+use App\Model\Vendor; 
 use App\Model\Maintenance;
-use App\Model\MaintenanceInspection;
+use App\Model\VehicleModel;
+use Illuminate\Http\Request;
+use App\Core\NotificationLib;
+use App\Model\DailyInspection;
 use App\Model\MaintenanceType;
+use App\Model\MaintenanceState;
+use App\Model\NotificationUser;
 use App\Model\MaintenanceVendor;
 use App\Model\VehicleInspection;
-use App\Model\VehicleModel;
-use App\Model\Vendor; 
-use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Core\NotificationLib;
-use App\Model\NotificationUser;
-use App\Model\User;
+use App\Model\MaintenanceInspection;
 
 class MaintenanceController extends Controller
 {
@@ -66,8 +67,15 @@ class MaintenanceController extends Controller
         $daily_inspections = DailyInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);
 
         $maintenance_types = MaintenanceType::all('id', 'name');
+        $states = MaintenanceState::get();
 
-        return view('maintenance.create', compact('vendors', 'vehicles', 'maintenance_types', 'vehicle_inspections', 'daily_inspections'));
+        return view('maintenance.create', compact(
+                    'vendors', 
+                    'vehicles', 
+                    'maintenance_types', 
+                    'vehicle_inspections', 
+                    'states'
+                ));
     }
 
     public function store(Request $request)

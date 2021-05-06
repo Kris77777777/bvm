@@ -31,7 +31,8 @@ new Vue({
             plate_number: '',
             request_date: '',
             broken_date: '',
-        }
+        },
+        states: states
     },
 
     mounted() {

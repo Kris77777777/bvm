@@ -28,7 +28,7 @@ class BookingController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'bookings.created_at';
 
-        $data = Booking::select('*', 'bookings.id as id')
+        $bookings = Booking::select('*', 'bookings.id as id')
                             ->join('customers', 'customers.id', 'bookings.customer_id')
                             ->when(filled(request('search')), function ($q) {
                                 $q->whereHas('customer', function ($query) {
@@ -56,7 +56,7 @@ class BookingController extends Controller
                                 ->orderBy('compartments_count', 'desc')
                                 ->get();
 
-        return view('booking.index',compact('data', 'vehicles'));
+        return view('booking.index',compact('bookings', 'vehicles'));
     }
 
     public function create()

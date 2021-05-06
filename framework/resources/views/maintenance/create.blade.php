@@ -37,6 +37,9 @@
     </div>
 @endsection
 @section("script")
+    <script>
+        const states = <?php echo json_encode($states) ?>;
+    </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/maintenance/create.js')) }}"></script>
