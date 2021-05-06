@@ -102,7 +102,7 @@
     </div>
 </div>
 <div class="row form-group">
-    <!-- <div class="col-md-6">
+    <div class="col-md-6">
         <label for="plate_number">Truck License Plate Number<span style="color: red">*</span></label>
         <select id="plate_number"
             v-select2
@@ -132,7 +132,7 @@
             v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('driver')}} </span>
-    </div> -->
+    </div>
 
     <div class="col-md-6">
         <label for="fuel_mission">Fuel for Mission</label>
@@ -160,7 +160,7 @@
         <span class="text-danger"> @{{errors.first('priority')}} </span>
     </div>
 
-    @include('bookings.capacity')
+    <!-- @include('bookings.capacity') -->
     
     <div class="col-md-12" v-if="data.vehicle_id">
         <label for="compartment">Compartment<span style="color: red">*</span></label>

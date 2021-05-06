@@ -28,7 +28,7 @@ class BookingController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'bookings.created_at';
 
-        $bookings = Booking::select('*', 'bookings.id as id')
+        $data = Booking::select('*', 'bookings.id as id')
                             ->join('customers', 'customers.id', 'bookings.customer_id')
                             ->when(filled(request('search')), function ($q) {
                                 $q->whereHas('customer', function ($query) {
@@ -56,7 +56,7 @@ class BookingController extends Controller
                                 ->orderBy('compartments_count', 'desc')
                                 ->get();
 
-        return view('booking.index',compact('bookings', 'vehicles'));
+        return view('bookings.index',compact('data', 'vehicles'));
     }
 
     public function create()
@@ -85,7 +85,7 @@ class BookingController extends Controller
                                         ];
                                     });
 
-        return view('booking.create', compact(
+        return view('bookings.create', compact(
                 'products', 
                 'customers', 
                 'compartments', 
@@ -152,14 +152,14 @@ class BookingController extends Controller
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,
-                'message' => 'booking.created',
+                'message' => 'bookings.created',
             ]);
 
             if(request()->is_confirm) {
                 $booking->trackings()->create([
                     'user_id' => auth()->user()->id,
                     'user_type' => User::class,
-                    'message' => 'booking.confirmed',
+                    'message' => 'bookings.confirmed',
                 ]);
 
                 $products = [];
@@ -348,7 +348,7 @@ class BookingController extends Controller
                 $booking->trackings()->create([
                     'user_id' => auth()->user()->id,
                     'user_type' => User::class,
-                    'message' => 'booking.confirmed',
+                    'message' => 'bookings.confirmed',
                 ]);
 
                 $products = [];
@@ -409,11 +409,11 @@ class BookingController extends Controller
         }
     }
     public function printBooking(){
-        return view('booking.create_booking_for_print');
+        return view('bookings.create_booking_for_print');
     }
 
     public function print($id){
-        return view('booking.print_booking');
+        return view('bookings.print_booking');
     }
 
     public function destroy($id)
@@ -504,7 +504,7 @@ class BookingController extends Controller
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,
-                'message' => 'booking.confirmed',
+                'message' => 'bookings.confirmed',
             ]);
 
             DB::commit();
@@ -533,7 +533,7 @@ class BookingController extends Controller
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,
-                'message' => 'booking.canceled',
+                'message' => 'bookings.canceled',
             ]);
 
             DB::commit();
@@ -561,7 +561,7 @@ class BookingController extends Controller
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,
-                'message' => 'booking.approved',
+                'message' => 'bookings.approved',
             ]);
 
             DB::commit();
