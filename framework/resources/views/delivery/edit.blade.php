@@ -57,7 +57,7 @@
                                     @foreach($vehicles_availability as $vehicle)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $vehicle->license_plate }}</td>
+                                            <td>{{ $vehicle->plate_number }}</td>
                                             <td>{{ $vehicle->driver->driver->name ?? null }}</td>
                                             <td>{{ number_format($vehicle->compartments->sum('amount'),'2','.',',') }}</td>
                                             @foreach($vehicles_availability->first()->compartments as $index => $compartment)
@@ -158,7 +158,7 @@
                                                     class="form-control truck-select2" required
                                                     :readonly="selected_orders.length">
                                                 @foreach($vehicles as $vehicle)
-                                                    <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
+                                                    <option value="{{ $vehicle['id'] }}">{{ $vehicle['plate_number'] }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -307,7 +307,7 @@
                                 @endif
 
                                 <div class="row" v-if="data.vehicle_id && selected_track_info">
-                                    <h3> Compartments - @{{ selected_track_info.license_plate }}</h3>
+                                    <h3> Compartments - @{{ selected_track_info.plate_number }}</h3>
                                     <div class="col-md-12 table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-success">

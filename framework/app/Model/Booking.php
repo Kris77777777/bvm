@@ -14,7 +14,14 @@ class Booking extends Model
         BuilderWhenHelperTrait;
 
     protected $fillable = [
-        'customer_id', 'customer_location_id', 'status','expected_at', 'note', 'created_from_type'
+        'customer_id', 
+        'customer_location_id', 
+        'status',
+        'expected_at', 
+        'note', 
+        'created_from_type',
+        'booking_date',
+        'phone_number'
     ];
 
     protected $appends = [
@@ -28,7 +35,7 @@ class Booking extends Model
 
     public function customer_location()
     {
-        return $this->belongsTo(CustomerLocation::class);
+        return $this->belongsTo(CustomerLoDrivercation::class);
     }
 
     public function orders()

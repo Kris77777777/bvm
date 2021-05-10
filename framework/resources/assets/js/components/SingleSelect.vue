@@ -11,6 +11,7 @@
                 :allow-empty="allowEmpty"
                 :multiple="false"
                 :placeholder="placeholder"
+                :disabled="isDisabled"
                 :selectLabel="hideSelectLabel ? '' : '-- Select --'"
                 :deselectLabel="''"
         ></multiselect>
@@ -33,6 +34,10 @@
             customLabelFields: {},
             isTranslatable: {},
             placeholder: {},
+            isDisabled: {
+                type: Boolean,
+                default: false
+            },
             allowEmpty: {
                 type: Boolean,
                 default: true

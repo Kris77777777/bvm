@@ -51,7 +51,7 @@
                                     @foreach($vehicles_availability as $vehicle)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $vehicle->license_plate }}</td>
+                                            <td>{{ $vehicle->plate_number }}</td>
                                             <td>{{ $vehicle->driver->driver->name ?? null }}</td>
                                             <td>{{ number_format($vehicle->compartments->sum('amount'),'2','.',',') }}</td>
                                             @foreach($vehicles_availability->first()->compartments as $index => $compartment)
@@ -110,12 +110,16 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Direction</label><b style="color: red">*</b>
-                                    <select name="direction_id" v-model="data.direction_id" v-select2 class="form-control direction-select2" required>
+                                    <label>Main Road</label><b style="color: red">*</b>
+                                    <select name="direction_id" 
+                                        v-model="data.direction_id" 
+                                        v-select2 class="form-control direction-select2" 
+                                        required>
                                         @foreach($directions as $direction)
-                                            <option value="{{ $direction['id'] }}">{{ $direction['name'] }}</option>
+                                            <option value="{{ $direction->id}}">{{ $direction->name }}</option>
                                         @endforeach
                                     </select>
+
                                 </div>
                             </div>
 
@@ -125,7 +129,7 @@
                                     <select v-model="data.vehicle_id" v-select2 class="form-control truck-select2" name="vehicle_id"
                                            required :readonly="selected_orders.length">
                                         @foreach($vehicles as $vehicle)
-                                            <option value="{{ $vehicle['id'] }}">{{ $vehicle['license_plate'] }}</option>
+                                            <option value="{{ $vehicle['id'] }}">{{ $vehicle['plate_number'] }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -206,7 +210,7 @@
                                         <th>Direction</th>
                                         <th>Product</th>
                                         <th>Compartment</th>
-                                        <th>Customer</th>
+                                        <th>Customer-Station</th>
                                         <th>Booking Date</th>
                                         <th>Expected Delivery Date</th>
                                         <th>Status</th>
@@ -222,7 +226,7 @@
                                         <td>@{{ order.compartment_name + ' - ' +
                                             order.compartment_amount }}
                                         </td>
-                                        <td>@{{ order.customer_name }}</td>
+                                        <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
                                         <td>@{{ order.booking_date }}</td>
                                         <td>@{{ order.booking_expected_at }}</td>
                                         <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
@@ -242,7 +246,7 @@
                             </div>
                         </div>
                         <div class="row" v-if="data.vehicle_id">
-                            <h3> Compartments - @{{ selected_track_info.license_plate }}</h3>
+                            <h3> Compartments - @{{ selected_track_info.plate_number }}</h3>
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered">
                                     <thead class="table-success">
@@ -250,7 +254,6 @@
                                         <th>No</th>
                                         <th>Compartment</th>
                                         <th>Amount</th>
-                                        {{--                                            <th>Selected</th>--}}
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -258,7 +261,6 @@
                                         <td>@{{ index + 1 }}</td>
                                         <td>@{{ compartment.name }}</td>
                                         <td>@{{ compartment.amount }}</td>
-                                        {{--                                            <td>@{{ compartment.is_selected ? 'Selected' : 'Not yet select' }}</td>--}}
                                     </tr>
                                     </tbody>
                                 </table>

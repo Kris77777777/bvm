@@ -11,4 +11,9 @@ class MainRoute extends Model
     ];
 
     public $timestamps = false;
+
+    public function routes()
+    {
+        return $this->hasMany(Direction::class, 'main_route_id');
+    }
 }

@@ -22,7 +22,7 @@ class Station extends Model
     protected $casts = [
         'mission_allowance' => 'integer'
     ];
-    
+
     public  function customer_locations(){
         return $this->hasMany("App\Model\CustomerLocation");
     }
@@ -54,5 +54,17 @@ class Station extends Model
     public function storages()
     {
         return $this->hasMany(StationProductStorage::class, 'station_id');
+    }
+
+    public function main_route()
+    {
+        return $this->hasOneThrough(
+            MainRoute::class, 
+            Direction::class,
+            'id',
+            'id',
+            'route_id',
+            'main_route_id'
+        );
     }
 }

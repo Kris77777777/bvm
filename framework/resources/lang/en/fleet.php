@@ -676,4 +676,6 @@ return [
 	'booked' => 'Booked',
 	'lite' => 'Lite',
 	'lites' => 'Lites',
+	'booking_date' => 'Booking Date',
+	'expected_delivery_date' => 'Expected Delivery Date',
 ];

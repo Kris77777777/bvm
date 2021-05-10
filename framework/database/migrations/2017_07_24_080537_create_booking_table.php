@@ -22,6 +22,8 @@ class CreateBookingTable extends Migration {
 			$table->integer('travellers')->default(1);
 			$table->integer('status')->default(0);
 			$table->integer('payment')->default(0);
+			$table->integer('phone_number')->nullable();
+			$table->date('booking_date')->nullable();
 			$table->nullableTimestamps();
 			$table->softDeletes();
 

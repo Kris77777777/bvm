@@ -34,6 +34,12 @@
                         <div class="row">
                             <div class="col-md-12 mt-3 mb-3">
                                 <button type="submit" class="btn btn-success">@lang('fleet.save')</button>&nbsp;
+                                @if(checkUserPermission($user_per, 'booking-approved'))
+                                <button type="submit" 
+                                    @click="status = 'approved'" 
+                                    class="btn btn-info">Save & Confirm
+                                </button>
+                                @endif
                                 <a href="{{url('booking')}}">
                                     <button type="button" class="btn btn-secondary">@lang('fleet.back')</button>
                                 </a>
@@ -48,11 +54,39 @@
 
 @section('script')
     <script>
-        const data = <?php echo json_encode($data) ?>;
+        const booking = <?php echo json_encode($booking) ?>;
+        const stations = <?php echo json_encode($stations) ?>;
+        const products = <?php echo json_encode($products) ?>;
+        const customers = <?php echo json_encode($customers) ?>;
+        const compartments = <?php echo json_encode($compartments) ?>;
+        const product_compartments = <?php echo json_encode($product_compartments) ?>;
     </script>
+    <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/booking/edit.js')) }}"></script>
-    <script>
-        $('.select2').select2()
+    <script type="text/javascript">
+
+        $(".customer-select2").select2({
+            placeholder: " Select Customer"
+        });
+
+        $(".product-select2").select2({
+            placeholder: " Select Product",
+        });
+
+        $(".compartment-select2").select2({
+            placeholder: " Select Compartment",
+        });
+
+        $(".location-select2").select2({
+            placeholder: " Select Location",
+        });
+
+        $(document).on('focus', '.select2.select2-container', function (e) {
+            // only open on original attempt - close focus event should not fire open
+            if (e.originalEvent && $(this).find(".select2-selection--single").length > 0) {
+                $(this).siblings('select').select2('open');
+            }
+        });
     </script>
 @endsection

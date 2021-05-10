@@ -12,6 +12,9 @@
 @endsection
 
 @section('content')
+    
+    @include('bookings.head_status')
+
     <div class="row">
         <div class="col-md-12">
             <div class="card card-success">
@@ -78,10 +81,9 @@
                         <thead class="thead-inverse">
                             <tr id="tbl_head">
                                 <th>@lang('fleet.n_o')</th>
-                                <th>@lang('fleet.vehicle')</th>
-                                <th>@lang('fleet.driver')</th>
-                                <th>@lang('fleet.capacity')</th>
-                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.customer')</th>
+                                <th>@lang('fleet.booking_date')</th>
+                                <th>@lang('fleet.expected_delivery_date')</th>
                                 <th>@lang('fleet.approve')</th>
                                 <th>@lang('fleet.action')</th>
                             </tr>
@@ -90,13 +92,11 @@
                         @forelse($data as $key => $list)
                             <tr>
                                <td class="td">{{ $data->firstItem() + $key }}</td>
-                               <td class="td">{{ $list->name }}</td>
-                               <td class="td">{{ $list->group->name ?? null }}</td>
-                               <td class="td">{{ $list->sort }}</td>
-                               <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
-                               <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                               <td class="td">{{ $list->customer->name }}</td>
+                               <td class="td">{{ $list->booking_date ?? '' }}</td>
+                               <td class="td">{{ $list->expected_at ?? 'N/A' }}</td>
                                <td class="td">
-                                    @if($list->is_approve)
+                                    @if($list->status == 'approved')
                                         <button disabled="disabled" class="btn btn-info">Approved</button>
                                     @else
                                         <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
@@ -118,7 +118,7 @@
                                                             style="color: #f0ad4e;"></span>
                                                             @lang('fleet.edit')</a>
                                             @endif
-                                            @if(!$list->is_approve)
+                                            @if(!$list->status == 'approved')
                                                     @if(checkUserPermission($user_per, 'booking-delete'))
                                                         <a class="dropdown-item" 
                                                             data-toggle="modal" 

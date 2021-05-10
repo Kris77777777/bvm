@@ -1,16 +1,58 @@
 <div class="row form-group">
     <div class="col-md-6">
+        <label class="form-label" for="customer">Customer
+            <span style="color: red">*</span>
+        </label>
+        <single-select
+                id="customer"
+                data-vv-as="@lang('fleet.customer')"
+                v-model="customer_id"
+                :options="customers"
+                label="customer"
+                v-validate="'required'"
+                @input="getCustomerPhoneNumber"
+                name="customer"
+                :is-disabled="!id ? false : true"
+                placeholder="Select {{ __('fleet.customer') }}"
+                track-by="id"
+                :custom-label-fields="['name']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('customer')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label for="phone_number">Phone Number<span style="color: red">*</span></label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fa fa-phone"></i></span>
+            </div>
+            <input type="text" 
+                id="phone_number"
+                class="form-control"
+                data-vv-as="Phone Number"
+                v-model="phone_number"
+                name="phone_number"
+                disabled
+                v-validate="'required|numeric|max:10|min:9'"/>
+        </div>
+
+        <span class="text-danger"> @{{errors.first('phone_number')}} </span>
+    </div>
+
+    <div class="col-md-6">
         <label class="form-label" for="booking_date">Booking Date
             <span style="color: red">*</span>
         </label>
         <br/>
         <date-picker
             id="booking_date"
-            v-model="data.booking_date"
+            v-model="booking_date"
             name="booking_date"
             data-vv-as="Booking Date"
             v-validate="'required'"
             value-type="DD-MM-YYYY"
+            format="DD-MM-YYYY"
             :disabled-date="disableDate"
         ></date-picker>
 
@@ -19,21 +61,49 @@
     </div>
 
     <div class="col-md-6">
-        <label class="form-label" for="expect_return_date">Expect Return Date
+        <label class="form-label" for="delivery_date">Expect Delivery Date
             <span style="color: red">*</span>
         </label>
         <br/>
         <date-picker
-            id="expect_return_date"
-            v-model="data.expect_return_date"
-            name="expect_return_date"
-            data-vv-as="Expect Return Date"
+            id="delivery_date"
+            v-model="expected_at"
+            name="delivery_date"
+            data-vv-as="Delivery Date"
+            v-validate="'required'"
+            value-type="DD-MM-YYYY"
+            format="DD-MM-YYYY"
+            :disabled-date="disableDate"
+        ></date-picker>
+
+        <span class="text-danger"> @{{errors.first('delivery_date')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="status">Status</label>
+        <input id="status"
+            class="form-control" 
+            v-model="status"
+            disabled
+            name="status"/>
+    </div>
+
+    <!--<div class="col-md-6">
+        <label class="form-label" for="expect_delivery_date">Expect Delivery Date
+            <span style="color: red">*</span>
+        </label>
+        <br/>
+        <date-picker
+            id="expect_delivery_date"
+            v-model="data.expect_delivery_date"
+            name="expect_delivery_date"
+            data-vv-as="Expect Delivery Date"
             v-validate="'required'"
             value-type="DD-MM-YYYY"
             :disabled-date="disableDate"
         ></date-picker>
 
-        <span class="text-danger"> @{{errors.first('expect_return_date')}} </span>
+        <span class="text-danger"> @{{errors.first('expect_delivery_date')}} </span>
     </div>
 
     <div class="col-md-6">
@@ -63,6 +133,32 @@
     </div>
 
     <div class="col-md-6">
+        <label for="specific_contact_number">Specific Contact Number</label>
+        <input type="text" 
+            id="specific_contact_number"
+            class="form-control"
+            data-vv-as="Specific Contact Number"
+            v-model="data.specific_contact_number"
+            name="specific_contact_number"
+            v-validate="'numeric'"/>
+
+        <span class="text-danger"> @{{errors.first('specific_contact_number')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label for="fuel_mission">Fuel for Mission</label>
+        <input type="text" 
+            id="fuel_mission"
+            class="form-control"
+            data-vv-as="Fuel for Mission"
+            v-model="data.fuel_mission"
+            name="fuel_mission"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('fuel_mission')}} </span>
+    </div> -->
+
+    <!-- <div class="col-md-6">
         <label for="extra_mission_allowance">Extra mission allowance for Secondary Driver</label>
         <input type="text" 
             id="extra_mission_allowance"
@@ -86,23 +182,11 @@
             v-validate="'numeric'"/>
 
         <span class="text-danger"> @{{errors.first('specific_offloading_time')}} </span>
-    </div>
+    </div> -->
 
-    <div class="col-md-6">
-        <label for="specific_contact_number">Specific Contact Number</label>
-        <input type="text" 
-            id="specific_contact_number"
-            class="form-control"
-            data-vv-as="Specific Contact Number"
-            v-model="data.specific_contact_number"
-            name="specific_contact_number"
-            v-validate="'numeric'"/>
-
-        <span class="text-danger"> @{{errors.first('specific_contact_number')}} </span>
-    </div>
 </div>
 <div class="row form-group">
-    <div class="col-md-6">
+    <!-- <div class="col-md-6">
         <label for="plate_number">Truck License Plate Number<span style="color: red">*</span></label>
         <select id="plate_number"
             v-select2
@@ -132,22 +216,11 @@
             v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('driver')}} </span>
-    </div>
+    </div> -->
 
-    <div class="col-md-6">
-        <label for="fuel_mission">Fuel for Mission</label>
-        <input type="text" 
-            id="fuel_mission"
-            class="form-control"
-            data-vv-as="Fuel for Mission"
-            v-model="data.fuel_mission"
-            name="fuel_mission"
-            v-validate="'required'"/>
+    
 
-        <span class="text-danger"> @{{errors.first('fuel_mission')}} </span>
-    </div>
-
-    <div class="col-md-6">
+    <!-- <div class="col-md-6">
         <label for="priority">Priority</label>
         <input type="number" 
             id="priority"
@@ -158,14 +231,12 @@
             v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('priority')}} </span>
-    </div>
+    </div> -->
+</div>
 
-    <!-- @include('bookings.capacity') -->
-    
-    <div class="col-md-12" v-if="data.vehicle_id">
-        <label for="compartment">Compartment<span style="color: red">*</span></label>
+<div class="row form-group">
+     <div class="col-md-12 col-sm-12 col-xs-12">
+        <h4 for="compartment">Order Informations</h4>
         @include('bookings.compartment')
     </div>
 </div>
-
-@include('bookings.dynamic_location')

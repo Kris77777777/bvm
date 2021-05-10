@@ -25,7 +25,6 @@ class Delivery extends Model
         'second_driver', 
         'customs_card',
         'expected_completed_delivery_date',
-        'driver_id'
     ];
 
     public function orders()

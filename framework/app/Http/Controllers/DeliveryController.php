@@ -1,23 +1,24 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Http\Requests\DeliveryStoreRequest;
-use App\Model\Driver;
-use App\Model\Order;
-use App\Model\CanceledDelivery;
-use App\Model\Compartment;
-use App\Model\Direction;
-use App\Model\Delivery;
-use App\Model\ProductInventoryTracking;
-use App\Model\Tracking;
-use App\Model\TripIssue;
-use App\Model\User;
-use App\Model\VehicleModel;
 use DB;
 use Exception;
+use App\Model\User;
+use App\Model\Order;
+use App\Model\Driver;
+use App\Model\Delivery;
+use App\Model\Tracking;
+use App\Model\Direction;
+use App\Model\MainRoute;
+use App\Model\TripIssue;
+use App\Model\Compartment;
+use App\Model\VehicleModel;
 use App\Core\NotificationLib;
-use App\Model\DriverVehicleModel;
+use App\Model\CanceledDelivery;
 use App\Model\NotificationUser;
+use App\Model\DriverVehicleModel;
+use App\Model\ProductInventoryTracking;
+use App\Http\Requests\DeliveryStoreRequest;
 
 class DeliveryController extends Controller
 {
@@ -48,7 +49,7 @@ class DeliveryController extends Controller
 
     public function create()
     {
-        $directions = Direction::all(['id', 'name']);
+        $directions = MainRoute::with('routes')->get();
 
         $drivers = Driver::all(['id', 'first_name', 'last_name'])->filter(function($driver) {
                         return $driver->getMeta('is_active');
@@ -61,11 +62,11 @@ class DeliveryController extends Controller
                     });
 
         $vehicles = VehicleModel::with('compartments')
-                            // ->doesntHave('compartments.deliveries')
+                            ->whereHas('driver')
                             ->has('compartments')
                             ->get()
                             ->map(function ($vehicle) {
-                                return $vehicle->only('id', 'license_plate') + [
+                                return $vehicle->only('id', 'plate_number') + [
                                     'compartments' => $vehicle->compartments->map(function ($compartment) {
                                         return $compartment->only('id', 'name', 'amount') + [
                                             'is_selected' => false
@@ -74,34 +75,30 @@ class DeliveryController extends Controller
                                 ];
                             });
 
-        $orders = Order::with('booking', 'compartment.vehicle', 'product', 'customer_location.direction', 'customer_location.customer')
+        $orders = Order::with('booking', 'compartment.vehicle', 'product')
                                                     ->whereHas('booking', function ($q) {
-                                                        $q->where('status', 'confirmed');
+                                                        $q->where('status', 'approved');
                                                     })
                                                     ->whereNull('delivery_id')
                                                     ->get()
                                                     ->map(function ($order) {
                                                         return $order->only('booking_id', 'compartment_id', 'product_id') + [
-                                                            'direction_id' => $order->customer_location->direction_id,
-                                                            'direction' => $order->customer_location->direction->name ?? null,
+                                                            'main_direction_id' => $order->direction_id ?? '',
+                                                            'direction' => $order->location->route->name ?? null,
+                                                            'station_name' => $order->location->name ?? null,
                                                             'vehicle_id' => $order->compartment->vehicle->id ?? null,
                                                             'compartment_name' => $order->compartment->name ?? null,
                                                             'compartment_amount' => $order->compartment->amount ?? null,
                                                             'product_name' => $order->product->name ?? null,
                                                             'booking_date' => formatDateTime($order->booking->created_at ?? null),
                                                             'booking_expected_at' => formatDateTime($order->booking->expected_at ?? null),
-                                                            'customer_name' => $order->customer_location->customer->name ?? null,
+                                                            'customer_name' => $order->location->customer->name ?? null,
                                                             'status' => $order->status
                                                         ];
                                                     });
 
         $vehicles_availability = VehicleModel::withCount('compartments')
             ->with('driver', 'compartments')
-            // ->when(!request('show_all_vehicles'), function ($q) {
-            //     $q->whereHas('compartments', function ($q) {
-            //         $q->where('is_booked', '<>', 1);
-            //     });
-            // })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
@@ -112,10 +109,11 @@ class DeliveryController extends Controller
     {
         try {
             DB::BeginTransaction();
+            $vehicle = VehicleModel::where('id', $request->vehicle_id)->first();
 
             $delivery = Delivery::create([
                 'vehicle_id' => $request->vehicle_id,
-                'driver_id' => DriverVehicleModel::where('vehicle_id', $request->vehicle_id)->first()->driver_id ?? null,
+                'driver_id' => $vehicle->driver->id ?? null,
                 'delivery_date' =>  formatDateTimeBack($request->delivery_date),
                 'expected_date' =>formatDateTimeBack($request->expected_date),
                 'description' =>$request->description,
@@ -127,25 +125,18 @@ class DeliveryController extends Controller
             ]);
 
             foreach ($request->selected_orders as $order) {
-                $order = Order::with('customer_location')->where('booking_id', $order['booking_id'])->where('compartment_id', $order['compartment_id'])->whereNull('delivery_id')->first();
+                $order = Order::where('booking_id', $order['booking_id'])->where('compartment_id', $order['compartment_id'])->whereNull('delivery_id')->first();
 
                 if(!$order) {
-                    return $this->fail('Booking is already delivery.', 200);
+                    return $this->fail('Booking is already delivered.', 200);
                 }
 
                 $selected_compartment = Compartment::withTrashed()->select('amount')->find($order->compartment_id);
                 
                 if(!$selected_compartment) return $this->fail('Cannot find compartment match order amount.', 200);
 
-                // Compartment::where('id', $order->compartment_id)->update([
-                //     'is_booked' => 0
-                // ]);
-
                 $compartment = Compartment::select('id')
                                         ->where('vehicle_id', $request->vehicle_id)
-                                        // ->whereDoesntHave('deliveries', function ($q) use ($delivery) {
-                                        //     $q->where('deliveries.id', '<>', $delivery->id);
-                                        // })
                                         ->where('amount', $selected_compartment->amount)
                                         ->first();
                                     
@@ -155,11 +146,7 @@ class DeliveryController extends Controller
                                     ->where('compartment_id', $order->compartment_id)
                                     ->update(['delivery_id' => $delivery->id, 'delivery_compartment_id' => $compartment->id]);
 
-                // Compartment::where('id', $compartment->id)->update([
-                //     'is_booked' => 1
-                // ]);
-
-                $direction_id = $order->customer_location->direction_id;
+                $direction_id = $order->direction_id;
             }
 
             if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
@@ -204,32 +191,33 @@ class DeliveryController extends Controller
     {
         $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue', 'feedbacks.user')->findOrFail($id, ['id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description','seal_number', 'warehouse_export_card', 'customs_card', 'expected_completed_delivery_date','second_driver']);
 
-        $directions = Direction::all(['id', 'name']);
+        $directions = MainRoute::with('routes')->get();
 
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
 
-        $drivers = Driver::all(['id', 'name'])->filter(function($driver) {
+        $drivers = Driver::all(['id', 'first_name', 'last_name'])->filter(function($driver) {
                         return $driver->getMeta('is_active');
                     })
                     ->map(function ($driver){
                         return (object) [
                             'id' => $driver->id,
-                            'name' =>$driver->name
+                            'name' =>$driver->first_name.' '.$driver->last_name
                         ];
                     });
 
         $vehicles = VehicleModel::with('compartments')
-                                ->has('compartments')
-                                ->get()
-                                ->map(function ($vehicle) {
-                                    return $vehicle->only('id', 'license_plate') + [
-                                            'compartments' => $vehicle->compartments->map(function ($compartment) {
-                                                return $compartment->only('id', 'name', 'amount') + [
-                                                        'is_selected' => optional($compartment->deliveries)->count()
-                                                    ];
-                                            })
-                                        ];
-                                });
+                    ->whereHas('driver')
+                    ->has('compartments')
+                    ->get()
+                    ->map(function ($vehicle) {
+                        return $vehicle->only('id', 'plate_number') + [
+                            'compartments' => $vehicle->compartments->map(function ($compartment) {
+                                return $compartment->only('id', 'name', 'amount') + [
+                                    'is_selected' => false
+                                ];
+                            })
+                        ];
+                    });
 
         $orders = Order::with('booking', 'compartment.vehicle', 'product', 'customer_location.direction', 'customer_location.customer', 'trackings.user')
                                                     ->where(function ($q) use ($id) {
@@ -243,15 +231,14 @@ class DeliveryController extends Controller
                                                     ->get()
                                                     ->map(function ($order) {
                                                         return $order->only('booking_id', 'compartment_id', 'product_id') + [
-                                                                'direction_id' => $order->customer_location->direction_id,
-                                                                'direction' => $order->customer_location->direction->name ?? null,
+                                                                'direction_id' => $order->direction_id,
                                                                 'vehicle_id' => $order->compartment->vehicle->id ?? null,
                                                                 'compartment_name' => $order->compartment->name ?? null,
                                                                 'compartment_amount' => $order->compartment->amount ?? null,
                                                                 'product_name' => $order->product->name ?? null,
                                                                 'booking_date' => formatDateTime($order->booking->created_at ?? null),
                                                                 'booking_expected_at' => formatDateTime($order->booking->expected_at ?? null),
-                                                                'customer_name' => $order->customer_location->customer->name ?? null,
+                                                                'customer_name' => $order->booking->customer->name ?? null,
                                                                 'status' => $order->status
                                                             ];
                                                     });
@@ -270,15 +257,14 @@ class DeliveryController extends Controller
 
                                                     return $order->only('booking_id', 'compartment_id', 'product_id') + [
                                                             'id' => $order->id ?? null,
-                                                            'direction_id' => $order->customer_location->direction_id,
-                                                            'direction' => $order->customer_location->direction->name ?? null,
+                                                            'direction_id' => $order->direction_id,
                                                             'vehicle_id' => $order->compartment->vehicle->id ?? null,
                                                             'compartment_name' => $order->compartment->name ?? null,
                                                             'compartment_amount' => $compartment_amount,
                                                             'product_name' => $order->product->name ?? null,
                                                             'booking_date' => formatDateTime($order->booking->created_at ?? null),
                                                             'booking_expected_at' => formatDateTime($order->booking->expected_at ?? null),
-                                                            'customer_name' => $order->customer_location->customer->name ?? null,
+                                                            'customer_name' => $order->booking->customer->name ?? null,
                                                             'status' => $order->status,
                                                             'trackings' => optional($order->trackings)->map(function($item) {
                                                                 return $item->only('message', 'note') + [
@@ -303,7 +289,7 @@ class DeliveryController extends Controller
                                                 });
 
         $vehicles_availability = VehicleModel::withCount('compartments')
-            ->with('driver.driver', 'compartments')
+            ->with('driver', 'compartments')
             // ->when(!request('show_all_vehicles'), function ($q) {
             //     $q->whereHas('compartments', function ($q) {
             //         $q->where('is_booked', '<>', 1);
@@ -319,7 +305,17 @@ class DeliveryController extends Controller
 
         NotificationUser::read('delivery', $data->id);
 
-        return view('delivery.edit', compact('data', 'directions', 'orders', 'vehicles', 'selected_orders', 'trip_issues', 'vehicles_availability', 'trackings', 'trip_issues','drivers'));
+        return view('delivery.edit', compact(
+                'data', 
+                'directions', 
+                'orders', 
+                'vehicles', 
+                'selected_orders', 
+                'trip_issues', 
+                'vehicles_availability', 
+                'trackings', 
+                'trip_issues',
+                'drivers'));
     }
 
     public function update($id, DeliveryStoreRequest $request)
@@ -351,15 +347,8 @@ class DeliveryController extends Controller
 
                 if(!$selected_compartment) return $this->fail('Cannot find compartment match order amount.', 200);
 
-                // Compartment::where('id', $order->compartment_id)->update([
-                //     'is_booked' => 0
-                // ]);
-
                 $compartment = Compartment::select('id')
                                             ->where('vehicle_id', $request->vehicle_id)
-                                            // ->whereDoesntHave('deliveries', function ($q) use ($id) {
-                                            //     $q->where('deliveries.id', '<>', $id);
-                                            // })
                                             ->where('amount', $selected_compartment->amount)
                                             ->first();
 
@@ -369,11 +358,7 @@ class DeliveryController extends Controller
                     ->where('compartment_id', $order->compartment_id)
                     ->update(['delivery_id' => $id, 'delivery_compartment_id' => $compartment->id]);
 
-                // Compartment::where('id', $compartment->id)->update([
-                //     'is_booked' => 1
-                // ]);
-
-                $direction_id = $order->customer_location->direction_id;
+                $direction_id = $order->direction_id;
             }
 
             if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);

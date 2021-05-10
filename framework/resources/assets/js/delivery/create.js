@@ -24,9 +24,9 @@ createPrepareDeliver = new Vue({
                 $('.truck-select2').val(order.vehicle_id).trigger('change');
             }
 
-            if(order.direction_id != this.data.direction_id) {
-                Vue.set(this.data, 'direction_id', order.direction_id);
-                $('.direction-select2').val(order.direction_id).trigger('change');
+            if(order.main_direction_id != this.data.direction_id) {
+                Vue.set(this.data, 'direction_id', order.main_direction_id);
+                $('.direction-select2').val(order.main_direction_id).trigger('change');
             }
 
             const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == order.compartment_amount);
@@ -108,7 +108,7 @@ createPrepareDeliver = new Vue({
     {
         filtered_orders() {
             return this.orders.filter(order => {
-                if(this.data.direction_id != null && order.direction_id != this.data.direction_id) return false;
+                if(this.data.direction_id != null && order.main_direction_id != this.data.direction_id) return false;
 
                 if(this.selected_orders.find(selected_order => selected_order.booking_id == order.booking_id && selected_order.compartment_id == order.compartment_id)) return false;
 

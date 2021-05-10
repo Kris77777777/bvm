@@ -1,43 +1,53 @@
-
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleSelect from '../components/SingleSelect';
+console.log("dadada", product_compartments)
 new Vue({
     el:'#editBooking',
+    components: {
+        DatePicker,
+        SingleSelect
+    },
     data:{
-        locations: locations,
+        id: booking.id,
+        locations: [],
         products: products,
+        customers: customers,
         compartments: compartments,
-        expected_at: booking.exected_at,
+        expected_at: moment(booking.expected_at).format('DD-MM-YYYY'),
+        booking_date: moment(booking.booking_date).format('DD-MM-YYYY'),
+        phone_number: booking.phone_number,
         description: booking.description,
+        customer_id: booking.customer_id,
+        status: booking.status,
         product_compartments: product_compartments,
         temp_product_compartment:{
             location_id: booking.customer_location_id
         },
-        is_confirm: true
+    },
+    mounted() {
+        this.locations = stations.filter(station => station.customer_id === this.customer_id);
+
     },
     methods:{
+        getCustomerPhoneNumber() {
+            const customer = this.customers.find(customer => customer.id == this.customer_id);
+            this.phone_number = customer ? customer.phone_number : ''
+        },
+        disableDate(date) {
+            return date < new Date();
+        },
         submit(){
-            this.expected_at= $('#expected_at').val();
-            if(!this.expected_at) {
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Please fill expected delivery field!',
-                    type: 'orange',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'Close',
-                        },
-                    }
-                });
-                return false;
-            }
-            axios.post(`${url}/booking/${booking.id}/update`,{
+            axios.post(`/booking/${booking.id}/update`,{
                 'customer_id':this.customer_id,
                 'expected_at':this.expected_at,
+                'booking_date':this.booking_date,
+                'phone_number':this.phone_number,
                 'product_compartments':this.product_compartments,
-                'is_confirm': this.is_confirm
+                'status': this.status
             }).then(res => {
                 if(res.data.success) {
-                    window.location.replace(url + '/booking');
+                    window.location.replace('/booking');
                 } else {
                     $.confirm({
                         title: 'Message!',
@@ -67,7 +77,6 @@ new Vue({
         },
 
         checkVehicleNotInProductCompartment(vehicle_id) {
-            console.log(vehicle_id);
             return this.product_compartments.findIndex(product_compartment => {
                 return this.compartments.findIndex(compartment => compartment.id === product_compartment.compartment_id && compartment.vehcle_id === vehicle_id) !== -1;
             }) === -1;
@@ -86,6 +95,13 @@ new Vue({
             }
 
             this.resetSelect2Options($('.compartment-select2'));
+        },
+
+        showProductName(product_id)
+        {
+            const product = this.products.find(product => product.id == product_id);
+            if(!product) return null;
+            return product.name;
         },
 
         addProductCompartment()
@@ -121,17 +137,19 @@ new Vue({
                 return false;
             }
 
-            const compartment = this.compartments.find(compartment => compartment.id === this.temp_product_compartment.compartment_id);
-            const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
+            // const compartment = this.compartments.find(compartment => compartment.id === this.temp_product_compartment.compartment_id);
+            // const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
 
-            if(!compartment.original_direction_id) {
-                this.compartments.forEach(item => {
-                    if(item.vehicle_id === compartment.vehicle_id) {
-                        item.direction_id = location.direction_id;
-                    }
-                });
-            }
+            // if(!compartment.original_direction_id) {
+            //     this.compartments.forEach(item => {
+            //         if(item.vehicle_id === compartment.vehicle_id) {
+            //             item.direction_id = location.direction_id;
+            //         }
+            //     });
+            // }
+            const station = stations.find(station => station.customer_id === this.customer_id);   
 
+            this.temp_product_compartment.main_direction_id = station ? station.main_direction_id : ''
             this.product_compartments.push(Object.assign({}, this.temp_product_compartment));
             this.clearProductCompartment();
         },
@@ -170,7 +188,8 @@ new Vue({
         {
             const location = this.locations.find(location => location.id == location_id);
             if(!location) return null;
-            return location.location_code + '-' + location.direction_name;
+
+            return location.location_direction;
         }
     },
 

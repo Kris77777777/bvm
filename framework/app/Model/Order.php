@@ -8,7 +8,21 @@ class Order extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['booking_id', 'compartment_id', 'product_id', 'customer_location_id', 'status', 'amount', 'note', 'delivery_id','start_date','approaching_date','arrive_date','discharge_date','finish_date'];
+    protected $fillable = [
+        'booking_id', 
+        'compartment_id', 
+        'product_id', 
+        'customer_location_id', 
+        'status', 
+        'amount', 
+        'note', 
+        'delivery_id',
+        'start_date',
+        'approaching_date',
+        'arrive_date',
+        'discharge_date',
+        'finish_date'
+    ];
 
     public function discharges()
     {
@@ -53,6 +67,11 @@ class Order extends Model
     public function feedbacks()
     {
         return $this->morphMany(Feedback::class, 'from');
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Station::class, 'customer_location_id', 'id');
     }
 
     public function scopeOwnerDriver($q)

@@ -36,7 +36,7 @@
                     </div>
                     <div class="card-body table-responsive" style="@if(!request('show_collapsed_vehicle')) display: none; @endif">
                         <div class="row">
-                            <div class="card-body table-responsive">
+                            <div class="table-responsive">
                                 <table class="table" style="padding-bottom: 25px">
                                     <thead class="thead-inverse">
                                     <tr>
@@ -54,8 +54,8 @@
                                     @foreach($vehicles as $vehicle)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $vehicle->license_plate }}</td>
-                                            <td>{{ $vehicle->driver->driver->name ?? null }}</td>
+                                            <td>{{ $vehicle->plate_number }}</td>
+                                            <td>{{ $vehicle->driver->name ?? null }}</td>
                                             <td>{{number_format($vehicle->compartments->sum('amount'),'2','.',',') }}</td>
                                             @foreach($vehicles->first()->compartments as $index => $compartment)
                                                 <th>
@@ -99,7 +99,7 @@
                 </div>
                 <div class="card-body">
 
-                    <div class="row card-body">
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="card card-success collapsed-card">
                                 <div class="card-header">
@@ -147,42 +147,6 @@
                         </div>
                     </div>
 
-                    {{-- <div class="row">
-                        <div class="col-md-7"> --}}
-                            {{--                            <form action="{{url('delivery')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        {{-- </div>
-                        <div class="col-md-5" >
-                            <form action="{{url('delivery')}}" method="GET" class="form-inline pull-right" id="search_form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Truck">
-                                    <input type="hidden" name="order" value="{{request('order')}}">
-                                    <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="fa fa-search"></i>
-                                            <span>Search</span>
-                                        </button>
-                                        <a href="{{url('delivery')}}" style="color: white" class="btn btn-danger">
-                                            <i class="fa fa-refresh"></i>
-                                            <span>Clear</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div> --}}
                     <br>
                     <table class="tbl-delivery table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
@@ -191,8 +155,8 @@
                             <th>No</th>
                             <th>ID</th>
                             <th style="cursor:pointer;"
-                                class="{{ getClassSorting('vehicles.license_plate', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.license_plate', request('order'), request('sort')) }}';">Truck</th>
+                                class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Truck</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('directions.name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('directions.name', request('order'), request('sort')) }}';">Direction</th>
@@ -211,7 +175,7 @@
                                 </td>
                                 <td class="td">{{ $data->firstItem() + $key }}</td>
                                 <td class="td">{{ $list->id }}</td>
-                                <td class="td">{{ $list->vehicle->license_plate ?? null }}</td>
+                                <td class="td">{{ $list->vehicle->plate_number ?? null }}</td>
                                 <td class="td">{{ $list->direction->name ?? null }}</td>
                                 <td class="td">{{ formatDateTime($list->delivery_date) }}</td>
                                 <td class="td">{{ formatDateTime($list->expected_date) }}</td>
