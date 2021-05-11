@@ -47,7 +47,7 @@ class VehicleInspectionController extends Controller
 
     public function create()
     {
-        $groups = InspectionQuestionGroup::with(['inspection_questions' => function ($q) {
+        $groups = InspectionQuestionGroup::approved()->with(['inspection_questions' => function ($q) {
             $q->orderBy('sort');
         }])->orderBy('sort')->get();
         $vehicles = VehicleModel::select('id', 'model')->get();
@@ -68,7 +68,7 @@ class VehicleInspectionController extends Controller
             return $this->showNotFound();
         }
 
-        $groups = InspectionQuestionGroup::with(['inspection_questions' => function ($q) {
+        $groups = InspectionQuestionGroup::approved()->with(['inspection_questions' => function ($q) {
             $q->orderBy('sort');
         }])->orderBy('sort')->get();
         $vehicles = VehicleModel::select('id', 'model')->get();

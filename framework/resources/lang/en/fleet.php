@@ -679,4 +679,5 @@ return [
 	'lites' => 'Lites',
 	'booking_date' => 'Booking Date',
 	'expected_delivery_date' => 'Expected Delivery Date',
+	'question_amount' => 'Question Amount',
 ];

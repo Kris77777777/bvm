@@ -17,7 +17,7 @@ class CreateInspectionQuestionGroupsTable extends Migration
             $table->bigIncrements('id');
             $table->string('name');
             $table->integer('sort')->default(0);
-            $table->boolean('is_approve')->default(0);
+            $table->char('status', 10)->default('pending');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();

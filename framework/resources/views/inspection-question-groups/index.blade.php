@@ -99,6 +99,7 @@
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Name</th>
                             <th>@lang('fleet.sort')</th>
+                            <th>@lang('fleet.question_amount')</th>
                             <th>@lang('fleet.created_by')</th>
                             <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approve')</th>
@@ -111,13 +112,24 @@
                                <td class="td">{{ $data->firstItem() + $key }}</td>
                                <td class="td">{{ $list->name }}</td>
                                <td class="td">{{ $list->sort }}</td>
+                               <td class="td">
+                                    <strong>{{ $list->inspection_questions_count }}</strong>
+                               </td>
                                <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
                                <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
                                <td class="td">
-                                    @if($list->is_approve)
-                                        <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                    @else
-                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">@lang('fleet.approve')</button>
+                                    @if(checkUserPermission($user_per, 'inspection-question-group-approve'))
+                                        @if($list->status == 'approved')
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                        @endif
+                                    @else 
+                                        @if($list->status == 'approved')
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
                                     @endif
                                     @include('inspection-question-groups.approve')
                                 </td>
@@ -138,7 +150,7 @@
                                                         @lang('fleet.edit')
                                                     </a>
                                                 @endif
-                                                @if(!$list->is_approve)
+                                                @if($list->inspection_questions_count == 0)
                                                     @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
                                                         <a class="dropdown-item" 
                                                             data-toggle="modal" 

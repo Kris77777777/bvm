@@ -17,6 +17,7 @@ class InspectionQuestionGroupController extends Controller
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
         $data = InspectionQuestionGroup::whenSearch(request('name'))
+                                    ->withCount('inspection_questions')
                                     ->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
                                     ->paginate(request('limit') ?? 15)
                                     ->appends([
@@ -54,7 +55,8 @@ class InspectionQuestionGroupController extends Controller
     
             $data = InspectionQuestionGroup::create([
                 'name' => $request->name,
-                'sort' => $request->sort
+                'sort' => $request->sort,
+                'status' => 'pending'
             ]);
     
             DB::commit();
@@ -80,7 +82,11 @@ class InspectionQuestionGroupController extends Controller
                 return $this->showNotFound();
             }
 
-            $data->update($request->only('name', 'sort'));
+            $data->update([
+                'name' => $request->name,
+                'sort' => $request->sort,
+                'status' => 'pending'
+            ]);
 
             DB::commit();
             
@@ -98,7 +104,8 @@ class InspectionQuestionGroupController extends Controller
 
             $data = InspectionQuestionGroup::findOrFail($id);
 			
-            $data->update($request->only('is_approve') + [
+            $data->update([
+                'status' => 'approved',
 				'approved_by' => auth()->user()->id
 			]);
 

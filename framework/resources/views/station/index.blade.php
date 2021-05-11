@@ -99,9 +99,7 @@
                             <th>@lang('fleet.created_by')</th>
                             <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approved_at')</th>
-                            @if(checkUserPermission($user_per, 'station-approve'))
-                                <th>@lang('fleet.status')</th>
-                            @endif
+                            <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -129,7 +127,7 @@
                                         @if($station->status == 'approved')
                                             <span class="badge badge-info">@lang('fleet.approved')</span>
                                         @else
-                                            <span class="badge badge-warning">@lang('fleet.approve')</span>
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
                                         @endif
                                     @endif
                                     @include('station.approve')

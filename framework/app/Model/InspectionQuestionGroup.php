@@ -12,7 +12,7 @@ class InspectionQuestionGroup extends Model
     protected $fillable = [
         'name', 
         'sort',
-        'is_approve',
+        'status',
         'created_by',
         'updated_by',
         'approved_by' 
@@ -40,7 +40,12 @@ class InspectionQuestionGroup extends Model
 
     public function scopeApproved($q)
     {
-        return $q->where('is_approve', 1);
+        return $q->where('status', 'approved');
+    }
+
+    public function scopePending($q)
+    {
+        return $q->where('status', 'pending');
     }
 
     public function creator(){

@@ -320,11 +320,8 @@ class PermissionTableSeeder extends Seeder
         Module::find(27)->actions()->sync([11]);
         Module::find(28)->actions()->sync([1,2,3,4]);
         Module::find(29)->actions()->sync([3]);
-        Module::find(30)->actions()->sync([1,2,3,4]);//inspection question
-        Module::find(31)->actions()->sync([1,2,3,4]);//inspection question group
-        Module::find(32)->actions()->sync([1,2,3,4,12,9]);//daily inspection
-        Module::find(33)->actions()->sync([1,2,3,4]);//daily inspection question
-        Module::find(34)->actions()->sync([1,2,4,8,10,13]);//daily inspection question
+        Module::find(30)->actions()->sync([1,2,3,4,9]);//inspection question
+        Module::find(31)->actions()->sync([1,2,3,4,9]);//inspection question group
         Module::find(35)->actions()->sync([1,2]);//issue11
         Module::find(36)->actions()->sync([1,2]);//feedback
         Module::find(37)->actions()->sync([15,16,18,19]);//notification

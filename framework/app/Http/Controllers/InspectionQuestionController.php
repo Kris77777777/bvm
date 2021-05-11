@@ -38,7 +38,7 @@ class InspectionQuestionController extends Controller
                                         'sort' => request('sort'),
                                         'order' => request('order'),
                                     ]);
-        $groups = InspectionQuestionGroup::orderBy('sort')->get(['name', 'id']);
+        $groups = InspectionQuestionGroup::approved()->orderBy('sort')->get(['name', 'id']);
         $users = User::get();
                                     
         return view('inspection-questions.index', compact('data', 'groups', 'users'));
@@ -46,7 +46,7 @@ class InspectionQuestionController extends Controller
 
     public function create()
     {
-        $groups = InspectionQuestionGroup::orderBy('sort')->get(['name', 'id']);
+        $groups = InspectionQuestionGroup::approved()->orderBy('sort')->get(['name', 'id']);
 
         return view('inspection-questions.create', compact('groups'));
     }
@@ -55,7 +55,7 @@ class InspectionQuestionController extends Controller
     {
         $data = InspectionQuestion::with('group')->findOrFail($id);
 
-        $groups = InspectionQuestionGroup::orderBy('sort')->get(['name', 'id']);
+        $groups = InspectionQuestionGroup::approved()->orderBy('sort')->get(['name', 'id']);
 
         return view('inspection-questions.edit', compact('groups', 'data'));
     }
