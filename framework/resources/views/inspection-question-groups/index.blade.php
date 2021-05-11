@@ -150,7 +150,7 @@
                                                         @lang('fleet.edit')
                                                     </a>
                                                 @endif
-                                                @if($list->inspection_questions_count == 0)
+                                                @if($list->inspection_questions_count == 0 && $list->status != 'approved')
                                                     @if(checkUserPermission($user_per, 'inspection-question-group-delete'))
                                                         <a class="dropdown-item" 
                                                             data-toggle="modal" 

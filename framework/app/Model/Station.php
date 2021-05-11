@@ -67,6 +67,12 @@ class Station extends Model
      * Relationships
      *
      */
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'customer_location_id', 'id');
+    }
+
     public  function customer_locations(){
         return $this->hasMany("App\Model\CustomerLocation");
     }

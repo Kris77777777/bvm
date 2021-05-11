@@ -96,6 +96,7 @@
                             <th>@lang('fleet.distance')</th>
                             <th>@lang('fleet.station_type')</th>
                             <th>@lang('fleet.route')</th>
+                            <th>@lang('fleet.booking_status')</th>
                             <th>@lang('fleet.created_by')</th>
                             <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approved_at')</th>
@@ -113,6 +114,13 @@
                                <td class="td">{{$station->distance}}</td>
                                <td class="td">{{$station->station_type->name ?? ''}}</td>
                                <td class="td">{{$station->route->name ?? ''}}</td>
+                               <td class="td">
+                                    @if($station->orders_count > 0)
+                                        <span class="badge badge-success">@lang('fleet.booked')<span>
+                                    @else 
+                                        <span class="badge badge-info">@lang('fleet.available')<span>
+                                    @endif
+                               </td>
                                <td class="td">{{$station->creator->name ?? 'N/A'}}</td>
                                <td class="td">{{$station->approver->name ?? 'N/A'}}</td>
                                <td class="td">{{ formatDateTime($station->created_at) ?? null }}</td>
@@ -149,11 +157,13 @@
                                        </a>
                                    @endif
                                    @if(checkUserPermission($user_per, 'station-delete'))
+                                        @if($station->orders_count == 0 && $station->status != 'approved')
                                        <a class="dropdown-item" href="" data-id="{{$station->id}}" data-toggle="modal"
                                           data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
                                                                        style="color: #dd4b39"></span>
                                                                        @lang('fleet.delete')
                                        </a>
+                                       @endif
                                    @endif
 
                                     {!! Form::open(['url' => 'station/'.$station->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$station->id]) !!}

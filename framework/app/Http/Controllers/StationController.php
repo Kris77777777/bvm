@@ -34,12 +34,13 @@ class StationController extends Controller
         ->when(filled(request('location_code')), function ($q) {
             $q->where('location_code', 'LIKE', '%' . request('location_code') . '%');
         })
+        ->withCount('orders')
         ->with(
             'station_type', 
             'route', 
             'customer', 
             'creator',
-            'approver')
+            'approver') 
         ->orderBy($order, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15)
             ->appends([
