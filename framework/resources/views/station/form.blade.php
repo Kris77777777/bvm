@@ -53,7 +53,7 @@
             v-validate="'required'">
             <option value="">-- Select @lang('fleet.customer') --</option>
             <option :value="customer.id" v-for="customer in customers">
-            @{{ customer.id }} - @{{ customer.name }} - @{{ customer.phone_number }}
+            @{{ customer.name }} - @{{ customer.customer_no }}
             </option>
         </select>
 

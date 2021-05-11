@@ -57,7 +57,7 @@ class StationController extends Controller
         $station_types = StationType::select('id', 'name')->get();
         $premise_types = PremiseType::select('id', 'name')->get();
         $routes = Direction::select('id', 'name')->get();
-        $customers = Customer::select('id', 'name', 'phone_number')->get();
+        $customers = Customer::select('id', 'name', 'customer_no')->get();
         $products = Product::select('id', 'name')->get();
         $provinces = Province::select('id', 'name', 'code')->get();
         $districts = District::select('id', 'name', 'province_id', 'code')->get();
@@ -126,7 +126,7 @@ class StationController extends Controller
         $station_types = StationType::select('id', 'name')->get();
         $premise_types = PremiseType::select('id', 'name')->get();
         $routes = Direction::select('id', 'name')->get();
-        $customers = Customer::select('id', 'name', 'phone_number')->get();
+        $customers = Customer::select('id', 'name', 'customer_no')->get();
         $products = Product::select('id', 'name')->get();
         $provinces = Province::select('id', 'name', 'code')->get();
         $districts = District::select('id', 'name', 'province_id', 'code')->get();

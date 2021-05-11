@@ -77,8 +77,8 @@
                                 @foreach($vehicles as $vehicle)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $vehicle->license_plate }}</td>
-                                        <td>{{ $vehicle->driver->driver->name ?? null }}</td>
+                                        <td>{{ $vehicle->plate_number }}</td>
+                                        <td>{{ $vehicle->driver->name ?? null }}</td>
                                         <td>{{number_format($vehicle->compartments->sum('amount'),'2','.',',') }}</td>
                                         @foreach($vehicles->first()->compartments as $index => $compartment)
                                             <th>
