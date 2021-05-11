@@ -300,7 +300,7 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            @if(checkUserPermission($user_per,'location-read'))
+                            <!-- @if(checkUserPermission($user_per,'location-read'))
                                 <li class="nav-item has-treeview">
                                     <a href="{{url('location')}}"
                                        class="nav-link  @if(Request::is('location*')) active @endif">
@@ -310,7 +310,7 @@
                                         </p>
                                     </a>
                                 </li>
-                            @endif
+                            @endif -->
                             @if(checkUserPermission($user_per,'station-read'))
                                 <li class="nav-item has-treeview">
                                     <a href="{{url('station')}}"
@@ -443,7 +443,7 @@
                         @php($active="")
                     @endif
 
-                    <li class="nav-item has-treeview {{$class}}">
+                    <!-- <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-filter" style='font-size:24px'></i>
                             <p>
@@ -471,7 +471,7 @@
                                 </li>
                             @endif
                         </ul>
-                    </li>
+                    </li> -->
                 @endif
 
                 @if(checkUserPermissionOr($user_per, ['vendor-read','vendor-create']))
@@ -623,14 +623,14 @@
                         @php($class="")
                         @php($active="")
                     @endif
-                    <li class="nav-item has-treeview {{$class}}">
+                    <!-- <li class="nav-item has-treeview {{$class}}">
                         <a href="{{url('tank')}}" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-cubes"></i>
                             <p>
                                 Tank
                             </p>
                         </a>
-                    </li>
+                    </li> -->
                 @endif
                 
            <!-- super-admin -->

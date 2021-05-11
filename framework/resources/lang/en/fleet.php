@@ -629,6 +629,7 @@ return [
 	'province_code' => 'Province Code',
 	'district_code' => 'District Code',
 	'commune_code' => 'Commune Code',
+	'village_code' => 'Village Code',
 	'province' => 'Province',
 	'district' => 'District',
 	'commune' => 'Commune',

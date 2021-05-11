@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 
 use DB;
+use App\Model\Commune;
 use App\Model\Product;
 use App\Model\Station;
+use App\Model\Village;
 use App\Model\Customer;
+use App\Model\District;
 use App\Model\Location;
+use App\Model\Province;
 use App\Model\Direction;
 use App\Model\MainRoute;
 use App\Model\PremiseType;
 use App\Model\StationType;
+use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 use App\Model\StationProductStorage;
 use App\Http\Requests\Station\StationRequest;
@@ -29,7 +34,12 @@ class StationController extends Controller
         ->when(filled(request('location_code')), function ($q) {
             $q->where('location_code', 'LIKE', '%' . request('location_code') . '%');
         })
-        ->with('station_type', 'route', 'customer')
+        ->with(
+            'station_type', 
+            'route', 
+            'customer', 
+            'creator',
+            'approver')
         ->orderBy($order, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15)
             ->appends([
@@ -47,9 +57,13 @@ class StationController extends Controller
         $station_types = StationType::select('id', 'name')->get();
         $premise_types = PremiseType::select('id', 'name')->get();
         $routes = Direction::select('id', 'name')->get();
-        $customers = Customer::select('id', 'name')->get();
-        $locations = Location::select('id', 'division_code')->get();
+        $customers = Customer::select('id', 'name', 'phone_number')->get();
         $products = Product::select('id', 'name')->get();
+        $provinces = Province::select('id', 'name', 'code')->get();
+        $districts = District::select('id', 'name', 'province_id', 'code')->get();
+        $communes = Commune::select('id', 'name', 'district_id', 'code')->get();
+        $villages = Village::select('id', 'name', 'commune_id', 'code')->get();
+		
 
         return view('station.create',compact(
             'station_types',
@@ -57,7 +71,10 @@ class StationController extends Controller
             'routes',
             'customers',
             'products',
-            'locations'
+            'provinces',
+            'districts',
+            'communes',
+            'villages'
         ));
     }
 
@@ -76,6 +93,14 @@ class StationController extends Controller
                 'premise_type_id' => $request->premise_type_id,
                 'route_id' => $request->route_id,
                 'mission_allowance' => $request->mission_allowance,
+                'province_id' => $request->province_id,
+                'province_code' => $request->province_code,
+                'district_id' => $request->district_id,
+                'district_code' => $request->district_code,
+                'commune_id' => $request->commune_id,
+                'commune_code' => $request->commune_code,
+                'village_id' => $request->village_id,
+                'village_code' => $request->village_code,
             ]);
 
             if($station) {
@@ -101,9 +126,12 @@ class StationController extends Controller
         $station_types = StationType::select('id', 'name')->get();
         $premise_types = PremiseType::select('id', 'name')->get();
         $routes = Direction::select('id', 'name')->get();
-        $customers = Customer::select('id', 'name')->get();
-        $locations = Location::select('id', 'division_code')->get();
+        $customers = Customer::select('id', 'name', 'phone_number')->get();
         $products = Product::select('id', 'name')->get();
+        $provinces = Province::select('id', 'name', 'code')->get();
+        $districts = District::select('id', 'name', 'province_id', 'code')->get();
+        $communes = Commune::select('id', 'name', 'district_id', 'code')->get();
+        $villages = Village::select('id', 'name', 'commune_id', 'code')->get();
 
         return view('station.edit',compact(
             'station',
@@ -111,8 +139,11 @@ class StationController extends Controller
             'premise_types',
             'routes',
             'customers',
-            'locations',
-            'products'
+            'products',
+            'provinces',
+            'districts',
+            'communes',
+            'villages'
         ));
     }
 
@@ -128,7 +159,6 @@ class StationController extends Controller
             $station->update([
                 'name' => $request->name,
                 'location_code' => $request->location_code,
-                'location_id' => $request->location_id,
                 'distance' => $request->distance,
                 'customer_id' => $request->customer_id,
                 'station_contact_number' => $request->station_contact_number,
@@ -136,6 +166,15 @@ class StationController extends Controller
                 'premise_type_id' => $request->premise_type_id,
                 'route_id' => $request->route_id,
                 'mission_allowance' => $request->mission_allowance,
+                'province_id' => $request->province_id,
+                'province_code' => $request->province_code,
+                'district_id' => $request->district_id,
+                'district_code' => $request->district_code,
+                'commune_id' => $request->commune_id,
+                'commune_code' => $request->commune_code,
+                'village_id' => $request->village_id,
+                'village_code' => $request->village_code,
+                'status' => 'pending'
             ]);
 
             if($station) {
@@ -163,6 +202,29 @@ class StationController extends Controller
         }catch (Exception $exception){
             report($exception);
             return $this->fail($exception->getMessage(), 500);
+        }
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Station::find($id);
+
+            if(!$data) {
+                return $this->showNotFound();
+            }
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+			]);
+
+            DB::commit();
+            return redirect()->to('/station')->with('success', 'This Station has Approved!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return self::fail($e->getMessage(), 500);
         }
     }
 }

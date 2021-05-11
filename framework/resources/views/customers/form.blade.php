@@ -67,7 +67,7 @@
                 data-vv-as="Entity Name"
                 v-model="data.entity_name"
                 name="entity_name"
-                v-validate="'required|alpha_num'"/>
+                v-validate="'required'"/>
             </span>
 
             <span class="text-danger"> @{{errors.first('entity_name')}} </span>  
@@ -82,7 +82,7 @@
                 data-vv-as="Representative Full Name"
                 v-model="data.representative_full_name"
                 name="representative_full_name"
-                v-validate="'required|alpha'"/>
+                v-validate="'required|alpha_spaces'"/>
 
             </span>
             <span class="text-danger"> @{{errors.first('representative_full_name')}} </span>

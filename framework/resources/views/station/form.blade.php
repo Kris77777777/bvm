@@ -7,7 +7,7 @@
             data-vv-as="Name"
             v-model="data.name"
             name="name"
-            v-validate="'required|alpha_num'"/>
+            v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('name')}} </span>
     </div>
@@ -20,29 +20,13 @@
             data-vv-as="@lang('fleet.location_code')"
             v-model="data.location_code"
             name="location_code"
-            v-validate="'required|alpha_num'"/>
+            v-validate="'required|alpha_dash'"/>
 
         <span class="text-danger"> @{{errors.first('location_code')}} </span>
     </div>
 </div>
 
 <div class="row form-group">
-    <div class="col-md-6">
-        <label for="division_code">@lang('fleet.division_code')<span style="color: red">*</span></label>
-        <select 
-            v-select2
-            id="division_code"
-            class="form-control select2"
-            data-vv-as="@lang('fleet.division_code')"
-            v-model="data.location_id"
-            name="division_code"
-            v-validate="'required|numeric'">
-            <option value="">-- Select @lang('fleet.division_code') --</option>
-            <option :value="location.id" v-for="location in locations">@{{ location.division_code }}</option>
-        </select>
-
-        <span class="text-danger"> @{{errors.first('division_code')}} </span>
-    </div>
 
     <div class="col-md-6">
         <label for="distance">@lang('fleet.distance')<span style="color: red">*</span></label>
@@ -68,7 +52,9 @@
             name="customer"
             v-validate="'required'">
             <option value="">-- Select @lang('fleet.customer') --</option>
-            <option :value="customer.id" v-for="customer in customers">@{{ customer.name }}</option>
+            <option :value="customer.id" v-for="customer in customers">
+            @{{ customer.id }} - @{{ customer.name }} - @{{ customer.phone_number }}
+            </option>
         </select>
 
         <span class="text-danger"> @{{errors.first('customer')}} </span>
@@ -145,6 +131,9 @@
             <span class="text-danger"> @{{errors.first('mission_allowance')}} </span>
     </div>
 </div>
+
+@include('station.location')
+
 <div class="row form-group">
     <div class="col-md-12">
         <div class="card">
@@ -165,7 +154,6 @@
                             :name="'product' + index">
                             <option value="">-- Select @lang('fleet.product') --</option>
                             <option :value="product.id" 
-                                v-if="isExist(index, product.id)"
                                 v-for="product in products">
                                 @{{ product.name }}
                             </option>
@@ -222,7 +210,6 @@
 
                 </div>
                 <button class="btn btn-success"
-                    v-if="data.storages.length < products.length"
                     type="button"
                     @click="addStorage">
                     <i class="fa fa-plus"></i>

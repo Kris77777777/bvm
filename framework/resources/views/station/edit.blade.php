@@ -51,8 +51,11 @@
         const premise_types = <?php echo json_encode($premise_types) ?>;
         const routes = <?php echo json_encode($routes) ?>;
         const customers = <?php echo json_encode($customers) ?>;
-        const locations = <?php echo json_encode($locations) ?>;
         const products = <?php echo json_encode($products) ?>;
+        const provinces = <?php echo json_encode($provinces) ?>;
+        const districts = <?php echo json_encode($districts) ?>;
+        const communes = <?php echo json_encode($communes) ?>;
+        const villages = <?php echo json_encode($villages) ?>;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/station/edit.js')) }}"></script>

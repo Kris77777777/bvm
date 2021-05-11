@@ -93,9 +93,15 @@
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Station Name</th>
                             <th>@lang('fleet.customer')</th>
-                            <th>@lang('fleet.division_code')</th>
+                            <th>@lang('fleet.distance')</th>
                             <th>@lang('fleet.station_type')</th>
                             <th>@lang('fleet.route')</th>
+                            <th>@lang('fleet.created_by')</th>
+                            <th>@lang('fleet.approved_by')</th>
+                            <th>@lang('fleet.approved_at')</th>
+                            @if(checkUserPermission($user_per, 'station-approve'))
+                                <th>@lang('fleet.status')</th>
+                            @endif
                             <th>@lang('fleet.action')</th>
                         </tr>
                         </thead>
@@ -106,9 +112,28 @@
                                <td class="td">{{$station->location_code}}</td>
                                <td class="td">{{$station->name}}</td>
                                <td class="td">{{$station->customer->name ?? ''}}</td>
-                               <td class="td">{{$station->location->division_code ?? ''}}</td>
+                               <td class="td">{{$station->distance}}</td>
                                <td class="td">{{$station->station_type->name ?? ''}}</td>
                                <td class="td">{{$station->route->name ?? ''}}</td>
+                               <td class="td">{{$station->creator->name ?? 'N/A'}}</td>
+                               <td class="td">{{$station->approver->name ?? 'N/A'}}</td>
+                               <td class="td">{{ formatDateTime($station->created_at) ?? null }}</td>
+                               <td class="td">
+                                    @if(checkUserPermission($user_per, 'station-create'))
+                                        @if($station->status == 'approved')
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$station->id}}">@lang('fleet.approve')</button>
+                                        @endif
+                                    @else 
+                                        @if($station->status == 'approved')
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else
+                                            <span class="badge badge-warning">@lang('fleet.approve')</span>
+                                        @endif
+                                    @endif
+                                    @include('station.approve')
+                                </td>
                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"

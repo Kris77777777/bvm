@@ -43,7 +43,6 @@ class StationRequest extends FormRequest
         return [
             'location_code' => 'required|unique:stations,location_code,'.$this->id.',id,deleted_at,NULL',
             'name' => 'required',
-            'location_id' => 'required',
             'distance' => 'required',
             'customer_id' => 'required',
             'station_contact_number' => 'required',
@@ -52,6 +51,14 @@ class StationRequest extends FormRequest
             'storages' => 'array',
             'storages.*.product_id' => 'required',
             'storages.*.storage_type' => 'required',
+            'province_id' => 'required',
+            'province_code' => 'required',
+            'district_id' => 'required',
+            'district_code' => 'required',
+            'commune_id' => 'required',
+            'commune_code' => 'required',
+            'village_id' => 'required',
+            'village_code' => 'required',
         ];
     }
 }

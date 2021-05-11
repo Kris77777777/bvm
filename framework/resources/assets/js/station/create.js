@@ -4,7 +4,10 @@ new Vue({
         data: {
             name: '',
             location_code: '',
-            location_id: '',
+            province_id: '',
+            district_id: '',
+            commune_id: '',
+            village_id: '',
             distance: '',
             customer_id: '',
             station_contact_number: '',
@@ -18,8 +21,11 @@ new Vue({
         premise_types: premise_types,
         routes: routes,
         customers: customers,
-        locations: locations,
-        products: products
+        products: products,
+        provinces: provinces,
+        districts: districts,
+        communes: communes,
+        villages: villages
     },
     mounted() {
         this.addStorage()
@@ -68,13 +74,48 @@ new Vue({
         removeStorage(index) {
             this.$delete(this.data.storages, index)
         },
-        isExist(index, id){
-            for(var j=0; j < this.data.storages.length; j++){
-                if(j != index && this.data.storages[j].product_id == id){
-                    return false;
-                }
+        getDistrict(){
+            let result_districts = districts.filter(x=>x.province_id == this.data.province_id);
+            this.districts = result_districts;
+            this.data.district_id = '';
+            this.data.commune_id = '';
+            $('#district').trigger('change').val(null);
+            $('#commune').trigger('change').val(null);
+            this.getCommune();
+    
+            let province = this.provinces.find(x=>x.id == this.data.province_id);
+            this.data.province_code = province ? province.code : ''
+        },
+    
+        getCommune(){
+            let result_communes = communes.filter(x=>x.district_id == this.data.district_id);
+            this.communes = result_communes;
+            this.data.commune_id = '';
+            $('#commune').trigger('change').val(null);
+
+            if(this.data.district_id) {
+                let district = this.districts.find(x=>x.id == this.data.district_id);
+                this.data.district_code = district ? district.code : ''
             }
-            return true;
+            
+        },
+
+        getVillageCode(){
+            let village = this.villages.find(x=>x.id == this.data.village_id);
+            this.data.village_code = village ? village.code : ''
+        },
+
+        getVillage(){
+            let result_villages = villages.filter(x=>x.commune_id == this.data.commune_id);
+            this.villages = result_villages;
+            this.data.village_id = '';
+            $('#village').trigger('change').val(null);
+
+            if(this.data.commune_id) {
+                let commune = this.communes.find(x=>x.id == this.data.commune_id);
+                this.data.commune_code = commune ? commune.code : ''
+            }
+            
         },
     }
 });

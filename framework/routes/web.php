@@ -269,15 +269,15 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/status', 'RoleController@updateStatus');
     });
 
-    Route::prefix('location')->group(function () {
-        Route::get('/', 'LocationController@index')->middleware('permission:location-read');
-        Route::get('/create', 'LocationController@create')->middleware('permission:location-create');
-        Route::post('/store', 'LocationController@store')->middleware('permission:location-create');
-        Route::get('/{id}/edit', 'LocationController@edit')->middleware('permission:location-update');
-        Route::post('/{id}/approve', 'LocationController@approve')->middleware('permission:location-update');
-        Route::post('/update', 'LocationController@update')->middleware('permission:location-update');
-        Route::delete('/{id}', 'LocationController@destroy')->middleware('permission:location-delete');
-    });
+    // Route::prefix('location')->group(function () {
+    //     Route::get('/', 'LocationController@index')->middleware('permission:location-read');
+    //     Route::get('/create', 'LocationController@create')->middleware('permission:location-create');
+    //     Route::post('/store', 'LocationController@store')->middleware('permission:location-create');
+    //     Route::get('/{id}/edit', 'LocationController@edit')->middleware('permission:location-update');
+    //     Route::post('/{id}/approve', 'LocationController@approve')->middleware('permission:location-update');
+    //     Route::post('/update', 'LocationController@update')->middleware('permission:location-update');
+    //     Route::delete('/{id}', 'LocationController@destroy')->middleware('permission:location-delete');
+    // });
 
     Route::prefix('trip_issue')->group(function () {
         Route::get('/', 'TripIssueController@index')->middleware('permission:trip-issue-read');
@@ -295,6 +295,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'StationController@edit')->middleware('permission:station-update');
         Route::post('/update', 'StationController@update')->middleware('permission:station-update');
         Route::delete('/{id}', 'StationController@destroy')->middleware('permission:station-delete');
+        Route::post('/{id}/approve', 'StationController@approve')->middleware('permission:station-approve');
     });
 
     Route::prefix('booking')->group(function () {
