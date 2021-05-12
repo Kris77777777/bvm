@@ -3,8 +3,8 @@
 namespace App\Model;
 
 use App\Http\Traits\Api\BookingTrait;
-use App\Http\Traits\BuilderWhenHelperTrait;
 use Illuminate\Database\Eloquent\Model;
+use App\Http\Traits\BuilderWhenHelperTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Booking extends Model

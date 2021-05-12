@@ -7,7 +7,7 @@
             data-vv-as="Name"
             v-model="data.name"
             name="name"
-            v-validate="'required|alpha_num'"/>
+            v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('name')}} </span>
     </div>

@@ -234,13 +234,13 @@
 
     <div class="col-md-6" v-if="data.vehicle_type">
         <label class="form-label" for="road_tax_payment_date">
-            Vehicle Road Tax Payment Date
+            Vehicle Road Tax Payment Year
             <span style="color: red">*</span>
         </label>
         <input type="text"
             id="road_tax_payment_date"
             class="form-control"
-            data-vv-as="Vehicle Road Tax Payment Date"
+            data-vv-as="Vehicle Road Tax Payment Year"
             v-model="data.road_tax_payment_date"
             name="road_tax_payment_date"
             v-validate="'required|date_format:yyyy'"/>
@@ -263,13 +263,13 @@
 
     <div class="col-md-6" v-if="data.vehicle_type">
         <label class="form-label" for="fuel_vehicle_transport_issue_date">
-            Fuel Vehicle Transportation ID Issue Date
+            Fuel Vehicle Transportation ID Issue Year
             <span style="color: red">*</span>
         </label>
         <input type="text"
             id="fuel_vehicle_transport_issue_date"
             class="form-control"
-            data-vv-as="Fuel Vehicle Transportation ID Issue Date"
+            data-vv-as="Fuel Vehicle Transportation ID Issue Year"
             v-model="data.fuel_vehicle_transport_issue_date"
             name="fuel_vehicle_transport_issue_date"
             v-validate="'required|date_format:yyyy'"/>
@@ -430,13 +430,13 @@
 
     <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
         <label class="form-label" for="insurance_policy_issue_date">
-            Insurance Policy Issue Date
+            Insurance Policy Issue Year
             <span style="color: red">*</span>
         </label>
         <input type="text" 
             id="insurance_policy_issue_date"
             class="form-control"
-            data-vv-as="Insurance Policy Issue Date"
+            data-vv-as="Insurance Policy Issue Year"
             v-model="data.insurance_policy_issue_date"
             name="insurance_policy_issue_date"
             v-validate="'required|date_format:yyyy'"/>

@@ -75,11 +75,13 @@ class BookingController extends Controller
             ->with('driver', 'compartments')
             ->orderBy('compartments_count', 'desc')
             ->get();
+
         $stations = ListAllStationResource::collection(Station::get());
         $customers = Customer::all();
 
         $compartments = Compartment::with('vehicle.compartments.pending_bookings')
                                     ->has('vehicle')
+                                    ->where('is_booked', false)
                                     ->get()
                                     ->map(function ($compartment) {
                                         return [
@@ -97,6 +99,7 @@ class BookingController extends Controller
                                 'booking_id', 
                                 'product_id', 
                                 'compartment_id', 
+                                'finish_date as completed_date',
                                 'customer_location_id as location_id')->get();
 
         return view('bookings.create', compact(

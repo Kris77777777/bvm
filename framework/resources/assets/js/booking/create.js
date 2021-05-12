@@ -1,7 +1,7 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleSelect from '../components/SingleSelect';
-
+console.log("comaprtment", product_compartments)
 new Vue({
     el: '#createBooking',
     components: {
@@ -30,7 +30,7 @@ new Vue({
             this.phone_number = customer ? customer.phone_number : ''
         },
         disableDate(date) {
-            return date < new Date();
+            return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
         },
 
         submit(){
