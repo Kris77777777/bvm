@@ -120,12 +120,12 @@
                                                         data-toggle="tab"> Tracking <i
                                                 class="fa"></i></a>
                                 </li>
-                                @if(checkUserPermissionOr($user_per, ['issue-create', 'issue-read']))
+                                <!-- @if(checkUserPermissionOr($user_per, ['issue-create', 'issue-read']))
                                     <li class="nav-item"><a class="nav-link" href="#issue-tab"
                                                             data-toggle="tab"> <span class="badge badge-danger">{{ $data->issues->count() }}</span>  Issues <i
                                                     class="fa"></i></a>
                                     </li>
-                                @endif
+                                @endif -->
                                 @if(checkUserPermissionOr($user_per, ['feedback-create', 'feedback-read']))
                                     <li class="nav-item"><a class="nav-link" href="#feedback-tab"
                                                             data-toggle="tab"> <span class="badge badge-danger">{{ $data->feedbacks->count() }}</span>  Feedback <i
