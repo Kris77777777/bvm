@@ -225,6 +225,7 @@ class CustomersController extends Controller {
 		$wholesalers = Customer::where('customer_category_id', 1)->get(); //Get only wholesaler
 
 		if($data->customer_type == 'individual_customer'){
+			$data->name = $data->name." ";
 			$name = explode(' ', $data->name);
 			$data['first_name'] = $name ? $name[0] : '';
 			$data['last_name'] = $name ? $name[1] : '';
