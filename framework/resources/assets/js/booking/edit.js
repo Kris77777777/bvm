@@ -185,7 +185,7 @@ new Vue({
             return location.location_direction;
         },
         getVehicleCompartments() {
-            this.product_compartments = []
+            this.clearProductCompartment()
 
             return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
         }

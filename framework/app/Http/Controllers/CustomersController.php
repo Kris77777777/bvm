@@ -226,8 +226,8 @@ class CustomersController extends Controller {
 
 		if($data->customer_type == 'individual_customer'){
 			$name = explode(' ', $data->name);
-			$data['first_name'] = $name[0];
-			$data['last_name'] = $name[1];
+			$data['first_name'] = $name ? $name[0] : '';
+			$data['last_name'] = $name ? $name[1] : '';
 		}else {
 			$data['entity_name'] = $data->name;
 		}

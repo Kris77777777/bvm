@@ -73,7 +73,11 @@ class BookingController extends Controller
                 $q->where('status', 'pending'); 
             }])->where('status', 1)->get();
         $vehicles = VehicleModel::withCount('compartments')
-            ->with('driver', 'compartments')
+            ->approved()
+            ->with('driver')
+            ->with(['compartments' => function($q) {
+                $q->where('is_booked', false);
+            }])
             ->orderBy('compartments_count', 'desc')
             ->get();
 

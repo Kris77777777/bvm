@@ -197,7 +197,7 @@ new Vue({
             return product.name;
         },
         getVehicleCompartments() {
-            this.product_compartments = []
+            this.clearProductCompartment()
 
             return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
         }
