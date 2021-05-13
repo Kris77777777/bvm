@@ -80,7 +80,7 @@
                 this.customLabelFields.map(item => {
                     let fields = item.split('.')
                     if (fields.length < 2) {
-                        label += value[fields]
+                        label += value[fields] + '-'
                     } else {
                         label += label ? ` - ${fields.reduce((a, v) => a[v], value)}`: fields.reduce((a, v) => a[v], value);
                     }
@@ -89,7 +89,8 @@
                 if (this.isTranslatable) {
                     label = label
                 }
-                return label
+
+                return label.endsWith('-') ? label.slice(0, -1) : label
             },
 
             updateValues: function (value) {
@@ -113,5 +114,7 @@
             min-height: 34px;
             padding: 6px 12px 0 12px;
         }
+
+        min-height: 34px;
     }
 </style>

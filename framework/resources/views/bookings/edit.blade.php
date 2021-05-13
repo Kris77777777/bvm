@@ -58,6 +58,7 @@
         const stations = <?php echo json_encode($stations) ?>;
         const products = <?php echo json_encode($products) ?>;
         const customers = <?php echo json_encode($customers) ?>;
+        const vehicles = <?php echo json_encode($vehicles) ?>;
         const compartments = <?php echo json_encode($compartments) ?>;
         const product_compartments = <?php echo json_encode($product_compartments) ?>;
     </script>

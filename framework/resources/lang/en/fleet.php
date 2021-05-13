@@ -680,4 +680,10 @@ return [
 	'booking_date' => 'Booking Date',
 	'expected_delivery_date' => 'Expected Delivery Date',
 	'question_amount' => 'Question Amount',
+	'image' => 'Image',
+	'wholesaler_name' => 'Wholesaler Name',
+	'customer_no' => 'Customer Number',
+	'customer_type' => 'Customer Type',
+	'individual' => 'Individual',
+	'entity' => 'Entity',
 ];

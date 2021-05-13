@@ -14,12 +14,11 @@ class Booking extends Model
         BuilderWhenHelperTrait;
 
     protected $fillable = [
-        'customer_id', 
-        'customer_location_id', 
+        'customer_id',
+        'vehicle_id',
         'status',
-        'expected_at', 
-        'note', 
-        'created_from_type',
+        'expect_delivery_date', 
+        'note',
         'booking_date',
         'phone_number'
     ];
@@ -28,14 +27,39 @@ class Booking extends Model
         'can_confirm'
     ];
 
+    /*
+    |--------------------------------------------------------------------------
+    | Boot
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
+    public function scopeApproved($q)
+    {
+        return $q->where('status', 'approved');
+    }
+
     public function customer()
     {
         return $this->belongsTo(Customer::class);
-    }
-
-    public function customer_location()
-    {
-        return $this->belongsTo(CustomerLoDrivercation::class);
     }
 
     public function orders()
@@ -56,6 +80,11 @@ class Booking extends Model
     public function driver()
     {
         return $this->belongsTo(Driver::class);
+    }
+
+    public function vehicle()
+    {
+        return $this->belongsTo(VehicleModel::class, 'vehicle_id');
     }
 
     public function trackings()

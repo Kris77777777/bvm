@@ -10,21 +10,16 @@ class CreateBookingTable extends Migration {
 		Schema::create('bookings', function (Blueprint $table) {
 			$table->increments('id');
 			$table->integer('customer_id')->nullable();
-			$table->integer('user_id')->nullable();
 			$table->integer('vehicle_id')->nullable();
-			$table->integer('driver_id')->nullable();
-			$table->timestamp('pickup')->nullable();
-			$table->timestamp('dropoff')->nullable();
-			$table->integer('duration')->nullable();
-			$table->string('pickup_addr')->nullable();
-			$table->string('dest_addr')->nullable();
-			$table->text('note')->nullable();
-			$table->integer('travellers')->default(1);
-			$table->integer('status')->default(0);
-			$table->integer('payment')->default(0);
+			$table->char('status', 10)->default('pending');
 			$table->string('phone_number')->nullable();
 			$table->date('booking_date')->nullable();
-			$table->nullableTimestamps();
+			$table->date('expect_delivery_date')->nullable();
+			$table->text('note')->nullable();
+			$table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
+			$table->timestamps();
 			$table->softDeletes();
 
 		});

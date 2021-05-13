@@ -62,6 +62,10 @@ class Customer extends Authenticatable
 
     protected $hidden = ['password'];
 
+    protected $casts = [
+        'is_approve' => 'boolean'
+    ];
+
     /*
     |--------------------------------------------------------------------------
     | Boot
@@ -84,7 +88,7 @@ class Customer extends Authenticatable
 
     public function scopeApproved($q)
     {
-        return $q->where('is_approve', 1);
+        return $q->where('is_approve', true);
     }
     
 

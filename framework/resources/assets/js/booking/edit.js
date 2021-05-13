@@ -1,7 +1,7 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleSelect from '../components/SingleSelect';
-console.log("dadada", product_compartments)
+
 new Vue({
     el:'#editBooking',
     components: {
@@ -14,8 +14,8 @@ new Vue({
         products: products,
         customers: customers,
         compartments: compartments,
-        expected_at: moment(booking.expected_at).format('DD-MM-YYYY'),
-        booking_date: moment(booking.booking_date).format('DD-MM-YYYY'),
+        expected_at: moment(booking.expected_at).format('DD-MM-YY'),
+        booking_date: moment(booking.booking_date).format('DD-MM-YY'),
         phone_number: booking.phone_number,
         description: booking.description,
         customer_id: booking.customer_id,
@@ -24,6 +24,8 @@ new Vue({
         temp_product_compartment:{
             location_id: booking.customer_location_id
         },
+        vehicle_id: booking.vehicle_id,
+        vehicles: vehicles,
     },
     mounted() {
         this.locations = stations.filter(station => station.customer_id === this.customer_id);
@@ -40,6 +42,7 @@ new Vue({
         submit(){
             axios.post(`/booking/${booking.id}/update`,{
                 'customer_id':this.customer_id,
+                'vehicle_id': this.vehicle_id,
                 'expected_at':this.expected_at,
                 'booking_date':this.booking_date,
                 'phone_number':this.phone_number,
@@ -137,16 +140,6 @@ new Vue({
                 return false;
             }
 
-            // const compartment = this.compartments.find(compartment => compartment.id === this.temp_product_compartment.compartment_id);
-            // const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
-
-            // if(!compartment.original_direction_id) {
-            //     this.compartments.forEach(item => {
-            //         if(item.vehicle_id === compartment.vehicle_id) {
-            //             item.direction_id = location.direction_id;
-            //         }
-            //     });
-            // }
             const station = stations.find(station => station.customer_id === this.customer_id);   
 
             this.temp_product_compartment.main_direction_id = station ? station.main_direction_id : ''
@@ -190,6 +183,11 @@ new Vue({
             if(!location) return null;
 
             return location.location_direction;
+        },
+        getVehicleCompartments() {
+            this.product_compartments = []
+
+            return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
         }
     },
 

@@ -13,6 +13,7 @@ use App\Model\Tracking;
 use App\Model\TripIssue;
 use App\Model\Compartment;
 use App\Model\VehicleModel;
+use Illuminate\Http\Request;
 use App\Core\NotificationLib;
 use App\Model\CustomerLocation;
 use App\Model\NotificationUser;
@@ -111,25 +112,26 @@ class BookingController extends Controller
                 'vehicles'));
     }
 
-    public function store()
+    public function store(Request $request)
     {
         try {
             DB::BeginTransaction();
 
-            if(request()->status && !count(request()->product_compartments ?? [])) return $this->fail('Please add at least one order to confirm booking', 200);
+            if($request->status && !count($request->product_compartments ?? [])) return $this->fail('Please add at least one order to confirm booking', 200);
 
             $booking = Booking::create([
-                'customer_id'=>request()->customer_id,
-                'expected_at'=>formatDateTimeBack(request()->expected_at),
-                'booking_date'=>formatDateTimeBack(request()->booking_date),
-                'phone_number' => request()->phone_number,
-                'description' => request()->description,
-                'status'=> request()->status == 'approved' ? 'approved' : 'pending',
+                'customer_id'=>$request->customer_id,
+                'expect_delivery_date'=>formatDateTimeBack($request->expected_at),
+                'booking_date'=>formatDateTimeBack($request->booking_date),
+                'phone_number' => $request->phone_number,
+                'vehicle_id' => $request->vehicle_id,
+                'note' => $request->description,
+                'status'=> 'pending',
             ]);
 
             $orders = [];
 
-            foreach (request()->product_compartments as $product_compartment )
+            foreach ($request->product_compartments as $product_compartment )
             {
                 $compartment = Compartment::has('vehicle')
                                             ->where('id', $product_compartment['compartment_id'])
@@ -164,7 +166,7 @@ class BookingController extends Controller
                 'message' => 'bookings.created',
             ]);
 
-            if(request()->status) {
+            if($request->status) {
                 $booking->trackings()->create([
                     'user_id' => auth()->user()->id,
                     'user_type' => User::class,
@@ -243,20 +245,10 @@ class BookingController extends Controller
 
         $vehicles = VehicleModel::withCount('compartments')
             ->with('driver', 'compartments')
-            ->when(!request('show_all_vehicles'), function ($q) {
-                $q->whereHas('compartments', function ($q) {
-                    $q->where('is_booked', '<>', 1);
-                });
-            })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
         $stations = ListAllStationResource::collection(Station::get());
-
-        // $locations = CustomerLocation::select('customer_locations.id', 'customer_locations.direction_id', 'customer_locations.location_code', 'directions.name as direction_name')
-        //                             ->join('directions', 'directions.id', '=', 'customer_locations.direction_id', 'left')
-        //                             ->where('customer_id', $booking->customer_id)
-        //                             ->get();
 
         $compartments = Compartment::withTrashed()->with('vehicle.compartments.pending_bookings')
                                     ->has('vehicle')
@@ -306,29 +298,25 @@ class BookingController extends Controller
             'trip_issues'));
     }
 
-    public function update($id)
+    public function update(Request $request, $id)
     {
         try {
             DB::BeginTransaction();
 
             $booking = Booking::find($id);
 
-            // if(request('is_confirm') && !in_array($booking->status, ['pending', 'approved'])) {
-            //     return $this->fail('Booking not found', 200);
-            // } else if(!request('is_confirm') && $booking->status != 'pending') {
-            //     return $this->fail('Booking not found', 200);
-            // }
-
-            if(request()->status && !count(request()->product_compartments ?? [])) {
+            if($request->status && !count($request->product_compartments ?? [])) {
                 return $this->fail('Please add at least one order to confirm booking', 200);
             }
 
             $booking->update([
-                'expected_at'=>formatDateTimeBack(request()->expected_at),
-                'booking_date'=>formatDateTimeBack(request()->booking_date),
-                'phone_number' => request()->phone_number,
-                'description' => request()->description,
-                'status'=> request()->status == 'approved' ? 'approved' : 'pending',
+                'customer_id'=>$request->customer_id,
+                'expect_delivery_date'=>formatDateTimeBack($request->expected_at),
+                'booking_date'=>formatDateTimeBack($request->booking_date),
+                'phone_number' => $request->phone_number,
+                'vehicle_id' => $request->vehicle_id,
+                'note' => $request->description,
+                'status'=> 'pending',
             ]);
 
             $orders = [];
@@ -337,7 +325,7 @@ class BookingController extends Controller
                 'is_booked' => 0
             ]);
 
-            foreach (request()->product_compartments as $product_compartment )
+            foreach ($request->product_compartments as $product_compartment )
             {
                 $compartment = Compartment::has('vehicle')
                                             ->where('id', $product_compartment['compartment_id'])
@@ -371,7 +359,7 @@ class BookingController extends Controller
 
             $booking->compartments()->sync($orders);
 
-            if(request()->status) {
+            if($request->status) {
                 $booking->trackings()->create([
                     'user_id' => auth()->user()->id,
                     'user_type' => User::class,

@@ -18,9 +18,7 @@ const customer = new Vue({
             first_name: '',
             last_name: '',    
             entity_name: '', 
-            email: '',       
-            password: '',
-            confirm_password: '',         
+            email: '',        
             phone_number: '',       
             id_issued_date: '',   
             id_expiry_date: '',  
@@ -28,7 +26,7 @@ const customer = new Vue({
             id_type: '',
             credit_term: '',
             credit_limit: '',     
-            gender: 'male',
+            gender: '',
             contract_number: '',    
             contract_expriy_date: '',
             billing_address: '',
@@ -59,9 +57,9 @@ const customer = new Vue({
         customer_reference: '',
         categories: categories,
         provinces: provinces,
-        districts: districts,
-        communes: communes, 
-        villages: villages,
+        districts: [],
+        communes: [], 
+        villages: [],
         last_customer_no: last_customer_no,
         wholesalers: wholesalers
     },
@@ -121,9 +119,6 @@ const customer = new Vue({
             this.data.district_id = '';
             this.data.commune_id = '';
             this.data.village_id = '';
-            $('.district_select2').trigger('change').val(null);
-            $('.commune_select2').trigger('change').val(null);
-            $('.village_select2').trigger('change').val(null);
             this.getCommune();
 
             let pro = this.provinces.find(x=>x.id == this.data.province_id);
@@ -135,8 +130,6 @@ const customer = new Vue({
             this.communes = result_communes;
             this.data.commune_id = '';
             this.data.village_id = '';
-            $('.commune_select2').trigger('change').val(null);
-            $('.village_select2').trigger('change').val(null);
             this.getVillage();
         },
 
@@ -215,21 +208,37 @@ const customer = new Vue({
         },
         setBillingAddress() {
             let st_house_number = this.data.st_house_number ? this.data.st_house_number + ', ' : ''
-            let province = this.data.province_id ? $("#province option:selected").text() + ' Province' : ''
-            let district = this.data.district_id ? $("#district option:selected").text() + ' District, ' : ''
-            let commune = this.data.commune_id ? $("#commune option:selected").text() + ' Commune, ' : ''
-            let village = this.data.village_id ? $("#village option:selected").text() + ' Village, ' : ''
+            let province = this.data.province_id ? provinces.filter(x=>x.id == this.data.province_id)[0].name + ' Province' : ''
+            let district = this.data.district_id ? districts.filter(x=>x.id == this.data.district_id)[0].name + ' District, ' : ''
+            let commune = this.data.commune_id ? communes.filter(x=>x.id == this.data.commune_id)[0].name + ' Commune, ' : ''
+            let village = this.data.village_id ? villages.filter(x=>x.id == this.data.village_id)[0].name + ' Village, ' : ''
 
             this.data.billing_address = st_house_number + village + commune + district + province
         },
         getWholesalerName() {
             let wholesaler = wholesalers.filter(x=>x.id == this.data.wholesaler_id);
             this.data.wholesaler_name = wholesaler[0].name || ''
-        }
+        },
     },
     watch: {
-        'data.customer_type': function() {
+        'data.customer_type': function(val) {
             this.errors.clear()
-        }
+
+            this.data.gender = this.data.customer_type == 'individual_customer' ? 'male' : ''
+        },
+        'data.id_expiry_date': function() {
+            let from_date = moment(this.data.id_issued_date, 'DD-MM-YY')
+            let to_date = moment(this.data.id_expiry_date, 'DD-MM-YY')
+            let count_to_date = from_date.diff(to_date, 'days')
+
+            if(parseInt(count_to_date) * -1 < 0) {
+                this.errors.add({
+                    field: 'id_date_error',
+                    msg: 'ID Expiry Date cannot smaller than ID Issue Date.',
+              })
+            }else{
+                this.errors.remove('id_date_error')
+            }
+        },
     },
 });

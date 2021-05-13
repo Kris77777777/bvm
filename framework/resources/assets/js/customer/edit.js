@@ -24,23 +24,15 @@ const customer = new Vue({
       wholesalers: wholesalers
   },
   mounted() {
-    $('.flat-red').iCheck({
-        checkboxClass: 'icheckbox_flat-green',
-        radioClass: 'iradio_flat-green'
-    });
-
-    $('.flat-red').on('ifChecked', function(e) {
-        customer.data.gender = e.target.value
-    })
 
     this.data.customer_reference = ""
     this.data.image = ''
     this.data.phone_numbers = data.phone_numbers
     this.data.emails = data.emails
-    this.data.id_issued_date = moment(this.data.id_issued_date).format('DD-MM-YYYY')
-    this.data.id_expiry_date = moment(this.data.id_expiry_date).format('DD-MM-YYYY')
-    this.data.contract_expriy_date = this.data.contract_expriy_date ? moment(this.data.contract_expriy_date).format('DD-MM-YYYY') : ''
-    this.data.represent_legal_id_date = this.data.contract_expriy_date ? moment(this.data.represent_legal_id_date).format('DD-MM-YYYY') : ''
+    this.data.id_issued_date = moment(this.data.id_issued_date).format('DD-MM-YY')
+    this.data.id_expiry_date = moment(this.data.id_expiry_date).format('DD-MM-YY')
+    this.data.contract_expriy_date = this.data.contract_expriy_date ? moment(this.data.contract_expriy_date).format('DD-MM-YY') : ''
+    this.data.represent_legal_id_date = this.data.contract_expriy_date ? moment(this.data.represent_legal_id_date).format('DD-MM-YY') : ''
 
     if(data.phone_numbers.length <= 0) {
         this.addPhoneNumber()
@@ -99,9 +91,6 @@ const customer = new Vue({
         this.data.district_id = '';
         this.data.commune_id = '';
         this.data.village_id = '';
-        $('.district_select2').trigger('change').val(null);
-        $('.commune_select2').trigger('change').val(null);
-        $('.village_select2').trigger('change').val(null);
         this.getCommune();
 
         let pro = this.provinces.find(x=>x.id == this.data.province_id);
@@ -113,8 +102,6 @@ const customer = new Vue({
         this.communes = result_communes;
         this.data.commune_id = '';
         this.data.village_id = '';
-        $('.commune_select2').trigger('change').val(null);
-        $('.village_select2').trigger('change').val(null);
         this.getVillage();
     },
 
@@ -180,10 +167,10 @@ const customer = new Vue({
     },
     setBillingAddress() {
         let st_house_number = this.data.st_house_number ? this.data.st_house_number + ', ' : ''
-        let province = this.data.province_id ? $("#province option:selected").text() + ' Province' : ''
-        let district = this.data.district_id ? $("#district option:selected").text() + ' District, ' : ''
-        let commune = this.data.commune_id ? $("#commune option:selected").text() + ' Commune, ' : ''
-        let village = this.data.village_id ? $("#village option:selected").text() + ' Village, ' : ''
+        let province = this.data.province_id ? provinces.filter(x=>x.id == this.data.province_id)[0].name + ' Province' : ''
+        let district = this.data.district_id ? districts.filter(x=>x.id == this.data.district_id)[0].name + ' District, ' : ''
+        let commune = this.data.commune_id ? communes.filter(x=>x.id == this.data.commune_id)[0].name + ' Commune, ' : ''
+        let village = this.data.village_id ? villages.filter(x=>x.id == this.data.village_id)[0].name + ' Village, ' : ''
 
         this.data.billing_address = st_house_number + village + commune + district + province
     },
@@ -195,6 +182,23 @@ const customer = new Vue({
     watch: {
         'data.customer_type': function() {
             this.errors.clear()
-        }
+
+            this.data.gender = this.data.customer_type == 'individual_customer' ? 'male' : ''
+        },
+
+        'data.id_expiry_date': function() {
+            let from_date = moment(this.data.id_issued_date, 'DD-MM-YY')
+            let to_date = moment(this.data.id_expiry_date, 'DD-MM-YY')
+            let count_to_date = from_date.diff(to_date, 'days')
+
+            if(parseInt(count_to_date) * -1 < 0) {
+                this.errors.add({
+                    field: 'id_date_error',
+                    msg: 'ID Expiry Date cannot smaller than ID Issue Date.',
+              })
+            }else{
+                this.errors.remove('id_date_error')
+            }
+        },
     }
 });

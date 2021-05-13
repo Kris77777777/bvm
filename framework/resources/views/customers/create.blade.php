@@ -56,6 +56,6 @@
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/customer/create.js')) }}"></script>
     <script type="text/javascript">
-        $(".select2").select2()        
+        $(".select2").select2()     
     </script>
 @endsection

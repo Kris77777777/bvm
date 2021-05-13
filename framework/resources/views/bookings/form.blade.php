@@ -15,7 +15,7 @@
                 :is-disabled="!id ? false : true"
                 placeholder="Select {{ __('fleet.customer') }}"
                 track-by="id"
-                :custom-label-fields="['name']"
+                :custom-label-fields="['name', 'customer_no']"
         ></single-select>
 
         <span class="text-danger"> @{{errors.first('customer')}} </span>
@@ -51,8 +51,9 @@
             name="booking_date"
             data-vv-as="Booking Date"
             v-validate="'required'"
-            value-type="DD-MM-YYYY"
-            format="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+            disabled
             :disabled-date="disableDate"
         ></date-picker>
 
@@ -71,12 +72,33 @@
             name="delivery_date"
             data-vv-as="Delivery Date"
             v-validate="'required'"
-            value-type="DD-MM-YYYY"
-            format="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             :disabled-date="disableDate"
         ></date-picker>
 
         <span class="text-danger"> @{{errors.first('delivery_date')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="vehicle">Vehicle
+            <span style="color: red">*</span>
+        </label>
+        <single-select
+                id="vehicle"
+                data-vv-as="Vehicle"
+                v-model="vehicle_id"
+                :options="vehicles"
+                label="vehicle"
+                v-validate="'required'"
+                name="vehicle"
+                @input="getVehicleCompartments"
+                placeholder="Select Vehicle"
+                track-by="id"
+                :custom-label-fields="['plate_number']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('vehicle')}} </span>
     </div>
 
     <div class="col-md-6">

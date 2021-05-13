@@ -48,10 +48,6 @@ class StoreCustomerRequest extends FormRequest
             $rules['patent_number'] = 'required';
         }
 
-        if(!$this->id) {
-            $rules['password'] = 'required';
-        }
-
         return $rules;
     }
 }

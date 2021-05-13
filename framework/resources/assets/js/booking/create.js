@@ -1,7 +1,7 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleSelect from '../components/SingleSelect';
-console.log("comaprtment", product_compartments)
+
 new Vue({
     el: '#createBooking',
     components: {
@@ -17,11 +17,17 @@ new Vue({
         description:'',
         product_compartments:[],
         temp_product_compartment:{},
-        is_confirm: true,
+        id: '',
         booking_date: '',
         phone_number: '',
         status: 'pending',
-        customers: customers
+        vehicle_id: '',
+        customers: customers,
+        vehicles: vehicles,
+    },
+
+    mounted() {
+        this.booking_date = moment().format('DD-MM-YY')
     },
 
     methods: {
@@ -38,6 +44,7 @@ new Vue({
                 if(result) {
                     axios.post("/booking/store",{
                         'customer_id':this.customer_id,
+                        'vehicle_id': this.vehicle_id,
                         'expected_at':this.expected_at,
                         'booking_date':this.booking_date,
                         'phone_number':this.phone_number,
@@ -188,6 +195,11 @@ new Vue({
             const product = this.products.find(product => product.id == product_id);
             if(!product) return null;
             return product.name;
+        },
+        getVehicleCompartments() {
+            this.product_compartments = []
+
+            return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
         }
     },
 
@@ -203,7 +215,7 @@ new Vue({
         },
 
         'data.booking_date': function() {
-            let booking_date = moment(this.booking_date, 'DD-MM-YYYY')
+            let booking_date = moment(this.booking_date, 'DD-MM-YY')
             let count_from_booking_date = moment().diff(booking_date, 'days')
 
             if((parseInt(count_from_booking_date) * -1) + 1 > 2) { // Calculate date greater than 3 days from today
@@ -221,6 +233,7 @@ new Vue({
         filtered_compartments()
         {
             return this.compartments.filter(compartment => {
+                
                 if(this.product_compartments.findIndex(item => item.compartment_id === compartment.id) !== -1) {
                     return false;
                 }
@@ -232,8 +245,6 @@ new Vue({
                 if(!location) {
                     return true;
                 }
-
-                // return compartment.original_direction_id === location.direction_id || compartment.direction_id === location.direction_id;
             });
         }
     }

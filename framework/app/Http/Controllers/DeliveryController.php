@@ -506,10 +506,10 @@ class DeliveryController extends Controller
                 return redirect()->to('delivery');
             }
             
-            if(!isset($delivery->fuel->approved_by)){
-                session()->put('error', 'Cannot start Delivery. Delivery not yet have Fuel!');
-                return redirect()->to('delivery');
-            }
+            // if(!isset($delivery->fuel->approved_by)){
+            //     session()->put('error', 'Cannot start Delivery. Delivery not yet have Fuel!');
+            //     return redirect()->to('delivery');
+            // }
 
             $product_inventory_trackings = ProductInventoryTracking::whereIn('able_id', $delivery->bookings->pluck('pivot.id'))
                                     ->where('able_type', Order::class)->where('status', 'pending')->get();

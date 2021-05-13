@@ -121,18 +121,19 @@
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
                         <tr>
-                            <th>No</th>
-                            <th>Image</th>
+                            <th>@lang('fleet.n_o')</th>
+                            <th>@lang('fleet.image')</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
-                            <th>Customer Number</th>
+                            <th>@lang('fleet.customer_no')</th>
+                            <th>@lang('fleet.customer_type')</th>
                             <th>@lang('fleet.email')</th>
                             <th>@lang('fleet.phone')</th>
-                            <th>Province</th>
-                            <th>Wholesaler Name</th>
-                            <th>Created By</th>
-                            <th>Approved By</th>
+                            <th>@lang('fleet.province')</th>
+                            <th>@lang('fleet.wholesaler_name')</th>
+                            <th>@lang('fleet.created_by')</th>
+                            <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -142,9 +143,16 @@
                             <tr>
                                 <td class="td">{{ $data->firstItem() + $index}}</td>
                                 <td><img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px"></td>
-                                <td class="td">{{$row->name}}</td>
+                                <td class="td">{{$row->name ?? ""}}</td>
                                 <td class="td">{{$row->customer_no ?? ""}}</td>
-                                <td class="td">{{$row->email}}</td>
+                                <td class="td">
+                                    @if($row->customer_type == 'individual_customer')
+                                        <strong>@lang('fleet.individual')</strong>
+                                    @else 
+                                        <strong>@lang('fleet.entity')</strong>
+                                    @endif
+                                </td>
+                                <td class="td">{{$row->email ?? ""}}</td>
                                 <td class="td">{{$row->phone_number ?? ""}}</td>
                                 <td class="td">{{$row->province->name ?? ""}}</td>
                                 <td class="td">{{$row->wholesaler_name ?? ""}}</td>

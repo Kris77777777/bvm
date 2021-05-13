@@ -41,7 +41,7 @@ class CustomersController extends Controller {
 		$wholesaler_name = request()->wholesaler;
 
         $sort=request()->sort;
-
+ 
         $q = Customer::where('deleted_at', null)
             ->when(filled($name), function ($q) use ($name){
 				$q->where('name','LIKE', '%' . $name . '%');
@@ -310,6 +310,7 @@ class CustomersController extends Controller {
 				"wholesaler_id"	   => $request->wholesaler_id,
 				"wholesaler_name"	   => $request->wholesaler_name,
 				"customer_location_code" => $request->customer_location_code,
+				'is_approve' => false
 			]);
 	
 			if($result) {
