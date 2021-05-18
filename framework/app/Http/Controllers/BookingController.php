@@ -84,8 +84,7 @@ class BookingController extends Controller
         $stations = ListAllStationResource::collection(Station::get());
         $customers = Customer::all();
 
-        $compartments = Compartment::with('vehicle.compartments.pending_bookings')
-                                    ->has('vehicle')
+        $compartments = Compartment::has('vehicle')
                                     ->where('is_booked', false)
                                     ->get()
                                     ->map(function ($compartment) {
@@ -129,7 +128,7 @@ class BookingController extends Controller
                 'booking_date'=>formatDateTimeBack($request->booking_date),
                 'phone_number' => $request->phone_number,
                 'vehicle_id' => $request->vehicle_id,
-                'note' => $request->description,
+                'note' => $request->note,
                 'status'=> 'pending',
             ]);
 
@@ -199,10 +198,8 @@ class BookingController extends Controller
                             $q->where('status', 'pending');
                         }])->find($key);
 
-
-                        if ($product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty - $amount < 0) $product_names[] = $product->name;
+                        if ($product->qty + $product->inventory_trackings->sum('qty') - $product->reserved_qty - $amount < 0) $product_names[] = $product->name;
                     }
-
                     if (count($product_names)) return $this->fail('Product do not has enough stock (' . implode(' and ', $product_names) . ').', 200);
                 }
 
@@ -319,15 +316,11 @@ class BookingController extends Controller
                 'booking_date'=>formatDateTimeBack($request->booking_date),
                 'phone_number' => $request->phone_number,
                 'vehicle_id' => $request->vehicle_id,
-                'note' => $request->description,
+                'note' => $request->note,
                 'status'=> 'pending',
             ]);
 
             $orders = [];
-
-            $booking->compartments()->update([
-                'is_booked' => 0
-            ]);
 
             foreach ($request->product_compartments as $product_compartment )
             {
@@ -342,7 +335,6 @@ class BookingController extends Controller
                 }
 
                 Compartment::has('vehicle')
-                            // ->where('is_booked', 0)
                             ->where('id', $product_compartment['compartment_id'])
                             ->update(['is_booked' => 1]);
 
@@ -438,13 +430,35 @@ class BookingController extends Controller
     public function destroy($id)
     {
         try {
-            $booking=Booking::with('compartments')->find($id);
+            DB::beginTransaction();
+            $booking = Booking::find($id);
 
-            if($booking->status != 'completed') {
-                $booking->compartments()->update(['is_booked' => 0]);
+            if(!$booking) {
+                return $this->showNotFound();
             }
 
+            $product_inventory_trackings = [];
+            foreach ($booking->fresh('compartments')->compartments as $compartment) {
+                $products[$compartment->pivot->product_id] = ($products[$compartment->pivot->product_id] ?? 0) + $compartment->amount;
+
+                $product_inventory_trackings[] = [
+                    'product_id' => $compartment->pivot->product_id,
+                    'qty' => $compartment->amount,
+                    'note' => 'From Booking ID:' . $booking->id . ' - Compartment : ' . $compartment->name,
+                    'is_can_confirm' => 0,
+                    'able_id' => $compartment->pivot->id,
+                    'able_type' => Order::class
+                ];
+            }
+
+            $booking->compartments()->update([
+                'is_booked' => true
+            ]);
+
+            ProductInventoryTracking::insert($product_inventory_trackings);
+
             $booking->delete();
+            DB::commit();
 
             return redirect('booking');
 
@@ -569,18 +583,22 @@ class BookingController extends Controller
     {
         try{
             DB::BeginTransaction();
-            $booking = Booking::where('status','pending')->find($id);
+            $booking = Booking::whereStatus('pending')->find($id);
 
             if(!$booking) {
                 return $this->showNotFound();
             }
 
-            $booking->update(['status'=>'approved']);
+            $booking->update(['status' => 'approved']);
 
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,
                 'message' => 'bookings.approved',
+            ]);
+
+            $booking->compartments()->update([
+                'is_booked' => true
             ]);
 
             DB::commit();

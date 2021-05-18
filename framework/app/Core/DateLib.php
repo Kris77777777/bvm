@@ -34,4 +34,13 @@ class DateLib
             ->timezone(env('TIME_ZONE'))
             ->timestamp;
     }
+
+    public static function convertDateFromString($date, $format = 'Y-m-d', $from_format = 'd-m-y'){
+        if(!$date)
+            return null;
+
+        return Carbon::createFromFormat($from_format, $date)
+                ->timezone(env('TIME_ZONE', 'Asia/Phnom_Penh'))
+                ->format($format);
+    }
 }

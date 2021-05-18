@@ -45,6 +45,7 @@ class Customer extends Authenticatable
         'village_id',
         'st_house_number',
         'represent_legal_id_date',
+        'represent_legal_id_expiry_date',
         'represent_legal_id_number',
         'represent_legal_id_type',
         'representative_full_name',

@@ -1,5 +1,5 @@
 <template>
-    <div class="custom-multi-select">
+    <div class="custom-multi-select" :class="{'disabled': isDisabled}">
         <multiselect
                 :value="selectOption"
                 :options="options"
@@ -108,13 +108,21 @@
 
 <style lang="scss">
     .custom-multi-select {
-        .multiselect__tags {
-            background-color: #fff;
-            border: 1px solid #c2cad8;
-            min-height: 34px;
-            padding: 6px 12px 0 12px;
-        }
-
         min-height: 34px;
+
+        .multiselect {
+            border: 1px solid #f8f9fa;
+            border-radius: 5px;
+        }
+    }
+
+    .multiselect--disabled .multiselect__current, .multiselect--disabled .multiselect__select {
+        background: #ffffff;
+        color: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .disabled {
+        cursor: not-allowed;
     }
 </style>

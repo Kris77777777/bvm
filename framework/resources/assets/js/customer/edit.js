@@ -13,6 +13,7 @@ const customer = new Vue({
   data: {
       data: data,
       error: '',
+      id_date_error: '',
       is_pdf: data.is_pdf || false,
       customer_reference: data.customer_reference,
       image: data.image || null,
@@ -33,6 +34,7 @@ const customer = new Vue({
     this.data.id_expiry_date = moment(this.data.id_expiry_date).format('DD-MM-YY')
     this.data.contract_expriy_date = this.data.contract_expriy_date ? moment(this.data.contract_expriy_date).format('DD-MM-YY') : ''
     this.data.represent_legal_id_date = this.data.contract_expriy_date ? moment(this.data.represent_legal_id_date).format('DD-MM-YY') : ''
+    this.data.represent_legal_id_expiry_date = this.data.represent_legal_id_expiry_date ? moment(this.data.represent_legal_id_expiry_date).format('DD-MM-YY') : ''
 
     if(data.phone_numbers.length <= 0) {
         this.addPhoneNumber()
@@ -42,6 +44,9 @@ const customer = new Vue({
     }
   },
   methods: {
+    disableDate(date) {
+        return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
+    },
     save() {
        axios.patch(`/customers/`+this.data.id, this.data)
        .then(response => {
@@ -76,6 +81,7 @@ const customer = new Vue({
    submit() {
        this.$validator.validateAll().then((result) => {
            let save = true;
+           if(this.id_date_error) save = false
            if (result && save) { // result and save are true
                this.save();
            } else {
@@ -192,12 +198,21 @@ const customer = new Vue({
             let count_to_date = from_date.diff(to_date, 'days')
 
             if(parseInt(count_to_date) * -1 < 0) {
-                this.errors.add({
-                    field: 'id_date_error',
-                    msg: 'ID Expiry Date cannot smaller than ID Issue Date.',
-              })
+                this.id_date_error = 'ID Expiry Date cannot smaller than ID Issue Date.'
             }else{
-                this.errors.remove('id_date_error')
+                this.id_date_error = ''
+            }
+        },
+
+        'data.id_issued_date': function() {
+            let from_date = moment(this.data.id_issued_date, 'DD-MM-YY')
+            let to_date = moment(this.data.id_expiry_date, 'DD-MM-YY')
+            let count_to_date = from_date.diff(to_date, 'days')
+
+            if(parseInt(count_to_date) * -1 < 0) {
+                this.id_date_error = 'ID Expiry Date cannot smaller than ID Issue Date.'
+            }else{
+                this.id_date_error = ''
             }
         },
     }

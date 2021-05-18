@@ -1,12 +1,18 @@
 @extends('layouts.app')
-@section('extra_css')
-    <style type="text/css">
-        .custom .nav-link.active {
-            background-color:#3CB371 !important;
-            color: inherit;
+@section("extra_css")
+    <style>
+
+        @media (min-width: 768px) {
+            .table-responsive {
+                overflow-x: inherit !important;
+            }
+        }
+        @media (max-width: 512px) {
+            .table-responsive {
+                overflow-x: auto !important;
+            }
         }
     </style>
-    <link rel="stylesheet" href="{{asset('assets/css/bootstrap-datepicker.min.css')}}">
 @endsection
 @section("page-tile")
     <div class="page-title">
@@ -19,6 +25,8 @@
     <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.booking')</li>
 @endsection
 @section('content')
+    @include('bookings.head_status')
+    
     <div class="row" id="editBooking" v-cloak>
         <div class="col-md-12">
             <div class="card card-success">

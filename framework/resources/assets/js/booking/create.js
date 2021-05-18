@@ -11,7 +11,7 @@ new Vue({
     data: {
         locations: [],
         products: products,
-        compartments: compartments,
+        compartments: [],
         customer_id:'',
         expected_at:'',
         description:'',
@@ -22,6 +22,7 @@ new Vue({
         phone_number: '',
         status: 'pending',
         vehicle_id: '',
+        note: '',
         customers: customers,
         vehicles: vehicles,
     },
@@ -49,7 +50,8 @@ new Vue({
                         'booking_date':this.booking_date,
                         'phone_number':this.phone_number,
                         'product_compartments':this.product_compartments,
-                        'status': this.status
+                        'status': this.status,
+                        'note': this.note,
                     }).then(res => {
                         if(res.data.success) {
                             window.location.replace('/booking');
@@ -102,8 +104,6 @@ new Vue({
                     }
                 });
             }
-
-            this.resetSelect2Options($('.compartment-select2'));
         },
 
         addProductCompartment()
@@ -139,16 +139,8 @@ new Vue({
                 return false;
             }
 
-            // const compartment = this.compartments.find(compartment => compartment.id === this.temp_product_compartment.compartment_id);
             const station = stations.find(station => station.customer_id === this.customer_id);   
 
-            // if(!compartment.original_direction_id) {
-            //     this.compartments.forEach(item => {
-            //         if(item.vehicle_id === compartment.vehicle_id) {
-            //             item.direction_id = station.direction_id;
-            //         }
-            //     });
-            // }
             this.temp_product_compartment.main_direction_id = station ? station.main_direction_id : ''
             this.product_compartments.push(Object.assign({}, this.temp_product_compartment));
 
@@ -163,24 +155,12 @@ new Vue({
                 return '';
             }
 
-            return compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount;
-        },
-
-        resetSelect2Options(target)
-        {
-            var select2Instance = target.data('select2');
-            var resetOptions = select2Instance.options.options;
-            target.select2('destroy').select2(resetOptions)
+            return compartment.license_plate + ' - ' + compartment.name_with_amount;
         },
 
         clearProductCompartment()
         {
             this.temp_product_compartment = {};
-            $('.location-select2').val(null).trigger('change');
-            $('.product-select2').val(null).trigger('change');
-            const compartment_select2 = $('.compartment-select2');
-            compartment_select2.val(null).trigger('change');
-            this.resetSelect2Options(compartment_select2);
         },
 
         showDirectionLocation(location_id)
@@ -197,21 +177,19 @@ new Vue({
             return product.name;
         },
         getVehicleCompartments() {
-            this.clearProductCompartment()
+            this.compartments = []
+            if(this.vehicle_id) {
+                this.product_compartments = []
+            }
 
             return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
+
         }
     },
 
     watch: {
         customer_id() {
             this.locations = stations.filter(station => station.customer_id === this.customer_id);
-        },
-
-        'temp_product_compartment.location_id'() {
-            const compartment_select2 = $('.compartment-select2');
-            compartment_select2.val(null).trigger('change');
-            this.resetSelect2Options(compartment_select2);
         },
 
         'data.booking_date': function() {
@@ -228,24 +206,4 @@ new Vue({
             }
         },
     },
-
-    computed: {
-        filtered_compartments()
-        {
-            return this.compartments.filter(compartment => {
-                
-                if(this.product_compartments.findIndex(item => item.compartment_id === compartment.id) !== -1) {
-                    return false;
-                }
-
-                if(!this.locations || !compartment.direction_id) return true;
-
-                const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
-
-                if(!location) {
-                    return true;
-                }
-            });
-        }
-    }
 });

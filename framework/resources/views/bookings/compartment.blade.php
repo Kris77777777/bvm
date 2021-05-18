@@ -17,46 +17,52 @@
                 <th>@{{ getCompartmentLabel(product_compartment.compartment_id) }}</th>
                 <th><input type="button" class="btn btn-danger" value="Remove"  style="width: 85px" @click="removeCompartment(index)"></th>
             </tr>
-            <tr v-show="product_compartments.length !== compartments.length">
+            <tr >
                 <td>
                     @{{ product_compartments.length + 1 }}
                 </td>
                 <td>
                     <div class="form-group">
                         <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                            <select class="form-control location-select2" 
-                                style="width: 100%;" 
-                                v-select2 
+                            <single-select
+                                :options="locations"
+                                label="product"
                                 v-model="temp_product_compartment.location_id" 
-                                name="location_id">
-                                <option v-for="location in locations" :value="location.id">@{{ location.location_direction }}</option>
-                            </select>
+                                name="location"
+                                placeholder="Select Product"
+                                track-by="id"
+                                :custom-label-fields="['location_direction']"
+                            ></single-select>
                         </div>
                     </div>
                 </td>
                 <td>
                     <div class="form-group">
                         <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                        <select class="form-control product-select2" 
-                                style="width: 100%;" 
-                                v-select2 
+                            <single-select
+                                :options="products"
+                                label="product"
                                 v-model="temp_product_compartment.product_id" 
-                                name="product_id">
-                            <option v-for="product in products" :value="product.id">@{{ product.name }}</option>
-                        </select>
+                                name="product"
+                                placeholder="Select Product"
+                                track-by="id"
+                                :custom-label-fields="['name']"
+                            ></single-select>
                         </div>
                     </div>
                 </td>
                 <td>
                     <div class="form-group">
                         <div class="col-md-12 col-sm-12 col-xs-12 col-lg-12">
-                        <select class="form-control compartment-select2" 
-                                v-select2 
-                                style="width: 100%;"
-                                v-model="temp_product_compartment.compartment_id" 
-                                name="compartment_id">
-                            <option v-for="compartment in filtered_compartments" :value="compartment.id">@{{ compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount }}</option>
-                        </select>
+                        <single-select
+                            :options="compartments"
+                            label="compartment"
+                            v-model="temp_product_compartment.compartment_id" 
+                            name="compartment_id"
+                            placeholder="Select Compartment"
+                            track-by="id"
+                            :custom-label-fields="['license_plate', 'name_with_amount']"
+                        ></single-select>
                         </div>
                     </div>
                 </td>

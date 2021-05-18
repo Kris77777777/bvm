@@ -254,6 +254,17 @@
 
         <span class="text-danger"> @{{errors.first('priority')}} </span>
     </div> -->
+
+    <div class="col-md-12">
+        <label for="note">Description</label>
+        <textarea type="text" 
+            id="note"
+            min="2"
+            class="form-control"
+            v-model="note"
+            name="note">
+        </textarea>
+    </div>
 </div>
 
 <div class="row form-group">

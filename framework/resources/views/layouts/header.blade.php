@@ -99,5 +99,11 @@
         .mx-input {
             height: 37px !important;
         }
+        .mx-input:disabled, .mx-input.disabled {
+            color: #000 !important;
+            background-color: #e9ecef !important;
+            border-color: #e9ecef !important;
+            cursor: not-allowed;
+        }
     </style>
 </head>

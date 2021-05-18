@@ -53,7 +53,7 @@
                 data-vv-as="Last Name"
                 v-model="data.last_name"
                 name="last_name"
-                v-validate="'required'"/>
+                v-validate="'required|alpha'"/>
 
             <span class="text-danger"> @{{errors.first('last_name')}} </span>
         </div>
@@ -289,19 +289,20 @@
         </div>
 
         <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label class="form-label">ID Expired Date <span style="color: red">*</span></label>
+            <label class="form-label">ID Expiry Date <span style="color: red">*</span></label>
             <br/>
             <date-picker
                 v-model="data.id_expiry_date"
                 name="id_expiry_date"
-                data-vv-as="ID Expired Date"
+                data-vv-as="ID Expiry Date"
+                :disabled-date="disableDate"
                 v-validate="'required'"
                 value-type="DD-MM-YY"
                 format="DD-MM-YY"
             ></date-picker>
 
             <span class="text-danger"> @{{errors.first('id_expiry_date')}} </span>
-            <span class="text-danger"> @{{errors.first('id_date_error')}} </span>
+            <span class="text-danger"> @{{id_date_error}} </span>
         </div>
 
         <div class="col-md-4" v-if="data.customer_type">
@@ -566,7 +567,8 @@
         </div>
 
         <div class="col-md-4" v-if="data.customer_type">
-            <label class="form-label" for="customer_reference">Customer Reference<span style="color: red">*</span></label>
+            <label class="form-label" for="customer_reference">Customer Reference
+            <span style="color: red" v-if="!data.id">*</span></label>
             <br>
                 <input type="file"
                     id="customer_reference"

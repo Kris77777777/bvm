@@ -1,5 +1,6 @@
 <?php
 
+use Carbon\Carbon;
 use App\Core\MediaLib;
 function mediaSize($name, $type){
     return config('media_size.'.$name.'.'.$type);
@@ -16,6 +17,7 @@ function formatDateBack($date){
     if(empty($date)){
         return "";
     }
+
     return \Carbon\Carbon::parse($date)->format('Y-m-d');
 }
 function formatDateTimeBack($date){

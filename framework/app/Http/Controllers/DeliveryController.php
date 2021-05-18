@@ -102,7 +102,12 @@ class DeliveryController extends Controller
             ->orderBy('compartments_count', 'desc')
             ->get();
 
-        return view('delivery.create', compact('directions', 'orders', 'vehicles', 'vehicles_availability','drivers'));
+        return view('delivery.create', compact(
+                'directions', 
+                'orders', 
+                'vehicles', 
+                'vehicles_availability',
+                'drivers'));
     }
 
     public function store(DeliveryStoreRequest $request)

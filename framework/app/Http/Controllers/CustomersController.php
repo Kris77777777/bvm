@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use DB;
 use Validator;
 use App\Model\User;
+use App\Core\DateLib;
 use App\Core\MediaLib;
 use App\Model\Commune;
 use App\Model\Village;
@@ -88,7 +89,7 @@ class CustomersController extends Controller {
 		$villages = Village::select('id', 'name', 'commune_id')->get();
 		$last_customer_no = Customer::latest()->first();
 		$categories = CustomerCategory::get();
-		$wholesalers = Customer::where('customer_category_id', 1)->get(); //Get only wholesaler
+		$wholesalers = Customer::where('customer_category_id', 1)->whereIsApprove(true)->get(); //Get only wholesaler
 		
 		return view("customers.create", compact(
 			'provinces', 
@@ -111,12 +112,12 @@ class CustomersController extends Controller {
 				"password"             => bcrypt($request->password),
 				"phone_number"         => $request->phone_number,
 				"customer_type"        => $request->customer_type,
-				"id_issued_date"       => checkValidDate($request->id_issued_date) ? formatDateBack($request->id_issued_date) : null,
-				"id_expiry_date"       => checkValidDate($request->id_expiry_date) ? formatDateBack($request->id_expiry_date) : null,
+				"id_issued_date"       => checkValidDate($request->id_issued_date) ? DateLib::convertDateFromString($request->id_issued_date) : null,
+				"id_expiry_date"       => checkValidDate($request->id_expiry_date) ? DateLib::convertDateFromString($request->id_expiry_date) : null,
 				"credit_term"          => $request->credit_term ?? 0,
 				"credit_limit"         => $request->credit_limit ?? 0,
 				"contract_number"      => $request->contract_number ?? null,
-				"contract_expriy_date" => checkValidDate($request->contract_expriy_date) ? formatDateBack($request->contract_expriy_date) : null,
+				"contract_expriy_date" => checkValidDate($request->contract_expriy_date) ? DateLib::convertDateFromString($request->contract_expriy_date) : null,
 				"billing_address"      => $request->billing_address ?? null,
 				"customer_no"		   => $request->customer_no,
 				"customer_category_id" => $request->customer_category_id,
@@ -130,8 +131,8 @@ class CustomersController extends Controller {
 				"commune_id"		   => $request->commune_id,
 				"village_id"		   => $request->village_id,
 				"st_house_number"	   => $request->st_house_number,
-				"represent_legal_id_date" => checkValidDate($request->represent_legal_id_date) ? formatDateBack($request->represent_legal_id_date) : null,
-				"represent_legal_id_expiry_date" => checkValidDate($request->represent_legal_id_expiry_date) ? formatDateBack($request->represent_legal_id_expiry_date) : null,
+				"represent_legal_id_date" => checkValidDate($request->represent_legal_id_date) ? DateLib::convertDateFromString($request->represent_legal_id_date) : null,
+				"represent_legal_id_expiry_date" => checkValidDate($request->represent_legal_id_expiry_date) ? DateLib::convertDateFromString($request->represent_legal_id_expiry_date) : null,
 				"represent_legal_id_number" => $request->represent_legal_id_number,
 				"represent_legal_id_type" => $request->represent_legal_id_type,
 				"representative_full_name" => $request->representative_full_name,
@@ -214,7 +215,11 @@ class CustomersController extends Controller {
 
 	public function edit($id)
     {
-		$data = Customer::findOrFail($id);
+		$data = Customer::find($id);
+		if(!$data) {
+			return $this->showNotFound();
+		}
+
 		$sub_customers = SubCustomer::where('customer_id',$id)->get();
 		$provinces = Province::select('id', 'name')->get();
         $districts = District::select('id', 'name', 'province_id')->get();
@@ -222,7 +227,7 @@ class CustomersController extends Controller {
 		$villages = Village::select('id', 'name', 'commune_id')->get();
 		$categories = CustomerCategory::get();
 		$customerLocations = CustomerLocation::with('province','station','sub_customer')->where('customer_id',$id)->get();
-		$wholesalers = Customer::where('customer_category_id', 1)->get(); //Get only wholesaler
+		$wholesalers = Customer::where('customer_category_id', 1)->whereIsApprove(true)->get(); //Get only wholesaler
 
 		if($data->customer_type == 'individual_customer'){
 			$data->name = $data->name." ";
@@ -275,19 +280,19 @@ class CustomersController extends Controller {
 					'customer_reference' => generateReference($request->customer_reference)
 				]);
 			}
-	
+
 			$result = $customer->update([
 				"name"                 => $request->entity_name ? $request->entity_name : $request->first_name . " " . $request->last_name,
 				"email"                => $request->email,
 				"password"             => bcrypt($request->password),
 				"phone_number"         => $request->phone_number,
 				"customer_type"        => $request->customer_type,
-				"id_issued_date"       => checkValidDate($request->id_issued_date) ? formatDateBack($request->id_issued_date) : null,
-				"id_expiry_date"       => checkValidDate($request->id_expiry_date) ? formatDateBack($request->id_expiry_date) : null,
+				"id_issued_date"       => checkValidDate($request->id_issued_date) ? DateLib::convertDateFromString($request->id_issued_date, 'Y-m-d') : null,
+				"id_expiry_date"       => checkValidDate($request->id_expiry_date) ? DateLib::convertDateFromString($request->id_expiry_date, 'Y-m-d') : null,
 				"credit_term"          => $request->credit_term ?? 0,
 				"credit_limit"         => $request->credit_limit ?? 0,
 				"contract_number"      => $request->contract_number ?? null,
-				"contract_expriy_date" => $request->contract_expriy_date ? formatDateBack($request->contract_expriy_date) : null,
+				"contract_expriy_date" => $request->contract_expriy_date ? DateLib::convertDateFromString($request->contract_expriy_date, 'Y-m-d') : null,
 				"billing_address"      => $request->billing_address ?? null,
 				"customer_no"		   => $request->customer_no,
 				"customer_category_id" => $request->customer_category_id,
@@ -301,8 +306,8 @@ class CustomersController extends Controller {
 				"commune_id"		   => $request->commune_id,
 				"village_id"		   => $request->village_id,
 				"st_house_number"	   => $request->st_house_number,
-				"represent_legal_id_date" => checkValidDate($request->represent_legal_id_date ) ? formatDateBack($request->represent_legal_id_date) : null,
-				"represent_legal_id_expiry_date" => checkValidDate($request->represent_legal_id_expiry_date) ? formatDateBack($request->represent_legal_id_expiry_date) : null,
+				"represent_legal_id_date" => checkValidDate($request->represent_legal_id_date ) ? DateLib::convertDateFromString($request->represent_legal_id_date) : null,
+				"represent_legal_id_expiry_date" => checkValidDate($request->represent_legal_id_expiry_date) ? DateLib::convertDateFromString($request->represent_legal_id_expiry_date) : null,
 				"represent_legal_id_number" => $request->represent_legal_id_number,
 				"represent_legal_id_type" => $request->represent_legal_id_type,
 				"representative_full_name" => $request->representative_full_name,

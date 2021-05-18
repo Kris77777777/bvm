@@ -98,3 +98,6 @@ ALTER TABLE `vehicle_inspections`
     ADD `inspection_date` DATE NULL DEFAULT NULL AFTER `status`, 
     ADD `mileage` VARCHAR(255) NULL DEFAULT NULL AFTER `inspection_date`;
 ALTER TABLE `vehicle_inspections` ADD `type` VARCHAR(255) NULL DEFAULT NULL AFTER `vehicle_id`;
+
+/**==================== 17-05-2021 ================*/
+ALTER TABLE `products` ADD `booked_qty` BIGINT NOT NULL DEFAULT '0' AFTER `reserved_qty`;

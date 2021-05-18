@@ -1,33 +1,48 @@
-createPrepareDeliver = new Vue({
-    el: '#CreateDelivery',
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import SingleSelect from '../components/SingleSelect';
+
+new Vue({
+    el: '#createDelivery',
+    components: {
+        DatePicker,
+        SingleSelect
+    },
     data: {
         data: {
-            vehicle_id: null,
-            direction_id: null,
-            seal_number:null,
-            warehouse_export_card:null,
-            second_driver:null,
-            customs_card:null,
+            vehicle_id: '',
+            direction_id: '',
+            delivery_date: '',
+            expect_return_date: '',
+            expect_complete_delivery_date: '',
+            second_driver_id: '',
+            driver_id: '',
         },
         orders: orders,
+        drivers: drivers,
         vehicles: vehicles,
+        directions: directions,
         selected_orders: []
     },
 
     methods: {
+        disableDate(date) {
+            return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
+        },
         selectCompartment(index)
         {
             const order = this.filtered_orders[index];
 
-            if(!this.selected_track_info) {
-                Vue.set(this.data, 'vehicle_id', order.vehicle_id);
-                $('.truck-select2').val(order.vehicle_id).trigger('change');
-            }
+            console.log("order", order)
+            // if(!this.selected_track_info) {
+            //     Vue.set(this.data, 'vehicle_id', order.vehicle_id);
+            //     $('.truck-select2').val(order.vehicle_id).trigger('change');
+            // }
 
-            if(order.main_direction_id != this.data.direction_id) {
-                Vue.set(this.data, 'direction_id', order.main_direction_id);
-                $('.direction-select2').val(order.main_direction_id).trigger('change');
-            }
+            // if(order.main_direction_id != this.data.direction_id) {
+            //     Vue.set(this.data, 'direction_id', order.main_direction_id);
+            //     $('.direction-select2').val(order.main_direction_id).trigger('change');
+            // }
 
             const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == order.compartment_amount);
             compartment.is_selected = true;
@@ -50,11 +65,6 @@ createPrepareDeliver = new Vue({
             const delivery_date =  $('#deliveryDate').val();
             const expected_date =  $('#expectedDate').val();
             const expected_completed_delivery_date= $('#expected_completed_delivery_date').val();
-
-            // if(!delivery_date || !expected_date || !this.selected_orders.length) {
-                // alert('Please fill all field and Order to delivery');
-             //   return false;
-            // }
             this.$validator.validateAll().then((result) => {
                 if(result) {
                     axios.post(url+"/delivery/store",{
@@ -134,20 +144,14 @@ createPrepareDeliver = new Vue({
     },
 
     watch: {
-        'data.vehicle_id'(newValue, oldValue) {
-            if(oldValue != null) {
-                const vehicle = this.vehicles.find(vehicle => vehicle.id  == oldValue);
+        // 'data.vehicle_id'(newValue, oldValue) {
+        //     if(oldValue != null) {
+        //         const vehicle = this.vehicles.find(vehicle => vehicle.id  == oldValue);
 
-                vehicle.compartments.forEach(compartment => {
-                    compartment.is_selected = false;
-                });
-            }
-        },
-
-        selected_orders()
-        {
-            $('.truck-select2').prop('disabled', this.selected_orders.length);
-            $('.direction-select2').prop('disabled', this.selected_orders.length);
-        }
+        //         vehicle.compartments.forEach(compartment => {
+        //             compartment.is_selected = false;
+        //         });
+        //     }
+        // },
     }
 });

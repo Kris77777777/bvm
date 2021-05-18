@@ -25,11 +25,13 @@ new Vue({
             location_id: booking.customer_location_id
         },
         vehicle_id: booking.vehicle_id,
+        note: booking.note,
         vehicles: vehicles,
     },
     mounted() {
         this.locations = stations.filter(station => station.customer_id === this.customer_id);
-
+        //Initial get compartments by vehicle when loading page
+        this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
     },
     methods:{
         getCustomerPhoneNumber() {
@@ -37,7 +39,7 @@ new Vue({
             this.phone_number = customer ? customer.phone_number : ''
         },
         disableDate(date) {
-            return date < new Date();
+            return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
         },
         submit(){
             axios.post(`/booking/${booking.id}/update`,{
@@ -47,7 +49,8 @@ new Vue({
                 'booking_date':this.booking_date,
                 'phone_number':this.phone_number,
                 'product_compartments':this.product_compartments,
-                'status': this.status
+                'status': this.status,
+                'note': this.note
             }).then(res => {
                 if(res.data.success) {
                     window.location.replace('/booking');
@@ -96,8 +99,6 @@ new Vue({
                     }
                 });
             }
-
-            this.resetSelect2Options($('.compartment-select2'));
         },
 
         showProductName(product_id)
@@ -155,14 +156,7 @@ new Vue({
                 return '';
             }
 
-            return compartment.license_plate + ' - ' + compartment.name + ' - ' +  compartment.amount;
-        },
-
-        resetSelect2Options(target)
-        {
-            var select2Instance = target.data('select2');
-            var resetOptions = select2Instance.options.options;
-            target.select2('destroy').select2(resetOptions)
+            return compartment.license_plate + ' - ' + compartment.name_with_amount;
         },
 
         clearProductCompartment()
@@ -170,11 +164,6 @@ new Vue({
             this.temp_product_compartment = {
                 location_id: booking.customer_location_id
             };
-
-            $('.product-select2').val(null).trigger('change');
-            const compartment_select2 = $('.compartment-select2');
-            compartment_select2.val(null).trigger('change');
-            this.resetSelect2Options(compartment_select2);
         },
 
         showDirectionLocation(location_id)
@@ -185,29 +174,12 @@ new Vue({
             return location.location_direction;
         },
         getVehicleCompartments() {
-            this.clearProductCompartment()
-
+            this.compartments = []
+            if(this.vehicle_id) {
+                this.product_compartments = []
+            }
+            
             return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
         }
     },
-
-    computed: {
-        filtered_compartments()
-        {
-            return this.compartments.filter(compartment => {
-                if(this.product_compartments.findIndex(item => item.compartment_id === compartment.id) !== -1) {
-                    return false;
-                }
-
-                if(!this.locations || (!compartment.original_direction_id && !compartment.direction_id)) return true;
-
-                const location = this.locations.find(location => location.id === this.temp_product_compartment.location_id);
-
-                if(!location) {
-                    return true;
-                }
-                return compartment.original_direction_id === location.direction_id || compartment.direction_id === location.direction_id;
-            });
-        }
-    }
 });
