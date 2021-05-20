@@ -94,7 +94,7 @@
                                <td class="td">{{ $data->firstItem() + $key }}</td>
                                <td class="td">{{ $list->customer->name ?? 'N/A' }}</td>
                                <td class="td">{{ $list->booking_date ?? 'N/A' }}</td>
-                               <td class="td">{{ $list->expected_at ?? 'N/A' }}</td>
+                               <td class="td">{{ $list->expect_delivery_date ?? 'N/A' }}</td>
                                <td class="td">
                                     @if($list->status == 'approved')
                                         <button disabled="disabled" class="btn btn-info">Approved</button>

@@ -5,7 +5,9 @@ use DB;
 use Exception;
 use App\Model\User;
 use App\Model\Order;
+use App\Core\DateLib;
 use App\Model\Driver;
+use App\Model\Product;
 use App\Model\Delivery;
 use App\Model\Tracking;
 use App\Model\Direction;
@@ -50,14 +52,24 @@ class DeliveryController extends Controller
     public function create()
     {
         $directions = MainRoute::with('routes')->get();
+        $products = Product::select('id', 'name', 'qty', 'reserved_qty')
+                    ->with('inventory_trackings')
+                    ->get()
+                    ->map(function($product) {
+                        $available_qty = $product->qty - $product->inventory_trackings->sum('qty') - $product->reserved_qty;
+                        return [
+                            'id' => $product->id,
+                            'name' => $product->name,
+                            'available_qty' => $available_qty
+                        ];
+                    });
 
-        $drivers = Driver::all(['id', 'first_name', 'last_name'])->filter(function($driver) {
-                        return $driver->getMeta('is_active');
-                    })
+        $drivers = Driver::all(['id', 'first_name', 'last_name', 'vehicle_id'])
                     ->map(function ($driver){
                         return (object) [
                             'id' => $driver->id,
-                            'name' => $driver->first_name.' '.$driver->last_name
+                            'name' => $driver->first_name.' '.$driver->last_name,
+                            'vehicle_id' => $driver->vehicle_id ?? ''
                         ];
                     });
 
@@ -90,8 +102,8 @@ class DeliveryController extends Controller
                                                             'compartment_name' => $order->compartment->name ?? null,
                                                             'compartment_amount' => $order->compartment->amount ?? null,
                                                             'product_name' => $order->product->name ?? null,
-                                                            'booking_date' => formatDateTime($order->booking->created_at ?? null),
-                                                            'booking_expected_at' => formatDateTime($order->booking->expected_at ?? null),
+                                                            'booking_date' => formatDate($order->booking->created_at ?? null),
+                                                            'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
                                                             'customer_name' => $order->location->customer->name ?? null,
                                                             'status' => $order->status
                                                         ];
@@ -107,6 +119,7 @@ class DeliveryController extends Controller
                 'orders', 
                 'vehicles', 
                 'vehicles_availability',
+                'products',
                 'drivers'));
     }
 
@@ -118,16 +131,31 @@ class DeliveryController extends Controller
 
             $delivery = Delivery::create([
                 'vehicle_id' => $request->vehicle_id,
-                'driver_id' => $vehicle->driver->id ?? null,
-                'delivery_date' =>  formatDateTimeBack($request->delivery_date),
-                'expected_date' =>formatDateTimeBack($request->expected_date),
-                'description' =>$request->description,
-                'second_driver'=>$request->second_driver,
-                'seal_number' => $request->seal_number,
-                'warehouse_export_card' => $request->warehouse_export_card,
-                'customs_card' => $request->customs_card,
-                'expected_completed_delivery_date' => formatDateTimeBack($request->expected_completed_delivery_date)
+                'driver_id' => $request->driver_id ?? '',
+                'product_id' => $request->product_id ?? '',
+                'delivery_date' => checkValidDate($request->delivery_date) ? DateLib::convertDateFromString($request->delivery_date) : '',
+                'expect_return_date' => checkValidDate($request->expect_return_date) ? DateLib::convertDateFromString($request->expect_return_date) : '',
+                'description' => $request->description,
+                'second_driver_id'=> $request->second_driver_id,
+                'second_driver_mission_allowance' => $request->second_driver_mission_allowance,
+                'fuel_for_mission' => $request->fuel_for_mission,
+                'mission_allowance' => $request->mission_allowance,
+                'trip_order' => $request->trip_order,
+                'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : ''
             ]);
+
+            //Product tracking
+            if($request->fuel_for_mission > 0) {
+                $product_inventory_trackings[] = [
+                    'product_id' => $request->product_id,
+                    'qty' => -$request->fuel_for_mission,
+                    'note' => 'From mission allowance of delivery id:' . $delivery->id,
+                    'is_can_confirm' => 0,
+                    'able_id' => $delivery->id,
+                    'able_type' => Delivery::class
+                ];
+                ProductInventoryTracking::create($product_inventory_trackings);
+            }
 
             foreach ($request->selected_orders as $order) {
                 $order = Order::where('booking_id', $order['booking_id'])->where('compartment_id', $order['compartment_id'])->whereNull('delivery_id')->first();
@@ -197,6 +225,7 @@ class DeliveryController extends Controller
         $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue', 'feedbacks.user')->findOrFail($id, ['id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description','seal_number', 'warehouse_export_card', 'customs_card', 'expected_completed_delivery_date','second_driver']);
 
         $directions = MainRoute::with('routes')->get();
+        $products = Product::select('id', 'name')->whereStatus('approved')->get();
 
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
 
@@ -206,7 +235,8 @@ class DeliveryController extends Controller
                     ->map(function ($driver){
                         return (object) [
                             'id' => $driver->id,
-                            'name' =>$driver->first_name.' '.$driver->last_name
+                            'name' => $driver->first_name.' '.$driver->last_name,
+                            'vehicle_id' => $driver->vehicle_id ?? ''
                         ];
                     });
 
@@ -241,8 +271,8 @@ class DeliveryController extends Controller
                                                                 'compartment_name' => $order->compartment->name ?? null,
                                                                 'compartment_amount' => $order->compartment->amount ?? null,
                                                                 'product_name' => $order->product->name ?? null,
-                                                                'booking_date' => formatDateTime($order->booking->created_at ?? null),
-                                                                'booking_expected_at' => formatDateTime($order->booking->expected_at ?? null),
+                                                                'booking_date' => formatDate($order->booking->created_at ?? null),
+                                                                'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
                                                                 'customer_name' => $order->booking->customer->name ?? null,
                                                                 'status' => $order->status
                                                             ];
@@ -320,6 +350,7 @@ class DeliveryController extends Controller
                 'vehicles_availability', 
                 'trackings', 
                 'trip_issues',
+                'products',
                 'drivers'));
     }
 
@@ -370,16 +401,17 @@ class DeliveryController extends Controller
 
             $delivery->update([
                 'vehicle_id' => $request->vehicle_id,
-                'driver_id' => DriverVehicleModel::where('vehicle_id', $request->vehicle_id)->first()->driver_id ?? null,
-                'delivery_date' => formatDateTimeBack($request->delivery_date),
-                'expected_date' => formatDateTimeBack($request->expected_date),
+                'driver_id' => $vehicle->driver->id ?? null,
+                'delivery_date' => checkValidDate($request->delivery_date) ? DateLib::convertDateFromString($request->delivery_date) : '',
+                'expect_return_date' => checkValidDate($request->expect_return_date) ? convertDateFromString($request->expect_return_date) : '',
                 'description' => $request->description,
-                'direction_id' => $direction_id,
-                'second_driver'=>$request->second_driver,
-                'seal_number' => $request->seal_number,
+                'second_driver_id'=> $request->second_driver_id,
+                'second_driver_mission_allowance' => $request->second_driver_mission_allowance,
                 'warehouse_export_card' => $request->warehouse_export_card,
-                'customs_card' => $request->customs_card,
-                'expected_completed_delivery_date' => formatDateTimeBack($request->expected_completed_delivery_date)
+                'fuel_for_mission' => $request->fuel_for_mission,
+                'mission_allowance' => $request->mission_allowance,
+                'trip_order' => $request->trip_order,
+                'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : ''
             ]);
 
             DB::commit();

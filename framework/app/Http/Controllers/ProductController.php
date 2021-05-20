@@ -43,8 +43,7 @@ class ProductController extends Controller
             $product = Product::create([
                 'name' => $request->name,
                 'description' => $request->description,
-                'price' => $request->price,
-                'status' => true,
+                'price' => $request->price
             ]);
 
             if(filled($request->image)) {
@@ -74,8 +73,11 @@ class ProductController extends Controller
     public function edit($id)
     {
         $product = Product::with('inventory_trackings')->where('id', $id)->first();
+
+        if(!$product) {
+            return $this->showNotFound();
+        }
         $product->image = asset($product->image);
-        $product->booked_qty = 0; //It's static
 
         return view('products.edit', compact('product'));
     }

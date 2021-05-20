@@ -38,8 +38,8 @@
  *
  * @apiExample {curl} Example usage:
 {
-    "phone_number" : "0137474854",
-    "password" : "password"
+    "phone_number" : "0962201242",
+    "password" : "12345678"
 }
  *
  * @apiErrorExample  Response (example):
@@ -53,15 +53,14 @@
 {
     "success": true,
     "data": {
-        "access_token": "503d0767ac50500bca1e0b840afe03eea9726230142a70a9179a3e11d71a9a9b",
-        "expired_date": 1592621234,
+        "access_token": "2b2a092c22e1d0d39bc3e7c9dd8313e1b103e7cfd14c613712368b896e744999",
+        "expired_date": 1637375620,
         "driver": {
-            "id": 3,
-            "name": "Urielle Compton",
-            "email": "segorow@mailinator.com",
-            "address": "Facere non dolorem t",
-            "phone_number": "753",
-            "gender": "Male"
+            "id": 1,
+            "name": "sross viechq",
+            "phone_number": "0962201242",
+            "gender": "male",
+            "image": "http://bvm-dev.me/uploads/91834eef-935c-46ba-8c57-16cef69a33ac.png"
         }
     }
 }

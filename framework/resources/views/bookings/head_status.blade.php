@@ -19,11 +19,11 @@
                                         <div class="info-box-content" style="margin-left: 10px">
                                             <span class="info-box-text text-center" style=" display: block;"><b>{{ $product->name }}</b></span>
                                             <span class="info-box-text" style="white-space: pre-line; display: inline;">
-                                                Physical stock: <b>{{ number_format($product->qty,'2','.',',') }}</b>
-                                                Stock Booked for Delivery: <b>{{ number_format($product->inventory_trackings->sum('qty'),'2','.',',') }}</b>
-                                                Available stock: <b>{{ number_format(($product->qty + $product->inventory_trackings->sum('qty') - $product->reserved_qty),'2','.',',') }}</b>
-                                                Reserve stock: <b>{{ number_format($product->reserved_qty,'2','.',',') }}</b>
-                                                Physical Stock Adjustment: <b>{{number_format($product->inventory_trackings->sum('qty'),'2','.',',')}}</b>
+                                                Physical stock: <b>{{ number_format($product->physical_qty, '2','.',',') }}</b>
+                                                Stock Booked for Delivery: <b>{{ number_format($product->booked_qty, '2','.',',') }}</b>
+                                                Available stock: <b>{{ number_format($product->available_qty, '2','.',',') }}</b>
+                                                Reserve stock: <b>{{ number_format($product->reserved_qty, '2','.',',') }}</b>
+                                                Physical Stock Adjustment: <b>{{number_format($product->adjustment_qty, '2','.',',')}}</b>
                                             </span>
                                         </div>
                                     </div>

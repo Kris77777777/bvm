@@ -19,8 +19,10 @@ class CreateProductsTable extends Migration
             $table->decimal('price', 10, 2)->default(0);
             $table->bigInteger('qty')->default(0);
             $table->bigInteger('reserved_qty')->default(0);
+            $table->bigInteger('booked_qty')->default(0);
+            $table->bigInteger('available_qty')->default(0);
             $table->text('description')->nullable();
-            $table->boolean('status')->default(1);
+            $table->char('status', 15)->default('pending');
             $table->string('image')->nullable();
             $table->softDeletes();
             $table->timestamps();

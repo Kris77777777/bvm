@@ -58,7 +58,7 @@ class BookingController extends Controller
                                 ->orderBy('compartments_count', 'desc')
                                 ->get();
 
-        $products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->where('status', 1)->get();
+        $products = Product::getProductInventory();
 
         return view('bookings.index',compact(
                 'data', 
@@ -69,11 +69,10 @@ class BookingController extends Controller
 
     public function create()
     {
-        $products = Product::with(['inventory_trackings' => function($q) { 
-                $q->where('status', 'pending'); 
-            }])->where('status', 1)->get();
+        $products = Product::getProductInventory();
         $vehicles = VehicleModel::withCount('compartments')
             ->approved()
+            ->whereHas('driver')
             ->with('driver')
             ->with(['compartments' => function($q) {
                 $q->where('is_booked', false);
@@ -198,7 +197,16 @@ class BookingController extends Controller
                             $q->where('status', 'pending');
                         }])->find($key);
 
-                        if ($product->qty + $product->inventory_trackings->sum('qty') - $product->reserved_qty - $amount < 0) $product_names[] = $product->name;
+                        if($amount > $product->available_qty) {
+                            $product_names[] = $product->name;
+                        } else {
+                            $product->update([
+                                'booked_qty' => $amount + $product->booked_qty,
+                                // 'available_qty' => 
+                            ]);
+                        }
+                        if($amount < $product->available_qty);
+                        // if ($product->qty + $product->inventory_trackings->sum('qty') - $product->reserved_qty - $amount < 0) $product_names[] = $product->name;
                     }
                     if (count($product_names)) return $this->fail('Product do not has enough stock (' . implode(' and ', $product_names) . ').', 200);
                 }
@@ -241,10 +249,9 @@ class BookingController extends Controller
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
 
         $customers = Customer::all();
-
-        $products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->where('status', 1)->get();
-
+        $products = Product::getProductInventory();
         $vehicles = VehicleModel::withCount('compartments')
+            ->whereHas('driver')
             ->with('driver', 'compartments')
             ->orderBy('compartments_count', 'desc')
             ->get();

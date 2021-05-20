@@ -150,7 +150,7 @@
                                             </td>
                                             <td>@{{ order.customer_name }}</td>
                                             <td>@{{ order.booking_date }}</td>
-                                            <td>@{{ order.booking_expected_at }}</td>
+                                            <td>@{{ order.expect_delivery_date }}</td>
                                             <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
                                             <td>
                                                 <button class="btn btn-danger" @click="removeSelectCompartment(index)">
@@ -190,6 +190,7 @@
         const vehicles = <?php echo json_encode($vehicles) ?>;
         const directions = <?php echo json_encode($directions) ?>;
         const drivers = <?php echo json_encode($drivers) ?>;
+        const products = <?php echo json_encode($products) ?>;
         let createPrepareDeliver;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

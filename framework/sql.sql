@@ -100,4 +100,5 @@ ALTER TABLE `vehicle_inspections`
 ALTER TABLE `vehicle_inspections` ADD `type` VARCHAR(255) NULL DEFAULT NULL AFTER `vehicle_id`;
 
 /**==================== 17-05-2021 ================*/
-ALTER TABLE `products` ADD `booked_qty` BIGINT NOT NULL DEFAULT '0' AFTER `reserved_qty`;
+ALTER TABLE `products` ADD `booked_qty` BIGINT NOT NULL DEFAULT '0' AFTER `reserved_qty`, 
+    ADD `available_qty` BIGINT NOT NULL DEFAULT '0' AFTER `booked_qty`;

@@ -14,11 +14,13 @@ class DriverMobileResource extends JsonResource
      */
     public function toArray($request)
     {
-        return $this->only('id', 'name', 'email') + [
-            'address' => $this->getMeta('address'),
-            'phone_number' => $this->phone_number,
-            'gender' => !$this->getMeta('gender') ? 'Female' : 'Male',
-            'driver_image' => $this->getMeta('driver_image') ? url('uploads/'.$this->getMeta('driver_image')) : null
-       ];
+        return $this->only(
+            'id',
+            'name',
+            'phone_number',
+            'gender'
+        ) + [
+            'image' => $this->image ? url($this->image) : '',
+        ];
     }
 }

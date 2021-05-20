@@ -61,23 +61,6 @@
     </div>
 
     <div class="col-md-6">
-        <label class="form-label" for="second_driver">Second Driver
-            <span style="color: red">*</span>
-        </label>
-        <single-select
-            id="second_driver"
-            data-vv-as="Second Driver"
-            v-model="data.second_driver_id"
-            :options="drivers"
-            label="driver"
-            name="second_driver"
-            placeholder="Select Second Driver"
-            track-by="id"
-            :custom-label-fields="['name']"
-        ></single-select>
-    </div>
-
-    <div class="col-md-6">
         <label class="form-label" for="delivery_date">Delivery Date
             <span style="color: red">*</span>
         </label>
@@ -133,6 +116,107 @@
 
         <span class="text-danger"> @{{errors.first('expect_return_date')}} </span>
     </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="second_driver">Second Driver
+        </label>
+        <single-select
+            id="second_driver"
+            data-vv-as="Second Driver"
+            v-model="data.second_driver_id"
+            :options="second_drivers"
+            label="driver"
+            name="second_driver"
+            placeholder="Select Second Driver"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="second_driver_mission_allowance">Second Driver Mission Allowance</label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text">
+                    <i class="fa fa-usd"></i>
+                </span>
+            </div>
+            <input type="text" 
+                id="second_driver_mission_allowance"
+                class="form-control"
+                data-vv-as="Second Driver Mission Allowance"
+                v-model="data.second_driver_mission_allowance"
+                name="second_driver_mission_allowance"
+                v-validate="'decimal'">
+
+        </div>
+
+        <span class="text-danger"> @{{errors.first('second_driver_mission_allowance')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="fuel_for_mission">Fuel for Mission</label>
+        <input type="text" 
+                id="fuel_for_mission"
+                class="form-control"
+                data-vv-as="Fuel for Mission"
+                v-model="data.fuel_for_mission"
+                name="fuel_for_mission"
+                v-validate="'numeric'">
+
+        <span class="text-danger"> @{{errors.first('fuel_for_mission')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="product">Product
+        </label>
+        <single-select
+            id="product"
+            data-vv-as="Product"
+            v-model="data.product_id"
+            :options="products"
+            label="product"
+            name="product"
+            placeholder="Select Product"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('product')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="mission_allowance">Mission Allowance</label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text">
+                    <i class="fa fa-usd"></i>
+                </span>
+            </div>
+            <input type="text" 
+                id="mission_allowance"
+                class="form-control"
+                data-vv-as="Mission Allowance"
+                v-model="data.mission_allowance"
+                name="mission_allowance"
+                v-validate="'decimal'">
+        </div>
+
+        <span class="text-danger"> @{{errors.first('mission_allowance')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="trip_order">Trip Order</label>
+        <input type="text" 
+                id="trip_order"
+                class="form-control"
+                data-vv-as="Trip Order"
+                v-model="data.trip_order"
+                name="trip_order"
+                v-validate="'numeric|min:1'">
+
+        <span class="text-danger"> @{{errors.first('trip_order')}} </span>
+    </div>
 </div>
 
 
@@ -167,7 +251,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(order, index) in selected_orders">
+            <tr v-for="(order, index) in filtered_orders">
                 <td>@{{ index + 1 }}</td>
                 <td>@{{ order.booking_id }}</td>
                 <td>@{{ order.direction }}</td>
@@ -177,18 +261,18 @@
                 </td>
                 <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
                 <td>@{{ order.booking_date }}</td>
-                <td>@{{ order.booking_expected_at }}</td>
+                <td>@{{ order.expect_delivery_date }}</td>
                 <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
                 <td>
                     <button class="btn btn-success" type="button" 
                         @click="selectCompartment(index)"
-                        v-if="data.vehicle_id || vehicles.find(vehicle => vehicle.id == order.vehicle_id)">
+                        v-if="data.vehicle_id">
                         Select
                     </button>
                 </td>
             </tr>
 
-            <tr v-show="orders.length">
+            <tr v-show="filtered_orders.length == 0">
                 <td colspan="9999" class="text-center">No record</td>
             </tr>
             </tbody>

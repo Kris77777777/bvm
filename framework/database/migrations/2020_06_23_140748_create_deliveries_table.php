@@ -17,13 +17,20 @@ class CreateDeliveriesTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('vehicle_id');
             $table->unsignedBigInteger('driver_id');
+            $table->unsignedBigInteger('second_driver_id')->nullable();
             $table->unsignedBigInteger('direction_id');
-            $table->dateTime('delivery_date')->nullable();
-            $table->dateTime('expected_date')->nullable();
-            $table->string('status')->default('preparation');
+            $table->date('delivery_date')->nullable();
+            $table->date('expect_return_date')->nullable();
+            $table->date('expect_complete_delivery_date')->nullable();
+            $table->char('status', 15)->default('preparation');
             $table->text('description')->nullable();
-            $table->softDeletes();
+            $table->decimal('second_driver_mission_allowance', 10, 2)->default(0);
+            $table->integer('fuel_for_mission')->default(0);
+            $table->integer('product_id')->nullable();
+            $table->decimal('mission_allowance', 10, 2)->default(0);
+            $table->integer('trip_order')->default(1);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

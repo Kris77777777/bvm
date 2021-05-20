@@ -16,15 +16,17 @@ class Delivery extends Model
         'vehicle_id', 
         'driver_id', 
         'direction_id', 
+        'product_id',
         'delivery_date', 
-        'expected_date',
         'status', 
-        'description', 
-        'seal_number', 
-        'warehouse_export_card', 
-        'second_driver', 
-        'customs_card',
-        'expected_completed_delivery_date',
+        'description',
+        'second_driver_id',
+        'expect_complete_delivery_date',
+        'expect_return_date',
+        'trip_order',
+        'second_driver_mission_allowance',
+        'fuel_for_mission',
+        'mission_allowance'
     ];
 
     public function orders()

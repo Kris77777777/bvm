@@ -75,7 +75,11 @@ class ProductBalanceController extends Controller
 
                 if($product) {
                     $product->update([
-                        'qty' => $product->qty + $product_inventory_tracking->qty
+                        'qty' => $product->qty + $product_inventory_tracking->qty,
+                    ]);
+
+                    $product->update([
+                        'available_qty' => $product->qty - ($product->booked_qty + $product->reserved_qty)
                     ]);
                 }
             }
@@ -109,7 +113,11 @@ class ProductBalanceController extends Controller
             if($request->reserved_qty < 0) return $this->fail('Reserve stock can not less than 0', 200);
 
             $product->update([
-                'reserved_qty' => $request->reserved_qty
+                'reserved_qty' => $request->reserved_qty,
+            ]);
+
+            $product->update([
+                'available_qty' => $product->qty - ($product->booked_qty + $product->reserved_qty)
             ]);
 
             session()->put('success', 'Reserve stock update successfully');

@@ -10,14 +10,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Driver extends Authenticatable
 {
-    use Metable;
+    // use Metable;
     use SoftDeletes;
     use Notifiable;
     use DriverTrait;
 
     protected $dates = ['deleted_at'];
 
-    protected $metaTable = 'driver_metas'; //optional.
+    // protected $metaTable = 'driver_metas'; //optional.
 
     protected $fillable = [
         'first_name', 
@@ -76,9 +76,20 @@ class Driver extends Authenticatable
         return "{$this->first_name} {$this->last_name}";
     }
 
+    public function setPasswordAttribute($value)
+    {
+        return $this->attributes['password'] = bcrypt($value);
+    }
+
     protected function getMetaKeyName() {
         return 'driver_id'; // The parent foreign key
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
 
     public function driver_data() {
         return $this->hasMany("App\Model\DriverMeta", 'driver_id', 'id')->withTrashed();
