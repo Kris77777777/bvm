@@ -42,8 +42,10 @@ const customer = new Vue({
     if(data.emails.length <= 0) {
         this.addEmail()
     }
-  },
-  methods: {
+
+    this.setValueSpecificType()
+},
+methods: {
     disableDate(date) {
         return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
     },
@@ -183,13 +185,35 @@ const customer = new Vue({
     getWholesalerName() {
         let wholesaler = wholesalers.filter(x=>x.id == this.data.wholesaler_id);
         this.data.wholesaler_name = wholesaler[0].name || ''
+    },
+    setValueSpecificType(){
+        if(this.data.customer_type == 'individual_customer') {
+            this.data.gender = 'male'
+            this.data.registration_number = ''
+            this.data.patent_number = ''
+            this.data.represent_legal_id_type = ''
+            this.data.represent_legal_id_number = ''
+            this.data.represent_legal_id_date = ''
+            this.data.represent_legal_id_expiry_date = ''
+            this.data.entity_name = ''
+            this.data.representative_full_name = ''
+        }
+
+        if(this.data.customer_type == 'entity_customer') {
+            this.data.first_name = ''
+            this.data.last_name = ''
+            this.data.id_type = ''
+            this.data.id_number = ''
+            this.data.id_issued_date = ''
+            this.data.id_expiry_date = ''
+        }
     }
 },
     watch: {
         'data.customer_type': function() {
             this.errors.clear()
 
-            this.data.gender = this.data.customer_type == 'individual_customer' ? 'male' : ''
+            this.setValueSpecificType()
         },
 
         'data.id_expiry_date': function() {
@@ -215,5 +239,12 @@ const customer = new Vue({
                 this.id_date_error = ''
             }
         },
+        'data.customer_category_id': function(val) {
+            if(val && val == 1) {
+                this.data.wholesaler_id = ''
+                this.data.wholesaler_name = ''
+                this.data.customer_location_code = ''
+            }
+        }
     }
 });

@@ -471,7 +471,7 @@
             <span class="text-danger"> @{{errors.first('category')}} </span>
         </div>
 
-        <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id != 1">
+        <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
             <label for="wholesaler">Wholesaler<span style="color: red">*</span></label>
 
             <single-select
@@ -491,7 +491,7 @@
             <span class="text-danger"> @{{errors.first('wholesaler')}} </span>
         </div>
 
-        <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id != 1">
+        <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
             <label for="customer_location_code">Customer Location Code</label>
             <input type="text" 
                     id="customer_location_code"
@@ -598,6 +598,4 @@
                 width="100%"
                 v-if="customer_reference || data.customer_reference"/>
         </div>
-
-        
     </div>
