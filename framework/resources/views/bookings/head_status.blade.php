@@ -21,7 +21,7 @@
                                             <span class="info-box-text" style="white-space: pre-line; display: inline;">
                                                 Physical stock: <b>{{ number_format($product->physical_qty, '2','.',',') }}</b>
                                                 Stock Booked for Delivery: <b>{{ number_format($product->booked_qty, '2','.',',') }}</b>
-                                                Available stock: <b>{{ number_format($product->available_qty, '2','.',',') }}</b>
+                                                Available stock: <b>{{ number_format($product->physical_qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty), '2','.',',') }}</b>
                                                 Reserve stock: <b>{{ number_format($product->reserved_qty, '2','.',',') }}</b>
                                                 Physical Stock Adjustment: <b>{{number_format($product->adjustment_qty, '2','.',',')}}</b>
                                             </span>

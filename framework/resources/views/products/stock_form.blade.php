@@ -14,8 +14,12 @@
                     <td>@{{ data.booked_qty }}</td>
                 </tr>
                 <tr>
+                    <th width="350px">@lang('fleet.total_stock_booked')</th>
+                    <td>@{{ data.total_booked_qty }}</td>
+                </tr>
+                <tr>
                     <th width="350px">@lang('fleet.available_stock')</th>
-                    <td>@{{ data.available_qty }}</td>
+                    <td>@{{ data.available_qty }}</td> 
                 </tr>
                 <tr>
                     <th width="350px">@lang('fleet.reserve_stock')<b style="color:red;">*</b>

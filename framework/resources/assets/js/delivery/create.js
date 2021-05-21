@@ -63,7 +63,7 @@ new Vue({
                 } else {
                     $.confirm({
                         title: 'Message!',
-                        content: 'Can not delivery!',
+                        content: res.data.message,
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {

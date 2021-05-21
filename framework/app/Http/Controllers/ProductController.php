@@ -58,7 +58,7 @@ class ProductController extends Controller
             return $this->fail($e->getMessage());
         }
     }
-
+ 
     public function destroy($id)
     {
         try {

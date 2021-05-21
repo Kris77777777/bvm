@@ -21,7 +21,8 @@ class Product extends Model
         'qty', 
         'reserved_qty',
         'booked_qty',
-        'available_qty',
+        'mission_qty',
+        'total_booked_qty',
         'price'
     ];
 
@@ -81,8 +82,9 @@ class Product extends Model
                             'name' => $product->name,
                             'physical_qty' => $product->qty ?? 0,
                             'booked_qty' => $product->booked_qty ?? 0,
+                            'total_booked_qty' => $product->total_booked_qty ?? 0,
                             'reserved_qty' => $product->reserved_qty ?? 0,
-                            'available_qty' => $product->available_qty ?? 0,
+                            'mission_qty' => $product->mission_qty ?? 0,
                             'adjustment_qty' => $product->inventory_trackings()->where('status', 'pending')->get()->sum('qty') ?? 0,
                             'image' => $product->image ?? ''
                         ];                       

@@ -4,8 +4,9 @@ new Vue({
         data: {
             qty: data.qty,
             reserved_qty: data.reserved_qty,
-            available_qty: data.available_qty,
+            available_qty: 0,
             booked_qty: data.booked_qty,
+            total_booked_qty: data.total_booked_qty || 0,
             adjustment: {
                 product_id: data.id,
                 qty: '',
@@ -18,7 +19,7 @@ new Vue({
     },
     methods: {
         calculateStock() {
-            // this.data.available_qty = parseInt(this.data.qty) - (parseInt(this.data.booked_qty) + parseInt(this.data.reserved_qty))
+            this.data.available_qty = parseInt(this.data.qty) - (parseInt(this.data.total_booked_qty) + parseInt(this.data.reserved_qty) + parseInt(data.mission_qty))
         },
         save() {
             axios.post(`/product/balance/store`, this.data.adjustment)

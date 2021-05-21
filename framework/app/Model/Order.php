@@ -69,6 +69,11 @@ class Order extends Model
         return $this->morphMany(Feedback::class, 'from');
     }
 
+    public function product_trackings()
+    {
+        return $this->morphMany(ProductInventoryTracking::class, 'productTrackable', 'able_type','able_id');
+    }
+
     public function location()
     {
         return $this->belongsTo(Station::class, 'customer_location_id', 'id');

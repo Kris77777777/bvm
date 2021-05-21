@@ -145,7 +145,19 @@ class DeliveryController extends Controller
             ]);
 
             //Product tracking
+            $product_inventory_trackings = [];
             if($request->fuel_for_mission > 0) {
+                $product = Product::find($request->product_id);
+                $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
+                if($request->fuel_for_mission > $available_qty) {
+
+                    return $this->fail('Product is not enough stock (' . $product->name . ').');
+                } 
+                $mission_qty = $request->fuel_for_mission + $product->mission_qty;
+                $product->update([
+                    'mission_qty' => $mission_qty
+                ]);
+
                 $product_inventory_trackings[] = [
                     'product_id' => $request->product_id,
                     'qty' => -$request->fuel_for_mission,
@@ -154,7 +166,8 @@ class DeliveryController extends Controller
                     'able_id' => $delivery->id,
                     'able_type' => Delivery::class
                 ];
-                ProductInventoryTracking::create($product_inventory_trackings);
+
+                ProductInventoryTracking::insert($product_inventory_trackings);
             }
 
             foreach ($request->selected_orders as $order) {

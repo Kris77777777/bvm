@@ -5,6 +5,7 @@ use DB;
 use Exception;
 use App\Model\User;
 use App\Model\Order;
+use App\Core\DateLib;
 use App\Model\Booking;
 use App\Model\Product;
 use App\Model\Station;
@@ -123,8 +124,8 @@ class BookingController extends Controller
 
             $booking = Booking::create([
                 'customer_id'=>$request->customer_id,
-                'expect_delivery_date'=>formatDateTimeBack($request->expected_at),
-                'booking_date'=>formatDateTimeBack($request->booking_date),
+                'expect_delivery_date' => DateLib::convertDateFromString($request->expected_at),
+                'booking_date' => DateLib::convertDateFromString($request->booking_date),
                 'phone_number' => $request->phone_number,
                 'vehicle_id' => $request->vehicle_id,
                 'note' => $request->note,
@@ -157,6 +158,7 @@ class BookingController extends Controller
                     'product_id' => $product_compartment['product_id'],
                     'customer_location_id' => $product_compartment['location_id'],
                     'direction_id' => $product_compartment['main_direction_id'],
+                    'amount' => $compartment->amount
                 ];
             }
 
@@ -197,16 +199,16 @@ class BookingController extends Controller
                             $q->where('status', 'pending');
                         }])->find($key);
 
-                        if($amount > $product->available_qty) {
+                        $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
+
+                        if($amount > $available_qty) {
                             $product_names[] = $product->name;
                         } else {
                             $product->update([
                                 'booked_qty' => $amount + $product->booked_qty,
-                                // 'available_qty' => 
+                                'total_booked_qty' => $amount + $product->booked_qty,
                             ]);
                         }
-                        if($amount < $product->available_qty);
-                        // if ($product->qty + $product->inventory_trackings->sum('qty') - $product->reserved_qty - $amount < 0) $product_names[] = $product->name;
                     }
                     if (count($product_names)) return $this->fail('Product do not has enough stock (' . implode(' and ', $product_names) . ').', 200);
                 }
@@ -319,8 +321,8 @@ class BookingController extends Controller
 
             $booking->update([
                 'customer_id'=>$request->customer_id,
-                'expect_delivery_date'=>formatDateTimeBack($request->expected_at),
-                'booking_date'=>formatDateTimeBack($request->booking_date),
+                'expect_delivery_date' => DateLib::convertDateFromString($request->expected_at),
+                'booking_date' => DateLib::convertDateFromString($request->booking_date),
                 'phone_number' => $request->phone_number,
                 'vehicle_id' => $request->vehicle_id,
                 'note' => $request->note,
@@ -357,9 +359,21 @@ class BookingController extends Controller
                     'product_id' => $product_compartment['product_id'],
                     'customer_location_id' => $product_compartment['location_id'],
                     'direction_id' => $product_compartment['main_direction_id'],
+                    'amount' => $compartment->amount
                 ];
             }
+            
+            foreach($booking->orders as $order) {
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
 
+                $order->product_trackings()->delete();
+            }
+            
             $booking->compartments()->sync($orders);
 
             if($request->status) {
@@ -391,8 +405,17 @@ class BookingController extends Controller
                             $q->where('status', 'pending');
                         }])->find($key);
 
+                        $available_qty = ($product->qty - ($product->total_booked_qty + $product->reserved_qty) + $product->mission_qty) + $product->booked_qty;
+                        $total_booked_qty = ($amount - $product->booked_qty) + $product->booked_qty;
 
-                        if ($product->qty + $product->inventory_trackings->sum('qty') - $product->reserve_qty - $amount < 0) $product_names[] = $product->name;
+                        if($amount > $available_qty) {
+                            $product_names[] = $product->name;
+                        } else {
+                            $product->update([
+                                'booked_qty' => $amount,
+                                'total_booked_qty' => $total_booked_qty,
+                            ]);
+                        }
                     }
 
                     if (count($product_names)) return $this->fail('Product do not has enough stock (' . implode(' and ', $product_names) . ').', 200);
@@ -444,6 +467,19 @@ class BookingController extends Controller
                 return $this->showNotFound();
             }
 
+            foreach($booking->orders as $order) {
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
+            }
+
+            $booking->compartments()->update([
+                'is_booked' => true
+            ]);
+
             $product_inventory_trackings = [];
             foreach ($booking->fresh('compartments')->compartments as $compartment) {
                 $products[$compartment->pivot->product_id] = ($products[$compartment->pivot->product_id] ?? 0) + $compartment->amount;
@@ -457,11 +493,7 @@ class BookingController extends Controller
                     'able_type' => Order::class
                 ];
             }
-
-            $booking->compartments()->update([
-                'is_booked' => true
-            ]);
-
+            
             ProductInventoryTracking::insert($product_inventory_trackings);
 
             $booking->delete();

@@ -22,4 +22,10 @@ class ProductInventoryTracking extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    public function productTrackable()
+    {
+        // return $this->morphTo();
+        return $this->morphTo(__FUNCTION__, 'able_type', 'able_id');
+    }
 }

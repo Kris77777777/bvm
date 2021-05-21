@@ -20,7 +20,8 @@ class CreateProductsTable extends Migration
             $table->bigInteger('qty')->default(0);
             $table->bigInteger('reserved_qty')->default(0);
             $table->bigInteger('booked_qty')->default(0);
-            $table->bigInteger('available_qty')->default(0);
+            $table->bigInteger('mission_qty')->default(0);
+            $table->bigInteger('total_booked_qty')->default(0);
             $table->text('description')->nullable();
             $table->char('status', 15)->default('pending');
             $table->string('image')->nullable();
