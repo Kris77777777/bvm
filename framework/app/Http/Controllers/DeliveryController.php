@@ -21,6 +21,7 @@ use App\Model\NotificationUser;
 use App\Model\DriverVehicleModel;
 use App\Model\ProductInventoryTracking;
 use App\Http\Requests\DeliveryStoreRequest;
+use App\Http\Requests\Delivery\StoreConfirmDeliveryRequest;
 
 class DeliveryController extends Controller
 {
@@ -235,16 +236,19 @@ class DeliveryController extends Controller
 
     public function edit($id)
     {
-        $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue', 'feedbacks.user')->findOrFail($id, ['id', 'vehicle_id', 'direction_id', 'delivery_date', 'expected_date','status', 'description','seal_number', 'warehouse_export_card', 'customs_card', 'expected_completed_delivery_date','second_driver']);
+        $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue')
+                ->find($id);
+
+        if(!$data) {
+            return $this->showNotFound();
+        }
 
         $directions = MainRoute::with('routes')->get();
         $products = Product::select('id', 'name')->whereStatus('approved')->get();
 
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
 
-        $drivers = Driver::all(['id', 'first_name', 'last_name'])->filter(function($driver) {
-                        return $driver->getMeta('is_active');
-                    })
+        $drivers = Driver::all(['id', 'first_name', 'last_name', 'vehicle_id'])
                     ->map(function ($driver){
                         return (object) [
                             'id' => $driver->id,
@@ -279,16 +283,18 @@ class DeliveryController extends Controller
                                                     ->get()
                                                     ->map(function ($order) {
                                                         return $order->only('booking_id', 'compartment_id', 'product_id') + [
-                                                                'direction_id' => $order->direction_id,
-                                                                'vehicle_id' => $order->compartment->vehicle->id ?? null,
-                                                                'compartment_name' => $order->compartment->name ?? null,
-                                                                'compartment_amount' => $order->compartment->amount ?? null,
-                                                                'product_name' => $order->product->name ?? null,
-                                                                'booking_date' => formatDate($order->booking->created_at ?? null),
-                                                                'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
-                                                                'customer_name' => $order->booking->customer->name ?? null,
-                                                                'status' => $order->status
-                                                            ];
+                                                            'main_direction_id' => $order->direction_id ?? '',
+                                                            'direction' => $order->location->route->name ?? null,
+                                                            'station_name' => $order->location->name ?? null,
+                                                            'vehicle_id' => $order->compartment->vehicle->id ?? null,
+                                                            'compartment_name' => $order->compartment->name ?? null,
+                                                            'compartment_amount' => $order->compartment->amount ?? null,
+                                                            'product_name' => $order->product->name ?? null,
+                                                            'booking_date' => formatDate($order->booking->created_at ?? null),
+                                                            'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
+                                                            'customer_name' => $order->location->customer->name ?? null,
+                                                            'status' => $order->status
+                                                        ];
                                                     });
 
         if($data->status == 'canceled') {
@@ -297,7 +303,7 @@ class DeliveryController extends Controller
             $query = Order::query();
         }
 
-        $selected_orders = $query->with('booking', 'compartment.vehicle', 'product', 'customer_location.direction', 'customer_location.customer', 'trackings', 'issues.user', 'issues.trip_issue', 'feedbacks.user')
+        $selected_orders = $query->with('booking', 'compartment.vehicle', 'product', 'customer_location.direction', 'customer_location.customer', 'trackings', 'issues.user', 'issues.trip_issue')
                                                 ->where('delivery_id', $id)
                                                 ->get()
                                                 ->map(function ($order)  use ($data) {
@@ -305,13 +311,14 @@ class DeliveryController extends Controller
 
                                                     return $order->only('booking_id', 'compartment_id', 'product_id') + [
                                                             'id' => $order->id ?? null,
-                                                            'direction_id' => $order->direction_id,
+                                                            'main_direction_id' => $order->direction_id,
+                                                            'direction' => $order->location->route->name ?? null,
                                                             'vehicle_id' => $order->compartment->vehicle->id ?? null,
                                                             'compartment_name' => $order->compartment->name ?? null,
                                                             'compartment_amount' => $compartment_amount,
                                                             'product_name' => $order->product->name ?? null,
-                                                            'booking_date' => formatDateTime($order->booking->created_at ?? null),
-                                                            'booking_expected_at' => formatDateTime($order->booking->expected_at ?? null),
+                                                            'booking_date' => formatDate($order->booking->booking_date ?? null),
+                                                            'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
                                                             'customer_name' => $order->booking->customer->name ?? null,
                                                             'status' => $order->status,
                                                             'trackings' => optional($order->trackings)->map(function($item) {
@@ -326,23 +333,12 @@ class DeliveryController extends Controller
                                                                     'trip_issue' => optional($item->trip_issue)->only('icon', 'name'),
                                                                     'user' => optional($item->user)->only('name'),
                                                                 ];
-                                                            }),
-                                                            'feedbacks' => $order->feedbacks->map(function($item) {
-                                                                return $item->only('feedback') + [
-                                                                        'created_at' => $item->created_at->format('Y-m-d h:i:s'),
-                                                                        'user' => optional($item->user)->only('name'),
-                                                                    ];
                                                             })
                                                         ];
                                                 });
 
         $vehicles_availability = VehicleModel::withCount('compartments')
             ->with('driver', 'compartments')
-            // ->when(!request('show_all_vehicles'), function ($q) {
-            //     $q->whereHas('compartments', function ($q) {
-            //         $q->where('is_booked', '<>', 1);
-            //     });
-            // })
             ->orderBy('compartments_count', 'desc')
             ->get();
 
@@ -370,7 +366,7 @@ class DeliveryController extends Controller
     public function update($id, DeliveryStoreRequest $request)
     {
         try {
-            DB::BeginTransaction();
+            DB::beginTransaction();
 
             $delivery = Delivery::where('status', 'preparation')->find($id);
 
@@ -405,7 +401,10 @@ class DeliveryController extends Controller
 
                 Order::where('booking_id', $order->booking_id)
                     ->where('compartment_id', $order->compartment_id)
-                    ->update(['delivery_id' => $id, 'delivery_compartment_id' => $compartment->id]);
+                    ->update([
+                        'delivery_id' => $id, 
+                        'delivery_compartment_id' => $compartment->id
+                    ]);
 
                 $direction_id = $order->direction_id;
             }
@@ -416,15 +415,66 @@ class DeliveryController extends Controller
                 'vehicle_id' => $request->vehicle_id,
                 'driver_id' => $vehicle->driver->id ?? null,
                 'delivery_date' => checkValidDate($request->delivery_date) ? DateLib::convertDateFromString($request->delivery_date) : '',
-                'expect_return_date' => checkValidDate($request->expect_return_date) ? convertDateFromString($request->expect_return_date) : '',
+                'expect_return_date' => checkValidDate($request->expect_return_date) ? DateLib::convertDateFromString($request->expect_return_date) : '',
                 'description' => $request->description,
                 'second_driver_id'=> $request->second_driver_id,
-                'second_driver_mission_allowance' => $request->second_driver_mission_allowance,
-                'warehouse_export_card' => $request->warehouse_export_card,
-                'fuel_for_mission' => $request->fuel_for_mission,
+                'second_driver_mission_allowance' => $request->second_driver_mission_allowance,                
                 'mission_allowance' => $request->mission_allowance,
                 'trip_order' => $request->trip_order,
                 'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : ''
+            ]);
+
+            //Product tracking block
+            if($delivery->product_trackings) {
+                $delivery->product_trackings()->delete();
+            }
+            $product_inventory_trackings = [];
+            //Calculate stock for fuel mission
+            if($delivery->product_id != $request->product_id) {
+                $product = Product::find($delivery->product_id);
+                $mission_qty = $product->mission_qty - $delivery->fuel_for_mission;
+                if($product) {
+                    $product->update([
+                        'mission_qty' => $mission_qty
+                    ]);
+
+                    $delivery->update([
+                        'fuel_for_mission' => 0
+                    ]);
+                } 
+            }
+
+            if($request->product_id){
+                $product = Product::find($request->product_id);
+
+                //Stock calculation block
+                $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
+                if($request->fuel_for_mission > $available_qty) {
+
+                    return $this->fail('Product is not enough stock (' . $product->name . ').');
+                } 
+
+                $mission_qty = $product->mission_qty + ($request->fuel_for_mission - $delivery->fuel_for_mission);
+                
+                $product->update([
+                    'mission_qty' => $mission_qty
+                ]);
+
+                $product_inventory_trackings[] = [
+                    'product_id' => $request->product_id,
+                    'qty' => -$request->fuel_for_mission,
+                    'note' => 'From mission allowance of delivery id:' . $delivery->id,
+                    'is_can_confirm' => 0,
+                    'able_id' => $delivery->id,
+                    'able_type' => Delivery::class
+                ];
+
+                ProductInventoryTracking::insert($product_inventory_trackings);
+            }
+
+            $delivery->update([
+                'fuel_for_mission' => $request->fuel_for_mission ? $request->fuel_for_mission : 0,
+                'product_id' => $request->product_id
             ]);
 
             DB::commit();
@@ -436,7 +486,7 @@ class DeliveryController extends Controller
         }
     }
 
-    public function confirmDelivery($id)
+    public function confirmDelivery(StoreConfirmDeliveryRequest $request, $id)
     {
         try{
             DB::BeginTransaction();
@@ -458,7 +508,12 @@ class DeliveryController extends Controller
                 ]);
             }
 
-            $delivery->update(['status' => 'confirmed']);
+            $delivery->update([
+                'status' => 'confirmed',
+                'seal_number' => $request->seal_number,
+                'delivery_note' => $request->delivery_note,
+                'custom_delivery_note' => $request->custom_delivery_note
+            ]);
 
             $delivery->trackings()->create([
                 'user_id' => auth()->user()->id,

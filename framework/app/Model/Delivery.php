@@ -26,7 +26,10 @@ class Delivery extends Model
         'trip_order',
         'second_driver_mission_allowance',
         'fuel_for_mission',
-        'mission_allowance'
+        'mission_allowance',
+        'seal_number',
+        'delivery_note',
+        'custom_delivery_note'
     ];
 
     public function orders()

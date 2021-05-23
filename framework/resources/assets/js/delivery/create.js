@@ -20,7 +20,7 @@ new Vue({
             driver_id: '',
             trip_order: 1,
             second_driver_mission_allowance: '',
-            fuel_for_mission: '',
+            fuel_for_mission: 0,
             mission_allowance: '',
         },
         orders: orders,
@@ -164,6 +164,9 @@ new Vue({
                     this.errors.remove('product')
                 }
             }
+        },
+        'data.product_id': function() {
+            if(this.data.product_id == '') this.data.fuel_for_mission = 0
         }
     }
 });

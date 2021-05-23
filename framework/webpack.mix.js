@@ -80,5 +80,8 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/inspection_question/create','dist/js/inspection_question')
     .js('resources/assets/js/inspection_question/edit','dist/js/inspection_question')
 
+    //Form
+    .js('resources/assets/js/form/form.js','dist/js/form')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

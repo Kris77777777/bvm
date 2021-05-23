@@ -360,7 +360,7 @@
     </body>
 
     <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
-    <script>
+    <!-- <script>
         var OneSignal = window.OneSignal || [];
         OneSignal.push(["init", {
             appId: '{{config('broadcasting.onesignal.user.app_id')}}',
@@ -383,5 +383,5 @@
             });
             <?php } ?>
         });
-    </script>
+    </script> -->
 </html>

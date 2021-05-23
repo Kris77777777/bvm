@@ -156,11 +156,12 @@
 
     <div class="col-md-6">
         <label class="form-label" for="fuel_for_mission">Fuel for Mission</label>
-        <input type="text" 
+        <input type="number" 
                 id="fuel_for_mission"
                 class="form-control"
                 data-vv-as="Fuel for Mission"
                 v-model="data.fuel_for_mission"
+                min="0"
                 name="fuel_for_mission"
                 v-validate="'numeric'">
 

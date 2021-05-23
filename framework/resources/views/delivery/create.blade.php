@@ -9,8 +9,8 @@
     </div>
 @endsection
 @section("breadcrumb")
-    <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">Delivery</a></li>
-    <li class="breadcrumb-item active">Create</li>
+    <li class="breadcrumb-item "><a href="{{ url("/delivery")}}">@lang('fleet.delivery')</a></li>
+    <li class="breadcrumb-item active">@lang('fleet.create') @lang('fleet.delivery')</li>
 @endsection
 @section('content')
     @if(checkUserPermission($user_per, 'vehicles-&-compartments-availability-status-read'))
@@ -90,7 +90,7 @@
                 <div class="card card-success">
                     <div class="card-header">
                         <h3 class="card-title">
-                            Create
+                            @lang('fleet.create') @lang('fleet.delivery')
                         </h3>
                     </div>
 
@@ -101,7 +101,7 @@
                             @include('delivery.form')
 
                             <div class="row" v-if="data.vehicle_id">
-                                <h3> Compartments - </h3>
+                                <h3> Compartments </h3>
                                 <div class="col-md-12 table-responsive">
                                     <table class="table table-bordered">
                                         <thead class="table-success">

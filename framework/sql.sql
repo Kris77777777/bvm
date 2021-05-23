@@ -102,3 +102,9 @@ ALTER TABLE `vehicle_inspections` ADD `type` VARCHAR(255) NULL DEFAULT NULL AFTE
 /**==================== 17-05-2021 ================*/
 ALTER TABLE `products` ADD `booked_qty` BIGINT NOT NULL DEFAULT '0' AFTER `reserved_qty`, 
     ADD `available_qty` BIGINT NOT NULL DEFAULT '0' AFTER `booked_qty`;
+
+/**==================== 22-05-2021 ================*/
+ALTER TABLE `deliveries` ADD `seal_number` VARCHAR(255) NULL DEFAULT NULL AFTER `trip_order`, 
+ADD `delivery_note` VARCHAR(255) NULL DEFAULT NULL AFTER `seal_number`, 
+ADD `custom_delivery_note` VARCHAR(255) NULL DEFAULT NULL AFTER `delivery_note`;
+

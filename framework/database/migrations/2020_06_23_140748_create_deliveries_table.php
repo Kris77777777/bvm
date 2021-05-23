@@ -29,6 +29,9 @@ class CreateDeliveriesTable extends Migration
             $table->integer('product_id')->nullable();
             $table->decimal('mission_allowance', 10, 2)->default(0);
             $table->integer('trip_order')->default(1);
+            $table->string('seal_number')->nullable();
+            $table->string('delivery_note')->nullable();
+            $table->string('custom_delivery_note')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

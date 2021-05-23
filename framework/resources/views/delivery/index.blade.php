@@ -11,10 +11,6 @@
     <li class="breadcrumb-item active">Delivery</li>
 @endsection
 
-@section('extra_css')
-{{--    <link rel="stylesheet" href="{{asset('assets/css/css_table.css')}}" type="text/css">--}}
-@endsection
-
 @section('content')
     @if(checkUserPermission($user_per, 'vehicles-&-compartments-availability-status-read'))
         <div class="row">
@@ -148,7 +144,7 @@
                     </div>
 
                     <br>
-                    <table class="tbl-delivery table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
                             <th>#</th>
@@ -160,8 +156,8 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('directions.name', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('directions.name', request('order'), request('sort')) }}';">Direction</th>
-                            <th>Delivery Date & Time</th>
-                            <th>Return Date & Time</th>
+                            <th>Delivery Date</th>
+                            <th>Expect Return Date</th>
                             <th>Total Orders</th>
                             <th>Status</th>
                             <th>Action</th>
@@ -177,8 +173,8 @@
                                 <td class="td">{{ $list->id }}</td>
                                 <td class="td">{{ $list->vehicle->plate_number ?? null }}</td>
                                 <td class="td">{{ $list->direction->name ?? null }}</td>
-                                <td class="td">{{ formatDateTime($list->delivery_date) }}</td>
-                                <td class="td">{{ formatDateTime($list->expected_date) }}</td>
+                                <td class="td">{{ formatDate($list->delivery_date) }}</td>
+                                <td class="td">{{ formatDate($list->expect_return_date) }}</td>
                                 <td class="td">{{ $list->status == 'canceled' ? $list->canceled_bookings->count() : $list->bookings->count() }}</td>
                                 <td style="text-transform: capitalize;
                                 @switch ($list->status)
@@ -198,7 +194,8 @@
                                 @case('arrived_in_parking')
                                         color:#00ad4e;
                                 @endswitch
-                                        " class="td">{{ str_replace('_', ' ', $list->status) }}</td>
+                                        " class="td">{{ str_replace('_', ' ', $list->status) }}
+                                </td>
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
@@ -232,7 +229,7 @@
                                             @endif
 
                                             
-                                            @if(in_array($list->status, ['preparation', 'approved']))
+                                            @if(in_array($list->status, ['approved']))
                                                 @if(checkUserPermission($user_per, 'delivery-confirm'))
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                     data-target="#myModal-{{$list->id}}">
@@ -257,7 +254,7 @@
                                                     data-target="#start-delivery-{{$list->id}}">
                                                     <span class="fa fa-forward text-primary" aria-hidden="true"
                                                     style="font-size:18px"></span>
-                                                    Start Delivery
+                                                    @lang('fleet.start') @lang('fleet.delivery')
                                                 </a>
                                             @endif
 
@@ -266,12 +263,13 @@
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                        data-target="#arrived-in-parking-{{$list->id}}">
                                                         <span class="fa fa-flag-checkered text-success" aria-hidden="true" style="font-size:18px"></span>
-                                                        Arrived in Parking
+                                                        @lang('fleet.arrived')
                                                     </a>
                                                 @endif
                                             @endif
                                         </div>
                                     </div>
+                                    
                                 </td>
                             </tr>
                             <tr class="datarow" style="display: none;">
@@ -316,13 +314,13 @@
                                                     @endif
                                                 </td>
                                                 <td><b class="small_head">Customer:</b>&nbsp;
-                                                    {{ $booking->customer->name ?? null }}
+                                                    {{ $booking->customer->name ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Booking:</b>&nbsp;
-                                                    {{ formatDateTime($booking->created_at) }}
+                                                    {{ formatDate($booking->created_at) ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Expected Delivery Date:</b>&nbsp;
-                                                    {{ formatDateTime($booking->expected_at) }}
+                                                    {{ formatDate($booking->expect_delivery_date) ?? '' }}
                                                 </td>
                                                 @if($list->status == 'canceled')
                                                     <td style="color: #FA8072"><b class="small_head">Status:</b>&nbsp;Canceled</td>
@@ -337,102 +335,22 @@
                             </tr>
 
                             @if(in_array($list->status, ['preparation', 'approved']))
-                                <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Confirm Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Do you want to confirm Delivery?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button"
-                                                        onclick="confirm_delivery({{$list->id}})">Yes
-                                                </button>
-                                                <button type="button" class="btn btn-default"
-                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('delivery.confirm')                                
                             @endif
 
                             @if($list->status == 'preparation')
                                 @include('delivery.approve')
 
-                                <div id="deleteModal-{{$list->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <!-- Modal content-->
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Cancel Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Are sure to cancel Delivery?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button class="btn btn-danger" type="button"
-                                                        onclick="cancel_delivery({{$list->id}})">@lang('fleet.cancel')
-                                                </button>
-                                                <button type="button" class="btn btn-default"
-                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('delivery.cancel')
+                                
                             @endif
 
                             @if($list->status == 'confirmed')
-                                <div id="start-delivery-{{$list->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Start Delivery</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Are you sure you want to start Delivery?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <form action="{{ url('delivery/' . $list->id) . '/start_delivery' }}" method="post">
-                                                    @csrf
-                                                    <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
-                                                    <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('delivery.start_delivery')
                             @endif
 
                             @if($list->status == 'return')
-                                <div id="arrived-in-parking-{{$list->id}}" class="modal fade" role="dialog">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Arrived in Parking</h4>
-                                                <button type="button" class="close" data-dismiss="modal">&times;
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Are you sure you vehicle arrived in parking?</p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <form action="{{ url('delivery/' . $list->id) . '/arrived_in_parking' }}" method="post">
-                                                    @csrf
-                                                    <button type="submit" class="btn btn-primary save-cancel">@lang('fleet.confirm')</button>
-                                                    <button type="button" class="btn btn-default save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('delivery.start_delivery')
                             @endif
                         @empty
                             <tr>
@@ -454,83 +372,62 @@
 @endsection
 
 @section("script")
-    <script type="text/javascript">
-        @if(checkUserPermission($user_per, 'delivery-confirm'))
-            function confirm_delivery(id) {
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: '{{url("")}}' + '/delivery/' + id + '/confirm',
-                    type: 'POST',
-                    data: {id: id},
-                    dataType: 'json',
-                }).done(function (data) {
-                    if (data.success) {
-                        $.confirm({
-                            title: 'Message!',
-                            content: 'Confirm delivery successfully!',
-                            type: 'green',
-                            typeAnimated: true,
-                            buttons: {
-                                ok: {
-                                    text: 'OK',
-                                    btnClass: 'btn-green',
-                                    action: function(){
-                                        location.reload();
-                                    }
-                                },
-                            }
-                        });
-                    } else {
-                        $.confirm({
-                            title: 'Message!',
-                            content: data.message,
-                            type: 'orange',
-                            typeAnimated: true,
-                            buttons: {
-                                close: {
-                                    text: 'close',
-                                },
-                            }
-                        });
-                    }
-                }).fail(function (e) {
-                    console.log(e);
-                    $.confirm({
-                        title: 'Message!',
-                        content: 'Something went wrong!',
-                        type: 'orange',
-                        typeAnimated: true,
-                        buttons: {
-                            close: {
-                                text: 'close',
-                            },
-                        }
-                    });
-                });
-            }
-        @endif
+<script type="text/javascript">
 
-        @if(checkUserPermission($user_per, 'delivery-cancel'))
-            function cancel_delivery(id) {
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: '{{url("")}}' + '/delivery/' + id + '/cancel',
-                    type: 'POST',
-                    data: {id: id},
-                    dataType: 'json',
-                }).done(function () {
+    @if(checkUserPermission($user_per, 'delivery-confirm'))
+    function confirm_delivery(id) {
+        let seal_number = $('#seal_number_'+id).val()
+        let delivery_note = $('#delivery_note_'+id).val()
+        let custom_delivery_note = $('#custom_delivery_note_'+id).val()
+        if(seal_number == ''){
+            $('#seal_number_error_'+id).text('The Seal Number is required.')
+        }else {
+            $('#seal_number_error_'+id).text('')
+        }
+
+        if(delivery_note == ''){
+            $('#delivery_note_error_'+id).text('The Confirm Delivery Note is required.')
+        }else {
+            $('#delivery_note_error_'+id).text('')
+        }
+
+        if(custom_delivery_note == ''){
+            $('#custom_delivery_note_error_'+id).text('The Confirm Custom Delivery Note is required.')
+        }else {
+            $('#custom_delivery_note_error_'+id).text('')
+        }
+
+        if(seal_number &&  delivery_note && custom_delivery_note) {
+            let data = {
+                id: id,
+                seal_number: seal_number,
+                delivery_note: delivery_note,
+                custom_delivery_note: custom_delivery_note
+            }
+            submitConfirmDelivery(data)
+        }
+    }
+    
+        function submitConfirmDelivery(data) {
+            
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/delivery/' + data.id + '/confirm',
+                type: 'POST',
+                data: data,
+                dataType: 'json',
+            }).done(function (data) {
+                if (data.success) {
                     $.confirm({
                         title: 'Message!',
-                        content: 'Cancel delivery successfully!',
+                        content: 'Confirm delivery successfully!',
                         type: 'green',
                         typeAnimated: true,
                         buttons: {
                             ok: {
-                                text: 'ok',
+                                text: 'OK',
                                 btnClass: 'btn-green',
                                 action: function(){
                                     location.reload();
@@ -538,11 +435,10 @@
                             },
                         }
                     });
-                }).fail(function (e) {
-                    console.log(e);
+                } else {
                     $.confirm({
                         title: 'Message!',
-                        content: 'Something went wrong!',
+                        content: data.message,
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {
@@ -551,21 +447,78 @@
                             },
                         }
                     });
-                });
-            }
-        @endif
-
-        $(document).ready(function () {
-            $(".btn_detail button").click(async function () {
-                await $(this).parent('.btn_detail').parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
-                if ($(this).parent('.btn_detail').hasClass('active')) {
-                    $(this).html(`<i class='fa fa-plus'></i>`);
-                } else {
-                    $(this).html(`<i class='fa fa-minus'></i>`);
                 }
-                $(this).parent('.btn_detail').toggleClass('active');
+            }).fail(function (e) {
+                console.log(e);
+                $.confirm({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                    type: 'orange',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'close',
+                        },
+                    }
+                });
             });
+        }
+    @endif
+
+    @if(checkUserPermission($user_per, 'delivery-cancel'))
+        function cancel_delivery(id) {
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{url("")}}' + '/delivery/' + id + '/cancel',
+                type: 'POST',
+                data: {id: id},
+                dataType: 'json',
+            }).done(function () {
+                $.confirm({
+                    title: 'Message!',
+                    content: 'Cancel delivery successfully!',
+                    type: 'green',
+                    typeAnimated: true,
+                    buttons: {
+                        ok: {
+                            text: 'ok',
+                            btnClass: 'btn-green',
+                            action: function(){
+                                location.reload();
+                            }
+                        },
+                    }
+                });
+            }).fail(function (e) {
+                console.log(e);
+                $.confirm({
+                    title: 'Message!',
+                    content: 'Something went wrong!',
+                    type: 'orange',
+                    typeAnimated: true,
+                    buttons: {
+                        close: {
+                            text: 'close',
+                        },
+                    }
+                });
+            });
+        }
+    @endif
+
+    $(document).ready(function () {
+        $(".btn_detail button").click(async function () {
+            await $(this).parent('.btn_detail').parent('.breakrow').nextUntil('.breakrow').slideToggle(200);
+            if ($(this).parent('.btn_detail').hasClass('active')) {
+                $(this).html(`<i class='fa fa-plus'></i>`);
+            } else {
+                $(this).html(`<i class='fa fa-minus'></i>`);
+            }
+            $(this).parent('.btn_detail').toggleClass('active');
         });
-    </script>
-{{--    <script src="{{ asset('assets/js/javascript_table.js') }}"></script>--}}
+    });
+</script>
+    
 @endsection
