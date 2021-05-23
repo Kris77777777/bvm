@@ -19,6 +19,7 @@
                                 <input type="text" 
                                         id="seal_number_{{$list->id}}"
                                         class="form-control"
+                                        value="{{$list->seal_number}}"
                                         name="seal_number">
 
                                 <span class="text-danger" id="seal_number_error_{{$list->id}}"> </span>
@@ -32,6 +33,7 @@
                                 <input type="text" 
                                         id="delivery_note_{{$list->id}}"
                                         class="form-control"
+                                        value="{{$list->delivery_note}}"
                                         name="delivery_note">
 
                                 <span class="text-danger" id="delivery_note_error_{{$list->id}}"> </span>
@@ -45,6 +47,7 @@
                                 <input type="text" 
                                         id="custom_delivery_note_{{$list->id}}"
                                         class="form-control"
+                                        value="{{$list->custom_delivery_note}}"
                                         name="custom_delivery_note">
 
                                 <span class="text-danger" id="custom_delivery_note_error_{{$list->id}}"> </span>

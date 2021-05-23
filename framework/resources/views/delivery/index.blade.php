@@ -107,37 +107,54 @@
                                                     <i class="fa fa-chevron-down"></i></span>
                                     </h3>
                                 </div>
-                                <div class="card-body table-responsive" style="display: none">
-                                    <div class="row form-group">
-                                        <div class="col-md-4">
-                                            <label for="">ID</label>
-                                            <input type="text" name="name" class="form-control">
+                                <div class="card-body table-responsive" 
+                                    style="@if(request('vehicle') || request('status')) display: block; @else display: none @endif">
+                                    <form action="/delivery" method="get">
+                                        <div class="row form-group">
+                                            <div class="col-md-6">
+                                                <label for="vehicle">Vehicle</label>
+                                                <select class="form-control select2-data"
+                                                    id="vehicle"
+                                                    name="vehicle">
+                                                    <option value="">All</option>
+                                                    @foreach($all_vehicles as $vehicle)
+                                                    <option value="{{$vehicle->id}}" @if(request()->vehicle == $vehicle->id) selected @endif>
+                                                        {{ $vehicle->plate_number }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="status">Status</label>
+                                                <select class="form-control select2-data"
+                                                    id="status"
+                                                    name="status">
+                                                    <option value="">All</option>
+                                                    @foreach($states as $status)
+                                                    <option value="{{$status['id']}}" @if(request()->status == $status['id']) selected @endif>
+                                                        {{ $status['name'] }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <label for="">Truck</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label for="">Direction</label>
-                                            <input type="text" name="name" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="row mb-2" style="margin-left: 1320px;">
-                                        <div class="col-md-12">
-                                            <div class="input-group">
-                                                <div class="input-group-append">
-                                                    <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
-                                                        <i class="fa fa-search"></i>
-                                                        <span>Search</span>
-                                                    </button>&nbsp;
-                                                    <a href="{{url('customers')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
-                                                        <i class="fa fa-refresh"></i>
-                                                        <span>Clear</span>
-                                                    </a>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <div class="input-group">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                            <i class="fa fa-search"></i>
+                                                            <span>Search</span>
+                                                        </button>&nbsp;
+                                                        <a href="{{url('delivery')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                            <i class="fa fa-refresh"></i>
+                                                            <span>Clear</span>
+                                                        </a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -373,6 +390,9 @@
 
 @section("script")
 <script type="text/javascript">
+    $('.select2-data').select2({
+        width: '100%'
+    })
 
     @if(checkUserPermission($user_per, 'delivery-confirm'))
     function confirm_delivery(id) {

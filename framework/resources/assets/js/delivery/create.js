@@ -22,6 +22,10 @@ new Vue({
             second_driver_mission_allowance: '',
             fuel_for_mission: 0,
             mission_allowance: '',
+            seal_number: '',
+            delivery_note: '',
+            custom_delivery_note: '',
+            status: 'preparation'
         },
         orders: orders,
         drivers: drivers,

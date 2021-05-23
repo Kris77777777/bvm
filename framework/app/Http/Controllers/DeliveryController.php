@@ -32,7 +32,8 @@ class DeliveryController extends Controller
         $order = in_array(request('order'), $only_columns) ? request('order') : 'deliveries.created_at';
 
         $data = Delivery::listAdmin([
-            'search' =>request('search'),
+            'vehicle' => request('vehicle') ?? '',
+            'status' => request('status') ?? '',
             'order' => $order,
             'sort' => request('sort') ?? 'desc'
         ]);
@@ -47,7 +48,11 @@ class DeliveryController extends Controller
             ->orderBy('compartments_count', 'desc')
             ->get();
 
-        return view('delivery.index', compact('data', 'vehicles'));
+        $all_vehicles = VehicleModel::all();
+
+        $states = (object) config('delivery.states');
+
+        return view('delivery.index', compact('data', 'vehicles', 'states', 'all_vehicles'));
     }
 
     public function create()
@@ -142,7 +147,10 @@ class DeliveryController extends Controller
                 'fuel_for_mission' => $request->fuel_for_mission,
                 'mission_allowance' => $request->mission_allowance,
                 'trip_order' => $request->trip_order,
-                'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : ''
+                'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : '',
+                'seal_number' => $request->seal_number ?? '',
+                'delivery_note' => $request->delivery_note ?? '',
+                'custom_delivery_note' => $request->custom_delivery_note ?? ''
             ]);
 
             //Product tracking
@@ -313,6 +321,7 @@ class DeliveryController extends Controller
                                                             'id' => $order->id ?? null,
                                                             'main_direction_id' => $order->direction_id,
                                                             'direction' => $order->location->route->name ?? null,
+                                                            'station_name' => $order->location->name ?? null,
                                                             'vehicle_id' => $order->compartment->vehicle->id ?? null,
                                                             'compartment_name' => $order->compartment->name ?? null,
                                                             'compartment_amount' => $compartment_amount,
@@ -421,7 +430,10 @@ class DeliveryController extends Controller
                 'second_driver_mission_allowance' => $request->second_driver_mission_allowance,                
                 'mission_allowance' => $request->mission_allowance,
                 'trip_order' => $request->trip_order,
-                'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : ''
+                'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : '',
+                'seal_number' => $request->seal_number ?? '',
+                'delivery_note' => $request->delivery_note ?? '',
+                'custom_delivery_note' => $request->custom_delivery_note ?? ''
             ]);
 
             //Product tracking block

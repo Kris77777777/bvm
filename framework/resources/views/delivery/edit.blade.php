@@ -129,11 +129,11 @@
                                             <th>Direction</th>
                                             <th>Product</th>
                                             <th>Compartment</th>
-                                            <th>Customer</th>
+                                            <th>Customer-Station</th>
                                             <th>Booking Date</th>
                                             <th>Expected Delivery Date</th>
                                             <th>Status</th>
-                                            <th>Action</th>
+                                            <th v-if="data.status == 'preparation'">Action</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -145,11 +145,11 @@
                                             <td>@{{ order.compartment_name + ' - ' +
                                                 order.compartment_amount }}
                                             </td>
-                                            <td>@{{ order.customer_name }}</td>
+                                            <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
                                             <td>@{{ order.booking_date }}</td>
                                             <td>@{{ order.expect_delivery_date }}</td>
                                             <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
-                                            <td>
+                                            <td v-if="data.status == 'preparation'">
                                                 <button class="btn btn-danger" @click="removeSelectCompartment(index)">
                                                     Remove
                                                 </button>
@@ -163,7 +163,9 @@
                             <div class="blank"></div>
                             <div class="row">
                                 <div class="col-md-12 mt-3 mb-3">
-                                    <button type="submit" class="btn btn-success">Save</button>
+                                    <button type="submit"
+                                    v-if="data.status == 'preparation'"
+                                    class="btn btn-success">Save</button>
                                     <a href="{{ url('delivery')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
                                     </a>

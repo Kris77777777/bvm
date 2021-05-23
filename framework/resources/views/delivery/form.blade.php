@@ -218,8 +218,37 @@
 
         <span class="text-danger"> @{{errors.first('trip_order')}} </span>
     </div>
-</div>
 
+    <div class="col-md-6">
+        <label class="form-label" for="seal_number">Seal Number</label>
+        <input type="text" 
+                id="seal_number"
+                class="form-control"
+                data-vv-as="Seal Number"
+                v-model="data.seal_number"
+                name="seal_number">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="delivery_note">Delivery Note</label>
+        <input type="text" 
+                id="delivery_note"
+                class="form-control"
+                data-vv-as="Delivery Note"
+                v-model="data.delivery_note"
+                name="delivery_note">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="custom_delivery_note">Custom Delivery Note</label>
+        <input type="text" 
+                id="custom_delivery_note"
+                class="form-control"
+                data-vv-as="Custom Delivery Note"
+                v-model="data.custom_delivery_note"
+                name="custom_delivery_note">
+    </div>
+</div>
 
 <div class="row">
     <div class="col-md-12">
@@ -248,7 +277,7 @@
                 <th>Booking Date</th>
                 <th>Expected Delivery Date</th>
                 <th>Status</th>
-                <th>Action</th>
+                <th v-if="data.status == 'preparation'">Action</th>
             </tr>
             </thead>
             <tbody>
@@ -264,7 +293,7 @@
                 <td>@{{ order.booking_date }}</td>
                 <td>@{{ order.expect_delivery_date }}</td>
                 <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
-                <td>
+                <td v-if="data.status == 'preparation'">
                     <button class="btn btn-success" type="button" 
                         @click="selectCompartment(index)"
                         v-if="data.vehicle_id">

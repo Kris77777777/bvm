@@ -132,7 +132,7 @@
                                             <th>Direction</th>
                                             <th>Product</th>
                                             <th>Compartment</th>
-                                            <th>Customer</th>
+                                            <th>Customer-Station</th>
                                             <th>Booking Date</th>
                                             <th>Expected Delivery Date</th>
                                             <th>Status</th>
@@ -148,7 +148,7 @@
                                             <td>@{{ order.compartment_name + ' - ' +
                                                 order.compartment_amount }}
                                             </td>
-                                            <td>@{{ order.customer_name }}</td>
+                                            <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
                                             <td>@{{ order.booking_date }}</td>
                                             <td>@{{ order.expect_delivery_date }}</td>
                                             <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
