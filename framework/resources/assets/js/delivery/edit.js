@@ -54,7 +54,7 @@ new Vue({
                     window.location.replace('/delivery');
                 } else {
                     let msg = ''
-                    msg = res.data.message.selected_orders ? res.data.message.selected_orders[0] : ''
+                    msg = res.data.message.selected_orders ? res.data.message.selected_orders[0] : res.data.message
                     $.confirm({
                         title: 'Message!',
                         content: msg,
@@ -68,9 +68,13 @@ new Vue({
                     });
                 }
             }).catch(err => {
+                var msg = ''
+                if(err.response.data) {
+                    msg = err.response.data.message || ''
+                }
                 $.confirm({
                     title: 'Message!',
-                    content: 'Can not delivery!',
+                    content: msg,
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {

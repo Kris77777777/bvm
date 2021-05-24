@@ -128,10 +128,12 @@ class Delivery extends Model
     {
         $date_operation = $params['is_next_day'] ? ">" : "<=";
 
-        $list = self::whereDate('delivery_date', $date_operation, now());
-                // ->whereIn('status', ['confirmed', 'start_delivery'])
-                // ->whereNotIn('status', ['arrived_in_parking', 'return'])->ownerDriver();
-
+        $list = self::whereDate('delivery_date', $date_operation, now())
+                ->whereIn('status', ['confirmed', 'start_delivery'])
+                ->whereNotIn('status', ['arrived_in_parking', 'return'])
+                ->ownerDriver();
+        $list = $list->orderBy('trip_order', 'asc');
+        
         return listLimit($list, $params);
     }
 
