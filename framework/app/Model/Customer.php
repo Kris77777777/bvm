@@ -38,7 +38,6 @@ class Customer extends Authenticatable
         'id_number',
         'id_type',   
         'gender',
-        'billing_address',
         'province_id',
         'district_id',
         'commune_id',

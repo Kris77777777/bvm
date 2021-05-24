@@ -17,8 +17,12 @@ class DeliveryController extends ApiController
             $this->getParams();
             $this->params['status'] = request('status');
             $this->params['is_next_day'] = request('is_next_day');
+            $deliveries = Delivery::listForDriver($this->params);
 
-            return $this->ok(DeliveryListDriverResource::collection(Delivery::listDriver($this->params)));
+            return $this->ok([
+                'list' => DeliveryListDriverResource::collection($deliveries['list']),
+                'total' => $deliveries['total']
+            ]);
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
@@ -28,7 +32,10 @@ class DeliveryController extends ApiController
     public function showDriver($id)
     {
         try {
-            $delivery = Delivery::with('orders', 'direction')->withCount('orders')->ownerDriver()->find($id);
+            $delivery = Delivery::with('orders', 'direction')
+                    ->withCount('orders')
+                    ->ownerDriver()
+                    ->find($id);
 
             if(!$delivery) {
                 return $this->fail('Delivery not found');

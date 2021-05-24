@@ -22,12 +22,12 @@ class DriverAuthMiddle
 
 		if($token) {
             $auth = DriverLoginAccess::where('access_token', $token)
-                ->whereHas('driver', function ($q) {
-                    $q->whereHas('driver_data', function ($q) {
-                        $q->where('key', 'is_active')
-                            ->where('value', 1);
-                    });
-                })
+                // ->whereHas('driver', function ($q) {
+                //     $q->whereHas('driver_data', function ($q) {
+                //         $q->where('key', 'is_active')
+                //             ->where('value', 1);
+                //     });
+                // })
                 ->where('expired_date', '>', DateLib::getNow()->toDateTimeString())
                 ->first();
 

@@ -3,9 +3,7 @@
 namespace App\Http\Resources\Delivery;
 
 use App\Core\DateLib;
-use App\Model\Compartment;
-use App\Model\CustomerLocation;
-use App\Model\Product;
+use App\Http\Resources\Order\OrderListResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\Order\OrderListDriverResource;
 
@@ -21,12 +19,8 @@ class DeliveryShowDriverResource extends JsonResource
     {
         return $this->only('id', 'status') + [
             'direction' => $this->direction->name,
-            'delivery_date' => DateLib::getMobileDateTimeString($this->delivery_date),
-            'expected_date' => DateLib::getMobileDateTimeString($this->expected_date),
-            'created_at' => DateLib::getMobileDateTimeString($this->created_at),
             'order_total' => $this->orders_count,
-            'orders' => OrderListDriverResource::collection($this->orders)
-           
+            'orders' => OrderListResource::collection($this->orders)
         ];
     }
 }

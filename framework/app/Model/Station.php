@@ -63,6 +63,18 @@ class Station extends Model
         return $query->where('status', 'pending');
     }
 
+
+    /**
+     * Accessor & Mutator
+     *
+     */
+    public function getAddressAttribute()
+    {
+        $addess = $this->village->name.' Village '.$this->commune->name.' Commune '.
+                    $this->district->name.' District '.$this->province->name.' Province';
+        return $addess;
+    }
+
     /**
      * Relationships
      *
@@ -99,6 +111,26 @@ class Station extends Model
     public function location()
     {
         return $this->belongsTo(Location::class, 'location_id');
+    }
+
+    public function province()
+    {
+        return $this->belongsTo(Province::class, 'province_id');
+    }
+
+    public function district()
+    {
+        return $this->belongsTo(District::class, 'district_id');
+    }
+
+    public function commune()
+    {
+        return $this->belongsTo(Commune::class, 'commune_id');
+    }
+
+    public function village()
+    {
+        return $this->belongsTo(Village::class, 'village_id');
     }
 
     public function storages()

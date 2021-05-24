@@ -3,6 +3,8 @@
 namespace App\Http\Resources\Delivery;
 
 use App\Core\DateLib;
+use App\Http\Resources\Order\OrderListResource;
+use App\Http\Resources\Order\OrderShowResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class DeliveryListDriverResource extends JsonResource
@@ -15,15 +17,20 @@ class DeliveryListDriverResource extends JsonResource
      */
     public function toArray($request) 
     {
-        return $this->only('id', 'status', 'delivery_date') + [
-            'bookings_count' => $this->bookings->count(),
-            'warehouse_export_card' => !empty($this->warehouse_export_card),
-            'customs_card' => !empty($this->customs_card),
-            'second_driver' => $this->secondDriver->name ?? null,
-            'distance' => optional($this->fuel)->trip_distance ?? null,
-            'fuel_commision' => optional($this->fuel)->fuel_for_mission + optional($this->fuel)->request_extra_fuel_mission,
-            'money_commision' => ($this->fuel->extra_mission_allowance + $this->fuel->default_mission_allowance) ?? null, 
-            'direction' => $this->direction->name,
+        $orders = OrderListResource::collection($this->orders);
+        $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
+        $distance = collect(json_decode(json_encode($orders)))->sum('distance');
+        return $this->only(
+            'id', 
+            'status',
+            'fuel_for_mission',
+            'mission_allowance'
+            ) + [
+            'has_delivery_note' => $this->delivery_note ? true : false,
+            'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
+            'second_driver_name' => $this->second_driver->name ?? '',
+            'distance' => $distance ?? 0,
+            'provinces' => $provinces ?? ''
         ];
     }
 }

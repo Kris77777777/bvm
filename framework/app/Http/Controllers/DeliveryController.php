@@ -613,7 +613,7 @@ class DeliveryController extends Controller
     public function startDelivery($id)
     {
         try {
-            DB::BeginTransaction();
+            DB::beginTransaction();
 
             $delivery = Delivery::with('compartments', 'vehicle.compartments', 'bookings')
                                 ->where('status', 'confirmed')->find($id);
@@ -622,16 +622,11 @@ class DeliveryController extends Controller
                 session()->put('error', 'Delivery not found.');
                 return redirect()->to('delivery');
             }
-            
-            // if(!isset($delivery->fuel->approved_by)){
-            //     session()->put('error', 'Cannot start Delivery. Delivery not yet have Fuel!');
-            //     return redirect()->to('delivery');
-            // }
 
             $product_inventory_trackings = ProductInventoryTracking::whereIn('able_id', $delivery->bookings->pluck('pivot.id'))
-                                    ->where('able_type', Order::class)->where('status', 'pending')->get();
+                                    ->where('able_type', Order::class)->where('status', 'pending');
 
-            foreach ($product_inventory_trackings as $product_inventory_tracking) {
+            foreach ($product_inventory_trackings->get() as $product_inventory_tracking) {
                 $product = $product_inventory_tracking->product;
 
                 if($product) {
@@ -641,10 +636,14 @@ class DeliveryController extends Controller
                 }
             }
 
-            ProductInventoryTracking::whereIn('able_id', $delivery->bookings->pluck('pivot.id'))
-                ->where('able_type', Order::class)->where('status', 'pending')->update(['status' => 'confirmed']);
+            $product_inventory_trackings->update([
+                'status' => 'confirmed'
+            ]);
 
-            $delivery->orders()->update(['status' => 'in_progress','start_date'=>now()]);
+            $delivery->orders()->update([
+                'status' => 'in_progress',
+                'start_date' => now()
+            ]);
 
             $delivery->update(['status' => 'start_delivery']);
 

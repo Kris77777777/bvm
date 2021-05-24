@@ -10,7 +10,6 @@ use App\Core\Api\ListingHelper;
 class Delivery extends Model
 {
     use SoftDeletes;
-    use DeliveryTrait;
 
     protected $fillable = [
         'vehicle_id', 
@@ -37,9 +36,9 @@ class Delivery extends Model
         return $this->hasMany(Order::class);
     }
 
-    public function secondDriver()
+    public function second_driver()
     {
-        return $this->belongsTo(Driver::class, 'second_driver');
+        return $this->belongsTo(Driver::class, 'second_driver_id');
     }
 
     public function bookings()
@@ -119,19 +118,21 @@ class Delivery extends Model
             ]);
     }
 
-    public static function listDriver($params)
+    /**
+     * ===============================================================
+     * Mobile Section
+     * ===============================================================
+     */
+
+    public static function listForDriver($params)
     {
         $date_operation = $params['is_next_day'] ? ">" : "<=";
 
-        $list = self::with('fuel')
-                ->whereHas('fuel', function ($q){
-                    $q->where('approved_by', '<>', NULL);
-                })
-                ->whereDate('delivery_date', $date_operation, now())
-                ->whereIn('status', ['confirmed', 'start_delivery'])
-                ->whereNotIn('status', ['arrived_in_parking', 'return'])->ownerDriver();
+        $list = self::whereDate('delivery_date', $date_operation, now());
+                // ->whereIn('status', ['confirmed', 'start_delivery'])
+                // ->whereNotIn('status', ['arrived_in_parking', 'return'])->ownerDriver();
 
-        return ListingHelper::getListBySortLimit($list, $params);
+        return listLimit($list, $params);
     }
 
 }

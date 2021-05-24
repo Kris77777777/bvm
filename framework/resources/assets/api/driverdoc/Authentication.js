@@ -65,3 +65,22 @@
     }
 }
  */
+
+
+ /**
+ * @api {post} /api/driver/auth/logout 3. Logout
+ * @apiVersion 1.0.0
+ * @apiName Logout
+ * @apiGroup Authentication
+ *
+ * @apiHeader {string} Authorize    Authorize token for requesting API.
+ * @apiHeader {string} Auth         Authentication token for requesting API.
+ *
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": "Logout Success!"
+}
+ */

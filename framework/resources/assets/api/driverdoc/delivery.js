@@ -10,29 +10,43 @@
  * @apiParam {integer} status      Status eg: pending|delivery|coming_up|completed
  * @apiParam {integer} [offset]      Offset of list driver
  * @apiParam {integer} [limit]       Limit of list driver
- * @apiParam {string} [sort]         Sort of list driver. eg. order=updated_at
- * @apiParam {string} [order]        Order of list driver. eg. sort=asc|desc
  * @apiParam {string} [is_next_day]      Filter. Boolean True|False
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
 {
     "success": true,
-    "data": [
-        {
-            "id": 32,
-            "status": "confirmed",
-            "delivery_date": "2020-12-03 11:41:16",
-            "bookings_count": 2,
-            "warehouse_export_card": true,
-            "customs_card": true,
-            "second_driver": "Tith Sereysambath",
-            "distance": 0,
-            "fuel_commision": 130,
-            "money_commision": 200,
-            "direction": "Route 3"
-        }
-    ]
+    "data": {
+        "list": [
+            {
+                "id": 8,
+                "status": "confirmed",
+                "fuel_for_mission": 50,
+                "mission_allowance": "50.00",
+                "has_delivery_note": true, //បណ្ណបញ្ចេញឃ្លាំង
+                "has_custom_delivery_note": true, //បណ្ណគយ
+                "second_driver_name": "Viech Sross",
+                "distance": 200,
+                "provinces": [
+                    "ខេត្តតាកែវ"
+                ]
+            },
+            {
+                "id": 7,
+                "status": "confirmed",
+                "fuel_for_mission": 40,
+                "mission_allowance": "70.00",
+                "has_delivery_note": false,
+                "has_custom_delivery_note": false,
+                "second_driver_name": "Phan Saorin",
+                "distance": 100,
+                "provinces": [
+                    "ខេត្តបន្ទាយមានជ័យ"
+                ]
+            }
+        ],
+        "total": 2
+    }
 }
  */
 
@@ -42,83 +56,33 @@
  * @apiName ShowDelivery
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {string} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} id           Id of delivery.
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
 {
     "success": true,
     "data": {
-        "id": 32,
-        "status": "confirmed",
-        "direction": "Route 3",
-        "delivery_date": "2020-12-03 11:41:16",
-        "expected_date": "2020-12-06 11:41:35",
-        "created_at": "2020-12-02 11:43:11",
-        "order_total": 2,
+        "id": 9,
+        "status": "start_delivery",
+        "direction": "Road33",
+        "order_total": 1,
         "orders": [
             {
-                "id": 28,
-                "status": "pending",
-                "amount": "9000.00",
-                "start_date": "2020-12-03 11:31:10",
-                "approaching_date": "2020-12-03 11:31:10",
-                "arrive_date": "2020-12-03 11:31:10",
-                "discharge_date": "2020-12-03 11:31:10",
-                "finish_date": "2020-12-03 11:31:10",
-                "customer_location": {
-                    "id": 67,
-                    "latitude": "11.63416252",
-                    "longitude": "104.98873582",
-                    "province": "កំពង់ចាម",
-                    "address": "   កំពង់ចាម"
-                },
-                "customer": {
-                    "id": 20,
-                    "name": "chirom yin",
-                    "phone_number": "016778899"
-                },
-                "product": {
-                    "id": 2,
-                    "name": "DO"
-                },
-                "compartment": {
-                    "id": 11,
-                    "name": "Compartment 2",
-                    "amount": "9000.00"
-                }
-            },
-            {
-                "id": 35,
-                "status": "pending",
-                "amount": "3000.00",
-                "start_date": "2020-12-03 11:31:10",
-                "approaching_date": "2020-12-03 11:31:10",
-                "arrive_date": "2020-12-03 11:31:10",
-                "discharge_date": "2020-12-03 11:31:10",
-                "finish_date": "2020-12-03 11:31:10",
-                "customer_location": {
-                    "id": 67,
-                    "latitude": "11.63416252",
-                    "longitude": "104.98873582",
-                    "province": "កំពង់ចាម",
-                    "address": "   កំពង់ចាម"
-                },
-                "customer": {
-                    "id": 20,
-                    "name": "chirom yin",
-                    "phone_number": "016778899"
-                },
-                "product": {
-                    "id": 3,
-                    "name": "EA92"
-                },
-                "compartment": {
-                    "id": 45,
-                    "name": "Compartment 2",
-                    "amount": "3000.00"
-                }
+                "id": 9,
+                "start_date": "24-05-2021 03:40",
+                "arrived_date": "24-05-2021 11:40",
+                "customer": "sross",
+                "distance": 200,
+                "station": "Station1",
+                "address": "Ou Krouch Village Boeng Reang Commune Kamrieng District Battambang Province",
+                "province": "Battambang",
+                "product": "DO",
+                "amount": "5000.00",
+                "product_image": "http://bvm-dev.me/uploads/d3f7eceb-b3c1-4ba6-9a1f-f2da811b8484.png"
             }
         ]
     }
