@@ -22,12 +22,6 @@ class DriverAuthMiddle
 
 		if($token) {
             $auth = DriverLoginAccess::where('access_token', $token)
-                // ->whereHas('driver', function ($q) {
-                //     $q->whereHas('driver_data', function ($q) {
-                //         $q->where('key', 'is_active')
-                //             ->where('value', 1);
-                //     });
-                // })
                 ->where('expired_date', '>', DateLib::getNow()->toDateTimeString())
                 ->first();
 
@@ -39,10 +33,10 @@ class DriverAuthMiddle
                 $request['access_token'] = $token;
                 return $next($request);
             } if($must_auth == 1) {
-                return  response()->json(['success' => false, 'message' => 'driver unauthorized, not found credential' ], 401);
+                return  response()->json(['success' => false, 'message' => 'Driver unauthorized, not found credential' ], 401);
             }
         } else if ($must_auth == 1) {
-            return  response()->json(['success' => false, 'message' => 'driver unauthorized, No token'], 401);
+            return  response()->json(['success' => false, 'message' => 'Driver unauthorized, No token'], 401);
         }
 
         return $next($request);

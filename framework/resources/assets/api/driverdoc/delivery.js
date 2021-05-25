@@ -78,11 +78,23 @@
                 "customer": "sross",
                 "distance": 200,
                 "station": "Station1",
+                "station_id": 1,
                 "address": "Ou Krouch Village Boeng Reang Commune Kamrieng District Battambang Province",
                 "province": "Battambang",
-                "product": "DO",
-                "amount": "5000.00",
-                "product_image": "http://bvm-dev.me/uploads/d3f7eceb-b3c1-4ba6-9a1f-f2da811b8484.png"
+                "products": [
+                    {
+                        "id": 14,
+                        "name": "DO",
+                        "amount": "1000.00",
+                        "image": "http://bvm-dev.me/uploads/d3f7eceb-b3c1-4ba6-9a1f-f2da811b8484.png"
+                    },
+                    {
+                        "id": 15,
+                        "name": "EA95",
+                        "amount": "2000.00",
+                        "image": ""
+                    }
+                ]
             }
         ]
     }
@@ -97,6 +109,8 @@
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} id           Id of delivery.
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
@@ -107,13 +121,15 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/return/:delivery_id 4.Return
+ * @api {post} /api/driver/delivery/return/{id} 4.Return
  * @apiVersion 1.0.0
  * @apiName ReturnDelivery
  * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} id           Id of delivery.
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
@@ -124,13 +140,15 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/arrive_parking/:delivery_id 5.Arrived parking
+ * @api {post} /api/driver/delivery/arrive_parking/{id} 5.Arrived parking
  * @apiVersion 1.0.0
  * @apiName ArrivedParkingDelivery
  * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} id           Id of delivery.
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request

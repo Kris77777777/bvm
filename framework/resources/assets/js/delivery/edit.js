@@ -28,7 +28,7 @@ new Vue({
         },
         selectCompartment(index)
         {
-            const order = this.orders[index];
+            const order = this.filter_orders[index];
             const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == order.compartment_amount);
             compartment.is_selected = true;
 

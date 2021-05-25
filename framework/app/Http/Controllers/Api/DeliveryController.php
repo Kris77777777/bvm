@@ -11,7 +11,7 @@ use Exception;
 
 class DeliveryController extends ApiController
 {
-    public function listDriver()
+    public function list()
     {
         try {
             $this->getParams();
@@ -29,10 +29,14 @@ class DeliveryController extends ApiController
         }
     }
 
-    public function showDriver($id)
+    public function show($id)
     {
         try {
-            $delivery = Delivery::with('orders', 'direction')
+            $delivery = Delivery::with('direction')
+                    ->with(['orders' => function($q) {
+                        $q->groupBy('customer_location_id')->get();
+                    }])
+                    ->whereIn('status', ['confirmed', 'start_delivery'])
                     ->withCount('orders')
                     ->ownerDriver()
                     ->find($id);
@@ -48,23 +52,54 @@ class DeliveryController extends ApiController
         }
     }
 
-    public function startDriver($id)
+    public function showStation($id)
     {
         try {
-            $delivery = Delivery::startDriver($id);
+            $delivery = Delivery::with('orders', 'direction')
+                    ->whereIn('status', ['confirmed', 'start_delivery'])
+                    ->ownerDriver()
+                    ->find($id);
 
             if(!$delivery) {
                 return $this->fail('Delivery not found');
             }
 
-            return $this->ok();
+            $delivery->orders()->where('customer_location_id', $id)->get();
+
+            return $this->ok(new DeliveryShowDriverResource($delivery));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
     }
 
-    public function returnDriver($id)
+    public function startDelivery($id)
+    {
+        try {
+            $delivery = Delivery::whereStatus('confirmed')
+                        ->ownerDriver()
+                        ->find($id);;
+
+            if(!$delivery) {
+                return $this->fail('Delivery not found');
+            }
+
+            $delivery->update(['status' => 'start_delivery']);
+
+            $delivery->trackings()->create([
+                'user_id' => auth()->user()->id,
+                'user_type' => Driver::class,
+                'message' => 'delivery.start_delivery'
+            ]);
+
+            return $this->ok('');
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function returnBack($id)
     {
         try {
             $delivery = Delivery::with(['bookings' => function($q) {
@@ -84,7 +119,7 @@ class DeliveryController extends ApiController
                 ]);
             }
 
-            return $this->ok();
+            return $this->ok('');
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
@@ -110,7 +145,7 @@ class DeliveryController extends ApiController
 
             $delivery->compartments()->update(['is_booked' => 0]);
 
-            return $this->ok();
+            return $this->ok('');
         }catch (Exception $exception){
             report($exception);
             return back()->with('error', 'Can not approve delivery');

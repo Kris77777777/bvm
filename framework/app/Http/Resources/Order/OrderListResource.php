@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Order;
 
+use App\Model\Order;
 use App\Core\DateLib;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,6 +16,10 @@ class OrderListResource extends JsonResource
      */
     public function toArray($request)
     {
+        $orders = Order::where('customer_location_id', $this->customer_location_id)
+                    ->where('delivery_id', $this->delivery_id)
+                    ->get();
+
         return $this->only(
             'id'
         ) + [
@@ -23,11 +28,10 @@ class OrderListResource extends JsonResource
             'customer' => $this->location->customer->name ?? '',
             'distance' => $this->location->distance ?? '',
             'station' => $this->location->name ?? '',
+            'station_id' => $this->customer_location_id ?? '',
             'address' => $this->location->address ?? '',
             'province' => $this->location->province->name ?? '',
-            'product' => $this->product->name ?? '',
-            'amount' => $this->amount ?? '',
-            'product_image' => url($this->product->image) ?? ''
+            'products' => OrderProductListResource::collection($orders)
         ];
     }
 }

@@ -41,9 +41,11 @@ new Vue({
         },
         selectCompartment(index)
         {
-            const order = this.orders[index];
+            const order = this.filtered_orders[index];
+
             const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == order.compartment_amount);
-            compartment.is_selected = true;
+            
+            if(compartment) compartment.is_selected = true;
 
             this.selected_orders.push(order);
         },
@@ -53,7 +55,7 @@ new Vue({
             const selected_order = this.selected_orders[index];
 
             const compartment = this.selected_track_info.compartments.find(compartment => compartment.amount == selected_order.compartment_amount && compartment.is_selected);
-            compartment.is_selected = false;
+            if(compartment) compartment.is_selected = false;
 
             this.selected_orders.splice(index, 1);
         },

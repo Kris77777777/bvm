@@ -387,8 +387,7 @@ class DeliveryController extends Controller
                                 ->where('booking_id', $order['booking_id'])
                                 ->where('compartment_id', $order['compartment_id'])
                                 ->where(function ($q) use ($id) {
-                                    $q
-                                        ->whereNull('delivery_id')
+                                    $q->whereNull('delivery_id')
                                         ->orWhere('delivery_id', $id);
                                 })
                                 ->first();
