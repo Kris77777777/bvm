@@ -27,7 +27,12 @@ class CreateOrdersTable extends Migration
             $table->decimal('amount')->nullable();
             $table->unsignedBigInteger('direction_id')->nullable();
             $table->text('note')->nullable();
-        });
+            $table->dateTime('start_date')->nullable();
+            $table->dateTime('approaching_date')->nullable();
+            $table->dateTime('arrive_date')->nullable();
+            $table->dateTime('drop_off_date')->nullable();
+            $table->dateTime('finish_date')->nullable();
+        }); 
     }
 
     /**

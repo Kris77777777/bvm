@@ -18,16 +18,10 @@ class Order extends Model
         'note', 
         'delivery_id',
         'start_date',
-        'approaching_date',
         'arrive_date',
-        'discharge_date',
+        'drop_off_date',
         'finish_date'
     ];
-
-    public function discharges()
-    {
-        return $this->belongsToMany(Discharge::class,'discharge_orders');
-    }
 
     public function booking()
     {

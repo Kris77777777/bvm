@@ -108,3 +108,7 @@ ALTER TABLE `deliveries` ADD `seal_number` VARCHAR(255) NULL DEFAULT NULL AFTER 
 ADD `delivery_note` VARCHAR(255) NULL DEFAULT NULL AFTER `seal_number`, 
 ADD `custom_delivery_note` VARCHAR(255) NULL DEFAULT NULL AFTER `delivery_note`;
 
+/**==================== 25-05-2021 ================*/
+ALTER TABLE `orders` CHANGE `discharge_date` `drop_off_date` DATETIME NULL DEFAULT NULL;
+
+

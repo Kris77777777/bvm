@@ -25,5 +25,14 @@ return [
             'id' => 'canceled',
             'name' => 'Cancelled'
         ],
+    ],
+    'status' => [
+        'preparation' => 'preparation',
+        'approved' => 'approved',
+        'confirmed' => 'confirmed',
+        'start_delivery' => 'start_delivery',
+        'arrived_in_parking' => 'arrived_in_parking',
+        'return' => 'return',
+        'completed' => 'completed'
     ]
 ];

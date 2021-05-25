@@ -41,7 +41,7 @@ class BookingShowCustomerResource extends JsonResource
                     'start_date' => $order->start_date ?? null,
                     'approaching_date' => $order->approaching_date ?? null,
                     'arrive_date' => $order->arrive_date ?? null,
-                    'discharge_date' => $order->discharge_date ?? null,
+                    'drop_off_date' => $order->drop_off_date ?? null,
                     'finish_date' => $order->finish_date ?? null,
                 ];
             })

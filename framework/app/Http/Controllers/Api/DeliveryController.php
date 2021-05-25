@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Resources\Delivery\DeliveryListDriverResource;
-use App\Http\Resources\Delivery\DeliveryShowDriverResource;
-use App\Model\Delivery;
-use App\Model\Driver;
 use DB;
 use Exception;
+use App\Model\Driver;
+use App\Model\Station;
+use App\Model\Delivery;
+use App\Http\Resources\Delivery\DeliveryListDriverResource;
+use App\Http\Resources\Delivery\DeliveryShowDriverResource;
+use App\Http\Resources\Delivery\ShowDeliveryStationResource;
 
 class DeliveryController extends ApiController
 {
@@ -52,10 +54,15 @@ class DeliveryController extends ApiController
         }
     }
 
-    public function showStation($id)
+    public function showDeliveryStation($id, $station_id)
     {
         try {
-            $delivery = Delivery::with('orders', 'direction')
+            $delivery = Delivery::whereHas('orders', function($q) use($station_id) {
+                        $q->where('customer_location_id', $station_id);
+                    })
+                    ->with(['orders' => function($q) use ($station_id){
+                        $q->where('customer_location_id', $station_id);
+                    }])
                     ->whereIn('status', ['confirmed', 'start_delivery'])
                     ->ownerDriver()
                     ->find($id);
@@ -64,9 +71,7 @@ class DeliveryController extends ApiController
                 return $this->fail('Delivery not found');
             }
 
-            $delivery->orders()->where('customer_location_id', $id)->get();
-
-            return $this->ok(new DeliveryShowDriverResource($delivery));
+            return $this->ok(new ShowDeliveryStationResource($delivery, $station_id));
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
@@ -85,6 +90,11 @@ class DeliveryController extends ApiController
             }
 
             $delivery->update(['status' => 'start_delivery']);
+
+            $delivery->orders()->update([
+                'status' => 'in_progress',
+                'start_date' => now()
+            ]);
 
             $delivery->trackings()->create([
                 'user_id' => auth()->user()->id,

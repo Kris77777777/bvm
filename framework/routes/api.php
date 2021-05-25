@@ -146,15 +146,22 @@ Route::namespace ('Api')->group(function () {
         Route::group(['prefix' => 'delivery', 'middleware' => 'driver.auth'], function() {
             Route::get('/list', 'DeliveryController@list');
             Route::get('/show/{id}', 'DeliveryController@show');
+            Route::get('/{id}/station/{station_id}', 'DeliveryController@showDeliveryStation');
             Route::post('/start/{id}', 'DeliveryController@startDelivery');
             Route::post('/return/{id}', 'DeliveryController@returnBack');
             Route::post('/arrive_parking/{id}', 'DeliveryController@arrivedInParking');
+
+            Route::group(['prefix' => '{id}'], function() {
+                Route::post('/arrive/{station_id}', 'OrderController@confirmArrive');
+                Route::post('/drop_off/{station_id}', 'OrderController@confirmDropOff');
+                Route::post('/complete/{station_id}', 'OrderController@confirmComplete');
+            });
         }); 
 
-        Route::group(['prefix' => 'order', 'middleware' => 'driver.auth'], function() {
-            Route::post('/arrive/{id}', 'OrderController@arriveDriver');
-            Route::post('/discharge/{id}', 'OrderController@dischargeDriver');
-        });
+        // Route::group(['prefix' => 'order', 'middleware' => 'driver.auth'], function() {
+        //     Route::post('/arrive/{id}', 'OrderController@arriveDriver');
+        //     Route::post('/discharge/{id}', 'OrderController@dischargeDriver');
+        // });
 
         Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){
             Route::get('/list', 'NotificationController@listDriver');

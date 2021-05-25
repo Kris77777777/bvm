@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Order;
 
+use App\Core\DateLib;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class OrderProductListResource extends JsonResource
@@ -14,7 +15,6 @@ class OrderProductListResource extends JsonResource
      */
     public function toArray($request)
     {
-        // return parent::toArray($request);
         return $this->only(
             'id'
         ) + [

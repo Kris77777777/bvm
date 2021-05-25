@@ -5,7 +5,6 @@ namespace App\Http\Resources\Delivery;
 use App\Core\DateLib;
 use App\Http\Resources\Order\OrderListResource;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\Order\OrderListDriverResource;
 
 class DeliveryShowDriverResource extends JsonResource
 {

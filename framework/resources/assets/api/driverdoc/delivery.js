@@ -7,7 +7,6 @@
  * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
  *
- * @apiParam {integer} status      Status eg: pending|delivery|coming_up|completed
  * @apiParam {integer} [offset]      Offset of list driver
  * @apiParam {integer} [limit]       Limit of list driver
  * @apiParam {string} [is_next_day]      Filter. Boolean True|False
@@ -121,7 +120,7 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/return/{id} 4.Return
+ * @api {post} /api/driver/delivery/return/{id} 4.Return 
  * @apiVersion 1.0.0
  * @apiName ReturnDelivery
  * @apiGroup Delivery
@@ -149,6 +148,111 @@
  * @apiHeader {String} Auth         Authentication token for requesting API.
  * 
  * @apiParam {integer} id           Id of delivery.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": ""
+}
+ */
+
+/**
+ * @api {get} /api/driver/delivery/{delivery_id}/station/{station_id} 6.Show Delivery Station
+ * @apiVersion 1.0.0
+ * @apiName Show Delivery Station
+ * @apiGroup Delivery
+ *
+ * @apiHeader {string} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} delivery_id           Id of delivery.
+ * @apiParam {integer} station_id           Id of station.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": {
+        "delivery_id": 10,
+        "status": "start_delivery",
+        "station": "Station1",
+        "customer": "sross",
+        "phone_number": "0962201242",
+        "total_amount": 3000,
+        "start_date": "25-05-21 03:02",
+        "arrive_date": "25-05-21 03:06",
+        "drop_off_date": "25-05-21 03:09",
+        "finish_date": "25-05-21 03:10",
+        "orders": [
+            {
+                "id": 14,
+                "name": "DO",
+                "amount": "1000.00",
+                "image": "http://bvm-dev.me/uploads/d3f7eceb-b3c1-4ba6-9a1f-f2da811b8484.png"
+            },
+            {
+                "id": 15,
+                "name": "EA95",
+                "amount": "2000.00",
+                "image": ""
+            }
+        ]
+    }
+}
+ */
+
+/**
+ * @api {post} /api/driver/delivery/{delivery_id}/arrive/{station_id} 7.Arrived station
+ * @apiVersion 1.0.0
+ * @apiName Arrived station
+ * @apiGroup Delivery
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} delivery_id           Id of delivery.
+ * @apiParam {integer} station_id           Id of station.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": ""
+}
+ */
+
+/**
+ * @api {post} /api/driver/delivery/{delivery_id}/drop_off/{station_id} 8.Drop off product in station
+ * @apiVersion 1.0.0
+ * @apiName Drop off product in station
+ * @apiGroup Delivery
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} delivery_id           Id of delivery.
+ * @apiParam {integer} station_id           Id of station.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": ""
+}
+ */
+
+/**
+ * @api {post} /api/driver/delivery/{delivery_id}/complete/{station_id} 9.Complete mission at station
+ * @apiVersion 1.0.0
+ * @apiName Complete mission at station
+ * @apiGroup Delivery
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ * 
+ * @apiParam {integer} delivery_id           Id of delivery.
+ * @apiParam {integer} station_id           Id of station.
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
