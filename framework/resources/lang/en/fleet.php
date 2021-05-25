@@ -688,4 +688,6 @@ return [
 	'customer_type' => 'Customer Type',
 	'individual' => 'Individual',
 	'entity' => 'Entity',
+	'trip_issue' => 'Trip Issue',
+	'total_stock_booked' => 'Total Booked',
 ];

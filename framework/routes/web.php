@@ -238,16 +238,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         });
     });
 
-    Route::prefix('discharge')->group(function () {
-        Route::get('/', 'DischargeController@index');
-        Route::get('/create', 'DischargeController@create');
-        Route::post('/store', 'DischargeController@store');
-        Route::get('/{id}/edit', 'DischargeController@edit');
-        Route::post('/update', 'DischargeController@update');
-        Route::delete('/{id}', 'DischargeController@destroy');
-    });
-
-        Route::get('chart','ChartController@index');
+    Route::get('chart','ChartController@index');
 
     Route::prefix('tank')->group(function () {
         Route::get('/', 'TankController@index')->middleware('permission:tank-read');
@@ -269,16 +260,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/status', 'RoleController@updateStatus');
     });
 
-    // Route::prefix('location')->group(function () {
-    //     Route::get('/', 'LocationController@index')->middleware('permission:location-read');
-    //     Route::get('/create', 'LocationController@create')->middleware('permission:location-create');
-    //     Route::post('/store', 'LocationController@store')->middleware('permission:location-create');
-    //     Route::get('/{id}/edit', 'LocationController@edit')->middleware('permission:location-update');
-    //     Route::post('/{id}/approve', 'LocationController@approve')->middleware('permission:location-update');
-    //     Route::post('/update', 'LocationController@update')->middleware('permission:location-update');
-    //     Route::delete('/{id}', 'LocationController@destroy')->middleware('permission:location-delete');
-    // });
-
     Route::prefix('trip_issue')->group(function () {
         Route::get('/', 'TripIssueController@index')->middleware('permission:trip-issue-read');
         Route::get('/create', 'TripIssueController@create')->middleware('permission:trip-issue-create');
@@ -286,6 +267,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'TripIssueController@edit')->middleware('permission:trip-issue-update');
         Route::post('/update', 'TripIssueController@update')->middleware('permission:trip-issue-update');;
         Route::delete('/{id}', 'TripIssueController@destroy')->middleware('permission:trip-issue-delete');;
+        Route::post('/{id}/approve', 'TripIssueController@approve')->middleware('permission:trip-issue-approve');
     });
 
     Route::prefix('station')->group(function () {
@@ -487,17 +469,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'PartsController@edit')->middleware('permission:part-update')->name('parts.edit');
     });
 
-    Route::group(['prefix' => 'fuel'], function () {
-        Route::get('/', 'FuelController@index')->name('fuel.index');
-        Route::post('/store', 'FuelController@store')->name('fuel.store');
-        Route::get('/create', 'FuelController@create')->name('fuel.create');
-        Route::post('/{id}/update', 'FuelController@update')->name('fuel.update');
-        Route::get('/{id}', 'FuelController@destroy')->name('fuel.destroy');
-        Route::get('/{id}/edit', 'FuelController@edit')->name('fuel.edit');
-        Route::post('/checked/{id}', 'FuelController@checked');
-        Route::post('/approve/{id}' , 'FuelController@approve');
-    });
-
     Route::resource('/work_order', 'WorkOrdersController');
     Route::resource('/vendors', 'VendorController');
 //    Route::resource('/fuel', 'FuelController');
@@ -529,13 +500,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/booking/{booking_id}', 'IssueController@createBooking')->middleware('permission:issue-create');
         Route::post('/order_delivery/{order_id}', 'IssueController@createSaleOrderDelivery')->middleware('permission:issue-create');
         Route::post('/order_booking/{order_id}', 'IssueController@createSaleOrderBooking')->middleware('permission:issue-create');
-    });
-
-    Route::prefix('feedback')->group(function () {
-        Route::post('/delivery/{delivery_id}', 'FeedbackController@createDelivery')->middleware('permission:feedback-create');
-        Route::post('/booking/{booking_id}', 'FeedbackController@createBooking')->middleware('permission:feedback-create');
-        Route::post('/order_delivery/{order_id}', 'FeedbackController@createSaleOrderDelivery')->middleware('permission:feedback-create');
-        Route::post('/order_booking/{booking_id}', 'FeedbackController@createSaleOrderBooking')->middleware('permission:feedback-create');
     });
 
     Route::prefix('notifications')->group(function () {

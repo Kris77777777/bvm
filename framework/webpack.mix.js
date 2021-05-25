@@ -83,5 +83,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Form
     .js('resources/assets/js/form/form.js','dist/js/form')
 
+    // Trip Issue
+    .js('resources/assets/js/trip_issue/create','dist/js/trip_issue')
+    .js('resources/assets/js/trip_issue/edit','dist/js/trip_issue')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

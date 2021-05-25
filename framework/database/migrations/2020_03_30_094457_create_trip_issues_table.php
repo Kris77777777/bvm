@@ -16,8 +16,14 @@ class CreateTripIssuesTable extends Migration
         Schema::create('trip_issues', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->string('noted');
+            $table->string('icon')->nullable();
+            $table->char('status', 15)->default('pending');
+            $table->text('description')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

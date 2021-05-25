@@ -157,7 +157,7 @@
                                     @if($list->is_approved)
                                         <span class="badge badge-info">@lang('fleet.approved')</span>
                                     @else 
-                                        <span class="badge badge-danger">@lang('fleet.rejected')</span>
+                                        <span class="badge badge-danger">@lang('fleet.pending')</span>
                                     @endif
                                 @endif
                                 </td>

@@ -269,15 +269,6 @@
                                     </a>
                                 </li>
                             @endif
-                            <li class="nav-item has-treeview {{$class}}">
-                                <a href="{{url('discharge')}}"
-                                    class="nav-link @if(Request::is('discharge*')) active @endif">
-                                    <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
-                                    <p>
-                                        Discharge
-                                    </p>
-                                </a>
-                            </li>
                         </ul>
                     </li>
                 @endif
@@ -433,46 +424,7 @@
                 </li>
             @endif
 
-            @if(checkUserPermissionOr($user_per, ['fuel-read','fuel-create']))
-                    @if(Request::is('fuel*'))
-                        @php($class="menu-open")
-                        @php($active="active")
-
-                    @else
-                        @php($class="")
-                        @php($active="")
-                    @endif
-
-                    <!-- <li class="nav-item has-treeview {{$class}}">
-                        <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-filter" style='font-size:24px'></i>
-                            <p>
-                                @lang('fleet.fuel_management')
-                                <i class="right fa fa-angle-left mt-3"></i>
-                            </p>
-                        </a>
-                        <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            @if(checkUserPermission($user_per, 'fuel-create'))
-                                <li class="nav-item">
-                                    <a href="{{ route('fuel.create') }}"
-                                        class="nav-link @if(Request::is('fuel/create')) active @endif">
-                                        <i class="fa fa-plus-square nav-icon"></i>
-                                        <p> @lang('fleet.add_fuel')</p>
-                                    </a>
-                                </li>
-                            @endif
-                            @if(checkUserPermission($user_per, 'fuel-create'))
-                                <li class="nav-item">
-                                    <a href="{{ route('fuel.index') }}"
-                                        class="nav-link @if(Request::is('fuel') || Request::is('fuel/*')) active @endif">
-                                        <i class="fa fa-history nav-icon"></i>
-                                        <p>@lang('fleet.manage_fuel')</p>
-                                    </a>
-                                </li>
-                            @endif
-                        </ul>
-                    </li> -->
-                @endif
+            
 
                 @if(checkUserPermissionOr($user_per, ['vendor-read','vendor-create']))
                     @if(Request::is('vendors*'))
@@ -613,27 +565,6 @@
                         </ul>
                     </li>
                 @endif
-
-                @if(checkUserPermission($user_per,'tank-read'))
-                    @if(Request::is('tank*'))
-                        @php($class="menu-open")
-                        @php($active="active")
-
-                    @else
-                        @php($class="")
-                        @php($active="")
-                    @endif
-                    <!-- <li class="nav-item has-treeview {{$class}}">
-                        <a href="{{url('tank')}}" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-cubes"></i>
-                            <p>
-                                Tank
-                            </p>
-                        </a>
-                    </li> -->
-                @endif
-                
-           <!-- super-admin -->
 
                 @if((Request::is('bookings*'))  )
                     @php($class="menu-open")
