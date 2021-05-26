@@ -2,63 +2,49 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Requests\Api\Issue\CustomerIssueStoreRequest;
-use App\Http\Requests\Api\Issue\DriverIssueStoreRequest;
-use App\Http\Controllers\Controller;
-use App\Http\Resources\TripIssueResource;
-use App\Model\Driver;
 use App\Model\Issue;
+use App\Model\Driver;
+use App\Model\Booking;
 use App\Model\TripIssue;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\TripIssue\TripIssueResource;
+use App\Http\Requests\Api\Issue\DriverIssueStoreRequest;
 
-class TripIssueController extends Controller
+class TripIssueController extends ApiController
 {
-    public function listDriver()
+    public function index()
     {
         try {
+            $this->getParams();
+            $trip_issues = TripIssue::list($this->params);
 
-            return $this->ok(TripIssueResource::collection(TripIssue::all()));
+            return $this->ok([
+                'list' => TripIssueResource::collection($trip_issues['list']),
+                'total' => $trip_issues['total']
+            ]);
         }catch (Exception $e) {
-            report($e);
             return $this->fail($e->getMessage(), 500);
         }
     }
 
-//    public function createDriver(DriverIssueStoreRequest $request)
-//    {
-////        dd($request->data);
-////        $i=0;
-//        foreach ($request->data as $trip_issue)
-//        {
-//            dd($trip_issue['name']);
-//            TripIssue::create([
-//                'name' => $trip_issue['name'],
-//                'name_kh' => $trip_issue['name_kh'],
-//                'note' => $trip_issue['note'],
-//                ''
-//            ]);
-//        }
-//        dd('test');
-//        try {
-//            DB::BeginTransaction();
-//            TripIssue::createDriver($request);
-//            DB::commit();
-//            return $this->ok('');
-//        } catch (Exception $e) {
-//            report($e);
-//            return $this->fail($e->getMessage(), 500);
-//        }
-//    }
-
-    public function createDriver(DriverIssueStoreRequest $request)
+    public function store(DriverIssueStoreRequest $request)
     {
         try {
             DB::BeginTransaction();
-            Issue::createDriver($request);
+
+            Issue::create([
+                'user_type' => Driver::class,
+                'user_id' => auth()->user()->id ?? null,
+                'from_type' => Booking::class,
+                'from_id' => $request->delivery_id,
+                'trip_issue_id' => $request->trip_issue_id,
+            ]);
+
             DB::commit();
+
             return $this->ok('');
         } catch (Exception $e) {
-            report($e);
             return $this->fail($e->getMessage(), 500);
         }
     }

@@ -3,9 +3,12 @@
 namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TripIssue extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'name',
         'icon',
@@ -38,6 +41,21 @@ class TripIssue extends Model
 
     /*
     |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
+    public function scopeApproved($query)
+    {
+        return $query->where('status', 'approved');
+    }
+
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
     | Relationships
     |--------------------------------------------------------------------------
     */
@@ -49,5 +67,20 @@ class TripIssue extends Model
     public function approver()
     {
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Static functions
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * ====================== Mobile Section ==========================
+     */
+    public static function list($params)
+    {
+        $list = self::query()->approved();
+
+        return listLimit($list, $params);
     }
 }

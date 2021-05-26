@@ -2,17 +2,20 @@
 
 namespace App\Model;
 
-use App\Http\Traits\Api\IssueTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Issue extends Model
 {
-    use IssueTrait,
-        SoftDeletes;
+    use SoftDeletes;
 
     protected $fillable = [
-        'user_id', 'user_type', 'from_id', 'from_type', 'trip_issue_id', 'note'
+        'user_id', 
+        'user_type', 
+        'from_id', 
+        'from_type', 
+        'trip_issue_id', 
+        'note'
     ];
 
     public function from()

@@ -45,14 +45,6 @@ class Product extends Model
         });
 
     }
-    /**
-     * ================= Accessor & Mutator ============
-     */
-
-    // public function setAvailableQtyAttribute($value)
-    // {
-    //     $this->attributes['first_name'] = strtolower($value);
-    // }
 
     /**
      * ================= Relationships ============

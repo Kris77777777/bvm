@@ -9,7 +9,8 @@ class DriverIssueStoreRequest extends DefaultFormRequest
     public function rules()
     {
         return [
-        'issues' => 'required'
+            'trip_issue_id' => 'required',
+            'delivery_id' => 'required'
         ];
     }
 }

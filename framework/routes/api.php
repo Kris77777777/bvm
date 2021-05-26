@@ -134,14 +134,10 @@ Route::namespace ('Api')->group(function () {
             });
         });
 
-        Route::group(['prefix' => 'feedback', 'middleware' => 'driver.auth'], function() {
-            Route::post('/create', 'FeedbackController@createDriver');
-        });
-
-        Route::group(['prefix' => 'issue', 'middleware' => 'driver.auth'], function() {
-            Route::get('/list_available', 'IssueController@listDriver');
-            Route::post('/create', 'IssueController@createDriver');
-        });
+        // Route::group(['prefix' => 'issue', 'middleware' => 'driver.auth'], function() {
+        //     Route::get('/list_available', 'IssueController@listDriver');
+        //     Route::post('/create', 'IssueController@createDriver');
+        // });
 
         Route::group(['prefix' => 'delivery', 'middleware' => 'driver.auth'], function() {
             Route::get('/list', 'DeliveryController@list');
@@ -158,19 +154,14 @@ Route::namespace ('Api')->group(function () {
             });
         }); 
 
-        // Route::group(['prefix' => 'order', 'middleware' => 'driver.auth'], function() {
-        //     Route::post('/arrive/{id}', 'OrderController@arriveDriver');
-        //     Route::post('/discharge/{id}', 'OrderController@dischargeDriver');
-        // });
-
         Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){
             Route::get('/list', 'NotificationController@listDriver');
             Route::get('/read/{id}', 'NotificationController@readDriver');
         });
 
         Route::group(['prefix' => 'trip_issue', 'middleware' => 'driver.auth'], function() {
-            Route::get('/list_available', 'TripIssueController@listDriver');
-            Route::post('/create', 'TripIssueController@createDriver');
+            Route::get('/list', 'TripIssueController@index');
+            Route::post('/create', 'TripIssueController@store');
         });
     });
 });
