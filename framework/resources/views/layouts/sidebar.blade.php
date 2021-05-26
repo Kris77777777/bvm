@@ -350,7 +350,7 @@
                         @php($active="")
                     @endif
 
-                    <li class="nav-item has-treeview {{$class}}">
+                    <!-- <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-cogs" style='font-size:24px'></i>
                             <p>
@@ -380,7 +380,18 @@
                                 </li>
                             @endif
                         </ul>
-                    </li>
+                    </li> -->
+
+                    @if(checkUserPermission($user_per,'maintenance-read'))
+                        <li class="nav-item has-treeview @if(request()->is('maintenance*')) menu-open @endif">
+                            <a href="{{ url('maintenance')}}"
+                                class="nav-link @if(Request::is('maintenance') || Request::is('maintenance/*')) active @endif">
+                                <i class="nav-icon fa fa-cogs"></i>
+                                <p>
+                                    @lang('menu.maintenances')</p>
+                            </a>
+                        </li>
+                    @endif
                 @endif
 
             @if(checkUserPermissionOr($user_per, ['inspection-question-read', 'inspection-question-group-read', 'vehicle-inspection-read', 'daily-inspection-read', 'daily-inspection-question-read']))
