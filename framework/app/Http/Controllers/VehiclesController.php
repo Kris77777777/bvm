@@ -262,8 +262,6 @@ class VehiclesController extends Controller {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
-
-//		return Redirect::route("vehicles.index");
 	}
 
     public function approve(Request $request, $id)
@@ -280,7 +278,6 @@ class VehiclesController extends Controller {
             DB::commit();
             return redirect()->route('vehicles.index')->with('success', 'This Vehicle has Approved!');
         } catch (\Exception $e) {
-            DB::rollBack();
             return self::fail($e->getMessage(), 500);
         }
     }
@@ -334,106 +331,29 @@ class VehiclesController extends Controller {
 
             return $this->ok($vehicle);
         } catch (Exception $e) {
-            DB::rollBack();
-            return $this->fail('Can not add vehicle', 200);
+			return self::fail($e->getMessage(), 500);
         }
 	}
 
-	public function store_insurance(InsuranceRequest $request)
+	public function arriveInParking(Request $request, $id)
     {
-		$vehicle = VehicleModel::find($request->get('vehicle_id'));
-		$vehicle->setMeta([
-			'ins_number' => $request->get("insurance_number"),
-			'ins_exp_date' => $request->get('exp_date'),
-			// 'documents' => $request->get('documents'),
-		]);
+        try {
+            DB::beginTransaction();
 
-		$vehicle->save();
+			$data = VehicleModel::find($id);
+			if(!$data) {
+				return $this->showNotFound();
+			}
+			
+            $data->update($request->only('travel_status'));
 
-		if (Input::hasFile('documents') && Input::file('documents')->isValid())
-		{
-			$this->upload_doc(Input::file('documents'), 'documents', $vehicle->id);
-		}
-
-		return $vehicle;
-		// return redirect('vehicles/' . $request->get('vehicle_id') . '/edit?tab=insurance');
-	}
-
-	public function view_event($id)
-    {
-		// $data['acq'] = AcquisitionModel::whereVehicle_id($id)->get();
-		$data['vehicle'] = VehicleModel::where('id', $id)->get()->first();
-
-		return view("vehicles.view_event", $data);
-	}
-
-	public function assign_driver(Request $request) {
-		$records = User::meta()->where('users_meta.key', '=', 'vehicle_id')->where('users_meta.value', '=', $request->get('vehicle_id'))->get();
-		// remove records of this vehicle which are assigned to other drivers
-		foreach ($records as $record)
-		{
-			$record->vehicle_id = null;
-			$record->save();
-		}
-
-		$vehicle = VehicleModel::find($request->get('vehicle_id'));
-		$vehicle->driver_id = $request->get('driver_id');
-		$vehicle->save();
-
-		DriverVehicleModel::updateOrCreate(['vehicle_id' => $request->get('vehicle_id')], ['vehicle_id' => $request->get('vehicle_id'), 'driver_id' => $request->get('driver_id')]);
-
-		$driver_log=DriverLogsModel::create(['driver_id' => $request->get('driver_id'), 'vehicle_id' => $request->get('vehicle_id'), 'date' => date('Y-m-d H:i:s')]);
-		$driver = User::find($request->get('driver_id'));
-
-		if ($driver != null)
-		{
-			$driver->vehicle_id = $request->get('vehicle_id');
-			$driver->save();
-		}
-
-		return redirect('vehicles/' . $request->get('vehicle_id') . '/edit?tab=driver');
-	}
-
-	public function vehicle_review()
-    {
-		$data['vehicles'] = VehicleModel::get();
-
-		return view('vehicles.vehicle_review', $data);
-	}
-
-	public function vehicle_review_index()
-    {
-		$data['reviews'] = VehicleReviewModel::get();
-
-		return view('vehicles.vehicle_review_index', $data);
-	}
-
-	public function review_edit($id) {
-		$data['review'] = VehicleReviewModel::find($id);
-		$data['vehicles'] = VehicleModel::get();
-		return view('vehicles.vehicle_review_edit', $data);
-	}
-
-	public function destroy_vehicle_review(Request $request)
-    {
-		VehicleReviewModel::find($request->get('id'))->delete();
-
-		return redirect()->route('vehicle_reviews');
-	}
-
-	public function view_vehicle_review($id)
-    {
-		$data['review'] = VehicleReviewModel::find($id);
-
-		return view('vehicles.view_vehicle_review', $data);
+			DB::commit();
+			
+            return redirect()->route('vehicles.index')->with('success', 'This Vehicle has been arrived in parking.');
+        } catch (\Exception $e) {
+            return self::fail($e->getMessage(), 500);
+        }
     }
-
-	public function print_vehicle_review($id)
-    {
-		$data['review'] = VehicleReviewModel::find($id);
-
-		return view('vehicles.print_vehicle_review', $data);
-	}
 
 	public function compartment($id)
     {

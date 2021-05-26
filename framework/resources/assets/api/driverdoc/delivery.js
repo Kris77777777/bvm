@@ -120,9 +120,9 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/return/{id} 4.Return 
+ * @api {post} /api/driver/delivery/complete/{id} 4. Complete Delivery
  * @apiVersion 1.0.0
- * @apiName ReturnDelivery
+ * @apiName Complete Delivery
  * @apiGroup Delivery
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
@@ -139,26 +139,7 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/arrive_parking/{id} 5.Arrived parking
- * @apiVersion 1.0.0
- * @apiName ArrivedParkingDelivery
- * @apiGroup Delivery
- *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
- * 
- * @apiParam {integer} id           Id of delivery.
- *
- * @apiSuccessExample  Response (example):
- HTTP/1.1 200 Success Request
-{
-    "success": true,
-    "data": ""
-}
- */
-
-/**
- * @api {get} /api/driver/delivery/{delivery_id}/station/{station_id} 6.Show Delivery Station
+ * @api {get} /api/driver/delivery/{delivery_id}/station/{station_id} 5.Show Delivery Station
  * @apiVersion 1.0.0
  * @apiName Show Delivery Station
  * @apiGroup Delivery
@@ -203,7 +184,7 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/{delivery_id}/arrive/{station_id} 7.Arrived station
+ * @api {post} /api/driver/delivery/{delivery_id}/arrive/{station_id} 6.Arrived station
  * @apiVersion 1.0.0
  * @apiName Arrived station
  * @apiGroup Delivery
@@ -223,7 +204,7 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/{delivery_id}/drop_off/{station_id} 8.Drop off product in station
+ * @api {post} /api/driver/delivery/{delivery_id}/drop_off/{station_id} 7.Drop off product in station
  * @apiVersion 1.0.0
  * @apiName Drop off product in station
  * @apiGroup Delivery
@@ -243,7 +224,7 @@
  */
 
 /**
- * @api {post} /api/driver/delivery/{delivery_id}/complete/{station_id} 9.Complete mission at station
+ * @api {post} /api/driver/delivery/{delivery_id}/complete/{station_id} 8.Complete mission at station
  * @apiVersion 1.0.0
  * @apiName Complete mission at station
  * @apiGroup Delivery

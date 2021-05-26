@@ -111,4 +111,7 @@ ADD `custom_delivery_note` VARCHAR(255) NULL DEFAULT NULL AFTER `delivery_note`;
 /**==================== 25-05-2021 ================*/
 ALTER TABLE `orders` CHANGE `discharge_date` `drop_off_date` DATETIME NULL DEFAULT NULL;
 
+/**==================== 26-05-2021 ================*/
+ALTER TABLE `vehicles` ADD `travel_status` CHAR(15) NULL DEFAULT NULL AFTER `is_approve`;
+
 

@@ -170,6 +170,7 @@
                                  class="{{ getClassSorting('license_plate', request('order'), request('sort')) }}"
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.booking_status')</th>
+                            <th>@lang('fleet.travel_status')</th>
                             <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
@@ -194,14 +195,24 @@
                                <td class="td">{{$row->brand ?? ''}}</td>
                                <td class="td">{{$row->plate_number}}</td>
                                <td class="td">
-                                    {{-- @if($row->compartments->where('is_booked', 1)->count() && $row->compartments->where('is_booked', 1)->count() === $row->compartments->count())
-                                        Booked
-                                    @elseif($row->compartments->where('is_booked', 1)->count())
-                                        Booking
+                                    @if($row->status)
+                                        <span class="badge badge-warning">@lang('fleet.booked')</span>
                                     @else
-                                        Free
-                                    @endif --}}
-                                    Free
+                                        <span class="badge badge-info">@lang('fleet.free')</span>
+                                    @endif
+                                </td>
+                                <td class="td">
+                                    @if($row->travel_status == 'return')
+                                        <button class="btn btn-warning btn-xs"  
+                                            data-toggle="modal" 
+                                            data-target="#travel_status{{$row->id}}">
+                                            @lang('fleet.in_return')
+                                        </button>
+                                    @else
+                                        <span class="badge badge-info">@lang('fleet.arrive_in_parking')</span>
+                                    @endif
+                                    
+                                    @include('vehicles.travel_status')
                                 </td>
                                 <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">

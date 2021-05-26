@@ -134,18 +134,12 @@ Route::namespace ('Api')->group(function () {
             });
         });
 
-        // Route::group(['prefix' => 'issue', 'middleware' => 'driver.auth'], function() {
-        //     Route::get('/list_available', 'IssueController@listDriver');
-        //     Route::post('/create', 'IssueController@createDriver');
-        // });
-
         Route::group(['prefix' => 'delivery', 'middleware' => 'driver.auth'], function() {
             Route::get('/list', 'DeliveryController@list');
             Route::get('/show/{id}', 'DeliveryController@show');
             Route::get('/{id}/station/{station_id}', 'DeliveryController@showDeliveryStation');
             Route::post('/start/{id}', 'DeliveryController@startDelivery');
-            Route::post('/return/{id}', 'DeliveryController@returnBack');
-            Route::post('/arrive_parking/{id}', 'DeliveryController@arrivedInParking');
+            Route::post('/complete/{id}', 'DeliveryController@completeDelivery');
 
             Route::group(['prefix' => '{id}'], function() {
                 Route::post('/arrive/{station_id}', 'OrderController@confirmArrive');

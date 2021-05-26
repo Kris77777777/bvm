@@ -38,7 +38,7 @@ class DeliveryController extends ApiController
                     ->with(['orders' => function($q) {
                         $q->groupBy('customer_location_id')->get();
                     }])
-                    ->whereIn('status', ['confirmed', 'start_delivery'])
+                    ->whereIn('status', [config('delivery.status.confirmed'), config('delivery.status.start_delivery')])
                     ->withCount('orders')
                     ->ownerDriver()
                     ->find($id);
@@ -63,7 +63,7 @@ class DeliveryController extends ApiController
                     ->with(['orders' => function($q) use ($station_id){
                         $q->where('customer_location_id', $station_id);
                     }])
-                    ->whereIn('status', ['confirmed', 'start_delivery'])
+                    ->whereIn('status', [config('delivery.status.confirmed'), config('delivery.status.start_delivery')])
                     ->ownerDriver()
                     ->find($id);
 
@@ -81,15 +81,15 @@ class DeliveryController extends ApiController
     public function startDelivery($id)
     {
         try {
-            $delivery = Delivery::whereStatus('confirmed')
+            $delivery = Delivery::whereStatus(config('delivery.status.confirmed'))
                         ->ownerDriver()
-                        ->find($id);;
+                        ->find($id);
 
             if(!$delivery) {
                 return $this->fail('Delivery not found');
             }
 
-            $delivery->update(['status' => 'start_delivery']);
+            $delivery->update(['status' => config('delivery.status.start_delivery')]);
 
             $delivery->orders()->update([
                 'status' => 'in_progress',
@@ -109,56 +109,34 @@ class DeliveryController extends ApiController
         }
     }
 
-    public function returnBack($id)
+    public function completeDelivery($id)
     {
         try {
-            $delivery = Delivery::with(['bookings' => function($q) {
-                $q->wherePivot('status', '<>', 'completed');
-            }])
-                ->find($id);
+            $delivery = Delivery::whereStatus(config('delivery.status.completed'))
+                        ->ownerDriver()
+                        ->find($id);
 
             if(!$delivery) {
                 return $this->fail('Delivery not found');
             }
 
-            if($delivery->bookings->count() == 0) {
-                $delivery->update(['status' => 'return']);
+            $delivery->update(['status' => config('delivery.status.completed')]);
 
-                $delivery->trackings()->create([
-                    'message' => 'delivery.return'
-                ]);
-            }
+            $delivery->trackings()->create([
+                'message' => 'delivery.completed'
+            ]);
+
+            $delivery->vehicle()->update([
+                'travel_status' => config('vehicle.status.return')
+            ]);
+
+            $delivery->compartments()->update([
+                'is_booked' => false
+            ]);
 
             return $this->ok('');
         } catch (Exception $e) {
-            report($e);
             return $this->fail($e->getMessage(), 500);
-        }
-    }
-
-    public function arrivedInParking($id)
-    {
-        try{
-            $delivery = Delivery::where('status', 'return')->find($id);
-            
-            if(!$delivery) {
-                return $this->fail('Delivery not found');
-            }
-
-            $delivery->update(['status' => 'arrived_in_parking']);
-
-            $delivery->trackings()->create([
-                'user_id' => auth()->user()->id,
-                'user_type' => Driver::class,
-                'message' => 'delivery.arrived_in_parking'
-            ]);
-
-            $delivery->compartments()->update(['is_booked' => 0]);
-
-            return $this->ok('');
-        }catch (Exception $exception){
-            report($exception);
-            return back()->with('error', 'Can not approve delivery');
         }
     }
 }

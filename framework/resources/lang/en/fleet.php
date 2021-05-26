@@ -314,6 +314,7 @@ return [
 	'confirm_okay' => 'Are you sure you want to confirm this :attribute ?',
 	'confirm_approve' => 'Are you sure you want to approve this :attribute ?',
 	'confirm_fill' => 'Please fill informations to confirm this :attribute.',
+	'confirm_arrive_in_parking' => 'Are you sure you want to confirm arrive in parking this :attribute ?',
 	'renew_driving_licence' => 'Renew Driving Licence',
 	'selectDriver' => 'Select Driver',
 	'myProfile' => 'My Profile',
@@ -690,4 +691,7 @@ return [
 	'entity' => 'Entity',
 	'trip_issue' => 'Trip Issue',
 	'total_stock_booked' => 'Total Booked',
+	'in_return' => 'In Returning',
+	'arrive_in_parking' => 'Arrived in Parking',
+	'travel_status' => 'Travel Status',
 ];

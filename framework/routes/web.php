@@ -147,6 +147,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::delete('/{id}', 'VehiclesController@destroy')->middleware('permission:vehicle-delete')->name('vehicles.destroy');
         Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
         Route::post('/{id}/approve', 'VehiclesController@approve')->middleware('permission:vehicle-update');
+        Route::post('/{id}/travel_status', 'VehiclesController@arriveInParking');
         Route::get('/{id}/compartment/create', 'VehiclesController@createCompartment')->middleware('permission:vehicle-create');
         Route::get('/{id}/compartment/{compartment_id}/edit', 'VehiclesController@editCompartment')->middleware('permission:vehicle-update');
         Route::post('/{id}/compartment/store', 'VehiclesController@storeCompartment')->middleware('permission:vehicle-create');

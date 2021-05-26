@@ -50,21 +50,50 @@ class VehicleModel extends Model
 		'vehicle_reference',
 		'image',
 		'is_approve',
+		'travel_status',
 		'approved_by',
-	];
+	]; 
+
+	protected $casts = [
+		'is_approve' => 'boolean',
+		'status' => 'boolean'
+    ];
+
+	/*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
 	
     public function scopeApproved($q)
     {
-        return $q->where('is_approve', 1);
+        return $q->where('is_approve', true);
 	}
+
+	/*
+    |--------------------------------------------------------------------------
+    | Accessor & Mutator
+    |--------------------------------------------------------------------------
+	*/
+	protected function getMetaKeyName() {
+		return 'vehicle_id'; // The parent foreign key
+	}
+
+	protected function getStatusAttribute() {
+		$booked_count = $this->compartments()->where('is_booked', true)->count();
+
+		return $booked_count > 0 ? true : false;
+	}
+	
+	/*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+	*/
 	
 	public function approver(){
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
-
-	protected function getMetaKeyName() {
-		return 'vehicle_id'; // The parent foreign key
-	}
 
 	function driver() {
 		return $this->hasOne(Driver::class, "vehicle_id", "id");
