@@ -17,7 +17,7 @@ class DeliveryController extends ApiController
     {
         try {
             $this->getParams();
-            $this->params['status'] = request('status');
+            $this->params['status'] = request('status') ? [request('status')] : ['confirmed', 'start_delivery'];
             $this->params['is_next_day'] = request('is_next_day');
             $deliveries = Delivery::listForDriver($this->params);
 

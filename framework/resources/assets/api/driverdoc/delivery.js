@@ -9,7 +9,8 @@
  *
  * @apiParam {integer} [offset]      Offset of list driver
  * @apiParam {integer} [limit]       Limit of list driver
- * @apiParam {string} [is_next_day]      Filter. Boolean True|False
+ * @apiParam {string} [is_next_day]  Filter. Boolean True|False
+ * @apiParam {string} [status]       Status of delivery inclue: `confirmed`, `start_delivery`, `completed`
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
