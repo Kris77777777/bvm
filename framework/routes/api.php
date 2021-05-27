@@ -157,5 +157,9 @@ Route::namespace ('Api')->group(function () {
             Route::get('/list', 'TripIssueController@index');
             Route::post('/create', 'TripIssueController@store');
         });
+
+        Route::group(['prefix' => 'delivery_report', 'middleware' => 'driver.auth'], function() {
+            Route::get('/list', 'ReportController@completeDeliveryReport');
+        });
     });
 });

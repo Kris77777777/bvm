@@ -23,9 +23,9 @@ class DeliveryListDriverResource extends JsonResource
         return $this->only(
             'id', 
             'status',
-            'fuel_for_mission',
-            'mission_allowance'
+            'fuel_for_mission'
             ) + [
+            'mission_allowance' => currency_format($this->mission_allowance) ?? 0,
             'has_delivery_note' => $this->delivery_note ? true : false,
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
             'second_driver_name' => $this->second_driver->name ?? '',

@@ -160,3 +160,14 @@ function listLimit($list, $params)
 
     return compact('list', 'total');
 }
+
+/**
+ * Generate currency format
+ *
+ * @param  $amount
+ * @return decimal
+ */
+function currency_format($amount)
+{
+    return number_format($amount, '2','.',',');
+}
