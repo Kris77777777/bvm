@@ -31,9 +31,9 @@ class NotificationLib
         $fields = json_encode($fields);
 
         $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, config('broadcasting.onesignal.app_url'));
+        curl_setopt($ch, CURLOPT_URL, config('broadcasting.onesignal.user.app_url'));
         curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8',
-            'Authorization: Basic ' . config('broadcasting.onesignal.'. $user_type .'.app_key'),));
+            'Authorization: Basic ' . config('broadcasting.onesignal.user.app_key'),));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HEADER, false);
         curl_setopt($ch, CURLOPT_POST, true);
