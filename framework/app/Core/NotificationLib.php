@@ -40,11 +40,11 @@ class NotificationLib
         curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 
-            $response = curl_exec($ch);
+        $response = curl_exec($ch);
 
-            Log::info("One Signal Response", [
-                'response' => $response,
-            ]);
+        Log::info("One Signal Response", [
+            'response' => $response,
+        ]);
      
         curl_close($ch);
     }
@@ -53,7 +53,7 @@ class NotificationLib
     {
         $user_ids = (array) $user_ids;
 
-        if(!in_array($user_type, ['user', 'customer', 'driver'])) return false;
+        if(!in_array($user_type, ['user', 'driver'])) return false;
 
         $user_ids = array_unique($user_ids);
 
@@ -61,7 +61,7 @@ class NotificationLib
 
         $filter = [];
 
-        if($user_type == 'customer' || $user_type == 'driver') {
+        if($user_type == 'driver') {
             $filter[] = [
                 'field' => 'tag',
                 'key' => 'language',
@@ -85,7 +85,7 @@ class NotificationLib
                 'value' => $id
             ];
 
-            if($user_type == 'customer' || $user_type == 'driver') {
+            if($user_type == 'driver') {
                 $temp_data['message'] = null;
                 $temp_data['message'] = [
                     'en' => $data['message']['kh'] ??  $data['message']
@@ -121,9 +121,6 @@ class NotificationLib
         switch ($user_type) {
             case 'user':
                 $user_class = User::class;
-                break;
-            case 'customer':
-                $user_class = Customer::class;
                 break;
             case 'driver':
                 $user_class = Driver::class;

@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use DB;
 use Exception;
+use App\Model\User;
 use App\Model\Driver;
 use App\Model\Station;
 use App\Model\Delivery;
+use App\Core\NotificationLib;
 use App\Http\Resources\Delivery\DeliveryListDriverResource;
 use App\Http\Resources\Delivery\DeliveryShowDriverResource;
 use App\Http\Resources\Delivery\ShowDeliveryStationResource;
@@ -85,6 +87,7 @@ class DeliveryController extends ApiController
     public function startDelivery($id)
     {
         try {
+            DB::beginTransaction();
             $delivery = Delivery::whereStatus(config('delivery.status.confirmed'))
                         ->ownerDriver()
                         ->find($id);
@@ -105,6 +108,21 @@ class DeliveryController extends ApiController
                 'user_type' => Driver::class,
                 'message' => 'delivery.start_delivery'
             ]);
+
+            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.start_delivery.title')
+                    ],
+                    'message' => [
+                        'en' => config('notification.template.start_delivery.content')
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery->id);
+            }
+            DB::commit();
 
             return $this->ok('');
         } catch (Exception $e) {

@@ -58,8 +58,8 @@ return [
     'onesignal' => [
         'app_url'   => env('ONESIGNAL_APP_URL', 'https://onesignal.com/api/v1/notifications'),
         'user' => [
-            'app_id'    => env('ONESIGNAL_USER_APP_ID', '9b2390a7-40bd-4e18-8a52-5bc5c3681f93'),
-            'app_key'   => env('ONESIGNAL_USER_APP_KEY', 'NjQwYWNkYzQtMjQ2Yi00YjliLTk3NmQtNjg1Y2YzZTQ3N2Nm')
+            'app_id'    => env('ONESIGNAL_ADMIN_APP_ID', '9b2390a7-40bd-4e18-8a52-5bc5c3681f93'),
+            'app_key'   => env('ONESIGNAL_ADMIN_APP_KEY', 'NjQwYWNkYzQtMjQ2Yi00YjliLTk3NmQtNjg1Y2YzZTQ3N2Nm')
         ],
         'driver' => [
             'app_id'    => env('ONESIGNAL_DRIVER_APP_ID', '164f6dd1-c409-4f9a-a5cd-fdb1c803dd65'),

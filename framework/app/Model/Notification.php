@@ -7,7 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class Notification extends Model
 {
     protected $fillable = [
-        'id', 'type', 'type_id' ,'title_en', 'title_kh', 'content_en', 'content_kh', 'data'
+        'id', 
+        'type', 
+        'type_id', 
+        'title_en', 
+        'title_kh',
+        'content_en',
+        'content_kh',
+        'data'
     ];
     protected $hidden = [
         'created_at', 'updated_at'
