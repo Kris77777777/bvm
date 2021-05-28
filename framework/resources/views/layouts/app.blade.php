@@ -355,7 +355,7 @@
         OneSignal.push(function() {
             <?php if(!empty($user)) { ?>
             OneSignal.sendTags({
-                'private' : "'user':{{ $user->id }}:{{app()->getLocale()}}"
+                'private' : "user:{{ $user->id }}:{{app()->getLocale()}}"
             }).then(function(tagsSent) {
                 // Callback called when tags have finished sending
                 console.log("Tags Sent: ", tagsSent);

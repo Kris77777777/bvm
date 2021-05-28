@@ -88,8 +88,9 @@ class DeliveryController extends ApiController
     {
         try {
             DB::beginTransaction();
-            $delivery = Delivery::whereStatus(config('delivery.status.confirmed'))
-                        ->ownerDriver()
+            $delivery = Delivery::
+            // whereStatus(config('delivery.status.confirmed'))
+                        ownerDriver()
                         ->find($id);
 
             if(!$delivery) {
