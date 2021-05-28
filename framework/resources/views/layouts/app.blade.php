@@ -26,24 +26,6 @@
                 </ul>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
-{{--                    <li class="nav-item dropdown">--}}
-{{--                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
-{{--                            @if(app()->getLocale() == 'km')--}}
-{{--                                <img src="{{ asset("img/cambodia-flag-medium.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.khmer')--}}
-{{--                            @else--}}
-{{--                                <img src="{{ asset("img/united-states-of-america-flag-large.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.english')--}}
-{{--                            @endif--}}
-{{--                        </a>--}}
-{{--                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                            <a class="dropdown-item @if(app()->getLocale() == 'km') active @endif" href="{{ app()->getLocale() == 'km' ? '#' : request()->fullUrlWithQuery(array_merge(request()->query(), ['lang_check' => 'km'])) }}">--}}
-{{--                                <img src="{{ asset("img/cambodia-flag-medium.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.khmer')--}}
-{{--                            </a>--}}
-{{--                            <a class="dropdown-item @if(app()->getLocale() != 'km') active @endif" href="{{ app()->getLocale() != 'km' ? '#' : request()->fullUrlWithQuery(array_merge(request()->query(), ['lang_check' => 'en'])) }}">--}}
-{{--                                <img src="{{ asset("img/united-states-of-america-flag-large.png")}}" class="img" style="height:26px; width: 40px;"> @lang('general.english')--}}
-{{--                            </a>--}}
-{{--                        </div>--}}
-{{--                    </li>--}}
-
                     {{-- <!-- Notifications Dropdown Menu -->
                     @if($user->user_type=="S")
                         @php($r = 0)
@@ -360,6 +342,7 @@
     </body>
 
     <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+
     <script>
         var OneSignal = window.OneSignal || [];
         OneSignal.push(["init", {
@@ -370,17 +353,15 @@
             }
         }]);
         OneSignal.push(function() {
-            OneSignal.getUserId(function(userId) {
-                console.log('Push iD: ' + userId);
-            });
-
             <?php if(!empty($user)) { ?>
             OneSignal.sendTags({
-                'id': <?php echo $user->id; ?>
+                'public' : "'user':{{ app()->getLocale() ?? config('app.fallback_locale') }}",
+                'private' : "'user':{{ $user->id }}:{{ app()->getLocale() ?? config('app.fallback_locale') }}",
             }).then(function(tagsSent) {
                 // Callback called when tags have finished sending
-                console.log(tagsSent);
+                console.log("Tags Sent: ", tagsSent);
             });
+
             <?php } ?>
         });
     </script>
