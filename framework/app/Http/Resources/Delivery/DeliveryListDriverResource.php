@@ -30,7 +30,8 @@ class DeliveryListDriverResource extends JsonResource
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
             'second_driver_name' => $this->second_driver->name ?? '',
             'distance' => $distance ?? 0,
-            'provinces' => $provinces ?? ''
+            'provinces' => $provinces->unique('province') ?? [],
+            'is_visible' => ($this->status <> config('delivery.status.confirmed')) ? false : true
         ];
     }
 }

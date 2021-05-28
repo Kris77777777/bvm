@@ -88,9 +88,8 @@ class DeliveryController extends ApiController
     {
         try {
             DB::beginTransaction();
-            $delivery = Delivery::
-            // whereStatus(config('delivery.status.confirmed'))
-                        ownerDriver()
+            $delivery = Delivery::whereStatus(config('delivery.status.confirmed'))
+                        ->ownerDriver()
                         ->find($id);
 
             if(!$delivery) {
@@ -125,7 +124,10 @@ class DeliveryController extends ApiController
             }
             DB::commit();
 
-            return $this->ok('');
+            return $this->ok([
+                'delivery_id' => $delivery->id ?? '',
+                'station_id' => $delivery->orders()->first()->id ?? ''
+            ]);
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

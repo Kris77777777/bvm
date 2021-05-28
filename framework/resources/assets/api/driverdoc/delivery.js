@@ -29,7 +29,8 @@
                 "distance": 200,
                 "provinces": [
                     "ខេត្តតាកែវ"
-                ]
+                ],
+                "is_visible": true
             },
             {
                 "id": 7,
@@ -42,7 +43,8 @@
                 "distance": 100,
                 "provinces": [
                     "ខេត្តបន្ទាយមានជ័យ"
-                ]
+                ],
+                "is_visible": false
             }
         ],
         "total": 2
@@ -116,7 +118,10 @@
  HTTP/1.1 200 Success Request
 {
     "success": true,
-    "data": ""
+    "data": {
+        "delivery_id": 10,
+        "station_id": 14
+    }
 }
  */
 

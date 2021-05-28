@@ -345,13 +345,16 @@
 
     <script>
         var OneSignal = window.OneSignal || [];
-        OneSignal.push(["init", {
-            appId: '{{config('broadcasting.onesignal.user.app_id')}}',
-            autoRegister: true, /* Set to true to automatically prompt visitors */
-            notifyButton: {
-                enable: false /* Set to false to hide */
-            }
-        }]);
+        OneSignal.push(function () {
+            OneSignal.init({
+                allowLocalhostAsSecureOrigin: true,
+                appId: "{{ config('broadcasting.onesignal.user.app_id')  }}",
+                autoRegister: true, /* Set to true to automatically prompt visitors */
+                notifyButton: {
+                    enable: false /* Set to false to hide */
+                },
+            });
+        });
         OneSignal.push(function() {
             <?php if(!empty($user)) { ?>
             OneSignal.sendTags({
