@@ -15,7 +15,7 @@ class NotificationLib
     public static function oneSignalSend($user_type, $filters, $data)
     {
         $fields = array(
-            'app_id' => config('broadcasting.onesignal.'. $user_type .'.app_id'),
+            'app_id' => config('broadcasting.onesignal.user.app_id'),
             'filters' => $filters,
             'data' => $data,
             'contents' => $data['message'],
@@ -49,7 +49,7 @@ class NotificationLib
         curl_close($ch);
     }
 
-    public static function send($user_type, $user_ids, $data)
+    public static function send($user_type, $user_ids, $data, $lang = 'en')
     {
         $user_ids = (array) $user_ids;
 
@@ -61,51 +61,17 @@ class NotificationLib
 
         $filter = [];
 
-        if($user_type == 'driver') {
-            $filter[] = [
-                'field' => 'tag',
-                'key' => 'language',
-                'relation' => '=',
-                'value' => 'km'
-            ];
-
-            $filter[] = [
-                "operator" => "AND",
-            ];
-        }
-
         foreach ($user_ids as $id) {
             $temp_filter = $filter;
             $temp_data = $data;
+            $user_type == 'user' ? $lang = 'en' : 'km';
 
             $temp_filter[] = [
                 'field' => 'tag',
-                'key' => 'id',
+                'key' => 'private',
                 'relation' => '=',
-                'value' => $id
+                'value' => $user_type. ':' . $id . ':' . $lang,
             ];
-
-            if($user_type == 'driver') {
-                $temp_data['message'] = null;
-                $temp_data['message'] = [
-                    'en' => $data['message']['kh'] ??  $data['message']
-                ];
-                $temp_data['title'] = null;
-                $temp_data['title'] = [
-                    'en' => $data['title']['kh'] ??  $data['title']
-                ];
-                self::oneSignalSend($user_type, $temp_filter, $temp_data);
-
-                $temp_filter[0]['value'] = 'en';
-                $temp_data['message'] = null;
-                $temp_data['message'] = [
-                    'en' => $data['message']['en'] ??  $data['message']
-                ];
-                $temp_data['title'] = null;
-                $temp_data['title'] = [
-                    'en' => $data['title']['en'] ??  $data['title']
-                ];
-            }
 
             self::oneSignalSend($user_type, $temp_filter, $temp_data);
         }
