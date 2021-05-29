@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use DB;
 use Exception;
+use App\Model\User;
 use App\Model\Order;
 use App\Model\Driver;
 use App\Model\Customer;
+use App\Core\NotificationLib;
 
 class OrderController extends ApiController
 {
@@ -34,6 +36,20 @@ class OrderController extends ApiController
                     'message' => 'order.arrived',
                     'note' => request('note')
                 ]);
+            }
+            //Send notification
+            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.arrive_station.title')
+                    ],
+                    'message' => [
+                        'en' => config('notification.template.arrive_station.content')
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery_id);
             }
             DB::commit();
 
@@ -69,6 +85,20 @@ class OrderController extends ApiController
                     'note' => request('note')
                 ]);
             }
+            //Send notification
+            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.offload.title')
+                    ],
+                    'message' => [
+                        'en' => config('notification.template.offload.content')
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery_id);
+            }
             DB::commit();
 
             return $this->ok('');
@@ -102,6 +132,21 @@ class OrderController extends ApiController
                     'message' => 'order.completed',
                     'note' => request('note')
                 ]);
+            }
+
+            //Send notification
+            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.complete_offload.title')
+                    ],
+                    'message' => [
+                        'en' => config('notification.template.complete_offload.content')
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery_id);
             }
             DB::commit();
 

@@ -126,7 +126,7 @@ class DeliveryController extends ApiController
 
             return $this->ok([
                 'delivery_id' => $delivery->id ?? '',
-                'station_id' => $delivery->orders()->first()->id ?? ''
+                'station_id' => $delivery->orders()->first()->customer_location_id ?? ''
             ]);
         } catch (Exception $e) {
             report($e);
@@ -158,6 +158,20 @@ class DeliveryController extends ApiController
             $delivery->compartments()->update([
                 'is_booked' => false
             ]);
+
+            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.complete_delivery.title')
+                    ],
+                    'message' => [
+                        'en' => config('notification.template.complete_delivery.content')
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery->id);
+            }
 
             return $this->ok('');
         } catch (Exception $e) {
