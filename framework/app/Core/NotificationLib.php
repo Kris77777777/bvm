@@ -100,10 +100,10 @@ class NotificationLib
 
         $user_ids = array_unique($user_ids);
         $notification = Notification::create([
-            'title_en' => $data['title']['en'] ?? (is_string($data['title']) ? $data['title'] : ''),
-            'title_kh' => $data['title']['kh'] ?? (is_string($data['title']) ? $data['title'] : ''),
-            'content_en' => $data['message']['en'] ?? (is_string($data['message']) ? $data['message'] : ''),
-            'content_kh' => $data['message']['kh'] ?? (is_string($data['message']) ? $data['message'] : ''),
+            'title_en' => isset($data['title']['en']) ? $data['title']['en'] : '',
+            'title_kh' => isset($data['title']['kh']) ? $data['title']['kh'] : '',
+            'content_en' => isset($data['message']['en']) ? $data['message']['en'] : '',
+            'content_kh' => isset($data['message']['kh']) ? $data['message']['kh'] : '',
             'data' => json_encode($data),
             'type' => $type,
             'type_id' => $type_id

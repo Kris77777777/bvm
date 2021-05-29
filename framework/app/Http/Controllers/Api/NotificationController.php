@@ -12,37 +12,16 @@ use DB;
 
 class NotificationController extends ApiController
 {
-    // public function listCustomer()
-    // {
-    //     try {
-    //         $this->getParams();
-
-    //         return $this->ok(CustomerListNotificationResource::collection(NotificationUser::listCustomer($this->params)));
-    //     } catch (Exception $e) {
-    //         report($e);
-    //         return $this->fail($e->getMessage(), 500);
-    //     }
-    // }
-
-    // public function readCustomer($not_id)
-    // {
-    //     try {
-    //         NotificationUser::owner(Customer::class)->where('not_id', $not_id)->update(['read' => 1]);
-
-    //         return $this->ok('');
-    //     } catch (Exception $e) {
-    //         report($e);
-    //         return $this->fail($e->getMessage(), 500);
-    //     }
-    // }
-
     public function list()
     {
         try {
             $this->getParams();
-            $notifications = NotificationUser::listDriver($this->params);
+            $notifications = NotificationUser::listForDriver($this->params);
 
-            return $this->ok(DriverListNotificationResource::collection($notifications));
+            return $this->ok([
+                'list' => DriverListNotificationResource::collection($notifications['list']),
+                'total' => $notifications['total']
+            ]);
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

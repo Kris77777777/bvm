@@ -14,28 +14,34 @@ class NotificationUser extends Model
         'created_at', 'updated_at'
     ];
 
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
     function notification()
     {
         return $this->belongsTo(Notification::class, 'not_id');
     }
 
-    public function scopeOwner($query, $user_class)
+    public function scopeOwnerDriver($query)
     {
-        return $query->where('user_id', auth()->user()->id)->where('user_type', $user_class);
+        return $query->where('user_id', auth()->user()->id)
+                    ->where('user_type', Driver::class);
     }
 
-    public static function listCustomer($params)
+    /*
+    |--------------------------------------------------------------------------
+    | Static functions
+    |--------------------------------------------------------------------------
+    */
+
+    public static function listForDriver($params)
     {
-        $list = self::with('notification')->owner(Customer::class);
+        $list = self::query()->with('notification')
+                ->ownerDriver();
 
-        return ListingHelper::getListBySortLimit($list, $params);
-    }
-
-    public static function listDriver($params)
-    {
-        $list = self::with('notification')->owner(Driver::class);
-
-        return ListingHelper::getListBySortLimit($list, $params);
+        return listLimit($list, $params);
     }
 
     public static function read($type, $id)

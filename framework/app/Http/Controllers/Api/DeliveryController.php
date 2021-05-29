@@ -113,10 +113,10 @@ class DeliveryController extends ApiController
             if($user_ids->isNotEmpty()) {
                 $data = [
                     'title' => [
-                        'en' => config('notification.template.start_delivery.title')
+                        'en' => config('notification.template.en.start_delivery.title')
                     ],
                     'message' => [
-                        'en' => config('notification.template.start_delivery.content')
+                        'en' => config('notification.template.en.start_delivery.content')
                     ]
                 ];
 
@@ -163,10 +163,10 @@ class DeliveryController extends ApiController
             if($user_ids->isNotEmpty()) {
                 $data = [
                     'title' => [
-                        'en' => config('notification.template.complete_delivery.title')
+                        'en' => config('notification.template.en.complete_delivery.title')
                     ],
                     'message' => [
-                        'en' => config('notification.template.complete_delivery.content')
+                        'en' => config('notification.template.en.complete_delivery.content')
                     ]
                 ];
 

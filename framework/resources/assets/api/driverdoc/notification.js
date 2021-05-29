@@ -1,7 +1,7 @@
 /**
- * @api {get} /api/driver/notification/list List Notification
+ * @api {get} /api/driver/notification/list 1.List Notification
  * @apiVersion 1.0.0
- * @apiName ListNotification
+ * @apiName List Notification
  * @apiGroup Notification
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
@@ -11,30 +11,29 @@
  HTTP/1.1 200 Success Request
 {
     "success": true,
-    "data": [
-        {
-            "id": 6,
-            "read": true,
-            "title_en": "Delivery Notice",
-            "title_kh": "Delivery Notice",
-            "content_en": "You have been assigned new delivery",
-            "content_kh": "You have been assigned new delivery",
-            "type": "delivery",
-            "type_id": 109,
-            "created_at": 1582001437
-        },
-        {
-            "id": 7,
-            "read": true,
-            "title_en": "Delivery Notice",
-            "title_kh": "Delivery Notice",
-            "content_en": "Your delivery has been approved",
-            "content_kh": "Your delivery has been approved",
-            "type": "delivery",
-            "type_id": 109,
-            "created_at": 1582001437
-        }
-    ]
+    "data": {
+        "list": [
+            {
+                "id": 112,
+                "read": false,
+                "title": "អ្នកទទួលបានការងារ",
+                "content": "អ្នកត្រូវបានផ្ដល់ភារកិច្ចដឹកជញ្ជូនទៅកាន់ Nation Road 3",
+                "type": "delivery",
+                "type_id": 10,
+                "created_at": "May Sat 2021 01:09:10"
+            },
+            {
+                "id": 111,
+                "read": false,
+                "title": "",
+                "content": "Nation Road 3",
+                "type": "delivery",
+                "type_id": 10,
+                "created_at": "May Sat 2021 12:51:29"
+            }
+        ],
+        "total": 2
+    }
 }
  */
 

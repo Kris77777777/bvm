@@ -72,6 +72,11 @@ class Delivery extends Model
         return $this->belongsTo(Direction::class)->withTrashed();
     }
 
+    public function main_direction()
+    {
+        return $this->belongsTo(MainRoute::class, 'direction_id', 'id');
+    }
+
     public function product_trackings()
     {
         return $this->morphMany(ProductInventoryTracking::class, 'productTrackable', 'able_type','able_id');

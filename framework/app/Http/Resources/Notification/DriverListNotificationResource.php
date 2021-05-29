@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Notification;
 
+use App\Core\DateLib;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class DriverListNotificationResource extends JsonResource
@@ -17,13 +18,11 @@ class DriverListNotificationResource extends JsonResource
         return [
             'id' => $this->not_id,
             'read' => !!$this->read,
-            'title_en' => $this->notification->title_en,
-            'title_kh' => $this->notification->title_kh,
-            'content_en' => $this->notification->content_en,
-            'content_kh' => $this->notification->content_kh,
+            'title' => $this->notification->title_kh,
+            'content' => $this->notification->content_kh,
             'type' => $this->notification->type,
             'type_id' => $this->notification->type_id,
-            'created_at' => $this->notification->created_at->timestamp
+            'created_at' => DateLib::convertDatetoString($this->created_at, 'M D Y h:i:s')
         ];
     }
 }

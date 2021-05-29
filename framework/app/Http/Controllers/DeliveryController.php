@@ -532,18 +532,18 @@ class DeliveryController extends Controller
                 'message' => 'delivery.confirmed'
             ]);
 
-            $user_ids[] = array($delivery->driver_id);
-            if($user_ids->isNotEmpty()) {
+            $user_ids = array($delivery->driver_id);
+            if($user_ids) {
                 $data = [
                     'title' => [
-                        'kh' => config('notification.template.confirmed_delivery.title')
+                        'kh' => config('notification.template.kh.confirm_delivery.title')
                     ],
                     'message' => [
-                        'kh' => config('notification.template.confirmed_delivery.content')
+                        'kh' => config('notification.template.kh.confirm_delivery.content'). $delivery->main_direction->name ?? ''
                     ]
                 ];
 
-                NotificationLib::createAndSend('driver', $user_ids->toArray(), $data, 'delivery', $delivery->id);
+                NotificationLib::createAndSend('driver', $user_ids, $data, 'delivery', $delivery->id);
             }
 
             DB::commit();

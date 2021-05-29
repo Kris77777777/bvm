@@ -42,10 +42,10 @@ class OrderController extends ApiController
             if($user_ids->isNotEmpty()) {
                 $data = [
                     'title' => [
-                        'en' => config('notification.template.arrive_station.title')
+                        'en' => config('notification.template.en.arrive_station.title')
                     ],
                     'message' => [
-                        'en' => config('notification.template.arrive_station.content')
+                        'en' => config('notification.template.en.arrive_station.content')
                     ]
                 ];
 
@@ -90,10 +90,10 @@ class OrderController extends ApiController
             if($user_ids->isNotEmpty()) {
                 $data = [
                     'title' => [
-                        'en' => config('notification.template.offload.title')
+                        'en' => config('notification.template.en.offload.title')
                     ],
                     'message' => [
-                        'en' => config('notification.template.offload.content')
+                        'en' => config('notification.template.en.offload.content')
                     ]
                 ];
 
@@ -139,10 +139,10 @@ class OrderController extends ApiController
             if($user_ids->isNotEmpty()) {
                 $data = [
                     'title' => [
-                        'en' => config('notification.template.complete_offload.title')
+                        'en' => config('notification.template.en.complete_offload.title')
                     ],
                     'message' => [
-                        'en' => config('notification.template.complete_offload.content')
+                        'en' => config('notification.template.en.complete_offload.content')
                     ]
                 ];
 
