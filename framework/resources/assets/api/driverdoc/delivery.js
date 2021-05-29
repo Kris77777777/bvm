@@ -72,6 +72,7 @@
         "status": "start_delivery",
         "direction": "Road33",
         "order_total": 1,
+        "first_station_id": 1,
         "orders": [
             {
                 "id": 9,

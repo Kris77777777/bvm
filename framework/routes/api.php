@@ -46,76 +46,6 @@ Route::middleware('auth:api')->post('/user', function (Request $request) {
 Route::namespace ('Api')->group(function () {
     Route::post('/authorize', 'AuthController@getAuthorizeCode');
 
-    Route::group(['prefix' => 'customer' ,'middleware' => 'i18n'], function () {
-        Route::group(['prefix' => 'auth'], function () {
-            Route::post('login', 'CustomerAuthController@login');
-            Route::post('logout', 'CustomerAuthController@logout');
-
-            Route::group(['prefix' => 'forget'], function () {
-                Route::post('/', 'CustomerAuthController@generateForgetCode');
-                Route::post('/verify', 'CustomerAuthController@verifyForgetCode');
-                Route::post('/reset', 'CustomerAuthController@resetPassword');
-            });
-
-            Route::group(['prefix' => 'profile', 'middleware' => 'customer.auth'], function () {
-                Route::get('/', 'CustomerController@getProfile');
-            });
-
-            Route::post('/password', 'CustomerController@updatePassword')->middleware('customer.auth');
-        });
-
-        Route::group(['prefix' => 'product', 'middleware' => 'customer.auth'], function () {
-           Route::get('/list', 'ProductController@listCustomer');
-        });
-
-        Route::group(['prefix' => 'feedback', 'middleware' => 'customer.auth'], function() {
-            Route::post('/create', 'FeedbackController@createCustomer');
-        });
-
-        Route::group(['prefix' => 'issue', 'middleware' => 'customer.auth'], function() {
-            Route::post('/create', 'IssueController@createCustomer');
-        });
-
-        Route::group(['prefix' => 'product', 'middleware' => 'customer.auth'], function () {
-            Route::get('/list', 'ProductController@listCustomer');
-        });
-
-        Route::group(['prefix' => 'vehicle', 'middleware' => 'customer.auth'], function () {
-            Route::get('/suggestion', 'VehicleController@listSuggestionCustomer');
-            Route::get('/suggestion/show/{id}', 'VehicleController@showSuggestionCustomer');
-        });
-
-        Route::group(['prefix' => 'booking', 'middleware' => 'customer.auth'], function () {
-            Route::get('/list', 'BookingController@listCustomer');
-            Route::get('/list_history', 'BookingController@listHistoryCustomer');
-            Route::get('/show/{id}', 'BookingController@showCustomer');
-            Route::post('/cancel', 'BookingController@customerCancel');
-            Route::post('/confirm', 'BookingController@confirmCustomer');
-            Route::get('/generate_pdf','BookingController@generatePdfBooking');
-            Route::get('/order/{id}/detail','BookingController@detailBookingOrderCustomer');
-
-        });
-
-        Route::group(['prefix' => 'location', 'middleware' => 'customer.auth'], function () {
-            Route::get('/list', 'CustomerLocationController@listCustomer');
-        });
-
-        Route::group(['prefix' => 'discharge', 'middleware' => 'customer.auth'], function() {
-            Route::get('/list','DischargeController@listDischargeCustomer');
-            Route::post('/{id}/store','DischargeController@storeDischargeCustomer');
-        });
-
-        Route::group(['prefix' => 'notification', 'middleware' => 'customer.auth'], function (){
-            Route::get('/list', 'NotificationController@listCustomer');
-            Route::get('/read/{id}', 'NotificationController@readCustomer');
-        });
-
-        Route::group(['prefix' => 'order', 'middleware' => 'customer.auth'], function() {
-            Route::post('/complete/{id}', 'OrderController@completeCustomer');
-            Route::post('/check_discharge/{id}', 'OrderController@checkDischargeCustomer');
-        });
-    });
-
     Route::group(['prefix' => 'driver' , 'middleware' => 'i18n'], function () {
         Route::group(['prefix' => 'auth'], function () {
             Route::post('login', 'DriverAuthController@login');
@@ -149,7 +79,7 @@ Route::namespace ('Api')->group(function () {
         }); 
 
         Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){
-            Route::get('/list', 'NotificationController@listDriver');
+            Route::get('/list', 'NotificationController@list');
             Route::get('/read/{id}', 'NotificationController@readDriver');
         });
 

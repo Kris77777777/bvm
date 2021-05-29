@@ -19,6 +19,7 @@ class DeliveryShowDriverResource extends JsonResource
         return $this->only('id', 'status') + [
             'direction' => $this->direction->name,
             'order_total' => $this->orders_count,
+            'first_station_id' => $this->orders()->first()->customer_location_id ?? '',
             'orders' => OrderListResource::collection($this->orders)
         ];
     }
