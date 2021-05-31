@@ -52,27 +52,30 @@
                     name="gender" 
                     id="male"
                     v-model="data.gender" 
-                    class="flat-red gender" 
                     value="male"
                     checked> <label for="male">@lang('fleet.male')</label>&nbsp;
             <input type="radio" 
                     name="gender" 
                     id="female"
                     v-model="data.gender" 
-                    class="flat-red"
                     value="female"> <label for="female">@lang('fleet.female')</label>
         </div>
 
     <div class="col-md-4">
         <label for="vehicle">Assign Vehicle</label>
-        <select id="vehicle"
-                v-select2
-                class="form-control select2"
-                name="vehicle"
-                v-model="data.vehicle_id">
-            <option>-- Select Vehicle --</option>
-            <option :value="vehicle.id" v-for="vehicle in vehicles">@{{ vehicle.model }}</option>
-        </select>
+        <single-select
+            id="vehicle"
+            data-vv-as="Vehicle"
+            v-model="data.vehicle_id"
+            :options="vehicles"
+            label="vehicle"
+            name="vehicle_id"
+            placeholder="Select Vehicle"
+            track-by="id"
+            :custom-label-fields="['model', 'plate_number']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('vehicle_id')}} </span>
     </div>
 
     <div class="col-md-4">
@@ -108,16 +111,17 @@
 
     <div class="col-md-4">
         <label for="license_type">License Type<span style="color: red">*</span></label>
-        <select id="license_type"
-                v-select2
-                class="form-control select2"
-                name="license_type"
-                data-vv-as="License Type"
-                v-validate="'required'"
-                v-model="data.license_type">
-            <option>-- Select License Type --</option>
-            <option :value="type.id" v-for="type in types">@{{ type.name }}</option>
-        </select>
+        <single-select
+            id="license_type"
+            data-vv-as="License Type"
+            v-model="data.license_type"
+            :options="types"
+            label="license_type"
+            name="license_type"
+            placeholder="Select License Type"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
 
         <span class="text-danger"> @{{errors.first('license_type')}} </span>
     </div>
@@ -128,7 +132,8 @@
         <date-picker
             v-model="data.license_issue_date"
             name="license_issue_date"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             data-vv-as="License Issue Date"
             v-validate="'required'"
         ></date-picker>
@@ -143,7 +148,8 @@
             id="license_expiry_date"
             v-model="data.license_expiry_date"
             name="license_expiry_date"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             data-vv-as="License Expiry Date"
             v-validate="'required'"
         ></date-picker>

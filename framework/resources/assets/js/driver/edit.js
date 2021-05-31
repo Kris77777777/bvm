@@ -1,12 +1,14 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
+import SingleSelect from '../components/SingleSelect';
 
  new Vue({
     el:'#editDriver',
     components: {
         DatePicker,
-        SingleImageUploader
+        SingleImageUploader,
+        SingleSelect
     },
     data:{
        data: data,
@@ -23,8 +25,8 @@ import SingleImageUploader from '../components/SingleImageUploader'
         this.data.image = ''
         this.data.status = data.status ? '1' : '0'
         this.data.phone_numbers = data.phone_numbers
-        this.data.license_issue_date = moment(this.data.license_issue_date).format('DD-MM-YYYY')
-        this.data.license_expiry_date = moment(this.data.license_expiry_date).format('DD-MM-YYYY')
+        this.data.license_issue_date = moment(this.data.license_issue_date).format('DD-MM-YY')
+        this.data.license_expiry_date = moment(this.data.license_expiry_date).format('DD-MM-YY')
     },
     methods: {
         save() {
@@ -47,6 +49,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
                 }
             }).catch(error => {
                 var errors = error.response.data.errors
+                var that = this
                 if(errors) {
                     for(let key in errors) {
                         that.errors.add({
@@ -61,6 +64,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
         submit() {
             this.$validator.validateAll().then((result) => {
                 let save = true;
+                if(this.errors.length > 0) save = false
                 if (result && save) { // result and save are true
                     this.save();
                 } else {
@@ -117,8 +121,8 @@ import SingleImageUploader from '../components/SingleImageUploader'
     },
     watch: {
         'data.license_expiry_date': function() {
-            let from_date = moment(this.data.license_issue_date, 'DD-MM-YYYY')
-            let to_date = moment(this.data.license_expiry_date, 'DD-MM-YYYY')
+            let from_date = moment(this.data.license_issue_date, 'DD-MM-YY')
+            let to_date = moment(this.data.license_expiry_date, 'DD-MM-YY')
             let count_to_date = from_date.diff(to_date, 'days')
 
             if(parseInt(count_to_date) * -1 < 0) {
@@ -131,8 +135,8 @@ import SingleImageUploader from '../components/SingleImageUploader'
             }
         },
         'data.license_issue_date': function() {
-            let from_date = moment(this.data.license_issue_date, 'DD-MM-YYYY')
-            let to_date = moment(this.data.license_expiry_date, 'DD-MM-YYYY')
+            let from_date = moment(this.data.license_issue_date, 'DD-MM-YY')
+            let to_date = moment(this.data.license_expiry_date, 'DD-MM-YY')
             let count_to_date = from_date.diff(to_date, 'days')
 
             if(parseInt(count_to_date) * -1 < 0) {

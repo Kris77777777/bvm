@@ -1,12 +1,14 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
+import SingleSelect from '../components/SingleSelect';
 
 const driver = new Vue({
     el:'#createDriver',
     components: {
         DatePicker,
-        SingleImageUploader
+        SingleImageUploader,
+        SingleSelect
     },
     data:{
        data:{
@@ -36,9 +38,7 @@ const driver = new Vue({
     mounted() {
         this.addPhoneNumber()
 
-        $('.flat-red').on('ifChecked', function(e) {
-            driver.data.gender = e.target.value
-        })
+        
     },
     methods: {
         save() {
@@ -76,6 +76,7 @@ const driver = new Vue({
         submit() {
             this.$validator.validateAll().then((result) => {
                 let save = true;
+                if(this.errors.length > 0) save = false
                 if (result && save) { // result and save are true
                     this.save();
                 } else {

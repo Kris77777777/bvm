@@ -48,6 +48,7 @@ class CreateVehiclesTable extends Migration {
 			$table->string('semitrailer_plate_number', 255)->nullable();
 			$table->char('semitrailer_made_year', 10)->nullable();
 			$table->date('semitrailer_calibration_date')->nullable();
+			$table->date('semitrailer_calibration_expiry_date')->nullable();
 			$table->string('semitrailer_vin', 255)->nullable();
 			$table->string('vehicle_reference', 255)->nullable();
 			$table->boolean('is_approve')->default(0);

@@ -6,6 +6,7 @@ use DB;
 use Redirect;
 use Exception;
 use Validator;
+use App\Core\DateLib;
 use App\Model\Driver;
 use App\Core\MediaLib;
 use App\Model\VehicleModel;
@@ -58,7 +59,7 @@ class DriverController extends Controller
     
     public function create()
     {
-        $vehicles = VehicleModel::select('id', 'model')->get();
+        $vehicles = VehicleModel::select('id', 'model', 'plate_number')->get();
         $types = config('license.types');
 
         return view('drivers.create', compact('vehicles', 'types'));
@@ -75,8 +76,8 @@ class DriverController extends Controller
                 'password' => $request->password,
                 'license_type' => $request->license_type,
                 'license_number' => $request->license_number,
-                'license_issue_date' => $request->license_issue_date ? formatDateBack($request->license_issue_date) : null,
-                'license_expiry_date' => $request->license_expiry_date ? formatDateBack($request->license_expiry_date) : null,
+                'license_issue_date' => checkValidDate($request->license_issue_date) ? DateLib::convertDateFromString($request->license_issue_date) : null,
+                'license_expiry_date' => checkValidDate($request->license_expiry_date) ? DateLib::convertDateFromString($request->license_expiry_date) : null,
                 'gender' => $request->gender,
                 'status' => $request->status,
             ]);
@@ -122,7 +123,7 @@ class DriverController extends Controller
                 $driver['is_pdf'] = true;
             }
         }
-        $vehicles = VehicleModel::select('id', 'model')->get();
+        $vehicles = VehicleModel::select('id', 'model', 'plate_number')->get();
         $types = config('license.types');
         $driver['phone_numbers'] = DriverAdditionalInformation::where('Driver_id', $id)->where('type', 'phone')->get();
 
@@ -149,10 +150,11 @@ class DriverController extends Controller
                 'password' => $request->password,
                 'license_type' => $request->license_type,
                 'license_number' => $request->license_number,
-                'license_issue_date' => $request->license_issue_date ? formatDateBack($request->license_issue_date) : null,
-                'license_expiry_date' => $request->license_expiry_date ? formatDateBack($request->license_expiry_date) : null,
+                'license_issue_date' => checkValidDate($request->license_issue_date) ? DateLib::convertDateFromString($request->license_issue_date) : null,
+                'license_expiry_date' => checkValidDate($request->license_expiry_date) ? DateLib::convertDateFromString($request->license_expiry_date) : null,
                 'gender' => $request->gender,
-                'status' => $request->status
+                'status' => $request->status,
+                'is_approved' => false
             ]);
 
             if(filled($request->image)) {
@@ -165,12 +167,6 @@ class DriverController extends Controller
 				$driver->update([
 					'reference' => generateReference($request->reference)
 				]);
-            }
-            
-            if($driver->status == false) {
-                $driver->update([
-                    'is_active' => false
-                ]);
             }
 
             if($driver) {

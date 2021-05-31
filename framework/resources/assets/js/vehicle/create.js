@@ -90,9 +90,7 @@ import SingleImageUploader from '../components/SingleImageUploader'
         submit() {
             this.$validator.validateAll().then((result) => {
                 let save = true;
-                if(this.inspection_date_error) save = false
-                if(this.transportation_date_error) save = false
-                if(this.semitrailer_calibration_date_error) save = false
+                if(this.errors.length > 0) save = false
                 if (result && save) { // result and save are true
                     this.save();
                 } else {

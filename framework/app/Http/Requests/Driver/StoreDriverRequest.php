@@ -26,12 +26,26 @@ class StoreDriverRequest extends FormRequest
         return [
             'first_name' => 'required',
             'last_name' => 'required',
+            'vehicle_id' => 'unique:drivers,vehicle_id,'.$this->id.',id,deleted_at,NULL',
             'phone_number' => 'required|unique:drivers,phone_number,'.$this->id.',id,deleted_at,NULL',
             'license_number' => 'required',
             'license_type' => 'required',
             'license_issue_date' => 'required',
             'license_expiry_date' => 'required',
             'status' => 'required'
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array
+     */
+    public function messages()
+    {
+        return [
+            'vehicle_id.unique' => 'The Vehicle has already been taken.',
+            'phone_number.unique' => 'The Phone number has already been taken.',
         ];
     }
 }

@@ -43,7 +43,8 @@ class Driver extends Authenticatable
 
     public $casts = [
         'is_active' => 'boolean',
-        'is_approved' => 'boolean'
+        'is_approved' => 'boolean',
+        'status' => 'boolean'
     ];
 
     protected $hidden = ['password'];
@@ -84,6 +85,12 @@ class Driver extends Authenticatable
 
     protected function getMetaKeyName() {
         return 'driver_id'; // The parent foreign key
+    }
+
+    public function setStatusAttribute($value)
+    {
+        $this->attributes['status'] = $value;
+        $this->attributes['is_active'] = $value ? true : false;
     }
 
     /*
@@ -138,8 +145,4 @@ class Driver extends Authenticatable
     // | Static functions
     // |--------------------------------------------------------------------------
     // */
-    // public function listDriverCompletedDelivery($params)
-    // {
-    //     self::
-    // }
 }
