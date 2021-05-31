@@ -28,12 +28,6 @@ class DriverAuthController extends ApiController
                 ]));
             }
 
-            if($driver && !$driver->status) {
-                return self::fail(__('validation.invalid_inservice', [
-                    'attribute' => __('fleet.account')
-                ]));
-            }
-
             DB::commit();
 
             return $this->ok($driver);
