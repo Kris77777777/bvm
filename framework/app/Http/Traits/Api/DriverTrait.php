@@ -96,6 +96,7 @@ trait DriverTrait
                 'phone_number' => $request->phone_number,
                 'password' => $request->password,
                 'is_active' => true,
+                'is_approved' => true
         ])) {
             return self::getLoginAccess(
                 $request,
