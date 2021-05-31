@@ -131,6 +131,11 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                        <tr>
+                                            <td colspan="999">
+                                                Total Capacity: <strong>{{ $vehicle->total_capactity ?? 0 }} Lite(s)</strong>
+                                            </td>
+                                        </tr>
                                 </tbody>
                             </table>
                         </div>

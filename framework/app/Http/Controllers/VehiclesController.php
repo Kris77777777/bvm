@@ -7,9 +7,10 @@ use Input;
 use Redirect;
 // use App\Model\AcquisitionModel;
 use App\Model\User;
+use App\Core\DateLib;
 use App\Model\Driver;
-use App\Core\MediaLib;
 // use App\Model\InsuranceModel;
+use App\Core\MediaLib;
 use App\Model\FuelModel;
 use App\Model\Compartment;
 use App\Model\VehicleModel;
@@ -149,7 +150,8 @@ class VehiclesController extends Controller {
 		$drivers=Driver::whereNotIn('id',$except)->get();
         $groups = VehicleGroupModel::all();
 		$vehicle = VehicleModel::where('id', $id)->get()->first();
-		$udfs = unserialize($vehicle->getMeta('udf'));
+        $udfs = unserialize($vehicle->getMeta('udf'));
+        $vehicle->total_capactity = $vehicle->compartments()->sum('amount') ?? 0;
 
 		$types = VehicleTypeModel::all();
         $compartments=VehicleModel::where('id',$id)->with('compartments')->first();
@@ -221,12 +223,12 @@ class VehiclesController extends Controller {
                 'engine_number' => $request->engine_number ?? null,
                 'vehicle_weight' => $request->vehicle_weight ?? null,
                 'gross_weight' => $request->gross_weight ?? null,
-                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
-                'inspection_expiry_date' => formatDateBack($request->inspection_expiry_date) ?? null,
+                'inspection_date' => checkValidDate($request->inspection_date) ? DateLib::convertDateFromString($request->inspection_date) : '',
+                'inspection_expiry_date' => checkValidDate($request->inspection_expiry_date) ? DateLib::convertDateFromString($request->inspection_expiry_date) : '',
                 'plate_number' => $request->plate_number ?? null,
                 'maximum_delivery_distance' => $request->maximum_delivery_distance ?? null,
-                'transportation_date' => formatDateBack($request->transportation_date) ?? null,
-                'transportation_expiry_date' => formatDateBack($request->transportation_expiry_date) ?? null,
+                'transportation_date' => checkValidDate($request->transportation_date) ? DateLib::convertDateFromString($request->transportation_date) : '',
+                'transportation_expiry_date' => checkValidDate($request->transportation_expiry_date) ? DateLib::convertDateFromString($request->transportation_expiry_date) : '',
                 'road_tax_payment_date' => $request->road_tax_payment_date ?? null,
                 'fuel_transport_vehicle_id' => $request->fuel_transport_vehicle_id ?? null,
                 'fuel_vehicle_transport_issue_date' => $request->fuel_vehicle_transport_issue_date ?? null,
@@ -241,7 +243,8 @@ class VehiclesController extends Controller {
                 'semitrailer_brand' => $request->semitrailer_brand ?? null,
                 'semitrailer_plate_number' => $request->semitrailer_plate_number ?? null,
                 'semitrailer_made_year' => $request->semitrailer_made_year ?? null,
-                'semitrailer_calibration_date' => formatDateBack($request->semitrailer_calibration_date) ?? null,
+                'semitrailer_calibration_date' => checkValidDate($request->semitrailer_calibration_date) ? DateLib::convertDateFromString($request->semitrailer_calibration_date) : '',
+                'semitrailer_calibration_expiry_date' => checkValidDate($request->semitrailer_calibration_expiry_date) ? DateLib::convertDateFromString($request->semitrailer_calibration_expiry_date) : '',
                 'semitrailer_vin' => $request->semitrailer_vin ?? null,
 			]);
 			
@@ -284,7 +287,7 @@ class VehiclesController extends Controller {
     
 	public function store(StoreVehicleRequest $request)
     {
-        try {
+        try { 
 			DB::beginTransaction();
             $vehicle = VehicleModel::create([
                 'brand' => $request->brand,
@@ -296,12 +299,12 @@ class VehiclesController extends Controller {
                 'engine_number' => $request->engine_number ?? null,
                 'vehicle_weight' => $request->vehicle_weight ?? null,
                 'gross_weight' => $request->gross_weight ?? null,
-                'inspection_date' => formatDateBack($request->inspection_date) ?? null,
-                'inspection_expiry_date' => formatDateBack($request->inspection_expiry_date) ?? null,
+                'inspection_date' => checkValidDate($request->inspection_date) ? DateLib::convertDateFromString($request->inspection_date) : '',
+                'inspection_expiry_date' => checkValidDate($request->inspection_expiry_date) ? DateLib::convertDateFromString($request->inspection_expiry_date) : '',
                 'plate_number' => $request->plate_number ?? null,
                 'maximum_delivery_distance' => $request->maximum_delivery_distance ?? null,
-                'transportation_date' => formatDateBack($request->transportation_date) ?? null,
-                'transportation_expiry_date' => formatDateBack($request->transportation_expiry_date) ?? null,
+                'transportation_date' => checkValidDate($request->transportation_date) ? DateLib::convertDateFromString($request->transportation_date) : '',
+                'transportation_expiry_date' => checkValidDate($request->transportation_expiry_date) ? DateLib::convertDateFromString($request->transportation_expiry_date) : '',
                 'road_tax_payment_date' => $request->road_tax_payment_date ?? null,
                 'fuel_transport_vehicle_id' => $request->fuel_transport_vehicle_id ?? null,
                 'fuel_vehicle_transport_issue_date' => $request->fuel_vehicle_transport_issue_date ?? null,
@@ -316,7 +319,8 @@ class VehiclesController extends Controller {
                 'semitrailer_brand' => $request->semitrailer_brand ?? null,
                 'semitrailer_plate_number' => $request->semitrailer_plate_number ?? null,
                 'semitrailer_made_year' => $request->semitrailer_made_year ?? null,
-                'semitrailer_calibration_date' => formatDateBack($request->semitrailer_calibration_date) ?? null,
+                'semitrailer_calibration_date' => checkValidDate($request->semitrailer_calibration_date) ? DateLib::convertDateFromString($request->semitrailer_calibration_date) : '',
+                'semitrailer_calibration_expiry_date' => checkValidDate($request->semitrailer_calibration_expiry_date) ? DateLib::convertDateFromString($request->semitrailer_calibration_expiry_date) : '',
                 'semitrailer_vin' => $request->semitrailer_vin ?? null,
                 "image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
             ]);

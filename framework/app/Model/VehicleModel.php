@@ -46,6 +46,7 @@ class VehicleModel extends Model
 		'semitrailer_plate_number',
 		'semitrailer_made_year',
 		'semitrailer_calibration_date',
+		'semitrailer_calibration_expiry_date',
 		'semitrailer_vin',
 		'vehicle_reference',
 		'image',

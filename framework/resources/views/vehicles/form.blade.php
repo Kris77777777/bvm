@@ -145,7 +145,8 @@
         <date-picker
             v-model="data.inspection_date"
             name="inspection_date"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             v-validate="'required'"
             data-vv-as="Vehicle Calibration Inspection Date"
         ></date-picker>
@@ -163,8 +164,10 @@
             v-model="data.inspection_expiry_date"
             name="inspection_expiry_date"
             data-vv-as="Vehicle Calibration Inspection Expiry Date"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             v-validate="'required'"
+            :disabled-date="disableDate"
         ></date-picker>
 
         <span class="text-danger"> @{{errors.first('inspection_date_error')}} </span>
@@ -207,7 +210,8 @@
             v-model="data.transportation_date"
             name="transportation_date"
             data-vv-as="Transportation Calibration Date"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             v-validate="'required'"
         ></date-picker>
 
@@ -224,8 +228,10 @@
             v-model="data.transportation_expiry_date"
             name="transportation_expiry_date"
             data-vv-as="Transportation Calibration Expiry Date"
-            value-type="DD-MM-YYYY"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
             v-validate="'required'"
+            :disabled-date="disableDate"
         ></date-picker>
 
         <span class="text-danger"> @{{errors.first('transportation_date_error')}} </span>
@@ -382,7 +388,26 @@
             v-model="data.semitrailer_calibration_date"
             name="semitrailer_calibration_date"
             value-type="DD-MM-YY"
+            format="DD-MM-YY"
         ></date-picker>
+    </div>
+
+    <div class="col-md-6" v-if="data.vehicle_type == 'prime_mover'">
+        <label class="form-label" for="semitrailer_calibration_expiry_date">
+            Semitrailer Calibration Expiry Date
+        </label>
+        <br/>
+        <date-picker
+            id="semitrailer_calibration_expiry_date"
+            v-model="data.semitrailer_calibration_expiry_date"
+            name="semitrailer_calibration_expiry_date"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+            :disabled-date="disableDate"
+        ></date-picker>
+
+        <span class="text-danger"> @{{errors.first('semitrailer_calibration_date_error')}} </span>
+        <span class="text-danger"> @{{errors.first('semitrailer_calibration_expiry_date')}} </span>
     </div>
 
     <div class="col-md-6" v-if="data.vehicle_type == 'prime_mover'">
@@ -408,12 +433,12 @@
             data-vv-as="Fuel Consumption Rate/km"
             v-model="data.fuel_consumption_rate"
             name="fuel_consumption_rate"
-            v-validate="'required|decimal:2|max:4'"/>
+            v-validate="'required|decimal'"/>
 
         <span class="text-danger"> @{{errors.first('fuel_consumption_rate')}} </span>
     </div>
 
-    <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
+    <div class="col-md-6" v-if="data.vehicle_type">
         <label for="mileage">Mileage
             <span style="color:red">*</span>
         </label>
@@ -428,7 +453,7 @@
         <span class="text-danger"> @{{errors.first('mileage')}} </span>
     </div>
 
-    <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
+    <div class="col-md-6" v-if="data.vehicle_type">
         <label class="form-label" for="insurance_policy_issue_date">
             Insurance Policy Issue Year
             <span style="color: red">*</span>
@@ -444,7 +469,7 @@
         <span class="text-danger"> @{{errors.first('insurance_policy_issue_date')}} </span>
     </div>
 
-    <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
+    <div class="col-md-6" v-if="data.vehicle_type">
         <label for="schedule_inspection_interval">Scheduled Inspection Interval (Mile)<span style="color: red">*</span></label>
         <input type="text" 
             id="schedule_inspection_interval"
@@ -457,7 +482,7 @@
         <span class="text-danger"> @{{errors.first('schedule_inspection_interval')}} </span>
     </div>
 
-    <div class="col-md-6" v-if="data.vehicle_type == 'tanker_truck'">
+    <div class="col-md-6" v-if="data.vehicle_type">
         <label for="next_schedule_inspection_mile">Next Scheduled Inspection Mileage</label>
         <input type="text" 
             id="next_schedule_inspection_mile"

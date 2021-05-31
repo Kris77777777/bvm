@@ -114,4 +114,6 @@ ALTER TABLE `orders` CHANGE `discharge_date` `drop_off_date` DATETIME NULL DEFAU
 /**==================== 26-05-2021 ================*/
 ALTER TABLE `vehicles` ADD `travel_status` CHAR(15) NULL DEFAULT NULL AFTER `is_approve`;
 
+/**==================== 30-05-2021 ================*/
 
+ALTER TABLE `vehicles` ADD `semitrailer_calibration_expiry_date` DATE NULL DEFAULT NULL AFTER `semitrailer_calibration_date`;
