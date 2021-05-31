@@ -45,6 +45,21 @@ trait DriverTrait
             });
     }
 
+    public function scopeApproved($query)
+    {
+        return $query->where('is_approved', true);
+    }
+
+    public function scopeInService($query)
+    {
+        return $query->where('status', true);
+    }
+
+    public function scopeResigned($query)
+    {
+        return $query->where('status', false);
+    }
+
     public static function getLoginAccess($request, $driver)
     {
         $token = Password::getRepository()->createNewToken();
@@ -76,8 +91,11 @@ trait DriverTrait
 
     public static function login($request)
     {
-        if (auth('drivers')->attempt(['phone_number' => $request->phone_number,
-            'password' => $request->password
+        if (auth('drivers')
+            ->attempt([
+                'phone_number' => $request->phone_number,
+                'password' => $request->password,
+                'is_active' => true,
         ])) {
             return self::getLoginAccess(
                 $request,

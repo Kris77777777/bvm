@@ -74,6 +74,8 @@ return [
 	'unique' => 'The :Attribute has already been taken.',
 	'uploaded' => 'The :Attribute failed to upload.',
 	'url' => 'The :Attribute format is invalid.',
+	'invalid_credential' => ':attribute1 or :attribute2 is incorrect.',
+    'invalid_inservice' => 'The :attribute no permission to use.',
 
 	'custom' => [
 		'Attribute-name' => [

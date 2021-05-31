@@ -694,4 +694,5 @@ return [
 	'in_return' => 'In Returning',
 	'arrive_in_parking' => 'Arrived in Parking',
 	'travel_status' => 'Travel Status',
+	'account' => 'Account',
 ];

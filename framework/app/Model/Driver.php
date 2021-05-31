@@ -42,7 +42,8 @@ class Driver extends Authenticatable
     ];
 
     public $casts = [
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'is_approved' => 'boolean'
     ];
 
     protected $hidden = ['password'];

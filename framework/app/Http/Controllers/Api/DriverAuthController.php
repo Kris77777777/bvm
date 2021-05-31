@@ -22,7 +22,16 @@ class DriverAuthController extends ApiController
             $driver = Driver::login($request);
 
             if(!$driver) {
-                return self::fail('Invalid Phone Number or Password.');
+                return self::fail(__('validation.invalid_credential', [
+                    'attribute1' => __('fleet.phone'),
+                    'attribute2' => __('fleet.password'),
+                ]));
+            }
+
+            if(!$driver->status) {
+                return self::fail(__('validation.invalid_inservice', [
+                    'attribute' => __('fleet.account')
+                ]));
             }
 
             DB::commit();

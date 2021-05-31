@@ -115,6 +115,8 @@ return [
     'uploaded'    => 'The :attribute failed to upload.',
     'url'         => ':attribute ទំរង់ត្រឹមត្រូវ។',
     'uuid'        => 'The :attribute must be a valid UUID.',
+    'invalid_credential' => ':attribute1 ឬ :attribute2មិនត្រឹមត្រូវទេ។',
+    'invalid_inservice' => ':attributeមិនមានសិទ្ធិក្នុងការប្រើប្រាស់ទេ។',
 
     /*
     |--------------------------------------------------------------------------

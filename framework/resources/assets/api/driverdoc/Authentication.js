@@ -31,7 +31,7 @@
  * @apiGroup Authentication
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {string} [language]   Language | default 'en'
+ * @apiHeader {string} [Locale]   Language are `en`, `km` | default 'en'
  *
  * @apiParam {String} phone_number          Phone Number
  * @apiParam {String} password              Password
@@ -46,7 +46,7 @@
  HTTP/1.1 400 Bad Request
 {
     "success": false,
-    "message": "Invalid Email or Password."
+    "message": "លេខទូរស័ព្ទ ឬ ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។"
 }
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request

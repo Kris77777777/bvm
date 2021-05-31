@@ -456,7 +456,7 @@ return [
 	'manage_customers' => 'Manage Customers',
 	'addCustomer' => 'Add Customer',
 	'edit_customer' => 'Edit Customer',
-	'phone' => 'Phone Number',
+	'phone' => 'លេខទូរស័ព្ទ',
 	'address1' => 'Address 1',
 	'address2' => 'Address 2',
 	'city' => 'City',
@@ -514,7 +514,7 @@ return [
 	'editUser' => 'Edit User',
 	'updateUser' => 'Update User',
 	'editProfile' => 'Edit Profile',
-	'password' => 'Password',
+	'password' => 'ពាក្យសម្ងាត់',
 	'journey_not_ended' => 'Journey not ended yet',
 	'journey_ended' => 'Journey Ended',
 	'deliquentReport' => 'Delinquent Report',
@@ -569,7 +569,6 @@ return [
     'truck'=>'Trucks',
     'new_truck'=>'New Truck',
     'manage_trucks'=>'Manage Trucks',
-    'password'=>'Password',
     'addTruck'=>'Add Truck',
     'product_name'=>'Product Name',
     'product_code'=>'Product Code',
@@ -621,5 +620,5 @@ return [
     'edit_maintenance' => 'Edit Maintenance',
     'manage_maintenance' => 'Manage Maintenance',
     'maintenance_logs' => 'Maintenance History',
-
+	'account' => 'គណនី',
 ];
