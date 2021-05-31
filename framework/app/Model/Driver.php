@@ -80,7 +80,8 @@ class Driver extends Authenticatable
 
     public function setPasswordAttribute($value)
     {
-        return $this->attributes['password'] = bcrypt($value);
+        if(filled($value))
+            return $this->attributes['password'] = bcrypt($value);
     }
 
     protected function getMetaKeyName() {
