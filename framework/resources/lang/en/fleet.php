@@ -695,4 +695,6 @@ return [
 	'arrive_in_parking' => 'Arrived in Parking',
 	'travel_status' => 'Travel Status',
 	'account' => 'Account',
+	'reserve_history' => 'Reserve Stock History',
+	'stock_tracking_history' => 'Stock Tracking History'
 ];

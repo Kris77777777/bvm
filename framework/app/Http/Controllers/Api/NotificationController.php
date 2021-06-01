@@ -28,12 +28,28 @@ class NotificationController extends ApiController
         }
     }
 
-    public function readDriver($not_id)
+    public function read($not_id)
     {
         try {
-            NotificationUser::owner(Driver::class)->where('not_id', $not_id)->update(['read' => 1]);
+            NotificationUser::ownerDriver()
+                        ->where('not_id', $not_id)
+                        ->update(['read' => 1]);
 
             return $this->ok('');
+        } catch (Exception $e) {
+            report($e);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function countUnread()
+    {
+        try {
+            $unread_count = NotificationUser::ownerDriver()
+                        ->whereRead(true)
+                        ->count();
+
+            return $this->ok($unread_count);
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);

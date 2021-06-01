@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Model\Product;
 use Illuminate\Http\Request;
 use League\Flysystem\Exception;
+use App\Model\ReserveStockHistory;
 use Illuminate\Support\Facades\DB;
 use App\Model\ProductInventoryTracking;
 use App\Http\Requests\Product\StoreInventoryTrackRequest;
@@ -109,14 +110,44 @@ class ProductBalanceController extends Controller
 
             if($request->reserved_qty < 0) return $this->fail('Reserve stock can not less than 0', 200);
 
-            $product->update([
-                'reserved_qty' => $request->reserved_qty
+            ReserveStockHistory::create([
+                'qty' => $request->reserved_qty,
             ]);
 
             session()->put('success', 'Reserve stock update successfully');
 
             DB::commit();
             return $this->ok($product);
+        } catch (Exception $exception) {
+            DB::rollBack();
+            report($exception);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function approveReserve($id, Request $request)
+    {
+        try {
+            DB::beginTransaction();
+
+            $reserve_stock_history = ReserveStockHistory::find($id);
+
+            if(!$reserve_stock_history) {
+                return $this->fail(
+					__('validation.validate.not_found', [
+						'attribute' => 'Stock'
+					])
+				);
+            };
+
+            $reserve_stock_history->product()->update([
+                'reserved_qty' => $reserve_stock_history->qty ?? 0
+            ]);
+
+            session()->put('success', 'Reserve stock was approved.');
+
+            DB::commit();
+            return $this->ok('');
         } catch (Exception $exception) {
             DB::rollBack();
             report($exception);

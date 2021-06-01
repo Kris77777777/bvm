@@ -80,7 +80,8 @@ Route::namespace ('Api')->group(function () {
 
         Route::group(['prefix' => 'notification', 'middleware' => 'driver.auth'], function (){
             Route::get('/list', 'NotificationController@list');
-            Route::get('/read/{id}', 'NotificationController@readDriver');
+            Route::post('/read/{id}', 'NotificationController@read');
+            Route::get('/count_unread', 'NotificationController@countUnread');
         });
 
         Route::group(['prefix' => 'trip_issue', 'middleware' => 'driver.auth'], function() {

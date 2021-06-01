@@ -55,6 +55,11 @@ class Product extends Model
         return $this->hasMany(ProductInventoryTracking::class);
     }
 
+    public function reserve_stock_histories()
+    {
+        return $this->hasMany(ReserveStockHistory::class, 'product_id', 'id');
+    }
+
     /**
      * ================= Static Function ============
      */

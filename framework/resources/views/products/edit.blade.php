@@ -82,207 +82,427 @@
                         </form>
                         <br/>
 
-                        <table class="table table-responsive-stack" id="data_table">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Created Date</th>
-                                    <th>Created By</th>
-                                    <th>Latest Update</th>
-                                    <th>In/Outs Qty</th>
-                                    <th>Physical Stock</th>
-                                    <th>Actual Stock</th>
-                                    <th>Note</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($product->inventory_trackings->sortByDesc('created_at') as $list)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ formatDateTime($list->created_at) }}</td>
-                                    <td>{{ $list->created_user->name ?? 'System from Order' }}</td>
-                                    <td>{{ $list->created_at == $list->updated_at ? null : formatDateTime($list->updated_at)}}</td>
-                                    <td>{{ number_format($list->qty,'2','.',',') }}</td>
-                                    <td>{{ number_format($list->physical_stock,'2','.',',') }}</td>
-                                    <td>{{ number_format($list->actual_stock,'2','.',',') }}</td>
-                                    <td>{{ $list->note }}</td>
-                                    <td style="text-transform: capitalize;
-                                    @switch ($list->status)
-                                    @case('pending')
-                                    @break
-                                    @case('confirmed')
-                                            color:#3674B3;
-                                    @break
-                                    @case('rejected')
-                                            color:#FA8072;
-                                    @break
-                                    @endswitch">{{ $list->status }}</td>
-                                    <td>
-                                        @if($list->status != 'confirmed' && $list->is_can_confirm && checkUserPermissionOr($user_per, ['product-inventory-confirm', 'product-inventory-reject', 'product-inventory-delete']))
-                                            <div class="btn-group">
-                                                <button type="button"
-                                                        class="btn btn-info dropdown-toggle"
-                                                        data-toggle="dropdown">
-                                                    <span class="fa fa-gear"></span>
-                                                    <span class="sr-only">Toggle Dropdown</span>
-                                                </button>
-                                                <div class="dropdown-menu custom" role="menu">
+                        <div class="nav-tabs-custom">
+                            <ul class="nav nav-pills custom">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#stock_tracking_history"
+                                        data-toggle="tab"> @lang('fleet.stock_tracking_history') 
+                                        <i class="fa"></i>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#reserve_stock_history"
+                                        data-toggle="tab"> @lang('fleet.reserve_history')  
+                                        <i class="fa"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-content mt-3">
+                            <div class="tab-pane active" id="stock_tracking_history">
+                                <table class="table table-responsive-stack" id="data_table">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Created Date</th>
+                                            <th>Created By</th>
+                                            <th>Latest Update</th>
+                                            <th>In/Outs Qty</th>
+                                            <th>Physical Stock</th>
+                                            <th>Actual Stock</th>
+                                            <th>Note</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($product->inventory_trackings->sortByDesc('created_at') as $list)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ formatDateTime($list->created_at) }}</td>
+                                            <td>{{ $list->created_user->name ?? 'System from Order' }}</td>
+                                            <td>{{ $list->created_at == $list->updated_at ? null : formatDateTime($list->updated_at)}}</td>
+                                            <td>{{ number_format($list->qty,'2','.',',') }}</td>
+                                            <td>{{ number_format($list->physical_stock,'2','.',',') }}</td>
+                                            <td>{{ number_format($list->actual_stock,'2','.',',') }}</td>
+                                            <td>{{ $list->note }}</td>
+                                            <td style="text-transform: capitalize;
+                                            @switch ($list->status)
+                                            @case('pending')
+                                            @break
+                                            @case('confirmed')
+                                                    color:#3674B3;
+                                            @break
+                                            @case('rejected')
+                                                    color:#FA8072;
+                                            @break
+                                            @endswitch">{{ $list->status }}</td>
+                                            <td>
+                                                @if($list->status != 'confirmed' && $list->is_can_confirm && checkUserPermissionOr($user_per, ['product-inventory-confirm', 'product-inventory-reject', 'product-inventory-delete']))
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                class="btn btn-info dropdown-toggle"
+                                                                data-toggle="dropdown">
+                                                            <span class="fa fa-gear"></span>
+                                                            <span class="sr-only">Toggle Dropdown</span>
+                                                        </button>
+                                                        <div class="dropdown-menu custom" role="menu">
+                                                            @if($list->status == 'pending')
+                                                                @if(checkUserPermission($user_per, 'product-inventory-confirm'))
+                                                                    <a class="dropdown-item"
+                                                                        data-toggle="modal" href="#"
+                                                                        data-target="#confirmInventoryModal-{{$list->id}}">
+                                                                        <span class="fa fa-check-square-o"
+                                                                                aria-hidden="true"
+                                                                                style="color: DodgerBlue;font-size:18px"></span>
+                                                                        @lang('fleet.confirm')
+                                                                    </a>
+                                                                @endif
+
+                                                                @if(checkUserPermission($user_per, 'product-inventory-reject'))
+                                                                    <a class="dropdown-item" href="#"
+                                                                        data-toggle="modal"
+                                                                        data-target="#rejectInventoryModal-{{$list->id}}">
+                                                                        <span class="fa fa-ban"
+                                                                                aria-hidden="true"
+                                                                                style="color: #dd4b39"></span>
+                                                                        Reject
+                                                                    </a>
+                                                                @endif
+                                                            @endif
+                                                            <a class="dropdown-item"
+                                                                href="#"
+                                                                data-toggle="modal"
+                                                                data-target="#deleteInventoryModal-{{$list->id}}"><span
+                                                                class="fa fa-trash" 
+                                                                aria-hidden="true"
+                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                            </a>
+                                                        </div>
+                                                    </div>
+
                                                     @if($list->status == 'pending')
                                                         @if(checkUserPermission($user_per, 'product-inventory-confirm'))
-                                                            <a class="dropdown-item"
-                                                                data-toggle="modal" href="#"
-                                                                data-target="#confirmInventoryModal-{{$list->id}}">
-                                                                <span class="fa fa-check-square-o"
-                                                                        aria-hidden="true"
-                                                                        style="color: DodgerBlue;font-size:18px"></span>
-                                                                @lang('fleet.confirm')
-                                                            </a>
+                                                            <div id="confirmInventoryModal-{{$list->id}}"
+                                                                    class="modal fade" role="dialog">
+                                                                <div class="modal-dialog">
+                                                                    <!-- Modal content-->
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">@lang('fleet.confirm')</h4>
+                                                                            <button type="button"
+                                                                                    class="close"
+                                                                                    data-dismiss="modal">
+                                                                                &times;
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                                <p>@lang('fleet.confirm_okay', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <form action="{{ url('product/balance/status/' . $list->id) }}"
+                                                                                    method="post">
+                                                                                @csrf
+                                                                                <input type="hidden"
+                                                                                        name="status"
+                                                                                        value="confirmed">
+                                                                                <button class="btn btn-danger"
+                                                                                        type="submit"
+                                                                                        data-submit="">Yes
+                                                                                </button>
+                                                                                <button type="button"
+                                                                                        class="btn btn-default"
+                                                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                         @endif
 
                                                         @if(checkUserPermission($user_per, 'product-inventory-reject'))
-                                                            <a class="dropdown-item" href="#"
-                                                                data-toggle="modal"
-                                                                data-target="#rejectInventoryModal-{{$list->id}}">
-                                                                <span class="fa fa-ban"
-                                                                        aria-hidden="true"
-                                                                        style="color: #dd4b39"></span>
-                                                                Reject
-                                                            </a>
+                                                            <div id="rejectInventoryModal-{{$list->id}}"
+                                                                    class="modal fade" role="dialog">
+                                                                <div class="modal-dialog">
+                                                                    <!-- Modal content-->
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">@lang('fleet.reject')</h4>
+                                                                            <button type="button"
+                                                                                    class="close"
+                                                                                    data-dismiss="modal">
+                                                                                &times;
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                                <p>@lang('fleet.confirm_reject', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <form action="{{ url('product/balance/status/' . $list->id) }}"
+                                                                                    method="post">
+                                                                                @csrf
+                                                                                <input type="hidden"
+                                                                                        name="status"
+                                                                                        value="rejected">
+                                                                                <button class="btn btn-danger"
+                                                                                        type="submit"
+                                                                                        data-submit="">Yes
+                                                                                </button>
+                                                                                <button type="button"
+                                                                                        class="btn btn-default"
+                                                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                         @endif
                                                     @endif
-                                                    <a class="dropdown-item"
-                                                        href="#"
-                                                        data-toggle="modal"
-                                                        data-target="#deleteInventoryModal-{{$list->id}}"><span
-                                                        class="fa fa-trash" 
-                                                        aria-hidden="true"
-                                                        style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                    </a>
-                                                </div>
-                                            </div>
 
-                                            @if($list->status == 'pending')
-                                                @if(checkUserPermission($user_per, 'product-inventory-confirm'))
-                                                    <div id="confirmInventoryModal-{{$list->id}}"
-                                                            class="modal fade" role="dialog">
-                                                        <div class="modal-dialog">
-                                                            <!-- Modal content-->
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    <h4 class="modal-title">@lang('fleet.confirm')</h4>
-                                                                    <button type="button"
-                                                                            class="close"
-                                                                            data-dismiss="modal">
-                                                                        &times;
-                                                                    </button>
-                                                                </div>
-                                                                <div class="modal-body">
-                                                                        <p>@lang('fleet.confirm_okay', ['attribute' => __('fleet.stock_tracking')])</p>
-                                                                </div>
-                                                                <div class="modal-footer">
-                                                                    <form action="{{ url('product/balance/status/' . $list->id) }}"
-                                                                            method="post">
-                                                                        @csrf
-                                                                        <input type="hidden"
-                                                                                name="status"
-                                                                                value="confirmed">
-                                                                        <button class="btn btn-danger"
-                                                                                type="submit"
-                                                                                data-submit="">Yes
+                                                    @if(checkUserPermission($user_per, 'product-inventory-delete'))
+                                                        <div id="deleteInventoryModal-{{$list->id}}"
+                                                                class="modal fade" role="dialog">
+                                                            <div class="modal-dialog">
+                                                                <!-- Modal content-->
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                        <button type="button" class="close"
+                                                                                data-dismiss="modal">&times;
                                                                         </button>
-                                                                        <button type="button"
-                                                                                class="btn btn-default"
-                                                                                data-dismiss="modal">@lang('fleet.close')</button>
-                                                                    </form>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <form action="{{ url('product/balance/' . $list->id) }}"
+                                                                                method="post">
+                                                                            @csrf
+                                                                            {{ method_field('delete') }}
+                                                                            <button class="btn btn-danger"
+                                                                                    type="sumit"
+                                                                                    data-submit="">@lang('fleet.delete')</button>
+                                                                            <button type="button"
+                                                                                    class="btn btn-default"
+                                                                                    data-dismiss="modal">@lang('fleet.close')</button>
+                                                                        </form>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
+                                                    @endif
                                                 @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="9999" class="text-center">No record</td>
+                                        </tr>
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
 
-                                                @if(checkUserPermission($user_per, 'product-inventory-reject'))
-                                                    <div id="rejectInventoryModal-{{$list->id}}"
-                                                            class="modal fade" role="dialog">
-                                                        <div class="modal-dialog">
-                                                            <!-- Modal content-->
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    <h4 class="modal-title">@lang('fleet.reject')</h4>
-                                                                    <button type="button"
-                                                                            class="close"
-                                                                            data-dismiss="modal">
-                                                                        &times;
-                                                                    </button>
+                            <div class="tab-pane" id="reserve_stock_history">
+                            <table class="table table-responsive-stack" id="data_table">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Quantity(s)</th>
+                                            <th>Created Date</th>
+                                            <th>Created By</th>
+                                            <th>Approved By</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($product->reserve_stock_histories->sortByDesc('created_at') as $list)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ number_format($list->qty,'2','.',',') }}</td>
+                                            <td>{{ formatDateTime($list->created_at) }}</td>
+                                            <td>{{ $list->creator->name ?? 'N/A' }}</td>
+                                            <td>{{ $list->approver->name }}</td>
+                                            <td style="text-transform: capitalize;
+                                            @switch ($list->status)
+                                            @case('pending')
+                                            @break
+                                            @case('confirmed')
+                                                    color:#3674B3;
+                                            @break
+                                            @case('rejected')
+                                                    color:#FA8072;
+                                            @break
+                                            @endswitch">{{ $list->status }}</td>
+                                            <td>
+                                                @if($list->status != 'confirmed' && $list->is_can_confirm && checkUserPermissionOr($user_per, ['product-inventory-confirm', 'product-inventory-reject', 'product-inventory-delete']))
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                class="btn btn-info dropdown-toggle"
+                                                                data-toggle="dropdown">
+                                                            <span class="fa fa-gear"></span>
+                                                            <span class="sr-only">Toggle Dropdown</span>
+                                                        </button>
+                                                        <div class="dropdown-menu custom" role="menu">
+                                                            @if($list->status == 'pending')
+                                                                @if(checkUserPermission($user_per, 'product-inventory-confirm'))
+                                                                    <a class="dropdown-item"
+                                                                        data-toggle="modal" href="#"
+                                                                        data-target="#confirmInventoryModal-{{$list->id}}">
+                                                                        <span class="fa fa-check-square-o"
+                                                                                aria-hidden="true"
+                                                                                style="color: DodgerBlue;font-size:18px"></span>
+                                                                        @lang('fleet.confirm')
+                                                                    </a>
+                                                                @endif
+
+                                                                @if(checkUserPermission($user_per, 'product-inventory-reject'))
+                                                                    <a class="dropdown-item" href="#"
+                                                                        data-toggle="modal"
+                                                                        data-target="#rejectInventoryModal-{{$list->id}}">
+                                                                        <span class="fa fa-ban"
+                                                                                aria-hidden="true"
+                                                                                style="color: #dd4b39"></span>
+                                                                        Reject
+                                                                    </a>
+                                                                @endif
+                                                            @endif
+                                                            <a class="dropdown-item"
+                                                                href="#"
+                                                                data-toggle="modal"
+                                                                data-target="#deleteInventoryModal-{{$list->id}}"><span
+                                                                class="fa fa-trash" 
+                                                                aria-hidden="true"
+                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                            </a>
+                                                        </div>
+                                                    </div>
+
+                                                    @if($list->status == 'pending')
+                                                        @if(checkUserPermission($user_per, 'product-inventory-confirm'))
+                                                            <div id="confirmInventoryModal-{{$list->id}}"
+                                                                    class="modal fade" role="dialog">
+                                                                <div class="modal-dialog">
+                                                                    <!-- Modal content-->
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">@lang('fleet.confirm')</h4>
+                                                                            <button type="button"
+                                                                                    class="close"
+                                                                                    data-dismiss="modal">
+                                                                                &times;
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                                <p>@lang('fleet.confirm_okay', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <form action="{{ url('product/balance/status/' . $list->id) }}"
+                                                                                    method="post">
+                                                                                @csrf
+                                                                                <input type="hidden"
+                                                                                        name="status"
+                                                                                        value="confirmed">
+                                                                                <button class="btn btn-danger"
+                                                                                        type="submit"
+                                                                                        data-submit="">Yes
+                                                                                </button>
+                                                                                <button type="button"
+                                                                                        class="btn btn-default"
+                                                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
-                                                                <div class="modal-body">
-                                                                        <p>@lang('fleet.confirm_reject', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                            </div>
+                                                        @endif
+
+                                                        @if(checkUserPermission($user_per, 'product-inventory-reject'))
+                                                            <div id="rejectInventoryModal-{{$list->id}}"
+                                                                    class="modal fade" role="dialog">
+                                                                <div class="modal-dialog">
+                                                                    <!-- Modal content-->
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">@lang('fleet.reject')</h4>
+                                                                            <button type="button"
+                                                                                    class="close"
+                                                                                    data-dismiss="modal">
+                                                                                &times;
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                                <p>@lang('fleet.confirm_reject', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <form action="{{ url('product/balance/status/' . $list->id) }}"
+                                                                                    method="post">
+                                                                                @csrf
+                                                                                <input type="hidden"
+                                                                                        name="status"
+                                                                                        value="rejected">
+                                                                                <button class="btn btn-danger"
+                                                                                        type="submit"
+                                                                                        data-submit="">Yes
+                                                                                </button>
+                                                                                <button type="button"
+                                                                                        class="btn btn-default"
+                                                                                        data-dismiss="modal">@lang('fleet.close')</button>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
-                                                                <div class="modal-footer">
-                                                                    <form action="{{ url('product/balance/status/' . $list->id) }}"
-                                                                            method="post">
-                                                                        @csrf
-                                                                        <input type="hidden"
-                                                                                name="status"
-                                                                                value="rejected">
-                                                                        <button class="btn btn-danger"
-                                                                                type="submit"
-                                                                                data-submit="">Yes
+                                                            </div>
+                                                        @endif
+                                                    @endif
+
+                                                    @if(checkUserPermission($user_per, 'product-inventory-delete'))
+                                                        <div id="deleteInventoryModal-{{$list->id}}"
+                                                                class="modal fade" role="dialog">
+                                                            <div class="modal-dialog">
+                                                                <!-- Modal content-->
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                        <button type="button" class="close"
+                                                                                data-dismiss="modal">&times;
                                                                         </button>
-                                                                        <button type="button"
-                                                                                class="btn btn-default"
-                                                                                data-dismiss="modal">@lang('fleet.close')</button>
-                                                                    </form>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.stock_tracking')])</p>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <form action="{{ url('product/balance/' . $list->id) }}"
+                                                                                method="post">
+                                                                            @csrf
+                                                                            {{ method_field('delete') }}
+                                                                            <button class="btn btn-danger"
+                                                                                    type="sumit"
+                                                                                    data-submit="">@lang('fleet.delete')</button>
+                                                                            <button type="button"
+                                                                                    class="btn btn-default"
+                                                                                    data-dismiss="modal">@lang('fleet.close')</button>
+                                                                        </form>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
+                                                    @endif
                                                 @endif
-                                            @endif
-
-                                            @if(checkUserPermission($user_per, 'product-inventory-delete'))
-                                                <div id="deleteInventoryModal-{{$list->id}}"
-                                                        class="modal fade" role="dialog">
-                                                    <div class="modal-dialog">
-                                                        <!-- Modal content-->
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                                <button type="button" class="close"
-                                                                        data-dismiss="modal">&times;
-                                                                </button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.stock_tracking')])</p>
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <form action="{{ url('product/balance/' . $list->id) }}"
-                                                                        method="post">
-                                                                    @csrf
-                                                                    {{ method_field('delete') }}
-                                                                    <button class="btn btn-danger"
-                                                                            type="sumit"
-                                                                            data-submit="">@lang('fleet.delete')</button>
-                                                                    <button type="button"
-                                                                            class="btn btn-default"
-                                                                            data-dismiss="modal">@lang('fleet.close')</button>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            @endif
-                                        @endif
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="9999" class="text-center">No record</td>
-                                </tr>
-                            @endforelse
-                            </tbody>
-                        </table>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="9999" class="text-center">No record</td>
+                                        </tr>
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

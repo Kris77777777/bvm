@@ -38,9 +38,9 @@
  */
 
 /**
- * @api {get} /api/driver/notification/read/{id} Read Notification
+ * @api {post} /api/driver/notification/read/{id} 2. Read Notification
  * @apiVersion 1.0.0
- * @apiName ReadNotification
+ * @apiName Read Notification
  * @apiGroup Notification
  *
  * @apiHeader {String} Authorize    Authorize token for requesting API.
@@ -51,5 +51,22 @@
 {
     "success": true,
     "data": ""
+}
+ */
+
+ /**
+ * @api {get} /api/driver/notification/count_unread 3. Count unread Notification
+ * @apiVersion 1.0.0
+ * @apiName Count unread Notification
+ * @apiGroup Notification
+ *
+ * @apiHeader {String} Authorize    Authorize token for requesting API.
+ * @apiHeader {String} Auth         Authentication token for requesting API.
+ *
+ * @apiSuccessExample  Response (example):
+ HTTP/1.1 200 Success Request
+{
+    "success": true,
+    "data": 1
 }
  */
