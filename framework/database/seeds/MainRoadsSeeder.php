@@ -36,6 +36,14 @@ class MainRoadsSeeder extends Seeder
                 'id' => 6,
                 'name' => 'Nation Road 6'
             ],
+            [
+                'id' => 7,
+                'name' => 'Nation Road 7'
+            ],
+            [
+                'id' => 8,
+                'name' => 'Nation Road 8'
+            ],
         ];
 
         DB::table('main_routes')->truncate();

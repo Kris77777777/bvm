@@ -11,5 +11,6 @@ class DatabaseSeeder extends Seeder {
 		$this->call(MainRoadsSeeder::class);
 		$this->call(CustomerCategoryTableSeeder::class);
 		$this->call(MaintenanceStatesSeeder::class);
+		$this->call(PremiseTypeTableSeeder::class);
 	}
 }
