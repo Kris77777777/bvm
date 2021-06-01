@@ -259,6 +259,12 @@ class PermissionTableSeeder extends Seeder
                 'slug' => 'station-type',
                 'enable_status' => 1,
             ],
+            [
+                'sort' => 162, //41
+                'category' => 'Product Reserve Management',
+                'slug' => 'product-reserve',
+                'enable_status' => 1,
+            ],
         ]);
 
         /**
@@ -329,5 +335,6 @@ class PermissionTableSeeder extends Seeder
         Module::find(38)->actions()->sync([1]);//product-stock-qty-status
         Module::find(39)->actions()->sync([1]);//vehicles-&-compartments-availability-status
         Module::find(40)->actions()->sync([1, 2, 3, 4]);
+        Module::find(41)->actions()->sync([1, 2, 4, 9, 13]); // Product reserve history
     }
 }

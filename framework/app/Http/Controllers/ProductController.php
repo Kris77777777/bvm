@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Core\MediaLib;
 use App\Model\Product;
 use Illuminate\Http\Request;
-use App\Http\Requests\ProductRequest;
 use League\Flysystem\Exception;
+use App\Model\StockAdjustmentType;
+use App\Http\Requests\ProductRequest;
 
 class ProductController extends Controller
 {
@@ -62,8 +63,13 @@ class ProductController extends Controller
     public function destroy($id)
     {
         try {
-            Product::where('id', $id)->delete();
-            return redirect('/product')->with('success', 'This Product has Deleted Successfully!');
+            $product = Product::whereStatus(false)->find($id);
+            if(!$product) {
+                return $this->showNotFound();
+            }
+
+            $product->delete();
+            return redirect('/product')->with('success', 'This Product was Deleted Successfully!');
         } catch (Exception $exception) {
             report($exception);
             return $this->fail($e->getMessage());
@@ -79,8 +85,10 @@ class ProductController extends Controller
             return $this->showNotFound();
         }
         $product->image = asset($product->image);
+        $product->pending_reserve_count = $product->reserve_stock_histories()->whereStatus('pending')->count();
+        $stock_adjustment_types = StockAdjustmentType::all();
 
-        return view('products.edit', compact('product'));
+        return view('products.edit', compact('product', 'stock_adjustment_types'));
     }
 
     public function update(ProductRequest $request)

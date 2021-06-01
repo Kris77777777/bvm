@@ -25,8 +25,8 @@ class StoreInventoryTrackRequest extends FormRequest
     {
         return [
             'product_id' => 'required',
+            'stock_adjustment_type_id' => 'required',
             'qty' => 'required',
-            'note' => 'required',
         ];
     }
 }

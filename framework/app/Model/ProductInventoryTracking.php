@@ -10,7 +10,17 @@ class ProductInventoryTracking extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'product_id', 'is_can_confirm', 'status', 'qty', 'note', 'created_by', 'able_id', 'able_type', 'actual_stock', 'physical_stock'
+        'product_id', 
+        'stock_adjustment_type_id',
+        'is_can_confirm', 
+        'status', 
+        'qty', 
+        'note', 
+        'created_by', 
+        'able_id', 
+        'able_type', 
+        'actual_stock', 
+        'physical_stock'
     ];
 
     public function created_user()
@@ -27,5 +37,10 @@ class ProductInventoryTracking extends Model
     {
         // return $this->morphTo();
         return $this->morphTo(__FUNCTION__, 'able_type', 'able_id');
+    }
+
+    public function stock_adjustment_type()
+    {
+        return $this->belongsTo(StockAdjustmentType::class, 'stock_adjustment_type_id');
     }
 }

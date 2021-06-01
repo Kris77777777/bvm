@@ -29,6 +29,7 @@ class ProductBalanceController extends Controller
 
         $inventory_track = ProductInventoryTracking::create([
             'product_id' => $request->product_id,
+            'stock_adjustment_type_id' => $request->stock_adjustment_type_id,
             'qty' => $request->qty,
             'note' => $request->note,
             'created_by' => auth()->user()->id,
@@ -111,6 +112,7 @@ class ProductBalanceController extends Controller
             if($request->reserved_qty < 0) return $this->fail('Reserve stock can not less than 0', 200);
 
             ReserveStockHistory::create([
+                'product_id' => $product->id,
                 'qty' => $request->reserved_qty,
             ]);
 
@@ -133,12 +135,12 @@ class ProductBalanceController extends Controller
             $reserve_stock_history = ReserveStockHistory::find($id);
 
             if(!$reserve_stock_history) {
-                return $this->fail(
-					__('validation.validate.not_found', [
-						'attribute' => 'Stock'
-					])
-				);
+                return $this->showNotFound();
             };
+
+            $reserve_stock_history->update([
+                'status' => 'approved'
+            ]);
 
             $reserve_stock_history->product()->update([
                 'reserved_qty' => $reserve_stock_history->qty ?? 0
@@ -147,7 +149,32 @@ class ProductBalanceController extends Controller
             session()->put('success', 'Reserve stock was approved.');
 
             DB::commit();
-            return $this->ok('');
+            return redirect()->to('product/'. $reserve_stock_history->product_id . '/edit#stock_tracking');
+        } catch (Exception $exception) {
+            DB::rollBack();
+            report($exception);
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
+
+    public function deleteReserve($id, Request $request)
+    {
+        try {
+            DB::beginTransaction();
+
+            $reserve_stock_history = ReserveStockHistory::whereStatus('pending')->find($id);
+
+            if(!$reserve_stock_history) {
+                return $this->showNotFound();
+            };
+            $product_id = $reserve_stock_history->product_id;
+
+            $reserve_stock_history->delete();
+
+            session()->put('success', 'Reserve stock was deleted.');
+
+            DB::commit();
+            return redirect()->to('product/'. $product_id . '/edit#stock_tracking');
         } catch (Exception $exception) {
             DB::rollBack();
             report($exception);

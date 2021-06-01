@@ -696,5 +696,6 @@ return [
 	'travel_status' => 'Travel Status',
 	'account' => 'Account',
 	'reserve_history' => 'Reserve Stock History',
-	'stock_tracking_history' => 'Stock Tracking History'
+	'stock_tracking_history' => 'Stock Tracking History',
+	'stock_adjustment_type' => 'Stock Adjustment Type',
 ];

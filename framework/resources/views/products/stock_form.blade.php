@@ -36,7 +36,7 @@
                                     disabled>
 
                             @if(checkUserPermission($user_per, 'product-inventory-reserve'))
-                                <div class="input-group-prepend">
+                                <div class="input-group-prepend" v-if="data.pending_reserve_count == 0">
                                     <button class="btn btn-warning"
                                             @click="switchReserveButton"
                                             id="button_update"
@@ -49,6 +49,13 @@
                                             type="button"
                                             hidden>
                                         @lang('fleet.save')
+                                    </button>
+                                </div>
+
+                                <div class="input-group-prepend" v-else>
+                                    <button class="btn btn-info"
+                                            type="button">
+                                        @lang('fleet.pending')
                                     </button>
                                 </div>
                             @endif
@@ -73,18 +80,33 @@
                         </td>
                     </tr>
                     <tr>
-                        <th width="350px">@lang('fleet.adjustment_note')<b style="color:red;">*</b></th>
+                        <th width="350px">@lang('fleet.stock_adjustment_type')<b style="color:red;">*</b></th>
+                        <td>
+                            <single-select
+                                id="stock_adjustment_type"
+                                data-vv-as="@lang('fleet.stock_adjustment_type')"
+                                v-model="data.adjustment.stock_adjustment_type_id"
+                                :options="stock_adjustment_types"
+                                label="stock_adjustment_type"
+                                name="stock_adjustment_type"
+                                v-validate="'required'"
+                                placeholder="@lang('fleet.stock_adjustment_type')"
+                                track-by="id"
+                                :custom-label-fields="['name']"
+                            ></single-select>
+
+                            <span class="text-danger">@{{ errors.first('stock_adjustment_type') }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th width="350px">@lang('fleet.adjustment_note')</th>
                         <td>
                             <textarea 
                                 rows="3" 
                                 class="form-control"
                                 v-model="data.adjustment.note"
-                                data-vv-as="{{ __('fleet.adjustment_note') }}"
-                                v-validate="'required'"
                                 name="note">
                             </textarea>
-
-                            <span class="text-danger">@{{ errors.first('note') }}</span>
                         </td>
                     </tr>
                 @endif

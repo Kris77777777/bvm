@@ -1,5 +1,10 @@
+import SingleSelect from '../components/SingleSelect';
+
 new Vue({
     el: '#stock_tracking',
+    components: {
+        SingleSelect
+    },
     data: {
         data: {
             qty: data.qty,
@@ -7,12 +12,15 @@ new Vue({
             available_qty: 0,
             booked_qty: data.booked_qty,
             total_booked_qty: data.total_booked_qty || 0,
+            pending_reserve_count: data.pending_reserve_count || 0,
             adjustment: {
                 product_id: data.id,
                 qty: '',
-                note: ''
+                note: '',
+                stock_adjustment_type_id: ''
             }
         },
+        stock_adjustment_types: stock_adjustment_types
     },
     mounted() {
         this.calculateStock()

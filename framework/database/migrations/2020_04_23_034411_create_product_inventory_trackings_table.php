@@ -16,6 +16,7 @@ class CreateProductInventoryTrackingsTable extends Migration
         Schema::create('product_inventory_trackings', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('product_id');
+            $table->integer('stock_adjustment_type_id')->nullable();
             $table->boolean('is_can_confirm')->default(1);
             $table->string('status')->default('pending');
             $table->decimal('qty', 10, 2)->default(0);
