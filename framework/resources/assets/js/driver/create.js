@@ -37,10 +37,11 @@ const driver = new Vue({
     },
     mounted() {
         this.addPhoneNumber()
-
-        
     },
     methods: {
+        disableDate(date) {
+            return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
+        },
         save() {
             var that = this
             axios.post(`/drivers`, this.data)

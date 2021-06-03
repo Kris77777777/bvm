@@ -29,6 +29,9 @@ import SingleSelect from '../components/SingleSelect';
         this.data.license_expiry_date = moment(this.data.license_expiry_date).format('DD-MM-YY')
     },
     methods: {
+        disableDate(date) {
+            return moment(date).format('YYYY-MM-DD') < moment(new Date()).format('YYYY-MM-DD');
+        },
         save() {
             axios.patch(`/drivers/`+this.data.id, this.data)
             .then(response => {

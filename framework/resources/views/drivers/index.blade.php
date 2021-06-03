@@ -195,7 +195,7 @@
                                             <span aria-hidden="true" class="fa fa-edit"
                                                   style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
                                         @endif
-                                        @if(checkUserPermission($user_per, 'driver-delete'))
+                                        @if(checkUserPermission($user_per, 'driver-delete') && !$row->is_approved)
                                         <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" href=""
                                            data-target="#myModal">
                                             <span aria-hidden="true" class="fa fa-trash"

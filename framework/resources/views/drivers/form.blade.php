@@ -150,6 +150,7 @@
             name="license_expiry_date"
             value-type="DD-MM-YY"
             format="DD-MM-YY"
+            :disabled-date="disableDate"
             data-vv-as="License Expiry Date"
             v-validate="'required'"
         ></date-picker>
