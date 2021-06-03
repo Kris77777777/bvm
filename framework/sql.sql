@@ -121,3 +121,11 @@ ALTER TABLE `vehicles` ADD `semitrailer_calibration_expiry_date` DATE NULL DEFAU
 /**==================== 01-06-2021 ================*/
 
 ALTER TABLE `product_inventory_trackings` ADD `stock_adjustment_type_id` INT NULL DEFAULT NULL AFTER `product_id`;
+
+/**==================== 03-06-2021 ================*/
+
+ALTER TABLE `compartments` ADD `status` CHAR(15) NOT NULL DEFAULT 'pending' AFTER `updated_at`, 
+    ADD `created_by` INT NULL DEFAULT NULL AFTER `status`, 
+    ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
+    ADD `approved_at` DATETIME NULL DEFAULT NULL AFTER `updated_by`, 
+    ADD `approved_by` INT NULL DEFAULT NULL AFTER `approved_at`;

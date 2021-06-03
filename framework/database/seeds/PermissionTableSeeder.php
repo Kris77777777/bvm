@@ -265,6 +265,12 @@ class PermissionTableSeeder extends Seeder
                 'slug' => 'product-reserve',
                 'enable_status' => 1,
             ],
+            [
+                'sort' => 163, //42
+                'category' => 'Compartment Management',
+                'slug' => 'compartment',
+                'enable_status' => 1,
+            ],
         ]);
 
         /**
@@ -336,5 +342,6 @@ class PermissionTableSeeder extends Seeder
         Module::find(39)->actions()->sync([1]);//vehicles-&-compartments-availability-status
         Module::find(40)->actions()->sync([1, 2, 3, 4]);
         Module::find(41)->actions()->sync([1, 2, 4, 9, 13]); // Product reserve history
+        Module::find(42)->actions()->sync([1, 3, 2, 4, 9]); // Compartment
     }
 }

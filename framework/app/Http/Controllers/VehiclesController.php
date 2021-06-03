@@ -382,7 +382,7 @@ class VehiclesController extends Controller {
 				'name' => $request->name,
 				'vehicle_id' => $request->vehicle_id,
 				'amount' => $request->capacity,
-				'description' => $request->description,
+                'description' => $request->description,
 			]);
 
 			return $this->ok($compartment);
@@ -401,7 +401,7 @@ class VehiclesController extends Controller {
 	{
 		$compartment = Compartment::where('id',$id)->first();
 		if(!$compartment) {
-			return redirect()->back()->withInput()->with(['error' => 'Compartment not found']);
+            return $this->showNotFound();
 		}
 
 	    return view('vehicles.edit_compartment',compact('compartment'));
@@ -420,7 +420,8 @@ class VehiclesController extends Controller {
             $compartment->update([
 				'name' => $request->name,
 				'amount' => $request->capacity,
-				'description' => $request->description
+                'description' => $request->description,
+                'status' => 'pending'
 			]);
 			DB::commit();
 			
@@ -431,20 +432,48 @@ class VehiclesController extends Controller {
         }
 	}
 
-	public function destroyCompartment($id,Request $request){
+    public function destroyCompartment(Request $request, $vehicle_id, $id)
+    {
         try {
             DB::BeginTransaction();
 
-            $compartment=Compartment::find($id);
+            $compartment = Compartment::whereStatus('pending')->find($id);
 
             if(!$compartment)
             {
-                return redirect()->back()->withInput()->with(['error' => 'Customer not found']);
+                return $this->showNotFound();
             }
 
             $compartment->delete();
 
             DB::commit();
+
+            return redirect('/vehicles/'.$vehicle_id.'/edit#compartment')->with(['success' => 'Compartment has been deleted successful.']);
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function approveCompartment(Request $request, $vehicle_id, $id){
+        try {
+            DB::BeginTransaction();
+
+            $compartment = Compartment::whereStatus('pending')->find($id);
+
+            if(!$compartment)
+            {
+                return $this->showNotFound();
+            }
+
+            $compartment->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
+
+            DB::commit();
+
+            return redirect('/vehicles/'.$vehicle_id.'/edit#compartment')->with(['success' => 'Compartment has been approved successful.']);
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);

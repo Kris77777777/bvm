@@ -7,7 +7,7 @@
             data-vv-as="{{ __('fleet.capacity') }}"
             v-model="data.capacity"
             name="capacity"
-            v-validate="'required|numeric'"/>
+            v-validate="'required|numeric|max:10'"/>
 
         <span class="text-danger"> @{{errors.first('capacity')}} </span>
     </div>
@@ -20,7 +20,7 @@
             data-vv-as="{{ __('fleet.name') }}"
             v-model="data.name"
             name="name"
-            v-validate="'required|alpha_num'"/>
+            v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('name')}} </span>
     </div>

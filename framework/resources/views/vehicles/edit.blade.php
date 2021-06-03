@@ -63,10 +63,13 @@
                             </form>
                         </div>
                         <div class="tab-pane" id="compartment" >
+                            @if(checkUserPermission($user_per, 'compartment-create'))
                             <a href="/vehicles/{{ $vehicle->id }}/compartment/create" 
-                                class="btn btn-warning mt-3 mb-3">
+                                class="btn btn-success mt-3 mb-3">
                                     <i class="fa fa-plus"></i> @lang('fleet.addNew')
                             </a>
+                            @endif
+                            <br/>
 
                             <table class="table">
                                 <thead>
@@ -76,6 +79,9 @@
                                     <th>@lang('fleet.capacity')</th>
                                     <th>@lang('fleet.booking_status')</th>
                                     <th>@lang('fleet.description')</th>
+                                    <th>@lang('fleet.created_by')</th>
+                                    <th>@lang('fleet.approved_by')</th>
+                                    <th>@lang('fleet.approve')</th>
                                     <th>@lang('fleet.action')</th>
                                 </tr>
                                 </thead>
@@ -87,7 +93,26 @@
                                             <td>{{$compartment->amount}} Lite &nbsp</td>
                                             <td>{{$compartment->is_booked ? 'Booked' : 'Free'}}</td>
                                             <td>{{ $compartment->description }} </td>
+                                            <td>{{ $compartment->creator->name ?? 'N/A' }} </td>
+                                            <td>{{ $compartment->approver->name ?? 'N/A' }} </td>
+                                            <td class="td">
+                                                @if(checkUserPermission($user_per, 'compartment-approve'))
+                                                    @if($compartment->status == 'approved')
+                                                        <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                                    @else
+                                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$compartment->id}}">@lang('fleet.approve')</button>
+                                                    @endif
+                                                    @include('vehicles.compartment_approve')
+                                                @else 
+                                                    @if($compartment->status == 'approved')
+                                                        <span class="badge badge-info">@lang('fleet.approved')</span>
+                                                    @else 
+                                                        <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                                    @endif
+                                                @endif
+                                            </td>
                                             <td>
+                                                @if(checkUserPermissionOr($user_per, ['compartment-create', 'compartment-update']))
                                                 <div class="btn-group">
                                                     <button type="button" class="btn btn-success dropdown-toggle"
                                                             data-toggle="dropdown">
@@ -95,39 +120,31 @@
                                                         <span class="sr-only">Toggle Dropdown</span>
                                                     </button>
                                                     <div class="dropdown-menu custom" role="menu">
+                                                        @if(checkUserPermission($user_per, 'compartment-update'))
                                                         <a class="dropdown-item"
                                                             href="{{ url('vehicles/'.$vehicle->id.'/compartment/'.$compartment->id.'/edit') }}"><span
-                                                                    aria-hidden="true"
-                                                                    class="fa fa-edit"
-                                                                    style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                            aria-hidden="true"
+                                                            class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span> 
+                                                            @lang('fleet.edit')
                                                         </a>
-                                                        <a class="dropdown-item" href="#" data-id="{{$compartment->id}}" data-toggle="modal"
-                                                            data-target="#myModal{{$compartment->id}}"><span class="fa fa-trash" aria-hidden="true"
-                                                                                        style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                        </a>
-                                                    </div>
-                                                </div>
+                                                        @endif
+                                                        @if(checkUserPermission($user_per, 'compartment-delete') && $compartment->status == 'pending')
+                                                            <a class="dropdown-item" href="#"
+                                                                data-id="{{$compartment->id}}" 
+                                                                data-toggle="modal"
+                                                                data-target="#delete_modal"><span class="fa fa-trash" aria-hidden="true"
+                                                                style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                            </a>
+                                                        @endif
+                                                        {!! Form::open(['url' => 'vehicles/'.$vehicle->id.'/compartment/'.$compartment->id.'/delete','method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$compartment->id]) !!}
 
-                                                <div id="myModal{{$compartment->id}}" class="modal fade" role="dialog">
-                                                    <div class="modal-dialog">
-                                                        <!-- Modal content-->
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                            </div>
-                                                            <div class="modal-body" >
-                                                                <p>@lang('fleet.confirm_delete')</p>
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button id="delete_btn" class="btn btn-danger delete-btn" type="button" onclick="deleteCompartment({{$compartment->id}})" data-dismiss="modal">
-                                                                    @lang('fleet.delete')
-                                                                </button>
-                                                                <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                                            </div>
-                                                        </div>
+                                                        {!! Form::hidden("id",$compartment->id) !!}
+
+                                                        {!! Form::close() !!}
                                                     </div>
                                                 </div>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
@@ -146,6 +163,27 @@
             </div>
         </div>
     </div>
+
+    <div id="delete_modal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">@lang('fleet.delete')</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body" >
+                    <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.compartment')])</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="del_btn" class="btn btn-danger" type="button"
+                        data-submit="">@lang('fleet.delete')
+                    </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @section('script')
     <script>
@@ -155,4 +193,14 @@
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{asset('assets/js/bootstrap-datepicker.min.js')}}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/vehicle/edit.js')) }}"></script>
+    <script type="text/javascript">
+        $("#del_btn").on("click", function () {
+            var id = $(this).data("submit");
+            $("#form_" + id).submit();
+        });
+        $('#delete_modal').on('show.bs.modal', function (e) {
+            var id = e.relatedTarget.dataset.id;
+            $("#del_btn").attr("data-submit", id);
+        });
+    </script>
 @endsection

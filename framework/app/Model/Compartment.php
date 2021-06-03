@@ -14,12 +14,36 @@ class Compartment extends Model
         'vehicle_id', 
         'amount', 
         'is_booked', 
-        'description'
+        'description',
+        'status',
+        'approved_by',
+        'approved_at',
+        'created_by',
+        'updated_by'
     ];
 
     protected $casts = [
         'is_booked' => 'boolean'
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Events
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+    }
 
     /** ========================== Relationships =========================== */
 
@@ -41,5 +65,15 @@ class Compartment extends Model
     public function deliveries()
     {
         return $this->belongsToMany(Delivery::class, 'orders', 'delivery_compartment_id', 'delivery_id')->whereNotIN('deliveries.status', ['completed', 'arrived_in_parking']);
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
 }

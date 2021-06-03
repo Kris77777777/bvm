@@ -148,11 +148,12 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'VehiclesController@edit')->middleware('permission:vehicle-update')->name('vehicles.edit');
         Route::post('/{id}/approve', 'VehiclesController@approve')->middleware('permission:vehicle-update');
         Route::post('/{id}/travel_status', 'VehiclesController@arriveInParking');
-        Route::get('/{id}/compartment/create', 'VehiclesController@createCompartment')->middleware('permission:vehicle-create');
-        Route::get('/{id}/compartment/{compartment_id}/edit', 'VehiclesController@editCompartment')->middleware('permission:vehicle-update');
-        Route::post('/{id}/compartment/store', 'VehiclesController@storeCompartment')->middleware('permission:vehicle-create');
-        Route::post('/{id}/compartment/{compartment_id}/update', 'VehiclesController@updateCompartment')->middleware('permission:vehicle-update');
-
+        Route::get('/{id}/compartment/create', 'VehiclesController@createCompartment')->middleware('permission:compartment-create');
+        Route::get('/{id}/compartment/{compartment_id}/edit', 'VehiclesController@editCompartment')->middleware('permission:compartment-update');
+        Route::post('/{id}/compartment/store', 'VehiclesController@storeCompartment')->middleware('permission:compartment-create');
+        Route::post('/{id}/compartment/{compartment_id}/update', 'VehiclesController@updateCompartment')->middleware('permission:compartment-update');
+        Route::post('/{id}/compartment/{compartment_id}/approve', 'VehiclesController@approveCompartment')->middleware('permission:compartment-approve');
+        Route::delete('/{id}/compartment/{compartment_id}/delete', 'VehiclesController@destroyCompartment')->middleware('permission:compartment-delete');
     });
 
     //vehicle inspection
