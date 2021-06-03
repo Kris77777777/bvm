@@ -46,7 +46,7 @@ class NotificationController extends ApiController
     {
         try {
             $unread_count = NotificationUser::ownerDriver()
-                        ->whereRead(true)
+                        ->whereRead(false)
                         ->count();
 
             return $this->ok($unread_count);
