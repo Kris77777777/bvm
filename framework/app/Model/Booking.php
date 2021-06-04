@@ -57,6 +57,12 @@ class Booking extends Model
         return $q->where('status', 'approved');
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
+
     public function customer()
     {
         return $this->belongsTo(Customer::class);
@@ -106,6 +112,22 @@ class Booking extends Model
     {
         return !!$this->compartments->count();
     }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Static functions
+    |--------------------------------------------------------------------------
+    */
 
     public static function listSuggestionDriver($params)
     {

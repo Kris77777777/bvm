@@ -84,6 +84,8 @@
                                 <th>@lang('fleet.customer')</th>
                                 <th>@lang('fleet.booking_date')</th>
                                 <th>@lang('fleet.expected_delivery_date')</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approve')</th>
                                 <th>@lang('fleet.action')</th>
                             </tr>
@@ -91,17 +93,27 @@
                         <tbody>
                         @forelse($data as $key => $list)
                             <tr>
-                               <td class="td">{{ $data->firstItem() + $key }}</td>
-                               <td class="td">{{ $list->customer->name ?? 'N/A' }}</td>
-                               <td class="td">{{ $list->booking_date ?? 'N/A' }}</td>
-                               <td class="td">{{ $list->expect_delivery_date ?? 'N/A' }}</td>
-                               <td class="td">
-                                    @if($list->status == 'approved')
-                                        <button disabled="disabled" class="btn btn-info">Approved</button>
-                                    @else
-                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
+                                <td class="td">{{ $data->firstItem() + $key }}</td>
+                                <td class="td">{{ $list->customer->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->booking_date ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->expect_delivery_date ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                                <td class="td">
+                                    @if(checkUserPermission($user_per, 'booking-approve'))
+                                        @if($list->status == 'approved')
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                        @endif
+                                        @include('bookings.approve')
+                                    @else 
+                                        @if($list->status == 'approved')
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else 
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
                                     @endif
-                                    @include('bookings.approve')
                                 </td>
                                <td class="td">
                                     <div class="btn-group">

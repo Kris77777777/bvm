@@ -82,9 +82,10 @@ class BookingController extends Controller
             ->get();
 
         $stations = ListAllStationResource::collection(Station::get());
-        $customers = Customer::all();
+        $customers = Customer::approved()->get();
 
         $compartments = Compartment::has('vehicle')
+                                    ->approved()
                                     ->where('is_booked', false)
                                     ->get()
                                     ->map(function ($compartment) {
@@ -250,18 +251,20 @@ class BookingController extends Controller
 
         $trip_issues = TripIssue::all(['id', 'name', 'icon']);
 
-        $customers = Customer::all();
+        $customers = Customer::approved()->get();
         $products = Product::getProductInventory();
         $vehicles = VehicleModel::withCount('compartments')
-            ->whereHas('driver')
-            ->with('driver', 'compartments')
-            ->orderBy('compartments_count', 'desc')
-            ->get();
+                    ->approved()
+                    ->whereHas('driver')
+                    ->with('driver', 'compartments')
+                    ->orderBy('compartments_count', 'desc')
+                    ->get();
 
         $stations = ListAllStationResource::collection(Station::get());
 
         $compartments = Compartment::withTrashed()->with('vehicle.compartments.pending_bookings')
                                     ->has('vehicle')
+                                    ->approved()
                                     ->where(function ($q) use ($id) {
                                         $q->whereNull('deleted_at')
                                             ->orWhereHas('bookings', function ($q) use ($id){
@@ -628,7 +631,10 @@ class BookingController extends Controller
                 return $this->showNotFound();
             }
 
-            $booking->update(['status' => 'approved']);
+            $booking->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+                ]);
 
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
