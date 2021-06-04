@@ -170,9 +170,7 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Truck</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('directions.name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('directions.name', request('order'), request('sort')) }}';">Direction</th>
+                            <th style="cursor:pointer;">Direction</th>
                             <th>Delivery Date</th>
                             <th>Expect Return Date</th>
                             <th>Total Orders</th>
@@ -189,7 +187,7 @@
                                 <td class="td">{{ $data->firstItem() + $key }}</td>
                                 <td class="td">{{ $list->id }}</td>
                                 <td class="td">{{ $list->vehicle->plate_number ?? null }}</td>
-                                <td class="td">{{ $list->direction->name ?? null }}</td>
+                                <td class="td">{{ $list->main_direction->name ?? null }}</td>
                                 <td class="td">{{ formatDate($list->delivery_date) }}</td>
                                 <td class="td">{{ formatDate($list->expect_return_date) }}</td>
                                 <td class="td">{{ $list->status == 'canceled' ? $list->canceled_bookings->count() : $list->bookings->count() }}</td>
@@ -207,9 +205,6 @@
                                 @case('canceled')
                                         color:#FA8072;
                                 @break
-                                @case('return')
-                                @case('arrived_in_parking')
-                                        color:#00ad4e;
                                 @endswitch
                                         " class="td">{{ str_replace('_', ' ', $list->status) }}
                                 </td>
@@ -267,20 +262,24 @@
                                             @endif
 
                                             @if($list->status == 'confirmed')
-                                                <a class="dropdown-item" data-toggle="modal" href=""
-                                                    data-target="#start-delivery-{{$list->id}}">
-                                                    <span class="fa fa-forward text-primary" aria-hidden="true"
-                                                    style="font-size:18px"></span>
-                                                    @lang('fleet.start') @lang('fleet.delivery')
-                                                </a>
+                                                @if(checkUserPermission($user_per, 'delivery-confirm'))
+                                                    <a class="dropdown-item" data-toggle="modal" href=""
+                                                        data-target="#start-delivery-{{$list->id}}">
+                                                        <span class="fa fa-forward text-primary" aria-hidden="true"
+                                                        style="font-size:18px"></span>
+                                                        @lang('fleet.start') @lang('fleet.delivery')
+                                                    </a>
+                                                @endif
                                             @endif
 
-                                            @if(checkUserPermission($user_per, 'delivery-confirm'))
-                                                @if($list->status == 'return')
+                                            @if($list->status == 'start_delivery')
+                                                @if(checkUserPermission($user_per, 'delivery-start'))
                                                     <a class="dropdown-item" data-toggle="modal" href=""
-                                                       data-target="#arrived-in-parking-{{$list->id}}">
-                                                        <span class="fa fa-flag-checkered text-success" aria-hidden="true" style="font-size:18px"></span>
-                                                        @lang('fleet.arrived')
+                                                       data-target="#complete-{{$list->id}}">
+                                                        <span class="fa fa-flag-checkered text-success" 
+                                                            aria-hidden="true" style="font-size:18px">
+                                                        </span>
+                                                        @lang('fleet.complete')
                                                     </a>
                                                 @endif
                                             @endif
@@ -339,11 +338,21 @@
                                                 <td><b class="small_head">Expected Delivery Date:</b>&nbsp;
                                                     {{ formatDate($booking->expect_delivery_date) ?? '' }}
                                                 </td>
-                                                @if($list->status == 'canceled')
-                                                    <td style="color: #FA8072"><b class="small_head">Status:</b>&nbsp;Canceled</td>
-                                                @else
-                                                    <td style="text-transform: capitalize"> <b class="small_head">Status:</b>&nbsp;{{ str_replace('_', ' ', $booking->pivot->status) }}</td>
-                                                @endif
+                                                <td>
+                                                    @if($booking->pivot->status == 'pending')
+                                                        <strong>@lang('fleet.pending')</strong>
+                                                    @elseif($booking->pivot->status == 'in_progress')
+                                                        <strong>@lang('fleet.in_progress')</strong>
+                                                    @elseif($booking->pivot->status == 'arrived')
+                                                        <strong>@lang('fleet.arrived')</strong>
+                                                    @elseif($booking->pivot->status == 'drop_off')
+                                                        <strong>@lang('fleet.drop_off')</strong>
+                                                    @elseif($booking->pivot->status == 'completed')
+                                                        <strong>@lang('fleet.completed')</strong>
+                                                    @else
+                                                        <strong>@lang('fleet.pending')</strong>
+                                                    @endif
+                                                </td>
                                             </tr>
                                         @endforeach
                                         </tbody>
@@ -366,8 +375,8 @@
                                 @include('delivery.start_delivery')
                             @endif
 
-                            @if($list->status == 'return')
-                                @include('delivery.start_delivery')
+                            @if($list->status == 'start_delivery')
+                                @include('delivery.complete')
                             @endif
                         @empty
                             <tr>

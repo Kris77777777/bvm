@@ -379,7 +379,9 @@ class DeliveryController extends Controller
 
             $delivery = Delivery::where('status', 'preparation')->find($id);
 
-            if(!$delivery) return $this->fail('Delivery not found');
+            if(!$delivery) {
+                return $this->showNotFound();
+            }
 
             Order::where('delivery_id', $id)->update(['delivery_id' => null]);
             foreach ($request->selected_orders as $order) {
@@ -500,11 +502,11 @@ class DeliveryController extends Controller
     public function confirmDelivery(StoreConfirmDeliveryRequest $request, $id)
     {
         try{
-            DB::BeginTransaction();
+            DB::beginTransaction();
             $delivery = Delivery::whereIn('status', ['preparation', 'approved'])->find($id);
 
             if(!$delivery) {
-                return $this->fail('Can not confirm delivery', 200);
+                return $this->showNotFound();
             }
 
             if($delivery->status == 'preparation' && $delivery->compartments->count() != $delivery->vehicle->compartments->count()) {
@@ -552,18 +554,18 @@ class DeliveryController extends Controller
         }catch (Exception $exception){
             DB::rollback();
             report($exception);
-            return $this->fail('Can not confirm delivery');
+            return $this->fail('Cannot confirm delivery');
         }
     }
 
     public function approveDelivery($id)
     {
         try{
-            DB::BeginTransaction();
+            DB::beginTransaction();
             $delivery = Delivery::where('status', 'preparation')->find($id);
 
             if(!$delivery) {
-                return back()->with('error', 'Can not approve delivery');
+                return $this->showNotFound();
             }
 
             $delivery->update(['status' => 'approved']);
@@ -579,18 +581,20 @@ class DeliveryController extends Controller
         }catch (Exception $exception){
             DB::rollback();
             report($exception);
-            return back()->with('error', 'Can not approve delivery');
+            return back()->with('error', 'Cannot approve delivery');
         }
     }
 
     public function cancelDelivery($id)
     {
         try {
-            DB::BeginTransaction();
+            DB::beginTransaction();
 
             $delivery = Delivery::where('status','preparation')->find($id);
 
-            if(!$delivery) return $this->fail('Can not cancel delivery', 200);
+            if(!$delivery) {
+                return $this->showNotFound();
+            }
 
             $delivery->update(['status'=>'canceled']);
 
@@ -620,7 +624,7 @@ class DeliveryController extends Controller
         {
             DB::rollback();
             report($exception);
-            return $this->fail('Can not cancel delivery');
+            return $this->fail('Cannot cancel delivery');
         }
     }
 
@@ -633,8 +637,7 @@ class DeliveryController extends Controller
                                 ->where('status', 'confirmed')->find($id);
 
             if(!$delivery) {
-                session()->put('error', 'Delivery not found.');
-                return redirect()->to('delivery');
+                return $this->showNotFound();
             }
 
             $product_inventory_trackings = ProductInventoryTracking::whereIn('able_id', $delivery->bookings->pluck('pivot.id'))
@@ -674,37 +677,45 @@ class DeliveryController extends Controller
         } catch (Exception $e) {
             DB::rollback();
             report($e);
-            session()->put('error', 'Can not start delivery');
+            session()->put('error', 'Cannot start delivery');
             return redirect()->to('delivery');
         }
     }
 
-    public function arrivedInParking($id)
+    public function completeDelivery($id)
     {
-        try{
-            DB::BeginTransaction();
-            $delivery = Delivery::where('status', 'return')->find($id);
+        try {
+            DB::beginTransaction();
+            $delivery = Delivery::whereStatus(config('delivery.status.start_delivery'))
+                        ->find($id);
 
             if(!$delivery) {
-                return back()->with('error', 'Can not approve delivery');
+                return $this->showNotFound();
             }
 
-            $delivery->update(['status' => 'arrived_in_parking']);
+            $delivery->update(['status' => config('delivery.status.completed')]);
 
             $delivery->trackings()->create([
-                'user_id' => auth()->user()->id,
-                'user_type' => User::class,
-                'message' => 'delivery.arrived_in_parking'
+                'message' => 'delivery.completed'
             ]);
 
-            $delivery->compartments()->update(['is_booked' => 0]);
+            $delivery->vehicle()->update([
+                'travel_status' => config('vehicle.status.return')
+            ]);
 
+            $delivery->compartments()->update([
+                'is_booked' => false
+            ]);
+
+            $delivery->orders()->update([
+                'status' => config('delivery.status.completed')
+            ]);
             DB::commit();
+
+            return redirect()->to('delivery')->with('success', 'Delivery has been completed successful.');
+        } catch (Exception $e) {
+            session()->put('error', 'Cannot complete delivery');
             return redirect()->to('delivery');
-        }catch (Exception $exception){
-            DB::rollback();
-            report($exception);
-            return back()->with('error', 'Can not approve delivery');
         }
     }
 }

@@ -494,7 +494,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/approve', 'DeliveryController@approveDelivery')->middleware('permission:delivery-approve')->name('delivery.approve');
         Route::post('/{id}/cancel', 'DeliveryController@cancelDelivery')->middleware('permission:delivery-cancel')->name('delivery.cancel');
         Route::post('/{id}/start_delivery', 'DeliveryController@startDelivery')->middleware('permission:delivery-approve');
-        Route::post('/{id}/arrived_in_parking', 'DeliveryController@arrivedInParking')->middleware('permission:delivery-confirm');
+        Route::post('/{id}/complete', 'DeliveryController@completeDelivery')->middleware('permission:delivery-complete');
         //Route::delete('/{id}', 'DeliveryController@destroy')->middleware('permission:delivery-delete')->name('delivery.delete');
         Route::get('/list', 'DeliveryController@list')->middleware('permission:delivery-read')->name('delivery.list');
     });

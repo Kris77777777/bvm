@@ -107,7 +107,14 @@ class Delivery extends Model
         return self::select('*', 'deliveries.id as id')
             ->join('vehicles', 'vehicles.id', 'deliveries.vehicle_id')
             ->join('directions', 'directions.id', 'deliveries.direction_id')
-            ->with('vehicle.compartments', 'direction', 'compartments', 'bookings.customer', 'canceled_bookings.customer', 'canceled_compartments')
+            ->with(
+                'vehicle.compartments', 
+                'direction', 
+                'compartments', 
+                'bookings.customer', 
+                'canceled_bookings.customer', 
+                'orders',
+                'canceled_compartments')
             ->when(filled(request('vehicle')), function ($q) {
                 $q->where('vehicle_id', request('vehicle'));
             })

@@ -297,6 +297,8 @@ class PermissionTableSeeder extends Seeder
             ['slug' => 'order'],//17
             ['slug' => 'inspection'],//18
             ['slug' => 'maintenance'],//19
+            ['slug' => 'start'],//20
+            ['slug' => 'complete'],//21
         ]);
 
         /**
@@ -315,7 +317,7 @@ class PermissionTableSeeder extends Seeder
         Module::find(10)->actions()->sync([1,2,3,4]);
         Module::find(11)->actions()->sync([1,2,3,4,9,8]);// Booking
         Module::find(12)->actions()->sync([1,2,3,4]);
-        Module::find(13)->actions()->sync([1,2,3,14,8,9]);//Delivery
+        Module::find(13)->actions()->sync([1,2,3,14,8,9,20,21]);//Delivery
         Module::find(14)->actions()->sync([1,2,3,4,9]); //Trip Issue
         Module::find(15)->actions()->sync([1,2,3,4]);
         Module::find(16)->actions()->sync([1,2,3,4,9]);

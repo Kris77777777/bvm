@@ -137,7 +137,8 @@ class DeliveryController extends ApiController
     public function completeDelivery($id)
     {
         try {
-            $delivery = Delivery::whereStatus(config('delivery.status.completed'))
+            DB::beginTransaction();
+            $delivery = Delivery::whereStatus(config('delivery.status.start_delivery'))
                         ->ownerDriver()
                         ->find($id);
 
@@ -172,28 +173,10 @@ class DeliveryController extends ApiController
 
                 NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery->id);
             }
+            DB::commit();
 
             return $this->ok('');
         } catch (Exception $e) {
-            return $this->fail($e->getMessage(), 500);
-        }
-    }
-
-    public function completeDeliveryReport()
-    {
-        try {
-            $this->getParams();
-            $this->params['status'] = ['completed'];
-            $this->params['period'] = request('period') ?? '';
-            $this->params['from_date'] = request('from_date') ?? '';
-            $this->params['to_date'] = request('to_date') ?? '';
-            $this->params['is_report'] = true;
-            $this->params['is_next_day'] = '';
-            $deliveries = Delivery::listForDriver($this->params);
-
-            return $this->ok(CompletedDeliveryListResource::collection($deliveries));
-        } catch (Exception $e) {
-            report($e);
             return $this->fail($e->getMessage(), 500);
         }
     }
