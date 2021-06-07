@@ -71,6 +71,11 @@ class VehicleModel extends Model
         return $q->where('is_approve', true);
 	}
 
+	public function scopePending($q)
+    {
+        return $q->where('is_approve', false);
+	}
+
 	/*
     |--------------------------------------------------------------------------
     | Accessor & Mutator

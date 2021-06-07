@@ -26,12 +26,17 @@ class CreateDeliveriesTable extends Migration
             $table->text('description')->nullable();
             $table->decimal('second_driver_mission_allowance', 10, 2)->default(0);
             $table->integer('fuel_for_mission')->default(0);
+            $table->integer('additional_fuel_for_mission')->default(0);
             $table->integer('product_id')->nullable();
             $table->decimal('mission_allowance', 10, 2)->default(0);
+            $table->decimal('additional_mission_allowance', 10, 2)->default(0);
             $table->integer('trip_order')->default(1);
             $table->string('seal_number')->nullable();
             $table->string('delivery_note')->nullable();
             $table->string('custom_delivery_note')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

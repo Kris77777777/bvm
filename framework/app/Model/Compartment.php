@@ -54,6 +54,21 @@ class Compartment extends Model
     public function scopeApproved($q)
     {
         return $q->where('status', 'approved');
+    }
+
+    public function scopePending($q)
+    {
+        return $q->where('status', 'pending');
+    }
+    
+    public function scopeBooked($q)
+    {
+        return $q->where('is_booked', true);
+	}
+
+	public function scopeFree($q)
+    {
+        return $q->where('is_booked', false);
 	}
 
     /*

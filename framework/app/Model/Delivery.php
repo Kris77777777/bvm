@@ -29,8 +29,53 @@ class Delivery extends Model
         'mission_allowance',
         'seal_number',
         'delivery_note',
-        'custom_delivery_note'
+        'custom_delivery_note',
+        'additional_mission_allowance',
+        'additional_fuel_for_mission',
+        'created_by',
+        'updated_by',
+        'approved_by'
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Events
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
+    public function confirmer()
+    {
+        return $this->belongsTo(User::class, 'confirmed_by')->withTrashed();
+    }
 
     public function orders()
     {
@@ -96,6 +141,12 @@ class Delivery extends Model
     {
         return $this->morphMany(Feedback::class, 'from');
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
 
     public function scopeOwnerDriver($q)
     {

@@ -33,6 +33,7 @@ new Vue({
             compartment.is_selected = true;
 
             this.selected_orders.push(order);
+            this.getMissionAllowance()
         },
 
         removeSelectCompartment(index)
@@ -44,6 +45,8 @@ new Vue({
             if(compartment) compartment.is_selected = false;
 
             this.selected_orders.splice(index, 1);
+
+            this.getMissionAllowance()
         },
 
         save()
@@ -99,6 +102,20 @@ new Vue({
      
             })
         },
+
+        getMissionAllowance()
+        {
+            var amount_arr = []
+            var distance_arr = []
+            this.selected_orders.map(function(order) {
+                amount_arr.push(order.mission_allowance)
+                distance_arr.push(order.distance)
+            })
+
+            let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
+            this.data.mission_allowance = Math.max(...amount_arr)
+            this.data.fuel_for_mission = parseFloat(Math.max(...distance_arr)) * parseFloat(vehicle[0].fuel_consumption_rate)
+        }
     },
 
     computed:

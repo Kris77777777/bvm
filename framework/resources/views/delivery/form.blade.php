@@ -138,7 +138,7 @@
         <div class="input-group">
             <div class="input-group-prepend">
                 <span class="input-group-text">
-                    <i class="fa fa-usd"></i>
+                    ៛
                 </span>
             </div>
             <input type="text" 
@@ -163,9 +163,24 @@
                 v-model="data.fuel_for_mission"
                 min="0"
                 name="fuel_for_mission"
-                v-validate="'numeric'">
+                v-validate="'numeric'"
+                disabled>
 
         <span class="text-danger"> @{{errors.first('fuel_for_mission')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="additional_fuel_for_mission">Additional Fuel for Mission</label>
+        <input type="number" 
+                id="additional_fuel_for_mission"
+                class="form-control"
+                data-vv-as="Additional Fuel for Mission"
+                v-model="data.additional_fuel_for_mission"
+                min="0"
+                name="additional_fuel_for_mission"
+                v-validate="'numeric'">
+
+        <span class="text-danger"> @{{errors.first('additional_fuel_for_mission')}} </span>
     </div>
 
     <div class="col-md-6">
@@ -191,7 +206,7 @@
         <div class="input-group">
             <div class="input-group-prepend">
                 <span class="input-group-text">
-                    <i class="fa fa-usd"></i>
+                    ៛
                 </span>
             </div>
             <input type="text" 
@@ -200,16 +215,38 @@
                 data-vv-as="Mission Allowance"
                 v-model="data.mission_allowance"
                 name="mission_allowance"
-                v-validate="'decimal'">
+                v-validate="'decimal'"
+                disabled>
         </div>
 
         <span class="text-danger"> @{{errors.first('mission_allowance')}} </span>
     </div>
 
     <div class="col-md-6">
+        <label class="form-label" for="additional_mission_allowance">Additional Mission Allowance</label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text">
+                    ៛
+                </span>
+            </div>
+            <input type="text" 
+                id="additional_mission_allowance"
+                class="form-control"
+                data-vv-as="Additional Mission Allowance"
+                v-model="data.additional_mission_allowance"
+                name="additional_mission_allowance"
+                v-validate="'decimal'">
+        </div>
+
+        <span class="text-danger"> @{{errors.first('additional_mission_allowance')}} </span>
+    </div>
+
+    <div class="col-md-6">
         <label class="form-label" for="trip_order">Trip Order</label>
-        <input type="text" 
+        <input type="number" 
                 id="trip_order"
+                min="1"
                 class="form-control"
                 data-vv-as="Trip Order"
                 v-model="data.trip_order"

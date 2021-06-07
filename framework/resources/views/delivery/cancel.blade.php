@@ -1,5 +1,5 @@
 
-<div id="deleteModal-{{$list->id}}" class="modal fade" role="dialog">
+<div id="cancelModal-{{$list->id}}" class="modal fade" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
         <div class="modal-content">
@@ -10,13 +10,16 @@
             </div>
             <div class="modal-body">
                 <p>@lang('fleet.cancel_check', ['attribute' => __('fleet.delivery')])</p>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button"
-                        onclick="cancel_delivery({{$list->id}})">@lang('fleet.yes')
-                </button>
-                <button type="button" class="btn btn-default"
-                        data-dismiss="modal">@lang('fleet.close')</button>
+                <form role="form" action="{{ url('delivery/' . $list->id) . '/cancel' }}" method="post">
+                    @csrf
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" type="submit">@lang('fleet.yes')
+                        </button>
+                        <button type="button" class="btn btn-default"
+                            data-dismiss="modal">@lang('fleet.close')
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

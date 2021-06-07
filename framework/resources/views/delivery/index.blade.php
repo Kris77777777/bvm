@@ -175,7 +175,9 @@
                             <th>Expect Return Date</th>
                             <th>Total Orders</th>
                             <th>Status</th>
-                            <th>Action</th>
+                            @if(checkUserPermissionOr($user_per, ['delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
+                                <th>Action</th>
+                            @endif
                         </tr>
                         </thead>
                         <tbody>
@@ -208,6 +210,7 @@
                                 @endswitch
                                         " class="td">{{ str_replace('_', ' ', $list->status) }}
                                 </td>
+                                @if(checkUserPermissionOr($user_per, ['delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
@@ -240,7 +243,6 @@
                                                 @endif
                                             @endif
 
-                                            
                                             @if(in_array($list->status, ['approved']))
                                                 @if(checkUserPermission($user_per, 'delivery-confirm'))
                                                     <a class="dropdown-item" data-toggle="modal" href=""
@@ -254,7 +256,7 @@
                                             @if($list->status == 'preparation')
                                                 @if(checkUserPermission($user_per, 'delivery-cancel'))
                                                     <a class="dropdown-item" data-toggle="modal" href=""
-                                                    data-target="#deleteModal-{{$list->id}}">
+                                                    data-target="#cancelModal-{{$list->id}}">
                                                         <span class="fa fa-ban" aria-hidden="true" style="color: #dd4b39"></span>
                                                         @lang('fleet.cancel')
                                                     </a>
@@ -287,6 +289,7 @@
                                     </div>
                                     
                                 </td>
+                                @endif
                             </tr>
                             <tr class="datarow" style="display: none;">
                                 <td colspan="10">
@@ -402,140 +405,6 @@
     $('.select2-data').select2({
         width: '100%'
     })
-
-    @if(checkUserPermission($user_per, 'delivery-confirm'))
-    function confirm_delivery(id) {
-        let seal_number = $('#seal_number_'+id).val()
-        let delivery_note = $('#delivery_note_'+id).val()
-        let custom_delivery_note = $('#custom_delivery_note_'+id).val()
-        if(seal_number == ''){
-            $('#seal_number_error_'+id).text('The Seal Number is required.')
-        }else {
-            $('#seal_number_error_'+id).text('')
-        }
-
-        if(delivery_note == ''){
-            $('#delivery_note_error_'+id).text('The Confirm Delivery Note is required.')
-        }else {
-            $('#delivery_note_error_'+id).text('')
-        }
-
-        if(custom_delivery_note == ''){
-            $('#custom_delivery_note_error_'+id).text('The Confirm Custom Delivery Note is required.')
-        }else {
-            $('#custom_delivery_note_error_'+id).text('')
-        }
-
-        if(seal_number &&  delivery_note && custom_delivery_note) {
-            let data = {
-                id: id,
-                seal_number: seal_number,
-                delivery_note: delivery_note,
-                custom_delivery_note: custom_delivery_note
-            }
-            submitConfirmDelivery(data)
-        }
-    }
-    
-        function submitConfirmDelivery(data) {
-            
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: '{{url("")}}' + '/delivery/' + data.id + '/confirm',
-                type: 'POST',
-                data: data,
-                dataType: 'json',
-            }).done(function (data) {
-                if (data.success) {
-                    $.confirm({
-                        title: 'Message!',
-                        content: 'Confirm delivery successfully!',
-                        type: 'green',
-                        typeAnimated: true,
-                        buttons: {
-                            ok: {
-                                text: 'OK',
-                                btnClass: 'btn-green',
-                                action: function(){
-                                    location.reload();
-                                }
-                            },
-                        }
-                    });
-                } else {
-                    $.confirm({
-                        title: 'Message!',
-                        content: data.message,
-                        type: 'orange',
-                        typeAnimated: true,
-                        buttons: {
-                            close: {
-                                text: 'close',
-                            },
-                        }
-                    });
-                }
-            }).fail(function (e) {
-                console.log(e);
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Something went wrong!',
-                    type: 'orange',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'close',
-                        },
-                    }
-                });
-            });
-        }
-    @endif
-
-    @if(checkUserPermission($user_per, 'delivery-cancel'))
-        function cancel_delivery(id) {
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: '{{url("")}}' + '/delivery/' + id + '/cancel',
-                type: 'POST',
-                data: {id: id},
-                dataType: 'json',
-            }).done(function () {
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Cancel delivery successfully!',
-                    type: 'green',
-                    typeAnimated: true,
-                    buttons: {
-                        ok: {
-                            text: 'ok',
-                            btnClass: 'btn-green',
-                            action: function(){
-                                location.reload();
-                            }
-                        },
-                    }
-                });
-            }).fail(function (e) {
-                console.log(e);
-                $.confirm({
-                    title: 'Message!',
-                    content: 'Something went wrong!',
-                    type: 'orange',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'close',
-                        },
-                    }
-                });
-            });
-        }
-    @endif
 
     $(document).ready(function () {
         $(".btn_detail button").click(async function () {

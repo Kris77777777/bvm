@@ -129,3 +129,12 @@ ALTER TABLE `compartments` ADD `status` CHAR(15) NOT NULL DEFAULT 'pending' AFTE
     ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
     ADD `approved_at` DATETIME NULL DEFAULT NULL AFTER `updated_by`, 
     ADD `approved_by` INT NULL DEFAULT NULL AFTER `approved_at`;
+
+/**==================== 03-06-2021 ================*/
+
+ALTER TABLE `deliveries` 
+    ADD `additional_fuel_for_mission` INT NOT NULL DEFAULT '0' AFTER `custom_delivery_note`, 
+    ADD `additional_mission_allowance` DECIMAL(10,2) NOT NULL DEFAULT '0' AFTER `additional_fuel_for_mission`, 
+    ADD `created_by` INT NULL DEFAULT NULL AFTER `additional_mission_allowance`, 
+    ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
+    ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;
