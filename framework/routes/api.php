@@ -91,6 +91,7 @@ Route::namespace ('Api')->group(function () {
 
         Route::group(['prefix' => 'delivery_report', 'middleware' => 'driver.auth'], function() {
             Route::get('/list', 'ReportController@completeDeliveryReport');
+            Route::get('/download', 'ReportController@downloadDeliveryReport');
         });
     });
 });

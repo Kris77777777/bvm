@@ -524,7 +524,7 @@ class DeliveryController extends Controller
         }
     }
 
-    public function confirmDelivery(Request $request, $id)
+    public function confirmDelivery($id)
     {
         try{
             DB::beginTransaction();
@@ -535,7 +535,7 @@ class DeliveryController extends Controller
             }
 
             if($delivery->status == 'preparation' && $delivery->compartments->count() != $delivery->vehicle->compartments->count()) {
-                return $this->fail('Truck ' . $delivery->vehicle->license_plate . ' has ' . $delivery->vehicle->compartments->count() . ' compartments please fill all compartments or approve to delivery', 200);
+                return $this->fail('Vehicle ' . $delivery->vehicle->license_plate . ' has ' . $delivery->vehicle->compartments->count() . ' compartments please fill all compartments or approve to delivery', 200);
             }
 
             $orders = Order::where('delivery_id', $delivery->id)->get();
@@ -572,7 +572,7 @@ class DeliveryController extends Controller
 
             DB::commit();
 
-            return $this->ok('');
+            return redirect()->to('delivery')->with('success', 'Delivery has been confirmed successful.');
         }catch (Exception $exception){
             DB::rollback();
             report($exception);

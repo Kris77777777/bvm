@@ -1,5 +1,5 @@
 <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">@lang('fleet.confirm')</h4>
@@ -11,8 +11,7 @@
                 <form role="form" action="{{ url('delivery/' . $list->id) . '/confirm' }}" method="post">
                     @csrf
                     <div class="modal-footer">
-                        <button class="btn btn-primary" type="button"
-                            onclick="confirm_delivery({{$list->id}})">@lang('fleet.confirm')
+                        <button class="btn btn-primary" type="submit">@lang('fleet.confirm')
                         </button>
                         <button type="button" class="btn btn-default"
                             data-dismiss="modal">@lang('fleet.close')
