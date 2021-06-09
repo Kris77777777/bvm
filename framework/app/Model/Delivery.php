@@ -190,11 +190,12 @@ class Delivery extends Model
 
     public static function listForDriver($params)
     {
-        $date_operation = filled($params['is_next_day']) ? ">" : "<=";
-
-        $list = self::whereDate('delivery_date', $date_operation, now())
-                ->whereIn('status', $params['status'])
+        $list = self::whereIn('status', $params['status'])
                 ->ownerDriver();
+
+        if(filled($params['is_next_day'])) {
+            $list = $list->whereDate('delivery_date', '>', Carbon::now());
+        }
 
         if(filled($params['period'])) {
             if($params['period'] === 1) {

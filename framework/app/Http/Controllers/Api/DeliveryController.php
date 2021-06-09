@@ -20,7 +20,7 @@ class DeliveryController extends ApiController
         try {
             $this->getParams();
             $this->params['status'] = request('status') ? [request('status')] : ['confirmed', 'start_delivery'];
-            $this->params['is_next_day'] = request('is_next_day');
+            $this->params['is_next_day'] = request('is_next_day') ?? '';
             $this->params['period'] = '';
             $this->params['from_date'] = '';
             $this->params['to_date'] = '';
