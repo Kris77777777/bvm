@@ -33,7 +33,7 @@ class NotificationController extends ApiController
         try {
             NotificationUser::ownerDriver()
                         ->where('not_id', $not_id)
-                        ->update(['read' => 1]);
+                        ->update(['read' => true]);
 
             return $this->ok('');
         } catch (Exception $e) {
@@ -46,7 +46,8 @@ class NotificationController extends ApiController
     {
         try {
             $unread_count = NotificationUser::ownerDriver()
-                        ->whereRead(false)
+                        ->whereNull('read')
+                        ->orWhere('read', false)
                         ->count();
 
             return $this->ok($unread_count);

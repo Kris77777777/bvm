@@ -14,6 +14,10 @@ class NotificationUser extends Model
         'created_at', 'updated_at'
     ];
 
+    protected $casts = [
+        'read' => 'boolean'
+    ];
+
     /*
     |--------------------------------------------------------------------------
     | Relationships
