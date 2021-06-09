@@ -13,5 +13,6 @@ framework/vendor
 uploads/
 assets/api
 temp/
+vendor/
 
 .DS_Store

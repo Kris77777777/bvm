@@ -16,6 +16,7 @@
 {
     "success": true,
     "data": {
+        "pdf_link": "http://bvm-dev.me/driver/delivery_report/download?period=1&from_date&to_date",
         "from_date": "20-05-21",
         "to_date": "27-05-21",
         "driver_name": "sross viech",
@@ -43,3 +44,4 @@
     }
 }
  */
+

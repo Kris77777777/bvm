@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use PDF;
 use Exception;
 use Carbon\Carbon;
 use App\Core\DateLib;
@@ -50,6 +51,7 @@ class ReportController extends ApiController
             }
 
             return $this->ok([
+                'pdf_link' => url('driver/delivery_report/download?period='.$this->params['period'].'&from_date'.$this->params['from_date'].'&to_date'.$this->params['from_date']),
                 'from_date' => $from_date ?? '',
                 'to_date' => $to_date ?? '',
                 'driver_name' => $driver->name ?? '',
@@ -115,7 +117,7 @@ class ReportController extends ApiController
                 $to_date = Carbon::parse($this->params['to_date'])->format('d-m-y');
             }
 
-            $data = [
+            $data = (object) [
                 'from_date' => $from_date ?? '',
                 'to_date' => $to_date ?? '',
                 'driver_name' => $driver->name ?? '',
@@ -132,7 +134,7 @@ class ReportController extends ApiController
                         $mission_allowance_balance = $item->mission_allowance + $deliveries[$key - 1]->mission_allowance;
                     }
                     
-                    return [
+                    return (object) [
                         'delivery_date' => DateLib::convertDatetoString($item->delivery_date, 'd-m-y'),
                         'provinces' => $provinces ?? [],
                         'mission_allowance' => currency_format($item->mission_allowance) ?? 0,
@@ -141,7 +143,8 @@ class ReportController extends ApiController
                 })
             ];
 
-            return view('delivery.doc.print_report', $data);
+            $pdf = PDF::loadView('delivery.doc.print_report', compact('data'));
+            return $pdf->stream('delivery_report.pdf');
 
         } catch (Exception $e) {
             report($e);

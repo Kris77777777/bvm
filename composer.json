@@ -1,0 +1,5 @@
+{
+    "require": {
+        "niklasravnsborg/laravel-pdf": "^4.1"
+    }
+}
