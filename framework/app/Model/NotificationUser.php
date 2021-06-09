@@ -27,7 +27,12 @@ class NotificationUser extends Model
     {
         return $this->belongsTo(Notification::class, 'not_id');
     }
-
+    
+    /*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
     public function scopeOwnerDriver($query)
     {
         return $query->where('user_id', auth()->user()->id)

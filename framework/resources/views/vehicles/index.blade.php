@@ -171,6 +171,7 @@
                                  onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                             <th>@lang('fleet.booking_status')</th>
                             <th>@lang('fleet.travel_status')</th>
+                            <th>@lang('fleet.created_by')</th>
                             <th>@lang('fleet.approved_by')</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
@@ -214,6 +215,7 @@
                                     
                                     @include('vehicles.travel_status')
                                 </td>
+                                <td>{{ $row->creator->name ?? 'N\A' }}</td>
                                 <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                 <td class="td">
                                     @if($row->is_approve)

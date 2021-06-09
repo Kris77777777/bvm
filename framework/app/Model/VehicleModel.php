@@ -52,13 +52,34 @@ class VehicleModel extends Model
 		'image',
 		'is_approve',
 		'travel_status',
+		'created_by',
+		'updated_by',
 		'approved_by',
 	]; 
 
 	protected $casts = [
 		'is_approve' => 'boolean',
 		'status' => 'boolean'
-    ];
+	];
+	
+	/*
+    |--------------------------------------------------------------------------
+    | Events
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+    }
 
 	/*
     |--------------------------------------------------------------------------
@@ -97,6 +118,11 @@ class VehicleModel extends Model
     |--------------------------------------------------------------------------
 	*/
 	
+	public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
 	public function approver(){
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }

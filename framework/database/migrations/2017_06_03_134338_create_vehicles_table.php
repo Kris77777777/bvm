@@ -53,6 +53,8 @@ class CreateVehiclesTable extends Migration {
 			$table->string('vehicle_reference', 255)->nullable();
 			$table->boolean('is_approve')->default(0);
 			$table->char('travel_status', 15)->nullable();
+			$table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
 			$table->unsignedBigInteger('approved_by')->nullable();
 			$table->timestamps();
 			$table->softDeletes();

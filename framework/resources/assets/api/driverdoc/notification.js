@@ -19,6 +19,7 @@
                 "title": "អ្នកទទួលបានការងារ",
                 "content": "អ្នកត្រូវបានផ្ដល់ភារកិច្ចដឹកជញ្ជូនទៅកាន់ Nation Road 3",
                 "type": "delivery",
+                "status": "start_delivery",
                 "type_id": 10,
                 "created_at": "May Sat 2021 01:09:10"
             },
@@ -28,6 +29,7 @@
                 "title": "",
                 "content": "Nation Road 3",
                 "type": "delivery",
+                "status": "completed",
                 "type_id": 10,
                 "created_at": "May Sat 2021 12:51:29"
             }

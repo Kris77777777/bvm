@@ -138,3 +138,7 @@ ALTER TABLE `deliveries`
     ADD `created_by` INT NULL DEFAULT NULL AFTER `additional_mission_allowance`, 
     ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
     ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;
+
+/**==================== 09-06-2021 ================*/
+ALTER TABLE `vehicles` ADD `created_by` BIGINT NULL DEFAULT NULL AFTER `travel_status`, 
+    ADD `updated_by` BIGINT NULL DEFAULT NULL AFTER `created_by`;

@@ -29,4 +29,9 @@ class Notification extends Model
     {
         return $this->hasOne(NotificationUser::class, 'not_id');
     }
+    
+    function delivery()
+    {
+        return $this->belongsTo(Delivery::class, 'type_id');
+    }
 }

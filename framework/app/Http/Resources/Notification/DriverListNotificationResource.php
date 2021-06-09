@@ -21,6 +21,7 @@ class DriverListNotificationResource extends JsonResource
             'title' => $this->notification->title_kh,
             'content' => $this->notification->content_kh,
             'type' => $this->notification->type,
+            'status' => $this->notification->delivery ? $this->notification->delivery->status : '',
             'type_id' => $this->notification->type_id,
             'created_at' => DateLib::convertDatetoString($this->created_at, 'M D Y h:i:s')
         ];

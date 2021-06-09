@@ -128,7 +128,7 @@ class VehiclesController extends Controller {
 		ServiceReminderModel::where('vehicle_id', $request->get('id'))->delete();
 		FuelModel::where('vehicle_id', $request->get('id'))->delete();
 
-		return redirect()->route('vehicles.index')->with('success', 'This Vehicle has Deleted Successfully!');;
+		return redirect()->route('vehicles.index')->with('success', 'This Vehicle has been Deleted.');;
 	}
 
 	public function edit($id)
@@ -246,6 +246,7 @@ class VehiclesController extends Controller {
                 'semitrailer_calibration_date' => checkValidDate($request->semitrailer_calibration_date) ? DateLib::convertDateFromString($request->semitrailer_calibration_date) : '',
                 'semitrailer_calibration_expiry_date' => checkValidDate($request->semitrailer_calibration_expiry_date) ? DateLib::convertDateFromString($request->semitrailer_calibration_expiry_date) : '',
                 'semitrailer_vin' => $request->semitrailer_vin ?? null,
+                'is_approve' => false
 			]);
 			
 			if(filled($request->image)) {
@@ -279,7 +280,7 @@ class VehiclesController extends Controller {
 			]);
 
             DB::commit();
-            return redirect()->route('vehicles.index')->with('success', 'This Vehicle has Approved!');
+            return redirect()->route('vehicles.index')->with('success', 'This Vehicle has been Approved.');
         } catch (\Exception $e) {
             return self::fail($e->getMessage(), 500);
         }
@@ -448,7 +449,7 @@ class VehiclesController extends Controller {
 
             DB::commit();
 
-            return redirect('/vehicles/'.$vehicle_id.'/edit#compartment')->with(['success' => 'Compartment has been deleted successful.']);
+            return redirect('/vehicles/'.$vehicle_id.'/edit#compartment')->with(['success' => 'Compartment has been deleted.']);
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
@@ -473,7 +474,7 @@ class VehiclesController extends Controller {
 
             DB::commit();
 
-            return redirect('/vehicles/'.$vehicle_id.'/edit#compartment')->with(['success' => 'Compartment has been approved successful.']);
+            return redirect('/vehicles/'.$vehicle_id.'/edit#compartment')->with(['success' => 'Compartment has been approved.']);
         } catch (Exception $e) {
             DB::rollback();
             return redirect()->back()->withInput()->with(['error' => $e->getMessage()]);
