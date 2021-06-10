@@ -135,6 +135,34 @@
 @include('station.location')
 
 <div class="row form-group">
+    <div class="col-md-6">
+        <label for="latitude">@lang('fleet.latitude')<span style="color: red">*</span></label>
+        <input type="text" 
+            id="latitude"
+            class="form-control"
+            data-vv-as="@lang('fleet.latitude')"
+            v-model="data.latitude"
+            name="latitude"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('latitude')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label for="longitude">@lang('fleet.longitude')<span style="color: red">*</span></label>
+        <input type="text" 
+            id="longitude"
+            class="form-control"
+            data-vv-as="@lang('fleet.longitude')"
+            v-model="data.longitude"
+            name="longitude"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('longitude')}} </span>
+    </div>
+</div>
+
+<div class="row form-group">
     <div class="col-md-12">
         <div class="card">
             <div class="card-header">
@@ -218,3 +246,5 @@
         </div>
     </div>
 </div>
+
+

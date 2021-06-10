@@ -702,4 +702,5 @@ return [
 	'drop_off' => 'Drop Off',
 	'arrived' => 'Arrived',
 	'in_progress' => 'Progressing',
+	'map' => 'Map',
 ];

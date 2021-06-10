@@ -142,3 +142,8 @@ ALTER TABLE `deliveries`
 /**==================== 09-06-2021 ================*/
 ALTER TABLE `vehicles` ADD `created_by` BIGINT NULL DEFAULT NULL AFTER `travel_status`, 
     ADD `updated_by` BIGINT NULL DEFAULT NULL AFTER `created_by`;
+
+/**==================== 09-06-2021 ================*/
+
+ALTER TABLE `stations` ADD `latitude` VARCHAR(255) NULL DEFAULT NULL AFTER `status`, 
+    ADD `longitude` VARCHAR(255) NULL DEFAULT NULL AFTER `latitude`;

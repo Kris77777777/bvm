@@ -27,7 +27,9 @@ class Station extends Model
         'created_by',
         'updated_by',
         'approved_by',
-        'status'
+        'status',
+        'latitude',
+        'longitude'
      ];
 
     protected $casts = [

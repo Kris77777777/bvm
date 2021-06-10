@@ -1,5 +1,10 @@
+import MapView from '../components/Map';
+
 new Vue({
     el: '#createStation',
+    components: {
+        MapView
+    },
     data: {
         data: {
             name: '',
@@ -14,6 +19,8 @@ new Vue({
             station_type_id: '',
             premise_type_id: '',
             route_id: '',
+            latitude: '',
+            longitude: '',
             mission_allowance: '',
             storages: []
         },
@@ -25,7 +32,7 @@ new Vue({
         provinces: provinces,
         districts: districts,
         communes: communes,
-        villages: villages
+        villages: villages,
     },
     mounted() {
         this.addStorage()

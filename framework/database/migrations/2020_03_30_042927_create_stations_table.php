@@ -33,6 +33,8 @@ class CreateStationsTable extends Migration
             $table->string('station_contact_number');
             $table->decimal('mission_allowance', 8, 2);
             $table->char('status')->default('pending');
+            $table->string('latitude')->nullable();
+            $table->string('longitude')->nullable();
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();

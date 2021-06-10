@@ -102,6 +102,8 @@ class StationController extends Controller
                 'commune_code' => $request->commune_code,
                 'village_id' => $request->village_id,
                 'village_code' => $request->village_code,
+                'latitude' => $request->latitude,
+                'longitude' => $request->longitude,
             ]);
 
             if($station) {
@@ -175,6 +177,8 @@ class StationController extends Controller
                 'commune_code' => $request->commune_code,
                 'village_id' => $request->village_id,
                 'village_code' => $request->village_code,
+                'latitude' => $request->latitude,
+                'longitude' => $request->longitude,
                 'status' => 'pending'
             ]);
 
