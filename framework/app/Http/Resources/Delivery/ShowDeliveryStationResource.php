@@ -47,7 +47,9 @@ class ShowDeliveryStationResource extends JsonResource
             'drop_off_date' => $drop_off_date ? DateLib::convertDatetoString(implode('', $drop_off_date), 'd-m-y h:i') : '',
             'finish_date' => $finish_date ? DateLib::convertDatetoString(implode('', $finish_date), 'd-m-y h:i') : '',
             'is_latest' => $last_order->customer_location_id == $this->station_id ? true : false,
-            'orders' => $orders ?? []
+            'orders' => $orders ?? [],
+            'latitude' => $station ? $station->latitude : '',
+            'longitude' => $station ? $station->longitude : '',
         ];
     }
 }

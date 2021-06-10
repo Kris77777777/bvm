@@ -38,7 +38,9 @@ class Driver extends Authenticatable
         'approved_by',
         'approved_at',
         'created_by',
-        'updated_by'
+        'updated_by',
+        'latitude',
+        'longitude'
     ];
 
     public $casts = [

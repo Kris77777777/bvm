@@ -48,7 +48,7 @@ class DriverController extends ApiController
             $driver->save();
 
             DB::commit();
-            return $this->ok();
+            return $this->ok('');
         } catch (Exception $e) {
             DB::rollback();
             report($e);

@@ -60,7 +60,6 @@ Route::namespace ('Api')->group(function () {
             Route::group(['prefix' => 'profile', 'middleware' => 'driver.auth'], function () {
                 Route::get('', 'DriverController@getProfile');
                 Route::post('', 'DriverController@updateProfile');
-                Route::post('/location', 'DriverController@updateLocation');
             });
         });
 
@@ -92,6 +91,10 @@ Route::namespace ('Api')->group(function () {
         Route::group(['prefix' => 'delivery_report', 'middleware' => 'driver.auth'], function() {
             Route::get('/list', 'ReportController@completeDeliveryReport');
             Route::get('/download', 'ReportController@downloadDeliveryReport');
+        });
+
+        Route::group(['prefix' => 'location', 'middleware' => 'driver.auth'], function () {
+            Route::post('/update', 'DriverController@updateLocation');
         });
     });
 });

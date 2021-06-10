@@ -147,3 +147,5 @@ ALTER TABLE `vehicles` ADD `created_by` BIGINT NULL DEFAULT NULL AFTER `travel_s
 
 ALTER TABLE `stations` ADD `latitude` VARCHAR(255) NULL DEFAULT NULL AFTER `status`, 
     ADD `longitude` VARCHAR(255) NULL DEFAULT NULL AFTER `latitude`;
+ALTER TABLE `drivers` ADD `latitude` VARCHAR(255) NULL DEFAULT NULL AFTER `is_approved`, 
+    ADD `longitude` VARCHAR(255) NULL DEFAULT NULL AFTER `latitude`;
