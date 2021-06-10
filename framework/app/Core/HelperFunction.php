@@ -171,3 +171,35 @@ function currency_format($amount)
 {
     return number_format($amount, '2','.',',');
 }
+
+/**
+ * Calculate distance
+ *
+ * @param  $from_lat
+ * @param  $from_lng
+ * @param  $to_lat
+ * @param  $to_lng
+ * @return integer
+ */
+function calculateDistance(
+    $from_lat, $from_lng, $to_lat, $to_lng, $unit = 'K')
+{
+    $distance = 0;
+    if (($from_lat == $to_lat) && ($from_lng == $to_lng)) {
+        return 0;
+    }
+    $theta = $from_lng - $to_lng;
+    $dist = sin(deg2rad($from_lat)) * sin(deg2rad($to_lat)) + cos(deg2rad($from_lat)) * cos(deg2rad($to_lat)) * cos(deg2rad($theta));
+    $dist = acos($dist);
+    $dist = rad2deg($dist);
+    $distance = $dist * 60 * 1.1515;
+    $unit = strtoupper($unit);
+
+    if ($unit == "K") {
+        return ($distance * 1.609344);
+    } else if ($unit == "N") {
+        return ($distance * 0.8684);
+    }
+
+    return $distance;
+}

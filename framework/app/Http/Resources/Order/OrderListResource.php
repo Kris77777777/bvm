@@ -31,6 +31,8 @@ class OrderListResource extends JsonResource
             'station_id' => $this->customer_location_id ?? '',
             'address' => $this->location->address ?? '',
             'province' => $this->location->province->name ?? '',
+            'latitude' => $this->location->latitude ?? '',
+            'longitude' => $this->location->longitude ?? '',
             'products' => OrderProductListResource::collection($orders)
         ];
     }
