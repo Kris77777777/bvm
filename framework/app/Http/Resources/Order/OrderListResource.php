@@ -20,10 +20,9 @@ class OrderListResource extends JsonResource
                     ->where('delivery_id', $this->delivery_id)
                     ->get();
 
-        $first_progress_station_id = Order::where('status', 'in_progress')
+        $first_progress_station = Order::where('status', 'in_progress')
                                 ->where('delivery_id', $this->delivery_id)
-                                ->first()
-                                ->customer_location_id;
+                                ->first();
 
         return $this->only(
             'id'
@@ -40,7 +39,7 @@ class OrderListResource extends JsonResource
             'latitude' => $this->location->latitude ?? '',
             'longitude' => $this->location->longitude ?? '',
             'products' => OrderProductListResource::collection($orders),
-            'is_enable' => $first_progress_station_id == $this->customer_location_id ? true : false
+            'is_enable' => ($first_progress_station && $first_progress_station->customer_location_id == $this->customer_location_id) ? true : false
         ];
     }
 }
