@@ -13,11 +13,12 @@ class CreateDriverLogsTable extends Migration {
 	public function up() {
 		Schema::create('driver_logs', function (Blueprint $table) {
 			$table->increments('id');
-			$table->integer('vehicle_id');
 			$table->integer('driver_id');
+			$table->integer('from_type_id');
+			$table->string('from_type');
+			$table->text('description')->nullable();
 			$table->timestamp('date')->nullable();
-			$table->nullableTimestamps();
-
+			$table->timestamps();
 		});
 	}
 

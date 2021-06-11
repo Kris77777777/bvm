@@ -164,8 +164,10 @@ class Delivery extends Model
                 'compartments', 
                 'bookings.customer', 
                 'canceled_bookings.customer', 
-                'orders',
                 'canceled_compartments')
+            ->with(['orders' => function($query) {
+                $query->with('product', 'compartment', 'booking');
+            }])
             ->when(filled(request('vehicle')), function ($q) {
                 $q->where('vehicle_id', request('vehicle'));
             })

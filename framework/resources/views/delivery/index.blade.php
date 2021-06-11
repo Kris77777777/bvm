@@ -309,13 +309,15 @@
                                         <tbody>
                                         @php($product_ids = [])
                                         @php($compartment_ids = [])
-                                        @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
+                                        <!-- Blog cancel booking -->
+                                        <!-- @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
                                             @php($product_ids[] = $booking->pivot->product_id)
                                             @php($compartment_ids[] = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->delivery_compartment_id)
-                                        @endforeach
-                                        @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id'))
+                                        @endforeach -->
+
+                                        <!-- @php($products = \App\Model\Product::whereIn('id', $product_ids)->get()->groupBy('id')) -->
                                         @php($compartments = \App\Model\Compartment::whereIn('id', $compartment_ids)->get()->groupBy('id'))
-                                        @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->bookings as $booking)
+                                        @foreach($list->status == 'canceled' ? $list->canceled_bookings : $list->orders as $booking)
                                             <tr>
                                                 <td><b class="small_head">No:</b>&nbsp;
                                                     {{ $loop->iteration }}
@@ -324,33 +326,30 @@
                                                     {{ $booking->id }}
                                                 </td>
                                                 <td><b class="small_head">Product:</b>&nbsp;
-                                                    {{ isset($products[$booking->pivot->product_id]) ?  optional($products[$booking->pivot->product_id]->first())->name : null }}
+                                                    {{ $booking->product->name ?? 'N/A' }}
                                                 </td>
                                                 <td><b class="small_head">Compartment - Amount:</b>&nbsp;
-                                                    @if (filled($compartments))
-                                                        @php($compartment_id = $list->status == 'canceled' ? $booking->pivot->compartment_id : $booking->pivot->delivery_compartment_id)
-                                                        {{ optional(optional($compartments[$compartment_id])->first())->name . ' - ' . number_format(optional(optional($compartments[$compartment_id])->first())->amount,'2','.',',') }}
-                                                    @endif
+                                                    {{ $booking->compartment->name ?? '' }} - {{ $booking->amount ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Customer:</b>&nbsp;
-                                                    {{ $booking->customer->name ?? '' }}
+                                                    {{ $booking->booking->customer->name ?? '' }}
                                                 </td>
-                                                <td><b class="small_head">Booking:</b>&nbsp;
-                                                    {{ formatDate($booking->created_at) ?? '' }}
+                                                <td><b class="small_head">Booking Date:</b>&nbsp;
+                                                    {{ $booking->booking ? formatDate($booking->booking->booking_date) : '' }}
                                                 </td>
                                                 <td><b class="small_head">Expected Delivery Date:</b>&nbsp;
-                                                    {{ formatDate($booking->expect_delivery_date) ?? '' }}
+                                                    {{ $booking->booking ? formatDate($booking->booking->expect_delivery_date) : '' }}
                                                 </td>
                                                 <td>
-                                                    @if($booking->pivot->status == 'pending')
+                                                    @if($booking->status == 'pending')
                                                         <strong>@lang('fleet.pending')</strong>
-                                                    @elseif($booking->pivot->status == 'in_progress')
+                                                    @elseif($booking->status == 'in_progress')
                                                         <strong>@lang('fleet.in_progress')</strong>
-                                                    @elseif($booking->pivot->status == 'arrived')
+                                                    @elseif($booking->status == 'arrived')
                                                         <strong>@lang('fleet.arrived')</strong>
-                                                    @elseif($booking->pivot->status == 'drop_off')
+                                                    @elseif($booking->status == 'drop_off')
                                                         <strong>@lang('fleet.drop_off')</strong>
-                                                    @elseif($booking->pivot->status == 'completed')
+                                                    @elseif($booking->status == 'completed')
                                                         <strong>@lang('fleet.completed')</strong>
                                                     @else
                                                         <strong>@lang('fleet.pending')</strong>

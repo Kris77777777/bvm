@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Delivery;
 
 use App\Core\DateLib;
+use App\Model\Delivery;
 use App\Http\Resources\Order\OrderListResource;
 use App\Http\Resources\Order\OrderShowResource;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -17,9 +18,19 @@ class DeliveryListDriverResource extends JsonResource
      */
     public function toArray($request) 
     {
+        $is_visible = false;
         $orders = OrderListResource::collection($this->orders);
         $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
         $distance = collect(json_decode(json_encode($orders)))->sum('distance');
+        $first_delivery = Delivery::where('status', '<>', config('delivery.status.completed'))->ownerDriver()->latest()->first();
+        if($first_delivery && $first_delivery->id == $this->id && $first_delivery->status == config('delivery.status.confirmed')) {
+            $is_visible = true;
+        }
+
+        if($first_delivery && $first_delivery->id == $this->id && $first_delivery->status == config('delivery.status.start_delivery')) {
+            $is_visible = true;
+        }
+
         return $this->only(
             'id', 
             'status',
@@ -30,8 +41,9 @@ class DeliveryListDriverResource extends JsonResource
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
             'second_driver_name' => $this->second_driver->name ?? '',
             'distance' => $distance ?? 0,
-            'provinces' => $provinces->unique('province') ?? [],
-            'is_visible' => ($this->status <> config('delivery.status.confirmed')) ? false : true
+            'provinces' => $provinces->unique() ?? [],
+            'trip_order' => $this->trip_order ?? '',
+            'is_visible' => $is_visible
         ];
     }
 }

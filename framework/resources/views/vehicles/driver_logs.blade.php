@@ -19,7 +19,7 @@
 
                 <div class="card-body table-responsive">
 
-                    <div class="row card-body">
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="card card-success collapsed-card">
                                 <div class="card-header">
@@ -59,43 +59,6 @@
                         </div>
                     </div>
 
-                    {{-- <div class="row">
-                        <div class="col-md-7"> --}}
-                            {{--                            <form action="{{url('driver-logs')}}" method="get" class="form-inline pull-left">--}}
-                            {{--                                <div class="form-group">--}}
-                            {{--                                    <label for="sel1">Sort By ID:</label>--}}
-                            {{--                                    <input type="hidden" name="search" value="{{ request()->get('search') }}" placeholder="Search">--}}
-                            {{--                                    <input type="hidden" name="order" value="{{request('order')}}">--}}
-                            {{--                                    <select class="form-control" name="sort" onchange="this.form.submit()">--}}
-                            {{--                                        <option value="asc" {{ request()->get('sort') == 'asc' ? 'selected' : '' }}>Ascending</option>--}}
-                            {{--                                        <option value="desc"  {{ request()->get('sort') == 'desc' ? 'selected' : '' }}>Descending</option>--}}
-
-                            {{--                                    </select>--}}
-                            {{--                                    <input type="hidden" name="page" value="{{request('page')}}">--}}
-                            {{--                                </div>--}}
-                            {{--                            </form>--}}
-                        {{-- </div>
-                        <div class="col-md-5" >
-                            <form action="{{url('driver-logs')}}" method="GET" class="form-inline pull-right" id="search_form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" name="search" value="{{ request()->get('search') }}" placeholder="Vehicle">
-                                    <input type="hidden" name="order" value="{{request('order')}}">
-                                    <input type="hidden" name="sort" value="{{request('sort')}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success" type="submit" title="Search">
-                                            <i class="fa fa-search"></i>
-                                            <span>Search</span>
-                                        </button>
-                                        <a href="{{url('driver-logs')}}" style="color: white" class="btn btn-danger">
-                                            <i class="fa fa-refresh"></i>
-                                            <span>Clear</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div> --}}
-                    <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
