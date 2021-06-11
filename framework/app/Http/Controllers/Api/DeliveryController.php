@@ -76,7 +76,7 @@ class DeliveryController extends ApiController
             if(!$delivery) {
                 return $this->fail('Delivery not found');
             }
-
+            
             return $this->ok(new ShowDeliveryStationResource($delivery, $station_id));
         } catch (Exception $e) {
             report($e);

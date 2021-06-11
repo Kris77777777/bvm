@@ -97,7 +97,8 @@
                         "amount": "2000.00",
                         "image": ""
                     }
-                ]
+                ],
+                "is_enable": false
             }
         ]
     }

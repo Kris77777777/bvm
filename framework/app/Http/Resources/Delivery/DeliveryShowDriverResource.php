@@ -20,7 +20,7 @@ class DeliveryShowDriverResource extends JsonResource
             'direction' => $this->direction->name,
             'order_total' => $this->orders_count,
             'first_station_id' => $this->orders()->first()->customer_location_id ?? '',
-            'orders' => OrderListResource::collection($this->orders)
+            'orders' => OrderListResource::collection($this->orders->sortBy('id')),
         ];
     }
 }
