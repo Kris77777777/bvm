@@ -119,7 +119,7 @@ class Delivery extends Model
 
     public function main_direction()
     {
-        return $this->belongsTo(MainRoute::class, 'direction_id', 'id')->withTrashed();
+        return $this->belongsTo(MainRoute::class, 'direction_id', 'id');
     }
 
     public function product_trackings()
