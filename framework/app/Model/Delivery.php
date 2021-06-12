@@ -119,7 +119,7 @@ class Delivery extends Model
 
     public function main_direction()
     {
-        return $this->belongsTo(MainRoute::class, 'direction_id', 'id');
+        return $this->belongsTo(MainRoute::class, 'direction_id', 'id')->withTrashed();
     }
 
     public function product_trackings()
@@ -200,15 +200,15 @@ class Delivery extends Model
         }
 
         if(filled($params['period'])) {
-            if($params['period'] === 1) {
+            if($params['period'] == 1) {
                 $list = $list->whereDate('delivery_date', '>', Carbon::now()->subWeek());
             }
 
-            if($params['period'] === 2) {
+            if($params['period'] == 2) {
                 $list = $list->whereDate('delivery_date', '>', Carbon::now()->subMonth());
             }
 
-            if($params['period'] === 3) {
+            if($params['period'] == 3) {
                 $list = $list->whereDate('delivery_date', '>', Carbon::now()->subMonths(3));
             }
         }

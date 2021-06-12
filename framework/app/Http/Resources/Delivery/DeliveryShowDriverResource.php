@@ -17,8 +17,8 @@ class DeliveryShowDriverResource extends JsonResource
     public function toArray($request)
     {
         return $this->only('id', 'status') + [
-            'direction' => $this->direction->name,
-            'order_total' => $this->orders_count,
+            'direction' => $this->main_direction->name ?? '',
+            'order_total' => $this->orders_count ?? 0,
             'first_station_id' => $this->orders()->first()->customer_location_id ?? '',
             'orders' => OrderListResource::collection($this->orders->sortBy('id')),
         ];
