@@ -51,7 +51,7 @@ class ReportController extends ApiController
             }
 
             return $this->ok([
-                'pdf_link' => url('driver/delivery_report/download?period='.$this->params['period'].'&from_date'.$this->params['from_date'].'&to_date'.$this->params['from_date']),
+                'pdf_link' => url('driver/delivery_report/download?period='.$this->params['period'].'&from_date='.$this->params['from_date'].'&to_date='.$this->params['from_date']),
                 'from_date' => $from_date ?? '',
                 'to_date' => $to_date ?? '',
                 'driver_name' => $driver->name ?? '',

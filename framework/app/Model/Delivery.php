@@ -223,7 +223,7 @@ class Delivery extends Model
             
             return $list->get();
         }
-        
+
         return listLimit($list, $params);
     }
 }
