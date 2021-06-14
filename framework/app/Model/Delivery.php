@@ -3,6 +3,7 @@
 namespace App\Model;
 
 use Carbon\Carbon;
+use App\Core\DateLib;
 use App\Core\Api\ListingHelper;
 use App\Http\Traits\Api\DeliveryTrait; 
 use Illuminate\Database\Eloquent\Model;
@@ -214,8 +215,8 @@ class Delivery extends Model
         }
 
         if(filled($params['from_date']) && filled($params['to_date'])) {
-            $list = $list->whereDate('delivery_date', '>=', $params['from_date'])
-                    ->whereDate('delivery_date', '<=', $params['to_date']);
+            $list = $list->whereDate('delivery_date', '>=', DateLib::convertDateFromString($params['from_date'], 'Y-m-d', 'd-m-Y'))
+                    ->whereDate('delivery_date', '<=', DateLib::convertDateFromString($params['to_date'], 'Y-m-d', 'd-m-Y'));
         }
 
         $list = $list->orderBy('trip_order', 'asc');
