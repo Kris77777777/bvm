@@ -8,8 +8,8 @@
  * @apiHeader {String} Auth         Authentication token for requesting API.
  * 
  * @apiParam {integer} [period]      Filter by period. `1` = `1week`, `2` = `1month`, `3` = `3months`
- * @apiParam {string} [from_date]    Filter by from date.
- * @apiParam {string} [to_date]      Filter by to date.
+ * @apiParam {string} [from_date]    Filter by from date. ex: 2021-06-14
+ * @apiParam {string} [to_date]      Filter by to date. ex: 2021-06-20
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
