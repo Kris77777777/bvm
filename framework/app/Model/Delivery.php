@@ -214,7 +214,8 @@ class Delivery extends Model
         }
 
         if(filled($params['from_date']) && filled($params['to_date'])) {
-            $list = $list->whereBetween('delivery_date', [$params['from_date']." 00:00:00", $params['to_date']." 23:59:59"]);
+            $list = $list->whereDate('delivery_date', '>=', $params['from_date'])
+                    ->whereDate('delivery_date', '<=', $params['to_date']);
         }
 
         $list = $list->orderBy('trip_order', 'asc');
