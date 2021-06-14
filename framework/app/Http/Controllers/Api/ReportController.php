@@ -113,8 +113,8 @@ class ReportController extends ApiController
             }
 
             if($this->params['from_date'] && $this->params['to_date']) {
-                $from_date = Carbon::parse($this->params['from_date'])->format('d-m-y');
-                $to_date = Carbon::parse($this->params['to_date'])->format('d-m-y');
+                $from_date = DateLib::convertDatetoString($this->params['from_date'], 'd-m-y');
+                $to_date = DateLib::convertDatetoString($this->params['to_date'], 'd-m-y');
             }
 
             $data = (object) [
