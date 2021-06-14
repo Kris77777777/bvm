@@ -2,28 +2,51 @@
 
 namespace App\Core;
 
-use App\Model\Customer;
-use App\Model\Driver;
-use App\Model\Notification;
-use App\Model\NotificationUser;
-use App\Model\User;
 use DB;
 use Log;
+use App\Model\User;
+use App\Model\Driver;
+use App\Model\Customer;
+use App\Model\Delivery;
+use App\Model\Notification;
+use App\Model\NotificationUser;
 
 class NotificationLib
 {
+    protected $appId;
+    protected $apiKey;
+    protected $appUrl;
+
     public static function oneSignalSend($user_type, $filters, $data)
     {
+        $notification = new NotificationLib;
+        $notification->appUrl = config('broadcasting.onesignal.app_url');
+        if($user_type == 'user') {
+            $notification->appId = config('broadcasting.onesignal.user.app_id');
+            $notification->apiKey = config('broadcasting.onesignal.user.app_key');
+        }else {
+            $notification->appId = config('broadcasting.onesignal.driver.app_id');
+            $notification->apiKey = config('broadcasting.onesignal.driver.app_key');
+        }
+
         $fields = [
-            'app_id' => config('broadcasting.onesignal.user.app_id'),
+            'app_id' => $notification->appId,
             'filters' => $filters,
             'data' => $data,
-            'contents' => $data['message'],
+            'contents' => [
+                'en' => $data['message']
+            ],
             'ios_badgeCount' => 1,
             'ios_badgeType' => 'Increase',
             'small_icon' => 'ic_noti_logo',
-            'headings' => $data['title']
+            'headings' => [
+                'en' => $data['title']
+            ]
         ];
+
+        if (filled($data)) {
+            $fields['data'] = $data;
+        }
 
         $fields['url'] = (empty($data['url']) ? '' : $data['url']);
 
@@ -31,9 +54,9 @@ class NotificationLib
 
         $ch = curl_init();
 
-        curl_setopt($ch, CURLOPT_URL, config('broadcasting.onesignal.app_url'));
+        curl_setopt($ch, CURLOPT_URL, $notification->appUrl);
         curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8',
-            'Authorization: Basic ' . config('broadcasting.onesignal.user.app_key')));
+            'Authorization: Basic ' . $notification->apiKey));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HEADER, false);
         curl_setopt($ch, CURLOPT_POST, true);
@@ -80,6 +103,7 @@ class NotificationLib
         }
 
         self::oneSignalSend($user_type, $filters, $data);
+        
     }
 
     public static function create($user_type, $user_ids, $data, $type = null, $type_id = null)
@@ -117,13 +141,27 @@ class NotificationLib
             ]);
         }
 
-        return true;
+        $status = '';
+        if($notification->type == 'delivery') {
+            $status = Delivery::find($notification->type_id)->status;
+        }
+
+        $notification_data = [
+            'contents' => $data,
+            'status' => $status,
+            'type_id' => $notification->type_id,
+            'type' => $notification->type,
+            'notification_id' => $notification->id 
+        ];
+
+        $notification_data['title'] = $notification->title_en ? $notification->title_en : $notification->title_kh;
+        $notification_data['message'] = $notification->content_en ? $notification->content_en : $notification->content_kh;
+
+        self::send($user_type, $user_ids, $notification_data);
     }
 
     public static function createAndSend($user_type, $user_ids, $data, $type = null, $type_id = null)
     {
         self::create($user_type, $user_ids, $data, $type, $type_id);
-
-        self::send($user_type, $user_ids, $data);
     }
 }
