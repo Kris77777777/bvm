@@ -89,8 +89,7 @@ class ReportController extends ApiController
             $deliveries = Delivery::listForDriver($this->params);
             $driver = Driver::find(auth()->user()->id);
 
-            $from_date = '';
-            $to_date = '';
+
             if($this->params['period'] == 1) {
                 $from_date = Carbon::now()->subWeek()->format('d-m-y');
                 $to_date = Carbon::now()->format('d-m-y');
