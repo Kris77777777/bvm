@@ -14,12 +14,11 @@ class OrderShowResource extends JsonResource
      */
     public function toArray($request)
     {
-        // return parent::toArray($request);
         return $this->only(
             'id',
             'customer_id'
         ) + [
-            'distance' => $this->location->distance ?? '' 
+            'distance' => numeric_format($this->location->distance) ?? 0 
         ];
     }
 }

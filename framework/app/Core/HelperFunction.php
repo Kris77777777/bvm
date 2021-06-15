@@ -172,6 +172,11 @@ function currency_format($amount)
     return number_format($amount, '2','.',',');
 }
 
+function numeric_format($amount)
+{
+    return number_format($amount, '2','.',',');
+}
+
 /**
  * Calculate distance
  *

@@ -19,7 +19,7 @@ class OrderProductListResource extends JsonResource
             'id'
         ) + [
             'name' => $this->product->name ?? '',
-            'amount' => $this->amount ?? '',
+            'amount' => numeric_format($this->amount) ?? '',
             'image' => $this->product ? url($this->product->image) : ''
         ];
     }

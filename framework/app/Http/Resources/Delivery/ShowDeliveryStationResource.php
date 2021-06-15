@@ -41,7 +41,7 @@ class ShowDeliveryStationResource extends JsonResource
             'station' => $station ? $station->name : '',
             'customer' => $station ? $station->customer->name : '',
             'phone_number' => $station ? $station->customer->phone_number : '',
-            'total_amount' => collect(json_decode(json_encode($orders)))->sum('amount') ?? 0,
+            'total_amount' => numeric_format(collect(json_decode(json_encode($orders)))->sum('amount')) ?? 0,
             'start_date' => $start_date ? DateLib::convertDatetoString(implode('', $start_date), 'd-m-y h:i') : '',
             'arrive_date' => $arrive_date ? DateLib::convertDatetoString(implode('', $arrive_date), 'd-m-y h:i') : '',
             'drop_off_date' => $drop_off_date ? DateLib::convertDatetoString(implode('', $drop_off_date), 'd-m-y h:i') : '',

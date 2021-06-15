@@ -31,7 +31,7 @@ class OrderListResource extends JsonResource
             'start_date' => $this->start_date ? DateLib::convertDatetoString($this->start_date) : '',
             'arrived_date' => $this->arrive_date ? DateLib::convertDatetoString($this->arrive_date) : '',
             'customer' => $this->location->customer->name ?? '',
-            'distance' => $this->location->distance ?? '',
+            'distance' => numeric_format($this->location->distance) ?? 0,
             'station' => $this->location->name ?? '',
             'station_id' => $this->customer_location_id ?? '',
             'address' => $this->location->address ?? '',

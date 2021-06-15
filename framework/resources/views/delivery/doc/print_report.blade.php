@@ -79,6 +79,10 @@
         .text-center {
             text-align: center !important;
         }
+
+        ul {
+            list-style-type: none;
+        }
     </style>
 </head>
 <body>
