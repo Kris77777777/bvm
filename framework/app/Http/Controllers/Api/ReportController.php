@@ -111,7 +111,7 @@ class ReportController extends ApiController
                 $to_date = DateLib::convertDatetoString($this->params['to_date'], 'd-m-y');
             }
 
-            $data = (object) [
+            $data = [
                 'from_date' => $from_date ? $from_date : '',
                 'to_date' => $to_date ? $to_date : '',
                 'driver_name' => $driver->name ?? '',
@@ -122,7 +122,7 @@ class ReportController extends ApiController
                     $orders = OrderListResource::collection($delivery->orders);
                     $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
                     
-                    return (object) [
+                    return [
                         'delivery_date' => DateLib::convertDatetoString($delivery->delivery_date, 'd-m-y'),
                         'provinces' => $provinces ?? [],
                         'mission_allowance' => currency_format($delivery->mission_allowance) ?? 0,
@@ -131,7 +131,7 @@ class ReportController extends ApiController
                 })
             ];
 
-            $pdf = PDF::loadView('delivery.doc.print_report', compact('data'));
+            $pdf = PDF::loadView('delivery.doc.tes', $data);
             return $pdf->stream('delivery_report.pdf');
 
         } catch (Exception $e) {
