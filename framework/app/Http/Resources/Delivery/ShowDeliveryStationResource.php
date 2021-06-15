@@ -32,6 +32,7 @@ class ShowDeliveryStationResource extends JsonResource
         $drop_off_date = $orders->unique('drop_off_date')->pluck('drop_off_date')->toArray();
         $arrive_date = $orders->unique('arrive_date')->pluck('arrive_date')->toArray();
         $finish_date = $orders->unique('finish_date')->pluck('finish_date')->toArray();
+        $arrive_thirty_km_date = $orders->unique('finish_date')->pluck('finish_date')->toArray();
         $station_status = $orders->unique('status')->pluck('status')->toArray();
 
         return [
@@ -43,6 +44,7 @@ class ShowDeliveryStationResource extends JsonResource
             'phone_number' => $station ? $station->customer->phone_number : '',
             'total_amount' => numeric_format(collect(json_decode(json_encode($orders)))->sum('amount')) ?? 0,
             'start_date' => $start_date ? DateLib::convertDatetoString(implode('', $start_date), 'd-m-y h:i') : '',
+            'arrive_thirty_km_date' => $arrive_thirty_km_date ? DateLib::convertDatetoString(implode('', $arrive_thirty_km_date), 'd-m-y h:i') : '',
             'arrive_date' => $arrive_date ? DateLib::convertDatetoString(implode('', $arrive_date), 'd-m-y h:i') : '',
             'drop_off_date' => $drop_off_date ? DateLib::convertDatetoString(implode('', $drop_off_date), 'd-m-y h:i') : '',
             'finish_date' => $finish_date ? DateLib::convertDatetoString(implode('', $finish_date), 'd-m-y h:i') : '',

@@ -45,6 +45,10 @@ class DateLib
     }
 
     public static function convertDatetoString($date, $to_format = 'd-m-Y h:i'){
+        if(!$date) {
+            return null;
+        }
+
         return Carbon::parse($date)
             ->timezone(env('TIME_ZONE', 'Asia/Phnom_Penh'))
             ->format($to_format);
