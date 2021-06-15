@@ -74,7 +74,7 @@
  * @apiGroup Authentication
  *
  * @apiHeader {string} Authorize    Authorize token for requesting API.
- * @apiHeader {string} Auth         Authentication token for requesting API.
+ * @apiHeader {integer} Driver-Id   Driver id.
  *
  *
  * @apiSuccessExample  Response (example):

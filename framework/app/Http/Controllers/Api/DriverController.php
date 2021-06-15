@@ -46,15 +46,18 @@ class DriverController extends ApiController
     {
         try {
             DB::BeginTransaction();
+            $driver_id = request()->header('Driver-Id');
+            $driver = Driver::find($driver_id);
 
-            $driver = auth()->user();
-            $driver->latitude = $request->latitude;
-            $driver->longitude = $request->longitude;
-            $driver->save();
+            if(!$driver) {
+                return $this->fail('Driver not found');
+            }
 
-            $distance = $this->calculateDeliveryDistance();
+            $driver->update($request->only('latitude', 'longitude'));
 
-            if($distance['distance'] >= 29 || $distance['distance'] <= 30) {
+            $distance = $this->calculateDeliveryDistance($driver->latitude, $driver->longitude);
+
+            if($distance && (int) $distance['distance'] >= 29 && (int) $distance['distance'] <= 30) {
                 $this->sendNotificationForThirtyKm($distance['delivery_id']);
             }
 
@@ -67,7 +70,7 @@ class DriverController extends ApiController
         }
     }
 
-    public function calculateDeliveryDistance()
+    public function calculateDeliveryDistance($latitude, $longitude)
     {
         $orders = Order::whereHas('delivery', function($query) {
             $query->whereStatus(config('delivery.status.start_delivery'));
@@ -77,26 +80,29 @@ class DriverController extends ApiController
         ->get();
 
         if(!$orders) {
-            return 0;
+            return [
+                'distance' => 0,
+                'delivery_id' => ''
+            ];
         }
         $delivery_id = $orders->pluck('delivery_id')->unique()->toArray() ?? null;
 
         $stations = json_decode(json_encode(OrderListResource::collection($orders)));
         $distances = [];
         foreach($stations as $station) {
-            $dist = calculateDistance(auth()->user()->latitude, auth()->user()->longitude, $station->latitude, $station->longitude);
+            $dist = calculateDistance($latitude, $longitude, $station->latitude, $station->longitude);
             array_push($distances, $dist);
         }
 
         return [
-            'distance' => min($distances),
+            'distance' => $distances ? min($distances) : 0,
             'delivery_id' => implode('', $delivery_id)
         ];
     }
 
     public function sendNotificationForThirtyKm($delivery_id = null)
     {
-        $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
+        $user_ids = User::getIdsWhereHasPermission('notification', 'delivery');
         if($user_ids->isNotEmpty()) {
             $data = [
                 'title' => [

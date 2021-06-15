@@ -93,7 +93,7 @@ Route::namespace ('Api')->group(function () {
             Route::get('/download', 'ReportController@downloadDeliveryReport');
         });
 
-        Route::group(['prefix' => 'location', 'middleware' => 'driver.auth'], function () {
+        Route::group(['prefix' => 'location'], function () {
             Route::post('/update', 'DriverController@updateLocation');
         });
     });

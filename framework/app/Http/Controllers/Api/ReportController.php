@@ -28,32 +28,10 @@ class ReportController extends ApiController
             $deliveries = Delivery::listForDriver($this->params);
             $driver = Driver::find(auth()->user()->id);
 
-            $from_date = '';
-            $to_date = '';
-            if($this->params['period'] == 1) {
-                $from_date = Carbon::now()->subWeek()->format('d-m-y');
-                $to_date = Carbon::now()->format('d-m-y');
-            }
-
-            if($this->params['period'] == 2) {
-                $from_date = Carbon::now()->subMonth()->format('d-m-y');
-                $to_date = Carbon::now()->format('d-m-y');
-            }
-
-            if($this->params['period'] == 3) {
-                $from_date = Carbon::now()->subMonths(3)->format('d-m-y');
-                $to_date = Carbon::now()->format('d-m-y');
-            }
-
-            if($this->params['from_date'] && $this->params['to_date']) {
-                $from_date = Carbon::parse($this->params['from_date'])->format('d-m-y');
-                $to_date = Carbon::parse($this->params['to_date'])->format('d-m-y');
-            }
-
             return $this->ok([
                 'pdf_link' => url('api/driver/delivery_report/download?period='.$this->params['period'].'&from_date='.$this->params['from_date'].'&to_date='.$this->params['from_date']),
-                'from_date' => $from_date ?? '',
-                'to_date' => $to_date ?? '',
+                'from_date' => $this->getDateRange($this->params)['from_date'] ?? '',
+                'to_date' => $this->getDateRange($this->params)['from_date'] ?? '',
                 'driver_name' => $driver->name ?? '',
                 'total_deliveries' => $deliveries->count() ?? 0,
                 'total_allowance' => currency_format($deliveries->sum('mission_allowance')) ?? 0,
@@ -89,30 +67,9 @@ class ReportController extends ApiController
             $deliveries = Delivery::listForDriver($this->params);
             $driver = Driver::find(auth()->user()->id);
 
-
-            if($this->params['period'] == 1) {
-                $from_date = Carbon::now()->subWeek()->format('d-m-y');
-                $to_date = Carbon::now()->format('d-m-y');
-            }
-
-            if($this->params['period'] == 2) {
-                $from_date = Carbon::now()->subMonth()->format('d-m-y');
-                $to_date = Carbon::now()->format('d-m-y');
-            }
-
-            if($this->params['period'] == 3) {
-                $from_date = Carbon::now()->subMonths(3)->format('d-m-y');
-                $to_date = Carbon::now()->format('d-m-y');
-            }
-
-            if($this->params['from_date'] && $this->params['to_date']) {
-                $from_date = DateLib::convertDatetoString($this->params['from_date'], 'd-m-y');
-                $to_date = DateLib::convertDatetoString($this->params['to_date'], 'd-m-y');
-            }
-
-            $data = [
-                'from_date' => $from_date ? $from_date : '',
-                'to_date' => $to_date ? $to_date : '',
+            $data = (object) [
+                'from_date' => $this->getDateRange($this->params)['from_date'] ?? '',
+                'to_date' => $this->getDateRange($this->params)['from_date'] ?? '',
                 'driver_name' => $driver->name ?? '',
                 'total_deliveries' => $deliveries->count() ?? 0,
                 'total_allowance' => currency_format($deliveries->sum('mission_allowance')) ?? 0,
@@ -121,7 +78,7 @@ class ReportController extends ApiController
                     $orders = OrderListResource::collection($delivery->orders);
                     $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
                     
-                    return [
+                    return (object) [
                         'delivery_date' => DateLib::convertDatetoString($delivery->delivery_date, 'd-m-y'),
                         'provinces' => $provinces ?? [],
                         'mission_allowance' => currency_format($delivery->mission_allowance) ?? 0,
@@ -130,12 +87,42 @@ class ReportController extends ApiController
                 })
             ];
 
-            $pdf = PDF::loadView('delivery.doc.tes', $data);
+            $pdf = PDF::loadView('delivery.doc.print_report', compact('data'));
             return $pdf->stream('delivery_report.pdf');
 
         } catch (Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
+    }
+
+    public function getDateRange($params)
+    {
+        $from_date = '';
+        $to_date = '';
+        if($params['period'] == 1) {
+            $from_date = Carbon::now()->subWeek()->format('d-m-y');
+            $to_date = Carbon::now()->format('d-m-y');
+        }
+
+        if($params['period'] == 2) {
+            $from_date = Carbon::now()->subMonth()->format('d-m-y');
+            $to_date = Carbon::now()->format('d-m-y');
+        }
+
+        if($params['period'] == '3') {
+            $from_date = Carbon::now()->subMonths(3)->format('d-m-y');
+            $to_date = Carbon::now()->format('d-m-y');
+        }
+
+        if($params['from_date'] && $params['to_date']) {
+            $from_date = DateLib::convertDatetoString($params['from_date'], 'd-m-y');
+            $to_date = DateLib::convertDatetoString($params['to_date'], 'd-m-y');
+        }
+
+        return [
+            'from_date' => $from_date,
+            'to_date' => $to_date
+        ];
     }
 }
