@@ -58,18 +58,6 @@ class Delivery extends Model
 
     /*
     |--------------------------------------------------------------------------
-    | Accessors & Mutator
-    |--------------------------------------------------------------------------
-    */
-    public function getTotalBalanceAttribute()
-    {
-        return self::where('trip_order', '<=', $this->trip_order)
-                    ->where('delivery_date', '<=', $this->delivery_date)->sum('mission_allowance');
-        // return self::where('trip_order', '<=', $this->trip_order)->where('id', '<=', $this->id)->sum('mission_allowance');
-    }
-
-    /*
-    |--------------------------------------------------------------------------
     | Relationships
     |--------------------------------------------------------------------------
     */
@@ -159,11 +147,6 @@ class Delivery extends Model
     | Scopes
     |--------------------------------------------------------------------------
     */
-
-    public function scopeTotalAllowance($query, $params) {
-        return $query->where('trip_order', '<=', $this->trip_order)
-                    ->where('delivery_date', '<=', $this->delivery_date)->sum('mission_allowance');
-    }
 
     public function scopeOwnerDriver($q)
     {

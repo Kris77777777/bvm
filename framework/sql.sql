@@ -150,3 +150,6 @@ ALTER TABLE `stations` ADD `latitude` VARCHAR(255) NULL DEFAULT NULL AFTER `stat
 ALTER TABLE `drivers` ADD `latitude` VARCHAR(255) NULL DEFAULT NULL AFTER `is_approved`, 
     ADD `longitude` VARCHAR(255) NULL DEFAULT NULL AFTER `latitude`;
 ALTER TABLE `stations` CHANGE `route_id` `route_id` INT(11) NULL DEFAULT NULL;
+
+/**==================== 15-06-2021 ================*/
+ALTER TABLE `vehicles` CHANGE `fuel_consumption_rate` `fuel_consumption_rate` DECIMAL(10,2) NULL DEFAULT '0';

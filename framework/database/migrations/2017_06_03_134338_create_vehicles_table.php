@@ -38,7 +38,7 @@ class CreateVehiclesTable extends Migration {
 			$table->char('fuel_vehicle_transport_issue_date', 10)->nullable();
 			$table->boolean('pump_built_in')->default(1);
 			$table->char('service_status', 10)->nullable();
-			$table->integer('fuel_consumption_rate')->nullable();
+			$table->decimal('fuel_consumption_rate', 10,2)->default(0);
 			$table->string('mileage', 255)->nullable();
 			$table->char('insurance_policy_issue_date', 10)->nullable();
 			$table->integer('schedule_inspection_interval')->nullable();
