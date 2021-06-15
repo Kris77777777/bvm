@@ -41,7 +41,7 @@ class DeliveryListDriverResource extends JsonResource
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
             'second_driver_name' => $this->second_driver->name ?? '',
             'distance' => numeric_format($distance) ?? 0,
-            'provinces' => $provinces->unique() ?? [],
+            'provinces' => $provinces ? $provinces->unique()->toArray() : [],
             'trip_order' => $this->trip_order ?? '',
             'is_visible' => $is_visible
         ];

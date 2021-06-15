@@ -170,6 +170,7 @@
         "customer": "sross",
         "phone_number": "0962201242",
         "total_amount": 3000,
+        "arrive_thirty_km_date": "25-05-21 03:02",
         "start_date": "25-05-21 03:02",
         "arrive_date": "25-05-21 03:06",
         "drop_off_date": "25-05-21 03:09",
