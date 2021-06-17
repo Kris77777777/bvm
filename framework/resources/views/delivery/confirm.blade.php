@@ -7,7 +7,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <p>@lang('fleet.confirm_fill', ['attribute' => __('fleet.delivery')])</p>
+                <p>@lang('fleet.confirm_check', ['attribute' => __('fleet.delivery')])</p>
                 <form role="form" action="{{ url('delivery/' . $list->id) . '/confirm' }}" method="post">
                     @csrf
                     <div class="modal-footer">

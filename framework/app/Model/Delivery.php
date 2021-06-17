@@ -142,6 +142,11 @@ class Delivery extends Model
         return $this->morphMany(Feedback::class, 'from');
     }
 
+    public function driver()
+    {
+        return $this->belongsTo(Driver::class, 'driver_id', 'id');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Scopes

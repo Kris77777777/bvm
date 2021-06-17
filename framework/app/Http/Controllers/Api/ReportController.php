@@ -31,7 +31,7 @@ class ReportController extends ApiController
             return $this->ok([
                 'pdf_link' => url('api/driver/delivery_report/download?period='.$this->params['period'].'&from_date='.$this->params['from_date'].'&to_date='.$this->params['from_date']),
                 'from_date' => $this->getDateRange($this->params)['from_date'] ?? '',
-                'to_date' => $this->getDateRange($this->params)['from_date'] ?? '',
+                'to_date' => $this->getDateRange($this->params)['to_date'] ?? '',
                 'driver_name' => $driver->name ?? '',
                 'total_deliveries' => $deliveries->count() ?? 0,
                 'total_allowance' => currency_format($deliveries->sum('mission_allowance')) ?? 0,
@@ -69,7 +69,7 @@ class ReportController extends ApiController
 
             $data = (object) [
                 'from_date' => $this->getDateRange($this->params)['from_date'] ?? '',
-                'to_date' => $this->getDateRange($this->params)['from_date'] ?? '',
+                'to_date' => $this->getDateRange($this->params)['to_date'] ?? '',
                 'driver_name' => $driver->name ?? '',
                 'total_deliveries' => $deliveries->count() ?? 0,
                 'total_allowance' => currency_format($deliveries->sum('mission_allowance')) ?? 0,
