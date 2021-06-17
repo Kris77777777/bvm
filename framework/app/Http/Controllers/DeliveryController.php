@@ -572,7 +572,10 @@ class DeliveryController extends Controller
                         'kh' => config('notification.template.kh.confirm_delivery.title')
                     ],
                     'message' => [
-                        'kh' => replaceAttribute(config('notification.template.kh.confirm_delivery.content'). $delivery->main_direction->name, 'ID #'.$delivery->id)  ?? ''
+                        'kh' => replaceAttributes(config('notification.template.kh.confirm_delivery.content'), [
+                            ':road_name' => $delivery->main_direction->name,
+                            ':delivery_id' => 'ID #'.$delivery->id
+                        ])
                     ]
                 ];
 

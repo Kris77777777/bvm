@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Order;
 use App\Model\Driver;
+use App\Model\Station;
 use Illuminate\Http\Request;
 use App\Core\NotificationLib;
 use App\Http\Resources\Order\OrderListResource;
@@ -56,20 +57,14 @@ class DriverController extends ApiController
             $driver->update($request->only('latitude', 'longitude'));
 
             $distance = $this->calculateDeliveryDistance($driver->latitude, $driver->longitude);
-
-            // $delivery = Delivery::with('orders')->find($distance['delivery_id']);
-            $orders = Order::whereDeliveryId($distance['delivery_id'])->whereStatus('in_progress')->groupBy('customer_location_id')->get();
-            // $orders = $delivery->orders()->map(function($order))
+            $this->sendNotificationForThirtyKm($distance['delivery_id']); 
 
             if($distance && (int) $distance['distance'] >= 29 && (int) $distance['distance'] <= 30) {
-                $this->sendNotificationForThirtyKm($distance['delivery_id']);
-
-                // Order::whereDeliveryId($distance['delivery_id'])->get()->update([
-                //     'arrive_thirty_km_date' => Carbon::now()
-                // ]);
+                $this->sendNotificationForThirtyKm($distance['delivery_id']); 
             }
 
             DB::commit();
+            
             return $this->ok('');
         } catch (Exception $e) {
             DB::rollback();
@@ -111,6 +106,17 @@ class DriverController extends ApiController
 
     public function sendNotificationForThirtyKm($delivery_id = null)
     {
+        $station = Station::whereHas('orders', function($q) use ($delivery_id){
+            return $q->where('delivery_id', $delivery_id)
+                    ->where('status', '<>', 'completed');
+        })->orderBy('distance')->get()->first();
+
+        Order::where('customer_location_id', $station->id)
+            ->where('delivery_id', $delivery_id)->update([
+                'arrive_thirty_km_date' => Carbon::now()
+            ]);
+
+        //Send to admin
         $user_ids = User::getIdsWhereHasPermission('notification', 'delivery');
         if($user_ids->isNotEmpty()) {
             $data = [
@@ -118,11 +124,32 @@ class DriverController extends ApiController
                     'en' => config('notification.template.en.30km_distance.title')
                 ],
                 'message' => [
-                    'en' => config('notification.template.en.30km_distance.content')
+                    'en' => replaceAttributes(config('notification.template.en.30km_distance.content'), [
+                        ':station_name' => $station->name,
+                        ':delivery_id' => 'ID '.$delivery_id
+                    ])
                 ]
             ];
 
             NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery_id);
+        }
+
+        //Send to driver
+        $driver_ids = array(request()->header('Driver-Id'));
+        if($driver_ids) {
+            $data = [
+                'title' => [
+                    'kh' => config('notification.template.kh.30km_distance.title')
+                ],
+                'message' => [
+                    'kh' => replaceAttributes(config('notification.template.kh.30km_distance.content'), [
+                        ':station_name' => $station->name,
+                        ':delivery_id' => 'ID '.$delivery_id
+                    ])
+                ]
+            ];
+
+            NotificationLib::createAndSend('driver', $driver_ids, $data, 'delivery', $delivery_id);
         }
     }
 }

@@ -209,7 +209,10 @@ function calculateDistance(
     return $distance;
 }
 
-function replaceAttribute($content, $replace_attr) {
-    
-    return str_replace(':attribute', $replace_attr, $content);
+function replaceAttributes($content, $replace_attrs = []) {
+    foreach($replace_attrs as $key => $replace_attr) {
+        $content = str_replace($key, $replace_attrs[$key], $content);
+    }
+
+    return $content;
 }

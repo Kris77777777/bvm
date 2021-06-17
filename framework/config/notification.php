@@ -32,7 +32,7 @@ return [
             ],
             '30km_distance' => [
                 'title' => 'Remaining 30KM',
-                'content' => 'Remaining 30km will arrive the station.',
+                'content' => 'Remaining 30km will arrive the station :station_name on delivery :delivery_id .',
             ],
             'arrive_station' => [
                 'title' => 'Arrive Station',
@@ -50,7 +50,12 @@ return [
         'kh' => [
             'confirm_delivery' => [
                 'title' => 'អ្នកទទួលបានការងារ',
-                'content' => 'អ្នកត្រូវបានផ្ដល់ភារកិច្ចដឹកជញ្ជូន :attribute ទៅកាន់ ',
+                'content' => 'អ្នកត្រូវបានផ្ដល់ភារកិច្ចដឹកជញ្ជូន :delivery_id ទៅកាន់ :road_name',
+            ],
+
+            '30km_distance' => [
+                'title' => 'នៅសល់៣០គីឡូម៉ែត',
+                'content' => 'នៅសល់៣០គីឡូម៉ែតទៀតអ្នកនឹងដល់ស្ថានីយ៍ :station_name នៃការដឹកជញ្ជូន :delivery_id ',
             ],
         ]
     ]
