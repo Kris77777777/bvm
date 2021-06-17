@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use DB;
 use Exception;
+use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Order;
 use App\Model\Driver;
-use App\Model\Delivery;
 use Illuminate\Http\Request;
 use App\Core\NotificationLib;
 use App\Http\Resources\Order\OrderListResource;
@@ -57,8 +57,16 @@ class DriverController extends ApiController
 
             $distance = $this->calculateDeliveryDistance($driver->latitude, $driver->longitude);
 
+            // $delivery = Delivery::with('orders')->find($distance['delivery_id']);
+            // $orders = Order::whereDeliveryId($distance['delivery_id'])->whereStatus('in_progress')->groupBy('customer_location_id')->get();
+            // $orders = $delivery->orders()->map(function($order))
+
             if($distance && (int) $distance['distance'] >= 29 && (int) $distance['distance'] <= 30) {
                 $this->sendNotificationForThirtyKm($distance['delivery_id']);
+
+                // Order::whereDeliveryId($distance['delivery_id'])->get()->update([
+                //     'arrive_thirty_km_date' => Carbon::now()
+                // ]);
             }
 
             DB::commit();

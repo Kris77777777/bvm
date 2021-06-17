@@ -20,7 +20,7 @@ class OrderListResource extends JsonResource
                     ->where('delivery_id', $this->delivery_id)
                     ->get();
 
-        $first_progress_station = Order::where('status', 'in_progress')
+        $first_progress_station = Order::where('status', '<>', 'completed')
                                 ->where('delivery_id', $this->delivery_id)
                                 ->first();
 

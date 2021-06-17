@@ -20,7 +20,8 @@ class Order extends Model
         'start_date',
         'arrive_date',
         'drop_off_date',
-        'finish_date'
+        'finish_date',
+        'arrive_thirty_km_date'
     ];
 
     public function booking()

@@ -32,7 +32,7 @@ class ShowDeliveryStationResource extends JsonResource
         $drop_off_date = $orders->unique('drop_off_date')->pluck('drop_off_date')->toArray();
         $arrive_date = $orders->unique('arrive_date')->pluck('arrive_date')->toArray();
         $finish_date = $orders->unique('finish_date')->pluck('finish_date')->toArray();
-        $arrive_thirty_km_date = $orders->unique('finish_date')->pluck('finish_date')->toArray();
+        $arrive_thirty_km_date = $orders->unique('arrive_thirty_km_date')->pluck('arrive_thirty_km_date')->toArray();
         $station_status = $orders->unique('status')->pluck('status')->toArray();
 
         return [

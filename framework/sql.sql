@@ -153,3 +153,6 @@ ALTER TABLE `stations` CHANGE `route_id` `route_id` INT(11) NULL DEFAULT NULL;
 
 /**==================== 15-06-2021 ================*/
 ALTER TABLE `vehicles` CHANGE `fuel_consumption_rate` `fuel_consumption_rate` DECIMAL(10,2) NULL DEFAULT '0';
+
+/**==================== 16-06-2021 ================*/
+ALTER TABLE `orders` ADD `arrive_thirty_km_date` DATETIME NULL DEFAULT NULL AFTER `start_date`;

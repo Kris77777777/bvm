@@ -29,6 +29,7 @@ class CreateOrdersTable extends Migration
             $table->text('note')->nullable();
             $table->dateTime('start_date')->nullable();
             $table->dateTime('approaching_date')->nullable();
+            $table->dateTime('arrive_thirty_km_date')->nullable();
             $table->dateTime('arrive_date')->nullable();
             $table->dateTime('drop_off_date')->nullable();
             $table->dateTime('finish_date')->nullable();

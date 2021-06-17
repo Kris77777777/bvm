@@ -208,3 +208,8 @@ function calculateDistance(
 
     return $distance;
 }
+
+function replaceAttribute($content, $replace_attr) {
+    
+    return str_replace(':attribute', $replace_attr, $content);
+}

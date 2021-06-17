@@ -191,6 +191,7 @@
         const directions = <?php echo json_encode($directions) ?>;
         const drivers = <?php echo json_encode($drivers) ?>;
         const products = <?php echo json_encode($products) ?>;
+        const bookings = <?php echo json_encode($bookings) ?>;
         let createPrepareDeliver;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

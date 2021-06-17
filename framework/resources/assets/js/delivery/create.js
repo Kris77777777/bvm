@@ -30,6 +30,7 @@ new Vue({
             status: 'preparation'
         },
         orders: orders,
+        bookings: bookings,
         drivers: drivers,
         vehicles: vehicles,
         products: products,

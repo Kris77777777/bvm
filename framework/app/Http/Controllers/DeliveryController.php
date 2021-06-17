@@ -7,6 +7,7 @@ use App\Model\User;
 use App\Model\Order;
 use App\Core\DateLib;
 use App\Model\Driver;
+use App\Model\Booking;
 use App\Model\Product;
 use App\Model\Delivery;
 use App\Model\Tracking;
@@ -99,6 +100,13 @@ class DeliveryController extends Controller
                                 ];
                             });
 
+        $bookings = Booking::approved()
+                    ->with('orders')
+                    ->withCount('orders')
+                    ->orderBy('created_at', 'asc')
+                    ->get();
+                            
+
         $orders = Order::with('booking', 'compartment.vehicle', 'product')
                     ->whereHas('booking', function ($q) {
                         $q->where('status', 'approved');
@@ -132,6 +140,7 @@ class DeliveryController extends Controller
         return view('delivery.create', compact(
                 'directions', 
                 'orders', 
+                'bookings',
                 'vehicles', 
                 'vehicles_availability',
                 'products',
@@ -563,7 +572,7 @@ class DeliveryController extends Controller
                         'kh' => config('notification.template.kh.confirm_delivery.title')
                     ],
                     'message' => [
-                        'kh' => config('notification.template.kh.confirm_delivery.content'). $delivery->main_direction->name ?? ''
+                        'kh' => replaceAttribute(config('notification.template.kh.confirm_delivery.content'). $delivery->main_direction->name, 'ID #'.$delivery->id)  ?? ''
                     ]
                 ];
 
