@@ -58,7 +58,7 @@ class DriverController extends ApiController
             $distance = $this->calculateDeliveryDistance($driver->latitude, $driver->longitude);
 
             // $delivery = Delivery::with('orders')->find($distance['delivery_id']);
-            // $orders = Order::whereDeliveryId($distance['delivery_id'])->whereStatus('in_progress')->groupBy('customer_location_id')->get();
+            $orders = Order::whereDeliveryId($distance['delivery_id'])->whereStatus('in_progress')->groupBy('customer_location_id')->get();
             // $orders = $delivery->orders()->map(function($order))
 
             if($distance && (int) $distance['distance'] >= 29 && (int) $distance['distance'] <= 30) {
@@ -87,12 +87,13 @@ class DriverController extends ApiController
         ->groupBy('customer_location_id')
         ->get();
 
-        if(!$orders) {
+        if(!filled($orders)) {
             return [
                 'distance' => 0,
                 'delivery_id' => ''
             ];
         }
+
         $delivery_id = $orders->pluck('delivery_id')->unique()->toArray() ?? null;
 
         $stations = json_decode(json_encode(OrderListResource::collection($orders)));

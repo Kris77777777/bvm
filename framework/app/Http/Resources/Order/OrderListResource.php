@@ -4,6 +4,7 @@ namespace App\Http\Resources\Order;
 
 use App\Model\Order;
 use App\Core\DateLib;
+use App\Model\Station;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class OrderListResource extends JsonResource
@@ -20,9 +21,10 @@ class OrderListResource extends JsonResource
                     ->where('delivery_id', $this->delivery_id)
                     ->get();
 
-        $first_progress_station = Order::where('status', '<>', 'completed')
-                                ->where('delivery_id', $this->delivery_id)
-                                ->first();
+        $min_distance = Station::whereHas('orders', function($q) {
+                            return $q->where('delivery_id', $this->delivery_id)
+                            ->where('status', '<>', 'completed');
+                        })->get()->min('distance');
 
         return $this->only(
             'id'
@@ -39,7 +41,7 @@ class OrderListResource extends JsonResource
             'latitude' => $this->location->latitude ?? '',
             'longitude' => $this->location->longitude ?? '',
             'products' => OrderProductListResource::collection($orders),
-            'is_enable' => ($first_progress_station && $first_progress_station->customer_location_id == $this->customer_location_id) ? true : false
+            'is_enable' => ($min_distance && $this->location->distance == $min_distance) ? true : false
         ];
     }
 }
