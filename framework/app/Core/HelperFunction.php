@@ -216,3 +216,4 @@ function replaceAttributes($content, $replace_attrs = []) {
 
     return $content;
 }
+

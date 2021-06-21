@@ -9,6 +9,7 @@ use App\Model\User;
 use App\Model\Order;
 use App\Model\Driver;
 use App\Model\Station;
+use App\Model\Delivery;
 use Illuminate\Http\Request;
 use App\Core\NotificationLib;
 use App\Http\Resources\Order\OrderListResource;
@@ -49,18 +50,18 @@ class DriverController extends ApiController
             DB::BeginTransaction();
             $driver_id = request()->header('Driver-Id');
             $driver = Driver::find($driver_id);
+            $delivery = Delivery::where('driver_id', $driver_id)->whereStatus(config('delivery.status.start_delivery'))->first();
 
-            if(!$driver) {
+            if(!$driver || !$delivery) {
                 return $this->fail('Driver not found');
             }
 
             $driver->update($request->only('latitude', 'longitude'));
 
-            $distance = $this->calculateDeliveryDistance($driver->latitude, $driver->longitude);
-            $this->sendNotificationForThirtyKm($distance['delivery_id']); 
+            $distance = $this->calculateDeliveryDistance($delivery->id, $driver->latitude, $driver->longitude);
 
-            if($distance && (int) $distance['distance'] >= 29 && (int) $distance['distance'] <= 30) {
-                $this->sendNotificationForThirtyKm($distance['delivery_id']); 
+            if($distance && (float) $distance <= 31 && (float) $distance >= 30) {
+                $this->sendNotificationForThirtyKm($delivery->id); 
             }
 
             DB::commit();
@@ -73,24 +74,21 @@ class DriverController extends ApiController
         }
     }
 
-    public function calculateDeliveryDistance($latitude, $longitude)
+    public function calculateDeliveryDistance($delivery_id, $latitude, $longitude)
     {
         $orders = Order::whereHas('delivery', function($query) {
             $query->whereStatus(config('delivery.status.start_delivery'));
         })
+        ->where('delivery_id', $delivery_id)
         ->where('status', 'in_progress')
         ->groupBy('customer_location_id')
         ->get();
 
         if(!filled($orders)) {
-            return [
-                'distance' => 0,
-                'delivery_id' => ''
-            ];
+            return 0;
         }
 
         $delivery_id = $orders->pluck('delivery_id')->unique()->toArray() ?? null;
-
         $stations = json_decode(json_encode(OrderListResource::collection($orders)));
         $distances = [];
         foreach($stations as $station) {
@@ -98,10 +96,7 @@ class DriverController extends ApiController
             array_push($distances, $dist);
         }
 
-        return [
-            'distance' => $distances ? min($distances) : 0,
-            'delivery_id' => implode('', $delivery_id)
-        ];
+        return $distances ? min($distances) : 0;
     }
 
     public function sendNotificationForThirtyKm($delivery_id = null)
