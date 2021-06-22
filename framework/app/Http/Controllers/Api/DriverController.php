@@ -92,8 +92,10 @@ class DriverController extends ApiController
         $stations = json_decode(json_encode(OrderListResource::collection($orders)));
         $distances = [];
         foreach($stations as $station) {
-            $dist = calculateDistance($latitude, $longitude, $station->latitude, $station->longitude);
-            array_push($distances, $dist);
+            if($station->latitude && $station->longitude) {
+                $dist = calculateDistance($latitude, $longitude, $station->latitude, $station->longitude);
+                array_push($distances, $dist);
+            }
         }
 
         return $distances ? min($distances) : 0;

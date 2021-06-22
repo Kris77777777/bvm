@@ -35,10 +35,11 @@ class ReportController extends ApiController
                 'driver_name' => $driver->name ?? '',
                 'total_deliveries' => $deliveries->count() ?? 0,
                 'total_allowance' => currency_format($deliveries->sum('mission_allowance')) ?? 0,
-                'deliveries' => $deliveries->map(function($delivery, $key) {
+                'deliveries' => $deliveries->map(function($delivery, $key) use($deliveries) {
                     $total_allowance_balance = Delivery::getTotalBalance($this->params, $delivery);
                     $orders = OrderListResource::collection($delivery->orders);
                     $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
+                    $mission_allowance = $delivery->mission_allowance;
                     
                     return [
                         'delivery_date' => DateLib::convertDatetoString($delivery->delivery_date, 'd-m-y'),
