@@ -19,6 +19,20 @@ class DriverAuthController extends ApiController
     {
         DB::beginTransaction();
         try {
+            $exit_phone_number = Driver::checkExistPhoneNumber($request);
+            if(!$exit_phone_number) {
+                return self::fail(__('validation.not_exist', [
+                    'attribute' => __('fleet.phone')
+                ]));
+            }
+
+            $approved_phone_number = Driver::checkApprovedPhoneNumber($request);
+            if(!$approved_phone_number) {
+                return self::fail(__('validation.not_yet_approved', [
+                    'attribute' => __('fleet.phone')
+                ]));
+            }
+
             $driver = Driver::login($request);
 
             if(!$driver) {

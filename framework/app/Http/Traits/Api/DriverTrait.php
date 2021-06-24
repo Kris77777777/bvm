@@ -3,10 +3,11 @@
 namespace App\Http\Traits\Api;
 
 use App\Core\DateLib;
+use App\Model\Driver;
 use App\Core\MediaLib;
-use App\Http\Resources\Driver\DriverMobileResource;
 use App\Model\DriverLoginAccess;
 use Illuminate\Support\Facades\Password;
+use App\Http\Resources\Driver\DriverMobileResource;
 
 trait DriverTrait
 {
@@ -134,5 +135,25 @@ trait DriverTrait
 
         $driver->save();
         return $driver;
+    }
+
+    public static function checkExistPhoneNumber($request)
+    {
+        $driver = self::where('phone_number', $request->phone_number)->first();
+
+        if($driver) return true;
+
+        return false;
+    }
+
+    public static function checkApprovedPhoneNumber($request)
+    {
+        $driver = self::where('phone_number', $request->phone_number)
+                ->where('is_approved', true)
+                ->first();
+
+        if($driver) return true;
+
+        return false;
     }
 }

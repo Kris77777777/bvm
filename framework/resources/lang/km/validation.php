@@ -116,7 +116,9 @@ return [
     'url'         => ':attribute ទំរង់ត្រឹមត្រូវ។',
     'uuid'        => 'The :attribute must be a valid UUID.',
     'invalid_credential' => ':attribute1 ឬ :attribute2មិនត្រឹមត្រូវទេ។',
+    'not_exist' => ':attributeរបស់អ្នកមិនមាននៅក្នុងប្រព័ន្ធទេ។',
     'invalid_inservice' => ':attributeមិនមានសិទ្ធិក្នុងការប្រើប្រាស់ទេ។',
+    'not_yet_approved' => ':attributeមិនទាន់ត្រូវបានអនុញ្ញាតឲ្យប្រើប្រាស់ទេ។',
 
     /*
     |--------------------------------------------------------------------------

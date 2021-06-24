@@ -164,6 +164,7 @@ class Delivery extends Model
             ->join('vehicles', 'vehicles.id', 'deliveries.vehicle_id')
             ->join('directions', 'directions.id', 'deliveries.direction_id')
             ->with(
+                'driver',
                 'vehicle.compartments', 
                 'direction', 
                 'compartments', 
@@ -222,49 +223,13 @@ class Delivery extends Model
             $list = $list->whereDate('delivery_date', '>=', $params['from_date'])
                     ->whereDate('delivery_date', '<=', $params['to_date']);
         }
-
-        $list = $list->orderBy('trip_order', 'asc')->orderBy('delivery_date');
-
+        
         if($params['is_report']) {
             
-            return $list->get();
+            return $list->orderBy('delivery_date', 'asc')->get();
         }
+        $list = $list->orderBy('trip_order', 'asc')->orderBy('delivery_date');
 
         return listLimit($list, $params);
-    }
-
-    public static function getTotalBalance($params, $delivery) {
-        $list = Delivery::whereIn('status', $params['status'])
-                ->ownerDriver();
-
-        if(filled($params['is_next_day'])) {
-            $list = $list->whereDate('delivery_date', '>', Carbon::now());
-        }
-
-        if(filled($params['period'])) {
-            if($params['period'] == 1) {
-                $list = $list->whereDate('delivery_date', '>', Carbon::now()->subWeek());
-            }
-
-            if($params['period'] == 2) {
-                $list = $list->whereDate('delivery_date', '>', Carbon::now()->subMonth());
-            }
-
-            if($params['period'] == 3) {
-                $list = $list->whereDate('delivery_date', '>', Carbon::now()->subMonths(3));
-            }
-        }
-
-        if(filled($params['from_date']) && filled($params['to_date'])) {
-            $list = $list->whereDate('delivery_date', '>=', $params['from_date'])
-                    ->whereDate('delivery_date', '<=', $params['to_date']);
-        }
-
-        $total = $list->where(function ($query) use ($delivery) {
-                $query->where('trip_order', '<=', $delivery->trip_order)
-                ->where('delivery_date', '<=', $delivery->delivery_date);
-            })->sum('mission_allowance');
-
-        return $total;
     }
 }

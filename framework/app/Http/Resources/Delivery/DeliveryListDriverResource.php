@@ -31,12 +31,15 @@ class DeliveryListDriverResource extends JsonResource
             $is_visible = true;
         }
 
+        $total_mission_allowance = $this->mission_allowance + $this->additional_mission_allowance;
+        $total_fuel_for_mission = $this->fuel_for_mission + $this->additional_fuel_for_mission;
+
         return $this->only(
             'id', 
             'status'
             ) + [
             'fuel_for_mission' => numeric_format($this->fuel_for_mission) ?? 0,
-            'mission_allowance' => currency_format($this->mission_allowance) ?? 0,
+            'mission_allowance' => currency_format($total_mission_allowance) ?? 0,
             'has_delivery_note' => $this->delivery_note ? true : false,
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
             'second_driver_name' => $this->second_driver->name ?? '',

@@ -86,13 +86,13 @@ class NotificationLib
 
         $filters = array();
 
-        foreach ($user_ids as $id => $index) {
+        foreach ($user_ids as $index => $user_id) {
             $user_type == 'user' ? $lang = 'en' : 'km';
             $temp_filter = [
                 'field' => 'tag',
                 'key' => 'private',
                 'relation' => '=',
-                'value' => $user_type. ':' . $id . ':' . $lang,
+                'value' => $user_type. ':' . $user_id . ':' . $lang,
             ];
 
             if ($index > 0) {

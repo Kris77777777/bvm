@@ -170,7 +170,8 @@
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
                                 onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Truck</th>
-                            <th style="cursor:pointer;">Direction</th>
+                            <th>Driver</th>
+                            <th>Direction</th>
                             <th>Delivery Date</th>
                             <th>Expect Return Date</th>
                             <th>Total Orders</th>
@@ -189,6 +190,7 @@
                                 <td class="td">{{ $data->firstItem() + $key }}</td>
                                 <td class="td">{{ $list->id }}</td>
                                 <td class="td">{{ $list->vehicle->plate_number ?? null }}</td>
+                                <td class="td">{{ $list->driver->name ?? null }}</td>
                                 <td class="td">{{ $list->main_direction->name ?? null }}</td>
                                 <td class="td">{{ formatDate($list->delivery_date) }}</td>
                                 <td class="td">{{ formatDate($list->expect_return_date) }}</td>
