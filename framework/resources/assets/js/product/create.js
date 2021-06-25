@@ -21,6 +21,7 @@ new Vue({
         save() {
             axios.post(`/product/store`, this.data)
             .then(response => {
+                console.log("sss", response)
                 if (response.data.success) {
                     window.location.href = '/product';
                 } else {
@@ -37,7 +38,7 @@ new Vue({
                     });
                 }
             }).catch(error => {
-                showAlertError('Can not add Product');
+                console.log('Can not add Product');
             });
         },
         submit() {
