@@ -165,6 +165,7 @@
     "data": {
         "delivery_id": 10,
         "status": "start_delivery",
+        "station_id" => 1,
         "station_status": "in_progress", //Note: status include: 'in_progress', 'arrived', 'drop_off', 'completed'
         "station": "Station1",
         "customer": "sross",

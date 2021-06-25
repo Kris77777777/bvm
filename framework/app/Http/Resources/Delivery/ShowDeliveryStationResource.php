@@ -38,6 +38,7 @@ class ShowDeliveryStationResource extends JsonResource
         return [
             'delivery_id' => (int) $this->id,
             'status' => $this->status ?? '',
+            'station_id' => $this->station_id ?? '',
             'station_status' => implode('', $station_status) ?? '',
             'station' => $station ? $station->name : '',
             'customer' => $station ? $station->customer->name : '',
