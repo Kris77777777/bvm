@@ -25,7 +25,7 @@ class CreateCustomersTable extends Migration
             $table->date('id_expiry_date')->nullable();
             $table->decimal('credit_term')->default(0);
             $table->decimal('credit_limit')->default(0);
-            $table->decimal('contract_number')->default(0);
+            $table->decimal('contract_number')->nullable();
             $table->date('contract_expriy_date')->nullable();
             $table->text('billing_address')->nullable();
             $table->integer('province_id')->nullable();
@@ -39,6 +39,7 @@ class CreateCustomersTable extends Migration
             $table->char('gender')->nullable();
             $table->string('st_house_number')->nullable();
             $table->date('represent_legal_id_date')->nullable();
+            $table->date('represent_legal_id_expiry_date')->nullable();
             $table->string('represent_legal_id_number')->nullable();
             $table->char('represent_legal_id_type')->nullable();
             $table->string('representative_full_name')->nullable();
@@ -48,6 +49,7 @@ class CreateCustomersTable extends Migration
             $table->string('wholesaler_name')->nullable();
             $table->string('customer_location_code')->nullable();
             $table->string('customer_reference')->nullable();
+            $table->string('image')->nullable();
             $table->boolean('is_approve')->default(0);
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
