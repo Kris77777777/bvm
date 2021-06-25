@@ -18,6 +18,7 @@ class CreateModulesTable extends Migration
             $table->smallInteger('sort');
             $table->string('category')->default('other');
             $table->string('slug');
+            $table->boolean('enable_status')->default(1);
         });
     }
 
