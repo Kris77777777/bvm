@@ -4,8 +4,8 @@
  * @apiName Update location
  * @apiGroup Location
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
  * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiHeader {Integer} Driver-Id   Driver id
  * 
  * @apiParam {string} latitude      Latitude of location.
  * @apiParam {string} longitude      Longitude of location.
