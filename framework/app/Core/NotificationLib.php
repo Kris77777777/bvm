@@ -85,9 +85,8 @@ class NotificationLib
         Log::info('Notification Onesignal: ' . json_encode(['user_type' => $user_type, 'user_ids' => $user_ids]));
 
         $filters = array();
-
+        if($user_type == 'driver') $lang = 'km';
         foreach ($user_ids as $index => $user_id) {
-            $user_type == 'user' ? $lang = 'en' : 'km';
             $temp_filter = [
                 'field' => 'tag',
                 'key' => 'private',
