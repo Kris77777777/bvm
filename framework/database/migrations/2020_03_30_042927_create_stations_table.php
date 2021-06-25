@@ -17,7 +17,7 @@ class CreateStationsTable extends Migration
             $table->bigIncrements('id');
             $table->integer('station_type_id');
             $table->integer('premise_type_id')->nullable();
-            $table->integer('route_id');
+            $table->integer('route_id')->nullable();
             $table->integer('customer_id');
             $table->integer('province_id');
             $table->char('province_code', 10);
