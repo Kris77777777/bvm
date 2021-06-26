@@ -103,6 +103,7 @@ class ProductController extends Controller
                 'name' => $request->name,
                 'description' => $request->description,
                 'price' => $request->price,
+                'status' => 'pending'
             ]);
 
             if(filled($request->image)) {

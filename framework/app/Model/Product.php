@@ -36,9 +36,9 @@ class Product extends Model
     {
         parent::boot();
 
-        static::updating(function ($table) {
-            $table->status = 'pending';
-        });
+        // static::updating(function ($table) {
+        //     $table->status = 'pending';
+        // });
 
         static::creating(function ($table) {
             $table->status = 'pending';
