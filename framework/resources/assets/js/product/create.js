@@ -21,7 +21,6 @@ new Vue({
         save() {
             axios.post(`/product/store`, this.data)
             .then(response => {
-                console.log("sss", response)
                 if (response.data.success) {
                     window.location.href = '/product';
                 } else {
@@ -43,7 +42,23 @@ new Vue({
         },
         submit() {
             this.$validator.validateAll().then((result) => {
-                if (result) {
+                let save = true
+                if(!this.data.image) {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  'The image field is required.',
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
+
+                    save = false
+                }
+                if (result && save) {
                     this.save();
                 } else {
                     //set Window location to top

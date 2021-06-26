@@ -3,6 +3,7 @@
     <div class="col-md-12">
         <label class="control-label">
             Image
+            <span style="color: red" v-if="!data.id">*</span>
         </label>
         <single-image-uploader
             :error="error"

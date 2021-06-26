@@ -4,8 +4,7 @@
  * @apiName Get completed delivery report
  * @apiGroup Report
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} [period]      Filter by period. `1` = `1week`, `2` = `1month`, `3` = `3months`
  * @apiParam {string} [from_date]    Filter by from date. ex: 2021-06-14
@@ -43,5 +42,7 @@
         ]
     }
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 

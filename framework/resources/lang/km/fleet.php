@@ -149,7 +149,7 @@ return [
 	'user' => 'User',
 	'invoice_text' => 'Invoice Text',
 	'reading' => 'Reading',
-	'driver' => 'Driver',
+	'driver' => 'អ្នកបើកបរ',
 	'general_base_fare' => 'Base Fare',
 	'general_base_km' => 'Base',
 	'general_wait_time' => 'Waiting Time per minute',

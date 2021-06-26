@@ -4,8 +4,7 @@
  * @apiName List issues
  * @apiGroup Trip Issue
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  *
  * @apiSuccessExample  Response (example):
  HTTP/1.1 200 Success Request
@@ -27,6 +26,8 @@
         "total": 2
     }
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -35,8 +36,7 @@
  * @apiName Create or submit trip issue
  * @apiGroup Trip Issue
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  *
  * @apiParam {integer} delivery_id          Delivery ID
  * @apiParam {string} trip_issue_id         Trip issue ID
@@ -52,4 +52,6 @@
     "success": true,
     "data": ""
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */

@@ -4,11 +4,9 @@
  * @apiName ListDelivery
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
- *
- * @apiParam {integer} [offset]      Offset of list driver
- * @apiParam {integer} [limit]       Limit of list driver
+ * @apiUse GetHeader
+ * @apiUse DefaultListParameterWithoutSort
+ * 
  * @apiParam {string} [is_next_day]  Filter. Boolean True|False
  * @apiParam {string} [status]       Status of delivery inclue: `confirmed`, `start_delivery`, `completed`
  *
@@ -50,6 +48,8 @@
         "total": 2
     }
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -58,8 +58,7 @@
  * @apiName ShowDelivery
  * @apiGroup Delivery
  *
- * @apiHeader {string} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} id           Id of delivery.
  *
@@ -103,6 +102,8 @@
         ]
     }
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -111,8 +112,7 @@
  * @apiName StartDelivery
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} id           Id of delivery.
  *
@@ -125,6 +125,8 @@
         "station_id": 14
     }
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -133,8 +135,7 @@
  * @apiName Complete Delivery
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} id           Id of delivery.
  *
@@ -144,6 +145,8 @@
     "success": true,
     "data": ""
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -152,8 +155,7 @@
  * @apiName Show Delivery Station
  * @apiGroup Delivery
  *
- * @apiHeader {string} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} delivery_id           Id of delivery.
  * @apiParam {integer} station_id           Id of station.
@@ -195,6 +197,8 @@
         "longitude" : "102.9863922"
     }
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -203,8 +207,7 @@
  * @apiName Arrived station
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} delivery_id           Id of delivery.
  * @apiParam {integer} station_id           Id of station.
@@ -215,6 +218,8 @@
     "success": true,
     "data": ""
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -223,8 +228,7 @@
  * @apiName Drop off product in station
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} delivery_id           Id of delivery.
  * @apiParam {integer} station_id           Id of station.
@@ -235,6 +239,8 @@
     "success": true,
     "data": ""
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */
 
 /**
@@ -243,8 +249,7 @@
  * @apiName Complete mission at station
  * @apiGroup Delivery
  *
- * @apiHeader {String} Authorize    Authorize token for requesting API.
- * @apiHeader {String} Auth         Authentication token for requesting API.
+ * @apiUse GetHeader
  * 
  * @apiParam {integer} delivery_id           Id of delivery.
  * @apiParam {integer} station_id           Id of station.
@@ -255,4 +260,6 @@
     "success": true,
     "data": ""
 }
+* @apiUse AuthorizationInvalid
+* @apiUse AuthInvalid
  */

@@ -92,7 +92,9 @@ return [
 	],
 	
 	'validate' => [
-		'not_found' => 'The :attribute is not found.'
+		'not_found' => 'The :attribute is not found.',
+		'unauthorized' => ':attribute unauthorized, not found credential.',
+		'no_token' => ':attribute unauthorized, No token.',
 	]
 
 ];

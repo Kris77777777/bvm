@@ -150,4 +150,10 @@ return [
 
     'attributes' => [
     ],
+
+    'validate' => [
+		'not_found' => 'រក​មិន​ឃើញ:attributeទេ។',
+		'unauthorized' => ':attributeមិនមានសិទ្ធដើម្បីប្រើប្រាស់ទេ',
+		'no_token' => ':attributeមិនមានសិទ្ធដើម្បីប្រើប្រាស់ទេ, គ្មាន token.',
+	]
 ];

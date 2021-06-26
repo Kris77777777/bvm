@@ -33,10 +33,14 @@ class DriverAuthMiddle
                 $request['access_token'] = $token;
                 return $next($request);
             } if($must_auth == 1) {
-                return  response()->json(['success' => false, 'message' => 'Driver unauthorized, not found credential' ], 401);
+                return  response()->json(['success' => false, 'message' => __('validation.validate.unauthorized',
+                    ['attribute' => __('fleet.driver')]
+                ), 'code' => 100 ], 401);
             }
         } else if ($must_auth == 1) {
-            return  response()->json(['success' => false, 'message' => 'Driver unauthorized, No token'], 401);
+            return  response()->json(['success' => false, 'message' => __('validation.validate.no_token',
+                ['attribute' => __('fleet.driver')]
+            ), 'code' => 101], 401);
         }
 
         return $next($request);
