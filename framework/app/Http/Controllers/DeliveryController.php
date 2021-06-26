@@ -59,11 +59,11 @@ class DeliveryController extends Controller
     {
         $directions = MainRoute::with('routes')->get();
         $products = Product::approved()
-                    ->select('id', 'name', 'qty', 'reserved_qty')
+                    ->select('id', 'name', 'qty', 'reserved_qty', 'total_booked_qty', 'mission_qty')
                     ->with('inventory_trackings')
                     ->get()
                     ->map(function($product) {
-                        $available_qty = $product->qty - $product->inventory_trackings->sum('qty') - $product->reserved_qty;
+                        $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
                         return [
                             'id' => $product->id,
                             'name' => $product->name,

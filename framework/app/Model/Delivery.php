@@ -161,9 +161,8 @@ class Delivery extends Model
     public static function listAdmin($params)
     {
         return self::select('*', 'deliveries.id as id')
-            ->join('vehicles', 'vehicles.id', 'deliveries.vehicle_id')
-            ->join('directions', 'directions.id', 'deliveries.direction_id')
             ->with(
+                'direction',
                 'driver',
                 'vehicle.compartments', 
                 'direction', 

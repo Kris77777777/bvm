@@ -294,7 +294,7 @@
                                 @endif
                             </tr>
                             <tr class="datarow" style="display: none;">
-                                <td colspan="10">
+                                <td colspan="20">
                                     <table class="table table-striped">
                                         <thead>
                                         <tr class="table-light">
