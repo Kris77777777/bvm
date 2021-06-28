@@ -10,13 +10,61 @@ class Role extends Model
     use BuilderWhenHelperTrait;
 
     protected $fillable = [
-        'id', 'name', 'description', 'enable_status'
+        'id', 
+        'name', 
+        'description', 
+        'status',
+        'approved_by',
+        'created_by',
+        'updated_by'
     ];
 
     protected $hidden = [
         'pivot'
     ];
 
+    /*
+    |--------------------------------------------------------------------------
+    | Events
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
+	
+    public function scopeApproved($q)
+    {
+        return $q->where('status', 'approved');
+    }
+
+    public function scopePending($q)
+    {
+        return $q->where('status', 'pending');
+    }
+
+    // public function scopeWhenSearch($query, $search)
+    // {
+    //     $query->when(filled($search), function ($query) use ($search) {
+    //         $query->where('name', 'LIKE', '%' . $search . '%');
+    //     });
+    // }
+    
     public function permissions()
     {
         return $this->belongsToMany(Permission::class, 'role_permissions');
@@ -27,11 +75,14 @@ class Role extends Model
         return $this->belongsToMany(User::class, 'user_roles')->withPivot(['user_id','role_id']);
     }
 
-    public function scopeWhenSearch($query, $search)
+    public function creator()
     {
-        $query->when(filled($search), function ($query) use ($search) {
-            $query->where('name', 'LIKE', '%' . $search . '%');
-        });
+        return $this->belongsTo(User::class, 'created_by', 'id');
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
     }
 
     public static function listAdmin($params)

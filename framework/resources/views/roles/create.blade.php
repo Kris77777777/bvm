@@ -117,7 +117,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    {!! Form::label('role', 'Role', ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                    {!! Form::label('role', 'Name', ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     {!! Form::text('role', null,['class' => 'form-control','required', 'v-model' => 'data.name']) !!}
                                 </div>
                             </div>
@@ -163,7 +163,7 @@
                         </div>
 
                         <div class="col-md-12 mt-4 mb-4">
-                            {!! Form::submit('Add Role', ['class' => 'btn btn-success', ':readonly' => '!button_submit', '@click' => 'button_submit = false']) !!}
+                            {!! Form::submit('Save', ['class' => 'btn btn-success', ':readonly' => '!button_submit', '@click' => 'button_submit = false']) !!}
                             <a href="{{ url('roles') }}"><button type="button" class="btn btn-secondary">Back</button></a>
                         </div>
                     </form>

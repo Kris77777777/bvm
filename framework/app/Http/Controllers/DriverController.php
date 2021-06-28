@@ -6,6 +6,7 @@ use DB;
 use Redirect;
 use Exception;
 use Validator;
+use Carbon\Carbon;
 use App\Core\DateLib;
 use App\Model\Driver;
 use App\Core\MediaLib;
@@ -52,14 +53,14 @@ class DriverController extends Controller
                 'order' => request('order'),
             ]);
 
-        $vehicles = VehicleModel::select('id', 'model')->get();
+        $vehicles = VehicleModel::select('id', 'model')->approved()->get();
 
 		return view("drivers.index", $index, compact('vehicles'));
     }
     
     public function create()
     {
-        $vehicles = VehicleModel::select('id', 'model', 'plate_number')->get();
+        $vehicles = VehicleModel::select('id', 'model', 'plate_number')->approved()->get();
         $types = config('license.types');
 
         return view('drivers.create', compact('vehicles', 'types'));
@@ -123,7 +124,7 @@ class DriverController extends Controller
                 $driver['is_pdf'] = true;
             }
         }
-        $vehicles = VehicleModel::select('id', 'model', 'plate_number')->get();
+        $vehicles = VehicleModel::select('id', 'model', 'plate_number')->approved()->get();
         $types = config('license.types');
         $driver['phone_numbers'] = DriverAdditionalInformation::where('Driver_id', $id)->where('type', 'phone')->get();
 
@@ -244,10 +245,10 @@ class DriverController extends Controller
             $data->update([
                 'is_approved' => $request->is_approved,
                 'approved_by' => auth()->user()->id,
-                'approved_at' => now()
+                'approved_at' => Carbon::now()
             ]);
 
-            session()->put('success', 'Update driver approve status successfully');
+            session()->put('success', 'Driver has been approved successfully');
             DB::commit();
 
             return redirect()->to('/drivers');

@@ -119,7 +119,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    {!! Form::label('role', 'Role', ['class' => 'form-label']) !!}<b style="color: red">*</b>
+                                    {!! Form::label('role', 'Name', ['class' => 'form-label']) !!}<b style="color: red">*</b>
                                     {!! Form::text('role', null,['class' => 'form-control','required', 'v-model' => 'data.name']) !!}
                                 </div>
                             </div>

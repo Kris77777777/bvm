@@ -703,4 +703,5 @@ return [
 	'arrived' => 'Arrived',
 	'in_progress' => 'Progressing',
 	'map' => 'Map',
+	'role' => 'Role',
 ];

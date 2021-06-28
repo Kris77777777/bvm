@@ -262,6 +262,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::put('/{id}', 'RoleController@update')->middleware('permission:role-update');
         Route::delete('/{id}', 'RoleController@destroy')->middleware('permission:role-delete');
         Route::post('/{id}/status', 'RoleController@updateStatus');
+        Route::post('/{id}/approve', 'RoleController@approve')->middleware('permission:role-approve');
     });
 
     Route::prefix('trip_issue')->group(function () {

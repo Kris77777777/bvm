@@ -13,13 +13,14 @@ class RoleController extends Controller
 {
     public function index()
     {
-        $data = Role::whenSearch(request('search'))
-                    ->whenWhere('enable_status', request('enable_status'))
+        $data = Role::when(filled(request('name')), function($query) {
+                        $query->where('name','LIKE', '%' . request('name') . '%');
+                    })
                     ->where('id', '<>', 1)
                     ->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
                     ->paginate(request('limit') ?? 15)
                     ->appends([
-                        'search' => request('search'),
+                        'name' => request('name'),
                         'sort' => request('sort'),
                         'order' => request('order'),
                     ]);
@@ -101,18 +102,19 @@ class RoleController extends Controller
 
             $role = Role::where('id', '<>', 1)->where('id', $id)->first();
 
-            if(!$role) return $this->fail('Role not found', 200);
+            if(!$role) return $this->fail('Role not found', 404);
 
             $role->permissions()->sync($request->permissions);
 
-            $role->update($request->only('name', 'description', 'enable_status'));
+            $request->merge(['status' => 'pending']);
+            $role->update($request->only('name', 'description', 'enable_status', 'status'));
 
             DB::commit();
 
             return $this->ok();
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->fail('Can not add role', 200);
+            return back()->withErrors('Can not delete role');
         }
     }
 
@@ -121,13 +123,44 @@ class RoleController extends Controller
         try {
             DB::beginTransaction();
 
-            Role::where('id', '<>', 1)->where('id', $id)->delete();
+            $role = Role::pending()->where('id', '<>', 1)->find($id);
+
+            if(!$role) {
+                return $this->showNotFound();
+            }
+            $role->delete();
 
             DB::commit();
             return redirect()->to('/roles');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors('Can not delete role');
+        }
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Role::find($id);
+
+            if(!$data) {
+                return $this->showNotFound();
+            }
+
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
+
+            session()->put('success', 'Role has been approved successfully');
+            DB::commit();
+
+            return redirect()->to('/roles');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return $this->fail($e->getMessage(), 500);
         }
     }
 }
