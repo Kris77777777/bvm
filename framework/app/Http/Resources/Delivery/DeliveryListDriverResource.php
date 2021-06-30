@@ -22,7 +22,8 @@ class DeliveryListDriverResource extends JsonResource
         $orders = OrderListResource::collection($this->orders);
         $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
         $distance = collect(json_decode(json_encode($orders)))->sum('distance');
-        $first_delivery = Delivery::where('status', '<>', config('delivery.status.completed'))->ownerDriver()->first();
+        $first_delivery = Delivery::where('status', '=', config('delivery.status.confirmed'))
+                ->ownerDriver()->first();
         if($first_delivery && $first_delivery->id == $this->id && $first_delivery->status == config('delivery.status.confirmed')) {
             $is_visible = true;
         }
