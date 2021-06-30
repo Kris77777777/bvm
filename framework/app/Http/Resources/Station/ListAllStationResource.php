@@ -20,7 +20,8 @@ class ListAllStationResource extends JsonResource
             'main_direction_id' => $this->main_route->id ?? '',
             'location_code' => $this->location_code ?? '',
             'name' => $this->name ?? '',
-            'location_direction' => $this->location_code.($this->main_route ? '-'. $this->main_route['name'] : '')
+            'location_direction' => $this->location_code.'-'.$this->name ?? ''
+            // 'location_direction' => $this->location_code.($this->main_route ? '-'. $this->main_route['name'] : '')
         ];
     }
 }

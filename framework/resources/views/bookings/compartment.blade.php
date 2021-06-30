@@ -3,7 +3,7 @@
         <thead class="table-success">
             <tr>
                 <th>No</th>
-                <th>Customer Location - Direction<span style="color: red">*</span></th>
+                <th>Code - Station Name<span style="color: red">*</span></th>
                 <th>Product<span style="color: red">*</span></th>
                 <th>Truck - Compartment - Amount<span style="color: red">*</span></th>
                 <th width="125px">Action</th>
