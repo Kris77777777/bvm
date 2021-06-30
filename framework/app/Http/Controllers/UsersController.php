@@ -22,25 +22,25 @@ class UsersController extends Controller {
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $search = request()->get('search');
-
         $sort=request()->get('sort');
 
         $q =User::where('deleted_at', null)
-            ->when(filled($search), function ($q) {
-
-                $q->where('name','LIKE', '%' . request()->get('search') . '%');
-
-            })->orderBy($order, request()->get('sort') ?? 'desc');
+            ->when(filled(request('name')), function ($q) {
+                $q->where('name','LIKE', '%' . request()->get('name') . '%');
+            })
+            ->when(filled(request('email')), function ($q) {
+                $q->where('email','LIKE', '%' . request()->get('email') . '%');
+            })
+            ->orderBy($order, request()->get('sort') ?? 'desc');
 
           $index['data']= $q->paginate(request('limit') ?? 15)
               ->appends([
-                  'search' => request('search'),
+                  'name' => request('name'),
+                  'email' => request('email'),
                   'sort' => request('sort'),
                   'order' => request('order'),
               ]);
 
-//		$index['data'] = User::whereUser_type("O")->orWhere('user_type', 'S')->orderBy('created_at', 'desc')->paginate(request('limit') ?? 15);
 		return view("users.index", $index);
 	}
 
@@ -55,7 +55,12 @@ class UsersController extends Controller {
 	}
 
 	public function destroy(Request $request) {
-		User::find($request->get('id'))->delete();
+        $user = User::where('id', '<>', 1)->find($request->id);
+        if(!$user) {
+            return $this->showNotFound();
+        }
+        $user->delete();
+
 		return redirect()->route('users.index');
 	}
 
@@ -122,6 +127,7 @@ class UsersController extends Controller {
             $user->group_id = $request->get("group_id");
             $user->module = serialize($request->get('module'));
             $user->manager_id = $request->manager_id;
+            $user->status = 'pending';
             $user->save();
 
             if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
@@ -157,4 +163,29 @@ class UsersController extends Controller {
         }
     }
 
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = User::find($id);
+
+            if(!$data) {
+                return $this->showNotFound();
+            }
+
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
+
+            session()->put('success', 'User has been approved successfully');
+            DB::commit();
+
+            return redirect()->to('/users');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->fail($e->getMessage(), 500);
+        }
+    }
 }

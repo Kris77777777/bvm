@@ -557,7 +557,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::delete('/{user}', 'UsersController@destroy')->middleware('permission:user-delete')->name('users.destroy');
         Route::get('/{user}/edit', 'UsersController@edit')->middleware('permission:user-update')->name('users.edit');
         Route::post('/change_password', 'UsersController@password_change');
-
+        Route::post('/{id}/approve', 'UsersController@approve')->middleware('permission:user-approve');
     });
 
     Route::group(['prefix' => 'maintenance'], function () {

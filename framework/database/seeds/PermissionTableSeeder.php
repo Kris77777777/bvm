@@ -307,7 +307,7 @@ class PermissionTableSeeder extends Seeder
         Permission::truncate();
         Module::find(1)->actions()->sync([1]);
         Module::find(2)->actions()->sync([1]);
-        Module::find(3)->actions()->sync([1,2,3,4]);
+        Module::find(3)->actions()->sync([1,2,3,4,9]); //User
         Module::find(4)->actions()->sync([1,2,3,4,9]); //Role
         Module::find(5)->actions()->sync([1,2,3,4]);
         Module::find(6)->actions()->sync([1,2,3,4,9]);

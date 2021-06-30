@@ -7,7 +7,7 @@
 
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ Hyvikk::get('app_name') }}</title>
-  <link rel="icon" href="{{ url('files/'.Hyvikk::get('icon_img')) }}" style="height: 75px;" type="image/png">
+  <link rel="icon" href="{{ asset('installer/img/favicon/favicon-16x16.png') }}" type="image/png">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
   <!-- Ionicons -->
@@ -27,12 +27,10 @@
   </script>
 
 </head>
-{{-- <body class="hold-transition login-page"  style="background-image: url('{{asset('filegs/background_img.jpg')}}'); background-repeat: no-repeat;
-        background-size: 100%;"> --}}
 <body class="login" style="background: url('{{ asset('assets/images/logo/banner.jpg')  }}') no-repeat center center fixed; background-size: cover;">
 <div class="login-box">
   <div class="login-logo">
-    <center> <img src="{{ url('files/'. Hyvikk::get('logo_img') ) }}" style="height: 100px;"/> </center>
+    <center> <img src="{{ asset('assets/images/logo/logo.png') }}" style="height: 100px;"/> </center>
   </div>
   <!-- /.login-logo -->
   <div class="card">

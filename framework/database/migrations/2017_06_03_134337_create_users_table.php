@@ -23,6 +23,10 @@ class CreateUsersTable extends Migration {
 			$table->string('user_type', 255)->nullable();
 			$table->integer('group_id')->nullable();
 			$table->string('api_token', 60)->unique();
+			$table->char('status', 15)->default('pending');
+            $table->unsignedBigInteger('approved_by')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
 			$table->rememberToken();
 			$table->nullableTimestamps();
 			$table->softDeletes();

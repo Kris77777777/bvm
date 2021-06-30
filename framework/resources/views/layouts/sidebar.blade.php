@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-success elevation-4">
     <!-- Brand Logo -->
     <a href="{{ url('/')}}" class="brand-link">
-        <img src="{{ url('files/'. Hyvikk::get('icon_img') ) }}" alt="Fleet Logo" class="brand-image"
+        <img src="{{ asset('assets/images/logo/logo.png') }}" alt="Fleet Logo" class="brand-image"
              style="opacity: .8">
         <span class="brand-text font-weight-light"><b>bvmpetroleum</b></span>{{--   {{  Hyvikk::get('app_name')  }}--}}
     </a>

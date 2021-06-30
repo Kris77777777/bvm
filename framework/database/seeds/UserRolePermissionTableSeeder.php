@@ -34,6 +34,7 @@ class UserRolePermissionTableSeeder extends Seeder
             'id' => 1,
             'name' => 'Master Admin',
             'email' => 'master@admin.com',
+            'status' => 'approved',
             'password' => bcrypt('password'),
             'deleted_at' => null
         ]);

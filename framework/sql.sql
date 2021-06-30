@@ -156,3 +156,9 @@ ALTER TABLE `vehicles` CHANGE `fuel_consumption_rate` `fuel_consumption_rate` DE
 
 /**==================== 16-06-2021 ================*/
 ALTER TABLE `orders` ADD `arrive_thirty_km_date` DATETIME NULL DEFAULT NULL AFTER `start_date`;
+
+/**==================== 30-06-2021 ================*/
+ALTER TABLE `users` ADD `status` CHAR(15) NOT NULL DEFAULT 'pending' AFTER `remember_token`, 
+    ADD `created_by` INT NULL DEFAULT NULL AFTER `status`, 
+    ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
+    ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;

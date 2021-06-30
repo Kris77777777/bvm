@@ -15,7 +15,16 @@ class User extends Authenticatable {
 	protected $table = "users";
 	protected $metaTable = 'users_meta'; //optional.
 	protected $fillable = [
-		'name', 'email', 'password', 'user_type', 'group_id', 'api_token',
+		'name', 
+		'email', 
+		'password', 
+		'user_type', 
+		'group_id', 
+		'api_token', 
+		'created_by',
+		'updated_by',
+		'approved_by',
+		'status'
 	];
 
 	protected $hidden = ['password', 'remember_token', 'api_token'];
@@ -23,6 +32,42 @@ class User extends Authenticatable {
 	protected function getMetaKeyName() {
 		return 'user_id'; // The parent foreign key
 	}
+
+	/*
+    |--------------------------------------------------------------------------
+    | Events
+    |--------------------------------------------------------------------------
+    */
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
+        });
+
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+	}
+
+	/*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
+	
+    public function scopeApproved($q)
+    {
+        return $q->where('status', 'approved');
+    }
+
+    public function scopePending($q)
+    {
+        return $q->where('status', 'pending');
+    }
+	
 	// public function get_detail() {
 	// 	return $this->hasOne("App\Model\UserMeta")->withTrashed();
 	// }
@@ -56,6 +101,16 @@ class User extends Authenticatable {
     {
         return $this->belongsToMany(Role::class, 'user_roles');
 	}
+
+	public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
+    }
 
     public static function listWhereHasPermission($module_slug, $action_slug, $user_ids = 'all')
     {
