@@ -161,7 +161,7 @@ class DeliveryController extends Controller
                 'expect_return_date' => checkValidDate($request->expect_return_date) ? DateLib::convertDateFromString($request->expect_return_date) : '',
                 'description' => $request->description,
                 'second_driver_id'=> $request->second_driver_id,
-                'second_driver_mission_allowance' => $request->second_driver_mission_allowance,
+                'second_driver_mission_allowance' => $request->second_driver_mission_allowance ?? 0,
                 'fuel_for_mission' => $request->fuel_for_mission,
                 'mission_allowance' => $request->mission_allowance,
                 'additional_fuel_for_mission' => $request->additional_fuel_for_mission,

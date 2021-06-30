@@ -19,7 +19,7 @@ new Vue({
             second_driver_id: '',
             driver_id: '',
             trip_order: 1,
-            second_driver_mission_allowance: '',
+            second_driver_mission_allowance: 0,
             fuel_for_mission: 0,
             additional_fuel_for_mission: 0,
             mission_allowance: 0,

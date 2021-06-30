@@ -20,7 +20,10 @@ class Booking extends Model
         'expect_delivery_date', 
         'note',
         'booking_date',
-        'phone_number'
+        'phone_number',
+        'created_by',
+        'updated_by',
+        'approved_by'
     ];
 
     protected $appends = [

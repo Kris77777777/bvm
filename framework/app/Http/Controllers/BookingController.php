@@ -31,11 +31,10 @@ class BookingController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'bookings.created_at';
 
-        $data = Booking::select('*', 'bookings.id as id')
+        $data = Booking::select('bookings.*', 'bookings.id as id')
                             ->join('customers', 'customers.id', 'bookings.customer_id')
                             ->when(filled(request('search')), function ($q) {
                                 $q->whereHas('customer', function ($query) {
-
                                     $query->where('name','LIKE', '%' . request()->get('search') . '%');
 
                                 });
