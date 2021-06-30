@@ -13,7 +13,7 @@
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('fleet.product')
+                    <h3 class="card-title">@lang('fleet.products')
                         @if(checkUserPermission($user_per, 'product-create'))
                             <a href="{{url('product/create')}}" class="btn btn-warning pull-right">
                             <i class="fa fa-plus"></i> @lang('fleet.add') @lang('fleet.product')
@@ -83,7 +83,13 @@
                                     onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.product_name')</th>
                                 <th>QTY</th>
                                 <th>@lang('fleet.description')</th>
+                                <th>@lang('fleet.created_at')</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['product-update', 'product-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -97,6 +103,26 @@
                                 <td class="td">{{$row->name}}</td>
                                 <td class="td">{{number_format($row->qty,'2','.',',')}}</td>
                                 <td class="td">{{$row->description}}</td>
+                                <td class="td">{{formatDateTime($row->created_at)}}</td>
+                                <td class="td">{{ $row->creator->name ?? 'N/A'}}</td>
+                                <td class="td">{{ $row->approver->name ?? 'N/A'}}</td>
+                                <td class="td">
+                                    @if(checkUserPermission($user_per, 'product-approve'))
+                                        @if($row->status == 'approved')
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">@lang('fleet.approve')</button>
+                                        @endif
+                                    @else 
+                                        @if($row->status == 'approved')
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
+                                    @endif
+                                    @include('products.approve')
+                                </td>
+                                @if(checkUserPermissionOr($user_per, ['product-update', 'product-delete']))
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
@@ -105,30 +131,31 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
-                                   @if(checkUserPermission($user_per, 'product-update'))
-                                       <a class="dropdown-item" href="{{ url('/product/'.$row->id.'/edit')}}"><span
-                                                   aria-hidden="true"
-                                                   class="fa fa-edit"
-                                                   style="color: #f0ad4e;"></span>
-                                                   @lang('fleet.edit')
-                                       </a>
-                                   @endif
-                                   @if(checkUserPermission($user_per, 'product-delete'))
-                                       <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
-                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                       style="color: #dd4b39"></span>
-                                                                       @lang('fleet.delete')
-                                       </a>
-                                   @endif
+                                            @if(checkUserPermission($user_per, 'product-update'))
+                                                <a class="dropdown-item" href="{{ url('/product/'.$row->id.'/edit')}}"><span
+                                                            aria-hidden="true"
+                                                            class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span>
+                                                            @lang('fleet.edit')
+                                                </a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'product-delete') && $row->status == 'pending')
+                                                <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
+                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                style="color: #dd4b39"></span>
+                                                                                @lang('fleet.delete')
+                                                </a>
+                                            @endif
 
-                                    {!! Form::open(['url' => 'product/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
+                                            {!! Form::open(['url' => 'product/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
 
-                                    {!! Form::hidden("id",$row->id) !!}
+                                            {!! Form::hidden("id",$row->id) !!}
 
-                                    {!! Form::close() !!}
+                                            {!! Form::close() !!}
                                         </div>
                                     </div>
                                 </td>
+                                @endif
                             </tr>
                         @empty
                             <tr>

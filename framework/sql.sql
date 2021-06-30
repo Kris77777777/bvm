@@ -162,3 +162,8 @@ ALTER TABLE `users` ADD `status` CHAR(15) NOT NULL DEFAULT 'pending' AFTER `reme
     ADD `created_by` INT NULL DEFAULT NULL AFTER `status`, 
     ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
     ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;
+
+ALTER TABLE `products` 
+    ADD `created_by` INT NULL DEFAULT NULL AFTER `image`, 
+    ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
+    ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;

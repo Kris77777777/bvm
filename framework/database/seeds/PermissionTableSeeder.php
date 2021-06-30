@@ -316,7 +316,7 @@ class PermissionTableSeeder extends Seeder
         Module::find(9)->actions()->sync([1]); // Driver Log
         Module::find(10)->actions()->sync([1,2,3,4]);
         Module::find(11)->actions()->sync([1,2,3,4,9,8]);// Booking
-        Module::find(12)->actions()->sync([1,2,3,4]);
+        Module::find(12)->actions()->sync([1,2,3,4,9]); //Product
         Module::find(13)->actions()->sync([1,2,3,14,8,9,20,21]);//Delivery
         Module::find(14)->actions()->sync([1,2,3,4,9]); //Trip Issue
         Module::find(15)->actions()->sync([1,2,3,4]);

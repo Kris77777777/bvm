@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use DB;
 use App\Core\MediaLib;
 use App\Model\Product;
 use Illuminate\Http\Request;
@@ -116,6 +117,32 @@ class ProductController extends Controller
         } catch (Exception $exception) {
             report($exception);
             return $this->fail($e->getMessage());
+        }
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $data = Product::find($id);
+
+            if(!$data) {
+                return $this->showNotFound();
+            }
+
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
+
+            session()->put('success', 'Product has been approved successfully');
+            DB::commit();
+
+            return redirect()->to('/product');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            session()->put('error', $e->getMessage());
         }
     }
 

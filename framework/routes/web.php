@@ -231,6 +231,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/update', 'ProductController@update')->middleware('permission:product-update')->name('product.update');
         Route::delete('/{id}', 'ProductController@destroy')->middleware('permission:product-delete')->name('product.delete');
         Route::get('/list', 'ProductController@list');
+        Route::post('/{id}/approve', 'ProductController@approve')->middleware('permission:product-approve');
 
         Route::prefix('balance')->group(function () {
             Route::post('/store', 'ProductBalanceController@store')->middleware('permission:product-inventory-create');

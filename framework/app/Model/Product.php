@@ -23,7 +23,10 @@ class Product extends Model
         'booked_qty',
         'mission_qty',
         'total_booked_qty',
-        'price'
+        'price',
+        'created_by',
+		'updated_by',
+		'approved_by',
     ];
 
     /*
@@ -36,15 +39,14 @@ class Product extends Model
     {
         parent::boot();
 
-        // static::updating(function ($table) {
-        //     $table->status = 'pending';
-        // });
-
-        static::creating(function ($table) {
-            $table->status = 'pending';
+        static::updating(function ($table) {
+            $table->updated_by = auth()->user()->id ?? null;
         });
 
-    }
+        static::creating(function ($table) {
+            $table->created_by = auth()->user()->id ?? null;
+        });
+	}
 
     /*
     |--------------------------------------------------------------------------
@@ -74,6 +76,16 @@ class Product extends Model
     public function reserve_stock_histories()
     {
         return $this->hasMany(ReserveStockHistory::class, 'product_id', 'id');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
+    }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
     }
 
     /**

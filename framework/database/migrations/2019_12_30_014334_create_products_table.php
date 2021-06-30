@@ -25,6 +25,9 @@ class CreateProductsTable extends Migration
             $table->text('description')->nullable();
             $table->char('status', 15)->default('pending');
             $table->string('image')->nullable();
+            $table->unsignedBigInteger('approved_by')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });
