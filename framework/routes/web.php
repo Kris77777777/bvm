@@ -587,6 +587,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::post('/update', 'StationTypeController@update')->middleware('permission:station-type-update');
         Route::delete('/{id}', 'StationTypeController@destroy')->middleware('permission:station-type-delete');
         Route::get('/{id}/edit', 'StationTypeController@edit')->middleware('permission:station-type-update');
+        Route::post('/{id}/approve', 'StationTypeController@approve')->middleware('permission:station-type-approve');
     });
 
     Route::group(['prefix' => 'maintenance_vendor'], function () {

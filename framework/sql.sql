@@ -167,3 +167,10 @@ ALTER TABLE `products`
     ADD `created_by` INT NULL DEFAULT NULL AFTER `image`, 
     ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
     ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;
+
+/**==================== 01-07-2021 ================*/
+ALTER TABLE `station_type` 
+    ADD `status` CHAR(15) NOT NULL DEFAULT 'pending' AFTER `noted`, 
+    ADD `created_by` INT NULL DEFAULT NULL AFTER `status`, 
+    ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
+    ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;
