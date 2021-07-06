@@ -19,15 +19,18 @@ class DirectionController extends Controller
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $data=Direction::when(filled(request('name')), function ($q) {
-
+        $data = Direction::when(filled(request('name')), function ($q) {
             $q->where('name','LIKE', '%' . request()->get('name') . '%');
-
-        })->orderBy($order, request('sort') ?? 'desc')
+        })
+        ->when(filled(request('region')), function ($q) {
+            $q->where('region','LIKE', '%' . request()->get('region') . '%');
+        })
+        ->orderBy($order, request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15)
             ->appends([
                 'name' => request('name'),
+                'region' => request('region'),
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
@@ -80,11 +83,14 @@ class DirectionController extends Controller
             if(!$direction) {
                 return $this->showNotFound();
             }
+            $request->merge(['status' => 'pending']);
+
             $direction->update($request->only(
                 'name', 
                 'main_route_id',
                 'region',
-                'description'
+                'description',
+                'status'
             ));
 
             DB::commit();
@@ -103,7 +109,35 @@ class DirectionController extends Controller
             return $this->showNotFound();
         }
         $direction->delete();
+        session()->put('success', 'Route has been deleted');
 
         return redirect('direction');
+    }
+
+    public function approve(Request $request, $id)
+    {
+        try {
+            \DB::beginTransaction();
+
+            $data = Direction::find($id);
+
+            if(!$data) {
+                return $this->showNotFound();
+            }
+
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
+
+            session()->put('success', 'Route has been approved successfully');
+            \DB::commit();
+
+            return redirect()->to('/direction');
+        } catch (\Exception $e) {
+            \DB::rollBack();
+
+            return back()->with('error', $e->getMessage());
+        }
     }
 }

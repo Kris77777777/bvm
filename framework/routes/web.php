@@ -221,6 +221,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/{id}/edit', 'DirectionController@edit')->middleware('permission:direction-update');
         Route::post('/update', 'DirectionController@update')->middleware('permission:direction-update');
         Route::delete('/{id}', 'DirectionController@destroy')->middleware('permission:direction-delete');
+        Route::post('/{id}/approve', 'DirectionController@approve')->middleware('permission:direction-approve');
     });
 
     Route::prefix('product')->group(function () {

@@ -19,6 +19,10 @@ class CreateDirectionsTable extends Migration
             $table->string('name');
             $table->string('region')->nullable();
             $table->text('description')->nullable();
+            $table->char('status', 15)->default('pending');
+            $table->unsignedBigInteger('approved_by')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

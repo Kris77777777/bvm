@@ -55,11 +55,11 @@ class StationController extends Controller
 
     public function create()
     {
-        $station_types = StationType::select('id', 'name')->get();
+        $station_types = StationType::approved()->select('id', 'name')->get();
         $premise_types = PremiseType::select('id', 'name')->get();
-        $routes = Direction::select('id', 'name')->get();
-        $customers = Customer::select('id', 'name', 'customer_no')->get();
-        $products = Product::select('id', 'name')->get();
+        $routes = Direction::approved()->select('id', 'name')->get();
+        $customers = Customer::approved()->select('id', 'name', 'customer_no')->get();
+        $products = Product::approved()->select('id', 'name')->get();
         $provinces = Province::select('id', 'name', 'code')->get();
         $districts = District::select('id', 'name', 'province_id', 'code')->get();
         $communes = Commune::select('id', 'name', 'district_id', 'code')->get();
@@ -126,11 +126,11 @@ class StationController extends Controller
             return $this->showNotFound();
         }
 
-        $station_types = StationType::select('id', 'name')->get();
+        $station_types = StationType::approved()->select('id', 'name')->get();
         $premise_types = PremiseType::select('id', 'name')->get();
-        $routes = Direction::select('id', 'name')->get();
-        $customers = Customer::select('id', 'name', 'customer_no')->get();
-        $products = Product::select('id', 'name')->get();
+        $routes = Direction::approved()->select('id', 'name')->get();
+        $customers = Customer::approved()->select('id', 'name', 'customer_no')->get();
+        $products = Product::approved()->select('id', 'name')->get();
         $provinces = Province::select('id', 'name', 'code')->get();
         $districts = District::select('id', 'name', 'province_id', 'code')->get();
         $communes = Commune::select('id', 'name', 'district_id', 'code')->get();

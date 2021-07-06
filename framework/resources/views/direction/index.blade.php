@@ -81,7 +81,6 @@
                         </div>
                     </div>
                     
-                    <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
@@ -92,7 +91,13 @@
                             <th>@lang('fleet.region')</th>
                             <th>@lang('fleet.main_road')</th>
                             <th>@lang('fleet.description')</th>
-                            <th>Action</th>
+                            <th>@lang('fleet.created_at')</th>
+                            <th>@lang('fleet.created_by')</th>
+                            <th>@lang('fleet.approved_by')</th>
+                            <th>@lang('fleet.approve')</th>
+                            @if(checkUserPermissionOr($user_per, ['direction-update', 'direction-delete']))
+                            <th>@lang('fleet.action')</th>
+                            @endif
                         </tr>
                         </thead>
                         <tbody>
@@ -103,6 +108,26 @@
                                <td class="td">{{$direction->region ?? ''}}</td>
                                <td class="td">{{$direction->main_route->name ?? ''}}</td>
                                <td class="td">{{$direction->description ?? ''}}</td>
+                               <td class="td">{{formatDateTime($direction->created_at)}}</td>
+                                <td class="td">{{ $direction->creator->name ?? 'N/A'}}</td>
+                                <td class="td">{{ $direction->approver->name ?? 'N/A'}}</td>
+                                <td class="td">
+                                    @if(checkUserPermission($user_per, 'direction-approve'))
+                                        @if($direction->status == 'approved')
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$direction->id}}">@lang('fleet.approve')</button>
+                                        @endif
+                                    @else 
+                                        @if($direction->status == 'approved')
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
+                                    @endif
+                                    @include('direction.approve')
+                                </td>
+                                @if(checkUserPermissionOr($user_per, ['direction-update', 'direction-delete']))
                                <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
@@ -119,12 +144,15 @@
                                                             @lang('fleet.edit')
                                                 </a>
                                             @endif
-                                            @if(checkUserPermission($user_per, 'direction-delete'))
+                                            @if(checkUserPermission($user_per, 'direction-delete') && $direction->status == 'pending')
                                                 <a class="dropdown-item" href="" data-id="{{$direction->id}}"
                                                     data-toggle="modal"
-                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                                style="color: #dd4b39"></span>
-                                                                                @lang('fleet.delete')
+                                                    data-target="#myModal">
+                                                    <span class="fa fa-trash" 
+                                                        aria-hidden="true"
+                                                        style="color: #dd4b39">
+                                                    </span>
+                                                        @lang('fleet.delete')
                                                 </a>
                                             @endif
 
@@ -136,6 +164,7 @@
                                         </div>
                                     </div>
                                 </td>
+                                @endif
                             </tr>
                             @empty
                                 <tr>

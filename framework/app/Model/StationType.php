@@ -34,6 +34,22 @@ class StationType extends Model
             $table->created_by = auth()->user()->id ?? null;
         });
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Scopes
+    |--------------------------------------------------------------------------
+    */
+	
+    public function scopeApproved($q)
+    {
+        return $q->where('status', 'approved');
+    }
+
+    public function scopePending($q)
+    {
+        return $q->where('status', 'pending');
+    }
     
     /*
     |--------------------------------------------------------------------------
