@@ -12,11 +12,7 @@ class VendorRequest extends FormRequest {
 	 * @return bool
 	 */
 	public function authorize() {
-		if (Auth::user()->user_type == "S" || Auth::user()->user_type == "O") {
-			return true;
-		} else {
-			abort(404);
-		}
+		return true;
 	}
 
 	/**
@@ -27,11 +23,8 @@ class VendorRequest extends FormRequest {
 	public function rules() {
 		return [
 			'name' => 'required',
-			'type' => 'required',
-			'phone' => 'required',
+			'phone_number' => 'required|unique:vendors,phone_number,'.$this->id.',id,deleted_at,NULL',
 			'address1' => 'required',
-			'email' => 'nullable|unique:vendors',
-//			'city' => 'required',
 		];
 	}
 }

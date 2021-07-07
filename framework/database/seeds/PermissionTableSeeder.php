@@ -326,7 +326,7 @@ class PermissionTableSeeder extends Seeder
         Module::find(19)->actions()->sync([1,2,3,4]);
         Module::find(20)->actions()->sync([1,2,3,4,12,9]);//vehicle-inspection
         Module::find(21)->actions()->sync([1,2,3,4]);
-        Module::find(22)->actions()->sync([1,2,3,4]);
+        Module::find(22)->actions()->sync([1,2,3,4,9]); // Vendor
         Module::find(23)->actions()->sync([1,2,3,4]);
         Module::find(24)->actions()->sync([1,2,3,4]);
         Module::find(25)->actions()->sync([1,2,3,4]);

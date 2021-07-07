@@ -87,5 +87,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/trip_issue/create','dist/js/trip_issue')
     .js('resources/assets/js/trip_issue/edit','dist/js/trip_issue')
 
+    //Vendor
+    .js('resources/assets/js/vendors/create','dist/js/vendors')
+    .js('resources/assets/js/vendors/edit','dist/js/vendors')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

@@ -477,8 +477,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::resource('/work_order', 'WorkOrdersController');
-    Route::resource('/vendors', 'VendorController');
-//    Route::resource('/fuel', 'FuelController');
     Route::resource('/bookings', 'BookingsController');
     Route::resource('/expense', 'ExpenseController');
     Route::resource('/expensecategories', 'ExpenseCategories');
@@ -589,6 +587,16 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::delete('/{id}', 'StationTypeController@destroy')->middleware('permission:station-type-delete');
         Route::get('/{id}/edit', 'StationTypeController@edit')->middleware('permission:station-type-update');
         Route::post('/{id}/approve', 'StationTypeController@approve')->middleware('permission:station-type-approve');
+    });
+
+    Route::group(['prefix' => 'vendors'], function () {
+        Route::get('/', 'VendorController@index')->middleware('permission:vendor-read')->name('vendors.index');
+        Route::post('/create', 'VendorController@store')->middleware('permission:vendor-create')->name('vendors.store');
+        Route::get('/create', 'VendorController@create')->middleware('permission:vendor-create')->name('vendors.create');
+        Route::post('/update', 'VendorController@update')->middleware('permission:vendor-update')->name('vendors.update');
+        Route::delete('/{id}', 'VendorController@destroy')->middleware('permission:vendor-delete')->name('vendors.destroy');
+        Route::get('/{id}/edit', 'VendorController@edit')->middleware('permission:vendor-update')->name('vendors.edit');
+        Route::post('/{id}/approve', 'VendorController@approve')->middleware('permission:vendor-approve');
     });
 
     Route::group(['prefix' => 'maintenance_vendor'], function () {

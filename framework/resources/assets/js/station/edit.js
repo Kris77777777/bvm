@@ -32,12 +32,12 @@ new Vue({
                     });
                 }
             }).catch(error => {
-                if(error.response.data.message.location_code) [
+                if(error.response.data.message.location_code) {
                     this.errors.add({
                         field: 'location_code',
                         msg: error.response.data.message.location_code[0]
                     })
-                ]                
+                }             
             });
         },
         submit() {            

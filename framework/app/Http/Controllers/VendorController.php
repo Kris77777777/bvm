@@ -1,12 +1,13 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Requests\VendorRequest;
-use App\Model\Province;
-use App\Model\Vendor;
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Input;
+use App\Model\Vendor;
+use App\Core\MediaLib;
+use App\Model\Province;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Http\Requests\VendorRequest;
 
 class VendorController extends Controller {
 	public function index() {
@@ -15,15 +16,17 @@ class VendorController extends Controller {
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
-        $index['data'] = Vendor::when(filled(request('search')), function ($q) {
-
-            $q->where('name','LIKE', '%' . request()->get('search') . '%');
-
-        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
-
+        $index['data'] = Vendor::when(filled(request('name')), function ($q) {
+            $q->where('name','LIKE', '%' . request()->get('name') . '%');
+		})
+		->when(filled(request('phone_number')), function ($q) {
+            $q->where('phone_number', 'LIKE', '%' . request()->get('phone_number') . '%');
+		})
+		->orderBy($order ?? created_at, request('sort') ?? 'desc')
             ->paginate(request('limit') ?? 15)
             ->appends([
-                'search' => request('search'),
+				'name' => request('name'),
+				'phone_number' => request('phone_number'),
                 'sort' => request('sort'),
                 'order' => request('order'),
             ]);
@@ -32,83 +35,102 @@ class VendorController extends Controller {
 	}
 
 	public function create() {
-		$vendor_types = Vendor::orderBy("name")->groupBy("type")->get()->pluck("type")->toArray();
-		array_push($vendor_types, "Machinaries", "Fuel", "Parts", "Add New");
-		$vendor_types = array_unique($vendor_types);
-		$provinces=Province::all();
 		
-		return view('vendors.create', compact("vendor_types","provinces"));
-	}
-
-	private function upload_file($file, $field, $id) {
-		$destinationPath = './uploads'; // upload path
-		$extension = $file->getClientOriginalExtension();
-		$fileName1 = Str::uuid() . '.' . $extension;
-
-		$file->move($destinationPath, $fileName1);
-
-		$x = Vendor::find($id)->update([$field => $fileName1]);
-
+		return view('vendors.create');
 	}
 
 	public function store(VendorRequest $request) {
+		try{
+            $vendor = Vendor::create([
+                'name' => $request->name,
+                'phone_number' => $request->phone_number,
+                'email' => $request->email ?? null,
+                'website' => $request->website ?? null,
+                'address1' => $request->address1 ?? null,
+				'address2' => $request->address2 ?? null,
+				'description' => $request->description ?? null,
+            ]);
 
-		$form_data = $request->all();
-		unset($form_data['photo']);
-		unset($form_data['udf']);
-		$id = Vendor::create($form_data)->id;
+            if(filled($request->image)) {
+				$vendor->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
+			}
+
+            return $this->ok($vendor);
+        }catch(\Exception $e) {
+            return $this->fail($e->getMessage());
+        }
+	}
+
+	public function edit($id) 
+	{
 		$vendor = Vendor::find($id);
-		$vendor->udf = serialize($request->get('udf'));
-		$vendor->save();
-		if (Input::hasFile('photo') && Input::file('photo')->isValid()) {
-			$this->upload_file(Input::file('photo'), "photo", $id);
-		}
-		return redirect()->route('vendors.index');
+		if(!$vendor) return $this->showNotFound();
+		$vendor->image = asset($vendor->image);
 
+		return view("vendors.edit", compact('vendor'));
 	}
 
-	public function edit($id) {
-		$index['data'] = Vendor::whereId($id)->first();
-		$vendor_types = Vendor::orderBy("name")->groupBy("type")->get()->pluck("type")->toArray();
-		array_push($vendor_types, "Machinaries", "Fuel", "Parts");
-		$index['vendor_types'] = array_unique($vendor_types);
-		$index['udfs'] = unserialize($index['data']->udf);
-		$index['provinces']=Province::all();
-		return view("vendors.edit", $index);
-	}
+	public function update(VendorRequest $request) {
+	    try{
+			$vendor = Vendor::find($request->id);
+			if(!$vendor) return $this->showNotFound();
 
-	public function update(Request $request) {
-	    $request->validate([
-            'name' => 'required',
-            'type' => 'required',
-            'phone' => 'required',
-            'address1' => 'required',
-            'email' => 'nullable|unique:vendors,email,' .$request->get("id"),
-//            'city' => 'required',
-        ]);
-//		$vendor = $request->get('id');
-		$vendor = Vendor::find($request->get("id"));
-		$vendor->name = $request->get('name');
-		$vendor->type = $request->get('type');
-		$vendor->website = $request->get('website');
-		$vendor->note = $request->get('note');
-		$vendor->phone = $request->get('phone');
-		$vendor->address1 = $request->get('address1');
-		$vendor->address2 = $request->get('address2');
-//		$vendor->city = $request->get('city');
-		$vendor->province = $request->get('province');
-		$vendor->email = $request->get('email');
-		// $vendor->photo = $request->get('photo');
-		$vendor->udf = serialize($request->get('udf'));
-		$vendor->save();
-		if (Input::hasFile('photo') && Input::file('photo')->isValid()) {
-			$this->upload_file(Input::file('photo'), "photo", $vendor->id);
-		}
-		return redirect()->route('vendors.index');
+            $vendor->update([
+                'name' => $request->name,
+                'phone_number' => $request->phone_number,
+                'email' => $request->email ?? null,
+                'website' => $request->website ?? null,
+                'address1' => $request->address1 ?? null,
+				'address2' => $request->address2 ?? null,
+				'description' => $request->description ?? null,
+				'status' => 'pending'
+            ]);
+
+            if(filled($request->image)) {
+				$vendor->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
+			}
+
+            return $this->ok($vendor);
+        }catch(\Exception $e) {
+            return $this->fail($e->getMessage());
+        }
 	}
 
 	public function destroy(Request $request) {
-		Vendor::find($request->get('id'))->delete();
+		$vendor = Vendor::find($request->id);
+		if(!$vendor) return $this->showNotFound();
+		$vendor->delete();
+
+		session()->put('success', 'Vendor has been deleted.');
+
 		return redirect()->route('vendors.index');
 	}
+
+	public function approve(Request $request, $id)
+    {
+        try {
+            \DB::beginTransaction();
+
+            $data = Vendor::find($id);
+
+            if(!$data) return $this->showNotFound();
+
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
+
+            session()->put('success', 'Vendor has been approved successfully');
+            \DB::commit();
+
+            return redirect()->to('/vendors');
+        } catch (\Exception $e) {
+			\DB::rollBack();
+			return back()->with('error', $e->getMessage());
+        }
+    }
 }
