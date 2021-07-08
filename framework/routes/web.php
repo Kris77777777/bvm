@@ -348,7 +348,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
 
     Route::get('vehicle-reviews', 'VehiclesController@vehicle_review_index')->name('vehicle_reviews')->middleware('permission:vehicle-inspection-read');
     Route::get('vehicle-review/{id}/edit', 'VehiclesController@review_edit')->middleware('permission:vehicle-inspection-update');
-    Route::get('driver-logs', 'VehiclesController@driver_logs')->middleware('permission:driver-log-read');
+    Route::get('driver-logs', 'DriverLogController@driver_logs')->middleware('permission:driver-log-read');
     Route::get('work_order/logs', 'WorkOrdersController@logs');
     //maps
     Route::get('single-driver/{id}', 'DriversController@single_driver');

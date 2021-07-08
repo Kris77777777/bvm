@@ -6,11 +6,13 @@ use Auth;
 use Input;
 use Redirect;
 // use App\Model\AcquisitionModel;
+use Carbon\Carbon;
 use App\Model\User;
 use App\Core\DateLib;
-use App\Model\Driver;
 // use App\Model\InsuranceModel;
+use App\Model\Driver;
 use App\Core\MediaLib;
+use App\Model\Delivery;
 use App\Model\FuelModel;
 use App\Model\Compartment;
 use App\Model\VehicleModel;
@@ -83,32 +85,6 @@ class VehiclesController extends Controller {
 		$users = User::get();
 
 		return view("vehicles.index", $index, compact('users'));
-	}
-
-	public function driver_logs() {
-         $only_columns = ['vehicles.license_plate','drivers.name'];
-
-        $order = in_array(request('order'), $only_columns) ? request('order') : 'driver_logs.created_at';
-        $data=DriverLogsModel::select('*', 'driver_logs.id as id')
-            ->join('vehicles', 'vehicles.id', 'driver_logs.vehicle_id')
-            ->join('drivers', 'drivers.id', 'driver_logs.driver_id')
-            ->with('vehicle','driver')
-            ->when(filled(request('search')), function ($q) {
-                $q->whereHas('vehicle', function ($query) {
-
-                    $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
-
-                });
-            })
-            ->orderBy($order, request('sort') ?? 'desc')
-            ->paginate(15)
-            ->appends([
-                'search' => request('search'),
-                'sort' => request('sort'),
-                'order' => request('order'),
-            ]);
-
-		return view('vehicles.driver_logs', compact('data'));
 	}
 
 	public function create()
@@ -352,6 +328,25 @@ class VehiclesController extends Controller {
 			
             $data->update($request->only('travel_status'));
 
+            $delivery = Delivery::where('vehicle_id', $data->id)
+                        ->where('status', config('delivery.status.completed'))
+                        ->latest()->first();
+
+            if($delivery) {
+                DriverLogsModel::create([
+                    'driver_id' => $delivery->driver_id,
+                    'vehicle_id' => $data->id,
+                    'from_type_id' => $delivery->id,
+                    'from_type' => Delivery::class,
+                    'date' => Carbon::now(),
+                    'description' => replaceAttributes(config('driver_log.template.arrive_in_parking'), [
+                        ':driver_name' => Driver::find($delivery->driver_id)->name,
+                        ':vehicle_model' => $data->model.'-'.$data->plate_number,
+                        ':delivery_id' => $delivery->id
+                    ])
+                ]);
+            }
+            
 			DB::commit();
 			
             return redirect()->route('vehicles.index')->with('success', 'This Vehicle has been arrived in parking.');

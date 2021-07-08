@@ -4,11 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use DB;
 use Exception;
+use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Order;
 use App\Model\Driver;
+use App\Model\Station;
 use App\Model\Customer;
+use App\Model\Delivery;
 use App\Core\NotificationLib;
+use App\Model\DriverLogsModel;
 
 class OrderController extends ApiController
 {
@@ -37,6 +41,20 @@ class OrderController extends ApiController
                     'note' => request('note')
                 ]);
             }
+
+            DriverLogsModel::create([
+                'driver_id' => auth()->user()->id,
+                'vehicle_id' => Delivery::find($delivery_id)->vehicle_id ?? null,
+                'from_type_id' => $delivery_id,
+                'from_type' => Delivery::class,
+                'date' => Carbon::now(),
+                'description' => replaceAttributes(config('driver_log.template.arrive_station'), [
+                    ':driver_name' => auth()->user()->name,
+                    ':station_name' => Station::find($station_id)->name ?? '',
+                    ':delivery_id' => $delivery_id
+                ])
+            ]);
+
             //Send notification
             $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
             if($user_ids->isNotEmpty()) {
@@ -85,6 +103,20 @@ class OrderController extends ApiController
                     'note' => request('note')
                 ]);
             }
+
+            DriverLogsModel::create([
+                'driver_id' => auth()->user()->id,
+                'vehicle_id' => Delivery::find($delivery_id)->vehicle_id ?? null,
+                'from_type_id' => $delivery_id,
+                'from_type' => Delivery::class,
+                'date' => Carbon::now(),
+                'description' => replaceAttributes(config('driver_log.template.offload'), [
+                    ':driver_name' => auth()->user()->name,
+                    ':station_name' => Station::find($station_id)->name ?? '',
+                    ':delivery_id' => $delivery_id
+                ])
+            ]);
+
             //Send notification
             $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
             if($user_ids->isNotEmpty()) {
@@ -133,6 +165,19 @@ class OrderController extends ApiController
                     'note' => request('note')
                 ]);
             }
+
+            DriverLogsModel::create([
+                'driver_id' => auth()->user()->id,
+                'vehicle_id' => Delivery::find($delivery_id)->vehicle_id ?? null,
+                'from_type_id' => $delivery_id,
+                'from_type' => Delivery::class,
+                'date' => Carbon::now(),
+                'description' => replaceAttributes(config('driver_log.template.complete_offload'), [
+                    ':driver_name' => auth()->user()->name,
+                    ':station_name' => Station::find($station_id)->name ?? '',
+                    ':delivery_id' => $delivery_id
+                ])
+            ]);
 
             //Send notification
             $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);

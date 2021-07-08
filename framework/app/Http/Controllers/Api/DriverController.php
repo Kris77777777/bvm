@@ -12,6 +12,7 @@ use App\Model\Station;
 use App\Model\Delivery;
 use Illuminate\Http\Request;
 use App\Core\NotificationLib;
+use App\Model\DriverLogsModel;
 use App\Http\Resources\Order\OrderListResource;
 use App\Http\Resources\Driver\DriverMobileResource;
 use App\Http\Requests\Api\Driver\Profile\DriverUpdateLocationRequest;
@@ -112,6 +113,19 @@ class DriverController extends ApiController
             ->where('delivery_id', $delivery_id)->update([
                 'arrive_thirty_km_date' => Carbon::now()
             ]);
+
+        DriverLogsModel::create([
+            'driver_id' => auth()->user()->id,
+            'vehicle_id' => Delivery::find($delivery_id)->vehicle_id ?? null,
+            'from_type_id' => $delivery_id,
+            'from_type' => Delivery::class,
+            'date' => Carbon::now(),
+            'description' => replaceAttributes(config('driver_log.template.arrive_30km'), [
+                ':driver_name' => auth()->user()->name,
+                ':station_name' => $station->name ?? '',
+                ':delivery_id' => $delivery_id
+            ])
+        ]);
 
         //Send to admin
         $user_ids = User::getIdsWhereHasPermission('notification', 'delivery');

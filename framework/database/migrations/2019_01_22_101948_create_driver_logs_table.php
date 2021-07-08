@@ -14,6 +14,7 @@ class CreateDriverLogsTable extends Migration {
 		Schema::create('driver_logs', function (Blueprint $table) {
 			$table->increments('id');
 			$table->integer('driver_id');
+			$table->integer('vehicle_id')->nullable();
 			$table->integer('from_type_id');
 			$table->string('from_type');
 			$table->text('description')->nullable();

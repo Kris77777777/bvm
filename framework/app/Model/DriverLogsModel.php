@@ -7,13 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 class DriverLogsModel extends Model {
 
 	protected $table = 'driver_logs';
-	protected $fillable = ['driver_id', 'vehicle_id', 'date'];
+	protected $fillable = [
+		'driver_id', 
+		'vehicle_id', 
+		'date',
+		'from_type_id',
+		'from_type',
+		'description'
+	];
 
 	function vehicle() {
-		return $this->hasOne("App\Model\VehicleModel", "id", "vehicle_id")->withTrashed();
+		return $this->hasOne(VehicleModel::class, "id", "vehicle_id")->withTrashed();
 	}
 
 	function driver() {
-		return $this->hasOne("App\Model\User", "id", "driver_id")->withTrashed();
+		return $this->hasOne(Driver::class, "id", "driver_id")->withTrashed();
 	}
 }

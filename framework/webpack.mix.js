@@ -91,5 +91,8 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/vendors/create','dist/js/vendors')
     .js('resources/assets/js/vendors/edit','dist/js/vendors')
 
+    //Driver log
+    .js('resources/assets/js/driver_log/index','dist/js/driver_log')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

@@ -467,7 +467,7 @@ return [
 	'delete_vehicle' => 'Delete Vehicle',
 	'make' => 'Vehicle Maker',
 	'model' => 'Vehicle Model',
-	'type' => 'Vehicle Type',
+	'type' => 'Type',
 	'vehicle_year' => 'Vehicle Manufacturing Year',
 	'result' => 'Search Result',
 	'engine' => 'Vehicle Engine Type',

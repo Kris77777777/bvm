@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use DB;
 use Exception;
+use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Driver;
 use App\Model\Station;
 use App\Model\Delivery;
 use App\Core\NotificationLib;
+use App\Model\DriverLogsModel;
 use App\Http\Resources\Delivery\DeliveryListDriverResource;
 use App\Http\Resources\Delivery\DeliveryShowDriverResource;
 use App\Http\Resources\Delivery\ShowDeliveryStationResource;
@@ -108,6 +110,18 @@ class DeliveryController extends ApiController
                 'user_type' => Driver::class,
                 'message' => 'delivery.start_delivery'
             ]);
+            
+            DriverLogsModel::create([
+                'driver_id' => $delivery->driver_id,
+                'vehicle_id' => $delivery->vehicle_id,
+                'from_type_id' => $id,
+                'from_type' => Delivery::class,
+                'date' => Carbon::now(),
+                'description' => replaceAttributes(config('driver_log.template.start_delivery'), [
+                    ':driver_name' => auth()->user()->name,
+                    ':delivery_id' => $id
+                ])
+            ]);
 
             $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
             if($user_ids->isNotEmpty()) {
@@ -158,6 +172,18 @@ class DeliveryController extends ApiController
 
             $delivery->compartments()->update([
                 'is_booked' => false
+            ]);
+
+            DriverLogsModel::create([
+                'driver_id' => $delivery->driver_id,
+                'vehicle_id' => $delivery->vehicle_id,
+                'from_type_id' => $id,
+                'from_type' => Delivery::class,
+                'date' => Carbon::now(),
+                'description' => replaceAttributes(config('driver_log.template.complete_delivery'), [
+                    ':driver_name' => auth()->user()->name,
+                    ':delivery_id' => $id
+                ])
             ]);
 
             $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->id);
