@@ -388,7 +388,6 @@ class DeliveryController extends Controller
 
     public function update($id, DeliveryStoreRequest $request)
     {
-        dd('ss');
         try {
             DB::beginTransaction();
 
