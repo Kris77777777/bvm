@@ -62,6 +62,7 @@ const driver = new Vue({
                  });
                 }
             }).catch(error => {
+                let that = this
                 var errors = error.response.data.errors
                 if(errors) {
                     for(let key in errors) {

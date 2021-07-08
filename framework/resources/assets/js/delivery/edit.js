@@ -57,7 +57,13 @@ new Vue({
                     window.location.replace('/delivery');
                 } else {
                     let msg = ''
-                    msg = res.data.message.selected_orders ? res.data.message.selected_orders[0] : res.data.message
+                    if(res.data.message.trip_order) {
+                        msg = res.data.message.trip_order.toString()
+                    }else if(res.data.message.selected_orders)
+                        msg = res.data.message.selected_orders.toString()
+                    else {
+                        msg = res.data.message
+                    }
                     $.confirm({
                         title: 'Message!',
                         content: msg,
@@ -149,6 +155,10 @@ new Vue({
             second_drivers() {
                 if(this.data.driver_id == this.data.second_driver_id) this.data.second_driver_id = ''
                 return drivers.filter(driver => driver.id != this.data.driver_id)
+            },
+
+            total_fuel_mission() {
+                return parseFloat(this.data.fuel_for_mission) + parseFloat(this.data.additional_fuel_for_mission)
             }
         },
 
@@ -179,9 +189,5 @@ new Vue({
                 }
             }
         },
-
-        'data.product_id': function() {
-            if(this.data.product_id == '') this.data.fuel_for_mission = 0
-        }
     }
 });

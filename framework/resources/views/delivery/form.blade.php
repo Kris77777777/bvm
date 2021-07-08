@@ -185,6 +185,7 @@
 
     <div class="col-md-6">
         <label class="form-label" for="product">Product
+            <span style="color: red" v-if="total_fuel_mission > 0">*</span>
         </label>
         <single-select
             id="product"
@@ -195,6 +196,7 @@
             name="product"
             placeholder="Select Product"
             track-by="id"
+            v-validate="total_fuel_mission > 0 ? 'required' : ''"
             :custom-label-fields="['name']"
         ></single-select>
 

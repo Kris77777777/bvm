@@ -74,9 +74,15 @@ new Vue({
                 if(res.data.success) {
                     window.location.replace('/delivery');
                 } else {
+                    var msg = ''
+                    if(res.data.message.trip_order) {
+                        msg = res.data.message.trip_order.toString()
+                    }else {
+                        msg = res.data.message
+                    }
                     $.confirm({
                         title: 'Message!',
-                        content: res.data.message,
+                        content: msg,
                         type: 'orange',
                         typeAnimated: true,
                         buttons: {
@@ -89,7 +95,7 @@ new Vue({
             }).catch(err => {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Can not delivery!',
+                    content: 'Oop! Something went wrong.',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -163,6 +169,9 @@ new Vue({
         second_drivers() {
             if(this.data.driver_id == this.data.second_driver_id) this.data.second_driver_id = ''
             return drivers.filter(driver => driver.id != this.data.driver_id)
+        },
+        total_fuel_mission() {
+            return parseFloat(this.data.fuel_for_mission) + parseFloat(this.data.additional_fuel_for_mission)
         }
     },
 

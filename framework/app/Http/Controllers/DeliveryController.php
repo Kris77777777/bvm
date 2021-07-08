@@ -234,20 +234,6 @@ class DeliveryController extends Controller
                 'message' => 'delivery.created'
             ]);
 
-            $user_ids = User::getIdsWhereHasPermission('notification', 'delivery', auth()->user()->manager_id);
-            if($user_ids->isNotEmpty()) {
-                $data = [
-                    'title' => [
-                        'en' => 'New Delivery'
-                    ],
-                    'message' => [
-                        'en' => 'New Delivery Requested from ' . auth()->user()->name
-                    ]
-                ];
-
-                // NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'delivery', $delivery->id);
-            }
-
             DB::commit();
             return $this->ok();
         } catch (Exception $e) {
@@ -402,6 +388,7 @@ class DeliveryController extends Controller
 
     public function update($id, DeliveryStoreRequest $request)
     {
+        dd('ss');
         try {
             DB::beginTransaction();
 

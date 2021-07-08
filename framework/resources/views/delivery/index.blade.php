@@ -160,7 +160,6 @@
                         </div>
                     </div>
 
-                    <br>
                     <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr>
