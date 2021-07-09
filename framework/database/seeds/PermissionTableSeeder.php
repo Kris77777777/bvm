@@ -271,6 +271,12 @@ class PermissionTableSeeder extends Seeder
                 'slug' => 'compartment',
                 'enable_status' => 1,
             ],
+            [
+                'sort' => 164, //43
+                'category' => 'Repair Issue',
+                'slug' => 'repair-issue',
+                'enable_status' => 1,
+            ],
         ]);
 
         /**
@@ -345,5 +351,6 @@ class PermissionTableSeeder extends Seeder
         Module::find(40)->actions()->sync([1, 2, 3, 4,9]); //Station type
         Module::find(41)->actions()->sync([1, 2, 4, 9, 13]); // Product reserve history
         Module::find(42)->actions()->sync([1, 3, 2, 4, 9]); // Compartment
+        Module::find(43)->actions()->sync([1, 3, 2, 4, 9]); // Repair Issue
     }
 }

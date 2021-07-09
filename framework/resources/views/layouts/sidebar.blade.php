@@ -242,7 +242,7 @@
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fas fa-truck"></i>
                             <p>
-                                Delivery
+                                @lang('menu.deliveries')
                                 <i class="right fa fa-angle-left mt-2"></i>
                             </p>
                         </a>
@@ -253,7 +253,7 @@
                                         class="nav-link @if(Request::is('delivery*')) active @endif">
                                         <i class="fas fa-truck nav-icon"></i>
                                         <p>
-                                            Delivery
+                                            @lang('menu.deliveries')
                                         </p>
                                     </a>
                                 </li>
@@ -264,7 +264,7 @@
                                         class="nav-link @if(Request::is('trip_issue*')) active @endif">
                                         <i class="nav-icon fa fa-wrench" aria-hidden="true"></i>
                                         <p>
-                                            Trip Issue
+                                            @lang('menu.trip_issues')
                                         </p>
                                     </a>
                                 </li>
@@ -286,29 +286,18 @@
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fas fa-map-marker-alt" style='font-size:24px'></i>
                             <p>
-                                @lang('fleet.location_management')
+                                @lang('menu.locations')
                                 <i class="right fa fa-angle-left mt-3"></i>
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            <!-- @if(checkUserPermission($user_per,'location-read'))
-                                <li class="nav-item has-treeview">
-                                    <a href="{{url('location')}}"
-                                       class="nav-link  @if(Request::is('location*')) active @endif">
-                                        <i class="nav-icon fa fa-map-marker"></i>
-                                        <p>
-                                            Location Division
-                                        </p>
-                                    </a>
-                                </li>
-                            @endif -->
                             @if(checkUserPermission($user_per,'station-read'))
                                 <li class="nav-item has-treeview">
                                     <a href="{{url('station')}}"
                                        class="nav-link @if(Request::is('station*') && !(Request::is('station_type*'))) active @endif">
                                         <i class="nav-icon fa fa-fire" aria-hidden="true"></i>
                                         <p>
-                                            Stations
+                                            @lang('menu.stations')
                                         </p>
                                     </a>
                                 </li>
@@ -319,7 +308,7 @@
                                        class="nav-link @if(Request::is('station_type*')) active @endif">
                                         <i class="nav-icon fa fa-fire" aria-hidden="true"></i>
                                         <p>
-                                            Station Type
+                                            @lang('menu.station_type')
                                         </p>
                                     </a>
                                 </li>
@@ -330,8 +319,7 @@
                                        class="nav-link @if(Request::is('direction*')) active @endif">
                                         <i class="nav-icon fa fa-road"></i>
                                         <p>
-                                            {{-- @lang('menu.direction') --}}
-                                            Route
+                                            @lang('menu.route')
                                         </p>
                                     </a>
                                 </li>
@@ -340,8 +328,8 @@
                     </li>
                 @endif
 
-                @if(checkUserPermissionOr($user_per, ['maintenance-read','maintenance-type-read','maintenance-create']))
-                    @if(Request::is('maintenance*'))
+                @if(checkUserPermissionOr($user_per, ['maintenance-read','repair-issue-read']))
+                    @if(Request::is('maintenance*') || Request::is('repair_issue*') )
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -350,7 +338,7 @@
                         @php($active="")
                     @endif
 
-                    <!-- <li class="nav-item has-treeview {{$class}}">
+                    <li class="nav-item has-treeview {{$class}}">
                         <a href="#" class="nav-link {{$active}}">
                             <i class="nav-icon fa fa-cogs" style='font-size:24px'></i>
                             <p>
@@ -364,25 +352,25 @@
                                     <a href="{{ url('maintenance') }}"
                                        class="nav-link @if((Request::is('maintenance*')) && !(Request::is('maintenance_type*'))) active @endif">
                                         <i class="fa fa-cogs nav-icon"></i>
-                                        <p>@lang('fleet.manage_maintenance')</p>
+                                        <p>@lang('menu.maintenances')</p>
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per, 'maintenance-type-read'))
+                            @if(checkUserPermission($user_per, 'repair-issue-read'))
                                 <li class="nav-item has-treeview">
-                                    <a href="{{url('maintenance_type')}}"
-                                       class="nav-link  @if(Request::is('maintenance_type*')) active @endif">
+                                    <a href="{{url('repair_issue')}}"
+                                       class="nav-link  @if(Request::is('repair_issue*')) active @endif">
                                         <i class="nav-icon fa fa-cubes"></i>
                                         <p>
-                                            Maintenance Type
+                                            @lang('menu.repair_issues')
                                         </p>
                                     </a>
                                 </li>
                             @endif
                         </ul>
-                    </li> -->
+                    </li>
 
-                    @if(checkUserPermission($user_per,'maintenance-read'))
+                    <!-- @if(checkUserPermission($user_per,'maintenance-read'))
                         <li class="nav-item has-treeview @if(request()->is('maintenance*')) menu-open @endif">
                             <a href="{{ url('maintenance')}}"
                                 class="nav-link @if(Request::is('maintenance') || Request::is('maintenance/*')) active @endif">
@@ -391,7 +379,7 @@
                                     @lang('menu.maintenances')</p>
                             </a>
                         </li>
-                    @endif
+                    @endif -->
                 @endif
 
             @if(checkUserPermissionOr($user_per, ['inspection-question-read', 'inspection-question-group-read', 'vehicle-inspection-read', 'daily-inspection-read', 'daily-inspection-question-read']))
@@ -409,7 +397,7 @@
                                 <a href="{{ url('vehicle-inspection')}}"
                                    class="nav-link @if(Request::is('vehicle-inspection*')) active @endif">
                                     <i class="fa fa-briefcase nav-icon"></i>
-                                    <p>@lang('fleet.vehicle_inspection')</p>
+                                    <p>@lang('menu.vehicle_inspections')</p>
                                 </a>
                             </li>
                         @endif
@@ -452,7 +440,7 @@
                             <a href="{{ route('vendors.index') }}"
                                 class="nav-link @if((Request::is('vendors*'))) active @endif">
                                 <i class="fa fa-cube nav-icon"></i>
-                                <p>@lang('fleet.manage_vendor')</p>
+                                <p>@lang('menu.vendors')</p>
                             </a>
                         </li>
                     @endif

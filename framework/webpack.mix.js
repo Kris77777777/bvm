@@ -94,5 +94,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Driver log
     .js('resources/assets/js/driver_log/index','dist/js/driver_log')
 
+    // Repair Issue
+    .js('resources/assets/js/repair_issue/create','dist/js/repair_issue')
+    .js('resources/assets/js/repair_issue/edit','dist/js/repair_issue')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

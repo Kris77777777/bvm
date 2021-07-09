@@ -570,13 +570,14 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::post('/{id}/approve', 'MaintenanceController@approve')->middleware('permission:maintenance-update');
     });
 
-    Route::group(['prefix' => 'maintenance_type'], function () {
-        Route::get('/', 'MaintenanceTypeController@index')->middleware('permission:maintenance-type-read')->name('maintenance_type.index');
-        Route::get('/create','MaintenanceTypeController@create')->middleware('permission:maintenance-type-create')->name('maintenance_type.create');
-        Route::post('/', 'MaintenanceTypeController@store')->middleware('permission:maintenance-type-create')->name('maintenance_type.store');
-        Route::post('/update', 'MaintenanceTypeController@update')->middleware('permission:maintenance-type-update')->name('maintenance_type.update');
-        Route::delete('/{id}', 'MaintenanceTypeController@destroy')->middleware('permission:maintenance-type-delete')->name('maintenance_type.destroy');
-        Route::get('/{id}/edit', 'MaintenanceTypeController@edit')->middleware('permission:maintenance-type-update')->name('maintenance_type.edit');
+    Route::group(['prefix' => 'repair_issue'], function () {
+        Route::get('/', 'RepairIssueController@index')->middleware('permission:repair-issue-read')->name('repair_issue.index');
+        Route::get('/create','RepairIssueController@create')->middleware('permission:repair-issue-create')->name('repair_issue.create');
+        Route::post('/store', 'RepairIssueController@store')->middleware('permission:repair-issue-create')->name('repair_issue.store');
+        Route::post('/update', 'RepairIssueController@update')->middleware('permission:repair-issue-update')->name('repair_issue.update');
+        Route::delete('/{id}', 'RepairIssueController@destroy')->middleware('permission:repair-issue-delete')->name('repair_issue.destroy');
+        Route::get('/{id}/edit', 'RepairIssueController@edit')->middleware('permission:repair-issue-update')->name('repair_issue.edit');
+        Route::post('/{id}/approve', 'RepairIssueController@approve')->middleware('permission:repair-issue-approve');
     });
 
     Route::group(['prefix' => 'station_type'], function () {

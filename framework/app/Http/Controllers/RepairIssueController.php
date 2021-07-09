@@ -68,7 +68,7 @@ class RepairIssueController extends Controller
                 'title' => 'required'
             ]);
 
-            $repair_issue = RepairIssue::find($id);
+            $repair_issue = RepairIssue::find($request->id);
             if(!$repair_issue) {
                 return $this->showNotFound();
             }
@@ -94,12 +94,14 @@ class RepairIssueController extends Controller
             }
     
             $repair_issue->update([
-                'status' => 'approved'
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
             ]);
 
-            return redirect('/repair_issue')->with('success', 'This repair issue was approved successfully!');
-        }catch(Exception $e) {
-            return $this->fail($e->getMessage(), 500);
+            return redirect('/repair_issue')->with('success', 'This repair issue has been approved successfully');
+        }catch(\Exception $e) {
+
+            return back()->with('error', $e->getMessage());
         }
     }
 

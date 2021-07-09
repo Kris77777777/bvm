@@ -704,4 +704,5 @@ return [
 	'in_progress' => 'Progressing',
 	'map' => 'Map',
 	'role' => 'Role',
+	'repair_issue' => 'Repair Issue',
 ];

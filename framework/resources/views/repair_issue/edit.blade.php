@@ -38,7 +38,7 @@
 @endsection
 @section("script")
     <script>
-        // const states = <?php echo json_encode($states) ?>;
+        const data = <?php echo json_encode($repair_issue) ?>;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
     <script src="{{ url('framework/public'.mix('dist/js/repair_issue/edit.js')) }}"></script>

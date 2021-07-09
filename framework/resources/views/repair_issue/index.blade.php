@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("page-tile")
     <div class="page-title">
-        <i class="nav-icon fa fa-fire float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <i class="nav-icon fa fa-cubes float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.repair_issues')</h1>
     </div>
 @endsection
@@ -77,9 +77,9 @@
                             <th>No</th>
                             <th>@lang('fleet.title')</th>
                             <th>@lang('fleet.description')</th>
+                            <th>@lang('fleet.created_at')</th>
                             <th>@lang('fleet.created_by')</th>
                             <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approved_at')</th>
                             <th>@lang('fleet.approve')</th>
                             <th>@lang('fleet.action')</th>
                         </tr>
@@ -90,9 +90,9 @@
                                <td class="td">{{$data->firstItem()+$index}}</td>
                                <td class="td">{{$repair_issue->title ?? ''}}</td>
                                <td class="td">{{$repair_issue->description ?? ''}}</td>
+                               <td class="td">{{ formatDateTime($repair_issue->created_at) ?? null }}</td>
                                <td class="td">{{$repair_issue->creator->name ?? 'N/A'}}</td>
                                <td class="td">{{$repair_issue->approver->name ?? 'N/A'}}</td>
-                               <td class="td">{{ formatDateTime($repair_issue->created_at) ?? null }}</td>
                                <td class="td">
                                     @if(checkUserPermission($user_per, 'repair-issue-create'))
                                         @if($repair_issue->status == 'approved')
