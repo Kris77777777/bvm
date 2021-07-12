@@ -16,16 +16,16 @@ class CreateMaintenancesTable extends Migration
         Schema::create('maintenances', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('vehicle_id')->nullable();
-            $table->integer('km_reading')->nullable();
+            $table->integer('repair_issue_id')->nullable();
+            $table->integer('state_id')->nullable();
             $table->date('request_date')->nullable();
-            $table->date('full_payment_date')->nullable();
             $table->date('truck_broken_date')->nullable();
             $table->date('completed_date')->nullable();
             $table->string('status')->default('pending');
-            $table->text('note')->nullable();
-            $table->boolean('is_approve')->default(0);
-            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->text('description')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

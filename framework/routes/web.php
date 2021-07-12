@@ -562,9 +562,9 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
 
     Route::group(['prefix' => 'maintenance'], function () {
         Route::get('/', 'MaintenanceController@index')->middleware('permission:maintenance-read')->name('maintenance.index');
-        Route::post('/', 'MaintenanceController@store')->middleware('permission:maintenance-create')->name('maintenance.store');
+        Route::post('/store', 'MaintenanceController@store')->middleware('permission:maintenance-create')->name('maintenance.store');
         Route::get('/create', 'MaintenanceController@create')->middleware('permission:maintenance-create')->name('maintenance.create');
-        Route::patch('/{id}', 'MaintenanceController@update')->middleware('permission:maintenance-update')->name('maintenance.update');
+        Route::post('/update', 'MaintenanceController@update')->middleware('permission:maintenance-update')->name('maintenance.update');
         Route::delete('/{id}', 'MaintenanceController@destroy')->middleware('permission:maintenance-delete')->name('maintenance.destroy');
         Route::get('/{user}/edit', 'MaintenanceController@edit')->middleware('permission:maintenance-update')->name('maintenance.edit');
         Route::post('/{id}/approve', 'MaintenanceController@approve')->middleware('permission:maintenance-update');

@@ -17,9 +17,11 @@ class CreateMaintenanceVendorsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('maintenance_id');
             $table->unsignedBigInteger('vendor_id')->nullable();
-            $table->decimal('amount');
+            $table->decimal('unit_cost', 20,2);
             $table->text('note')->nullable();
-            $table->string('status')->default('pending');
+            $table->integer('number_of_unit')->default(1);
+            $table->decimal('total_amount', 20, 2)->default(0);
+            $table->string('reference', 255)->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

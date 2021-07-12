@@ -160,7 +160,7 @@
                                     <a href="{{ route('vehicles.index')}}"
                                         class="nav-link @if(Request::is('vehicles*')) active @endif">
                                         <i class="fa fa-truck nav-icon"></i>
-                                        <p>@lang('menu.manageVehicles')</p>
+                                        <p>@lang('menu.vehicles')</p>
                                     </a>
                                 </li>
                             @endif

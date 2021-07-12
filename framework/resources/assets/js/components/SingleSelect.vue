@@ -125,4 +125,13 @@
     .disabled {
         cursor: not-allowed;
     }
+
+    .multiselect__tags {
+        min-height: 30px !important;
+        height: 36px !important;
+    }
+
+    .multiselect__placeholder {
+        padding-top: 0px !important;
+    }
 </style>

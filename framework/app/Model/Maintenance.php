@@ -11,19 +11,15 @@ class Maintenance extends Model
 
     protected $fillable = [
         'vehicle_id', 
-        'km_reading', 
+        'state_id', 
+        'repair_issue_id',
         'request_date', 
-        'truck_broken_date', 
-        'full_payment_date', 
-        'completed_date', 
+        'truck_broken_date',
         'status', 
-        'note', 
-        'is_approve',
-        'deleted_at', 
+        'description', 
         'created_by',
         'updated_by', 
         'approved_by',
-        'expect_completed_date'
     ];
 
     protected static function boot()
@@ -41,7 +37,12 @@ class Maintenance extends Model
 
     public function scopeApproved($q)
     {
-        return $q->where('is_approve', 1);
+        return $q->where('status', 'approved');
+    }
+    
+    public function scopePending($q)
+    {
+        return $q->where('status', 'pending');
 	}
 	
 	public function approver(){
@@ -60,6 +61,16 @@ class Maintenance extends Model
     public function maintenance_vendors()
     {
         return $this->hasMany(MaintenanceVendor::class);
+    }
+
+    public function state()
+    {
+        return $this->belongsTo(MaintenanceState::class, 'state_id');
+    }
+
+    public function repair_issue()
+    {
+        return $this->belongsTo(RepairIssue::class, 'repair_issue_id');
     }
 
     public static function checkStatus($id)

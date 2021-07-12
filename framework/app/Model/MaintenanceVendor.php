@@ -10,21 +10,17 @@ class MaintenanceVendor extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'vendor_id', 'amount', 'note', 'status', 'maintenance_id'
+        'vendor_id', 
+        'maintenance_id',
+        'note', 
+        'unit_cost', 
+        'number_of_unit',
+        'total_amount',
+        'reference' 
     ];
-
-    public function maintenance_vendor_files()
-    {
-        return $this->hasMany(MaintenanceVendorFile::class);
-    }
 
     public function vendor()
     {
         return $this->belongsTo(Vendor::class);
-    }
-
-    public function maintenance_types()
-    {
-        return $this->belongsToMany(MaintenanceType::class, 'maintenance_vendor_types');
     }
 }

@@ -39,6 +39,9 @@
 @section("script")
     <script>
         const states = <?php echo json_encode($states) ?>;
+        const vendors = <?php echo json_encode($vendors) ?>;
+        const repair_issues = <?php echo json_encode($repair_issues) ?>;
+        const vehicles = <?php echo json_encode($vehicles) ?>;
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

@@ -7,6 +7,7 @@ use App\Model\User;
 use App\Core\DateLib;
 use App\Model\Vendor; 
 use App\Model\Maintenance;
+use App\Model\RepairIssue;
 use App\Model\VehicleModel;
 use Illuminate\Http\Request;
 use App\Core\NotificationLib;
@@ -23,191 +24,141 @@ class MaintenanceController extends Controller
 {
     public function index()
     {
-        // dd(Maintenance::find(25));
-//        $data = Maintenance::with('vehicle', 'maintenance_vendors.maintenance_vendor_files')->orderBy(request('order') ?? 'created_at', request('sort') ?? 'desc')
-//                            ->paginate(request('limit') ?? 15);
-
-        $only_columns = ['vehicles.license_plate'];
+        $only_columns = ['vehicles.plate_number'];
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'maintenances.created_at';
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
 
         $data = Maintenance::select('*', 'maintenances.id as id')
-                        // ->join('vehicles', 'vehicles.id', 'maintenances.vehicle_id')
-                        ->with('vehicle','maintenance_vendors.maintenance_vendor_files', 'creator')
-                        ->when(filled(request('search')), function ($q) {
+                        ->with('vehicle','approver', 'state', 'creator', 'repair_issue')
+                        ->when(filled(request('plate_number')), function ($q) {
                             $q->whereHas('vehicle', function ($query) {
-
-                                $query->where('license_plate','LIKE', '%' . request()->get('search') . '%');
-
+                                $query->where('plate_number','LIKE', '%' . request()->get('plate_number') . '%');
                             });
+                        })
+                        ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                            $q->whereBetween('request_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
                         })
                         ->orderBy($order, request('sort') ?? 'desc')
                         ->paginate(15)
                         ->appends([
-                            'search' => request('search'),
+                            'plate_number' => request('plate_number'),
+                            'from_date' => $from_date,
+                            'to_date' => $to_date,
                             'sort' => request('sort'),
                             'order' => request('order'),
                         ]);
+        $query_string = request()->input();
 
-        return view('maintenance.index', compact('data'));
+        return view('maintenance.index', compact('data', 'query_string'));
     }
 
     public function create()
     {
-        $vehicles=VehicleModel::whereHas('vehicle_inspections', function ($query) {
-            $query->where('status', 'approved');
-        })
-            ->orwhereHas('daily_inspections', function ($query) {
-            $query->where('status', 'approved');
-        })->get();
-        $vendors = Vendor::all('id', 'name');
-
-        $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);
-
-        $daily_inspections = DailyInspection::whereNotNull('approved_by')->doesntHave('maintenance_inspection')->get(['id', 'vehicle_id']);
-
-        $maintenance_types = MaintenanceType::all('id', 'name');
+        $vehicles = VehicleModel::approved()->get();
+        $vendors = Vendor::approved()->get();
+        $repair_issues = RepairIssue::approved()->get();
         $states = MaintenanceState::get();
 
         return view('maintenance.create', compact(
                     'vendors', 
-                    'vehicles', 
-                    'maintenance_types', 
-                    'vehicle_inspections', 
+                    'vehicles',
+                    'repair_issues',
                     'states'
                 ));
     }
 
     public function store(Request $request)
     {
-        DB::beginTransaction();
-        $data = [
-            'vehicle_id' => $request->vehicle_id,
-//            'km_reading'=> $request->km_reading,
-            'request_date'=> DateLib::getDateFromString($request->request_date),
-            'truck_broken_date'=> DateLib::getDateFromString($request->truck_broken_date),
-            'full_payment_date'=> DateLib::getDateFromString($request->full_payment_date),
-            'completed_date'=> DateLib::getDateFromString($request->completed_date),
-            'expect_completed_date'=> DateLib::getDateFromString($request->expect_completed_date),
-            'note'=>$request->note
-        ];
-
-        if($maintenance = Maintenance::withTrashed()->where('id', $request->maintenance_id)->whereDate('deleted_at', now()->format('Y-m-d'))->first()) {
-            $maintenance->update($data + [
-                'deleted_at' => null
+        try{
+            DB::beginTransaction();
+            $data = Maintenance::create([
+                'vehicle_id' => $request->vehicle_id,
+                'state_id'=> $request->state_id,
+                'repair_issue_id' => $request->repair_issue_id,
+                'request_date' => checkValidDate($request->request_date) ? DateLib::convertDateFromString($request->request_date) : null,
+                'truck_broken_date'=> checkValidDate($request->truck_broken_date) ? DateLib::convertDateFromString($request->truck_broken_date) : null,
+                'description' => $request->description
             ]);
-        } else {
-            $maintenance = Maintenance::create($data);
+    
+            if(filled($request->maintenance_vendors)) {
+                foreach($request->maintenance_vendors as $item) {
+                    MaintenanceVendor::create([
+                        'vendor_id' => $item['vendor_id'], 
+                        'maintenance_id' => $data->id,
+                        'unit_cost' => $item['unit_cost'], 
+                        'number_of_unit' => $item['number_of_unit'],
+                        'note' => $item['note'], 
+                        'total_amount' => $item['total_amount'],
+                        'reference' => $item['reference'] ? generateReference($item['reference']) : null
+                    ]);
+                }
+            }
+    
+            DB::commit();
+            return $this->ok($data);
+        }catch(\Exception $e) {
+            return $this->fail($e->getMessage());
         }
 
-        foreach($request->inspection_ids ?? [] as $item) {
-            $data = explode('-', $item);
-
-            MaintenanceInspection::create([
-                'maintenance_id' => $maintenance->id,
-                'inspection_id' => $data[1],
-                'inspection_type' => $data[0] == 'DI' ? DailyInspection::class : VehicleInspection::class
-            ]);
-        }
-
-        $user_ids = User::getIdsWhereHasPermission('notification', 'maintenance', auth()->user()->manager_id);
-        if($user_ids->isNotEmpty()) {
-            $data = [
-                'title' => [
-                    'en' => 'New Maintenance'
-                ],
-                'message' => [
-                    'en' => 'New Maintenance Requested from ' . auth()->user()->name
-                ]
-            ];
-
-            NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'maintenance', $maintenance->id);
-        }
-
-        DB::commit();
-
-        return redirect()->to('/maintenance')->with('success', 'This Maintenance has Created Successfully!');
     }
 
     public function edit($id)
     {
-        $data = Maintenance::findOrFail($id);
+        $data = Maintenance::with('maintenance_vendors')->find($id);
+        if(!$data) return $this->showNotFound();
 
-        $data->inspection_ids = MaintenanceInspection::where('maintenance_id', $data->id)->get()->pluck('value_id')->toArray();
+        $vehicles = VehicleModel::approved()->get();
+        $vendors = Vendor::approved()->get();
+        $repair_issues = RepairIssue::approved()->get();
+        $states = MaintenanceState::get();
 
-        $maintenance_vendors = MaintenanceVendor::with(['maintenance_vendor_files', 'maintenance_types'])
-                                ->where('maintenance_id', $id)
-                                ->get(['id', 'vendor_id', 'amount', 'note', 'status'])
-                                ->map(function ($item) {
-                                    $item->maintenance_type_ids = $item->maintenance_types->pluck('id');
-                                    unset($item->maintenance_types);
-                                    return $item;
-                                });
-
-        $vendors = Vendor::all('id', 'name');
-
-        $maintenance_types = MaintenanceType::all('id', 'name');
-
-        $vehicle_inspections = VehicleInspection::whereNotNull('approved_by')
-                                ->whereDoesntHave('maintenance_inspection', function ($q) use ($data) {
-                                    $q->where('maintenance_id', '<>', $data->id);
-                                })
-                                ->get(['id', 'vehicle_id']);
-
-        $daily_inspections = DailyInspection::whereNotNull('approved_by')
-                                ->whereDoesntHave('maintenance_inspection', function ($q) use ($data) {
-                                    $q->where('maintenance_id', '<>', $data->id);
-                                })
-                                ->get(['id', 'vehicle_id']);
-
-//        $vehicles = VehicleModel::all('id', 'license_plate');
-        $vehicles=VehicleModel::has('vehicle_inspections')->orHas('daily_inspections')->get();
-
-
-        NotificationUser::read('maintenance', $data->id);
-
-        return view('maintenance.edit', compact('data', 'maintenance_vendors', 'vendors', 'vehicles', 'maintenance_types', 'vehicle_inspections', 'daily_inspections'));
+        return view('maintenance.edit', compact('data', 
+            'vendors', 
+            'vehicles', 
+            'states',
+            'repair_issues'));
     }
 
-    public function update($id, Request $request)
+    public function update(Request $request)
     {
-        DB::beginTransaction();
-        $maintenance = Maintenance::find($id);
+        try{
+            \DB::beginTransaction();
+            $maintenance = Maintenance::find($request->id);
 
-        if(!$maintenance) back()->withInput()->withErrors('Maintenance not found');
+            if(!$maintenance) return $this->showNotFound();
 
-        $maintenance->update([
-                'vehicle_id'=>$request->vehicle_id,
-//                'km_reading'=>$request->km_reading,
-                'request_date'=> DateLib::getDateFromString($request->request_date),
-                'truck_broken_date'=> DateLib::getDateFromString($request->truck_broken_date),
-                'full_payment_date'=> DateLib::getDateFromString($request->full_payment_date),
-                'completed_date'=> DateLib::getDateFromString($request->completed_date),
-                'expect_completed_date'=> DateLib::getDateFromString($request->expect_completed_date),
-                'note'=>$request->note
-        ]);
+            $maintenance->update([
+                'vehicle_id' => $request->vehicle_id,
+                'state_id'=> $request->state_id,
+                'repair_issue_id' => $request->repair_issue_id,
+                'request_date' => checkValidDate($request->request_date) ? DateLib::convertDateFromString($request->request_date) : null,
+                'truck_broken_date'=> checkValidDate($request->truck_broken_date) ? DateLib::convertDateFromString($request->truck_broken_date) : null,
+                'description' => $request->description
+            ]);
 
-        $maintenance_inspection_ids = [];
-        foreach($request->inspection_ids ?? [] as $item) {
-            $data = explode('-', $item);
-
-            $type = $data[0] == 'DI' ? DailyInspection::class : VehicleInspection::class;
-            $maintenance_inspection = MaintenanceInspection::where('maintenance_id', $maintenance->id)->where('inspection_id', $data[1])->where('inspection_type', $type)->first();
-
-            if(!$maintenance_inspection) {
-                $maintenance_inspection = MaintenanceInspection::create([
-                    'maintenance_id' => $maintenance->id,
-                    'inspection_id' => $data[1],
-                    'inspection_type' => $type
-                ]);
+            if(filled($request->maintenance_vendors)) {
+                MaintenanceVendor::where('maintenance_id', $maintenance->id)->delete();                
+                foreach($request->maintenance_vendors as $item) {
+                    MaintenanceVendor::create([
+                        'vendor_id' => $item['vendor_id'], 
+                        'maintenance_id' => $maintenance->id,
+                        'unit_cost' => $item['unit_cost'], 
+                        'number_of_unit' => $item['number_of_unit'],
+                        'note' => $item['note'], 
+                        'total_amount' => $item['total_amount'],
+                        'reference' => $item['reference'] ? generateReference($item['reference']) : null
+                    ]);
+                }
             }
 
-            $maintenance_inspection_ids[] = $maintenance_inspection->id;
+            \DB::commit();
+
+            return $this->ok($maintenance);
+        }catch(\Exception $e) {
+            return $this->fail($e->getMessage());
         }
-
-        MaintenanceInspection::where('maintenance_id', $maintenance->id)->whereNotIn('id', $maintenance_inspection_ids)->delete();
-
-        DB::commit();
 
         return redirect()->to('/maintenance')->with('success', 'This Maintenance has Updated Successfully!');
     }
@@ -215,18 +166,19 @@ class MaintenanceController extends Controller
     public function approve(Request $request, $id)
     {
         try {
-            DB::beginTransaction();
+            \DB::beginTransaction();
 
             $data = Maintenance::findOrFail($id);
 			
-            $data->update($request->only('is_approve') + [
-				'approved_by' => auth()->user()->id
-			]);
+            $data->update([
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
+            ]);
 
-            DB::commit();
-            return redirect('/maintenance')->with('success', 'This Maintenance has Approved!');
+            \DB::commit();
+            return redirect('/maintenance')->with('success', 'This Maintenance has been Approved successfull');
         } catch (\Exception $e) {
-            DB::rollBack();
+            \DB::rollBack();
             return self::fail($e->getMessage(), 500);
         }
     }
@@ -234,14 +186,16 @@ class MaintenanceController extends Controller
     public function destroy($id)
     {
         try {
-            DB::beginTransaction();
+            \DB::beginTransaction();
 
             Maintenance::where('id', $id)->delete();
 
-            DB::commit();
+            MaintenanceVendor::where('maintenance_id', $id)->delete();
+
+            \DB::commit();
             return redirect()->to('/maintenance')->with('success', 'This Maintenance has Deleted Successfully!');
-        } catch (Exception $e) {
-            DB::rollBack();
+        } catch (\Exception $e) {
+            \DB::rollBack();
             return back()->withErrors('Can not delete maintenance');
         }
     }
