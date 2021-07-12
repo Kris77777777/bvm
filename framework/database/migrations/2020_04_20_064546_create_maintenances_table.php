@@ -20,7 +20,6 @@ class CreateMaintenancesTable extends Migration
             $table->integer('state_id')->nullable();
             $table->date('request_date')->nullable();
             $table->date('truck_broken_date')->nullable();
-            $table->date('completed_date')->nullable();
             $table->string('status')->default('pending');
             $table->text('description')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
