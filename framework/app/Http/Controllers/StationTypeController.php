@@ -1,6 +1,5 @@
 <?php
 
-use DB;
 namespace App\Http\Controllers;
 use App\Model\StationType;
 use Illuminate\Http\Request;
@@ -85,7 +84,7 @@ class StationTypeController extends Controller
             }
 
             return redirect('/station_type');
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             report($exception);
             return back();
         }
