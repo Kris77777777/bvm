@@ -11,7 +11,7 @@ class CreateSettingsTable extends Migration {
 			$table->increments('id');
 			$table->string('label', 255);
 			$table->string('name', 255)->unique();
-			$table->longText('value');
+			$table->longText('value')->nullable();
 			$table->nullableTimestamps();
 			$table->softDeletes();
 

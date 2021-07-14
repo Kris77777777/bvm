@@ -180,3 +180,7 @@ ALTER TABLE `directions`
     ADD `created_by` INT NULL DEFAULT NULL AFTER `status`, 
     ADD `updated_by` INT NULL DEFAULT NULL AFTER `created_by`, 
     ADD `approved_by` INT NULL DEFAULT NULL AFTER `updated_by`;
+
+/**==================== 14-07-2021 ================*/
+ALTER TABLE `settings` CHANGE `value` `value` LONGTEXT CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
+
