@@ -95,6 +95,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Driver log
     .js('resources/assets/js/driver_log/index','dist/js/driver_log')
 
+    //Setting
+    .js('resources/assets/js/setting/general','dist/js/setting')
+
     // Repair Issue
     .js('resources/assets/js/repair_issue/create','dist/js/repair_issue')
     .js('resources/assets/js/repair_issue/edit','dist/js/repair_issue')

@@ -1,37 +1,43 @@
 <?php
 namespace App\Http\Controllers;
 // use App\Http\Requests\SettingsRequest;
-use App\Mail\RenewDrivingLicence;
-use App\Mail\RenewInsurance;
-use App\Mail\RenewRegistration;
-use App\Mail\RenewVehicleLicence;
-use App\Mail\ServiceReminder;
+use Auth;
+use Cache;
+use Input;
+use Storage;
+use Firebase;
+use Redirect;
+use Exception;
+use App\Model\User;
+use PushNotification;
+use App\Core\MediaLib;
+use App\Model\Settings;
 use App\Model\ApiSettings;
 use App\Model\EmailContent;
 use App\Model\FareSettings;
-use App\Model\ServiceReminderModel;
-use App\Model\Settings;
-use App\Model\User;
 use App\Model\VehicleModel;
-use App\Model\VehicleTypeModel;
-use Auth;
-use Cache;
-use Exception;
-use Firebase;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use Input;
-use PushNotification;
-use Redirect;
-use Storage;
+use App\Mail\RenewInsurance;
+use Illuminate\Http\Request;
+use App\Mail\ServiceReminder;
+use App\Mail\RenewRegistration;
+use App\Model\VehicleTypeModel;
+use App\Mail\RenewDrivingLicence;
+use App\Mail\RenewVehicleLicence;
+use App\Model\ServiceReminderModel;
+use Illuminate\Support\Facades\Mail;
 
 class SettingsController extends Controller {
 
 	public function index() {
-		$data['settings'] = Settings::all();
-		$data['languages'] = Storage::disk('views')->directories('');
-		return view("utilities.settings", $data);
+		$settings = Settings::all();
+		$data = [];
+        foreach ($settings as $key => $item) {
+            $data[$item->name] = $item->value;
+		}
+		
+
+		return view("utilities.general", compact('data'));
 	}
 
 	private function upload_file($file, $field, $name) {
@@ -45,37 +51,64 @@ class SettingsController extends Controller {
 
 	}
 
-	public function store(Request $request) {
+	public function store(Request $request) 
+	{
+		$fields = [
+			'company_name',
+			'email',
+			'billing_address'
+		];
 
-		foreach ($request->get('name') as $key => $val) {
-			Settings::where('name', $key)->update(['value' => $val]);
-			if ($key == 'language') {
-				$user = Auth::user();
-				$user->language = $val;
-				$user->save();
-			}
-
-		}
-		$app_name = str_replace(" ", "_", $request->name['app_name']);
-		if (!env('APP_NAME')) {
-
-			file_put_contents(base_path('.env'), "APP_NAME=" . $app_name . PHP_EOL, FILE_APPEND);
-		}
-		if (env('APP_NAME')) {
-
-			file_put_contents(base_path('.env'), str_replace(
-				'APP_NAME=' . env('APP_NAME'), 'APP_NAME=' . $app_name, file_get_contents(base_path('.env'))));
-		}
-		if (Input::hasFile('icon_img') && Input::file('icon_img')->isValid()) {
-			$this->upload_file(Input::file('icon_img'), "value", 'icon_img');
+		if(filled($request->logo)) {
+			$request->merge(['logo' => MediaLib::generateImageBase64($request->logo)]);
+			array_push($fields, 'logo');
 		}
 
-		if (Input::hasFile('logo_img') && Input::file('logo_img')->isValid()) {
-			$this->upload_file(Input::file('logo_img'), "value", 'logo_img');
+		if(filled($request->favicon)) {
+			$request->merge(['favicon' => MediaLib::generateImageBase64($request->favicon)]);
+			array_push($fields, 'favicon');
 		}
 
-		Cache::flush();
-		return Redirect::route("settings.index");
+        foreach ($fields as $key => $field) {
+            if ($request->has($field)) {
+                Settings::updateOrCreate(
+					['name' => $field],
+                    [
+						'label' => ucfirst(str_replace('_', ' ', $field)),
+						'value' => $request->$field ?? null
+					]
+                );
+            }
+		}
+		
+		// foreach ($request->get('name') as $key => $val) {
+		// 	Settings::where('name', $key)->update(['value' => $val]);
+		// 	if ($key == 'language') {
+		// 		$user = Auth::user();
+		// 		$user->language = $val;
+		// 		$user->save();
+		// 	}
+
+		// }
+		// $app_name = str_replace(" ", "_", $request->name['app_name']);
+		// if (!env('APP_NAME')) {
+
+		// 	file_put_contents(base_path('.env'), "APP_NAME=" . $app_name . PHP_EOL, FILE_APPEND);
+		// }
+		// if (env('APP_NAME')) {
+
+		// 	file_put_contents(base_path('.env'), str_replace(
+		// 		'APP_NAME=' . env('APP_NAME'), 'APP_NAME=' . $app_name, file_get_contents(base_path('.env'))));
+		// }
+		// if (Input::hasFile('icon_img') && Input::file('icon_img')->isValid()) {
+		// 	$this->upload_file(Input::file('icon_img'), "value", 'icon_img');
+		// }
+
+		// if (Input::hasFile('logo_img') && Input::file('logo_img')->isValid()) {
+		// 	$this->upload_file(Input::file('logo_img'), "value", 'logo_img');
+		// }
+
+		return $this->ok('');
 	}
 
 	public function api_settings() {

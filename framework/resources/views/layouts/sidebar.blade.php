@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-success elevation-4">
     <!-- Brand Logo -->
     <a href="{{ url('/')}}" class="brand-link">
-        <img src="{{ asset('assets/images/logo/logo.png') }}" alt="Fleet Logo" class="brand-image"
+        <img src="{{ asset(getSettingName('logo') ? getSettingName('logo') : 'assets/images/logo/logo.png') }}" alt="Fleet Logo" class="brand-image"
              style="opacity: .8">
         <span class="brand-text font-weight-light"><b>bvmpetroleum</b></span>{{--   {{  Hyvikk::get('app_name')  }}--}}
     </a>
@@ -228,7 +228,6 @@
                         </li>
                     @endif
                 @endif
-                {{--    Daily Transaction                --}}
                 @if(checkUserPermissionOr($user_per,['delivery-read','trip-issue-read']))
                     @if(Request::is('delivery*') || Request::is('trip_issue*'))
                         @php($class="menu-open")
@@ -369,17 +368,6 @@
                             @endif
                         </ul>
                     </li>
-
-                    <!-- @if(checkUserPermission($user_per,'maintenance-read'))
-                        <li class="nav-item has-treeview @if(request()->is('maintenance*')) menu-open @endif">
-                            <a href="{{ url('maintenance')}}"
-                                class="nav-link @if(Request::is('maintenance') || Request::is('maintenance/*')) active @endif">
-                                <i class="nav-icon fa fa-cogs"></i>
-                                <p>
-                                    @lang('menu.maintenances')</p>
-                            </a>
-                        </li>
-                    @endif -->
                 @endif
 
             @if(checkUserPermissionOr($user_per, ['inspection-question-read', 'inspection-question-group-read', 'vehicle-inspection-read', 'daily-inspection-read', 'daily-inspection-question-read']))
@@ -574,42 +562,23 @@
                 @endif
 
                 @if(checkUserPermission($user_per,'setting-update'))
-                    @if(Auth::user()->user_type=="S")
-                        @if(Request::is('settings*') || Request::is('fare-settings') || Request::is('api-settings') || (Request::is('expensecategories*')) || (Request::is('incomecategories*')) || (Request::is('expensecategories*')) || (Request::is('send-email')) || (Request::is('set-email')) || (Request::is('cancel-reason*')))
-                            @php($class="menu-open")
-                            @php($active="active")
+                    @if(Request::is('settings*'))
+                        @php($class="menu-open")
+                        @php($active="active")
 
-                        @else
-                            @php($class="")
-                            @php($active="")
-                        @endif
-                        <li class="nav-item has-treeview {{$class}}">
-                            <a href="#" class="nav-link {{$active}}">
-                                <i class="nav-icon fa fa-gear"></i>
-                                <p>
-                                    @lang('menu.settings')
-                                    <i class="right fa fa-angle-left mt-2"></i>
-                                </p>
-                            </a>
-                            <ul class="nav nav-treeview" style="padding-left: 10px;">
-                                <li class="nav-item">
-                                    <a href="{{ route('settings.index') }}"
-                                       class="nav-link @if(Request::is('settings')) active @endif">
-                                        <i class="fa fa-gear nav-icon"></i>
-                                        <p>@lang('menu.general_settings')</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ url('api-settings')}}"
-                                       class="nav-link @if(Request::is('api-settings')) active @endif">
-                                        <i class="fa fa-gear nav-icon"></i>
-                                        <p>@lang('menu.api_settings')</p>
-                                    </a>
-                                </li>
-                                
-                            </ul>
-                        </li>
+                    @else
+                        @php($class="")
+                        @php($active="")
                     @endif
+
+                    <li class="nav-item has-treeview @if(request()->is('settings*')) menu-open @endif">
+                        <a href="{{ url('settings')}}"
+                            class="nav-link @if(Request::is('settings') || Request::is('settings/*')) active @endif">
+                            <i class="fa fa-gear nav-icon "></i>
+                            <p>
+                                @lang('menu.settings')</p>
+                        </a>
+                    </li>
                 @endif
             </ul>
             <!-- sidebar menus for office-admin and super-admin -->

@@ -2,6 +2,7 @@
 
 use Carbon\Carbon;
 use App\Core\MediaLib;
+use App\Model\Settings;
 function mediaSize($name, $type){
     return config('media_size.'.$name.'.'.$type);
 }
@@ -217,3 +218,8 @@ function replaceAttributes($content, $replace_attrs = []) {
     return $content;
 }
 
+function getSettingName($name) {
+    $setting = Settings::where('name', $name)->first();
+
+    return $setting ? $setting->value : '';
+}
