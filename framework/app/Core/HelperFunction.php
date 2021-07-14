@@ -221,5 +221,5 @@ function replaceAttributes($content, $replace_attrs = []) {
 function getSettingName($name) {
     $setting = Settings::where('name', $name)->first();
 
-    return $setting ? $setting->value : '';
+    return $setting ? $setting->value : null;
 }

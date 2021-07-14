@@ -5,7 +5,7 @@
     <title>{{ Hyvikk::get('app_name') }}</title>
     <!-- Tell the browser to be responsive to screen width -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="{{ asset(getSettingName('favicon') ? getSettingName('favicon') : 'installer/img/favicon/favicon-16x16.png') }}" sizes="16x16"/>
+    <link rel="icon" type="image/png" href="{{ asset(getSettingName('favicon') ?? 'installer/img/favicon/favicon-16x16.png') }}" sizes="16x16"/>
 
     <!-- Font Awesome -->
     <link href="{{asset('assets/plugins/fontawesome-free-5.12.1/css/fontawesome.min.css')}}" rel="stylesheet" type="text/css" />
