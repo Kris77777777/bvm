@@ -46,6 +46,14 @@ return [
                 'title' => 'Complete Offload Fuel',
                 'content' => 'Offloading fuel in station has been completed.',
             ],
+            'new_booking' => [
+                'title' => 'New Booking',
+                'content' => 'There is a new booking was created by :user_name',
+            ],
+            'approve_booking' => [
+                'title' => 'Approve Booking',
+                'content' => 'Booking ID :booking_id was approved by :user_name',
+            ],
         ],
         'kh' => [
             'confirm_delivery' => [

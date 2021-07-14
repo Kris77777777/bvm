@@ -24,7 +24,7 @@ class NotificationController extends Controller {
 
 	public function index()
     {
-        $notifications = Notification::with('notification_user')
+        $data = Notification::with('notification_user')
                                     ->whereHas('notification_user', function ($q) {
                                         $q->where('user_type', User::class)
                                             ->where(function ($q) {
@@ -36,6 +36,7 @@ class NotificationController extends Controller {
                                     ->when(request('type'), function ($q) {
                                         $q->where('type', request('type'));
                                     })
+                                    ->orderBy('created_at', 'desc')
                                     ->paginate(15)
                                     ->appends([
                                         'search' => request('search'),
@@ -43,6 +44,6 @@ class NotificationController extends Controller {
                                         'order' => request('order'),
                                     ]);
 
-        return view('notifications.index', compact('notifications'));
+        return view('notifications.index', compact('data'));
     }
 }

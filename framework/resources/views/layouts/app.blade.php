@@ -6,6 +6,29 @@
         webkit-filter: blur(0.8px); /* Chrome, Safari, Opera */
         filter: blur(0.8px);
     }
+    .box-scroll {
+        overflow: scroll;
+        height: 500px;
+    }
+    .notify-details small{
+        margin-bottom: 0;
+        overflow: hidden;
+        margin-left: 45px;
+        text-overflow: ellipsis;
+        white-space: normal;
+        display: block;
+    }
+    .notify-icon {
+        float: left;
+        height: 36px;
+        width: 36px;
+        line-height: 36px;
+        text-align: center;
+        margin-right: 10px;
+        border-radius: 50%;
+        color: #f4bc4b;
+    }
+
     </style>
     <body class="hold-transition sidebar-mini">
         <?php
@@ -26,75 +49,16 @@
                 </ul>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
-                    {{-- <!-- Notifications Dropdown Menu -->
-                    @if($user->user_type=="S")
-                        @php($r = 0)
-                        @php($i = 0)
-                        @php($l = 0)
-                        @php($d = 0)
-                        @php($s = 0)
-                        @foreach ($user->unread_notification_users as $notification_user)
-                            @php($type = optional($notification_user->notification)->type)
-                            @if($type == "renew_vehicle_register")
-                                @php($r++)
-                            @elseif($type == "renew_vehicle_insurance")
-                                @php($i++)
-                            @elseif($type == "renew_vehicle_licence")
-                                @php($l++)
-                            @elseif($type == "renew_driver_licence")
-                                @php($d++)
-                            @elseif($type == "service_reminder")
-                                @php($s++)
-                            @endif
-                        @endforeach
-                        @php($n = $r + $i +$l + $d + $s)
-                        <li class="nav-item dropdown">
-                            <a class="nav-link" data-toggle="dropdown" href="#">
-                                <i class="fa fa-bell-o"></i>
-                                <span class="badge badge-warning navbar-badge">@if($n>0) {{$n}} @endif</span>
-                            </a>
-                            
-                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                                <a href="{{ url('notifications') }}">
-                                    @if($n>0)<span class="dropdown-item dropdown-header"> {{$n}} Notifications </span>
-                                </a>
-                                <div class="dropdown-divider"></div>@endif
-                                <a href="{{ url('notifications?type=renew_vehicle_register') }}" class="dropdown-item">
-                                    <i class="fa fa-id-card-o mr-2"></i> @lang('fleet.renew_registration')
-                                    <span class="float-right text-muted text-sm">@if($r>0) {{$r}} @endif</span>
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a href="{{ url('notifications?type=renew_vehicle_insurance') }}" class="dropdown-item">
-                                    <i class="fa fa-file-text mr-2"></i> @lang('fleet.renew_insurance')
-                                    <span class="float-right text-muted text-sm">@if($i>0) {{$i}} @endif</span>
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                    <a href="{{ url('notifications?type=renew_vehicle_licence') }}" class="dropdown-item">
-                                    <i class="fa fa-file-o mr-2"></i> @lang('fleet.renew_licence')
-                                    <span class="float-right text-muted text-sm">@if($l>0) {{$l}} @endif</span>
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a href="{{ url('notifications?type=renew_driver_licence') }}" class="dropdown-item">
-                                    <i class="fa fa-file-text-o mr-2"></i> @lang('fleet.renew_driving_licence')
-                                    <span class="float-right text-muted text-sm">@if($d>0) {{$d}} @endif</span>
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a href="{{ url('notifications?type=service_reminder') }}" class="dropdown-item">
-                                    <i class="fa fa-clock-o mr-2"></i> @lang('fleet.serviceReminders')
-                                    <span class="float-right text-muted text-sm">@if($s>0) {{$s}} @endif</span>
-                                </a>
-                            </div>
-                        </li>
-                    @endif --}}
+                    
 
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown overflow-auto">
                         <a class="nav-link" data-toggle="dropdown" href="#">
                             <i class="fa fa-bell-o"></i>
                             @if($user->unread_notification_users->isNotEmpty())
                                 <span class="badge badge-warning navbar-badge">{{ $user->unread_notification_users->count() }}</span>
                             @endif
                         </a>
-                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right box-scroll">
                             <a href="{{ url('notifications') }}">
                                 <span class="dropdown-item dropdown-header"> {{ $user->unread_notification_users->isNotEmpty() ? $user->unread_notification_users->count() : 'No' }} Notifications </span>
                             </a>
@@ -124,7 +88,20 @@
                                     ?>
                                     @if($url)
                                         <div class="dropdown-divider"></div>
-                                        <a href="{{url($url)}}" class="dropdown-item" style="white-space: pre-wrap"><i class="fa fa-clock-o mr-2"></i>{{ $item->notification->content_en }}</a>
+                                        <a href="{{url($url)}}" class="dropdown-item notify-item">
+                                            <div class="notify-icon">
+                                                @if($item->notification->type == 'delivery')
+                                                <i class="fas fa-truck"></i>
+                                                @elseif($item->notification->type == 'booking')
+                                                <i class="fa fa-address-book"></i>
+                                                @endif
+                                            </div>
+                                            <p class="notify-details">
+                                                <b>{{ $item->notification->title_en }}</b>
+                                                <small class="text-muted ">{{ $item->notification->content_en }}</small>
+                                                <small class="font-italic">{{ formatDateTime($item->notification->created_at) }}</small>
+                                            </p>
+                                        </a>
                                     @endif
                                 @endif
                             @endforeach

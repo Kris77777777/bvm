@@ -214,20 +214,22 @@ class BookingController extends Controller
                 }
 
                 ProductInventoryTracking::insert($product_inventory_trackings);
-            } else {
-                $user_ids = User::getIdsWhereHasPermission('notification', 'booking', auth()->user()->manager_id);
-                if($user_ids->isNotEmpty()) {
-                    $data = [
-                        'title' => [
-                            'en' => 'New Booking'
-                        ],
-                        'message' => [
-                            'en' => 'New Booking Requested from ' . auth()->user()->name
-                        ]
-                    ];
+            }
 
-                    NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'booking', $booking->id);
-                }
+            $user_ids = User::getIdsWhereHasPermission('notification', 'booking');
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.en.new_booking.title')
+                    ],
+                    'message' => [
+                        'en' => replaceAttributes(config('notification.template.en.new_booking.content'), [
+                            ':user_name' => auth()->user()->name
+                        ])
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'booking', $booking->id);
             }
 
             DB::commit();
@@ -644,6 +646,23 @@ class BookingController extends Controller
             $booking->compartments()->update([
                 'is_booked' => true
             ]);
+
+            $user_ids = User::getIdsWhereHasPermission('notification', 'booking');
+            if($user_ids->isNotEmpty()) {
+                $data = [
+                    'title' => [
+                        'en' => config('notification.template.en.approve_booking.title')
+                    ],
+                    'message' => [
+                        'en' => replaceAttributes(config('notification.template.en.approve_booking.content'), [
+                            ':user_name' => auth()->user()->name,
+                            ':booking_id' => $booking->id
+                        ])
+                    ]
+                ];
+
+                NotificationLib::createAndSend('user', $user_ids->toArray(), $data, 'booking', $booking->id);
+            }
 
             DB::commit();
 

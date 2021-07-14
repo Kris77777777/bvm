@@ -6,6 +6,7 @@ use DB;
 use Log;
 use App\Model\User;
 use App\Model\Driver;
+use App\Model\Booking;
 use App\Model\Customer;
 use App\Model\Delivery;
 use App\Model\Notification;
@@ -143,6 +144,10 @@ class NotificationLib
         $status = '';
         if($notification->type == 'delivery') {
             $status = Delivery::find($notification->type_id)->status;
+        }
+
+        if($notification->type == 'booking') {
+            $status = Booking::find($notification->type_id)->status;
         }
 
         $notification_data = [
