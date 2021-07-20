@@ -705,4 +705,5 @@ return [
 	'map' => 'Map',
 	'role' => 'Role',
 	'repair_issue' => 'Repair Issue',
+	'ceo' => 'CEO',
 ];

@@ -7,8 +7,8 @@
         filter: blur(0.8px);
     }
     .box-scroll {
-        overflow: scroll;
-        height: 500px;
+        overflow: auto;
+        max-height: 500px;
     }
     .notify-details small{
         margin-bottom: 0;

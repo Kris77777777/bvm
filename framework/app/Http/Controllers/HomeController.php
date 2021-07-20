@@ -54,7 +54,8 @@ class HomeController extends Controller
 		$index['vehicle_name'] = $vv;
 		$products = Product::with(['inventory_trackings' => function($q) { $q->where('status', 'pending'); }])->get();
 		$index['products'] = $products;
-		return view('home', $index);
+
+		return view('dashboard.index', $index);
 	}
 
 	private function yearly_income($year)
