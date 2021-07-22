@@ -102,5 +102,8 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/repair_issue/create','dist/js/repair_issue')
     .js('resources/assets/js/repair_issue/edit','dist/js/repair_issue')
 
+    //Dashboard
+    .js('resources/assets/js/dashboard/index','dist/js/dashboard')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

@@ -6,7 +6,7 @@ return [
 		'api_settings' => 'Api Settings',
 		'general_settings' => 'General Settings',
 		'fare_settings' => 'Fare Settings',
-		'Dashboard' => 'Dashboard',
+		'dashboard' => 'Dashboard',
 		'my_bookings' => 'My Bookings',
 		'notifications' => 'Notifications',
 		'userManagement' => 'User',
@@ -77,5 +77,7 @@ return [
 		'repair_issues' => 'Repair Issues',
 		'manintenance' => 'Manintenances',
 		'vendors' => 'Vendors',
-		'vehicle_inspections' => 'Vehicle inspections'
+		'vehicle_inspections' => 'Vehicle inspections',
+		'ceo' => 'CEO',
+		'operation' => 'Operation'
 ];

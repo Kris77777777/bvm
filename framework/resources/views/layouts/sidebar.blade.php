@@ -58,6 +58,45 @@
                     </li>
                 @endif
 
+                @if(checkUserPermissionOr($user_per, ['ceo-dashboard-read', 'operation-dashboard-read']))
+                    @if(Request::is('/', 'operation_dashboard'))
+                        @php($class="menu-open")
+                        @php($active="active")
+
+                    @else
+                        @php($class="")
+                        @php($active="")
+                    @endif
+                    <li class="nav-item has-treeview {{$class}}">
+                        <a href="#" class="nav-link {{$active}}">
+                            <i class="nav-icon fa fa-dashboard"></i>
+                            <p>
+                                @lang('menu.dashboard')
+                                <i class="right fa fa-angle-left mt-2"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            @if(checkUserPermission($user_per, 'ceo-dashboard-read'))
+                                <li class="nav-item" style="padding-left: 10px;">
+                                    <a href="{{url('/')}}"
+                                       class="nav-link @if(Request::is('/')) active @endif">
+                                        <i class="fa fa-dashboard nav-icon"></i>
+                                        <p>@lang('menu.ceo')</p>
+                                    </a>
+                                </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'operation-dashboard-read'))
+                                <li class="nav-item" style="padding-left: 10px;">
+                                    <a href="{{ url('operation_dashboard') }}"
+                                       class="nav-link @if(request()->is('operation_dashboard')) active @endif">
+                                        <i class="fa fa-dashboard nav-icon"></i>
+                                        <p>@lang('menu.operation')</p>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
 
                 @if(Hyvikk::api('api_key') != null)
                     <li class="nav-item">

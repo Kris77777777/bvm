@@ -15,11 +15,12 @@
             border-radius: 5px;
         }
 
+
         .tab-button > .active, .nav-tabs > .active{
             background-color: #00cb68 !important;
             color: #ffffff !important;
         }
-        .tab-button > a:hover, .nav-tabs > a:hover {
+        .tab-button > button:hover, .nav-tabs > a:hover {
             color: #00cb68 !important;
         }
 
@@ -59,13 +60,21 @@
 @section('content')
     <div class="row mt-3" id="dashboard">
         <div class="col-md-12">
-            @include('dashboard.ceo')
-            @include('dashboard.operation')
+            @if(checkUserPermission($user_per, 'ceo-dashboard-read') && Request::is('/'))
+                @include('dashboard.ceo')
+            @endif
+            @if(checkUserPermission($user_per, 'operation-dashboard-read') && Request::is('operation_dashboard'))
+                @include('dashboard.operation')
+            @endif
         </div>
     </div>
 @endsection
 
 @section('script')
-
+    <script>
+        var query_string = <?php echo json_encode($query_string) ?>
+    </script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/dashboard/index.js')) }}"></script>
 @endsection
 

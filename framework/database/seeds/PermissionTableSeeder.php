@@ -21,14 +21,14 @@ class PermissionTableSeeder extends Seeder
         Module::insert([
             [
                 'sort' => 1, //1
-                'category' => 'Dashboard',
-                'slug' => 'dashboard',
+                'category' => 'CEO Dashboard',
+                'slug' => 'ceo-dashboard',
                 'enable_status' => 1,
             ],
             [
                 'sort' => 10, //2
-                'category' => 'Driver Map',
-                'slug' => 'driver-map',
+                'category' => 'Operation Dashboard',
+                'slug' => 'operation-dashboard',
                 'enable_status' => 1,
             ],
             [
@@ -227,8 +227,8 @@ class PermissionTableSeeder extends Seeder
          *  Permission
          */
         Permission::truncate();
-        Module::find(1)->actions()->sync([1]);
-        Module::find(2)->actions()->sync([1]);
+        Module::find(1)->actions()->sync([1]); //CEO dashboard
+        Module::find(2)->actions()->sync([1]); //Operation dashboard
         Module::find(3)->actions()->sync([1,2,3,4,9]); //User
         Module::find(4)->actions()->sync([1,2,3,4,9]); //Role
         Module::find(5)->actions()->sync([1,2,3,4,9]); //Customer

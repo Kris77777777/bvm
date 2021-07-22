@@ -71,6 +71,7 @@ Route::get("/clear_cache", function () {
 });
 
 Route::get("/", 'HomeController@index')->middleware(['lang_check', 'auth'])->name('/');
+Route::get("/operation_dashboard", 'HomeController@index')->middleware(['lang_check', 'auth'])->name('operation_dashboard');
 Route::get('/verify/{email}', 'ForgotPasswordController@verify');
 Route::post('/verify', 'ForgotPasswordController@submitVerify')->name('verify');
 
