@@ -428,6 +428,12 @@ class BookingController extends Controller
                 ProductInventoryTracking::insert($product_inventory_trackings);
             }
 
+            $booking->trackings()->create([
+                'user_id' => auth()->user()->id,
+                'user_type' => User::class,
+                'message' => 'bookings.updated',
+            ]);
+
             DB::commit();
             return $this->ok();
         }catch (Exception $e) {
@@ -599,26 +605,27 @@ class BookingController extends Controller
             $booking = Booking::where('status','pending')->find($id);
 
             if(!$booking) {
-                return $this->fail('Booking not found.', 200);
+                return $this->showNotFound();
             }
 
-            $booking->update(['status'=>'canceled']);
+            $booking->update(['status' => 'cancelled']);
 
             $booking->compartments()->update(['is_booked' => 0]);
 
             $booking->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,
-                'message' => 'bookings.canceled',
+                'message' => 'bookings.cancelled',
             ]);
 
             DB::commit();
-            return $this->ok();
+
+            return redirect('/booking')->with('success', 'This Booking has been cancelled.');
         }catch (Exception $exception)
         {
             DB::rollback();
             report($exception);
-            return $this->fail('Can not cancel booking', 500);
+            return redirect('/booking')->with('error', $exception->getMessage());
         }
     }
 
@@ -671,7 +678,7 @@ class BookingController extends Controller
         {
             DB::rollback();
             report($exception);
-            return $this->fail('Can not approve booking', 500);
+            return redirect('/booking')->with('error', $exception->getMessage());
         }
     }
 

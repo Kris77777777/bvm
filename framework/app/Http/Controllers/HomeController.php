@@ -6,10 +6,12 @@ use Auth;
 use App\Model\User;
 use App\Model\Order;
 use App\Model\Vendor;
+use App\Model\Booking;
 use App\Model\Expense;
 use App\Model\Product;
 use App\Model\Bookings;
 use App\Model\Delivery;
+use App\Model\Tracking;
 use App\Model\Compartment;
 use App\Model\IncomeModel;
 use App\Model\Maintenance;
@@ -121,6 +123,13 @@ class HomeController extends Controller
 			];
 		});
 
+		$morning_stock_adjustment_products = Product::get()->map(function($product) {
+			return (object) [
+				'product_name' => $product->name ?? '',
+				'total_amount' => ProductInventoryTracking::where('product_id', $product->id)->where('stock_adjustment_type_id', 1)->sum('qty') //id 1 is morning stock adjustmen
+			];
+		});
+
 		//Do block
 		$total_do_deliveried = 0;
 		if($product_deliveried->where('product_name', 'DO')) {
@@ -209,13 +218,17 @@ class HomeController extends Controller
 
 		$data['total_product_consumption_for_customer'] = $consume_customer_addition_products->sum('total_amount');
 		$data['total_product_private_delivery'] = $private_truck_delivery_products->sum('total_amount');
-		$data['total_product_private_delivery'] = 0;
+		$data['total_morning_stock_adjustment'] = $morning_stock_adjustment_products->sum('total_amount');
+		$data['total_cancel_booking'] =  Tracking::where('message', trim('bookings.cancelled'))->count();
+		$data['total_amentment_booking'] =  Tracking::where('message', trim('bookings.updated'))->count();
+
 
 		return view('dashboard.index', compact(
 			'product_deliveried',
 			'query_string', 
 			'allowance_products_for_pump',
 			'consume_customer_addition_products',
+			'morning_stock_adjustment_products',
 			'private_truck_delivery_products',
 			'stock_outflow_products',
 			'data'

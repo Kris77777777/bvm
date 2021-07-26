@@ -315,6 +315,7 @@ return [
 	'confirm_approve' => 'Are you sure you want to approve this :attribute ?',
 	'confirm_complete' => 'Are you sure you want to complete this :attribute ?',
 	'confirm_fill' => 'Please fill informations to confirm this :attribute.',
+    'confirm_cancel' => 'Are sure want to cancel this :attribute ?',
 	'confirm_arrive_in_parking' => 'Are you sure you want to confirm arrive in parking this :attribute ?',
 	'renew_driving_licence' => 'Renew Driving Licence',
 	'selectDriver' => 'Select Driver',
@@ -588,7 +589,6 @@ return [
     'delivery'=>'Delivery',
     'booking_detail'=>'Booking Detail',
     'confirm_booking'=>'Confirm Booking',
-    'confirm_cancel'=>'Are sure to cancel booking?',
     'cancel_booking'=>'Cancel Booking',
 
 	'new_issue' => 'New Issue',
@@ -706,4 +706,5 @@ return [
 	'role' => 'Role',
 	'repair_issue' => 'Repair Issue',
 	'ceo' => 'CEO',
+	'ok' => 'OK'
 ];

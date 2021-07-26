@@ -93,7 +93,7 @@
                     </div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info green"><i class="fa fa-car"></i></span>
                                 <div class="info-box-content">
@@ -132,7 +132,7 @@
             <div class="tab-pane fade" id="nav-truck" role="tabpanel" aria-labelledby="nav-truck-tab">
                 <div class="row mt-3">
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info green"><i class="fa fa-car"></i></span>
                                 <div class="info-box-content">
@@ -144,7 +144,7 @@
                     </div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info yellow"><i class="fa fa-car"></i></span>
                                 <div class="info-box-content">
@@ -156,7 +156,7 @@
                     </div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info blue"><i class="fa fa-car"></i></span>
                                 <div class="info-box-content">
@@ -168,7 +168,7 @@
                     </div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info pink"><i class="fa fa-car"></i></span>
                                 <div class="info-box-content">
@@ -184,7 +184,7 @@
                 <div class="row mt-3">
                     <div class="col-lg-3 col-xs-4"></div>
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info yellow"><i class="fa fa-tint"></i></span>
                                 <div class="info-box-content">
@@ -196,7 +196,7 @@
                     </div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info blue"><i class="fa fa-money"></i></span>
                                 <div class="info-box-content">
@@ -210,7 +210,7 @@
                     <div class="col-lg-3 col-xs-4"></div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info pink"><i class="fa fa-tint"></i></span>
                                 <div class="info-box-content">
@@ -222,7 +222,7 @@
                     </div>
 
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info green"><i class="fa fa-tint"></i></span>
                                 <div class="info-box-content">
@@ -252,12 +252,12 @@
                 <div class="row mt-3">
                     <div class="col-lg-4 col-xs-4"></div>
                     <div class="col-lg-4 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info yellow"><i class="fa fa-tint"></i></span>
                                 <div class="info-box-content">
                                     <span class="info-box-text">@lang('dashboard.total_stock_outflow')</span>
-                                    <span class="info-box-number">0</span>
+                                    <span class="info-box-number">{{ $stock_outflow_products->sum('total_amount') }}</span>
                                 </div>
                             </div>
                         </a>
@@ -306,46 +306,27 @@
                     </div>
                 </div>
                 <div class="row">
+                    @foreach($morning_stock_adjustment_products as $morning_stock_adjustment_product)
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info pink"><i class="fa fa-tint"></i></span>
                                 <div class="info-box-content">
-                                    <span class="info-box-text">@lang('dashboard.total_do_daily_morning_stock_adjustment')</span>
-                                    <span class="info-box-number">0</span>
+                                    <span class="info-box-text">@lang('dashboard.total') <strong>{{ $morning_stock_adjustment_product->product_name ?? '' }}</strong> @lang('dashboard.daily_morning_stock_adjustment')</span>
+                                    <span class="info-box-number">{{ $morning_stock_adjustment_product->total_amount ?? 0 }}</span>
                                 </div>
                             </div>
                         </a>
                     </div>
+                    @endforeach
+
                     <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
-                            <div class="info-box">
-                                <span class="info-box-icon bg-info pink"><i class="fa fa-tint"></i></span>
-                                <div class="info-box-content">
-                                    <span class="info-box-text">@lang('dashboard.total_ea92_daily_morning_stock_adjustment')</span>
-                                    <span class="info-box-number">0</span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
-                            <div class="info-box">
-                                <span class="info-box-icon bg-info pink"><i class="fa fa-tint"></i></span>
-                                <div class="info-box-content">
-                                    <span class="info-box-text">@lang('dashboard.total_ea95_daily_morning_stock_adjustment')</span>
-                                    <span class="info-box-number">0</span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-lg-3 col-xs-4">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info pink"><i class="fa fa-tint"></i></span>
                                 <div class="info-box-content">
                                     <span class="info-box-text">@lang('dashboard.total_product_daily_morning_stock_adjustment')</span>
-                                    <span class="info-box-number">0</span>
+                                    <span class="info-box-number">{{ $data['total_morning_stock_adjustment'] }}</span>
                                 </div>
                             </div>
                         </a>
@@ -382,23 +363,23 @@
                 <div class="row mt-3">
                     <div class="col-lg-3 col-xs-3"></div>
                     <div class="col-lg-3 col-xs-3">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
                                 <span class="info-box-icon bg-info red"><i class="fa fa-ban"></i></span>
                                 <div class="info-box-content">
                                     <span class="info-box-text">@lang('dashboard.total_cancel_booking')</span>
-                                    <span class="info-box-number">0</span>
+                                    <span class="info-box-number">{{$data['total_cancel_booking']}}</span>
                                 </div>
                             </div>
                         </a>
                     </div>
                     <div class="col-lg-3 col-xs-3">
-                        <a href="{{url('users')}}" style="color:black">
+                        <a href="#" style="color:black">
                             <div class="info-box">
-                                <span class="info-box-icon bg-info blue"><i class="fa fa-tint"></i></span>
+                                <span class="info-box-icon bg-info blue"><i class="fa fa-address-book"></i></span>
                                 <div class="info-box-content">
                                     <span class="info-box-text">@lang('dashboard.total_amendment_booking')</span>
-                                    <span class="info-box-number">0</span>
+                                    <span class="info-box-number">{{$data['total_amentment_booking']}}</span>
                                 </div>
                             </div>
                         </a>
