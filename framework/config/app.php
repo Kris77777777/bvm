@@ -166,6 +166,7 @@ return [
         SafeStudio\Firebase\FirebaseServiceProvider::class,
         niklasravnsborg\LaravelPdf\PdfServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
+        App\Providers\DateFilterProvider::class
     ],
 
 	'aliases' => [

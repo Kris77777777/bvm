@@ -97,6 +97,11 @@ class VehicleModel extends Model
         return $q->where('is_approve', false);
 	}
 
+	public function scopeReturning($q)
+    {
+        return $q->where('travel_status', 'return');
+	}
+
 	/*
     |--------------------------------------------------------------------------
     | Accessor & Mutator

@@ -10,7 +10,7 @@
         </h3>
     </div>
     <div class="card-body">
-        <form action="/" method="get">
+        <form action="" method="get">
         <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
             <li class="nav-item tab-button">
                 <button class="btn btn-default @if(request()->period == 'today' || !request()->period) active @endif" @click="filter('today')">@lang('dashboard.today')</button>

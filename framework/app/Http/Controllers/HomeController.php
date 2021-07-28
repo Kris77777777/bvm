@@ -3,8 +3,11 @@ namespace App\Http\Controllers;
 use DB;
 use Auth;
 // use App\Model\PartsModel;
+use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Order;
+use App\Core\DateLib;
+use App\Model\Driver;
 use App\Model\Vendor;
 use App\Model\Booking;
 use App\Model\Expense;
@@ -68,18 +71,17 @@ class HomeController extends Controller
 
 	public function index()
 	{
-		$users = 0;
 		$period = '';
 		$query_string = request()->input();
 		$data = [];
 		$product_deliveried = Product::get()->map(function($product) {
 			return (object) [
 				'product_name' => $product->name ?? '',
-				'total_amount' => Order::where('product_id', $product->id)->where('status', 'completed')->sum('amount')
+				'total_amount' => Order::period('finish_date', request('period'))->where('product_id', $product->id)->where('status', 'completed')->sum('amount')
 			];
 		});
 
-		$confirmed_deliveries = Delivery::whereHas('trackings', function($q) {
+		$confirmed_deliveries = Delivery::period('created_at', request('period'))->whereHas('trackings', function($q) {
 			$q->where('message', trim('delivery.confirmed'));
 		})
 		->with(['orders' => function($q) {
@@ -90,21 +92,21 @@ class HomeController extends Controller
 												return $delivery->orders->max('location.distance');
 											})->sum() ?? 0;
 		$data['total_delivery_trip'] = count($confirmed_deliveries);
-		$data['total_empty_compartment'] = Compartment::free()->count();
-		$data['total_delivery_location'] = Order::whereHas('delivery', function($q) { $q->where('status', 'confirmed'); })->count();
-		$data['total_truck_on_idle'] = VehicleModel::whereNotIn('id', Delivery::where('status', 'start_delivery')->get()->pluck('vehicle_id'))->count();
-		$data['total_truck_on_delivery'] = VehicleModel::whereIn('id', Delivery::where('status', 'start_delivery')->get()->pluck('vehicle_id'))->count();
-		$data['total_of_maintenance'] = Maintenance::count();
-		$data['total_of_inspection'] = VehicleInspection::count();
+		$data['total_empty_compartment'] = Compartment::period('created_at', request('period'))->free()->count();
+		$data['total_delivery_location'] = Order::whereHas('delivery', function($q) { $q->period('created_at', request('period'))->where('status', 'confirmed'); })->count();
+		$data['total_truck_on_idle'] = VehicleModel::period('created_at', request('period'))->whereNotIn('id', Delivery::where('status', 'start_delivery')->get()->pluck('vehicle_id'))->count();
+		$data['total_truck_on_delivery'] = VehicleModel::whereIn('id', Delivery::where('status', 'start_delivery')->period('created_at', request('period'))->get()->pluck('vehicle_id'))->count();
+		$data['total_of_maintenance'] = Maintenance::period('created_at', request('period'))->count();
+		$data['total_of_inspection'] = VehicleInspection::period('created_at', request('period'))->count();
 
 		//Delivery mission consumption blog
-		$data['total_mission_allowance'] = Delivery::confirm()->select(DB::raw('sum(mission_allowance + second_driver_mission_allowance + additional_mission_allowance) as total'))->get()->pluck('total')[0];
-		$data['total_fuel_for_mission'] = Delivery::confirm()->select(DB::raw('sum(fuel_for_mission + additional_fuel_for_mission) as total'))->get()->pluck('total')[0];
-		$data['total_fuel_allowance_city_detour'] = Delivery::confirm()->get()->sum('additional_fuel_for_mission');
+		$data['total_mission_allowance'] = Delivery::period('created_at', request('period'))->confirm()->select(DB::raw('sum(mission_allowance + second_driver_mission_allowance + additional_mission_allowance) as total'))->get()->pluck('total')[0];
+		$data['total_fuel_for_mission'] = Delivery::period('created_at', request('period'))->confirm()->select(DB::raw('sum(fuel_for_mission + additional_fuel_for_mission) as total'))->get()->pluck('total')[0];
+		$data['total_fuel_allowance_city_detour'] = Delivery::period('created_at', request('period'))->confirm()->get()->sum('additional_fuel_for_mission');
 		$allowance_products_for_pump = Product::get()->map(function($product) {
 			return (object) [
 				'product_name' => $product->name ?? '',
-				'total_amount' => Delivery::confirm()->select(DB::raw('sum(fuel_for_mission + additional_fuel_for_mission) as total'))->where('product_id', $product->id)->get()->pluck('total')[0]
+				'total_amount' => Delivery::period('created_at', request('period'))->confirm()->select(DB::raw('sum(fuel_for_mission + additional_fuel_for_mission) as total'))->where('product_id', $product->id)->get()->pluck('total')[0]
 			];
 		});
 		$data['total_fuel_consumption'] = $allowance_products_for_pump->sum('total_amount') + $data['total_fuel_for_mission'] + $data['total_fuel_allowance_city_detour'];
@@ -113,20 +115,20 @@ class HomeController extends Controller
 		$consume_customer_addition_products = Product::get()->map(function($product) {
 			return (object) [
 				'product_name' => $product->name ?? '',
-				'total_amount' => ProductInventoryTracking::where('product_id', $product->id)->where('stock_adjustment_type_id', 4)->sum('qty') //id 4 is adjustment for customer
+				'total_amount' => ProductInventoryTracking::period('created_at', request('period'))->where('product_id', $product->id)->where('stock_adjustment_type_id', 4)->sum('qty') //id 4 is adjustment for customer
 			];
 		});
 		$private_truck_delivery_products = Product::get()->map(function($product) {
 			return (object) [
 				'product_name' => $product->name ?? '',
-				'total_amount' => ProductInventoryTracking::where('product_id', $product->id)->where('stock_adjustment_type_id', 8)->sum('qty') //id 8 is delivery by private truck
+				'total_amount' => ProductInventoryTracking::period('created_at', request('period'))->where('product_id', $product->id)->where('stock_adjustment_type_id', 8)->sum('qty') //id 8 is delivery by private truck
 			];
 		});
 
 		$morning_stock_adjustment_products = Product::get()->map(function($product) {
 			return (object) [
 				'product_name' => $product->name ?? '',
-				'total_amount' => ProductInventoryTracking::where('product_id', $product->id)->where('stock_adjustment_type_id', 1)->sum('qty') //id 1 is morning stock adjustmen
+				'total_amount' => ProductInventoryTracking::period('created_at', request('period'))->where('product_id', $product->id)->where('stock_adjustment_type_id', 1)->sum('qty') //id 1 is morning stock adjustmen
 			];
 		});
 
@@ -219,8 +221,8 @@ class HomeController extends Controller
 		$data['total_product_consumption_for_customer'] = $consume_customer_addition_products->sum('total_amount');
 		$data['total_product_private_delivery'] = $private_truck_delivery_products->sum('total_amount');
 		$data['total_morning_stock_adjustment'] = $morning_stock_adjustment_products->sum('total_amount');
-		$data['total_cancel_booking'] =  Tracking::where('message', trim('bookings.cancelled'))->count();
-		$data['total_amentment_booking'] =  Tracking::where('message', trim('bookings.updated'))->count();
+		$data['total_cancel_booking'] =  Tracking::period('created_at', request('period'))->where('message', trim('bookings.cancelled'))->count();
+		$data['total_amentment_booking'] =  Tracking::period('created_at', request('period'))->where('message', trim('bookings.updated'))->count();
 
 
 		return view('dashboard.index', compact(
@@ -233,6 +235,31 @@ class HomeController extends Controller
 			'stock_outflow_products',
 			'data'
 		));
+	}
+
+	public function operation_dashboard()
+	{
+		$now = Carbon::now();
+		$data = [];
+		$query_string = request()->input();
+		$data['total_truck_on_mission'] = Delivery::period('created_at', request('period'))->onDelivery()->count();
+		$data['total_truck_on_returing_mission'] = VehicleModel::period('updated_at', request('period'))->returning()->count();
+		$data['total_truck_on_idle'] = VehicleModel::period('created_at', request('period'))->whereNotIn('id', Delivery::where('status', 'start_delivery')->get()->pluck('vehicle_id'))->count();
+		$data['total_truck_under_maintenace'] = Maintenance::period('request_date', request('period'))->count();
+		$data['total_truck_under_inspection'] = VehicleInspection::period('inspection_date', request('period'))->count();
+		$data['total_truck_repair_day_count'] = 0;
+		$data['total_truck_inspection_overdue'] = 0;
+		$data['total_driver_assigned_to_truck'] = Driver::period('updated_at', request('period'))->whereNotNull('vehicle_id')->count();
+		$data['total_driver_not_assigned_to_truck'] = Driver::period('updated_at', request('period'))->whereNull('vehicle_id')->count();
+		$data['total_driver_license_due_in_15days'] = Driver::period('license_expiry_date', request('period'))->whereDate('license_expiry_date', '>', $now)->get()->count(function($q) use($now) {
+														return Carbon::parse($q->license_expiry_date)->diffInDays($now) <= 15;
+													});
+		$data['total_driver_license_expired'] = Driver::period('license_expiry_date', request('period'))->whereDate('license_expiry_date', '<', $now)->get()->count(function($q) use($now){
+													return Carbon::parse($q->license_expiry_date)->diffInDays($now);
+												});;
+		$data['total_delivery_pending_confirm'] = Delivery::period('updated_at', request('period'))->whereIn('status', ['preparation', 'approved'])->count();
+
+		return view('dashboard.index', compact('query_string', 'data'));
 	}
 
 	private function yearly_income($year)

@@ -157,6 +157,10 @@ class Delivery extends Model
         return $q->where('status', 'confirmed');
     }
 
+    public function scopeOnDelivery($q) {
+        return $q->where('status', 'start_delivery');
+    }
+
     public function scopeOwnerDriver($q)
     {
         return $q->where('driver_id', auth()->user()->id);

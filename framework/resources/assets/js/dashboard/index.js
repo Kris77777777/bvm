@@ -9,7 +9,6 @@ new Vue({
     },
     methods: {
         filter(period = null) {
-            console.log('period', period)
             var url = window.location.href;
             url = this.updateQueryStringParameter(url, 'period', period || '');
 
