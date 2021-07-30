@@ -2,48 +2,30 @@
 
 namespace App\Model;
 
+use App\Core\MediaLib;
 use Illuminate\Database\Eloquent\Model;
-
-
-/**
-* @SWG\Definition(definition="Media", type="object",
-*      required={},
-*      @SWG\Property(property="files", type="array",  @SWG\Items(ref="#/definitions/File"))
-* )
-*/
-
-/**
-* @SWG\Definition(definition="File", type="object",
-*      required={},
-*      @SWG\Property(property="file_url", type="string", example="http://localhost:8000/public/uploads/small/1504600992.jpg"),
-*      @SWG\Property(property="size", type="string", example="small")
-* )
-*/
 
 class Media extends Model
 {
+    protected $table = 'medias';
     protected $fillable = [
-        'media_type', 'created_at', 'updated_at'
+        'mediable_id', 
+        'mediable_type', 
+        'file_type',
+        'file_url'
     ];
 
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
-    protected $hidden = [
-        'created_at', 'updated_at'
-    ];
+    public $timestamps = false;
 
     /*
     |--------------------------------------------------------------------------
     | Relationship 
     |--------------------------------------------------------------------------
     */
-    
-    public function file()
+
+    public function media()
     {
-        return $this->hasMany(MediaFile::class);
+        return $this->morphTo(__FUNCTION__, 'mediable_type', 'mediable_id');
     }
 
     /*
@@ -51,23 +33,29 @@ class Media extends Model
     | Database Access Function 
     |--------------------------------------------------------------------------
     */
-    public static function getMediaById($id)
-    {
-         return Media::where('media_id', $id)->with('file')->first();
-    }
 
-    /**
-     * get media id
-     *
-     * @param $id
-     * @return mixed
-     */
-    public static function ID($id = null)
-    {
-        if ($id != null) {
-            return Media::find($id)->id;
+    public static function store($medias, $model, $id, $is_document = false) {
+        self::where('mediable_id', $id)->where('mediable_type', $model)->where('file_type', $is_document ? 'file' : 'image')->delete();
+
+        if (filled($medias)) {
+            foreach ($medias as $key => $media) {
+                if(!$is_document) {
+                    $media['file_url'] = !filled($media['media_id']) ? MediaLib::generateImageBase64($media['content']) : removeBaseUrl($media['content']);
+                    $media['file_type'] = 'image';
+                }
+
+                if($is_document) {
+                    $media['file_url'] = !filled($media['media_id']) ? generateReference($media['content']) : removeBaseUrl($media['content']);
+                    $media['file_type'] = 'file';
+                }
+
+                self::create([
+                    'mediable_id' => $id,
+                    'mediable_type' => $model,
+                    'file_url' => $media['file_url'],
+                    'file_type' => $media['file_type']
+                ]);
+            }
         }
-
-        return null;
     }
 }

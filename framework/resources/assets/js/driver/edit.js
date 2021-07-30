@@ -2,13 +2,17 @@ import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
 import SingleSelect from '../components/SingleSelect';
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
 
  new Vue({
     el:'#editDriver',
     components: {
         DatePicker,
         SingleImageUploader,
-        SingleSelect
+        SingleSelect,
+        MultiImageUploader,
+        MultiFileUploader
     },
     data:{
        data: data,
@@ -17,7 +21,9 @@ import SingleSelect from '../components/SingleSelect';
         is_pdf: '',
         reference: data.reference,
         types: types,
-        vehicles: vehicles
+        vehicles: vehicles,
+        documents: data.documents || [],
+        images: data.images || []
     },
     mounted() {
         this.is_pdf = data.is_pdf
@@ -25,6 +31,8 @@ import SingleSelect from '../components/SingleSelect';
         this.data.image = ''
         this.data.status = data.status ? '1' : '0'
         this.data.phone_numbers = data.phone_numbers
+        this.data.images = []
+        this.data.documents = []
         this.data.license_issue_date = moment(this.data.license_issue_date).format('DD-MM-YY')
         this.data.license_expiry_date = moment(this.data.license_expiry_date).format('DD-MM-YY')
     },

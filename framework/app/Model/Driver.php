@@ -143,9 +143,13 @@ class Driver extends Authenticatable
         return $this->hasMany(DriverAdditionalInformation::class, 'driver_id');
     }
 
-    // /*
-    // |--------------------------------------------------------------------------
-    // | Static functions
-    // |--------------------------------------------------------------------------
-    // */
+    public function images()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'image');
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
+    }
 }

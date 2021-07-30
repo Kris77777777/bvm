@@ -7,6 +7,7 @@ use Redirect;
 use Exception;
 use Validator;
 use Carbon\Carbon;
+use App\Model\Media;
 use App\Core\DateLib;
 use App\Model\Driver;
 use App\Core\MediaLib;
@@ -69,6 +70,7 @@ class DriverController extends Controller
     public function store(StoreDriverRequest $request)
     {
         try{
+            \DB::beginTransaction();
             $driver = Driver::create([
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
@@ -98,9 +100,17 @@ class DriverController extends Controller
             if($driver) {
                 if(filled($request->phone_numbers)) {
 					DriverAdditionalInformation::store($request->phone_numbers, $driver->id);
-				}
+                }
+                
+                if(filled($request->images)) {
+                    Media::store($request->images, Driver::class, $driver->id);
+                }
+
+                if(filled($request->documents)) {
+                    Media::store($request->documents, Driver::class, $driver->id, true);
+                }
             }
-            
+            \DB::commit();
 
             return $this->ok($driver);
         }catch(Exception $e) {
@@ -110,7 +120,7 @@ class DriverController extends Controller
 
     public function edit($id)
     {
-        $driver = Driver::find($id);
+        $driver = Driver::with('documents', 'images')->find($id);
 
         if(!$driver) {
             return $this->showNotFound();
@@ -134,6 +144,7 @@ class DriverController extends Controller
     public function update(StoreDriverRequest $request, $id)
     {
         try{
+            \DB::beginTransaction();
             $driver = Driver::find($id);
             if(!$driver) {
                 return $this->fail(
@@ -173,8 +184,17 @@ class DriverController extends Controller
             if($driver) {
                 if(filled($request->phone_numbers)) {
 					DriverAdditionalInformation::store($request->phone_numbers, $id, $type = 'phone');
-				}
+                }
+                
+                if(filled($request->images)) {
+                    Media::store($request->images, Driver::class, $id);
+                }
+
+                if(filled($request->documents)) {
+                    Media::store($request->documents, Driver::class, $id, true);
+                }
             }
+            \DB::commit();
 
             return $this->ok($driver);
         }catch(Exception $e) {

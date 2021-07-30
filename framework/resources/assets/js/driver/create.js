@@ -2,13 +2,17 @@ import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
 import SingleSelect from '../components/SingleSelect';
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
 
-const driver = new Vue({
+new Vue({
     el:'#createDriver',
     components: {
         DatePicker,
         SingleImageUploader,
-        SingleSelect
+        SingleSelect,
+        MultiImageUploader,
+        MultiFileUploader
     },
     data:{
        data:{
@@ -26,14 +30,18 @@ const driver = new Vue({
             status: '1',
             image: '',
             reference: '',
-            phone_numbers: []
+            phone_numbers: [],
+            images: [],
+            documents: []
         },
         error: '',
         image: '',
         is_pdf: '',
         reference: '',
         types: types,
-        vehicles: vehicles
+        vehicles: vehicles,
+        images: [],
+        documents: []
     },
     mounted() {
         this.addPhoneNumber()

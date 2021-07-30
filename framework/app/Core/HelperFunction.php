@@ -223,3 +223,8 @@ function getSettingName($name) {
 
     return $setting ? $setting->value : null;
 }
+
+function removeBaseUrl($link)
+{
+    return parse_url($link, PHP_URL_PATH);
+}

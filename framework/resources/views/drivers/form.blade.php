@@ -239,36 +239,33 @@
             <i class="fa fa-plus"></i>
         </button>
     </div>
-
-    <div class="col-md-4">
-        <label class="form-label" for="reference">Driver Reference</label>
-        <br>
-            <input type="file"
-                id="reference"
-                v-validate="'ext:jpeg,jpg,png,pdf'"
-                accept=".png, .jpg, .jpeg, .pdf"
-                data-vv-as="Driver Reference"
-                ref="choosefile"
-                name="reference"
-                class="form-control"
-                @change="uploadImage"/>
-
-        <span class="text-danger small">** Notice: File must be .jpg, .png, .jpeg, .pdf</span>
-        <br/>
-        <span class="text-danger"> @{{errors.first('reference')}} </span>
+</div>
+<div class="row form-group">
+    <div class="col-md-12">
+        <label class="form-label" for="reference">@lang('fleet.images')</label>
+        <multi-image-uploader
+            :error="error"
+            label="{{ __('fleet.images') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            ph="{{mediaSize('thumbnail', 'ph')}}"
+            pw="{{mediaSize('thumbnail', 'pw')}}"
+            default-image="{{ asset('img/no-image.png') }}"
+            :images="images"
+            v-model="data.images"
+        ></multi-image-uploader>
     </div>
-    <div class="col-md-8 mt-5" v-if="is_pdf">
-        <iframe 
-            :src="data.reference ? data.reference : reference" 
-            type="application/pdf" 
-            style="width:100%; height:500px;" 
-            frameborder="0">
-        </iframe>
-    </div>
+</div>
 
-    <div class="col-md-4 mt-5" v-if="!is_pdf">
-        <img :src="data.reference ? data.reference : reference" 
-            width="100%"
-            v-if="reference || data.reference"/>
+<div class="row form-group">
+    <div class="col-md-12">
+        <label class="form-label" for="reference">@lang('fleet.documents')</label>
+        <multi-file-uploader
+            :error="error"
+            label="{{ __('fleet.documents') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            default-image="{{ asset('img/pdf.jpg') }}"
+            :docs="documents"
+            v-model="data.documents"
+        ></multi-file-uploader>
     </div>
 </div>

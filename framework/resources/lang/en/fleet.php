@@ -706,5 +706,7 @@ return [
 	'role' => 'Role',
 	'repair_issue' => 'Repair Issue',
 	'ceo' => 'CEO',
-	'ok' => 'OK'
+	'ok' => 'OK',
+	'images' => 'Images',
+	'files' => 'Files'
 ];
