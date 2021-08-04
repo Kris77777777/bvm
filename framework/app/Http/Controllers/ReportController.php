@@ -5,14 +5,16 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Model\Order;
 use App\Model\Product;
+use App\Model\Customer;
 use App\Model\Delivery;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\DeliveryReportExport;
+use App\Exports\CustomerContractReportExport;
 
 class ReportController extends Controller
 {
-    public function deliveryReport() 
+    public function getDeliveryReport() 
     {
         $from_date = request('from_date') ?? '';
         $to_date = request('to_date') ?? '';
@@ -43,5 +45,26 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.delivery.index', compact('data', 'products', 'query_string'));
+    }
+
+    public function getCustomerContractReport() 
+    {
+        $run_date = request('run_date') ?? '';
+        $data = Customer::query();
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new CustomerContractReportExport($data, $run_date), 'CustomerContractReport-'.Carbon::now().'.xlsx');
+        }else {
+            $data = $data->paginate(15);
+        }
+
+        $data = $data->appends([
+            'run_date' => $run_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.customer.contract', compact('data', 'query_string'));
     }
 }

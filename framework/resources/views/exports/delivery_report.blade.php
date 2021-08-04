@@ -1,33 +1,30 @@
 <table>
-    <thead>
-        <tr>
-            <th><strong>@lang('report.from_date')<strong></th>
-            <th><strong>@lang('report.to_date')</strong></th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>{{ $from_date ?? '' }}</td>
-            <td>{{ $to_date ?? '' }}</td>
-        </tr>
-    </tbody>
+    <tr>
+        <td colspan="5" align="center">Delivery Report</td>
+    </tr>
+    <tr>
+        <td>@lang('report.from_date')</td>
+        <td colspan="3">{{ $from_date ?? '' }}</td>
+    </tr>
+    <tr>
+        <td>@lang('report.to_date')</td>
+        <td colspan="3">{{ $to_date ?? '' }}</td>
+    </tr>
 </table>
-<br/>
-
 <table>
     <thead>
         <tr>
-            <th>@lang('report.date')</th>
-            <th>@lang('report.customer_name')</th>
-            <th>@lang('report.customer_type')</th>
-            <th>@lang('report.wholesaler')</th>
-            <th>@lang('report.station')</th>
-            <th>@lang('report.province')</th>
-            <th>@lang('report.customer_location_code')</th>
-            <th>@lang('report.truck')</th>
-            <th>@lang('report.driver')</th>
+            <th width="15">@lang('report.date')</th>
+            <th width="15">@lang('report.customer_name')</th>
+            <th width="15">@lang('report.customer_type')</th>
+            <th width="15">@lang('report.wholesaler')</th>
+            <th width="15">@lang('report.station')</th>
+            <th width="15">@lang('report.province')</th>
+            <th width="15">@lang('report.customer_location_code')</th>
+            <th width="15">@lang('report.truck')</th>
+            <th width="15">@lang('report.driver')</th>
             @foreach($products as $product)
-            <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
+            <th width="15"><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
             @endforeach
         </tr>
     </thead>

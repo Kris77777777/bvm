@@ -81,4 +81,5 @@ return [
 		'ceo' => 'CEO',
 		'operation' => 'Operation',
 		'delivery_reports' => 'Delivery Reports',
+		'customer_contracts' => 'Customer Contracts',
 ];

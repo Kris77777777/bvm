@@ -514,7 +514,7 @@
                 @endif
 
                 @if(checkUserPermission($user_per,'report-view'))
-                    @if(Request::is('reports*'))
+                    @if(Request::is('report*'))
                         @php($class="menu-open")
                         @php($active="active")
 
@@ -537,6 +537,13 @@
                                     class="nav-link @if(Request::is('report/delivery')) active @endif">
                                     <i class="fa fa-truck nav-icon"></i>
                                     <p>@lang('menu.deliveries')</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/contract') }}"
+                                    class="nav-link @if(Request::is('report/contract')) active @endif">
+                                    <i class="fa fa-file-o nav-icon"></i>
+                                    <p>@lang('menu.customer_contracts')</p>
                                 </a>
                             </li>
                             <!-- <li class="nav-item">

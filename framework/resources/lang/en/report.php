@@ -13,4 +13,9 @@ return [
     'export_excel' => 'Export Excel',
     'from_date' => 'From Date',
     'to_date' => 'To Date',
+    'phone_number' => 'Phone Number',
+    'customer_credit_limit' => 'Customer Credit Limit',
+    'contract_expired_date' => 'Contract Expired Date',
+    'date_passed_due' => 'Date Passed Due',
+    'run_date' => 'Run Date',
 ];
