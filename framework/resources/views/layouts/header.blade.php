@@ -106,5 +106,8 @@
             border-color: #e9ecef !important;
             cursor: not-allowed;
         }
+        .btn-warning {
+            color: #ffffff !important;
+        }
     </style>
 </head>

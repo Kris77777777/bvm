@@ -79,5 +79,6 @@ return [
 		'vendors' => 'Vendors',
 		'vehicle_inspections' => 'Vehicle inspections',
 		'ceo' => 'CEO',
-		'operation' => 'Operation'
+		'operation' => 'Operation',
+		'delivery_reports' => 'Delivery Reports',
 ];

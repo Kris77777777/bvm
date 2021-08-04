@@ -79,7 +79,10 @@ Route::get('/reset/{email}/{token}', 'ForgotPasswordController@reset');
 Route::post('/reset', 'ForgotPasswordController@submitResetPassword')->name('reset');
 
 Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
-    Route::prefix('reports')->group(function () {
+    Route::prefix('report')->group(function () {
+        //Delivery
+        Route::get('/delivery', 'ReportController@deliveryReport');
+
         Route::prefix('income')->group(function () {
             Route::get('/', 'ReportsController@income');
             Route::post('/', 'ReportsController@income_post');

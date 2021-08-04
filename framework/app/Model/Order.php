@@ -74,6 +74,42 @@ class Order extends Model
         return $this->belongsTo(Station::class, 'customer_location_id', 'id');
     }
 
+    public function customer()
+    {
+        return $this->hasOneThrough(
+            Customer::class, 
+            Station::class, 
+            'id', 
+            'id',
+            'customer_location_id',
+            'customer_id'
+        );
+    }
+
+    public function truck()
+    {
+        return $this->hasOneThrough(
+            VehicleModel::class, 
+            Delivery::class, 
+            'id', 
+            'id',
+            'delivery_id',
+            'vehicle_id'
+        );
+    }
+
+    public function driver()
+    {
+        return $this->hasOneThrough(
+            Driver::class, 
+            Delivery::class, 
+            'id', 
+            'id',
+            'delivery_id',
+            'driver_id'
+        );
+    }
+
     public function scopeOwnerDriver($q)
     {
         return $q->whereHas('delivery', function($q) {

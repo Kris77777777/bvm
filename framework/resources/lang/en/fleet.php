@@ -708,5 +708,6 @@ return [
 	'ceo' => 'CEO',
 	'ok' => 'OK',
 	'images' => 'Images',
-	'files' => 'Files'
+	'files' => 'Files',
+	'delivery_reports' => 'Delivery Reports',
 ];

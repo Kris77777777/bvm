@@ -105,5 +105,8 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Dashboard
     .js('resources/assets/js/dashboard/index','dist/js/dashboard')
 
+    //Report
+    .js('resources/assets/js/report/delivery','dist/js/report')
+
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

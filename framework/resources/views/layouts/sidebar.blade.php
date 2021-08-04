@@ -533,13 +533,13 @@
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
                             <li class="nav-item">
-                                <a href="{{ route('reports.monthly') }}"
-                                    class="nav-link @if(Request::is('reports/monthly')) active @endif">
-                                    <i class="fa fa-calendar nav-icon"></i>
-                                    <p>@lang('menu.monthlyReport')</p>
+                                <a href="{{ url('report/delivery') }}"
+                                    class="nav-link @if(Request::is('report/delivery')) active @endif">
+                                    <i class="fa fa-truck nav-icon"></i>
+                                    <p>@lang('menu.deliveries')</p>
                                 </a>
                             </li>
-                            <li class="nav-item">
+                            <!-- <li class="nav-item">
                                 <a href="{{ route('reports.booking') }}"
                                     class="nav-link @if(Request::is('reports/booking')) active @endif">
                                     <i class="fa fa-book nav-icon"></i>
@@ -587,7 +587,7 @@
                                     <i class="fa fa-calendar nav-icon"></i>
                                     <p>@lang('fleet.yearlyReport')</p>
                                 </a>
-                            </li>
+                            </li> -->
                         </ul>
                     </li>
                 @endif
