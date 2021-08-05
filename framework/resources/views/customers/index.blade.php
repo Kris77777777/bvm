@@ -118,7 +118,7 @@
                         </div>
                     </div>
                      
-                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
                         <tr>
                             <th>@lang('fleet.n_o')</th>

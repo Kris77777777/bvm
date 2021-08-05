@@ -1,4 +1,4 @@
-<table class="table table-responsive-stack" id="data_table">
+<table class="table table-responsive" id="data_table">
     <thead>
         <tr>
             <th>No</th>

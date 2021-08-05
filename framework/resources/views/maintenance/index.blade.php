@@ -106,7 +106,7 @@
                         </div>
                     </div>
 
-                    <table class="tbl-maintenance table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
+                    <table class="tbl-maintenance table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse">
                         <tr id="tbl_head">
                             <th>#</th>

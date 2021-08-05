@@ -152,7 +152,7 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
+                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                         <tr>
                             <th>@lang('fleet.no')</th>
