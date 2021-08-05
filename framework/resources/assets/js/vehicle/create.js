@@ -1,12 +1,16 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader' 
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
  
  new Vue({
     el: '#createVehicle',
     components: {
         DatePicker,
-        SingleImageUploader
+        SingleImageUploader,
+        MultiFileUploader,
+        MultiImageUploader
     },
     data: {
         data:{
@@ -42,13 +46,14 @@ import SingleImageUploader from '../components/SingleImageUploader'
             semitrailer_calibration_date: '',
             semitrailer_calibration_expiry_date: '',
             semitrailer_vin: '',
-            vehicle_reference: '',
-            image: ''
+            image: '',
+            images: [],
+            documents: [],
         },
         error: '',
         image: '',
-        is_pdf: '',
-        vehicle_reference: ''
+        images: [],
+        documents: [],
     },
     methods: {
         disableDate(date) {
@@ -99,42 +104,6 @@ import SingleImageUploader from '../components/SingleImageUploader'
                 }
      
             })
-        },
-        uploadImage(event) {
-            var input = event.target;
-    
-            if (input.files && input.files[0]) {
-                const size = input.files[0].size / 1024 / 1024
-                if(size < 2) {
-                    let that = this
-                    var reader = new FileReader()
-                    reader.onload = (e) => {
-                        const type = e.target.result.split(';')[0].split('/')[1];
-                        if(type == 'pdf') {
-                            that.is_pdf = true
-                        }else {
-                            that.is_pdf = false
-                        }
-                        
-                        that.data.vehicle_reference = e.target.result
-                    }
-
-                    reader.readAsDataURL(input.files[0]);
-                }else {
-                    $.confirm({
-                        title: 'Message!',
-                        content:  'File size cannot greater than 2 MB.',
-                        type: 'orange',
-                        typeAnimated: true,
-                        buttons: {
-                            close: {
-                                text: 'Close',
-                            },
-                        }
-                    });
-                }
-                
-            }
         },
 
         setValueByType() {

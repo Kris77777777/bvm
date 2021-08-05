@@ -8,8 +8,9 @@ use Redirect;
 // use App\Model\AcquisitionModel;
 use Carbon\Carbon;
 use App\Model\User;
-use App\Core\DateLib;
+use App\Model\Media;
 // use App\Model\InsuranceModel;
+use App\Core\DateLib;
 use App\Model\Driver;
 use App\Core\MediaLib;
 use App\Model\Delivery;
@@ -125,7 +126,7 @@ class VehiclesController extends Controller {
 
 		$drivers=Driver::whereNotIn('id',$except)->get();
         $groups = VehicleGroupModel::all();
-		$vehicle = VehicleModel::where('id', $id)->get()->first();
+		$vehicle = VehicleModel::with('documents', 'images')->where('id', $id)->get()->first();
         $udfs = unserialize($vehicle->getMeta('udf'));
         $vehicle->total_capactity = $vehicle->compartments()->sum('amount') ?? 0;
 
@@ -144,45 +145,15 @@ class VehiclesController extends Controller {
                         })
 						->update(['read' => 1]);
 						
-		$vehicle['is_pdf'] = false;
 		$vehicle->image = asset($vehicle->image);
-		$vehicle->vehicle_reference = asset($vehicle->vehicle_reference);
-		$ext = pathinfo($vehicle->vehicle_reference, PATHINFO_EXTENSION);
-		if($ext == 'pdf') {
-			$vehicle['is_pdf'] = true;
-		}
 
         return view("vehicles.edit", compact('vehicle', 'groups', 'drivers', 'udfs', 'types','compartments'));
-	}
-
-	private function upload_file($file, $field, $id)
-    {
-		$destinationPath = './uploads'; // upload path
-		$extension = $file->getClientOriginalExtension();
-		$fileName1 = Str::uuid() . '.' . $extension;
-
-		$file->move($destinationPath, $fileName1);
-
-		$x = VehicleModel::find($id)->update([$field => $fileName1]);
-
-	}
-
-	private function upload_doc($file, $field, $id)
-    {
-		$destinationPath = './uploads'; // upload path
-		$extension = $file->getClientOriginalExtension();
-		$fileName1 = Str::uuid() . '.' . $extension;
-
-		$file->move($destinationPath, $fileName1);
-		$vehicle = VehicleModel::find($id);
-		$vehicle->setMeta([$field => $fileName1]);
-		$vehicle->save();
-
 	}
 
 	public function update(StoreVehicleRequest $request, $id)
     {
         try {
+            \DB::beginTransaction();
 			$vehicle = VehicleModel::find($id);
 
 			if(!$vehicle) {
@@ -231,14 +202,17 @@ class VehiclesController extends Controller {
 				]);
 			}
 
-            if(filled($request->vehicle_reference)) {
-				$vehicle->update([
-					'vehicle_reference' => generateReference($request->vehicle_reference)
-				]);
-			}
+            if(filled($request->images)) {
+                Media::store($request->images, VehicleModel::class, $id);
+            }
+
+            if(filled($request->documents)) {
+                Media::store($request->documents, VehicleModel::class, $id, true);
+            }
+            \DB::commit();
 
             return $this->ok($vehicle);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             report($e);
             return $this->fail($e->getMessage(), 500);
         }
@@ -265,7 +239,7 @@ class VehiclesController extends Controller {
 	public function store(StoreVehicleRequest $request)
     {
         try { 
-			DB::beginTransaction();
+			\DB::beginTransaction();
             $vehicle = VehicleModel::create([
                 'brand' => $request->brand,
                 'vehicle_type' => $request->vehicle_type,
@@ -302,16 +276,18 @@ class VehiclesController extends Controller {
                 "image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
             ]);
 
-            if(filled($request->vehicle_reference)) {
-				$vehicle->update([
-					'vehicle_reference' => generateReference($request->vehicle_reference)
-				]);
-			}
+            if(filled($request->images)) {
+                Media::store($request->images, VehicleModel::class, $vehicle->id);
+            }
 
-            DB::commit();
+            if(filled($request->documents)) {
+                Media::store($request->documents, VehicleModel::class, $vehicle->id, true);
+            }
+
+            \DB::commit();
 
             return $this->ok($vehicle);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
 			return self::fail($e->getMessage(), 500);
         }
 	}

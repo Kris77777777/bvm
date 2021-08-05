@@ -181,6 +181,16 @@ class VehicleModel extends Model
     function daily_inspections()
     {
         return $this->hasMany(DailyInspection::class, 'vehicle_id');
+	}
+	
+	public function images()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'image');
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
     }
 
 }

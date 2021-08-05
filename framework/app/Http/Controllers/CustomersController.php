@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use DB;
 use Validator;
 use App\Model\User;
+use App\Model\Media;
 use App\Core\DateLib;
 use App\Core\MediaLib;
 use App\Model\Commune;
@@ -143,12 +144,6 @@ class CustomersController extends Controller {
 				"customer_location_code" => $request->customer_location_code,
 				"image" => $request->image ? MediaLib::generateImageBase64($request->image) : null
 			]);
-	
-			if(filled($request->customer_reference)) {
-				$customer->update([
-					'customer_reference' => generateReference($request->customer_reference)
-				]);
-			}
 
 			if($customer) {
 				if(filled($request->phone_numbers)) {
@@ -158,6 +153,14 @@ class CustomersController extends Controller {
 				if(filled($request->emails)) {
 					CustomerAdditionalInformation::store($request->emails, $customer->id);
 				}
+
+				if(filled($request->images)) {
+                    Media::store($request->images, Customer::class, $customer->id);
+                }
+
+                if(filled($request->documents)) {
+                    Media::store($request->documents, Customer::class, $customer->id, true);
+                }
 			}
 	
 			DB::commit();
@@ -215,7 +218,7 @@ class CustomersController extends Controller {
 
 	public function edit($id)
     {
-		$data = Customer::find($id);
+		$data = Customer::with('documents', 'images')->find($id);
 		if(!$data) {
 			return $this->showNotFound();
 		}
@@ -237,15 +240,9 @@ class CustomersController extends Controller {
 		}else {
 			$data['entity_name'] = $data->name;
 		}
-		$data['is_pdf'] = false;
 		$data->image = asset($data->image);
 		$data['phone_numbers'] = CustomerAdditionalInformation::where('customer_id', $id)->where('type', 'phone')->get();
 		$data['emails'] = CustomerAdditionalInformation::where('customer_id', $id)->where('type', 'email')->get();
-		$data->customer_reference = asset($data->customer_reference);
-		$ext = pathinfo($data->customer_reference, PATHINFO_EXTENSION);
-		if($ext == 'pdf') {
-			$data['is_pdf'] = true;
-		}
 
         return view("customers.edit", compact(
 			'data',
@@ -272,12 +269,6 @@ class CustomersController extends Controller {
 			if(filled($request->image)) {
 				$customer->update([
 					'image' => MediaLib::generateImageBase64($request->image)
-				]);
-			}
-	
-			if(filled($request->customer_reference)) {
-				$customer->update([
-					'customer_reference' => generateReference($request->customer_reference)
 				]);
 			}
 
@@ -327,6 +318,14 @@ class CustomersController extends Controller {
 				if($request->emails) {
 					CustomerAdditionalInformation::store($request->emails, $id, $type = 'email');
 				}
+
+				if(filled($request->images)) {
+                    Media::store($request->images, Customer::class, $id);
+                }
+
+                if(filled($request->documents)) {
+                    Media::store($request->documents, Customer::class, $id, true);
+                }
 			}
 	
 			return $this->ok($result);

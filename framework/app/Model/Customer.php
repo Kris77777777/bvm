@@ -131,6 +131,16 @@ class Customer extends Authenticatable
         return $this->hasMany(Station::class, 'customer_id', 'id');
     }
 
+    public function images()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'image');
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
+    }
+
     public function premise_type()
     {
         return $this->hasOneThrough(

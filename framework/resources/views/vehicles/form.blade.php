@@ -495,38 +495,34 @@
 
         <span class="text-danger"> @{{errors.first('next_schedule_inspection_mile')}} </span>
     </div>
+</div>
 
-    <div class="col-md-6" v-if="data.vehicle_type">
-        <label class="form-label" for="vehicle_reference">Vehicle Reference
-            <span style="color: red" v-if="!data.id">*</span>
-        </label>
-        <br>
-            <input type="file"
-                id="vehicle_reference"
-                v-validate="data.id ? 'ext:jpeg,jpg,png,pdf' : 'ext:jpeg,jpg,png,pdf|required'"
-                accept=".png, .jpg, .jpeg, .pdf"
-                data-vv-as="Vehicle Reference"
-                ref="choosefile"
-                name="vehicle_reference"
-                class="form-control"
-                @change="uploadImage"/>
-
-        <span class="text-danger small">** Notice: File must be .jpg, .png, .jpeg, .pdf</span>
-        <br/>
-        <span class="text-danger"> @{{errors.first('vehicle_reference')}} </span>
+<div class="row form-group" v-if="data.vehicle_type">
+    <div class="col-md-12">
+        <label class="form-label" for="images">@lang('fleet.images')</label>
+        <multi-image-uploader
+            :error="error"
+            label="{{ __('fleet.images') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            ph="{{mediaSize('thumbnail', 'ph')}}"
+            pw="{{mediaSize('thumbnail', 'pw')}}"
+            default-image="{{ asset('img/no-image.png') }}"
+            :images="images"
+            v-model="data.images"
+        ></multi-image-uploader>
     </div>
-    <div class="col-md-8 mt-5" v-if="data.vehicle_type && is_pdf">
-        <iframe 
-            :src="data.vehicle_reference ? data.vehicle_reference : vehicle_reference" 
-            type="application/pdf" 
-            style="width:100%; height:500px;" 
-            frameborder="0">
-        </iframe>
-    </div>
+</div>
 
-    <div class="col-md-4 mt-5" v-if="data.vehicle_type && !is_pdf">
-        <img :src="data.vehicle_reference ? data.vehicle_reference : vehicle_reference" 
-            width="100%"
-            v-if="vehicle_reference || data.vehicle_reference"/>
+<div class="row form-group" v-if="data.vehicle_type">
+    <div class="col-md-12">
+        <label class="form-label" for="documents">@lang('fleet.documents')</label>
+        <multi-file-uploader
+            :error="error"
+            label="{{ __('fleet.documents') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            default-image="{{ asset('img/pdf.jpg') }}"
+            :docs="documents"
+            v-model="data.documents"
+        ></multi-file-uploader>
     </div>
 </div>

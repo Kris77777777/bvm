@@ -2,13 +2,17 @@ import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
 import SingleSelect from '../components/SingleSelect'
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
 
 new Vue({
     el : '#createCustomer',
     components: {
         DatePicker,
         SingleImageUploader,
-        SingleSelect
+        SingleSelect,
+        MultiImageUploader,
+        MultiFileUploader
     },
     data: {
         data: {
@@ -45,22 +49,23 @@ new Vue({
             wholesaler_id: '',
             wholesaler_name: '',
             customer_location_code: '',
-            customer_reference: '',
             image: '',
             phone_numbers: [],
             emails: [],
+            images: [],
+            documents: [],
             is_approve: false,
         },
         error: '',
         image: '',
-        is_pdf: '',
         id_date_error: '',
-        customer_reference: '',
         categories: categories,
         provinces: provinces,
         districts: [],
         communes: [], 
         villages: [],
+        images: [],
+        documents: [],
         last_customer_no: last_customer_no,
         wholesalers: wholesalers
     },
@@ -155,42 +160,6 @@ new Vue({
             }
 
             return num_generated
-        },
-
-        uploadImage(event) {
-            var input = event.target;
-            if (input.files && input.files[0]) {
-                const size = input.files[0].size / 1024 / 1024
-                if(size < 2) {
-                    let that = this
-                    var reader = new FileReader()
-                    reader.onload = (e) => {
-                        const type = e.target.result.split(';')[0].split('/')[1];
-                        if(type == 'pdf') {
-                            that.is_pdf = true
-                        }else {
-                            that.is_pdf = false
-                        }
-                        
-                        that.data.customer_reference = e.target.result
-                    }
-
-                    reader.readAsDataURL(input.files[0]);
-                }else {
-                    $.confirm({
-                        title: 'Message!',
-                        content:  'File size cannot greater than 2 MB.',
-                        type: 'orange',
-                        typeAnimated: true,
-                        buttons: {
-                            close: {
-                                text: 'Close',
-                            },
-                        }
-                    });
-                }
-                
-            }
         },
 
         addPhoneNumber() {

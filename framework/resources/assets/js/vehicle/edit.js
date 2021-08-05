@@ -1,22 +1,27 @@
 import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
-import SingleImageUploader from '../components/SingleImageUploader' 
+import SingleImageUploader from '../components/SingleImageUploader'
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
  
 new Vue({
     el: '#editVehicle',
     components: {
         DatePicker,
-        SingleImageUploader
+        SingleImageUploader,
+        MultiFileUploader,
+        MultiImageUploader
     },
     data: {
         data: data,
         error: '',
-        is_pdf: data.is_pdf || false,
-        vehicle_reference: data.vehicle_reference,
         image: data.image || null,
+        documents: data.documents || [],
+        images: data.images || []
     },
     mounted() {
-        this.data.vehicle_reference = ""
+        this.data.images = []
+        this.data.documents = []
         this.data.image = ''
         this.data.inspection_date = this.data.inspection_date ? moment(this.data.inspection_date).format('DD-MM-YY') : ''
         this.data.inspection_expiry_date = this.data.inspection_expiry_date ? moment(this.data.inspection_expiry_date).format('DD-MM-YY') : ''
@@ -67,42 +72,6 @@ new Vue({
                 }
      
             })
-        },
-        uploadImage(event) {
-            var input = event.target;
-    
-            if (input.files && input.files[0]) {
-                const size = input.files[0].size / 1024 / 1024
-                if(size < 2) {
-                    let that = this
-                    var reader = new FileReader()
-                    reader.onload = (e) => {
-                        const type = e.target.result.split(';')[0].split('/')[1];
-                        if(type == 'pdf') {
-                            that.is_pdf = true
-                        }else {
-                            that.is_pdf = false
-                        }
-                        
-                        that.data.vehicle_reference = e.target.result
-                    }
-
-                    reader.readAsDataURL(input.files[0]);
-                }else {
-                    $.confirm({
-                        title: 'Message!',
-                        content:  'File size cannot greater than 2 MB.',
-                        type: 'orange',
-                        typeAnimated: true,
-                        buttons: {
-                            close: {
-                                text: 'Close',
-                            },
-                        }
-                    });
-                }
-                
-            }
         },
         setValueByType() {
             if(this.data.vehicle_type == 'tanker_truck') {

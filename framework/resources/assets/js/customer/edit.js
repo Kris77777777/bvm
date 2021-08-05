@@ -2,32 +2,38 @@ import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 import SingleImageUploader from '../components/SingleImageUploader'
 import SingleSelect from '../components/SingleSelect'
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
 
 const customer = new Vue({
   el : '#editCustomer',
   components: {
     DatePicker,
     SingleImageUploader,
-    SingleSelect
+    SingleSelect,
+    MultiFileUploader,
+    MultiImageUploader
   },
   data: {
-      data: data,
-      error: '',
-      id_date_error: '',
-      is_pdf: data.is_pdf || false,
-      customer_reference: data.customer_reference,
-      image: data.image || null,
-      categories: categories,
-      provinces: provinces,
-      districts: districts,
-      communes: communes, 
-      villages: villages,
-      wholesalers: wholesalers
+        data: data,
+        error: '',
+        id_date_error: '',
+        is_pdf: data.is_pdf || false,
+        image: data.image || null,
+        categories: categories,
+        provinces: provinces,
+        districts: districts,
+        communes: communes, 
+        villages: villages,
+        wholesalers: wholesalers,
+        documents: data.documents || [],
+        images: data.images || []
   },
   mounted() {
 
-    this.data.customer_reference = ""
     this.data.image = ''
+    this.data.images = []
+    this.data.documents = []
     this.data.phone_numbers = data.phone_numbers
     this.data.emails = data.emails
     this.data.id_issued_date = moment(this.data.id_issued_date).format('DD-MM-YY')
@@ -117,42 +123,6 @@ methods: {
         let result_villages = villages.filter(x=>x.commune_id == this.data.commune_id);
         this.villages = result_villages
         this.setBillingAddress()
-    },
-
-    uploadImage(event) {
-        var input = event.target;
-        if (input.files && input.files[0]) {
-            const size = input.files[0].size / 1024 / 1024
-            if(size < 2) {
-                let that = this
-                var reader = new FileReader()
-                reader.onload = (e) => {
-                    const type = e.target.result.split(';')[0].split('/')[1];
-                    if(type == 'pdf') {
-                        that.is_pdf = true
-                    }else {
-                        that.is_pdf = false
-                    }
-                    
-                    that.data.customer_reference = e.target.result
-                }
-
-                reader.readAsDataURL(input.files[0]);
-            }else {
-                $.confirm({
-                    title: 'Message!',
-                    content:  'File size cannot greater than 2 MB.',
-                    type: 'orange',
-                    typeAnimated: true,
-                    buttons: {
-                        close: {
-                            text: 'Close',
-                        },
-                    }
-                });
-            }
-            
-        }
     },
 
     addPhoneNumber() {

@@ -1,601 +1,598 @@
-    <div class="row form-group">
-        <div class="col-md-12">
-            <label for="customer_type">Customer Type <span style="color: red">*</span></label>
-            <select id="customer_type" name="customer_type" class="form-control" 
-                    style="width: 100%" required v-model="data.customer_type">
-                <option value="individual_customer">Individual</option>
-                <option value="entity_customer">Entity</option>
-            </select>
-        </div>
+<div class="row form-group">
+    <div class="col-md-12">
+        <label for="customer_type">Customer Type <span style="color: red">*</span></label>
+        <select id="customer_type" name="customer_type" class="form-control" 
+                style="width: 100%" required v-model="data.customer_type">
+            <option value="individual_customer">Individual</option>
+            <option value="entity_customer">Entity</option>
+        </select>
+    </div>
+</div>
+
+<div class="row form-group" 
+    v-if="data.customer_type"
+    :class="{'has-error' : errors.first('image')}">
+    <div class="col-md-12">
+        <label class="control-label">
+            Image
+        </label>
+        <single-image-uploader
+            :error="error"
+            label="Thumbnail"
+            size="{{ mediaSize('thumbnail', 'size') }}"
+            ph="{{ mediaSize('thumbnail', 'ph') }}"
+            pw="{{ mediaSize('thumbnail', 'pw') }}"
+            default-image="{{ asset('img/no-user.jpg') }}"
+            :image="image"
+            v-model="data.image"
+        ></single-image-uploader>
+
+        <span class="help-block d-block">@{{ errors.first('image') }}</span>
+    </div>
+</div>
+
+<div class="row form-group">
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="first_name">First Name<span style="color: red">*</span></label>
+        <input type="text" 
+            id="first_name"
+            class="form-control"
+            data-vv-as="First Name"
+            v-model="data.first_name"
+            name="first_name"
+            v-validate="'required|alpha'"/>
+
+        <span class="text-danger"> @{{errors.first('first_name')}} </span>
     </div>
 
-    <div class="row form-group" 
-        v-if="data.customer_type"
-        :class="{'has-error' : errors.first('image')}">
-        <div class="col-md-12">
-            <label class="control-label">
-                Image
-            </label>
-            <single-image-uploader
-                :error="error"
-                label="Thumbnail"
-                size="{{ mediaSize('thumbnail', 'size') }}"
-                ph="{{ mediaSize('thumbnail', 'ph') }}"
-                pw="{{ mediaSize('thumbnail', 'pw') }}"
-                default-image="{{ asset('img/no-user.jpg') }}"
-                :image="image"
-                v-model="data.image"
-            ></single-image-uploader>
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="last_name">Last Name<span style="color: red">*</span></label>
+        <input type="text" 
+            id="last_name"
+            class="form-control"
+            data-vv-as="Last Name"
+            v-model="data.last_name"
+            name="last_name"
+            v-validate="'required|alpha'"/>
 
-            <span class="help-block d-block">@{{ errors.first('image') }}</span>
-        </div>
+        <span class="text-danger"> @{{errors.first('last_name')}} </span>
     </div>
 
-    <div class="row form-group">
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label for="first_name">First Name<span style="color: red">*</span></label>
-            <input type="text" 
-                id="first_name"
-                class="form-control"
-                data-vv-as="First Name"
-                v-model="data.first_name"
-                name="first_name"
-                v-validate="'required|alpha'"/>
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <span >
+        <label for="entity_name">Entity Name<span style="color: red">*</span></label>
+        <input type="text" 
+            id="entity_name"
+            class="form-control"
+            data-vv-as="Entity Name"
+            v-model="data.entity_name"
+            name="entity_name"
+            v-validate="'required'"/>
+        </span>
 
-            <span class="text-danger"> @{{errors.first('first_name')}} </span>
-        </div>
+        <span class="text-danger"> @{{errors.first('entity_name')}} </span>  
+    </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label for="last_name">Last Name<span style="color: red">*</span></label>
-            <input type="text" 
-                id="last_name"
-                class="form-control"
-                data-vv-as="Last Name"
-                v-model="data.last_name"
-                name="last_name"
-                v-validate="'required|alpha'"/>
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <span>
+        <label for="representative_full_name">Representative Full Name<span style="color: red">*</span></label>
+        <input type="text" 
+            id="representative_full_name"
+            class="form-control"
+            data-vv-as="Representative Full Name"
+            v-model="data.representative_full_name"
+            name="representative_full_name"
+            v-validate="'required|alpha_spaces'"/>
 
-            <span class="text-danger"> @{{errors.first('last_name')}} </span>
-        </div>
+        </span>
+        <span class="text-danger"> @{{errors.first('representative_full_name')}} </span>
+    </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <span >
-            <label for="entity_name">Entity Name<span style="color: red">*</span></label>
-            <input type="text" 
-                id="entity_name"
-                class="form-control"
-                data-vv-as="Entity Name"
-                v-model="data.entity_name"
-                name="entity_name"
-                v-validate="'required'"/>
-            </span>
-
-            <span class="text-danger"> @{{errors.first('entity_name')}} </span>  
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <span>
-            <label for="representative_full_name">Representative Full Name<span style="color: red">*</span></label>
-            <input type="text" 
-                id="representative_full_name"
-                class="form-control"
-                data-vv-as="Representative Full Name"
-                v-model="data.representative_full_name"
-                name="representative_full_name"
-                v-validate="'required|alpha_spaces'"/>
-
-            </span>
-            <span class="text-danger"> @{{errors.first('representative_full_name')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="phone_number">Phone Number<span style="color: red">*</span></label>
-            <div class="input-group">
-                <div class="input-group-prepend">
-                    <span class="input-group-text"><i class="fa fa-phone"></i></span>
-                </div>
-                <input type="text" 
-                    id="phone_number"
-                    class="form-control"
-                    data-vv-as="Phone Number"
-                    v-model="data.phone_number"
-                    name="phone_number"
-                    v-validate="'required|numeric|max:10|min:9'"/>
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="phone_number">Phone Number<span style="color: red">*</span></label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fa fa-phone"></i></span>
             </div>
-
-            <span class="text-danger"> @{{errors.first('phone_number')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="email">Email Address</label>
-            <div class="input-group">
-                <div class="input-group-prepend">
-                    <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                </div>
-                <input type="text" 
-                    id="email"
-                    class="form-control"
-                    data-vv-as="Email"
-                    v-model="data.email"
-                    name="email"
-                    v-validate="'email'">
-            </div>
-            <span class="text-danger"> @{{errors.first('email')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="customer_no">Customer Number<span style="color:red">*</span></label>
-            <div class="input-group">
-                <input type="text" 
-                    id="customer_no"
-                    class="form-control"
-                    v-model="data.customer_no"
-                    data-vv-as="Customer Number"
-                    v-validate="'required|numeric'"
-                    name="customer_no" disabled/>
-            </div>
-
-            <span class="text-danger"> @{{errors.first('customer_no')}} </span>
-        </div>
-        
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="contract_number">Contract Number</label>
-            <div class="input-group">                                        
-                <input type="text" 
-                    class="form-control"
-                    id="contract_number"
-                    data-vv-as="Contract Number"
-                    v-model="data.contract_number"
-                    name="contract_number"
-                    v-validate="'alpha_num'"/>
-            </div>
-
-            <span class="text-danger"> @{{errors.first('contract_number')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label class="form-label">Contract Expiry Date</label>
-            <br/>
-            <date-picker
-                v-model="data.contract_expriy_date"
-                name="contract_expriy_date"
-                value-type="DD-MM-YY"
-                format="DD-MM-YY"
-            ></date-picker>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <label for="registration_number">Registration Number<span style="color: red">*</span></label>                                
             <input type="text" 
-                id="registration_number"
+                id="phone_number"
                 class="form-control"
-                data-vv-as="Registration Number"
-                v-model="data.registration_number"
-                name="registration_number"
-                v-validate="'required|alpha_num'"/>
-
-            <span class="text-danger"> @{{errors.first('registration_number')}} </span>
+                data-vv-as="Phone Number"
+                v-model="data.phone_number"
+                name="phone_number"
+                v-validate="'required|numeric|max:10|min:9'"/>
         </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <label for="patent_number">Patent Number<span style="color: red">*</span></label>                                
+        <span class="text-danger"> @{{errors.first('phone_number')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="email">Email Address</label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+            </div>
             <input type="text" 
-                id="patent_number"
+                id="email"
                 class="form-control"
-                data-vv-as="Patent Number"
-                v-model="data.patent_number"
-                name="patent_number"
-                v-validate="'required|alpha_num'"/>
+                data-vv-as="Email"
+                v-model="data.email"
+                name="email"
+                v-validate="'email'">
+        </div>
+        <span class="text-danger"> @{{errors.first('email')}} </span>
+    </div>
 
-            <span class="text-danger"> @{{errors.first('patent_number')}} </span>
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="customer_no">Customer Number<span style="color:red">*</span></label>
+        <div class="input-group">
+            <input type="text" 
+                id="customer_no"
+                class="form-control"
+                v-model="data.customer_no"
+                data-vv-as="Customer Number"
+                v-validate="'required|numeric'"
+                name="customer_no" disabled/>
         </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <label for="represent_legal_id_type">Representative Legal ID Type</label>
-            <select id="represent_legal_id_type" 
-                name="represent_legal_id_type" 
-                class="form-control" 
-                v-model="data.represent_legal_id_type"
-                style="width: 100%">
-                <option value="">-- Please select Representative Legal ID Type --</option>
-                <option value="NID">National ID</option>
-                <option value="passport">Passport</option>
-            </select>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <label for="represent_legal_id_number">Representative’s Legal ID Number</label>                                
+        <span class="text-danger"> @{{errors.first('customer_no')}} </span>
+    </div>
+    
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="contract_number">Contract Number</label>
+        <div class="input-group">                                        
             <input type="text" 
                 class="form-control"
-                id="represent_legal_id_number"
-                data-vv-as="Representative’s Legal ID Number"
-                v-model="data.represent_legal_id_number"
-                name="represent_legal_id_number"
+                id="contract_number"
+                data-vv-as="Contract Number"
+                v-model="data.contract_number"
+                name="contract_number"
                 v-validate="'alpha_num'"/>
-
-            <span class="text-danger"> @{{errors.first('represent_legal_id_number')}} </span>
         </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <label class="form-label">Representative’s ID Issue Date</label>
-            <br/>
-            <date-picker
-                v-model="data.represent_legal_id_date"
-                name="represent_legal_id_date"
-                value-type="DD-MM-YY"
-                format="DD-MM-YY"
-            ></date-picker>
+        <span class="text-danger"> @{{errors.first('contract_number')}} </span>
+    </div>
 
-            <span class="text-danger"> @{{errors.first('represent_legal_id_date')}} </span>
+    <div class="col-md-4" v-if="data.customer_type">
+        <label class="form-label">Contract Expiry Date</label>
+        <br/>
+        <date-picker
+            v-model="data.contract_expriy_date"
+            name="contract_expriy_date"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+        ></date-picker>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <label for="registration_number">Registration Number<span style="color: red">*</span></label>                                
+        <input type="text" 
+            id="registration_number"
+            class="form-control"
+            data-vv-as="Registration Number"
+            v-model="data.registration_number"
+            name="registration_number"
+            v-validate="'required|alpha_num'"/>
+
+        <span class="text-danger"> @{{errors.first('registration_number')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <label for="patent_number">Patent Number<span style="color: red">*</span></label>                                
+        <input type="text" 
+            id="patent_number"
+            class="form-control"
+            data-vv-as="Patent Number"
+            v-model="data.patent_number"
+            name="patent_number"
+            v-validate="'required|alpha_num'"/>
+
+        <span class="text-danger"> @{{errors.first('patent_number')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <label for="represent_legal_id_type">Representative Legal ID Type</label>
+        <select id="represent_legal_id_type" 
+            name="represent_legal_id_type" 
+            class="form-control" 
+            v-model="data.represent_legal_id_type"
+            style="width: 100%">
+            <option value="">-- Please select Representative Legal ID Type --</option>
+            <option value="NID">National ID</option>
+            <option value="passport">Passport</option>
+        </select>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <label for="represent_legal_id_number">Representative’s Legal ID Number</label>                                
+        <input type="text" 
+            class="form-control"
+            id="represent_legal_id_number"
+            data-vv-as="Representative’s Legal ID Number"
+            v-model="data.represent_legal_id_number"
+            name="represent_legal_id_number"
+            v-validate="'alpha_num'"/>
+
+        <span class="text-danger"> @{{errors.first('represent_legal_id_number')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <label class="form-label">Representative’s ID Issue Date</label>
+        <br/>
+        <date-picker
+            v-model="data.represent_legal_id_date"
+            name="represent_legal_id_date"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+        ></date-picker>
+
+        <span class="text-danger"> @{{errors.first('represent_legal_id_date')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <label class="form-label">Representative’s ID Expiry Date</label>
+        <br/>
+        <date-picker
+            v-model="data.represent_legal_id_expiry_date"
+            name="represent_legal_id_expiry_date"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+        ></date-picker>
+
+        <span class="text-danger"> @{{errors.first('represent_legal_id_expiry_date')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="id_type">ID Type<span style="color: red">*</span></label>
+        <select id="id_type" 
+                name="id_type" 
+                v-model="data.id_type"
+                v-validate="'required'"
+                data-vv-as="ID Type"
+                class="form-control" 
+                style="width: 100%">
+            <option value="NID">National ID</option>
+            <option value="passport">Passport</option>
+        </select>
+
+        <span class="text-danger"> @{{errors.first('id_type')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="id_number">ID Number<span style="color: red">*</span></label>
+        <div class="input-group">                                
+            <input type="text" 
+                id="id_number"
+                class="form-control"
+                data-vv-as="ID Number"
+                v-model="data.id_number"
+                name="id_number"
+                v-validate="'required|alpha_num'"/>
         </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
-            <label class="form-label">Representative’s ID Expiry Date</label>
-            <br/>
-            <date-picker
-                v-model="data.represent_legal_id_expiry_date"
-                name="represent_legal_id_expiry_date"
-                value-type="DD-MM-YY"
-                format="DD-MM-YY"
-            ></date-picker>
+        <span class="text-danger"> @{{errors.first('id_number')}} </span>
+    </div>
 
-            <span class="text-danger"> @{{errors.first('represent_legal_id_expiry_date')}} </span>
-        </div>
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label class="form-label">ID Issue Date <span style="color: red">*</span></label>
+        <br/>
+        <date-picker
+            v-model="data.id_issued_date"
+            name="id_issued_date"
+            v-validate="'required'"
+            data-vv-as="ID Issue Date"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+        ></date-picker>
 
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label for="id_type">ID Type<span style="color: red">*</span></label>
-            <select id="id_type" 
-                    name="id_type" 
-                    v-model="data.id_type"
-                    v-validate="'required'"
-                    data-vv-as="ID Type"
-                    class="form-control" 
-                    style="width: 100%">
-                <option value="NID">National ID</option>
-                <option value="passport">Passport</option>
-            </select>
+        <span class="text-danger"> @{{errors.first('id_issued_date')}} </span>
+    </div>
 
-            <span class="text-danger"> @{{errors.first('id_type')}} </span>
-        </div>
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label class="form-label">ID Expiry Date <span style="color: red">*</span></label>
+        <br/>
+        <date-picker
+            v-model="data.id_expiry_date"
+            name="id_expiry_date"
+            data-vv-as="ID Expiry Date"
+            :disabled-date="disableDate"
+            v-validate="'required'"
+            value-type="DD-MM-YY"
+            format="DD-MM-YY"
+        ></date-picker>
 
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label for="id_number">ID Number<span style="color: red">*</span></label>
-            <div class="input-group">                                
-                <input type="text" 
-                    id="id_number"
-                    class="form-control"
-                    data-vv-as="ID Number"
-                    v-model="data.id_number"
-                    name="id_number"
-                    v-validate="'required|alpha_num'"/>
+        <span class="text-danger"> @{{errors.first('id_expiry_date')}} </span>
+        <span class="text-danger"> @{{id_date_error}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="credit_term">Credit Term (Days)</label>                            
+        <input type="text" 
+                id="credit_term"
+                class="form-control"
+                data-vv-as="Credit Term (Days)"
+                v-model="data.credit_term"
+                name="credit_term"
+                v-validate="'decimal'"/>
+
+        <span class="text-danger"> @{{errors.first('credit_term')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="credit_limit">Credit Limit (USD)</label>
+        <input type="text" 
+                id="credit_limit"
+                class="form-control"
+                data-vv-as="Credit Limit (USD)"
+                v-model="data.credit_limit"
+                name="credit_limit"
+                v-validate="'decimal:2'"/>
+
+        <span class="text-danger"> @{{errors.first('credit_limit')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="gender">Gender<span style="color:red">*</span></label><br>
+        <input type="radio" 
+                name="gender" 
+                id="male"
+                v-model="data.gender" 
+                class="flat-red" 
+                value="male"
+                > <label for="male">@lang('fleet.male')</label>&nbsp;
+        <input type="radio" 
+                name="gender" 
+                id="female"
+                v-model="data.gender" 
+                class="flat-red"
+                value="female"> <label for="female">@lang('fleet.female')</label>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="st_house_number">St Number / Customer's House Number</label>                            
+        <input type="text" 
+                id="st_house_number"
+                class="form-control"
+                data-vv-as="St Number / Customer's House Number"
+                v-model="data.st_house_number"
+                @change="setBillingAddress"
+                name="st_house_number"/>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="province">City / Province <span style="color: red">*</span></label>
+
+        <single-select
+            id="province"
+            data-vv-as="Province"
+            v-model="data.province_id"
+            :options="provinces"
+            label="province"
+            v-validate="'required'"
+            name="province"
+            placeholder="Select Province"
+            @input="getDistrict"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('province')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="district">District <span style="color: red">*</span></label>
+
+        <single-select
+            id="district"
+            data-vv-as="District"
+            v-model="data.district_id"
+            :options="districts"
+            label="district"
+            v-validate="'required'"
+            name="district"
+            @input="getCommune"
+            placeholder="Select District"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('district')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="commune">Commune <span style="color: red">*</span></label>
+        <single-select
+            id="commune"
+            data-vv-as="Commune"
+            v-model="data.commune_id"
+            :options="communes"
+            label="commune"
+            v-validate="'required'"
+            name="commune"
+            @input="getVillage"
+            placeholder="Select Commune"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('commune')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="village">Village <span style="color: red">*</span></label>
+
+        <single-select
+            id="village"
+            data-vv-as="Village"
+            v-model="data.village_id"
+            :options="villages"
+            label="village"
+            v-validate="'required'"
+            name="village"
+            @input="setBillingAddress"
+            placeholder="Select Village"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
+
+        <span class="text-danger"> @{{errors.first('village')}} </span>
+    </div>
+
+    <div class="col-md-8" v-if="data.customer_type">
+        <label for="billing_address">BIlling Address</label>
+        <div class="input-group mb-3">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
             </div>
-
-            <span class="text-danger"> @{{errors.first('id_number')}} </span>
+            <textarea 
+                class="form-control"
+                id="billing_address"
+                rows="4"
+                name="billing_address"
+                disabled
+                v-model="data.billing_address">
+            </textarea>
         </div>
+    </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label class="form-label">ID Issue Date <span style="color: red">*</span></label>
-            <br/>
-            <date-picker
-                v-model="data.id_issued_date"
-                name="id_issued_date"
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="category">Category<span style="color: red">*</span></label>
+        <select id="category" 
+                name="category" 
+                class="form-control" 
+                data-vv-as="Category"
                 v-validate="'required'"
-                data-vv-as="ID Issue Date"
-                value-type="DD-MM-YY"
-                format="DD-MM-YY"
-            ></date-picker>
+                v-model="data.customer_category_id"
+                style="width: 100%">
+            <option value="">-- Please Select Category --</option>
+            <option v-for="category in categories" :value="category.id">@{{ category.name }}</option>
+        </select>
 
-            <span class="text-danger"> @{{errors.first('id_issued_date')}} </span>
-        </div>
+        <span class="text-danger"> @{{errors.first('category')}} </span>
+    </div>
 
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label class="form-label">ID Expiry Date <span style="color: red">*</span></label>
-            <br/>
-            <date-picker
-                v-model="data.id_expiry_date"
-                name="id_expiry_date"
-                data-vv-as="ID Expiry Date"
-                :disabled-date="disableDate"
-                v-validate="'required'"
-                value-type="DD-MM-YY"
-                format="DD-MM-YY"
-            ></date-picker>
+    <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
+        <label for="wholesaler">Wholesaler<span style="color: red">*</span></label>
 
-            <span class="text-danger"> @{{errors.first('id_expiry_date')}} </span>
-            <span class="text-danger"> @{{id_date_error}} </span>
-        </div>
+        <single-select
+            id="wholesaler"
+            data-vv-as="Wholesaler"
+            v-model="data.wholesaler_id"
+            :options="wholesalers"
+            @input="getWholesalerName"
+            label="wholesaler"
+            v-validate="'required'"
+            name="wholesaler"
+            placeholder="Select Wholesaler"
+            track-by="id"
+            :custom-label-fields="['name', 'customer_no']"
+        ></single-select>
 
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="credit_term">Credit Term (Days)</label>                            
-            <input type="text" 
-                    id="credit_term"
-                    class="form-control"
-                    data-vv-as="Credit Term (Days)"
-                    v-model="data.credit_term"
-                    name="credit_term"
-                    v-validate="'decimal'"/>
+        <span class="text-danger"> @{{errors.first('wholesaler')}} </span>
+    </div>
 
-            <span class="text-danger"> @{{errors.first('credit_term')}} </span>
-        </div>
+    <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
+        <label for="customer_location_code">Customer Location Code</label>
+        <input type="text" 
+                id="customer_location_code"
+                class="form-control"
+                data-vv-as="Customer Location Code"
+                v-model="data.customer_location_code"
+                v-validate="'alpha_num'"
+                name="customer_location_code"/>
 
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="credit_limit">Credit Limit (USD)</label>
-            <input type="text" 
-                    id="credit_limit"
-                    class="form-control"
-                    data-vv-as="Credit Limit (USD)"
-                    v-model="data.credit_limit"
-                    name="credit_limit"
-                    v-validate="'decimal:2'"/>
+        <span class="text-danger"> @{{errors.first('customer_location_code')}} </span>
+    </div>
 
-            <span class="text-danger"> @{{errors.first('credit_limit')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-            <label for="gender">Gender<span style="color:red">*</span></label><br>
-            <input type="radio" 
-                    name="gender" 
-                    id="male"
-                    v-model="data.gender" 
-                    class="flat-red" 
-                    value="male"
-                    > <label for="male">@lang('fleet.male')</label>&nbsp;
-            <input type="radio" 
-                    name="gender" 
-                    id="female"
-                    v-model="data.gender" 
-                    class="flat-red"
-                    value="female"> <label for="female">@lang('fleet.female')</label>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="st_house_number">St Number / Customer's House Number</label>                            
-            <input type="text" 
-                    id="st_house_number"
-                    class="form-control"
-                    data-vv-as="St Number / Customer's House Number"
-                    v-model="data.st_house_number"
-                    @change="setBillingAddress"
-                    name="st_house_number"/>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="province">City / Province <span style="color: red">*</span></label>
-
-            <single-select
-                id="province"
-                data-vv-as="Province"
-                v-model="data.province_id"
-                :options="provinces"
-                label="province"
-                v-validate="'required'"
-                name="province"
-                placeholder="Select Province"
-                @input="getDistrict"
-                track-by="id"
-                :custom-label-fields="['name']"
-            ></single-select>
-
-            <span class="text-danger"> @{{errors.first('province')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="district">District <span style="color: red">*</span></label>
-
-            <single-select
-                id="district"
-                data-vv-as="District"
-                v-model="data.district_id"
-                :options="districts"
-                label="district"
-                v-validate="'required'"
-                name="district"
-                @input="getCommune"
-                placeholder="Select District"
-                track-by="id"
-                :custom-label-fields="['name']"
-            ></single-select>
-
-            <span class="text-danger"> @{{errors.first('district')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="commune">Commune <span style="color: red">*</span></label>
-            <single-select
-                id="commune"
-                data-vv-as="Commune"
-                v-model="data.commune_id"
-                :options="communes"
-                label="commune"
-                v-validate="'required'"
-                name="commune"
-                @input="getVillage"
-                placeholder="Select Commune"
-                track-by="id"
-                :custom-label-fields="['name']"
-            ></single-select>
-
-            <span class="text-danger"> @{{errors.first('commune')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="village">Village <span style="color: red">*</span></label>
-
-            <single-select
-                id="village"
-                data-vv-as="Village"
-                v-model="data.village_id"
-                :options="villages"
-                label="village"
-                v-validate="'required'"
-                name="village"
-                @input="setBillingAddress"
-                placeholder="Select Village"
-                track-by="id"
-                :custom-label-fields="['name']"
-            ></single-select>
-
-            <span class="text-danger"> @{{errors.first('village')}} </span>
-        </div>
-
-        <div class="col-md-8" v-if="data.customer_type">
-            <label for="billing_address">BIlling Address</label>
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="email">Additional Email Address</label>
+        <span v-for="(mail, index) in data.emails">
             <div class="input-group mb-3">
                 <div class="input-group-prepend">
-                    <span class="input-group-text"><i class="fa fa-address-book-o"></i></span>
+                    <span class="input-group-text" v-if="index == 0"><i class="fa fa-envelope"></i></span>
+                    <button class="btn btn-danger" 
+                        @click="removeEmail(index)"
+                        type="button" v-else>
+                        <i class="fa fa-minus"></i>
+                    </button>
                 </div>
-                <textarea 
+                <input type="text" 
+                    id="addtional_email"
                     class="form-control"
-                    id="billing_address"
-                    rows="4"
-                    name="billing_address"
-                    disabled
-                    v-model="data.billing_address">
-                </textarea>
+                    data-vv-as="Email"
+                    v-model="mail.additional_value"
+                    :name="'email' + index"
+                    v-validate="'email'">
             </div>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="category">Category<span style="color: red">*</span></label>
-            <select id="category" 
-                    name="category" 
-                    class="form-control" 
-                    data-vv-as="Category"
-                    v-validate="'required'"
-                    v-model="data.customer_category_id"
-                    style="width: 100%">
-                <option value="">-- Please Select Category --</option>
-                <option v-for="category in categories" :value="category.id">@{{ category.name }}</option>
-            </select>
-
-            <span class="text-danger"> @{{errors.first('category')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
-            <label for="wholesaler">Wholesaler<span style="color: red">*</span></label>
-
-            <single-select
-                id="wholesaler"
-                data-vv-as="Wholesaler"
-                v-model="data.wholesaler_id"
-                :options="wholesalers"
-                @input="getWholesalerName"
-                label="wholesaler"
-                v-validate="'required'"
-                name="wholesaler"
-                placeholder="Select Wholesaler"
-                track-by="id"
-                :custom-label-fields="['name', 'customer_no']"
-            ></single-select>
- 
-            <span class="text-danger"> @{{errors.first('wholesaler')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
-            <label for="customer_location_code">Customer Location Code</label>
-            <input type="text" 
-                    id="customer_location_code"
-                    class="form-control"
-                    data-vv-as="Customer Location Code"
-                    v-model="data.customer_location_code"
-                    v-validate="'alpha_num'"
-                    name="customer_location_code"/>
-
-            <span class="text-danger"> @{{errors.first('customer_location_code')}} </span>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="email">Additional Email Address</label>
-            <span v-for="(mail, index) in data.emails">
-                <div class="input-group mb-3">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text" v-if="index == 0"><i class="fa fa-envelope"></i></span>
-                        <button class="btn btn-danger" 
-                            @click="removeEmail(index)"
-                            type="button" v-else>
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
-                    <input type="text" 
-                        id="addtional_email"
-                        class="form-control"
-                        data-vv-as="Email"
-                        v-model="mail.additional_value"
-                        :name="'email' + index"
-                        v-validate="'email'">
-                </div>
-                
-                <span class="text-danger"> @{{errors.first('email' + index)}} </span>
-                <br v-if="errors.first('email' + index)"/>
-            </span>
-            <button class="btn btn-primary"
-                type="button"
-                @click="addEmail">
-                <i class="fa fa-plus"></i>
-            </button>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label for="additional_phone">Additional Phone Number</label>
-            <span v-for="(phone_number, index) in data.phone_numbers">
-                <div class="input-group mb-3">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text" v-if="index == 0"><i class="fa fa-phone"></i></span>
-                        <button class="btn btn-danger" 
-                            @click="removePhoneNumber(index)"
-                            type="button" v-else>
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
-                    <input type="text" 
-                        id="additional_phone"
-                        class="form-control"
-                        data-vv-as="Additional Phone Number"
-                        v-model="phone_number.additional_value"
-                        :name="'additional_phone'+index"
-                        v-validate="'numeric|max:10|min:9'">
-                </div>
-
-                <span class="text-danger"> @{{errors.first('additional_phone' + index)}} </span>
-                <br v-if="errors.first('additional_phone' + index)"/>            
-            </span>
-            <button class="btn btn-primary"
-                type="button"
-                @click="addPhoneNumber">
-                <i class="fa fa-plus"></i>
-            </button>
-        </div>
-
-        <div class="col-md-4" v-if="data.customer_type">
-            <label class="form-label" for="customer_reference">Customer Reference
-            <span style="color: red" v-if="!data.id">*</span></label>
-            <br>
-                <input type="file"
-                    id="customer_reference"
-                    v-validate="data.id ? 'ext:jpeg,jpg,png,pdf' : 'ext:jpeg,jpg,png,pdf|required'"
-                    accept=".png, .jpg, .jpeg, .pdf"
-                    data-vv-as="Customer Reference"
-                    ref="choosefile"
-                    name="customer_reference"
-                    class="form-control"
-                    @change="uploadImage"/>
-
-            <span class="text-danger small">** Notice: File must be .jpg, .png, .jpeg, .pdf</span>
-            <br/>
-            <span class="text-danger"> @{{errors.first('customer_reference')}} </span>
-        </div>
-        <div class="col-md-8 mt-5" v-if="data.customer_type && is_pdf">
-            <iframe 
-                :src="data.customer_reference ? data.customer_reference : customer_reference" 
-                type="application/pdf" 
-                style="width:100%; height:500px;" 
-                frameborder="0">
-            </iframe>
-        </div>
-
-        <div class="col-md-4 mt-5" v-if="data.customer_type && !is_pdf">
-            <img :src="data.customer_reference ? data.customer_reference : customer_reference" 
-                width="100%"
-                v-if="customer_reference || data.customer_reference"/>
-        </div>
+            
+            <span class="text-danger"> @{{errors.first('email' + index)}} </span>
+            <br v-if="errors.first('email' + index)"/>
+        </span>
+        <button class="btn btn-primary"
+            type="button"
+            @click="addEmail">
+            <i class="fa fa-plus"></i>
+        </button>
     </div>
+
+    <div class="col-md-4" v-if="data.customer_type">
+        <label for="additional_phone">Additional Phone Number</label>
+        <span v-for="(phone_number, index) in data.phone_numbers">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" v-if="index == 0"><i class="fa fa-phone"></i></span>
+                    <button class="btn btn-danger" 
+                        @click="removePhoneNumber(index)"
+                        type="button" v-else>
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <input type="text" 
+                    id="additional_phone"
+                    class="form-control"
+                    data-vv-as="Additional Phone Number"
+                    v-model="phone_number.additional_value"
+                    :name="'additional_phone'+index"
+                    v-validate="'numeric|max:10|min:9'">
+            </div>
+
+            <span class="text-danger"> @{{errors.first('additional_phone' + index)}} </span>
+            <br v-if="errors.first('additional_phone' + index)"/>            
+        </span>
+        <button class="btn btn-primary"
+            type="button"
+            @click="addPhoneNumber">
+            <i class="fa fa-plus"></i>
+        </button>
+    </div>
+</div>
+
+<div class="row form-group" v-if="data.customer_type">
+    <div class="col-md-12">
+        <label class="form-label" for="reference">@lang('fleet.images')</label>
+        <multi-image-uploader
+            :error="error"
+            label="{{ __('fleet.images') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            ph="{{mediaSize('thumbnail', 'ph')}}"
+            pw="{{mediaSize('thumbnail', 'pw')}}"
+            default-image="{{ asset('img/no-image.png') }}"
+            :images="images"
+            v-model="data.images"
+        ></multi-image-uploader>
+    </div>
+</div>
+
+<div class="row form-group" v-if="data.customer_type">
+    <div class="col-md-12">
+        <label class="form-label" for="reference">@lang('fleet.documents')</label>
+        <multi-file-uploader
+            :error="error"
+            label="{{ __('fleet.documents') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            default-image="{{ asset('img/pdf.jpg') }}"
+            :docs="documents"
+            v-model="data.documents"
+        ></multi-file-uploader>
+    </div>
+</div>
