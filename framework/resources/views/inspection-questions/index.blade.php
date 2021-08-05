@@ -121,78 +121,80 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse">
-                        <tr id="tbl_head">
-                            <th>@lang('fleet.n_o')</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Name</th>
-                            <th>@lang('fleet.question_group')</th>
-                            <th>@lang('fleet.sort')</th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            <th>@lang('fleet.action')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $key => $list)
-                            <tr>
-                               <td class="td">{{ $data->firstItem() + $key }}</td>
-                               <td class="td">{{ $list->name }}</td>
-                               <td class="td">{{ $list->group->name ?? null }}</td>
-                               <td class="td">{{ $list->sort }}</td>
-                               <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
-                               <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
-                               <td class="td">
-                                    @if($list->is_approve)
-                                        <button disabled="disabled" class="btn btn-info">Approved</button>
-                                    @else
-                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
-                                    @endif
-                                    @include('inspection-questions.approve')
-                                </td>
-                               <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                            @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
-                                            @if(checkUserPermission($user_per, 'inspection-question-update'))
-                                                <a class="dropdown-item" href="{{ url("/inspection-question/".$list->id."/edit") }}"> <span
-                                                            aria-hidden="true" class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span>
-                                                            @lang('fleet.edit')</a>
-                                            @endif
-                                            @if(!$list->is_approve)
-                                                    @if(checkUserPermission($user_per, 'inspection-question-delete'))
-                                                        <a class="dropdown-item" 
-                                                            data-toggle="modal" 
-                                                            href="#"
-                                                            data-target="#myModal_{{$list->id}}">
-                                                            <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
-                                                            @lang('fleet.delete')
-                                                        </a>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse">
+                                <tr id="tbl_head">
+                                    <th>@lang('fleet.n_o')</th>
+                                    <th style="cursor:pointer;"
+                                        class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                        onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">Name</th>
+                                    <th>@lang('fleet.question_group')</th>
+                                    <th>@lang('fleet.sort')</th>
+                                    <th>@lang('fleet.created_by')</th>
+                                    <th>@lang('fleet.approved_by')</th>
+                                    <th>@lang('fleet.approve')</th>
+                                    <th>@lang('fleet.action')</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $key => $list)
+                                <tr>
+                                <td class="td">{{ $data->firstItem() + $key }}</td>
+                                <td class="td">{{ $list->name }}</td>
+                                <td class="td">{{ $list->group->name ?? null }}</td>
+                                <td class="td">{{ $list->sort }}</td>
+                                <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
+                                <td class="td">
+                                        @if($list->is_approve)
+                                            <button disabled="disabled" class="btn btn-info">Approved</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
+                                        @endif
+                                        @include('inspection-questions.approve')
+                                    </td>
+                                <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                                @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
+                                                @if(checkUserPermission($user_per, 'inspection-question-update'))
+                                                    <a class="dropdown-item" href="{{ url("/inspection-question/".$list->id."/edit") }}"> <span
+                                                                aria-hidden="true" class="fa fa-edit"
+                                                                style="color: #f0ad4e;"></span>
+                                                                @lang('fleet.edit')</a>
+                                                @endif
+                                                @if(!$list->is_approve)
+                                                        @if(checkUserPermission($user_per, 'inspection-question-delete'))
+                                                            <a class="dropdown-item" 
+                                                                data-toggle="modal" 
+                                                                href="#"
+                                                                data-target="#myModal_{{$list->id}}">
+                                                                <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                                @lang('fleet.delete')
+                                                            </a>
+                                                        @endif
                                                     @endif
                                                 @endif
-                                            @endif
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    @include('inspection-questions.delete')
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                                        @include('inspection-questions.delete')
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

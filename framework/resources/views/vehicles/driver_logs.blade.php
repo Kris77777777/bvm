@@ -81,35 +81,37 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive-stack table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                            <tr>
-                                <th>No</th>
-                                <th>@lang('fleet.driver')</th>
-                                <th>@lang('fleet.vehicle')</th>
-                                <th style="cursor:pointer;"
-                                    class="{{ getClassSorting('date', request('order'), request('sort')) }}"
-                                    onclick="location.href = '{{ getUrlOrderAndSort('date', request('order'), request('sort')) }}';">@lang('fleet.date')
-                                </th>
-                                <th>@lang('fleet.description')</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $row)
-                            <tr>
-                                <td class="td">{{$data->firstItem() + $index}}</td>
-                                <td class="td">{{ $row->driver->name ?? '' }}</td>
-                                <td class="td">{{ $row->vehicle->model ?? '' }} - {{ $row->vehicle->plate_number ?? '' }}</td>
-                                <td class="td">{{formatDateTime($row->date)}}</td>                                
-                                <td class="td">{{$row->description ?? '' }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
+                                <tr>
+                                    <th>No</th>
+                                    <th>@lang('fleet.driver')</th>
+                                    <th>@lang('fleet.vehicle')</th>
+                                    <th style="cursor:pointer;"
+                                        class="{{ getClassSorting('date', request('order'), request('sort')) }}"
+                                        onclick="location.href = '{{ getUrlOrderAndSort('date', request('order'), request('sort')) }}';">@lang('fleet.date')
+                                    </th>
+                                    <th>@lang('fleet.description')</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $row)
+                                <tr>
+                                    <td class="td">{{$data->firstItem() + $index}}</td>
+                                    <td class="td">{{ $row->driver->name ?? '' }}</td>
+                                    <td class="td">{{ $row->vehicle->model ?? '' }} - {{ $row->vehicle->plate_number ?? '' }}</td>
+                                    <td class="td">{{formatDateTime($row->date)}}</td>                                
+                                    <td class="td">{{$row->description ?? '' }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

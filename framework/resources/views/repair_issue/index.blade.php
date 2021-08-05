@@ -71,86 +71,88 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>@lang('fleet.title')</th>
-                            <th>@lang('fleet.description')</th>
-                            <th>@lang('fleet.created_at')</th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            <th>@lang('fleet.action')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $repair_issue)
-                            <tr>
-                               <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{$repair_issue->title ?? ''}}</td>
-                               <td class="td">{{$repair_issue->description ?? ''}}</td>
-                               <td class="td">{{ formatDateTime($repair_issue->created_at) ?? null }}</td>
-                               <td class="td">{{$repair_issue->creator->name ?? 'N/A'}}</td>
-                               <td class="td">{{$repair_issue->approver->name ?? 'N/A'}}</td>
-                               <td class="td">
-                                    @if(checkUserPermission($user_per, 'repair-issue-create'))
-                                        @if($repair_issue->status == 'approved')
-                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                        @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$repair_issue->id}}">@lang('fleet.approve')</button>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
+                                <tr>
+                                    <th>No</th>
+                                    <th>@lang('fleet.title')</th>
+                                    <th>@lang('fleet.description')</th>
+                                    <th>@lang('fleet.created_at')</th>
+                                    <th>@lang('fleet.created_by')</th>
+                                    <th>@lang('fleet.approved_by')</th>
+                                    <th>@lang('fleet.approve')</th>
+                                    <th>@lang('fleet.action')</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $repair_issue)
+                                <tr>
+                                <td class="td">{{$data->firstItem()+$index}}</td>
+                                <td class="td">{{$repair_issue->title ?? ''}}</td>
+                                <td class="td">{{$repair_issue->description ?? ''}}</td>
+                                <td class="td">{{ formatDateTime($repair_issue->created_at) ?? null }}</td>
+                                <td class="td">{{$repair_issue->creator->name ?? 'N/A'}}</td>
+                                <td class="td">{{$repair_issue->approver->name ?? 'N/A'}}</td>
+                                <td class="td">
+                                        @if(checkUserPermission($user_per, 'repair-issue-create'))
+                                            @if($repair_issue->status == 'approved')
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$repair_issue->id}}">@lang('fleet.approve')</button>
+                                            @endif
+                                        @else 
+                                            @if($repair_issue->status == 'approved')
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else
+                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                            @endif
                                         @endif
-                                    @else 
-                                        @if($repair_issue->status == 'approved')
-                                            <span class="badge badge-info">@lang('fleet.approved')</span>
-                                        @else
-                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @include('repair_issue.approve')
+                                    </td>
+                                <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                    @if(checkUserPermission($user_per, 'repair-issue-update'))
+                                        <a class="dropdown-item" href="{{ url('/repair_issue/'.$repair_issue->id.'/edit')}}"><span
+                                                    aria-hidden="true"
+                                                    class="fa fa-edit"
+                                                    style="color: #f0ad4e;"></span>
+                                                    @lang('fleet.edit')
+                                        </a>
+                                    @endif
+                                    @if(checkUserPermission($user_per, 'repair-issue-delete'))
+                                            @if($repair_issue->orders_count == 0 && $repair_issue->status != 'approved')
+                                        <a class="dropdown-item" href="" data-id="{{$repair_issue->id}}" data-toggle="modal"
+                                            data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                        style="color: #dd4b39"></span>
+                                                                        @lang('fleet.delete')
+                                        </a>
                                         @endif
                                     @endif
-                                    @include('repair_issue.approve')
-                                </td>
-                               <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                   @if(checkUserPermission($user_per, 'repair-issue-update'))
-                                       <a class="dropdown-item" href="{{ url('/repair_issue/'.$repair_issue->id.'/edit')}}"><span
-                                                   aria-hidden="true"
-                                                   class="fa fa-edit"
-                                                   style="color: #f0ad4e;"></span>
-                                                   @lang('fleet.edit')
-                                       </a>
-                                   @endif
-                                   @if(checkUserPermission($user_per, 'repair-issue-delete'))
-                                        @if($repair_issue->orders_count == 0 && $repair_issue->status != 'approved')
-                                       <a class="dropdown-item" href="" data-id="{{$repair_issue->id}}" data-toggle="modal"
-                                          data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                       style="color: #dd4b39"></span>
-                                                                       @lang('fleet.delete')
-                                       </a>
-                                       @endif
-                                   @endif
 
-                                    {!! Form::open(['url' => 'repair_issue/'.$repair_issue->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$repair_issue->id]) !!}
+                                        {!! Form::open(['url' => 'repair_issue/'.$repair_issue->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$repair_issue->id]) !!}
 
-                                    {!! Form::hidden("id",$repair_issue->id) !!}
+                                        {!! Form::hidden("id",$repair_issue->id) !!}
 
-                                    {!! Form::close() !!}
+                                        {!! Form::close() !!}
+                                            </div>
                                         </div>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

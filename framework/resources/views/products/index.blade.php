@@ -73,7 +73,8 @@
                     </div>
                 </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" style="padding-bottom: 25px">
                         <thead class="thead-inverse" id="tbl_head">
                             <tr>
                                 <th>No</th>
@@ -164,6 +165,7 @@
                         @endforelse
                         </tbody>
                     </table>
+                </div>
                 <br>
                 @include('layouts.paginate')
                 </div>

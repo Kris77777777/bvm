@@ -71,108 +71,110 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
-                            <th>@lang('fleet.description')</th>
-                            <th>@lang('fleet.status')</th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.created_at')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            @if(checkUserPermissionOr($user_per, ['role-update', 'role-delete']))
-                            <th>@lang('fleet.action')</th>
-                            @endif
-                        </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($data as $index => $list)
-                                <tr>
-                                    <td class="td">{{ $data->firstItem() + $index }}</td>
-                                    <td class="td">{{ $list->name }}</td>
-                                    <td class="td">{{ $list->description}}</td>
-                                    <td class="td">{{ $list->enable_status ? 'Active' : 'Inactive' }}</td>
-                                    <td class="td">{{ $list->creator->name ?? 'N/A'}}</td>
-                                    <td class="td">{{ formatDateTime($list->created_at) ?? null }}</td>
-                                    <td class="td">{{ $list->approver->name ?? 'N/A'}}</td>
-                                    <td class="td">
-                                        @if(checkUserPermission($user_per, 'role-approve'))
-                                            @if($list->status == 'approved')
-                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                            @else
-                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
+                            <tr>
+                                <th>No</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
+                                <th>@lang('fleet.description')</th>
+                                <th>@lang('fleet.status')</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.created_at')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['role-update', 'role-delete']))
+                                <th>@lang('fleet.action')</th>
+                                @endif
+                            </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($data as $index => $list)
+                                    <tr>
+                                        <td class="td">{{ $data->firstItem() + $index }}</td>
+                                        <td class="td">{{ $list->name }}</td>
+                                        <td class="td">{{ $list->description}}</td>
+                                        <td class="td">{{ $list->enable_status ? 'Active' : 'Inactive' }}</td>
+                                        <td class="td">{{ $list->creator->name ?? 'N/A'}}</td>
+                                        <td class="td">{{ formatDateTime($list->created_at) ?? null }}</td>
+                                        <td class="td">{{ $list->approver->name ?? 'N/A'}}</td>
+                                        <td class="td">
+                                            @if(checkUserPermission($user_per, 'role-approve'))
+                                                @if($list->status == 'approved')
+                                                    <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                                @else
+                                                    <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                                @endif
+                                            @else 
+                                                @if($list->status == 'approved')
+                                                    <span class="badge badge-info">@lang('fleet.approved')</span>
+                                                @else
+                                                    <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                                @endif
                                             @endif
-                                        @else 
-                                            @if($list->status == 'approved')
-                                                <span class="badge badge-info">@lang('fleet.approved')</span>
-                                            @else
-                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                            @include('roles.approve')
+                                        </td>
+                                        @if(checkUserPermissionOr($user_per, ['role-update', 'role-delete']))
+                                        <td class="td">
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-success dropdown-toggle"
+                                                        data-toggle="dropdown">
+                                                    <span class="fa fa-gear"></span>
+                                                    <span class="sr-only">Toggle Dropdown</span>
+                                                </button>
+                                                <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermission($user_per, 'role-update'))
+                                                <a class="dropdown-item" href="{{ url("/roles/".$list->id."/edit") }}"> <span
+                                                            aria-hidden="true" class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span>
+                                                            @lang('fleet.edit')
+                                                        </a>
                                             @endif
-                                        @endif
-                                        @include('roles.approve')
-                                    </td>
-                                    @if(checkUserPermissionOr($user_per, ['role-update', 'role-delete']))
-                                    <td class="td">
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-success dropdown-toggle"
-                                                    data-toggle="dropdown">
-                                                <span class="fa fa-gear"></span>
-                                                <span class="sr-only">Toggle Dropdown</span>
-                                            </button>
-                                            <div class="dropdown-menu custom" role="menu">
-                                        @if(checkUserPermission($user_per, 'role-update'))
-                                            <a class="dropdown-item" href="{{ url("/roles/".$list->id."/edit") }}"> <span
-                                                        aria-hidden="true" class="fa fa-edit"
-                                                        style="color: #f0ad4e;"></span>
-                                                        @lang('fleet.edit')
-                                                    </a>
-                                        @endif
-                                        @if(checkUserPermission($user_per, 'role-delete') && $list->status != 'approved' && App\Model\Role::find($list->id)->users->isEmpty())
-                                            <a class="dropdown-item" data-toggle="modal" href=""
-                                               data-target="#myModal-{{$list->id}}">
-                                               <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
-                                                    @lang('fleet.delete')
-                                            </a>
-                                        @endif
-                                        </div>
+                                            @if(checkUserPermission($user_per, 'role-delete') && $list->status != 'approved' && App\Model\Role::find($list->id)->users->isEmpty())
+                                                <a class="dropdown-item" data-toggle="modal" href=""
+                                                data-target="#myModal-{{$list->id}}">
+                                                <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                        @lang('fleet.delete')
+                                                </a>
+                                            @endif
+                                            </div>
 
-                                        <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                            <div class="modal-dialog">
-                                                <!-- Modal content-->
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.role')])</p>
-                                                    </div>
-                                                    <div class="modal-footer">
-                                                        <form action="{{ url('roles/' . $list->id) }}" method="post">
-                                                            @csrf
-                                                            {{ method_field('delete') }}
-                                                            <button class="btn btn-danger" type="sumit"
-                                                                    data-submit="">@lang('fleet.delete')</button>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
-                                                        </form>
+                                            <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
+                                                <div class="modal-dialog">
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.role')])</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <form action="{{ url('roles/' . $list->id) }}" method="post">
+                                                                @csrf
+                                                                {{ method_field('delete') }}
+                                                                <button class="btn btn-danger" type="sumit"
+                                                                        data-submit="">@lang('fleet.delete')</button>
+                                                                <button type="button" class="btn btn-default" data-dismiss="modal">@lang('fleet.close')</button>
+                                                            </form>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </td>
-                                    @endif
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="999" class="text-center">No Record</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                        </td>
+                                        @endif
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="999" class="text-center">No Record</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

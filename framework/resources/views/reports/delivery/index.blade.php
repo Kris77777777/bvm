@@ -88,50 +88,52 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>@lang('report.date')</th>
-                            <th>@lang('report.customer_name')</th>
-                            <th>@lang('report.customer_type')</th>
-                            <th>@lang('report.wholesaler')</th>
-                            <th>@lang('report.station')</th>
-                            <th>@lang('report.province')</th>
-                            <th>@lang('report.customer_location_code')</th>
-                            <th>@lang('report.truck')</th>
-                            <th>@lang('report.driver')</th>
-                            @foreach($products as $product)
-                            <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
-                            @endforeach
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $order)
-                            <tr>
-                               <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{ formatDate($order->delivery->delivery_date) ?? null }}</td>
-                               <td class="td">{{$order->customer->name ?? ''}}</td>
-                               <td class="td">
-                                    {{$order->customer->customer_type == 'individual_customer' ? 'Individual' : 'Entity'}}
-                                </td>
-                               <td class="td">{{$order->customer->wholesaler_name ?? ''}}</td>
-                               <td class="td">{{$order->location->name ?? 'N/A'}}</td>
-                               <td class="td">{{$order->customer->province->name ?? 'N/A'}}</td>
-                               <td class="td">{{$order->location->location_code ?? 'N/A'}}</td>
-                               <td class="td">{{$order->truck->model ?? 'N/A'}}</td>
-                               <td class="td">{{$order->driver->name ?? 'N/A'}}</td>
-                               @foreach($products as $product)
-                                <td>{{ $order->product_id == $product->id ? $order->amount : 0 }}</td>
-                                @endforeach
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
+                                <tr>
+                                    <th>No</th>
+                                    <th>@lang('report.date')</th>
+                                    <th>@lang('report.customer_name')</th>
+                                    <th>@lang('report.customer_type')</th>
+                                    <th>@lang('report.wholesaler')</th>
+                                    <th>@lang('report.station')</th>
+                                    <th>@lang('report.province')</th>
+                                    <th>@lang('report.customer_location_code')</th>
+                                    <th>@lang('report.truck')</th>
+                                    <th>@lang('report.driver')</th>
+                                    @foreach($products as $product)
+                                    <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
+                                    @endforeach
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $order)
+                                <tr>
+                                <td class="td">{{$data->firstItem()+$index}}</td>
+                                <td class="td">{{ formatDate($order->delivery->delivery_date) ?? null }}</td>
+                                <td class="td">{{$order->customer->name ?? ''}}</td>
+                                <td class="td">
+                                        {{$order->customer->customer_type == 'individual_customer' ? 'Individual' : 'Entity'}}
+                                    </td>
+                                <td class="td">{{$order->customer->wholesaler_name ?? ''}}</td>
+                                <td class="td">{{$order->location->name ?? 'N/A'}}</td>
+                                <td class="td">{{$order->customer->province->name ?? 'N/A'}}</td>
+                                <td class="td">{{$order->location->location_code ?? 'N/A'}}</td>
+                                <td class="td">{{$order->truck->model ?? 'N/A'}}</td>
+                                <td class="td">{{$order->driver->name ?? 'N/A'}}</td>
+                                @foreach($products as $product)
+                                    <td>{{ $order->product_id == $product->id ? $order->amount : 0 }}</td>
+                                    @endforeach
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

@@ -70,101 +70,102 @@
                         </div>
                     </div>
 
-                    <br>
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>Icon</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">
-                                Name
-                            </th>
-                            <th>@lang('fleet.description')</th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            <th>@lang('fleet.action')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $trip_issue)
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
                             <tr>
-                               <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">
-                                    <img src="{{ $trip_issue->icon ? asset($trip_issue->icon) : asset('img/issue_image.jpg') }}" height="50px" width="50px"/>
-                                </td>
-                               <td class="td">{{ $trip_issue->name ?? ''}}</td>
-                               <td class="td">{{ $trip_issue->description ?? ''}}</td>
-                               <td class="td">{{ $trip_issue->creator->name ?? 'N/A' }}</td>
-                               <td class="td">{{ $trip_issue->approver->name ?? 'N/A' }}</td>
-                               <td class="td">
-                                    @if(checkUserPermission($user_per, 'trip-issue-approve'))
-                                        @if($trip_issue->status == 'approved')
-                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                        @else
-                                            <button class="btn btn-warning"  
-                                                data-toggle="modal" 
-                                                data-target="#approve{{$trip_issue->id}}">@lang('fleet.approve')
-                                            </button>
-                                        @endif
-                                    @else 
-                                        @if($trip_issue->status == 'approved')
-                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                <th>No</th>
+                                <th>Icon</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">
+                                    Name
+                                </th>
+                                <th>@lang('fleet.description')</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
+                                <th>@lang('fleet.action')</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $trip_issue)
+                                <tr>
+                                <td class="td">{{$data->firstItem()+$index}}</td>
+                                <td class="td">
+                                        <img src="{{ $trip_issue->icon ? asset($trip_issue->icon) : asset('img/issue_image.jpg') }}" height="50px" width="50px"/>
+                                    </td>
+                                <td class="td">{{ $trip_issue->name ?? ''}}</td>
+                                <td class="td">{{ $trip_issue->description ?? ''}}</td>
+                                <td class="td">{{ $trip_issue->creator->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $trip_issue->approver->name ?? 'N/A' }}</td>
+                                <td class="td">
+                                        @if(checkUserPermission($user_per, 'trip-issue-approve'))
+                                            @if($trip_issue->status == 'approved')
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  
+                                                    data-toggle="modal" 
+                                                    data-target="#approve{{$trip_issue->id}}">@lang('fleet.approve')
+                                                </button>
+                                            @endif
                                         @else 
-                                            <span class="badge badge-info">@lang('fleet.pending')</span>
+                                            @if($trip_issue->status == 'approved')
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else 
+                                                <span class="badge badge-info">@lang('fleet.pending')</span>
+                                            @endif
+                                        @endif
+                                        @include('trip_issue.approve')
+                                    </td>
+                                <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                    @if(checkUserPermission($user_per, 'trip-issue-update'))
+                                        <a class="dropdown-item" href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span
+                                                    aria-hidden="true"
+                                                    class="fa fa-edit"
+                                                    style="color: #f0ad4e;"></span>
+                                                    @lang('fleet.edit')
+                                        </a>
+                                    @endif
+                                    
+                                    @if(checkUserPermission($user_per, 'trip-issue-delete'))
+                                        @if($trip_issue->status == 'pending')
+                                            <a class="dropdown-item" data-id="{{$trip_issue->id}}"
+                                                    data-toggle="modal" href=""
+                                                    data-target="#myModal">
+                                                    <span class="fa fa-trash" 
+                                                        aria-hidden="true"
+                                                        style="color: #dd4b39">
+                                                    </span>
+                                                    @lang('fleet.delete')
+                                            </a>
                                         @endif
                                     @endif
-                                    @include('trip_issue.approve')
-                                </td>
-                               <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                   @if(checkUserPermission($user_per, 'trip-issue-update'))
-                                       <a class="dropdown-item" href="{{ url("/trip_issue/".$trip_issue->id."/edit")}}"><span
-                                                   aria-hidden="true"
-                                                   class="fa fa-edit"
-                                                   style="color: #f0ad4e;"></span>
-                                                   @lang('fleet.edit')
-                                       </a>
-                                   @endif
-                                   
-                                   @if(checkUserPermission($user_per, 'trip-issue-delete'))
-                                       @if($trip_issue->status == 'pending')
-                                        <a class="dropdown-item" data-id="{{$trip_issue->id}}"
-                                                data-toggle="modal" href=""
-                                                data-target="#myModal">
-                                                <span class="fa fa-trash" 
-                                                    aria-hidden="true"
-                                                    style="color: #dd4b39">
-                                                </span>
-                                                @lang('fleet.delete')
-                                        </a>
-                                       @endif
-                                   @endif
 
-                                    {!! Form::open(['url' => 'trip_issue/'.$trip_issue->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$trip_issue->id]) !!}
+                                        {!! Form::open(['url' => 'trip_issue/'.$trip_issue->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$trip_issue->id]) !!}
 
-                                    {!! Form::hidden("id",$trip_issue->id) !!}
+                                        {!! Form::hidden("id",$trip_issue->id) !!}
 
-                                    {!! Form::close() !!}
+                                        {!! Form::close() !!}
+                                            </div>
                                         </div>
-                                    </div>
-                                </td>
-                            </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="999" class="text-center">No Record</td>
+                                    </td>
                                 </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                @empty
+                                    <tr>
+                                        <td colspan="999" class="text-center">No Record</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

@@ -106,162 +106,164 @@
                         </div>
                     </div>
 
-                    <table class="tbl-maintenance table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse">
-                        <tr id="tbl_head">
-                            <th>#</th>
-                            <th>No</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Vehicle</th>
-                            <th>Repair Issue</th>
-                            <th>Broken Date</th>
-                            <th>Requested Date</th>
-                            <th width="125px">Total Expense</th>
-                            <th>Status</th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
-                            <th>@lang('fleet.action')</th>
-                            @endif
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $key => $list)
-                            <tr class="breakrow">
-                                <td class="btn_detail td">
-                                    <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
-                                </td>
-                                <td class="td">{{ $data->firstItem() + $key }}</td>
-                                <td class="td">{{ $list->vehicle->plate_number ?? 'N/A' }}</td>
-                                <td class="td">{{ $list->repair_issue->title ?? '' }}</td>
-                                <td class="td">{{ $list->truck_broken_date == '0000-00-00' ? null :formatDate($list->truck_broken_date) }}</td>
-                                <td class="td">{{ $list->request_date == '0000-00-00' ? null : formatDate($list->request_date) }}</td>
-                                <td class="td">{{ number_format($list->maintenance_vendors->sum('total_amount'),'2','.',',') }} ៛</td>
-                                <td>{{ $list->state->name ?? '' }}</td>
-                                <td>{{ $list->creator->name ?? 'N\A' }}</td>
-                                <td>{{ $list->approver->name ?? 'N\A' }}</td>
-                                <td class="td">
-                                    @if(checkUserPermission($user_per, 'maintenance-approve'))
-                                        @if($list->status == 'approved')
-                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                        @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
-                                        @endif
-                                    @else 
-                                        @if($list->status == 'approved')
-                                            <span class="badge badge-info">@lang('fleet.approved')</span>
-                                        @else
-                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
-                                        @endif
-                                    @endif
-                                    @include('maintenance.approve')
-                                </td>
+                    <div class="table-responsive">
+                        <table class="tbl-maintenance table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse">
+                            <tr id="tbl_head">
+                                <th>#</th>
+                                <th>No</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Vehicle</th>
+                                <th>Repair Issue</th>
+                                <th>Broken Date</th>
+                                <th>Requested Date</th>
+                                <th width="125px">Total Expense</th>
+                                <th>Status</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
                                 @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
-                                <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                        @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
-                                                @if(checkUserPermission($user_per, 'maintenance-update'))
-                                                    <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
-                                                                aria-hidden="true" class="fa fa-edit"
-                                                                style="color: #f0ad4e;"></span>
-                                                                @lang('fleet.edit')</a>
-                                                @endif
-                                                @if(checkUserPermission($user_per, 'maintenance-delete') && $list->status == 'pending')
-                                                    <a class="dropdown-item" href="" data-toggle="modal"
-                                                    data-target="#myModal-{{$list->id}}">
-                                                        <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
-                                                        @lang('fleet.delete')
-                                                    </a>
-                                                @endif
+                                <th>@lang('fleet.action')</th>
+                                @endif
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $key => $list)
+                                <tr class="breakrow">
+                                    <td class="btn_detail td">
+                                        <button class='btn btn-sm btn-success'><i class='fa fa-plus'></i></button>
+                                    </td>
+                                    <td class="td">{{ $data->firstItem() + $key }}</td>
+                                    <td class="td">{{ $list->vehicle->plate_number ?? 'N/A' }}</td>
+                                    <td class="td">{{ $list->repair_issue->title ?? '' }}</td>
+                                    <td class="td">{{ $list->truck_broken_date == '0000-00-00' ? null :formatDate($list->truck_broken_date) }}</td>
+                                    <td class="td">{{ $list->request_date == '0000-00-00' ? null : formatDate($list->request_date) }}</td>
+                                    <td class="td">{{ number_format($list->maintenance_vendors->sum('total_amount'),'2','.',',') }} ៛</td>
+                                    <td>{{ $list->state->name ?? '' }}</td>
+                                    <td>{{ $list->creator->name ?? 'N\A' }}</td>
+                                    <td>{{ $list->approver->name ?? 'N\A' }}</td>
+                                    <td class="td">
+                                        @if(checkUserPermission($user_per, 'maintenance-approve'))
+                                            @if($list->status == 'approved')
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                            @endif
+                                        @else 
+                                            @if($list->status == 'approved')
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else
+                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                            @endif
+                                        @endif
+                                        @include('maintenance.approve')
+                                    </td>
+                                    @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
+                                    <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermissionOr($user_per, ['maintenance-update', 'maintenance-delete']))
+                                                    @if(checkUserPermission($user_per, 'maintenance-update'))
+                                                        <a class="dropdown-item" href="{{ url("/maintenance/".$list->id."/edit") }}"> <span
+                                                                    aria-hidden="true" class="fa fa-edit"
+                                                                    style="color: #f0ad4e;"></span>
+                                                                    @lang('fleet.edit')</a>
+                                                    @endif
+                                                    @if(checkUserPermission($user_per, 'maintenance-delete') && $list->status == 'pending')
+                                                        <a class="dropdown-item" href="" data-toggle="modal"
+                                                        data-target="#myModal-{{$list->id}}">
+                                                            <span aria-hidden="true" class="fa fa-trash" style="color: #dd4b39"></span>
+                                                            @lang('fleet.delete')
+                                                        </a>
+                                                    @endif
+                                                </div>
                                             </div>
-                                        </div>
 
-                                        @if(checkUserPermission($user_per, 'maintenance-delete'))
-                                            <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title">@lang('fleet.delete')</h4>
-                                                            <button type="button" class="close" data-dismiss="modal">
-                                                                &times;
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.maintenance')])</p>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <form action="{{ url('maintenance/' . $list->id) }}"
-                                                                  method="post">
-                                                                @csrf
-                                                                {{ method_field('delete') }}
-                                                                <button class="btn btn-danger" type="sumit"
-                                                                        data-submit="">@lang('fleet.delete')</button>
-                                                                <button type="button" class="btn btn-default"
-                                                                        data-dismiss="modal">@lang('fleet.close')</button>
-                                                            </form>
+                                            @if(checkUserPermission($user_per, 'maintenance-delete'))
+                                                <div id="myModal-{{$list->id}}" class="modal fade" role="dialog">
+                                                    <div class="modal-dialog">
+                                                        <!-- Modal content-->
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h4 class="modal-title">@lang('fleet.delete')</h4>
+                                                                <button type="button" class="close" data-dismiss="modal">
+                                                                    &times;
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.maintenance')])</p>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <form action="{{ url('maintenance/' . $list->id) }}"
+                                                                    method="post">
+                                                                    @csrf
+                                                                    {{ method_field('delete') }}
+                                                                    <button class="btn btn-danger" type="sumit"
+                                                                            data-submit="">@lang('fleet.delete')</button>
+                                                                    <button type="button" class="btn btn-default"
+                                                                            data-dismiss="modal">@lang('fleet.close')</button>
+                                                                </form>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            @endif
                                         @endif
+                                    </td>
                                     @endif
-                                </td>
-                                @endif
-                            </tr>
-                            <tr class="datarow" style="display: none;">
-                                <td colspan="20">
-                                    <table class="table table-striped">
-                                        <thead>
-                                        <tr class="table-light">
-                                            <th>No</th>
-                                            <th>Vendor</th>
-                                            <th>Note</th>
-                                            <th>Unit Cost</th>
-                                            <th>Number of Unit</th>
-                                            <th>Expense</th>
-                                            <th>Reference</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @forelse ($list->maintenance_vendors as $maintenance_vendor)
-                                            <tr>
-                                                <td><b class="small_head">No:</b>&nbsp;{{ $loop->iteration }}</td>
-                                                <td><b class="small_head">Vendor:</b>&nbsp;{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
-                                                <td><b class="small_head">Note:</b>&nbsp;{{ $maintenance_vendor->note }}</td>                                                
-                                                <td><b class="small_head">Unit cost:</b>&nbsp;{{ number_format($maintenance_vendor->unit_cost,'2','.',',') }} ៛</td>
-                                                <td><b class="small_head">Number of unit:</b>&nbsp;{{ $maintenance_vendor->number_of_unit }}</td>
-                                                <td><b class="small_head">Expense:</b>&nbsp;{{ number_format($maintenance_vendor->total_amount,'2','.',',') }} ៛</td>
-                                                <td>
-                                                    <div class="row"><b class="small_head">Reference:</b>&nbsp;
-                                                        <a href="{{ $maintenance_vendor->reference }}" target="_blank">Click Here</a>
-                                                    </div>
-                                                </td>
+                                </tr>
+                                <tr class="datarow" style="display: none;">
+                                    <td colspan="20">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr class="table-light">
+                                                <th>No</th>
+                                                <th>Vendor</th>
+                                                <th>Note</th>
+                                                <th>Unit Cost</th>
+                                                <th>Number of Unit</th>
+                                                <th>Expense</th>
+                                                <th>Reference</th>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="999" class="text-center">No Record</td>
-                                            </tr>
-                                        @endforelse
-                                        </tbody>
-                                    </table>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                                            </thead>
+                                            <tbody>
+                                            @forelse ($list->maintenance_vendors as $maintenance_vendor)
+                                                <tr>
+                                                    <td><b class="small_head">No:</b>&nbsp;{{ $loop->iteration }}</td>
+                                                    <td><b class="small_head">Vendor:</b>&nbsp;{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
+                                                    <td><b class="small_head">Note:</b>&nbsp;{{ $maintenance_vendor->note }}</td>                                                
+                                                    <td><b class="small_head">Unit cost:</b>&nbsp;{{ number_format($maintenance_vendor->unit_cost,'2','.',',') }} ៛</td>
+                                                    <td><b class="small_head">Number of unit:</b>&nbsp;{{ $maintenance_vendor->number_of_unit }}</td>
+                                                    <td><b class="small_head">Expense:</b>&nbsp;{{ number_format($maintenance_vendor->total_amount,'2','.',',') }} ៛</td>
+                                                    <td>
+                                                        <div class="row"><b class="small_head">Reference:</b>&nbsp;
+                                                            <a href="{{ $maintenance_vendor->reference }}" target="_blank">Click Here</a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="999" class="text-center">No Record</td>
+                                                </tr>
+                                            @endforelse
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

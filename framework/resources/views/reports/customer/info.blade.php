@@ -78,52 +78,54 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>@lang('report.customer_name')</th>
-                            <th>@lang('report.phone_number')</th>
-                            <th>@lang('report.customer_type')</th>
-                            <th>@lang('report.wholesaler')</th>
-                            <th>@lang('report.province')</th>
-                            <th>@lang('report.number_of_station')</th>
-                            <th>@lang('report.customer_credit_limit')</th>
-                            <th>@lang('report.premise_type')</th>
-                            <th>@lang('report.station_type')</th>
-                            @foreach($products as $product)
-                            <th>@lang('report.total') <strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
-                            @endforeach
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $customer)
-                            <tr>
-                                <td class="td">{{$data->firstItem()+$index}}</td>
-                                <td class="td">{{$customer->name ?? ''}}</td>
-                                <td class="td">{{$customer->phone_number ?? ''}}</td>
-                                <td class="td">
-                                    {{$customer->customer_type == 'individual_customer' ? 'Individual' : 'Entity'}}
-                                </td>
-                                <td class="td">{{$customer->wholesaler_name ?? ''}}</td>
-                                <td class="td">{{$customer->province->name ?? ''}}</td>
-                                <td class="td">{{$customer->stations_count ?? 0}}</td>
-                                <td class="td">$ {{$customer->credit_limit ?? ''}}</td>
-                                <td class="td">{{$customer->premise_type->name ?? ''}}</td>
-                                <td class="td">{{$customer->station_type->name ?? ''}}</td>
-                                @foreach($products as $product)
-                                    <td>
-                                        {{ App\Model\Order::where('product_id', $product->id)->sum('amount') }}
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
+                                <tr>
+                                    <th>No</th>
+                                    <th>@lang('report.customer_name')</th>
+                                    <th>@lang('report.phone_number')</th>
+                                    <th>@lang('report.customer_type')</th>
+                                    <th>@lang('report.wholesaler')</th>
+                                    <th>@lang('report.province')</th>
+                                    <th>@lang('report.number_of_station')</th>
+                                    <th>@lang('report.customer_credit_limit')</th>
+                                    <th>@lang('report.premise_type')</th>
+                                    <th>@lang('report.station_type')</th>
+                                    @foreach($products as $product)
+                                    <th>@lang('report.total') <strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
+                                    @endforeach
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $customer)
+                                <tr>
+                                    <td class="td">{{$data->firstItem()+$index}}</td>
+                                    <td class="td">{{$customer->name ?? ''}}</td>
+                                    <td class="td">{{$customer->phone_number ?? ''}}</td>
+                                    <td class="td">
+                                        {{$customer->customer_type == 'individual_customer' ? 'Individual' : 'Entity'}}
                                     </td>
-                                @endforeach
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                                    <td class="td">{{$customer->wholesaler_name ?? ''}}</td>
+                                    <td class="td">{{$customer->province->name ?? ''}}</td>
+                                    <td class="td">{{$customer->stations_count ?? 0}}</td>
+                                    <td class="td">$ {{$customer->credit_limit ?? ''}}</td>
+                                    <td class="td">{{$customer->premise_type->name ?? ''}}</td>
+                                    <td class="td">{{$customer->station_type->name ?? ''}}</td>
+                                    @foreach($products as $product)
+                                        <td>
+                                            {{ App\Model\Order::where('product_id', $product->id)->sum('amount') }}
+                                        </td>
+                                    @endforeach
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

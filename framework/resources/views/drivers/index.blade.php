@@ -105,131 +105,133 @@
                     </div>
                 </div>
 
-                <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                    <thead class="thead-inverse" id="tbl_head">
-                    <tr>
-                        <th style="cursor:pointer;"
-                            class="{{ getClassSorting('id', request('order'), request('sort')) }}"
-                            onclick="location.href = '{{ getUrlOrderAndSort('id', request('order'), request('sort')) }}';">No</th>
-                        <th>Profile</th>
-                        <th style="cursor:pointer;"
-                            class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                            onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
-                        <th>@lang('fleet.phone')</th>
-                        <th>@lang('fleet.assigned_vehicle')</th>
-                        <th>@lang('fleet.status')</th>
-                        <th>@lang('fleet.active')</th>
-                        <th>@lang('fleet.created_by')</th>
-                        <th>@lang('fleet.created_at')</th>
-                        <th>@lang('fleet.approved_by')</th>
-                        <th>@lang('fleet.approved_at')</th>
-                        <th>@lang('fleet.approve')</th>
-                        <th>@lang('fleet.action')</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @forelse($data as $index => $row)
-                        <tr>
-                            <td class="td">{{ $data->firstItem() + $index}}</td>
-                            <td>
-                                <img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px">
-                            </td>
-                            <td class="td">{{ $row->first_name }} {{ $row->last_name }}</td>
-                            <td class="td">{{$row->phone_number ?? ""}}</td>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                        <thead class="thead-inverse" id="tbl_head">
+                            <tr>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('id', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('id', request('order'), request('sort')) }}';">No</th>
+                                <th>Profile</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
+                                <th>@lang('fleet.phone')</th>
+                                <th>@lang('fleet.assigned_vehicle')</th>
+                                <th>@lang('fleet.status')</th>
+                                <th>@lang('fleet.active')</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.created_at')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approved_at')</th>
+                                <th>@lang('fleet.approve')</th>
+                                <th>@lang('fleet.action')</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @forelse($data as $index => $row)
+                            <tr>
+                                <td class="td">{{ $data->firstItem() + $index}}</td>
+                                <td>
+                                    <img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px">
+                                </td>
+                                <td class="td">{{ $row->first_name }} {{ $row->last_name }}</td>
+                                <td class="td">{{$row->phone_number ?? ""}}</td>
 
-                            <td class="td">
-                                {{$row->vehicle->model ?? ""}}
-                                -{{$row->vehicle->plate_number ?? ""}} 
-                            </td>
-                            <td>
-                                @if($row->status)
-                                    <span class="badge badge-primary">@lang('fleet.in_service')</span>
-                                @else
-                                <span class="badge badge-danger">@lang('fleet.resigned')</span>
-                                @endif
-                            </td>
-                            <td>
-                                @if($row->is_active)
-                                    <span class="badge badge-primary">@lang('fleet.active')</span>
-                                @else
-                                <span class="badge badge-danger">@lang('fleet.inactive')</span>
-                                @endif
-                            </td>
-                            <td class="td">{{ $row->creator->name ?? 'N/A' }}</td>
-                            <td class="td">{{ formatDateTime($row->created_at) }}</td>
-                            <td class="td">{{ $row->approver->name ?? 'N/A' }}</td>
-                            <td class="td">{{ $row->approved_at ?formatDateTime($row->approved_at) : 'N/A' }}</td>
-                               
-                            <td class="td">
-                                @if(checkUserPermission($user_per, 'driver-approve'))
-                                    @if($row->is_approved)
-                                        <button disabled="disabled" class="btn btn-info">Approved</button>
+                                <td class="td">
+                                    {{$row->vehicle->model ?? ""}}
+                                    -{{$row->vehicle->plate_number ?? ""}} 
+                                </td>
+                                <td>
+                                    @if($row->status)
+                                        <span class="badge badge-primary">@lang('fleet.in_service')</span>
                                     @else
-                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">Approve</button>
+                                    <span class="badge badge-danger">@lang('fleet.resigned')</span>
                                     @endif
-                                    @include('drivers.approve')
-                                @else 
-                                    @if($row->is_approved)
-                                        <span class="badge badge-info">@lang('fleet.approved')</span>
-                                    @else 
-                                        <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                </td>
+                                <td>
+                                    @if($row->is_active)
+                                        <span class="badge badge-primary">@lang('fleet.active')</span>
+                                    @else
+                                    <span class="badge badge-danger">@lang('fleet.inactive')</span>
                                     @endif
-                                @endif
-                            </td>
-                            <td class="td">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-success dropdown-toggle"
-                                            data-toggle="dropdown">
-                                        <span class="fa fa-gear"></span>
-                                        <span class="sr-only">Toggle Dropdown</span>
-                                    </button>
-                                    <div class="dropdown-menu custom" role="menu">
-                                        <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
-                                           data-toggle="modal" data-target="#changepass" href=""
-                                           title="@lang('fleet.change_password')">
-                                            <i class="fa fa-key" aria-hidden="true"
-                                               style="color:#269abc;"></i> @lang('fleet.change_password')
-                                        </a>
-                                        @if(checkUserPermission($user_per, 'driver-update'))
-                                        <a class="dropdown-item" href="{{ url("drivers/".$row->id."/edit")}}">
-                                            <span aria-hidden="true" class="fa fa-edit"
-                                                  style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-                                        @endif
-                                        @if(checkUserPermission($user_per, 'driver-delete') && !$row->is_approved)
-                                        <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" href=""
-                                           data-target="#myModal">
-                                            <span aria-hidden="true" class="fa fa-trash"
-                                                  style="color: #dd4b39"></span> @lang('fleet.delete')
-                                        </a>
-                                        @endif
-                                        @if($row->is_active)
-                                            <a class="dropdown-item" href="{{ url("drivers/disable/".$row->id)}}"
-                                               class="mybtn" data-toggle="tooltip"
-                                               title="@lang('fleet.disable_driver')">
-                                                <span class="fa fa-times" aria-hidden="true"
-                                                      style="color: red;"></span> @lang('fleet.disable_driver')
-                                            </a>
+                                </td>
+                                <td class="td">{{ $row->creator->name ?? 'N/A' }}</td>
+                                <td class="td">{{ formatDateTime($row->created_at) }}</td>
+                                <td class="td">{{ $row->approver->name ?? 'N/A' }}</td>
+                                <td class="td">{{ $row->approved_at ?formatDateTime($row->approved_at) : 'N/A' }}</td>
+                                
+                                <td class="td">
+                                    @if(checkUserPermission($user_per, 'driver-approve'))
+                                        @if($row->is_approved)
+                                            <button disabled="disabled" class="btn btn-info">Approved</button>
                                         @else
-                                            <a class="dropdown-item" href="{{ url("drivers/enable/".$row->id)}}"
-                                               class="mybtn" data-toggle="tooltip" title="@lang('fleet.enable_driver')">
-                                                <span class="fa fa-check" aria-hidden="true"
-                                                      style="color: #5cb85c;"></span> @lang('fleet.enable_driver')
-                                            </a>
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">Approve</button>
                                         @endif
+                                        @include('drivers.approve')
+                                    @else 
+                                        @if($row->is_approved)
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else 
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
+                                    @endif
+                                </td>
+                                <td class="td">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle"
+                                                data-toggle="dropdown">
+                                            <span class="fa fa-gear"></span>
+                                            <span class="sr-only">Toggle Dropdown</span>
+                                        </button>
+                                        <div class="dropdown-menu custom" role="menu">
+                                            <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
+                                            data-toggle="modal" data-target="#changepass" href=""
+                                            title="@lang('fleet.change_password')">
+                                                <i class="fa fa-key" aria-hidden="true"
+                                                style="color:#269abc;"></i> @lang('fleet.change_password')
+                                            </a>
+                                            @if(checkUserPermission($user_per, 'driver-update'))
+                                            <a class="dropdown-item" href="{{ url("drivers/".$row->id."/edit")}}">
+                                                <span aria-hidden="true" class="fa fa-edit"
+                                                    style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                            @endif
+                                            @if(checkUserPermission($user_per, 'driver-delete') && !$row->is_approved)
+                                            <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal" href=""
+                                            data-target="#myModal">
+                                                <span aria-hidden="true" class="fa fa-trash"
+                                                    style="color: #dd4b39"></span> @lang('fleet.delete')
+                                            </a>
+                                            @endif
+                                            @if($row->is_active)
+                                                <a class="dropdown-item" href="{{ url("drivers/disable/".$row->id)}}"
+                                                class="mybtn" data-toggle="tooltip"
+                                                title="@lang('fleet.disable_driver')">
+                                                    <span class="fa fa-times" aria-hidden="true"
+                                                        style="color: red;"></span> @lang('fleet.disable_driver')
+                                                </a>
+                                            @else
+                                                <a class="dropdown-item" href="{{ url("drivers/enable/".$row->id)}}"
+                                                class="mybtn" data-toggle="tooltip" title="@lang('fleet.enable_driver')">
+                                                    <span class="fa fa-check" aria-hidden="true"
+                                                        style="color: #5cb85c;"></span> @lang('fleet.enable_driver')
+                                                </a>
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
-                                {!! Form::open(['url' => 'drivers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
-                                {!! Form::hidden("id",$row->id) !!}
-                                {!! Form::close() !!}
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="999" class="text-center">No Record</td>
-                        </tr>
-                    @endforelse
-                    </tbody>
-                </table>
+                                    {!! Form::open(['url' => 'drivers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
+                                    {!! Form::hidden("id",$row->id) !!}
+                                    {!! Form::close() !!}
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="999" class="text-center">No Record</td>
+                            </tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                </div>
                 <br>
                 @include('layouts.paginate')
             </div>

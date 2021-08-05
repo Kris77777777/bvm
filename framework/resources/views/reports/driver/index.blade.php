@@ -78,54 +78,56 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>@lang('report.driver_name')</th>
-                            <th>@lang('report.phone_number')</th>
-                            <th>@lang('report.assigned_truck')</th>
-                            <th>@lang('report.capacity')</th>
-                            <th>@lang('report.employee_start_date')</th>
-                            <th>@lang('report.employee_status')</th>
-                            <th>@lang('report.license_expiry_date')</th>
-                            <th>@lang('report.date_passed_due')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $driver)
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
                             <tr>
-                               <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{$driver->name ?? ''}}</td>
-                               <td class="td">{{$driver->phone_number ?? ''}}</td>
-                               <td class="td">{{$driver->vehicle->model ?? ''}}</td>
-                               <td class="td">{{$driver->vehicle ? $driver->vehicle->compartments->sum('amount') : 0}}</td>
-                               <td class="td">{{formatDate($driver->created_at) ?? ''}}</td>
-                               <td class="td">
-                                    @if($driver->status)
-                                        @lang('fleet.in_service')
-                                    @else 
-                                        @lang('fleet.resigned')
-                                    @endif
-                               </td>
-                               <td class="td">{{ formatDate($driver->license_expiry_date) ?? null }}</td>
-                               <td class="td">
-                                    @if(request('run_date'))
-                                        @if(Carbon\Carbon::parse(request('run_date'))->gt(Carbon\Carbon::parse($driver->license_expiry_date)))
-                                            {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($driver->license_expiry_date) }}
-                                        @else
-                                            - {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($driver->license_expiry_date) }}
+                                <th>No</th>
+                                <th>@lang('report.driver_name')</th>
+                                <th>@lang('report.phone_number')</th>
+                                <th>@lang('report.assigned_truck')</th>
+                                <th>@lang('report.capacity')</th>
+                                <th>@lang('report.employee_start_date')</th>
+                                <th>@lang('report.employee_status')</th>
+                                <th>@lang('report.license_expiry_date')</th>
+                                <th>@lang('report.date_passed_due')</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $driver)
+                                <tr>
+                                <td class="td">{{$data->firstItem()+$index}}</td>
+                                <td class="td">{{$driver->name ?? ''}}</td>
+                                <td class="td">{{$driver->phone_number ?? ''}}</td>
+                                <td class="td">{{$driver->vehicle->model ?? ''}}</td>
+                                <td class="td">{{$driver->vehicle ? $driver->vehicle->compartments->sum('amount') : 0}}</td>
+                                <td class="td">{{formatDate($driver->created_at) ?? ''}}</td>
+                                <td class="td">
+                                        @if($driver->status)
+                                            @lang('fleet.in_service')
+                                        @else 
+                                            @lang('fleet.resigned')
                                         @endif
-                                    @endif
-                               </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                                </td>
+                                <td class="td">{{ formatDate($driver->license_expiry_date) ?? null }}</td>
+                                <td class="td">
+                                        @if(request('run_date'))
+                                            @if(Carbon\Carbon::parse(request('run_date'))->gt(Carbon\Carbon::parse($driver->license_expiry_date)))
+                                                {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($driver->license_expiry_date) }}
+                                            @else
+                                                - {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($driver->license_expiry_date) }}
+                                            @endif
+                                        @endif
+                                </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

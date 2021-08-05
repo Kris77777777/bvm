@@ -81,108 +81,110 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>@lang('fleet.profile_photo')</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
-                            <th>@lang('fleet.email')</th>
-                            
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('created_at', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('created_at', request('order'), request('sort')) }}';">
-                                @lang('fleet.created_at')
-                            </th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            @if(checkUserPermissionOr($user_per, ['user-update', 'user-delete']))
-                            <th>@lang('fleet.action')</th>
-                            @endif
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $row)
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
                             <tr>
-                                <td class="td">{{ $data->firstItem() + $index}}</td>
-                                <td class="td">
-                                    @if($row->getMeta('profile_image') != null)
-                                        <img src="{{url('uploads/'.$row->getMeta('profile_image'))}}" height="70px"
-                                             width="70px">
-                                    @else
-                                        <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
-                                    @endif
-                                </td>
-                                <td class="td">{{$row->name}}</td>
-                                <td class="td">{{$row->email}}</td>
-                                <td class="td">{{formatDateTime($row->created_at)}}</td>
-                                <td class="td">{{ $row->creator->name ?? 'N/A'}}</td>
-                                <td class="td">{{ $row->approver->name ?? 'N/A'}}</td>
-                                <td class="td">
-                                    @if(checkUserPermission($user_per, 'user-approve') && $row->id != 1)
-                                        @if($row->status == 'approved')
-                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                        @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">@lang('fleet.approve')</button>
-                                        @endif
-                                    @else 
-                                        @if($row->status == 'approved')
-                                            <span class="badge badge-info">@lang('fleet.approved')</span>
-                                        @else
-                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
-                                        @endif
-                                    @endif
-                                    @include('users.approve')
-                                </td>
+                                <th>No</th>
+                                <th>@lang('fleet.profile_photo')</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
+                                <th>@lang('fleet.email')</th>
+                                
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('created_at', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('created_at', request('order'), request('sort')) }}';">
+                                    @lang('fleet.created_at')
+                                </th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
                                 @if(checkUserPermissionOr($user_per, ['user-update', 'user-delete']))
-                                <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle"
-                                                data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-                                            <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
-                                               data-toggle="modal" data-target="#changepass" href=""
-                                               title="@lang('fleet.change_password')"><i class="fa fa-key"
-                                                                                         aria-hidden="true"
-                                                                                         style="color:#269abc;"></i> @lang('fleet.change_password')
-                                            </a>
-                                            @if(checkUserPermission($user_per, 'user-update'))
-                                                <a class="dropdown-item"
-                                                   href="{{ url("/users/".$row->id."/edit") }}"> <span
-                                                            aria-hidden="true" class="fa fa-edit"
-                                                            style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
-                                            @endif
-                                            @if(checkUserPermission($user_per, 'user-delete'))
-                                                @if($row->id != 1 && $row->status == 'pending')
-                                                    <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
-                                                    data-target="#myModal"><span aria-hidden="true" class="fa fa-trash"
-                                                                                    style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                    </a>
-                                                @endif
-                                            @endif
-                                        </div>
-                                    </div>
-                                    {!! Form::open(['url' => 'users/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
-
-                                    {!! Form::hidden("id",$row->id) !!}
-
-                                    {!! Form::close() !!}
-                                </td>
+                                <th>@lang('fleet.action')</th>
                                 @endif
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $row)
+                                <tr>
+                                    <td class="td">{{ $data->firstItem() + $index}}</td>
+                                    <td class="td">
+                                        @if($row->getMeta('profile_image') != null)
+                                            <img src="{{url('uploads/'.$row->getMeta('profile_image'))}}" height="70px"
+                                                width="70px">
+                                        @else
+                                            <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
+                                        @endif
+                                    </td>
+                                    <td class="td">{{$row->name}}</td>
+                                    <td class="td">{{$row->email}}</td>
+                                    <td class="td">{{formatDateTime($row->created_at)}}</td>
+                                    <td class="td">{{ $row->creator->name ?? 'N/A'}}</td>
+                                    <td class="td">{{ $row->approver->name ?? 'N/A'}}</td>
+                                    <td class="td">
+                                        @if(checkUserPermission($user_per, 'user-approve') && $row->id != 1)
+                                            @if($row->status == 'approved')
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">@lang('fleet.approve')</button>
+                                            @endif
+                                        @else 
+                                            @if($row->status == 'approved')
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else
+                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                            @endif
+                                        @endif
+                                        @include('users.approve')
+                                    </td>
+                                    @if(checkUserPermissionOr($user_per, ['user-update', 'user-delete']))
+                                    <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+                                                <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
+                                                data-toggle="modal" data-target="#changepass" href=""
+                                                title="@lang('fleet.change_password')"><i class="fa fa-key"
+                                                                                            aria-hidden="true"
+                                                                                            style="color:#269abc;"></i> @lang('fleet.change_password')
+                                                </a>
+                                                @if(checkUserPermission($user_per, 'user-update'))
+                                                    <a class="dropdown-item"
+                                                    href="{{ url("/users/".$row->id."/edit") }}"> <span
+                                                                aria-hidden="true" class="fa fa-edit"
+                                                                style="color: #f0ad4e;"></span> @lang('fleet.edit')</a>
+                                                @endif
+                                                @if(checkUserPermission($user_per, 'user-delete'))
+                                                    @if($row->id != 1 && $row->status == 'pending')
+                                                        <a class="dropdown-item" href="" data-id="{{$row->id}}" data-toggle="modal"
+                                                        data-target="#myModal"><span aria-hidden="true" class="fa fa-trash"
+                                                                                        style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                        </a>
+                                                    @endif
+                                                @endif
+                                            </div>
+                                        </div>
+                                        {!! Form::open(['url' => 'users/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
+
+                                        {!! Form::hidden("id",$row->id) !!}
+
+                                        {!! Form::close() !!}
+                                    </td>
+                                    @endif
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

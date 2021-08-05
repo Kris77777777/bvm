@@ -118,106 +118,108 @@
                         </div>
                     </div>
                      
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
-                        <tr>
-                            <th>@lang('fleet.n_o')</th>
-                            <th>@lang('fleet.image')</th>
-                            <th style="cursor:pointer;"
-                                class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
-                            <th>@lang('fleet.customer_no')</th>
-                            <th>@lang('fleet.customer_type')</th>
-                            <th>@lang('fleet.email')</th>
-                            <th>@lang('fleet.phone')</th>
-                            <th>@lang('fleet.province')</th>
-                            <th>@lang('fleet.wholesaler_name')</th>
-                            <th>@lang('fleet.created_by')</th>
-                            <th>@lang('fleet.approved_by')</th>
-                            <th>@lang('fleet.approve')</th>
-                            <th>@lang('fleet.action')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $row)
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" style="border-top: 1px solid #dee2e6">
                             <tr>
-                                <td class="td">{{ $data->firstItem() + $index}}</td>
-                                <td><img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px"></td>
-                                <td class="td">{{$row->name ?? ""}}</td>
-                                <td class="td">{{$row->customer_no ?? ""}}</td>
-                                <td class="td">
-                                    @if($row->customer_type == 'individual_customer')
-                                        <strong>@lang('fleet.individual')</strong>
-                                    @else 
-                                        <strong>@lang('fleet.entity')</strong>
-                                    @endif
-                                </td>
-                                <td class="td">{{$row->email ?? ""}}</td>
-                                <td class="td">{{$row->phone_number ?? ""}}</td>
-                                <td class="td">{{$row->province->name ?? ""}}</td>
-                                <td class="td">{{$row->wholesaler_name ?? ""}}</td>
-                                <td>{{ $row->creator->name ?? 'N\A' }}</td>
-                                <td>{{ $row->approver->name ?? 'N\A' }}</td>
-                                <td class="td">
-                                    {{-- {{ ($row->approver->name ?? null) }} --}}
-                                    @if($row->is_approve)
-                                        <button disabled="disabled" class="btn btn-info">Approved</button>
-                                    @else
-                                        <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$row->id}}">Approve</button>
-                                        {{-- <div class="form-group">
-                                            <label class="mt-checkbox mt-checkbox-outline">
-                                                <input type="checkbox" data-toggle="modal" id="status-{{$row->id}}" class="form control"
-                                                    data-target="#changeStatus{{$row->id}}">
-                                                <span></span>
-                                            </label>
-                                        </div> --}}
-                                    @endif
-                                    @include('customers.approve')
-                                </td>
-                                <td class="td">
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
-                                            <span class="fa fa-gear"></span>
-                                            <span class="sr-only">Toggle Dropdown</span>
-                                        </button>
-                                        <div class="dropdown-menu custom" role="menu">
-
-                                            <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
-                                               data-toggle="modal" data-target="#changepass" href="#"
-                                               title="@lang('fleet.change_password')"><i class="fa fa-key"
-                                                                                         aria-hidden="true"
-                                                                                         style="color:#269abc;"></i> @lang('fleet.change_password')
-                                            </a>
-                                            @if(checkUserPermission($user_per, 'customer-update'))
-                                            <a class="dropdown-item"
-                                               href="{{ url("/customers/".$row->id."/edit")}}">
-                                                <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
-                                            </a>
-                                            @endif
-                                            @if(checkUserPermission($user_per, 'customer-delete'))
-                                                @if(!$row->is_approve)
-                                                    <a class="dropdown-item" href="#" data-id="{{$row->id}}" data-toggle="modal"
-                                                    data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
-                                                                                    style="color: #dd4b39"></span> @lang('fleet.delete')
-                                                    </a>
-                                                @endif
-                                             @endif
-                                        </div>
-                                    </div>
-                                    {!! Form::open(['url' => 'customers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
-
-                                    {!! Form::hidden("id",$row->id) !!}
-
-                                    {!! Form::close() !!}
-                                </td>
+                                <th>@lang('fleet.n_o')</th>
+                                <th>@lang('fleet.image')</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('name', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
+                                <th>@lang('fleet.customer_no')</th>
+                                <th>@lang('fleet.customer_type')</th>
+                                <th>@lang('fleet.email')</th>
+                                <th>@lang('fleet.phone')</th>
+                                <th>@lang('fleet.province')</th>
+                                <th>@lang('fleet.wholesaler_name')</th>
+                                <th>@lang('fleet.created_by')</th>
+                                <th>@lang('fleet.approved_by')</th>
+                                <th>@lang('fleet.approve')</th>
+                                <th>@lang('fleet.action')</th>
                             </tr>
-                            @empty
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $row)
                                 <tr>
-                                    <td colspan="999" class="text-center">No Record</td>
+                                    <td class="td">{{ $data->firstItem() + $index}}</td>
+                                    <td><img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px"></td>
+                                    <td class="td">{{$row->name ?? ""}}</td>
+                                    <td class="td">{{$row->customer_no ?? ""}}</td>
+                                    <td class="td">
+                                        @if($row->customer_type == 'individual_customer')
+                                            <strong>@lang('fleet.individual')</strong>
+                                        @else 
+                                            <strong>@lang('fleet.entity')</strong>
+                                        @endif
+                                    </td>
+                                    <td class="td">{{$row->email ?? ""}}</td>
+                                    <td class="td">{{$row->phone_number ?? ""}}</td>
+                                    <td class="td">{{$row->province->name ?? ""}}</td>
+                                    <td class="td">{{$row->wholesaler_name ?? ""}}</td>
+                                    <td>{{ $row->creator->name ?? 'N\A' }}</td>
+                                    <td>{{ $row->approver->name ?? 'N\A' }}</td>
+                                    <td class="td">
+                                        {{-- {{ ($row->approver->name ?? null) }} --}}
+                                        @if($row->is_approve)
+                                            <button disabled="disabled" class="btn btn-info">Approved</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$row->id}}">Approve</button>
+                                            {{-- <div class="form-group">
+                                                <label class="mt-checkbox mt-checkbox-outline">
+                                                    <input type="checkbox" data-toggle="modal" id="status-{{$row->id}}" class="form control"
+                                                        data-target="#changeStatus{{$row->id}}">
+                                                    <span></span>
+                                                </label>
+                                            </div> --}}
+                                        @endif
+                                        @include('customers.approve')
+                                    </td>
+                                    <td class="td">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
+                                                <span class="fa fa-gear"></span>
+                                                <span class="sr-only">Toggle Dropdown</span>
+                                            </button>
+                                            <div class="dropdown-menu custom" role="menu">
+
+                                                <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
+                                                data-toggle="modal" data-target="#changepass" href="#"
+                                                title="@lang('fleet.change_password')"><i class="fa fa-key"
+                                                                                            aria-hidden="true"
+                                                                                            style="color:#269abc;"></i> @lang('fleet.change_password')
+                                                </a>
+                                                @if(checkUserPermission($user_per, 'customer-update'))
+                                                <a class="dropdown-item"
+                                                href="{{ url("/customers/".$row->id."/edit")}}">
+                                                    <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span> @lang('fleet.edit')
+                                                </a>
+                                                @endif
+                                                @if(checkUserPermission($user_per, 'customer-delete'))
+                                                    @if(!$row->is_approve)
+                                                        <a class="dropdown-item" href="#" data-id="{{$row->id}}" data-toggle="modal"
+                                                        data-target="#myModal"><span class="fa fa-trash" aria-hidden="true"
+                                                                                        style="color: #dd4b39"></span> @lang('fleet.delete')
+                                                        </a>
+                                                    @endif
+                                                @endif
+                                            </div>
+                                        </div>
+                                        {!! Form::open(['url' => 'customers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
+
+                                        {!! Form::hidden("id",$row->id) !!}
+
+                                        {!! Form::close() !!}
+                                    </td>
                                 </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                @empty
+                                    <tr>
+                                        <td colspan="999" class="text-center">No Record</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>

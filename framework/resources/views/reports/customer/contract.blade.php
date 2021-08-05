@@ -78,42 +78,44 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered table-responsive table-striped" style="padding-bottom: 25px">
-                        <thead class="thead-inverse" id="tbl_head">
-                        <tr>
-                            <th>No</th>
-                            <th>@lang('report.customer_name')</th>
-                            <th>@lang('report.phone_number')</th>
-                            <th>@lang('report.customer_credit_limit')</th>
-                            <th>@lang('report.contract_expired_date')</th>
-                            <th>@lang('report.date_passed_due')</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($data as $index => $customer)
-                            <tr>
-                               <td class="td">{{$data->firstItem()+$index}}</td>
-                               <td class="td">{{$customer->name ?? ''}}</td>
-                               <td class="td">{{$customer->phone_number ?? ''}}</td>
-                               <td class="td">{{$customer->credit_limit ?? ''}}</td>
-                               <td class="td">{{ formatDate($customer->contract_expriy_date) ?? null }}</td>
-                               <td class="td">
-                                    @if(request('run_date'))
-                                        @if(Carbon\Carbon::parse(request('run_date'))->gt(Carbon\Carbon::parse($customer->contract_expriy_date)))
-                                            {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($customer->contract_expriy_date) }}
-                                        @else
-                                            - {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($customer->contract_expriy_date) }}
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            <thead class="thead-inverse" id="tbl_head">
+                                <tr>
+                                    <th>No</th>
+                                    <th>@lang('report.customer_name')</th>
+                                    <th>@lang('report.phone_number')</th>
+                                    <th>@lang('report.customer_credit_limit')</th>
+                                    <th>@lang('report.contract_expired_date')</th>
+                                    <th>@lang('report.date_passed_due')</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($data as $index => $customer)
+                                <tr>
+                                <td class="td">{{$data->firstItem()+$index}}</td>
+                                <td class="td">{{$customer->name ?? ''}}</td>
+                                <td class="td">{{$customer->phone_number ?? ''}}</td>
+                                <td class="td">{{$customer->credit_limit ?? ''}}</td>
+                                <td class="td">{{ formatDate($customer->contract_expriy_date) ?? null }}</td>
+                                <td class="td">
+                                        @if(request('run_date'))
+                                            @if(Carbon\Carbon::parse(request('run_date'))->gt(Carbon\Carbon::parse($customer->contract_expriy_date)))
+                                                {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($customer->contract_expriy_date) }}
+                                            @else
+                                                - {{ Carbon\Carbon::parse(request('run_date'))->diffInDays($customer->contract_expriy_date) }}
+                                            @endif
                                         @endif
-                                    @endif
-                               </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="999" class="text-center">No Record</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                                </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="999" class="text-center">No Record</td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                     <br>
                     @include('layouts.paginate')
                 </div>
