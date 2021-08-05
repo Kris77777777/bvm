@@ -546,6 +546,20 @@
                                     <p>@lang('menu.customer_contracts')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/customer') }}"
+                                    class="nav-link @if(Request::is('report/customer')) active @endif">
+                                    <i class="fa fa-address-card nav-icon"></i>
+                                    <p>@lang('menu.customers')</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/driver') }}"
+                                    class="nav-link @if(Request::is('report/driver')) active @endif">
+                                    <i class="fas fa-people-carry nav-icon"></i>
+                                    <p>@lang('menu.drivers')</p>
+                                </a>
+                            </li>
                             <!-- <li class="nav-item">
                                 <a href="{{ route('reports.booking') }}"
                                     class="nav-link @if(Request::is('reports/booking')) active @endif">

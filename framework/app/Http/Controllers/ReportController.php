@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use App\Model\Order;
+use App\Model\Driver;
 use App\Model\Product;
 use App\Model\Customer;
 use App\Model\Delivery;
 use Illuminate\Http\Request;
+use App\Exports\DriverReportExport;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\CustomerReportExport;
 use App\Exports\DeliveryReportExport;
 use App\Exports\CustomerContractReportExport;
 
@@ -66,5 +69,51 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.customer.contract', compact('data', 'query_string'));
+    }
+
+    public function getCustomerReport() 
+    {
+        $run_date = request('run_date') ?? '';
+        $products = Product::approved()->get();
+        $data = Customer::with('province', 'premise_type', 'station_type')
+            ->withCount('stations');
+
+        if(request('export')) {
+            $data = $data->get();
+
+            return Excel::download(new CustomerReportExport($data, $products, $run_date), 'CustomerReport-'.Carbon::now().'.xlsx');
+        }else {
+            $data = $data->paginate(15);
+        }
+
+        $data = $data->appends([
+            'run_date' => $run_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.customer.info', compact('data', 'query_string', 'products'));
+    }
+
+    public function getDriverReport() 
+    {
+        $run_date = request('run_date') ?? '';
+        $data = Driver::with(['vehicle' => function($q) {
+            return $q->with('compartments');
+        }]);
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new DriverReportExport($data, $run_date), 'DriverReport-'.Carbon::now().'.xlsx');
+        }else {
+            $data = $data->paginate(15);
+        }
+
+        $data = $data->appends([
+            'run_date' => $run_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.driver.index', compact('data', 'query_string'));
     }
 }

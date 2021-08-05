@@ -10,11 +10,11 @@
 <table>
     <thead>
         <tr>
-            <th width="20">@lang('report.customer_name')</th>
-            <th width="20">@lang('report.phone_number')</th>
-            <th width="20">@lang('report.customer_credit_limit')</th>
-            <th width="20">@lang('report.contract_expired_date')</th>
-            <th width="20">@lang('report.date_passed_due')</th>
+            <th width="15">@lang('report.customer_name')</th>
+            <th width="15">@lang('report.phone_number')</th>
+            <th width="15">@lang('report.customer_credit_limit')</th>
+            <th width="15">@lang('report.contract_expired_date')</th>
+            <th width="15">@lang('report.date_passed_due')</th>
         </tr>
     </thead>
     <tbody>

@@ -130,4 +130,28 @@ class Customer extends Authenticatable
     public function stations(){
         return $this->hasMany(Station::class, 'customer_id', 'id');
     }
+
+    public function premise_type()
+    {
+        return $this->hasOneThrough(
+            PremiseType::class, 
+            Station::class, 
+            'customer_id', 
+            'id',
+            'id',
+            'premise_type_id'
+        );
+    }
+
+    public function station_type()
+    {
+        return $this->hasOneThrough(
+            StationType::class, 
+            Station::class, 
+            'customer_id', 
+            'id',
+            'id',
+            'station_type_id'
+        );
+    }
 }
