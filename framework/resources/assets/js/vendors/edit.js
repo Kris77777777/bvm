@@ -1,17 +1,25 @@
 import SingleImageUploader from '../components/SingleImageUploader' 
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
 
 new Vue({
     el: '#editVendor',
     components: {
-        SingleImageUploader
+        SingleImageUploader,
+        MultiFileUploader,
+        MultiImageUploader
     },
     data: {
         data: data,
         error: '',
-        image: data.image
+        image: data.image,
+        documents: data.documents || [],
+        images: data.images || []
     },
     mounted() {
         this.data.image = ''
+        this.data.images = []
+        this.data.documents = []
     },
     methods: {
         save() {

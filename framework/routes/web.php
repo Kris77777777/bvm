@@ -563,7 +563,7 @@ Route::group(['middleware' => ['lang_check', 'auth']], function () {
         Route::get('/', 'UsersController@index')->middleware('permission:user-read')->name('users.index');
         Route::post('/', 'UsersController@store')->middleware('permission:user-create')->name('users.store');
         Route::get('/create', 'UsersController@create')->middleware('permission:user-create')->name('users.create');
-        Route::patch('/{user}', 'UsersController@update')->middleware('permission:user-update')->name('users.update');
+        Route::post('/{id}', 'UsersController@update')->middleware('permission:user-update')->name('users.update');
         Route::delete('/{user}', 'UsersController@destroy')->middleware('permission:user-delete')->name('users.destroy');
         Route::get('/{user}/edit', 'UsersController@edit')->middleware('permission:user-update')->name('users.edit');
         Route::post('/change_password', 'UsersController@password_change');

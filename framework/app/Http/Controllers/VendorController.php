@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use Input;
+use App\Model\Media;
 use App\Model\Vendor;
 use App\Core\MediaLib;
 use App\Model\Province;
@@ -41,6 +42,7 @@ class VendorController extends Controller {
 
 	public function store(VendorRequest $request) {
 		try{
+			\DB::beginTransaction();
             $vendor = Vendor::create([
                 'name' => $request->name,
                 'phone_number' => $request->phone_number,
@@ -56,6 +58,14 @@ class VendorController extends Controller {
 					'image' => MediaLib::generateImageBase64($request->image)
 				]);
 			}
+			if(filled($request->images)) {
+                Media::store($request->images, Vendor::class, $vendor->id);
+            }
+
+            if(filled($request->documents)) {
+                Media::store($request->documents, Vendor::class, $vendor->id, true);
+			}
+			\DB::commit();
 
             return $this->ok($vendor);
         }catch(\Exception $e) {
@@ -65,7 +75,7 @@ class VendorController extends Controller {
 
 	public function edit($id) 
 	{
-		$vendor = Vendor::find($id);
+		$vendor = Vendor::with('documents', 'images')->find($id);
 		if(!$vendor) return $this->showNotFound();
 		$vendor->image = asset($vendor->image);
 
@@ -74,6 +84,7 @@ class VendorController extends Controller {
 
 	public function update(VendorRequest $request) {
 	    try{
+			\DB::beginTransaction();
 			$vendor = Vendor::find($request->id);
 			if(!$vendor) return $this->showNotFound();
 
@@ -94,6 +105,15 @@ class VendorController extends Controller {
 				]);
 			}
 
+			if(filled($request->images)) {
+                Media::store($request->images, Vendor::class, $request->id);
+            }
+
+            if(filled($request->documents)) {
+                Media::store($request->documents, Vendor::class, $request->id, true);
+			}
+			\DB::commit();
+
             return $this->ok($vendor);
         }catch(\Exception $e) {
             return $this->fail($e->getMessage());
@@ -105,7 +125,7 @@ class VendorController extends Controller {
 		if(!$vendor) return $this->showNotFound();
 		$vendor->delete();
 
-		session()->put('success', 'Vendor has been deleted.');
+		session()->put('success', 'Vendor has been deleted successfully.');
 
 		return redirect()->route('vendors.index');
 	}

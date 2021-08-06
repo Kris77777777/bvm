@@ -710,4 +710,5 @@ return [
 	'images' => 'Images',
 	'files' => 'Files',
 	'delivery_reports' => 'Delivery Reports',
+	'manager' => 'Manager'
 ];

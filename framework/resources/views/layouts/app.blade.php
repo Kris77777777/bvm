@@ -118,18 +118,7 @@
                             <a href="#" class="dropdown-item">
                                 <!-- Message Start -->
                                 <div class="media">
-                                    @if($user->user_type == 'S' || $user->user_type == 'O')
-                                        @if($user->getMeta('profile_image') == null)
-                                            <img src="{{ asset("img/no-user.jpg")}}" class="img-size-50 mr-3 img-circle"
-                                                 alt="User Image">
-                                        @else
-                                            <img src="{{url('uploads/'.$user->getMeta('profile_image'))}}"
-                                                 class="img-size-50 mr-3 img-circle" alt="User Image">
-                                        @endif
-                                    @else
-                                        <img src="{{ asset("img/no-user.jpg")}}" class="img-size-50 mr-3 img-circle"
-                                             alt="User Image">
-                                    @endif
+                                    <img class="img-size-50 mr-3 img-circle" src="{{ auth()->user() ? asset(auth()->user()->image) : asset('img/no-user.jpg') }}" alt="Photo"/>
 
                                     <div class="media-body">
                                         <h3 class="dropdown-item-title">
@@ -208,9 +197,6 @@
                 <strong>@lang('fleet.copyright') &copy; 2017-{{date("Y")}} <a href="https://codingate.com">Codingate
                         technology</a>.</strong>
                 @lang('fleet.all_rights_reserved')
-                {{-- <div class="float-right d-none d-sm-inline-block">
-                    <b>@lang('fleet.version')</b> 4.0.0
-                </div> --}}
             </footer>
 
             <!-- Control Sidebar -->

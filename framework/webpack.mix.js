@@ -105,6 +105,10 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     //Dashboard
     .js('resources/assets/js/dashboard/index','dist/js/dashboard')
 
+    // User
+    .js('resources/assets/js/user/create','dist/js/user')
+    .js('resources/assets/js/user/edit','dist/js/user')
+
     //Report
     .js('resources/assets/js/report/delivery','dist/js/report')
     .js('resources/assets/js/report/customer_contract','dist/js/report')

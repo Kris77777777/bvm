@@ -97,6 +97,7 @@
                                     onclick="location.href = '{{ getUrlOrderAndSort('created_at', request('order'), request('sort')) }}';">
                                     @lang('fleet.created_at')
                                 </th>
+                                <th>@lang('fleet.manager')</th>
                                 <th>@lang('fleet.created_by')</th>
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approve')</th>
@@ -109,17 +110,13 @@
                             @forelse($data as $index => $row)
                                 <tr>
                                     <td class="td">{{ $data->firstItem() + $index}}</td>
-                                    <td class="td">
-                                        @if($row->getMeta('profile_image') != null)
-                                            <img src="{{url('uploads/'.$row->getMeta('profile_image'))}}" height="70px"
-                                                width="70px">
-                                        @else
-                                            <img src="{{ asset("img/no-user.jpg")}}" height="70px" width="70px">
-                                        @endif
+                                    <td>
+                                        <img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px">
                                     </td>
                                     <td class="td">{{$row->name}}</td>
                                     <td class="td">{{$row->email}}</td>
-                                    <td class="td">{{formatDateTime($row->created_at)}}</td>
+                                    <td class="td">{{formatDate($row->created_at)}}</td>
+                                    <td class="td">{{ $row->manager->name ?? 'N/A'}}</td>
                                     <td class="td">{{ $row->creator->name ?? 'N/A'}}</td>
                                     <td class="td">{{ $row->approver->name ?? 'N/A'}}</td>
                                     <td class="td">

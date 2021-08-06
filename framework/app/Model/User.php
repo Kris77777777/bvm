@@ -13,18 +13,19 @@ class User extends Authenticatable {
 		SoftDeletes;
 	protected $dates = ['deleted_at'];
 	protected $table = "users";
-	protected $metaTable = 'users_meta'; //optional.
+	// protected $metaTable = 'users_meta'; //optional.
 	protected $fillable = [
 		'name', 
 		'email', 
 		'password', 
 		'user_type', 
-		'group_id', 
+		'manager_id', 
 		'api_token', 
 		'created_by',
 		'updated_by',
 		'approved_by',
-		'status'
+		'status',
+		'image'
 	];
 
 	protected $hidden = ['password', 'remember_token', 'api_token'];
@@ -51,6 +52,23 @@ class User extends Authenticatable {
             $table->created_by = auth()->user()->id ?? null;
         });
 	}
+
+	/*
+    |--------------------------------------------------------------------------
+    | Accessor & Mutator
+    |--------------------------------------------------------------------------
+	*/
+	
+	public function getRoleIdsAttribute()
+	{
+		return $this->user_roles()->pluck('role_id');
+	}
+
+	public function setPasswordAttribute($value)
+    {
+        if(filled($value))
+            return $this->attributes['password'] = bcrypt($value);
+    }
 
 	/*
     |--------------------------------------------------------------------------
@@ -102,6 +120,11 @@ class User extends Authenticatable {
         return $this->belongsToMany(Role::class, 'user_roles');
 	}
 
+	public function user_roles()
+	{
+		return $this->hasMany(UserRole::class, 'user_id', 'id');
+	}
+
 	public function creator()
     {
         return $this->belongsTo(User::class, 'created_by', 'id');
@@ -110,6 +133,21 @@ class User extends Authenticatable {
     public function approver()
     {
         return $this->belongsTo(User::class, 'approved_by', 'id');
+	}
+
+	public function manager()
+    {
+        return $this->belongsTo(User::class, 'manager_id', 'id');
+	}
+	
+	public function images()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'image');
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
     }
 
     public static function listWhereHasPermission($module_slug, $action_slug, $user_ids = 'all')

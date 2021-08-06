@@ -12,17 +12,11 @@ class EditUserRequest extends FormRequest {
 	 * @return bool
 	 */
 	public function authorize() {
-		// if (Auth::user()->user_type == "S" || Auth::user()->user_type == "O") {
-		// 	return true;
-		// } else {
-		// 	abort(404);
-		// }
 		return true;
 	}
 
 	public function rules() {
 		return [
-//			'module' => 'required',
 			'first_name' => 'required',
 			'last_name' => 'required',
 			'email' => 'required|email|unique:users,email,' . \Request::get("id"),

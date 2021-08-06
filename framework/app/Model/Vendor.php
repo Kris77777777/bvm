@@ -72,4 +72,14 @@ class Vendor extends Model {
     {
         return $this->belongsTo(User::class, 'approved_by', 'id');
     }
+
+    public function images()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'image');
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
+    }
 }

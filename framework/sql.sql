@@ -184,3 +184,6 @@ ALTER TABLE `directions`
 /**==================== 14-07-2021 ================*/
 ALTER TABLE `settings` CHANGE `value` `value` LONGTEXT CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL;
 
+/**==================== 06-08-2021 ================*/
+ALTER TABLE `users` ADD `image` VARCHAR(255) NULL DEFAULT NULL AFTER `status`;
+ALTER TABLE `users` CHANGE `group_id` `manager_id` INT(11) NULL DEFAULT NULL;

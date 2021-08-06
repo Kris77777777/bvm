@@ -1,21 +1,25 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Requests\EditUserRequest;
-use App\Http\Requests\UserRequest;
-use App\Model\Module;
-use App\Model\Role;
-use App\Model\User;
-use App\Model\UserPermission;
-use App\Model\VehicleGroupModel;
-use App\Model\Permission;
 use Auth;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Input;
 use Redirect;
 use Validator;
+use App\Model\Role;
+use App\Model\User;
+use App\Model\Media;
+use App\Model\Module;
+use App\Core\MediaLib;
+use App\Model\UserRole;
+use App\Model\Permission;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Model\UserPermission;
+use App\Model\VehicleGroupModel;
+use App\Http\Requests\UserRequest;
+use Illuminate\Support\Facades\DB;
+use App\Http\Requests\EditUserRequest;
+
 class UsersController extends Controller {
 	public function index() {
         $only_columns = ['name','created_at'];
@@ -45,13 +49,11 @@ class UsersController extends Controller {
 	}
 
 	public function create() {
-		$groups = VehicleGroupModel::all();
-
         $roles = Role::where('enable_status','1')->get(['id', 'name']);
         
         $users = User::all(['id', 'name']);
         
-		return view("users.create", compact('groups', 'roles', 'users'));
+		return view("users.create", compact('roles', 'users'));
 	}
 
 	public function destroy(Request $request) {
@@ -64,26 +66,16 @@ class UsersController extends Controller {
 		return redirect()->route('users.index');
 	}
 
-	private function upload_file($file, $field, $id) {
-		$destinationPath = './uploads'; // upload path
-		$extension = $file->getClientOriginalExtension();
-		$fileName1 = Str::uuid() . '.' . $extension;
-		$file->move($destinationPath, $fileName1);
-		$user = User::find($id);
-		$user->setMeta([$field => $fileName1]);
-		$user->save();
-	}
-
 	public function store(UserRequest $request)
     {
         try {
-            DB::beginTransaction();
+            \DB::beginTransaction();
             $user = User::create([
                 "name" => $request->get("first_name") . " " . $request->get("last_name"),
                 "email" => $request->get("email"),
-                "password" => bcrypt($request->get("password")),
+                "password" => $request->password,
                 "user_type" => 'O',
-                "group_id" => $request->get("group_id"),
+                "manager_id" => $request->get("manager_id"),
                 'api_token' => Str::random(60),
             ]);
 
@@ -91,55 +83,86 @@ class UsersController extends Controller {
             $user->manager_id = $request->manager_id;
             $user->save();
 
-            if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
-                $this->upload_file(Input::file('profile_image'), "profile_image", $user->id);
+            if(filled($request->image)) {
+				$user->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
             }
 
-            $user->roles()->sync($request->roles);
-            DB::commit();
-            return redirect()->route("users.index");
+            if(filled($request->images)) {
+                Media::store($request->images, User::class, $user->id);
+            }
+
+            if(filled($request->documents)) {
+                Media::store($request->documents, User::class, $user->id, true);
+            }
+            
+            if($user) {
+                UserRole::store($request->role_ids, $user->id);
+            }
+
+            \DB::commit();
+
+            return $this->ok($user);
         } catch (Exception $e) {
-            DB::rollBack();
+            \DB::rollBack();
             return back()->withInput()->withErrors($e->getMessage());
         }
 	}
 
-	public function edit(User $user)
+	public function edit($id)
     {
-		$groups= VehicleGroupModel::all();
+        $user = User::with('images', 'documents')->find($id)->append(['role_ids']);
+        if(!$user) return $this->showNotFound();
 
-		$user->load('roles');
-
+        $user->image = asset($user->image) ?? '';
+        $user->name = $user->name." ";
+        $name = explode(' ', $user->name);
+        $user['first_name'] = $name ? $name[0] : '';
+        $user['last_name'] = $name ? $name[1] : '';
         $roles = Role::where('enable_status','1')->get(['id', 'name']);
-
         $users = User::where('id', '<>', $user->id)->get(['id', 'name']);
 
-        return view("users.edit", ['data' => $user] + compact('groups', 'roles', 'users'));
+        return view("users.edit", compact('roles', 'users', 'user'));
 	}
 
-	public function update(EditUserRequest $request)
+	public function update(EditUserRequest $request, $id)
     {
         try {
-            DB::beginTransaction();
-            $user = User::whereId($request->get("id"))->first();
-            $user->name = $request->get("first_name") . " " . $request->get("last_name");
-            $user->email = $request->get("email");
-            $user->group_id = $request->get("group_id");
-            $user->module = serialize($request->get('module'));
-            $user->manager_id = $request->manager_id;
-            $user->status = 'pending';
-            $user->save();
+            \DB::beginTransaction();
+            $user = User::find($id);
+            if(!$user) return $this->showNotFound();
 
-            if (Input::hasFile('profile_image') && Input::file('profile_image')->isValid()) {
-                $this->upload_file(Input::file('profile_image'), "profile_image", $user->id);
+            $user->update([
+                'name' => $request->first_name. " ".$request->last_name,
+                'email' => $request->email,
+                'manager_id' => $request->manager_id,
+                'password' => $request->password,
+                'status' => 'pending',
+            ]);
+
+            if(filled($request->image)) {
+				$user->update([
+					'image' => MediaLib::generateImageBase64($request->image)
+				]);
             }
 
-            $user->roles()->sync($request->roles);
+            if(filled($request->images)) {
+                Media::store($request->images, User::class, $id);
+            }
 
-            DB::commit();
-            return redirect()->route("users.index");
+            if(filled($request->documents)) {
+                Media::store($request->documents, User::class, $id, true);
+            }
+
+            if($user) {
+                UserRole::store($request->role_ids, $user->id);
+            }
+
+            \DB::commit();
+            return $this->ok($user);
         } catch (Exception $e) {
-            DB::rollBack();
+            \DB::rollBack();
             return back()->withInput()->withErrors($e->getMessage());
         }
 	}

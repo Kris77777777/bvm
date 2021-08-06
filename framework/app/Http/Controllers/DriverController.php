@@ -91,12 +91,6 @@ class DriverController extends Controller
 				]);
 			}
 
-            if(filled($request->reference)) {
-				$driver->update([
-					'reference' => generateReference($request->reference)
-				]);
-            }
-
             if($driver) {
                 if(filled($request->phone_numbers)) {
 					DriverAdditionalInformation::store($request->phone_numbers, $driver->id);
@@ -127,13 +121,6 @@ class DriverController extends Controller
         }
         $driver['is_pdf'] = false;
         $driver->image = asset($driver->image);
-        if($driver->reference) {
-            $driver->reference = asset($driver->reference);
-            $ext = pathinfo($driver->reference, PATHINFO_EXTENSION);
-            if($ext == 'pdf') {
-                $driver['is_pdf'] = true;
-            }
-        }
         $vehicles = VehicleModel::select('id', 'model', 'plate_number')->approved()->get();
         $types = config('license.types');
         $driver['phone_numbers'] = DriverAdditionalInformation::where('Driver_id', $id)->where('type', 'phone')->get();

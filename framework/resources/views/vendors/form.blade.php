@@ -121,3 +121,33 @@
         </textarea>
     </div>
 </div>
+
+<div class="row form-group">
+    <div class="col-md-12">
+        <label class="form-label" for="images">@lang('fleet.images')</label>
+        <multi-image-uploader
+            :error="error"
+            label="{{ __('fleet.images') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            ph="{{mediaSize('thumbnail', 'ph')}}"
+            pw="{{mediaSize('thumbnail', 'pw')}}"
+            default-image="{{ asset('img/no-image.png') }}"
+            :images="images"
+            v-model="data.images"
+        ></multi-image-uploader>
+    </div>
+</div>
+
+<div class="row form-group">
+    <div class="col-md-12">
+        <label class="form-label" for="documents">@lang('fleet.documents')</label>
+        <multi-file-uploader
+            :error="error"
+            label="{{ __('fleet.documents') }}"
+            size="{{mediaSize('thumbnail', 'size')}}"
+            default-image="{{ asset('img/pdf.jpg') }}"
+            :docs="documents"
+            v-model="data.documents"
+        ></multi-file-uploader>
+    </div>
+</div>

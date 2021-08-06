@@ -1,9 +1,13 @@
 import SingleImageUploader from '../components/SingleImageUploader' 
+import MultiImageUploader from '../components/MultiImageUploader';
+import MultiFileUploader from '../components/MultiFileUploader';
 
 new Vue({
     el: '#createVendor',
     components: {
-        SingleImageUploader
+        SingleImageUploader,
+        MultiFileUploader,
+        MultiImageUploader
     },
     data: {
         data: {
@@ -14,10 +18,14 @@ new Vue({
             address1: '',
             address2: '',
             website: '',
-            description: ''
+            description: '',
+            images: [],
+            documents: [],
         },
         error: '',
-        image: ''
+        image: '',
+        images: [],
+        documents: [],
     },
     mounted() {
     },
