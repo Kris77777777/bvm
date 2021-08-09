@@ -82,4 +82,5 @@ return [
 		'operation' => 'Operation',
 		'delivery_reports' => 'Delivery Reports',
 		'customer_contracts' => 'Customer Contracts',
+		'product_adjustments' => 'Product Adjustments'
 ];

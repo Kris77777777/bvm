@@ -543,6 +543,13 @@
                                     <p>@lang('menu.vehicles')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/product_adjustment') }}"
+                                    class="nav-link @if(Request::is('report/product_adjustment')) active @endif">
+                                    <i class="fa fa-cube nav-icon"></i>
+                                    <p>@lang('menu.product_adjustments')</p>
+                                </a>
+                            </li>
                             <!-- <li class="nav-item">
                                 <a href="{{ route('reports.booking') }}"
                                     class="nav-link @if(Request::is('reports/booking')) active @endif">

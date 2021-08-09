@@ -38,5 +38,12 @@ return [
     'pump_build_in' => 'Pump Build In',
     'semi_plate_number' => 'Semitrailer Plate Number',
     'mileage' => 'Mileage',
-    'max_delivery_distance' => 'Maximum Delivery Distance'
+    'max_delivery_distance' => 'Maximum Delivery Distance',
+
+    'begining_stock' => 'Beginning Stock',
+    'stock_adjustment' => 'Stock Adjustment',
+    'adjustment_type' => 'Adjustment Type',
+    'adjustment_note' => 'Adjustment Note',
+    'stock_balance' => 'Stock Balance',
+    'product' => 'Product',
 ];

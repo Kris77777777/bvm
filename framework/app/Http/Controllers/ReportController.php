@@ -16,7 +16,9 @@ use App\Exports\VehicleReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\CustomerReportExport;
 use App\Exports\DeliveryReportExport;
+use App\Model\ProductInventoryTracking;
 use App\Exports\CustomerContractReportExport;
+use App\Exports\ProductAdjustmentReportExport;
 
 class ReportController extends Controller
 {
@@ -145,5 +147,31 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.vehicle.index', compact('data', 'compartments', 'query_string'));
+    }
+
+    public function getProductAdjustmentReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $data = ProductInventoryTracking::with('stock_adjustment_type', 'product')
+            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            });
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new ProductAdjustmentReportExport($data, $from_date, $to_date), 'ProductAdjustmentReport-'.Carbon::now().'.xlsx');
+        }else {
+            $data = $data->orderBy('created_at', 'desc')->paginate(15);
+        }
+
+        $data = $data->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.product.adjustment', compact('data', 'query_string'));
     }
 }
