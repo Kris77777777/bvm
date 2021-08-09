@@ -28,5 +28,15 @@ return [
     'employee_start_date' => 'Employment Start Date',
     'employee_end_date' => 'Employment End Date',
     'employee_status' => 'Employment Status',
-    'license_expiry_date' => 'License Expired Date'
+    'license_expiry_date' => 'License Expired Date',
+
+    'model' => 'Model',
+    'brand' => 'Brand',
+    'manufacturing_year' => 'Manufacturing Year',
+    'frame_number' => 'Chassis/Frame Number',
+    'engine_number' => 'Engine Number',
+    'pump_build_in' => 'Pump Build In',
+    'semi_plate_number' => 'Semitrailer Plate Number',
+    'mileage' => 'Mileage',
+    'max_delivery_distance' => 'Maximum Delivery Distance'
 ];

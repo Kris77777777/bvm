@@ -536,6 +536,13 @@
                                     <p>@lang('menu.drivers')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/vehicle') }}"
+                                    class="nav-link @if(Request::is('report/vehicle')) active @endif">
+                                    <i class="fas fa-truck nav-icon"></i>
+                                    <p>@lang('menu.vehicles')</p>
+                                </a>
+                            </li>
                             <!-- <li class="nav-item">
                                 <a href="{{ route('reports.booking') }}"
                                     class="nav-link @if(Request::is('reports/booking')) active @endif">

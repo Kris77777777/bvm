@@ -48,7 +48,6 @@ class VehicleModel extends Model
 		'semitrailer_calibration_date',
 		'semitrailer_calibration_expiry_date',
 		'semitrailer_vin',
-		'vehicle_reference',
 		'image',
 		'is_approve',
 		'travel_status',

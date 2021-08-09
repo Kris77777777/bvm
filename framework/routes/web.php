@@ -88,6 +88,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/customer', 'ReportController@getCustomerReport');
         //Driver
         Route::get('/driver', 'ReportController@getDriverReport');
+        //Vehicle
+        Route::get('/vehicle', 'ReportController@getVehicleReport');
 
         Route::prefix('income')->group(function () {
             Route::get('/', 'ReportsController@income');
@@ -124,7 +126,6 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::post("/", "ReportsController@yearly_post")->name("reports.yearly");
         });
 
-        Route::get("vehicle", "ReportsController@vehicle")->name("reports.vehicle");
         Route::post("booking", "ReportsController@booking_post")->name("reports.booking");
         Route::post("fuel", "ReportsController@fuel_post")->name("reports.fuel");
         Route::get("fuel", "ReportsController@fuel")->name("reports.fuel");

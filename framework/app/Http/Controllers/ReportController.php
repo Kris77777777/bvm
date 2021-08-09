@@ -8,8 +8,11 @@ use App\Model\Driver;
 use App\Model\Product;
 use App\Model\Customer;
 use App\Model\Delivery;
+use App\Model\Compartment;
+use App\Model\VehicleModel;
 use Illuminate\Http\Request;
 use App\Exports\DriverReportExport;
+use App\Exports\VehicleReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\CustomerReportExport;
 use App\Exports\DeliveryReportExport;
@@ -115,5 +118,32 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.driver.index', compact('data', 'query_string'));
+    }
+
+    public function getVehicleReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $compartments = Compartment::get();
+        $data = VehicleModel::with('compartments')
+            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            });
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new VehicleReportExport($data, $from_date, $to_date), 'VehicleReport-'.Carbon::now().'.xlsx');
+        }else {
+            $data = $data->paginate(15);
+        }
+
+        $data = $data->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.vehicle.index', compact('data', 'compartments', 'query_string'));
     }
 }
