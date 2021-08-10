@@ -7,7 +7,7 @@ return [
     'station' => 'Station',
     'province' => 'Province',
     'customer_location_code' => 'Customer Location Code',
-    'truck' => 'Truck',
+    'truck' => 'Vehicle',
     'driver' => 'Driver',
     'delivery_amount' => 'Delivery(L)',
     'export_excel' => 'Export Excel',
@@ -23,7 +23,7 @@ return [
     'number_of_station' => 'Number of Stations',
     'total' => 'Total',
     'driver_name' => 'Driver Name',
-    'assigned_truck' => 'Assigned Truck',
+    'assigned_truck' => 'Assigned Vehicle',
     'capacity' => 'Capacity',
     'employee_start_date' => 'Employment Start Date',
     'employee_end_date' => 'Employment End Date',
@@ -46,4 +46,8 @@ return [
     'adjustment_note' => 'Adjustment Note',
     'stock_balance' => 'Stock Balance',
     'product' => 'Product',
+
+    'repair_issue' => 'Repair Issue',
+    'expense' => 'Expense',
+    'description' => 'Description',
 ];

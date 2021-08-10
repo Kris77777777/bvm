@@ -92,6 +92,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/vehicle', 'ReportController@getVehicleReport');
         //Product Adjustment
         Route::get('/product_adjustment', 'ReportController@getProductAdjustmentReport');
+        //Maintenance
+        Route::get('/maintenance', 'ReportController@getMaintenanceReport');
 
         Route::prefix('income')->group(function () {
             Route::get('/', 'ReportsController@income');

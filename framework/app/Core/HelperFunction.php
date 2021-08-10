@@ -228,3 +228,10 @@ function removeBaseUrl($link)
 {
     return parse_url($link, PHP_URL_PATH);
 }
+
+function currency($amount)
+{
+    if(!$amount) return 0.00;
+    
+    return @money_format('%i', $amount);
+}

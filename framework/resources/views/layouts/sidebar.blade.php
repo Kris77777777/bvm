@@ -550,6 +550,13 @@
                                     <p>@lang('menu.product_adjustments')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/maintenance') }}"
+                                    class="nav-link @if(Request::is('report/maintenance')) active @endif">
+                                    <i class="fa fa-cog nav-icon"></i>
+                                    <p>@lang('menu.maintenances')</p>
+                                </a>
+                            </li>
                             <!-- <li class="nav-item">
                                 <a href="{{ route('reports.booking') }}"
                                     class="nav-link @if(Request::is('reports/booking')) active @endif">
