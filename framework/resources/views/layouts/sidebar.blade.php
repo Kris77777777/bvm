@@ -571,6 +571,13 @@
                                     <p>@lang('menu.empty_compartments')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/user') }}"
+                                    class="nav-link @if(Request::is('report/user')) active @endif">
+                                    <i class="fa fa-users nav-icon"></i>
+                                    <p>@lang('menu.users')</p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endif

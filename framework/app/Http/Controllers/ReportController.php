@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
+use App\Model\User;
 use App\Model\Order;
 use App\Model\Driver;
 use App\Model\Product;
@@ -12,6 +13,7 @@ use App\Model\Compartment;
 use App\Model\Maintenance;
 use App\Model\VehicleModel;
 use Illuminate\Http\Request;
+use App\Exports\UserReportExport;
 use App\Exports\DriverReportExport;
 use App\Exports\BookingReportExport;
 use App\Exports\VehicleReportExport;
@@ -233,7 +235,7 @@ class ReportController extends Controller
         if(request('export')) {
             $data = $data->get();
             
-            return Excel::download(new EmptyCompartmentReportExport($data, $from_date, $to_date), 'BookingReport-'.Carbon::now().'.xlsx');
+            return Excel::download(new EmptyCompartmentReportExport($data, $from_date, $to_date), 'EmptyCompartmentReport-'.Carbon::now().'.xlsx');
         }
 
         $data = $data->paginate(15)->appends([
@@ -244,5 +246,30 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.delivery.empty_compartment', compact('data', 'query_string'));
+    }
+
+    public function getUserReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $data = User::when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })
+            ->orderBy('created_at', 'desc');
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new UserReportExport($data, $from_date, $to_date), 'UserReport-'.Carbon::now().'.xlsx');
+        }
+
+        $data = $data->paginate(15)->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+
+        $query_string = request()->input();
+
+        return view('reports.user.index', compact('data', 'query_string'));
     }
 }

@@ -54,5 +54,13 @@ return [
     'booking_date' => 'Booking Date',
     'cancellation_date' => 'Cancellation Date/Time',
 
-    'total_delivery_volumn' => 'Total Delivery Volumn'
+    'total_delivery_volumn' => 'Total Delivery Volumn',
+
+    'first_name' => 'First Name',
+    'last_name' => 'Last Name',
+    'email' => 'Email',
+    'role' => 'Role',
+    'report_to' => 'Report To',
+    'created_at' => 'Created Date',
+    'is_active' => 'Is Active',
 ];

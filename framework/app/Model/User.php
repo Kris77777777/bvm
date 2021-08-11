@@ -68,7 +68,17 @@ class User extends Authenticatable {
     {
         if(filled($value))
             return $this->attributes['password'] = bcrypt($value);
-    }
+	}
+	
+	public function getFirstNameAttribute()
+	{
+		return explode(' ', $this->name)[0];
+	}
+
+	public function getLastNameAttribute()
+	{
+		return explode(' ', $this->name)[1];
+	}
 
 	/*
     |--------------------------------------------------------------------------
