@@ -16,6 +16,7 @@ class CreateBookingTable extends Migration {
 			$table->date('booking_date')->nullable();
 			$table->date('expect_delivery_date')->nullable();
 			$table->text('note')->nullable();
+			$table->dateTime('cancelled_date')->nullable();
 			$table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();

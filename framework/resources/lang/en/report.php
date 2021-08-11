@@ -50,4 +50,7 @@ return [
     'repair_issue' => 'Repair Issue',
     'expense' => 'Expense',
     'description' => 'Description',
+
+    'booking_date' => 'Booking Date',
+    'cancellation_date' => 'Cancellation Date/Time',
 ];

@@ -557,55 +557,13 @@
                                     <p>@lang('menu.maintenances')</p>
                                 </a>
                             </li>
-                            <!-- <li class="nav-item">
-                                <a href="{{ route('reports.booking') }}"
-                                    class="nav-link @if(Request::is('reports/booking')) active @endif">
-                                    <i class="fa fa-book nav-icon"></i>
-                                    <p>@lang('menu.bookingReport')</p>
-                                </a>
-                            </li>
                             <li class="nav-item">
-                                <a href="{{ route('reports.users') }}"
-                                    class="nav-link @if(Request::is('reports/users')) active @endif">
+                                <a href="{{ url('report/booking') }}"
+                                    class="nav-link @if(Request::is('report/booking')) active @endif">
                                     <i class="fa fa-address-book nav-icon"></i>
-                                    <p>@lang('fleet.user_report')</p>
+                                    <p>@lang('menu.bookings')</p>
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a href="{{ route('reports.fuel') }}"
-                                    class="nav-link @if(Request::is('reports/fuel')) active @endif">
-                                    <i class="fa fa-truck nav-icon"></i>
-                                    <p>@lang('fleet.fuelReport')</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('reports.drivers') }}"
-                                    class="nav-link @if(Request::is('reports/drivers')) active @endif">
-                                    <i class="fa fa-id-card nav-icon"></i>
-                                    <p>@lang('fleet.driverReport')</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('reports.customers') }}"
-                                    class="nav-link @if(Request::is('reports/customers')) active @endif">
-                                    <i class="fa fa-users nav-icon"></i>
-                                    <p>@lang('fleet.customerReport')</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('reports.vendors') }}"
-                                    class="nav-link @if(Request::is('reports/vendors')) active @endif">
-                                    <i class="fa fa-cubes nav-icon"></i>
-                                    <p>@lang('fleet.vendorReport')</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('reports.yearly') }}"
-                                    class="nav-link @if(Request::is('reports/yearly')) active @endif">
-                                    <i class="fa fa-calendar nav-icon"></i>
-                                    <p>@lang('fleet.yearlyReport')</p>
-                                </a>
-                            </li> -->
                         </ul>
                     </li>
                 @endif

@@ -94,64 +94,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/product_adjustment', 'ReportController@getProductAdjustmentReport');
         //Maintenance
         Route::get('/maintenance', 'ReportController@getMaintenanceReport');
-
-        Route::prefix('income')->group(function () {
-            Route::get('/', 'ReportsController@income');
-            Route::post('/', 'ReportsController@income_post');
-        });
-
-        Route::prefix('expense')->group(function () {
-            Route::get('/', 'ReportsController@expense');
-            Route::post('/', 'ReportsController@expense_post');
-        });
-
-        Route::prefix('vendors')->group(function () {
-            Route::get("/", "ReportsController@vendors")->name("reports.vendors");
-            Route::post("/", "ReportsController@vendors_post")->name("reports.vendors");
-        });
-
-        Route::prefix('drivers')->group(function () {
-            Route::get("/", "ReportsController@drivers")->name("reports.drivers");
-            Route::post("/", "ReportsController@drivers_post")->name("reports.drivers");
-        });
-
-        Route::prefix('customers')->group(function () {
-            Route::get("/", "ReportsController@customers")->name("reports.customers");
-            Route::post("/", "ReportsController@customers_post")->name("reports.customers");
-        });
-
-        Route::prefix('users')->group(function () {
-            Route::get("/", "ReportsController@users")->name("reports.users");
-            Route::post("/", "ReportsController@users_post")->name("reports.users");
-        });
-
-        Route::prefix('yearly')->group(function () {
-            Route::get("/", "ReportsController@yearly")->name("reports.yearly");
-            Route::post("/", "ReportsController@yearly_post")->name("reports.yearly");
-        });
-
-        Route::post("booking", "ReportsController@booking_post")->name("reports.booking");
-        Route::post("fuel", "ReportsController@fuel_post")->name("reports.fuel");
-        Route::get("fuel", "ReportsController@fuel")->name("reports.fuel");
-        // Route::get("parts", "ReportsController@parts")->name("reports.parts");
-        Route::get("booking", "ReportsController@booking")->name("reports.booking");
-        Route::get("delinquent", "ReportsController@delinquent")->name("reports.delinquent");
-
-        Route::post('print-income', 'ReportsController@income_print');
-        Route::post('print-expense', 'ReportsController@expense_print');
-        Route::post('print-users-report', 'ReportsController@print_users');
-        Route::post('print-customer-report', 'ReportsController@print_customer');
-        Route::get('print-vendor-report', 'ReportsController@print_vendor');
-        Route::post('print-driver-report', 'ReportsController@print_driver');
-        Route::post('print-yearly-report', 'ReportsController@print_yearly');
-        Route::post('print-fuel-report', 'ReportsController@print_fuel');
-        Route::post('print-booking-report', 'ReportsController@print_booking');
-        Route::post('print-deliquent-report', 'ReportsController@print_deliquent');
-        Route::post('print-monthly-report', 'ReportsController@print_monthly');
-        Route::get("monthly", "ReportsController@monthly")->name("reports.monthly");
-        Route::post("monthly", "ReportsController@monthly_post")->name("reports.monthly");
-        // Route::post("parts", "ReportsController@parts_post")->name("reports.parts");
-        Route::post("delinquent", "ReportsController@delinquent_post")->name("reports.delinquent");
+        //Bookings
+        Route::get('/booking', 'ReportController@getBookingReport');
     });
 
     Route::group(['prefix' => 'vehicles'], function () { 

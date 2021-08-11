@@ -187,3 +187,7 @@ ALTER TABLE `settings` CHANGE `value` `value` LONGTEXT CHARACTER SET utf8 COLLAT
 /**==================== 06-08-2021 ================*/
 ALTER TABLE `users` ADD `image` VARCHAR(255) NULL DEFAULT NULL AFTER `status`;
 ALTER TABLE `users` CHANGE `group_id` `manager_id` INT(11) NULL DEFAULT NULL;
+
+/**==================== 10-08-2021 ================*/
+ALTER TABLE `bookings` ADD `cancelled_date` DATETIME NULL DEFAULT NULL AFTER `updated_at`;
+

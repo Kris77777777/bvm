@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use DB;
 use Exception;
+use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Order;
 use App\Core\DateLib;
@@ -608,7 +609,10 @@ class BookingController extends Controller
                 return $this->showNotFound();
             }
 
-            $booking->update(['status' => 'cancelled']);
+            $booking->update([
+                'status' => 'cancelled',
+                'cancelled_date' => Carbon::now()
+                ]);
 
             $booking->compartments()->update(['is_booked' => 0]);
 

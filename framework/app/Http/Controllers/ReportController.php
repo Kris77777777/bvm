@@ -10,10 +10,10 @@ use App\Model\Customer;
 use App\Model\Delivery;
 use App\Model\Compartment;
 use App\Model\Maintenance;
-use App\Model\RepairIssue;
 use App\Model\VehicleModel;
 use Illuminate\Http\Request;
 use App\Exports\DriverReportExport;
+use App\Exports\BookingReportExport;
 use App\Exports\VehicleReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\CustomerReportExport;
@@ -33,24 +33,20 @@ class ReportController extends Controller
 
         $products = Product::approved()->get();
         $data = Order::with('location', 'customer', 'truck', 'driver')
-            ->whereHas('delivery', function($q) {
-                $q->where('status', 'completed');
-            })
+            ->join('deliveries', 'deliveries.id', '=', 'orders.delivery_id')
+            ->where('deliveries.status', 'completed')
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
-                $q->whereHas('delivery', function($q) use ($from_date, $to_date){
-                    $q->whereBetween('delivery_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
-                });
-            });
+                $q->whereBetween('deliveries.delivery_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })
+            ->orderBy('deliveries.delivery_date', 'desc');;
 
         if(request('export')) {
             $data = $data->get();
             
             return Excel::download(new DeliveryReportExport($data, $products, $from_date, $to_date), 'DeliveryReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'from_date' => $from_date ?? '',
             'to_date' => $to_date ?? '',
         ]);
@@ -62,17 +58,15 @@ class ReportController extends Controller
     public function getCustomerContractReport() 
     {
         $run_date = request('run_date') ?? '';
-        $data = Customer::query();
+        $data = Customer::orderBy('created_at', 'desc');
 
         if(request('export')) {
             $data = $data->get();
             
             return Excel::download(new CustomerContractReportExport($data, $run_date), 'CustomerContractReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'run_date' => $run_date ?? '',
         ]);
         $query_string = request()->input();
@@ -85,17 +79,16 @@ class ReportController extends Controller
         $run_date = request('run_date') ?? '';
         $products = Product::approved()->get();
         $data = Customer::with('province', 'premise_type', 'station_type')
-            ->withCount('stations');
+            ->withCount('stations')
+            ->orderBy('created_at', 'desc');
 
         if(request('export')) {
             $data = $data->get();
 
             return Excel::download(new CustomerReportExport($data, $products, $run_date), 'CustomerReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'run_date' => $run_date ?? '',
         ]);
         $query_string = request()->input();
@@ -108,17 +101,15 @@ class ReportController extends Controller
         $run_date = request('run_date') ?? '';
         $data = Driver::with(['vehicle' => function($q) {
             return $q->with('compartments');
-        }]);
+        }])->orderBy('created_at', 'desc');
 
         if(request('export')) {
             $data = $data->get();
             
             return Excel::download(new DriverReportExport($data, $run_date), 'DriverReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'run_date' => $run_date ?? '',
         ]);
         $query_string = request()->input();
@@ -134,17 +125,15 @@ class ReportController extends Controller
         $data = VehicleModel::with('compartments')
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
                 $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
-            });
+            })->orderBy('created_at', 'desc');
 
         if(request('export')) {
             $data = $data->get();
             
             return Excel::download(new VehicleReportExport($data, $from_date, $to_date), 'VehicleReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'from_date' => $from_date ?? '',
             'to_date' => $to_date ?? '',
         ]);
@@ -160,17 +149,15 @@ class ReportController extends Controller
         $data = ProductInventoryTracking::with('stock_adjustment_type', 'product')
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
                 $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
-            });
+            })->orderBy('created_at', 'desc');
 
         if(request('export')) {
             $data = $data->get();
             
             return Excel::download(new ProductAdjustmentReportExport($data, $from_date, $to_date), 'ProductAdjustmentReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->orderBy('created_at', 'desc')->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'from_date' => $from_date ?? '',
             'to_date' => $to_date ?? '',
         ]);
@@ -193,16 +180,39 @@ class ReportController extends Controller
             $data = $data->get();
             
             return Excel::download(new MaintenanceReportExport($data, $from_date, $to_date), 'MaintenaceReport-'.Carbon::now().'.xlsx');
-        }else {
-            $data = $data->paginate(15);
         }
 
-        $data = $data->appends([
+        $data = $data->paginate(15)->appends([
             'from_date' => $from_date ?? '',
             'to_date' => $to_date ?? '',
         ]);
         $query_string = request()->input();
 
         return view('reports.maintenance.index', compact('data', 'query_string'));
+    }
+
+    public function getBookingReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $data = Order::select('*')
+            ->join('bookings', 'bookings.id', '=', 'orders.booking_id')
+            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('bookings.booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })->orderBy('bookings.booking_date', 'desc');
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new BookingReportExport($data, $from_date, $to_date), 'BookingReport-'.Carbon::now().'.xlsx');
+        }
+
+        $data = $data->paginate(15)->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.booking.index', compact('data', 'query_string'));
     }
 }
