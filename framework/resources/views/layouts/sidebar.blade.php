@@ -564,6 +564,13 @@
                                     <p>@lang('menu.bookings')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/compartment') }}"
+                                    class="nav-link @if(Request::is('report/compartment')) active @endif">
+                                    <i class="fa fa-database nav-icon"></i>
+                                    <p>@lang('menu.empty_compartments')</p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endif

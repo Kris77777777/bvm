@@ -84,4 +84,5 @@ return [
 		'customer_contracts' => 'Customer Contracts',
 		'product_adjustments' => 'Product Adjustments',
 		'repair_issues' => 'Repair Issues',
+		'empty_compartments' => 'Empty Compartments',
 ];

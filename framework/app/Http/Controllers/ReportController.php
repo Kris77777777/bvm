@@ -22,6 +22,7 @@ use App\Model\ProductInventoryTracking;
 use App\Exports\MaintenanceReportExport;
 use App\Exports\RepairIssueReportExport;
 use App\Exports\CustomerContractReportExport;
+use App\Exports\EmptyCompartmentReportExport;
 use App\Exports\ProductAdjustmentReportExport;
 
 class ReportController extends Controller
@@ -214,5 +215,34 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.booking.index', compact('data', 'query_string'));
+    }
+
+    public function getEmptyCompartmentReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $data = Order::select('*')
+            ->join('deliveries', 'deliveries.id', '=', 'orders.delivery_id')
+            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('deliveries.delivery_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })
+            ->groupBy('deliveries.delivery_date')
+            ->groupBy('orders.customer_location_id')
+            ->orderBy('deliveries.delivery_date', 'desc');
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new EmptyCompartmentReportExport($data, $from_date, $to_date), 'BookingReport-'.Carbon::now().'.xlsx');
+        }
+
+        $data = $data->paginate(15)->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+
+        $query_string = request()->input();
+
+        return view('reports.delivery.empty_compartment', compact('data', 'query_string'));
     }
 }

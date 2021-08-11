@@ -40,7 +40,7 @@
                                 </div>
                                 <div class="card-body table-responsive" 
                                     style="@if (request('from_date') || request('to_date')) display: block; @else display: none @endif">
-                                    <form action="/report/product_adjustment" method="get">
+                                    <form action="/report/booking" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-6">
                                                 <label>
@@ -74,7 +74,7 @@
                                                             <i class="fa fa-search"></i>
                                                             <span>Search</span>
                                                         </button>&nbsp;
-                                                        <a href="{{url('report/product_adjustment')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
+                                                        <a href="{{url('report/booking')}}" style="color: white; border-radius: 3px" class="btn btn-danger">
                                                             <i class="fa fa-refresh"></i>
                                                             <span>Clear</span>
                                                         </a>

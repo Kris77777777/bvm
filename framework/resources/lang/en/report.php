@@ -53,4 +53,6 @@ return [
 
     'booking_date' => 'Booking Date',
     'cancellation_date' => 'Cancellation Date/Time',
+
+    'total_delivery_volumn' => 'Total Delivery Volumn'
 ];
