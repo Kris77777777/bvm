@@ -10,7 +10,7 @@
     <li class="breadcrumb-item active">@lang('fleet.delivery_reports')</li>
 @endsection
 @section('content')
-    <div class="row" id="delivery_report">
+    <div class="row" id="multi_period">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
@@ -147,5 +147,5 @@
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/report/delivery.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/report/multi_period.js')) }}"></script>
 @endsection

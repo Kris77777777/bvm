@@ -578,6 +578,13 @@
                                     <p>@lang('menu.users')</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('report/role') }}"
+                                    class="nav-link @if(Request::is('report/role')) active @endif">
+                                    <i class="fa fa-key nav-icon"></i>
+                                    <p>@lang('menu.roles')</p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endif

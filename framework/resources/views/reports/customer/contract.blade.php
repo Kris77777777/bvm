@@ -10,7 +10,7 @@
     <li class="breadcrumb-item active">@lang('menu.customer_contracts')</li>
 @endsection
 @section('content')
-    <div class="row" id="customer_contract_report">
+    <div class="row" id="single_period">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
@@ -129,5 +129,5 @@
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/report/customer_contract.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/report/single_period.js')) }}"></script>
 @endsection

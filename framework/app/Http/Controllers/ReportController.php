@@ -3,16 +3,22 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
+use App\Model\Role;
 use App\Model\User;
 use App\Model\Order;
+use App\Model\Action;
 use App\Model\Driver;
+use App\Model\Module;
 use App\Model\Product;
 use App\Model\Customer;
 use App\Model\Delivery;
+use App\Model\Permission;
 use App\Model\Compartment;
 use App\Model\Maintenance;
 use App\Model\VehicleModel;
 use Illuminate\Http\Request;
+use App\Model\RolePermission;
+use App\Exports\RoleReportExport;
 use App\Exports\UserReportExport;
 use App\Exports\DriverReportExport;
 use App\Exports\BookingReportExport;
@@ -133,7 +139,7 @@ class ReportController extends Controller
         if(request('export')) {
             $data = $data->get();
             
-            return Excel::download(new VehicleReportExport($data, $from_date, $to_date), 'VehicleReport-'.Carbon::now().'.xlsx');
+            return Excel::download(new VehicleReportExport($data, $compartments, $from_date, $to_date), 'VehicleReport-'.Carbon::now().'.xlsx');
         }
 
         $data = $data->paginate(15)->appends([
@@ -271,5 +277,40 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.user.index', compact('data', 'query_string'));
+    }
+
+    public function getRoleReport() 
+    {
+        $role_id = request('role_id') ?? '';
+        $data = User::with('roles')
+            ->whereHas('roles', function($q) use ($role_id){
+                $q->where('role_id', $role_id);
+            });
+
+        $permissions = Permission::with( 'module', 'action')
+                            ->has('module')
+                            ->has('action')
+                            ->whereHas('roles', function($q) use ($role_id){
+                                $q->where('role_id', $role_id);
+                            })
+                            ->get()
+                            ->sortBy(function ($permission) {
+                                return [$permission->module->sort, $permission->id];
+                            })
+                            ->groupBy('module.slug');
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new RoleReportExport($data, $permissions), 'RoleReport-'.Carbon::now().'.xlsx');
+        }
+        $data = $data->paginate(15)->appends([
+            'role_id' => $role_id ?? ''
+        ]);
+
+        $roles = Role::approved()->get();
+        $query_string = request()->input();
+
+        return view('reports.user.role', compact('data', 'query_string', 'roles', 'permissions'));
     }
 }

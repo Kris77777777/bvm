@@ -63,4 +63,6 @@ return [
     'report_to' => 'Report To',
     'created_at' => 'Created Date',
     'is_active' => 'Is Active',
+
+    'user_name' => 'User Name',
 ];

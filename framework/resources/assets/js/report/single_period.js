@@ -2,13 +2,12 @@ import DatePicker from 'vue2-datepicker';
 import 'vue2-datepicker/index.css';
 
 new Vue({
-    el: '#delivery_report',
+    el: '#single_period',
     components: {
         DatePicker
     },
     data: {
-        from_date: query_string.from_date || '',
-        to_date: query_string.to_date || '',
+        run_date: query_string.run_date || '',
         dateTimeFormat: 'YYYY-MM-DD',
         query_string: query_string,
     },
@@ -16,33 +15,23 @@ new Vue({
     },
     methods: {
         filter() {
-            if (this.from_date) {
-                var from_date = moment(this.from_date).format(this.dateTimeFormat);
-            }
-
-            if (this.to_date) {
-                var to_date = moment(this.to_date).format(this.dateTimeFormat);
+            if (this.run_date) {
+                var run_date = moment(this.run_date).format(this.dateTimeFormat);
             }
 
             var url = window.location.href;
-            url = this.updateQueryStringParameter(url, 'from_date', from_date ? from_date : '');
-            url = this.updateQueryStringParameter(url, 'to_date', to_date ? to_date : '');
+            url = this.updateQueryStringParameter(url, 'run_date', run_date ? run_date : '');
 
             window.location.href = url
         },
 
         export_excel() {
-            if (this.from_date) {
-                var from_date = moment(this.from_date).format(this.dateTimeFormat);
-            }
-
-            if (this.to_date) {
-                var to_date = moment(this.to_date).format(this.dateTimeFormat);
+            if (this.run_date) {
+                var run_date = moment(this.run_date).format(this.dateTimeFormat);
             }
 
             var url = window.location.href;
-            url = this.updateQueryStringParameter(url, 'from_date', from_date ? from_date : '');
-            url = this.updateQueryStringParameter(url, 'to_date', to_date ? to_date : '');
+            url = this.updateQueryStringParameter(url, 'run_date', run_date ? run_date : '');
             url = this.updateQueryStringParameter(url, 'export', true);
 
             window.location.href = url

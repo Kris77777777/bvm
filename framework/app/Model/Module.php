@@ -16,4 +16,9 @@ class Module extends Model
     {
         return $this->belongsToMany(Action::class, 'permissions')->withPivot('id');
     }
+
+    public function permission()
+    {
+        return $this->belongsTo(Action::class, 'module_id');
+    }
 }

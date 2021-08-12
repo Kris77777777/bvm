@@ -110,8 +110,9 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/user/edit','dist/js/user')
 
     //Report
-    .js('resources/assets/js/report/delivery','dist/js/report')
-    .js('resources/assets/js/report/customer_contract','dist/js/report')
+    .js('resources/assets/js/report/multi_period','dist/js/report')
+    .js('resources/assets/js/report/single_period','dist/js/report')
+    .js('resources/assets/js/report/role','dist/js/report')
 
     //CSS
     .sass('resources/assets/sass/app.scss', 'dist/css').version();

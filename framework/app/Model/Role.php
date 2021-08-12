@@ -57,13 +57,6 @@ class Role extends Model
     {
         return $q->where('status', 'pending');
     }
-
-    // public function scopeWhenSearch($query, $search)
-    // {
-    //     $query->when(filled($search), function ($query) use ($search) {
-    //         $query->where('name', 'LIKE', '%' . $search . '%');
-    //     });
-    // }
     
     public function permissions()
     {
