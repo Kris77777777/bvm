@@ -15,13 +15,15 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('menu.bookings')
-                        <button class="btn btn-warning pull-right" 
-                            type="button"
-                            @click="export_excel"
-                            style="border-radius: 3px">
-                            <i class="fa fa-file-excel-o"></i>&nbsp;
-                            <span>@lang('report.export_excel')</span>
-                        </button>
+                        @if(checkUserPermission($user_per, 'report-booking-export'))
+                            <button class="btn btn-warning pull-right" 
+                                type="button"
+                                @click="export_excel"
+                                style="border-radius: 3px">
+                                <i class="fa fa-file-excel-o"></i>&nbsp;
+                                <span>@lang('report.export_excel')</span>
+                            </button>
+                        @endif
                     </h3>
                 </div>
                 <div class="card-body table-responsive">

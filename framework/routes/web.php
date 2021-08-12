@@ -81,27 +81,27 @@ Route::post('/reset', 'ForgotPasswordController@submitResetPassword')->name('res
 Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function () {
     Route::prefix('report')->group(function () {
         //Delivery
-        Route::get('/delivery', 'ReportController@getDeliveryReport');
+        Route::get('/delivery', 'ReportController@getDeliveryReport')->middleware('permission:report-delivery-read');
         //Customer contract
-        Route::get('/contract', 'ReportController@getCustomerContractReport');
+        Route::get('/contract', 'ReportController@getCustomerContractReport')->middleware('permission:report-customer-contract-read');;
         //Customer
-        Route::get('/customer', 'ReportController@getCustomerReport');
+        Route::get('/customer', 'ReportController@getCustomerReport')->middleware('permission:report-customer-read');;
         //Driver
-        Route::get('/driver', 'ReportController@getDriverReport');
+        Route::get('/driver', 'ReportController@getDriverReport')->middleware('permission:report-driver-read');;
         //Vehicle
-        Route::get('/vehicle', 'ReportController@getVehicleReport');
+        Route::get('/vehicle', 'ReportController@getVehicleReport')->middleware('permission:report-vehicle-read');;
         //Product Adjustment
-        Route::get('/product_adjustment', 'ReportController@getProductAdjustmentReport');
+        Route::get('/product_adjustment', 'ReportController@getProductAdjustmentReport')->middleware('permission:report-product-adjustment-read');;
         //Maintenance
-        Route::get('/maintenance', 'ReportController@getMaintenanceReport');
+        Route::get('/maintenance', 'ReportController@getMaintenanceReport')->middleware('permission:report-maintenance-read');;
         //Bookings
-        Route::get('/booking', 'ReportController@getBookingReport');
+        Route::get('/booking', 'ReportController@getBookingReport')->middleware('permission:report-booking-read');;
         //Compartment
-        Route::get('/compartment', 'ReportController@getEmptyCompartmentReport');
+        Route::get('/compartment', 'ReportController@getEmptyCompartmentReport')->middleware('permission:report-empty-compartment-read');;
         //User
-        Route::get('/user', 'ReportController@getUserReport');
+        Route::get('/user', 'ReportController@getUserReport')->middleware('permission:report-user-read');;
         //Role
-        Route::get('/role', 'ReportController@getRoleReport');
+        Route::get('/role', 'ReportController@getRoleReport')->middleware('permission:report-role-read');;
     });
 
     Route::group(['prefix' => 'vehicles'], function () { 

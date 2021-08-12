@@ -449,47 +449,9 @@
                     @endif
                 @endif
 
-                @if(checkUserPermissionOr($user_per, ['service-read','service-create','service-item-read']))
-                    @if((Request::is('service-reminder*')) || (Request::is('service-item*')))
-                        @php($class="menu-open")
-                        @php($active="active")
-
-                    @else
-                        @php($class="")
-                        @php($active="")
-                    @endif
-                    <li class="nav-item has-treeview {{$class}}">
-                        <a href="#" class="nav-link {{$active}}">
-                            <i class="nav-icon fa fa-clock-o"></i>
-                            <p>
-                                @lang('fleet.serviceReminders')
-                                <i class="right fa fa-angle-left"></i>
-                            </p>
-                        </a>
-                        <ul class="nav nav-treeview" style="padding-left: 10px;">
-                            @if(checkUserPermission($user_per, 'service-read'))
-                                <li class="nav-item">
-                                    <a href="{{ route('service-reminder.index') }}"
-                                        class="nav-link @if(Request::is('service-reminder')) active @endif">
-                                        <i class="fa fa-arrows-alt nav-icon"></i>
-                                        <p>@lang('fleet.manage_reminder')</p>
-                                    </a>
-                                </li>
-                            @endif
-                            @if(checkUserPermission($user_per,'service-item-read'))
-                                <li class="nav-item">
-                                    <a href="{{ route('service-item.index') }}"
-                                        class="nav-link @if(Request::is('service-item*')) active @endif">
-                                        <i class="fa fa-warning nav-icon"></i>
-                                        <p>@lang('fleet.service_item')</p>
-                                    </a>
-                                </li>
-                            @endif
-                        </ul>
-                    </li>
-                @endif
-
-                @if(checkUserPermission($user_per,'report-view'))
+                @if(checkUserPermissionOr($user_per, ['report-delivery-read', 'report-customer-contract-read', 'report-customer-read', 
+                    'report-driver-read', 'report-vehicle-read', 'report-product-adjustment-read', 'report-maintenace-read', 'report-booking-read', 
+                    'report-empty-compartment-read', 'report-user-read', 'report-role-read']))
                     @if(Request::is('report*'))
                         @php($class="menu-open")
                         @php($active="active")
@@ -508,6 +470,7 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview" style="padding-left: 10px;">
+                            @if(checkUserPermission($user_per, 'report-delivery-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/delivery') }}"
                                     class="nav-link @if(Request::is('report/delivery')) active @endif">
@@ -515,6 +478,8 @@
                                     <p>@lang('menu.deliveries')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-customer-contract-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/contract') }}"
                                     class="nav-link @if(Request::is('report/contract')) active @endif">
@@ -522,6 +487,8 @@
                                     <p>@lang('menu.customer_contracts')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-customer-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/customer') }}"
                                     class="nav-link @if(Request::is('report/customer')) active @endif">
@@ -529,6 +496,8 @@
                                     <p>@lang('menu.customers')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-driver-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/driver') }}"
                                     class="nav-link @if(Request::is('report/driver')) active @endif">
@@ -536,6 +505,8 @@
                                     <p>@lang('menu.drivers')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-vehicle-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/vehicle') }}"
                                     class="nav-link @if(Request::is('report/vehicle')) active @endif">
@@ -543,6 +514,8 @@
                                     <p>@lang('menu.vehicles')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-product-adjustment-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/product_adjustment') }}"
                                     class="nav-link @if(Request::is('report/product_adjustment')) active @endif">
@@ -550,6 +523,8 @@
                                     <p>@lang('menu.product_adjustments')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-maintenance-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/maintenance') }}"
                                     class="nav-link @if(Request::is('report/maintenance')) active @endif">
@@ -557,6 +532,8 @@
                                     <p>@lang('menu.maintenances')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-booking-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/booking') }}"
                                     class="nav-link @if(Request::is('report/booking')) active @endif">
@@ -564,6 +541,8 @@
                                     <p>@lang('menu.bookings')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-empty-compartment-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/compartment') }}"
                                     class="nav-link @if(Request::is('report/compartment')) active @endif">
@@ -571,6 +550,8 @@
                                     <p>@lang('menu.empty_compartments')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-user-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/user') }}"
                                     class="nav-link @if(Request::is('report/user')) active @endif">
@@ -578,6 +559,8 @@
                                     <p>@lang('menu.users')</p>
                                 </a>
                             </li>
+                            @endif
+                            @if(checkUserPermission($user_per, 'report-role-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/role') }}"
                                     class="nav-link @if(Request::is('report/role')) active @endif">
@@ -585,16 +568,9 @@
                                     <p>@lang('menu.roles')</p>
                                 </a>
                             </li>
+                            @endif
                         </ul>
                     </li>
-                @endif
-
-                @if((Request::is('bookings*'))  )
-                    @php($class="menu-open")
-                    @php($active="active")
-                @else
-                    @php($class="")
-                    @php($active="")
                 @endif
 
                 @if(checkUserPermission($user_per,'setting-update'))

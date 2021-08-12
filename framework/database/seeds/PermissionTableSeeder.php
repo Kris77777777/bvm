@@ -62,135 +62,195 @@ class PermissionTableSeeder extends Seeder
                 'enable_status' => 1,
             ],
             [
-                'sort' => 80, //8
+                'sort' => 70, //8
                 'category' => 'Vehicle Management',
                 'slug' => 'driver-log',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 100, //9
+                'sort' => 80, //9
                 'category' => 'Booking Management',
                 'slug' => 'booking',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 110, //10
+                'sort' => 90, //10
                 'category' => 'Product Management',
                 'slug' => 'product',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 120, //11
+                'sort' => 100, //11
                 'category' => 'Delivery Management',
                 'slug' => 'delivery',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 130, //12
+                'sort' => 110, //12
                 'category' => 'Delivery Management',
                 'slug' => 'trip-issue',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 150, //13
+                'sort' => 120, //13
                 'category' => 'Location Management',
                 'slug' => 'station',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 160, //14
+                'sort' => 130, //14
                 'category' => 'Route',
                 'slug' => 'direction',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 170, //15
+                'sort' => 140, //15
                 'category' => 'Maintenance Management',
                 'slug' => 'maintenance',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 190, //16
+                'sort' => 150, //16
                 'category' => 'Maintenance Management',
                 'slug' => 'vehicle-inspection',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 210, //17
+                'sort' => 160, //17
                 'category' => 'Vendor Management',
                 'slug' => 'vendor',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 260, //18
-                'category' => 'Report Management',
-                'slug' => 'report',
-                'enable_status' => 1,
-            ],
-            [
-                'sort' => 280, //19
+                'sort' => 170, //18
                 'category' => 'Setting Management',
                 'slug' => 'setting',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 191, //20
+                'sort' => 180, //19
                 'category' => 'Inspection Question Management',
                 'slug' => 'inspection-question',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 192, //21
+                'sort' => 190, //20
                 'category' => 'Inspection Question Management',
                 'slug' => 'inspection-question-group',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 111, //22
+                'sort' => 200, //21
                 'category' => 'Product Management',
                 'slug' => 'product-inventory',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 1000, //23
+                'sort' => 210, //22
                 'category' => 'Notification Management',
                 'slug' => 'notification',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 112, //24
+                'sort' => 220, //23
                 'category' => 'Product Management',
                 'slug' => 'product-stock-qty-status',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 91, //25
+                'sort' => 230, //24
                 'category' => 'Vehicle Management',
                 'slug' => 'vehicles-&-compartments-availability-status',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 161, //26
+                'sort' => 240, //25
                 'category' => 'Location Management',
                 'slug' => 'station-type',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 162, //27
+                'sort' => 250, //26
                 'category' => 'Product Reserve Management',
                 'slug' => 'product-reserve',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 163, //28
+                'sort' => 260, //27
                 'category' => 'Compartment Management',
                 'slug' => 'compartment',
                 'enable_status' => 1,
             ],
             [
-                'sort' => 164, //29
+                'sort' => 270, //28
                 'category' => 'Repair Issue',
                 'slug' => 'repair-issue',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 280, //29
+                'category' => 'Report',
+                'slug' => 'report-delivery',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 290, //30
+                'category' => 'Report',
+                'slug' => 'report-customer-contract',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 300, //31
+                'category' => 'Report',
+                'slug' => 'report-customer',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 310, //32
+                'category' => 'Report',
+                'slug' => 'report-driver',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 320, //33
+                'category' => 'Report',
+                'slug' => 'report-vehicle',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 330, //34
+                'category' => 'Report',
+                'slug' => 'report-product-adjustment',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 340, //35
+                'category' => 'Report',
+                'slug' => 'report-maintenance',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 350, //36
+                'category' => 'Report',
+                'slug' => 'report-booking',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 360, //37
+                'category' => 'Report',
+                'slug' => 'report-empty-compartment',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 370, //38
+                'category' => 'Report',
+                'slug' => 'report-user',
+                'enable_status' => 1,
+            ],
+            [
+                'sort' => 380, //39
+                'category' => 'Report',
+                'slug' => 'report-role',
                 'enable_status' => 1,
             ],
         ]);
@@ -244,17 +304,28 @@ class PermissionTableSeeder extends Seeder
         Module::find(15)->actions()->sync([1,2,3,4,9,10]); //Maintenance
         Module::find(16)->actions()->sync([1,2,3,4,12,9]);//vehicle-inspection
         Module::find(17)->actions()->sync([1,2,3,4,9]); // Vendor
-        Module::find(18)->actions()->sync([11]); // Report
-        Module::find(19)->actions()->sync([3]); //setting
-        Module::find(20)->actions()->sync([1,2,3,4,9]);//inspection question
-        Module::find(21)->actions()->sync([1,2,3,4,9]);//inspection question group
-        Module::find(22)->actions()->sync([1,2,4,8,10,13]);//Product inventory
-        Module::find(23)->actions()->sync([15,16,18,19]);//notification
-        Module::find(24)->actions()->sync([1]);//product-stock-qty-status
-        Module::find(25)->actions()->sync([1]);//vehicles-&-compartments-availability-status
-        Module::find(26)->actions()->sync([1, 2, 3, 4,9]); //Station type
-        Module::find(27)->actions()->sync([1, 2, 4, 9, 13]); // Product reserve history
-        Module::find(28)->actions()->sync([1, 3, 2, 4, 9]); // Compartment
-        Module::find(29)->actions()->sync([1, 3, 2, 4, 9]); // Repair Issue
+        Module::find(18)->actions()->sync([3]); //setting
+        Module::find(19)->actions()->sync([1,2,3,4,9]);//inspection question
+        Module::find(20)->actions()->sync([1,2,3,4,9]);//inspection question group
+        Module::find(21)->actions()->sync([1,2,4,8,10,13]);//Product inventory
+        Module::find(22)->actions()->sync([15,16,18,19]);//notification
+        Module::find(23)->actions()->sync([1]);//product-stock-qty-status
+        Module::find(24)->actions()->sync([1]);//vehicles-&-compartments-availability-status
+        Module::find(25)->actions()->sync([1, 2, 3, 4,9]); //Station type
+        Module::find(26)->actions()->sync([1, 2, 4, 9, 13]); // Product reserve history
+        Module::find(27)->actions()->sync([1, 3, 2, 4, 9]); // Compartment
+        Module::find(28)->actions()->sync([1, 3, 2, 4, 9]); // Repair Issue
+        //Report
+        Module::find(29)->actions()->sync([1, 6]); // Delivery
+        Module::find(30)->actions()->sync([1, 6]); // Customer Contract
+        Module::find(31)->actions()->sync([1, 6]); // Customer
+        Module::find(32)->actions()->sync([1, 6]); // Driver
+        Module::find(33)->actions()->sync([1, 6]); // Vehicle
+        Module::find(34)->actions()->sync([1, 6]); // Product Adjustment
+        Module::find(35)->actions()->sync([1, 6]); // Maintenance
+        Module::find(36)->actions()->sync([1, 6]); // Booking
+        Module::find(37)->actions()->sync([1, 6]); // Empty Compartment
+        Module::find(38)->actions()->sync([1, 6]); // User
+        Module::find(39)->actions()->sync([1, 6]); // Role
     }
 }
