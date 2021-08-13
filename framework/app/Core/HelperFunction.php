@@ -235,3 +235,8 @@ function currency($amount)
     
     return @money_format('%i', $amount);
 }
+
+function convertKmToMile($num = 0)
+{
+    return $num * 0.621371;
+}

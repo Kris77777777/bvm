@@ -191,3 +191,6 @@ ALTER TABLE `users` CHANGE `group_id` `manager_id` INT(11) NULL DEFAULT NULL;
 /**==================== 10-08-2021 ================*/
 ALTER TABLE `bookings` ADD `cancelled_date` DATETIME NULL DEFAULT NULL AFTER `updated_at`;
 
+/**==================== 13-08-2021 ================*/
+ALTER TABLE `deliveries` ADD `max_delivery_distance` DECIMAL(10,2) NOT NULL DEFAULT '0' AFTER `custom_delivery_note`;
+

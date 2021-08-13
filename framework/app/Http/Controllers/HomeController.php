@@ -203,8 +203,8 @@ class HomeController extends Controller
 		$data['total_truck_on_idle'] = VehicleModel::period('created_at', request('period'))->whereNotIn('id', Delivery::where('status', 'start_delivery')->get()->pluck('vehicle_id'))->count();
 		$data['total_truck_under_maintenace'] = Maintenance::period('request_date', request('period'))->count();
 		$data['total_truck_under_inspection'] = VehicleInspection::period('inspection_date', request('period'))->count();
-		$data['total_truck_repair_day_count'] = 0;
-		$data['total_truck_inspection_overdue'] = 0;
+		$data['total_truck_repair_day_count'] = Delivery::period('delivery_date', request('period'))->where('max_delivery_distance', '<', 500)->count();
+		$data['total_truck_inspection_overdue'] = VehicleInspection::period('inspection_date', request('period'))->whereDoesntHave('maintenance_inspection')->count();
 		$data['total_driver_assigned_to_truck'] = Driver::period('updated_at', request('period'))->whereNotNull('vehicle_id')->count();
 		$data['total_driver_not_assigned_to_truck'] = Driver::period('updated_at', request('period'))->whereNull('vehicle_id')->count();
 		$data['total_driver_license_due_in_15days'] = Driver::period('license_expiry_date', request('period'))->whereDate('license_expiry_date', '>', $now)->get()->count(function($q) use($now) {
@@ -216,31 +216,5 @@ class HomeController extends Controller
 		$data['total_delivery_pending_confirm'] = Delivery::period('updated_at', request('period'))->whereIn('status', ['preparation', 'approved'])->count();
 
 		return view('dashboard.index', compact('query_string', 'data'));
-	}
-
-	private function yearly_income($year)
-	{
-		$incomes = DB::select('select monthname(date) as mnth,sum(amount) as tot from income where year(date)=? and  deleted_at is null group by month(date)', [$year]);
-		$months = ["January" => 0, "February" => 0, "March" => 0, "April" => 0, "May" => 0, "June" => 0, "July" => 0, "August" => 0, "September" => 0, "October" => 0, "November" => 0, "December" => 0];
-		$income2 = array();
-
-
-		foreach ($incomes as $income) {
-			$income2[$income->mnth] = $income->tot;
-		}
-		$yr = array_merge($months, $income2);
-		return implode(",", $yr);
-	}
-
-	private function yearly_expense($year)
-	{
-		$incomes = DB::select('select monthname(date) as mnth,sum(amount) as tot from expense where year(date)=? and  deleted_at is null group by month(date)', [$year]);
-		$months = ["January" => 0, "February" => 0, "March" => 0, "April" => 0, "May" => 0, "June" => 0, "July" => 0, "August" => 0, "September" => 0, "October" => 0, "November" => 0, "December" => 0];
-		$income2 = array();
-		foreach ($incomes as $income) {
-			$income2[$income->mnth] = $income->tot;
-		}
-		$yr = array_merge($months, $income2);
-		return implode(",", $yr);
 	}
 }

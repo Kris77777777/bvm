@@ -34,7 +34,8 @@ class Delivery extends Model
         'additional_fuel_for_mission',
         'created_by',
         'updated_by',
-        'approved_by'
+        'approved_by',
+        'max_delivery_distance'
     ];
 
     /*

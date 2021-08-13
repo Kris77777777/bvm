@@ -34,6 +34,7 @@ class CreateDeliveriesTable extends Migration
             $table->string('seal_number')->nullable();
             $table->string('delivery_note')->nullable();
             $table->string('custom_delivery_note')->nullable();
+            $table->decimal('max_delivery_distance')->default(0); //km
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();

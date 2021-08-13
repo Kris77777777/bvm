@@ -11,6 +11,7 @@ use App\Model\Station;
 use App\Model\Delivery;
 use App\Core\NotificationLib;
 use App\Model\DriverLogsModel;
+use App\Http\Resources\Order\OrderListResource;
 use App\Http\Resources\Delivery\DeliveryListDriverResource;
 use App\Http\Resources\Delivery\DeliveryShowDriverResource;
 use App\Http\Resources\Delivery\ShowDeliveryStationResource;
@@ -160,8 +161,6 @@ class DeliveryController extends ApiController
                 return $this->fail('Delivery not found');
             }
 
-            $delivery->update(['status' => config('delivery.status.completed')]);
-
             $delivery->trackings()->create([
                 'message' => 'delivery.completed'
             ]);
@@ -172,6 +171,22 @@ class DeliveryController extends ApiController
 
             $delivery->compartments()->update([
                 'is_booked' => false
+            ]);
+
+            $max_distance = Station::whereHas('orders', function($q) use ($delivery){
+                    return $q->where('delivery_id', $delivery->id)
+                        ->where('status', 'completed');
+                })->get()->max('distance'); //km
+
+            $delivery->update([
+                'status' => config('delivery.status.completed'),
+                'max_delivery_distance' => $max_distance ?? 0
+                ]);            
+
+            $mileage = $delivery->vehicle->mileage + (convertKmToMile($max_distance ?? 0) * 2);
+
+            $delivery->vehicle->update([
+                'mileage' => $mileage
             ]);
 
             DriverLogsModel::create([
