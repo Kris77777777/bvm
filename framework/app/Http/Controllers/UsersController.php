@@ -49,7 +49,7 @@ class UsersController extends Controller {
 	}
 
 	public function create() {
-        $roles = Role::where('enable_status','1')->get(['id', 'name']);
+        $roles = Role::approved()->get(['id', 'name']);
         
         $users = User::all(['id', 'name']);
         
@@ -120,7 +120,7 @@ class UsersController extends Controller {
         $name = explode(' ', $user->name);
         $user['first_name'] = $name ? $name[0] : '';
         $user['last_name'] = $name ? $name[1] : '';
-        $roles = Role::where('enable_status','1')->get(['id', 'name']);
+        $roles = Role::approved()->get(['id', 'name']);
         $users = User::where('id', '<>', $user->id)->get(['id', 'name']);
 
         return view("users.edit", compact('roles', 'users', 'user'));

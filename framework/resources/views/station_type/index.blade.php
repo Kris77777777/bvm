@@ -189,4 +189,17 @@
 
     <!-- Modal -->
 @endsection
+@section("script")
+    <script type="text/javascript">
+        $("#del_btn").on("click", function () {
+            var id = $(this).data("submit");
+            $("#form_" + id).submit();
+        });
+        $('#myModal').on('show.bs.modal', function (e) {
+            var id = e.relatedTarget.dataset.id;
+            $("#del_btn").attr("data-submit", id);
+        });
+    </script>
+@endsection
+
 

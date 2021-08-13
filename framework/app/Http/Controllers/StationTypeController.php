@@ -83,6 +83,7 @@ class StationTypeController extends Controller
                 return $this->showNotFound();
             }
 
+            session()->put('success', 'Station type has been deleted successfully');
             return redirect('/station_type');
         } catch (\Exception $exception) {
             report($exception);
