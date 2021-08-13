@@ -100,7 +100,7 @@ class PermissionTableSeeder extends Seeder
             [
                 'sort' => 130, //14
                 'category' => 'Route',
-                'slug' => 'direction',
+                'slug' => 'route',
                 'enable_status' => 1,
             ],
             [
@@ -293,7 +293,7 @@ class PermissionTableSeeder extends Seeder
         Module::find(4)->actions()->sync([1,2,3,4,9]); //Role
         Module::find(5)->actions()->sync([1,2,3,4,9]); //Customer
         Module::find(6)->actions()->sync([1,2,3,4,9]); //Driver
-        Module::find(7)->actions()->sync([1,2,3,4],9); //Vehicle
+        Module::find(7)->actions()->sync([1,2,3,4,9]); //Vehicle
         Module::find(8)->actions()->sync([1]); // Driver Log
         Module::find(9)->actions()->sync([1,2,3,4,9,8,14]);// Booking
         Module::find(10)->actions()->sync([1,2,3,4,9]); //Product

@@ -95,7 +95,7 @@
                                 <td class="td">{{$repair_issue->creator->name ?? 'N/A'}}</td>
                                 <td class="td">{{$repair_issue->approver->name ?? 'N/A'}}</td>
                                 <td class="td">
-                                        @if(checkUserPermission($user_per, 'repair-issue-create'))
+                                        @if(checkUserPermission($user_per, 'repair-issue-approve'))
                                             @if($repair_issue->status == 'approved')
                                                 <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
                                             @else

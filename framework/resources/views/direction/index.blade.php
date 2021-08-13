@@ -14,7 +14,7 @@
             <div class="card card-success">
                 <div class="card-header">
                     <h3 class="card-title">@lang('fleet.route')
-                        @if(checkUserPermission($user_per, 'direction-create'))
+                        @if(checkUserPermission($user_per, 'route-create'))
                             <a href="{{ url('direction/create')}}" class="btn btn-warning pull-right">
                                 <i class="fa fa-plus"></i> 
                                 @lang('fleet.add') @lang('fleet.route')
@@ -96,7 +96,7 @@
                                     <th>@lang('fleet.created_by')</th>
                                     <th>@lang('fleet.approved_by')</th>
                                     <th>@lang('fleet.approve')</th>
-                                    @if(checkUserPermissionOr($user_per, ['direction-update', 'direction-delete']))
+                                    @if(checkUserPermissionOr($user_per, ['route-update', 'route-delete']))
                                     <th>@lang('fleet.action')</th>
                                     @endif
                                 </tr>
@@ -113,7 +113,7 @@
                                     <td class="td">{{ $direction->creator->name ?? 'N/A'}}</td>
                                     <td class="td">{{ $direction->approver->name ?? 'N/A'}}</td>
                                     <td class="td">
-                                        @if(checkUserPermission($user_per, 'direction-approve'))
+                                        @if(checkUserPermission($user_per, 'route-approve'))
                                             @if($direction->status == 'approved')
                                                 <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
                                             @else
@@ -128,7 +128,7 @@
                                         @endif
                                         @include('direction.approve')
                                     </td>
-                                    @if(checkUserPermissionOr($user_per, ['direction-update', 'direction-delete']))
+                                    @if(checkUserPermissionOr($user_per, ['route-update', 'route-delete']))
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
@@ -137,7 +137,7 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermission($user_per, 'direction-update'))
+                                                @if(checkUserPermission($user_per, 'route-update'))
                                                     <a class="dropdown-item" href="{{ url("direction/".$direction->id."/edit")}}"><span
                                                                 aria-hidden="true"
                                                                 class="fa fa-edit"
@@ -145,7 +145,7 @@
                                                                 @lang('fleet.edit')
                                                     </a>
                                                 @endif
-                                                @if(checkUserPermission($user_per, 'direction-delete') && $direction->status == 'pending')
+                                                @if(checkUserPermission($user_per, 'route-delete') && $direction->status == 'pending')
                                                     <a class="dropdown-item" href="" data-id="{{$direction->id}}"
                                                         data-toggle="modal"
                                                         data-target="#myModal">

@@ -219,54 +219,62 @@
                                     <td>{{ $row->creator->name ?? 'N\A' }}</td>
                                     <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                     <td class="td">
-                                        @if($row->is_approve)
-                                            <button disabled="disabled" class="btn btn-info">Approved</button>
-                                        @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">Approve</button>
+                                        @if(checkUserPermission($user_per, 'station-type-approve'))
+                                            @if($row->is_approve)
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">@lang('fleet.approve')</button>
+                                            @endif
+                                        @else 
+                                            @if($row->is_approve)
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else
+                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                            @endif
                                         @endif
                                         @include('vehicles.approve')
                                     </td>
-                                <td class="td">
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-success dropdown-toggle"
-                                                    data-toggle="dropdown">
-                                                <span class="fa fa-gear"></span>
-                                                <span class="sr-only">Toggle Dropdown</span>
-                                            </button>
-                                            <div class="dropdown-menu custom" role="menu">
-                                    @if(checkUserPermission($user_per, 'vehicle-update'))
-                                        <a class="dropdown-item" href="{{ url("vehicles/".$row->id."/edit") }}">
-                                                    <span aria-hidden="true" class="fa fa-edit"
-                                                        style="color: #f0ad4e;"></span>
-                                                        @lang('fleet.edit')</a>
-                                    @endif
-                                    {!! Form::hidden("id",$row->id) !!}
-                                        @if(!$row->is_approve)
-                                            @if(checkUserPermission($user_per, 'vehicle-delete'))
-                                                <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
-                                                    data-target="#myModal" href="">
-                                                    <span aria-hidden="true" 
-                                                        class="fa fa-trash"
-                                                        style="color: #dd4b39">
-                                                    </span>
-                                                        @lang('fleet.delete')
-                                                </a>
-                                            @endif
+                                    <td class="td">
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-success dropdown-toggle"
+                                                        data-toggle="dropdown">
+                                                    <span class="fa fa-gear"></span>
+                                                    <span class="sr-only">Toggle Dropdown</span>
+                                                </button>
+                                                <div class="dropdown-menu custom" role="menu">
+                                        @if(checkUserPermission($user_per, 'vehicle-update'))
+                                            <a class="dropdown-item" href="{{ url("vehicles/".$row->id."/edit") }}">
+                                                        <span aria-hidden="true" class="fa fa-edit"
+                                                            style="color: #f0ad4e;"></span>
+                                                            @lang('fleet.edit')</a>
                                         @endif
-
-                                        {!! Form::open(['url' => 'vehicles/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
-
                                         {!! Form::hidden("id",$row->id) !!}
+                                            @if(!$row->is_approve)
+                                                @if(checkUserPermission($user_per, 'vehicle-delete'))
+                                                    <a class="dropdown-item" data-id="{{$row->id}}" data-toggle="modal"
+                                                        data-target="#myModal" href="">
+                                                        <span aria-hidden="true" 
+                                                            class="fa fa-trash"
+                                                            style="color: #dd4b39">
+                                                        </span>
+                                                            @lang('fleet.delete')
+                                                    </a>
+                                                @endif
+                                            @endif
 
-                                        {!! Form::close() !!}
-                                    </td>
+                                            {!! Form::open(['url' => 'vehicles/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
 
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="999" class="text-center">No Record</td>
-                                </tr>
-                            @endforelse
+                                            {!! Form::hidden("id",$row->id) !!}
+
+                                            {!! Form::close() !!}
+                                        </td>
+
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="999" class="text-center">No Record</td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>

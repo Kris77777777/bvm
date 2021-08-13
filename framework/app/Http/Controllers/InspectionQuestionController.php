@@ -97,6 +97,10 @@ class InspectionQuestionController extends Controller
             }
     
             $data->update($request->only('name', 'group_id', 'sort'));
+
+            $data->update([
+                'is_approve' => false
+            ]);
     
             DB::commit();
 

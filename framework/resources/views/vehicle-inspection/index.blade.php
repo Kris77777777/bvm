@@ -146,22 +146,22 @@
                                     <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
                                     <td class="td">{{ $list->approved_at ?formatDateTime($list->approved_at) : 'N/A' }}</td>
                                     <td class="td">
-                                    @if(checkUserPermission($user_per, 'vehicle-inspection-approve'))
-                                        @if($list->is_approved)
-                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                        @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
-                                        @endif
-                                        @include('vehicle-inspection.approve')
-                                    @else 
-                                        @if($list->is_approved)
-                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @if(checkUserPermission($user_per, 'vehicle-inspection-approve'))
+                                            @if($list->is_approved)
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                            @endif
+                                            @include('vehicle-inspection.approve')
                                         @else 
-                                            <span class="badge badge-danger">@lang('fleet.pending')</span>
+                                            @if($list->is_approved)
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else 
+                                                <span class="badge badge-danger">@lang('fleet.pending')</span>
+                                            @endif
                                         @endif
-                                    @endif
                                     </td>
-                                <td class="td">
+                                    <td class="td">
                                         @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-success dropdown-toggle"

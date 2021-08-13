@@ -1,12 +1,12 @@
-<div class="modal fade" id="changeStatus{{$row->id}}" tabindex="-1" role="dialog" data-keyboard="false"
+<div class="modal fade" id="approve{{$row->id}}" tabindex="-1" role="dialog" data-keyboard="false"
      data-backdrop="static" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-left">Approve Customer</h4>
+                <h4 class="modal-title text-left">@lang('fleet.approve')</h4>
             </div>
             <div class="modal-body">
-                Are you sure want to approve this customer ?
+                <p>@lang('fleet.confirm_approve', ['attribute' => __('fleet.customer')])</p>
             </div>
             <div class="modal-footer">
                 <form action="{{ url('customers/' . $row->id . '/approve') }}" method="post">

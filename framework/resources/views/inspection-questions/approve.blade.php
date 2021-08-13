@@ -1,4 +1,4 @@
-<div class="modal fade" id="changeStatus{{$list->id}}" tabindex="-1" role="dialog" data-keyboard="false"
+<div class="modal fade" id="approve{{$list->id}}" tabindex="-1" role="dialog" data-keyboard="false"
      data-backdrop="static" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">

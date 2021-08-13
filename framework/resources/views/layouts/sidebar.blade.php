@@ -197,16 +197,6 @@
                                     </a>
                                 </li>
                             @endif
-                            <!-- @if(checkUserPermission($user_per,'vehicle-group-read'))
-                                <li class="nav-item">
-                                    <a href="{{ route('vehicle_group.index')}}"
-                                        class="nav-link @if(Request::is('vehicle_group*')) active @endif">
-                                        <i class="fa fa-inbox nav-icon"></i>
-                                        <p>@lang('fleet.manageGroup')</p>
-                                    </a>
-                                </li>
-                            @endif -->
-                            
                         </ul>
                     </li>
                 @endif
@@ -327,7 +317,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per,'direction-read'))
+                            @if(checkUserPermission($user_per,'route-read'))
                                 <li class="nav-item has-treeview">
                                     <a href="{{url('direction')}}"
                                        class="nav-link @if(Request::is('direction*')) active @endif">

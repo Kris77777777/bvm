@@ -147,13 +147,21 @@
                                 <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>
                                 <td class="td">{{ $list->approver->name ?? 'N/A' }}</td>
                                 <td class="td">
+                                    @if(checkUserPermission($user_per, 'inspection-question-approve'))
                                         @if($list->is_approve)
-                                            <button disabled="disabled" class="btn btn-info">Approved</button>
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
                                         @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$list->id}}">Approve</button>
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
                                         @endif
-                                        @include('inspection-questions.approve')
-                                    </td>
+                                    @else 
+                                        @if($list->is_approve)
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
+                                    @endif
+                                    @include('inspection-questions.approve')
+                                </td>
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"

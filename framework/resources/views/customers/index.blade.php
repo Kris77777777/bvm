@@ -160,18 +160,18 @@
                                     <td>{{ $row->creator->name ?? 'N\A' }}</td>
                                     <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                     <td class="td">
-                                        {{-- {{ ($row->approver->name ?? null) }} --}}
-                                        @if($row->is_approve)
-                                            <button disabled="disabled" class="btn btn-info">Approved</button>
-                                        @else
-                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#changeStatus{{$row->id}}">Approve</button>
-                                            {{-- <div class="form-group">
-                                                <label class="mt-checkbox mt-checkbox-outline">
-                                                    <input type="checkbox" data-toggle="modal" id="status-{{$row->id}}" class="form control"
-                                                        data-target="#changeStatus{{$row->id}}">
-                                                    <span></span>
-                                                </label>
-                                            </div> --}}
+                                        @if(checkUserPermission($user_per, 'customer-approve'))
+                                            @if($row->is_approve)
+                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                            @else
+                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$row->id}}">@lang('fleet.approve')</button>
+                                            @endif
+                                        @else 
+                                            @if($row->is_approve)
+                                                <span class="badge badge-info">@lang('fleet.approved')</span>
+                                            @else
+                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                            @endif
                                         @endif
                                         @include('customers.approve')
                                     </td>
