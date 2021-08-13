@@ -9,6 +9,19 @@
     <li class="breadcrumb-item"><a href="/maintenance">@lang('fleet.maintenance')</a></li>
     <li class="breadcrumb-item active">@lang('fleet.add') @lang('fleet.maintenance')</li>
 @endsection
+@section('extra_css')
+    <style>
+        @media screen and (min-width: 768px) {
+            .th-20 {
+                width: 20%
+            }
+            
+        }
+        .multiselect > .multiselect__tags {
+            height: auto !important;
+        }
+    </style>
+@endsection
 @section('content')
     <div class="row" id="createMaintenance" v-cloak>
         <div class="col-md-12">
