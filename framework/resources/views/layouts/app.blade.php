@@ -60,7 +60,7 @@
                         </a>
                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right box-scroll">
                             <a href="{{ url('notifications') }}">
-                                <span class="dropdown-item dropdown-header"> {{ $user->unread_notification_users->isNotEmpty() ? $user->unread_notification_users->count() : 'No' }} Notifications </span>
+                                <span class="dropdown-item dropdown-header" style="color: green">@lang('fleet.view_all')</span>
                             </a>
                             @foreach ($user->unread_notification_users as $item)
                                 @if(isset($item->notification))

@@ -180,13 +180,13 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
     });
 
     Route::prefix('direction')->group(function () {
-        Route::get('/', 'DirectionController@index')->middleware('permission:direction-read');
-        Route::get('/create', 'DirectionController@create')->middleware('permission:direction-create');
-        Route::post('/store', 'DirectionController@store')->middleware('permission:direction-create');
-        Route::get('/{id}/edit', 'DirectionController@edit')->middleware('permission:direction-update');
-        Route::post('/update', 'DirectionController@update')->middleware('permission:direction-update');
-        Route::delete('/{id}', 'DirectionController@destroy')->middleware('permission:direction-delete');
-        Route::post('/{id}/approve', 'DirectionController@approve')->middleware('permission:direction-approve');
+        Route::get('/', 'DirectionController@index')->middleware('permission:route-read');
+        Route::get('/create', 'DirectionController@create')->middleware('permission:route-create');
+        Route::post('/store', 'DirectionController@store')->middleware('permission:route-create');
+        Route::get('/{id}/edit', 'DirectionController@edit')->middleware('permission:route-update');
+        Route::post('/update', 'DirectionController@update')->middleware('permission:route-update');
+        Route::delete('/{id}', 'DirectionController@destroy')->middleware('permission:route-delete');
+        Route::post('/{id}/approve', 'DirectionController@approve')->middleware('permission:route-approve');
     });
 
     Route::prefix('product')->group(function () {

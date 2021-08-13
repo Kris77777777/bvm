@@ -711,5 +711,6 @@ return [
 	'files' => 'Files',
 	'delivery_reports' => 'Delivery Reports',
 	'manager' => 'Manager',
-	'product_adjustments' => 'Product Adjustments'
+	'product_adjustments' => 'Product Adjustments',
+	'view_all' => 'View All',
 ];
