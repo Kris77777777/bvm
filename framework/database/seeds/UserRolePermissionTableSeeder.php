@@ -35,7 +35,7 @@ class UserRolePermissionTableSeeder extends Seeder
             'name' => 'Master Admin',
             'email' => 'master@admin.com',
             'status' => 'approved',
-            'password' => bcrypt('password'),
+            'password' => 'password',
             'deleted_at' => null
         ]);
         $user->roles()->sync([1]);
