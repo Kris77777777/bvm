@@ -95,68 +95,116 @@
                         <p>The<b style="color:red;">*</b> field are required</p>
                         <form action="#" method="post" @submit.prevent="submit">
                             @csrf
-                            @include('delivery.form')
-
-                            <div class="row" v-if="data.vehicle_id">
-                                <h3> Compartments</h3>
-                                <div class="col-md-12 table-responsive">
-                                    <table class="table table-bordered">
-                                        <thead class="table-success">
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Compartment</th>
-                                            <th>Amount</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr v-for="(compartment, index) in selected_track_info.compartments">
-                                            <td>@{{ index + 1 }}</td>
-                                            <td>@{{ compartment.name }}</td>
-                                            <td>@{{ compartment.amount }}</td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
+                            
+                            <nav>
+                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                    <a class="nav-link nav-text active" id="nav-info-tab" data-toggle="tab" href="#nav-info" role="tab" aria-controls="nav-info" aria-selected="false">@lang('fleet.general_info')</a>
+                                    <a class="nav-link nav-text" id="nav-trip-issue-tab" data-toggle="tab" href="#nav-trip-issue" role="tab" aria-controls="nav-trip-issue" aria-selected="false">@lang('fleet.trip_issue') (<span class="text-danger">{{ count($data->issues) }}</span>)</a>
                                 </div>
-                            </div>
-                            <div class="row" v-if="selected_orders.length">
-                                <h3> Selected Orders</h3>
-                                <div class="col-md-12 table-responsive">
-                                    <table class="table table-bordered">
-                                        <thead class="table-success">
-                                        <tr>
-                                            <th>No</th>
-                                            <th>OrderID</th>
-                                            <th>Direction</th>
-                                            <th>Product</th>
-                                            <th>Compartment</th>
-                                            <th>Customer-Station</th>
-                                            <th>Booking Date</th>
-                                            <th>Expected Delivery Date</th>
-                                            <th>Status</th>
-                                            <th v-if="data.status == 'preparation'">Action</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr v-for="(order, index) in selected_orders">
-                                            <td>@{{ index + 1 }}</td>
-                                            <td>@{{ order.booking_id }}</td>
-                                            <td>@{{ order.direction }}</td>
-                                            <td>@{{ order.product_name }}</td>
-                                            <td>@{{ order.compartment_name + ' - ' +
-                                                order.compartment_amount }}
-                                            </td>
-                                            <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
-                                            <td>@{{ order.booking_date }}</td>
-                                            <td>@{{ order.expect_delivery_date }}</td>
-                                            <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
-                                            <td v-if="data.status == 'preparation'">
-                                                <button class="btn btn-danger" @click="removeSelectCompartment(index)">
-                                                    Remove
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
+                            </nav>
+
+                            <div class="tab-content" id="nav-tabContent">
+                                <div class="tab-pane fade show active" id="nav-info" role="tabpanel" aria-labelledby="nav-truck-opt-tab">
+                                    <div class="row mt-3">
+                                        <div class="col-md-12">
+                                            @include('delivery.form')
+                                        </div>
+                                    </div>
+
+                                    <div class="row" v-if="data.vehicle_id">
+                                        <h3> Compartments</h3>
+                                        <div class="col-md-12 table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead class="table-success">
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Compartment</th>
+                                                    <th>Amount</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr v-for="(compartment, index) in selected_track_info.compartments">
+                                                    <td>@{{ index + 1 }}</td>
+                                                    <td>@{{ compartment.name }}</td>
+                                                    <td>@{{ compartment.amount }}</td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="row" v-if="selected_orders.length">
+                                        <h3> Selected Orders</h3>
+                                        <div class="col-md-12 table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead class="table-success">
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>OrderID</th>
+                                                    <th>Direction</th>
+                                                    <th>Product</th>
+                                                    <th>Compartment</th>
+                                                    <th>Customer-Station</th>
+                                                    <th>Booking Date</th>
+                                                    <th>Expected Delivery Date</th>
+                                                    <th>Status</th>
+                                                    <th v-if="data.status == 'preparation'">Action</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr v-for="(order, index) in selected_orders">
+                                                    <td>@{{ index + 1 }}</td>
+                                                    <td>@{{ order.booking_id }}</td>
+                                                    <td>@{{ order.direction }}</td>
+                                                    <td>@{{ order.product_name }}</td>
+                                                    <td>@{{ order.compartment_name + ' - ' +
+                                                        order.compartment_amount }}
+                                                    </td>
+                                                    <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
+                                                    <td>@{{ order.booking_date }}</td>
+                                                    <td>@{{ order.expect_delivery_date }}</td>
+                                                    <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
+                                                    <td v-if="data.status == 'preparation'">
+                                                        <button class="btn btn-danger" @click="removeSelectCompartment(index)">
+                                                            Remove
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="nav-trip-issue" role="tabpanel" aria-labelledby="nav-trip-issue-tab">
+                                    <div class="row mt-3">
+                                        <div class="col-md-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Issue Name</th>
+                                                            <th>Note</th>
+                                                            <th>Created Date</th>
+                                                            <th>Driver</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @forelse($data->issues as $issue)
+                                                        <tr>
+                                                            <td>{{ $issue->trip_issue->name ?? '' }}</td>
+                                                            <td>{{ $issue->note ?? '' }}</td>
+                                                            <td>{{ formatDateTime($issue->created_at) ?? '' }}</td>
+                                                            <td>{{ $issue->user->name ?? '' }}</td>
+                                                        </tr>
+                                                        @empty
+                                                        <tr>
+                                                            <td colspan="99" class="text-center">No record</td>
+                                                        </tr>
+                                                        @endforelse
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             

@@ -250,7 +250,7 @@ class DeliveryController extends Controller
 
     public function edit($id)
     {
-        $data = Delivery::with('issues.trip_issue', 'issues.user', 'issues.trip_issue')
+        $data = Delivery::with('issues')
                 ->find($id);
 
         if(!$data) {
