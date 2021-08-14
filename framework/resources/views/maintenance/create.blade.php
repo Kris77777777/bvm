@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section("page-tile")
     <div class="page-title">
-        <i class="nav-icon fa fa-address-card float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
+        <i class="nav-icon fa fa-cogs float-left icon-title mt-2 mr-3" style="font-size: 27px;"></i>
         <h1>@lang('menu.maintenances')</h1>
     </div>
 @endsection

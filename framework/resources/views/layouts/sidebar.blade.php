@@ -306,7 +306,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if(checkUserPermission($user_per,'direction-read'))
+                            @if(checkUserPermission($user_per,'station-type-read'))
                                 <li class="nav-item has-treeview">
                                     <a href="{{url('station_type')}}"
                                        class="nav-link @if(Request::is('station_type*')) active @endif">
