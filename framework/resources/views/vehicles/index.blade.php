@@ -168,8 +168,8 @@
                                     class="{{ getClassSorting('color', request('order'), request('sort')) }}"
                                     onclick="location.href = '{{ getUrlOrderAndSort('color', request('order'), request('sort')) }}';">@lang('fleet.brands')</th>
                                 <th  style="cursor:pointer;"
-                                    class="{{ getClassSorting('license_plate', request('order'), request('sort')) }}"
-                                    onclick="location.href = '{{ getUrlOrderAndSort('license_plate', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
+                                    class="{{ getClassSorting('plate_number', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('plate_number', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                                 <th>@lang('fleet.booking_status')</th>
                                 <th>@lang('fleet.travel_status')</th>
                                 <th>@lang('fleet.created_by')</th>
