@@ -123,8 +123,7 @@
                                             <p>@lang('fleet.confirm_delete', ['attribute' => __('fleet.reserve_history')])</p>
                                         </div>
                                         <div class="modal-footer">
-                                            <form action="{{ url('product/balance/reserve/' . $list->id . '/delete') }}"
-                                                    method="post">
+                                            <form action="{{ url('product/balance/reserve/' . $list->id . '/delete') }}" method="post">
                                                 @csrf
                                                 {{ method_field('delete') }}
                                                 <button class="btn btn-danger"

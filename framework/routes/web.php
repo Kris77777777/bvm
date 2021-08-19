@@ -205,7 +205,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
             Route::delete('/{id}', 'ProductBalanceController@destroy')->middleware('permission:product-inventory-delete');
             Route::post('/reserve/{id}', 'ProductBalanceController@updateReserve')->middleware('permission:product-inventory-reserve');
             Route::post('/reserve/{id}/approve', 'ProductBalanceController@approveReserve')->middleware('permission:product-reserve-approve');
-            Route::post('/reserve/{id}/delete', 'ProductBalanceController@deleteReserve')->middleware('permission:product-reserve-delete');
+            Route::delete('/reserve/{id}/delete', 'ProductBalanceController@deleteReserve')->middleware('permission:product-reserve-delete');
         });
     });
 
