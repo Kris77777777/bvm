@@ -175,7 +175,9 @@
                                 <th>@lang('fleet.created_by')</th>
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['vehicle-update', 'vehicle-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
@@ -219,7 +221,7 @@
                                     <td>{{ $row->creator->name ?? 'N\A' }}</td>
                                     <td>{{ $row->approver->name ?? 'N\A' }}</td>
                                     <td class="td">
-                                        @if(checkUserPermission($user_per, 'station-type-approve'))
+                                        @if(checkUserPermission($user_per, 'vehicle-approve'))
                                             @if($row->is_approve)
                                                 <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
                                             @else

@@ -125,7 +125,9 @@
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approved_at')</th>
                                 <th>@lang('fleet.status')</th>
-                                <th>@lang('fleet.actions')</th>
+                                @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
+                                <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
