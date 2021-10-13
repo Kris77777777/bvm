@@ -713,4 +713,5 @@ return [
 	'manager' => 'Manager',
 	'product_adjustments' => 'Product Adjustments',
 	'view_all' => 'View All',
+	'tanks' => 'Tanks',
 ];

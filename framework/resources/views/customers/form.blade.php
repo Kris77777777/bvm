@@ -472,7 +472,7 @@
     </div>
 
     <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">
-        <label for="wholesaler">Wholesaler<span style="color: red">*</span></label>
+        <label for="wholesaler">Wholesaler</label>
 
         <single-select
             id="wholesaler"
@@ -481,14 +481,11 @@
             :options="wholesalers"
             @input="getWholesalerName"
             label="wholesaler"
-            v-validate="'required'"
             name="wholesaler"
             placeholder="Select Wholesaler"
             track-by="id"
             :custom-label-fields="['name', 'customer_no']"
         ></single-select>
-
-        <span class="text-danger"> @{{errors.first('wholesaler')}} </span>
     </div>
 
     <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">

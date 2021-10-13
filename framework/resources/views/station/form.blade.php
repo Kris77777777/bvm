@@ -20,7 +20,7 @@
             data-vv-as="@lang('fleet.location_code')"
             v-model="data.location_code"
             name="location_code"
-            v-validate="'required|alpha_dash'"/>
+            v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('location_code')}} </span>
     </div>
@@ -136,29 +136,23 @@
 
 <div class="row form-group">
     <div class="col-md-6">
-        <label for="latitude">@lang('fleet.latitude')<span style="color: red">*</span></label>
+        <label for="latitude">@lang('fleet.latitude')</label>
         <input type="text" 
             id="latitude"
             class="form-control"
             data-vv-as="@lang('fleet.latitude')"
             v-model="data.latitude"
-            name="latitude"
-            v-validate="'required'"/>
-
-        <span class="text-danger"> @{{errors.first('latitude')}} </span>
+            name="latitude"/>
     </div>
 
     <div class="col-md-6">
-        <label for="longitude">@lang('fleet.longitude')<span style="color: red">*</span></label>
+        <label for="longitude">@lang('fleet.longitude')</label>
         <input type="text" 
             id="longitude"
             class="form-control"
             data-vv-as="@lang('fleet.longitude')"
             v-model="data.longitude"
-            name="longitude"
-            v-validate="'required'"/>
-
-        <span class="text-danger"> @{{errors.first('longitude')}} </span>
+            name="longitude"/>
     </div>
 </div>
 
@@ -166,7 +160,7 @@
     <div class="col-md-12">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">@lang('fleet.products')</h4>
+                <h4 class="card-title">@lang('fleet.tanks')</h4>
             </div>
             <div class="card-body">
                 <div class="row form-group" v-for="(storage, index) in data.storages">

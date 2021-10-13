@@ -354,7 +354,7 @@
                 data-vv-as="Semitrailer Plate Number"
                 v-model="data.semitrailer_plate_number"
                 name="semitrailer_plate_number"
-                v-validate="'required|alpha_num'"/>
+                v-validate="'required'"/>
         </span>
 
         <span class="text-danger"> @{{errors.first('semitrailer_plate_number')}} </span>
