@@ -79,7 +79,18 @@ class BookingController extends Controller
                 $q->where('is_booked', false);
             }])
             ->orderBy('compartments_count', 'desc')
-            ->get();
+            ->get()
+            ->map(function($vehicle) {
+                return (object) [
+                    'id' => $vehicle->id,
+                    'model' => $vehicle->model,
+                    'plate_number' => $vehicle->plate_number,
+                    'vehicle_with_amount' => $vehicle->plate_number.' '.'('.$vehicle->compartments->sum('amount').')',
+                    'amount' => $vehicle->compartments->sum('amount'),
+                    'driver' => $vehicle->driver,
+                    'compartments' => $vehicle->compartments
+                ];
+            });
 
         $stations = ListAllStationResource::collection(Station::get());
         $customers = Customer::approved()->get();
@@ -260,7 +271,18 @@ class BookingController extends Controller
                     ->whereHas('driver')
                     ->with('driver', 'compartments')
                     ->orderBy('compartments_count', 'desc')
-                    ->get();
+                    ->get()
+                    ->map(function($vehicle) {
+                        return [
+                            'id' => $vehicle->id,
+                            'model' => $vehicle->model,
+                            'vehicle_with_amount' => $vehicle->plate_number.' '.'('.$vehicle->compartments->sum('amount').')',
+                            'plate_number' => $vehicle->plate_number,
+                            'amount' => $vehicle->compartments->sum('amount'),
+                            'driver' => $vehicle->driver,
+                            'compartments' => $vehicle->compartments
+                        ];
+                    });
 
         $stations = ListAllStationResource::collection(Station::get());
 

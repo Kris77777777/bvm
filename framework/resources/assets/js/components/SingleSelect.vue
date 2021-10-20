@@ -65,6 +65,7 @@
         },
 
         methods: {
+
             mapSelectOption() {
                 this.selectOptions = []
                 if (this.value) {
@@ -81,7 +82,7 @@
                     let fields = item.split('.')
                     if (fields.length < 2) {
                         label += value[fields] + '-'
-                    } else {
+                    }else {
                         label += label ? ` - ${fields.reduce((a, v) => a[v], value)}`: fields.reduce((a, v) => a[v], value);
                     }
                     return
