@@ -81,7 +81,6 @@
 
     <div class="col-md-6">
         <label class="form-label" for="expect_complete_delivery_date">Expect Completed Delivery Date
-            <span style="color: red">*</span>
         </label>
         <br/>
         <date-picker
@@ -89,13 +88,10 @@
             v-model="data.expect_complete_delivery_date"
             name="expect_complete_delivery_date"
             data-vv-as="Expect Completed Delivery Date"
-            v-validate="'required'"
             value-type="DD-MM-YY"
             format="DD-MM-YY"
             :disabled-date="disableDate"
         ></date-picker>
-
-        <span class="text-danger"> @{{errors.first('expect_complete_delivery_date')}} </span>
     </div>
 
     <div class="col-md-6">
