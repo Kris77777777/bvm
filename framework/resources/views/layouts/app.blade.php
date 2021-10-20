@@ -301,6 +301,16 @@
                     }
                 },false);
             });
+
+            function disableBtnSave()
+            {
+                $('#btn-save').attr('disabled', 'disabled')
+            }
+            function enableBtnSave()
+            {
+                $('#btn-save').removeAttr('disabled')
+            }
+
         </script>
     </body>
 

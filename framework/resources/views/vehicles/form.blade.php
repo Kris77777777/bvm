@@ -72,19 +72,6 @@
     </div>
 
     <div class="col-md-6" v-if="data.vehicle_type">
-        <label for="vehicle_registration_id">Vehicle Registration ID<span style="color: red">*</span></label>
-        <input type="text" 
-            id="vehicle_registration_id"
-            class="form-control"
-            data-vv-as="Vehicle Registration ID"
-            v-model="data.vehicle_registration_id"
-            name="vehicle_registration_id"
-            v-validate="'required|alpha_num'"/>
-
-        <span class="text-danger"> @{{errors.first('vehicle_registration_id')}} </span>
-    </div>
-
-    <div class="col-md-6" v-if="data.vehicle_type">
         <label for="frame_number">Chassis/Frame Number<span style="color: red">*</span></label>
         <input type="text" 
             id="frame_number"

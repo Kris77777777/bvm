@@ -93,12 +93,14 @@ import MultiFileUploader from '../components/MultiFileUploader';
         },
      
         submit() {
+            disableBtnSave()
             this.$validator.validateAll().then((result) => {
                 let save = true;
                 if(this.errors.length > 0) save = false
                 if (result && save) { // result and save are true
                     this.save();
                 } else {
+                    enableBtnSave()
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }

@@ -35,7 +35,7 @@ class StoreVehicleRequest extends FormRequest
             'gross_weight' => 'required',
             'inspection_date' => 'required',
             'inspection_expiry_date' => 'required',
-            'plate_number' => 'required',
+            'plate_number' => 'required|unique:vehicles,plate_number,'.$this->id.',id,deleted_at,NULL',
             'maximum_delivery_distance' => 'required',
             'transportation_date' => 'required',
             'transportation_expiry_date' => 'required',

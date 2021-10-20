@@ -54,7 +54,7 @@
                                 
                                 <div class="row">
                                     <div class="col-md-12 mt-3 mb-3" v-if="data.vehicle_type">
-                                        <button type="submit" class="btn btn-success">Save</button>&nbsp;
+                                        <button type="submit" id="btn-save" class="btn btn-success">Save</button>&nbsp;
                                         <a href="{{url('vehicles')}}">
                                             <button type="button" class="btn btn-secondary">Back</button>
                                         </a>

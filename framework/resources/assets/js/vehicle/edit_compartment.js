@@ -44,12 +44,13 @@ new Vue({
         },
      
         submit() {
+            disableBtnSave()
             this.$validator.validateAll().then((result) => {
                 let save = true;
                 if (result && save) { // result and save are true
                     this.save();
                 } else {
-                 //    hideLoading();
+                    enableBtnSave()
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }

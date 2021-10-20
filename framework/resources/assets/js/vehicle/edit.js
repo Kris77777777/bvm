@@ -56,18 +56,28 @@ new Vue({
                  });
                 }
             }).catch(error => {
-                
+                var that = this
+                var errors = error.response.data.errors
+                if(errors) {
+                    for(let key in errors) {
+                        that.errors.add({
+                            field: key,
+                            msg: errors[key][0]
+                        })
+                    }
+                }
             });
         },
      
         submit() {
+            disableBtnSave()
             this.$validator.validateAll().then((result) => {
                 let save = true;
                 if(this.errors.length > 0) save = false
                 if (result && save) { // result and save are true
                     this.save();
                 } else {
-                 //    hideLoading();
+                    enableBtnSave();
                     //set Window location to top
                     window.scrollTo(0, 0);
                 }
