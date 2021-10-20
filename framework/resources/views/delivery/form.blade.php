@@ -99,22 +99,17 @@
     </div>
 
     <div class="col-md-6">
-        <label class="form-label" for="expect_return_date">Expect Return Date
-            <span style="color: red">*</span>
-        </label>
+        <label class="form-label" for="expect_return_date">Expect Return Date</label>
         <br/>
         <date-picker
             id="expect_return_date"
             v-model="data.expect_return_date"
             name="expect_return_date"
             data-vv-as="Expect Return Date"
-            v-validate="'required'"
             value-type="DD-MM-YY"
             format="DD-MM-YY"
             :disabled-date="disableDate"
         ></date-picker>
-
-        <span class="text-danger"> @{{errors.first('expect_return_date')}} </span>
     </div>
 
     <div class="col-md-6">

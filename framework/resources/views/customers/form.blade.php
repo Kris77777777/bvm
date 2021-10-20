@@ -486,6 +486,8 @@
             track-by="id"
             :custom-label-fields="['name', 'customer_no']"
         ></single-select>
+
+        <span class="text-danger"> @{{errors.first('customer_no')}} </span>
     </div>
 
     <div class="col-md-4" v-if="data.customer_category_id && data.customer_category_id !== 1">

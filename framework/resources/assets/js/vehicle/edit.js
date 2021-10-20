@@ -29,6 +29,7 @@ new Vue({
         this.data.transportation_expiry_date = this.data.transportation_expiry_date ? moment(this.data.transportation_expiry_date).format('DD-MM-YY') : ''
         this.data.semitrailer_calibration_date = this.data.semitrailer_calibration_date ? moment(this.data.semitrailer_calibration_date).format('DD-MM-YY') : ''
         this.data.semitrailer_calibration_expiry_date = this.data.semitrailer_calibration_expiry_date ? moment(this.data.semitrailer_calibration_expiry_date).format('DD-MM-YY') : ''
+        this.data.insurance_policy_issue_date = this.data.insurance_policy_issue_date ? moment(this.data.insurance_policy_issue_date).format('DD-MM-YY') : ''
         
         this.setValueByType()
     },

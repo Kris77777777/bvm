@@ -455,18 +455,15 @@
 
     <div class="col-md-6" v-if="data.vehicle_type">
         <label class="form-label" for="insurance_policy_issue_date">
-            Insurance Policy Issue Year
-            <span style="color: red">*</span>
+            Insurance Policy Issue Date
         </label>
-        <input type="text" 
-            id="insurance_policy_issue_date"
-            class="form-control"
-            data-vv-as="Insurance Policy Issue Year"
-            v-model="data.insurance_policy_issue_date"
-            name="insurance_policy_issue_date"
-            v-validate="'required|date_format:yyyy'"/>
-
-        <span class="text-danger"> @{{errors.first('insurance_policy_issue_date')}} </span>
+            <date-picker
+                id="insurance_policy_issue_date"
+                v-model="data.insurance_policy_issue_date"
+                name="insurance_policy_issue_date"
+                value-type="DD-MM-YY"
+                format="DD-MM-YY"
+            ></date-picker>
     </div>
 
     <div class="col-md-6" v-if="data.vehicle_type">

@@ -74,6 +74,7 @@ methods: {
             });
            }
        }).catch(error => {
+           var that = this
             var errors = error.response.data.errors
             if(errors) {
                 for(let key in errors) {

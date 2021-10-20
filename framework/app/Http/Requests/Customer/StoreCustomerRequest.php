@@ -26,7 +26,7 @@ class StoreCustomerRequest extends FormRequest
         $rules = [
             'customer_type' => 'required',
             'phone_number' => 'required',
-            'customer_no' => 'required',
+            'customer_no' => 'required|unique:customers,customer_no,'.$this->id.',id,deleted_at,NULL',
         ];
         if($this->customer_type == 'individual_customer') {
             $rules['id_number'] = 'required|unique:customers,id_number,'.$this->id.',id,deleted_at,NULL';
