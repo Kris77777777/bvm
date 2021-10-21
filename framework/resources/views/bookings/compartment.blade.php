@@ -46,7 +46,7 @@
                                 name="product"
                                 placeholder="Select Product"
                                 track-by="id"
-                                :custom-label-fields="['name']"
+                                :custom-label-fields="['name_with_amount']"
                             ></single-select>
                         </div>
                     </div>
