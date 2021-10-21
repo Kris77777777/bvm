@@ -75,9 +75,9 @@ class BookingController extends Controller
             ->approved()
             ->whereHas('driver')
             ->with('driver')
-            ->with(['compartments' => function($q) {
-                $q->where('is_booked', false);
-            }])
+            // ->with(['compartments' => function($q) {
+            //     $q->where('is_booked', false);
+            // }])
             ->orderBy('compartments_count', 'desc')
             ->get()
             ->map(function($vehicle) {
@@ -97,7 +97,7 @@ class BookingController extends Controller
 
         $compartments = Compartment::has('vehicle')
                                     ->approved()
-                                    ->where('is_booked', false)
+                                    // ->where('is_booked', false)
                                     ->get()
                                     ->map(function ($compartment) {
                                         return [
