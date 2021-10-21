@@ -14,21 +14,11 @@ class MaintenanceStatesSeeder extends Seeder
         $states = [
             [
                 'id' => 1,
-                'name' => 'Pending',
-                'slug' => 'pending'
+                'name' => 'Under Maintenance',
+                'slug' => 'under_maintenance'
             ],
             [
                 'id' => 2,
-                'name' => 'Approved',
-                'slug' => 'approved'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Procure',
-                'slug' => 'procure'
-            ],
-            [
-                'id' => 4,
                 'name' => 'Completed',
                 'slug' => 'completed'
             ],
