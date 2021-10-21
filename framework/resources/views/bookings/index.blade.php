@@ -135,7 +135,7 @@
                                                                     style="color: #f0ad4e;"></span>
                                                                     @lang('fleet.edit')</a>
                                                     @endif
-                                                    @if(checkUserPermission($user_per, 'booking-cancel') && $list->status == 'pending')
+                                                    @if(checkUserPermission($user_per, 'booking-cancel') && $list->status != 'cancelled')
                                                         <a class="dropdown-item" 
                                                             data-toggle="modal" 
                                                             href="#"

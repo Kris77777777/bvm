@@ -625,7 +625,7 @@ class BookingController extends Controller
     {
         try{
             DB::BeginTransaction();
-            $booking = Booking::where('status','pending')->find($id);
+            $booking = Booking::whereIn('status',['pending', 'approved'])->find($id);
 
             if(!$booking) {
                 return $this->showNotFound();
