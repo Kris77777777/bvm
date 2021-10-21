@@ -25,24 +25,18 @@
                                 v-model="repair_item.vendor_id"
                                 :options="vendors"
                                 label="vendor"
-                                v-validate="'required'"
                                 :name="'vendor' + index"
                                 placeholder="Select {{ __('fleet.vendor') }}"
                                 track-by="id"
                                 :custom-label-fields="['name']"
                             ></single-select>
-
-                            <span class="text-danger small"> @{{errors.first('vendor' + index)}} </span>
                         </td>
                         <td>
                             <input type="text" 
                                 class="form-control" 
-                                v-validate="'required'"
                                 v-model="repair_item.note"
                                 data-vv-as="Repair Item"
                                 :name="'note' + index"/>
-
-                            <span class="text-danger small"> @{{errors.first('note' + index)}} </span>
                         </td>
                         <td>
                             <div class="input-group">
@@ -53,7 +47,7 @@
                                 </div>
                                 <input type="text" 
                                     class="form-control" 
-                                    v-validate="'required|decimal'"
+                                    v-validate="'decimal'"
                                     v-model="repair_item.unit_cost"
                                     @input="sumTotalAmount(index)"
                                     data-vv-as="Unit Cost"
@@ -64,7 +58,7 @@
                         <td>
                             <input type="number" 
                                 class="form-control" 
-                                v-validate="'required|numeric'"
+                                v-validate="'numeric'"
                                 v-model="repair_item.number_of_unit"
                                 @input="sumTotalAmount(index)"
                                 min="1"
@@ -81,7 +75,7 @@
                                 </div>
                                 <input type="text" 
                                     class="form-control" 
-                                    v-validate="'required|decimal'"
+                                    v-validate="'decimal'"
                                     v-model="repair_item.total_amount"
                                     data-vv-as="Expense"
                                     :name="'expense' + index"/>
