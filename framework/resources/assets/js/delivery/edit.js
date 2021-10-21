@@ -137,7 +137,7 @@ new Vue({
         {
             filtered_orders() {
                 return this.orders.filter(order => {
-                    if(this.data.direction_id && order.main_direction_id != this.data.direction_id) return false;
+                    // if(this.data.direction_id && order.main_direction_id != this.data.direction_id) return false;
     
                     if(this.data.vehicle_id && order.vehicle_id != this.data.vehicle_id) return false;
     

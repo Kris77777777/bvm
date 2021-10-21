@@ -18,7 +18,7 @@ class CreateDeliveriesTable extends Migration
             $table->unsignedBigInteger('vehicle_id');
             $table->unsignedBigInteger('driver_id');
             $table->unsignedBigInteger('second_driver_id')->nullable();
-            $table->unsignedBigInteger('direction_id');
+            $table->unsignedBigInteger('direction_id')->nullable();
             $table->date('delivery_date')->nullable();
             $table->date('expect_return_date')->nullable();
             $table->date('expect_complete_delivery_date')->nullable();

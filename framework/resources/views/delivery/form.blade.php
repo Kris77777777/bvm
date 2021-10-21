@@ -1,26 +1,6 @@
 
 <div class="row">
     <div class="col-md-6">
-        <label class="form-label" for="direction">Main Road
-            <span style="color: red">*</span>
-        </label>
-        <single-select
-            id="direction"
-            data-vv-as="Main Road"
-            v-model="data.direction_id"
-            :options="directions"
-            label="direction"
-            name="direction"
-            v-validate="'required'"
-            placeholder="Select Main Road"
-            track-by="id"
-            :custom-label-fields="['name']"
-        ></single-select>
-
-        <span class="text-danger"> @{{errors.first('direction')}} </span>
-    </div>
-
-    <div class="col-md-6">
         <label class="form-label" for="vehicle">Vehicle
             <span style="color: red">*</span>
         </label>
@@ -77,6 +57,22 @@
         ></date-picker>
 
         <span class="text-danger"> @{{errors.first('delivery_date')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="direction">Main Road
+        </label>
+        <single-select
+            id="direction"
+            data-vv-as="Main Road"
+            v-model="data.direction_id"
+            :options="directions"
+            label="direction"
+            name="direction"
+            placeholder="Select Main Road"
+            track-by="id"
+            :custom-label-fields="['name']"
+        ></single-select>
     </div>
 
     <div class="col-md-6">

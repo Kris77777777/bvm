@@ -194,3 +194,5 @@ ALTER TABLE `bookings` ADD `cancelled_date` DATETIME NULL DEFAULT NULL AFTER `up
 /**==================== 13-08-2021 ================*/
 ALTER TABLE `deliveries` ADD `max_delivery_distance` DECIMAL(10,2) NOT NULL DEFAULT '0' AFTER `custom_delivery_note`;
 
+/**==================== 21-10-2021 ================*/
+ALTER TABLE `deliveries` CHANGE `direction_id` `direction_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL;
