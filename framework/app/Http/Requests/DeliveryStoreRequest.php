@@ -13,7 +13,6 @@ class DeliveryStoreRequest extends DefaultFormRequest
             'vehicle_id' => 'required',
             'selected_orders' => 'required|array',
             'delivery_date' => 'required',
-            'expect_return_date' => 'required',
             'driver_id' => 'required',
             'expect_complete_delivery_date' => 'required',
         ];

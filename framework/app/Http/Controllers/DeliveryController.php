@@ -257,6 +257,12 @@ class DeliveryController extends Controller
             return $this->showNotFound();
         }
 
+        $bookings = Booking::approved()
+                    ->with('orders')
+                    ->withCount('orders')
+                    ->orderBy('created_at', 'asc')
+                    ->get();
+
         $directions = MainRoute::with('routes')->get();
         $products = Product::select('id', 'name')->approved()->get();
 
@@ -289,19 +295,14 @@ class DeliveryController extends Controller
                             })
                         ];
                     });
-
-        $orders = Order::with('booking', 'compartment.vehicle', 'product', 'customer_location.direction', 'customer_location.customer', 'trackings.user')
-                    ->where(function ($q) use ($id) {
-                        $q
-                            ->whereHas('booking', function ($q) use ($id) {
-                                $q->where('bookings.status', 'confirmed');
-                            })
-                            ->whereNull('delivery_id')
-                            ->orWhere('delivery_id', $id);
+        
+        $orders = Order::with('booking', 'compartment.vehicle', 'product')
+                    ->whereHas('booking', function ($q) {
+                        $q->where('status', 'approved');
                     })
                     ->get()
                     ->map(function ($order) {
-                        return $order->only('booking_id', 'compartment_id', 'product_id') + [
+                        return $order->only('id', 'booking_id', 'compartment_id', 'product_id') + [
                             'main_direction_id' => $order->direction_id ?? '',
                             'direction' => $order->location->route->name ?? null,
                             'station_name' => $order->location->name ?? null,
@@ -325,39 +326,39 @@ class DeliveryController extends Controller
         }
 
         $selected_orders = $query->with('booking', 'compartment.vehicle', 'product', 'customer_location.direction', 'customer_location.customer', 'trackings', 'issues.user', 'issues.trip_issue')
-                                                ->where('delivery_id', $id)
-                                                ->get()
-                                                ->map(function ($order)  use ($data) {
-                                                    $compartment_amount = in_array($data->status, ['preparation']) ? $order->compartment->amount : $order->amount;
+            ->where('delivery_id', $id)
+            ->get()
+            ->map(function ($order)  use ($data) {
+                $compartment_amount = in_array($data->status, ['preparation']) ? $order->compartment->amount : $order->amount;
 
-                                                    return $order->only('booking_id', 'compartment_id', 'product_id') + [
-                                                            'id' => $order->id ?? null,
-                                                            'main_direction_id' => $order->direction_id,
-                                                            'direction' => $order->location->route->name ?? null,
-                                                            'station_name' => $order->location->name ?? null,
-                                                            'vehicle_id' => $order->compartment->vehicle->id ?? null,
-                                                            'compartment_name' => $order->compartment->name ?? null,
-                                                            'compartment_amount' => $compartment_amount,
-                                                            'product_name' => $order->product->name ?? null,
-                                                            'booking_date' => formatDate($order->booking->booking_date ?? null),
-                                                            'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
-                                                            'customer_name' => $order->booking->customer->name ?? null,
-                                                            'status' => $order->status,
-                                                            'trackings' => optional($order->trackings)->map(function($item) {
-                                                                return $item->only('message', 'note') + [
-                                                                        'created_at' => $item->created_at->format('Y-m-d h:i:s'),
-                                                                        'user' => $item->user->name ?? null
-                                                                    ];
-                                                            }),
-                                                            'issues' => $order->issues->map(function($item) {
-                                                                return $item->only('note') + [
-                                                                    'created_at' => $item->created_at->format('Y-m-d h:i:s'),
-                                                                    'trip_issue' => optional($item->trip_issue)->only('icon', 'name'),
-                                                                    'user' => optional($item->user)->only('name'),
-                                                                ];
-                                                            })
-                                                        ];
-                                                });
+                return $order->only('booking_id', 'compartment_id', 'product_id') + [
+                        'id' => $order->id ?? null,
+                        'main_direction_id' => $order->direction_id,
+                        'direction' => $order->location->route->name ?? null,
+                        'station_name' => $order->location->name ?? null,
+                        'vehicle_id' => $order->compartment->vehicle->id ?? null,
+                        'compartment_name' => $order->compartment->name ?? null,
+                        'compartment_amount' => $compartment_amount,
+                        'product_name' => $order->product->name ?? null,
+                        'booking_date' => formatDate($order->booking->booking_date ?? null),
+                        'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),
+                        'customer_name' => $order->booking->customer->name ?? null,
+                        'status' => $order->status,
+                        'trackings' => optional($order->trackings)->map(function($item) {
+                            return $item->only('message', 'note') + [
+                                    'created_at' => $item->created_at->format('Y-m-d h:i:s'),
+                                    'user' => $item->user->name ?? null
+                                ];
+                        }),
+                        'issues' => $order->issues->map(function($item) {
+                            return $item->only('note') + [
+                                'created_at' => $item->created_at->format('Y-m-d h:i:s'),
+                                'trip_issue' => optional($item->trip_issue)->only('icon', 'name'),
+                                'user' => optional($item->user)->only('name'),
+                            ];
+                        })
+                    ];
+            });
 
         $vehicles_availability = VehicleModel::approved()
                                 ->withCount('compartments')
@@ -383,6 +384,7 @@ class DeliveryController extends Controller
                 'trackings', 
                 'trip_issues',
                 'products',
+                'bookings',
                 'drivers'));
     }
 

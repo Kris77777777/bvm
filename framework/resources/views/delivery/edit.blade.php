@@ -240,6 +240,7 @@
         const drivers = <?php echo json_encode($drivers) ?>;
         const directions = <?php echo json_encode($directions) ?>;
         const products = <?php echo json_encode($products) ?>;
+        const bookings = <?php echo json_encode($bookings) ?>;
         let editDelivery;
     </script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>

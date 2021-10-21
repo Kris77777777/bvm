@@ -24,6 +24,7 @@ new Vue({
             additional_fuel_for_mission: 0,
             mission_allowance: 0,
             additional_mission_allowance: 0,
+            description: '',
             seal_number: '',
             delivery_note: '',
             custom_delivery_note: '',
@@ -35,7 +36,8 @@ new Vue({
         vehicles: vehicles,
         products: products,
         directions: directions,
-        selected_orders: []
+        selected_orders: [],
+        selected_descriptions: []
     },
 
     methods: {
@@ -51,6 +53,12 @@ new Vue({
             if(compartment) compartment.is_selected = true;
 
             this.selected_orders.push(order);
+
+            const booking = this.bookings.filter(booking => booking.id == order.booking_id)
+            if(booking) {
+                this.selected_descriptions.push(booking[0].note + ' ')
+                this.data.description = this.selected_descriptions.toString()
+            }
 
             this.getMissionAllowance()
         },

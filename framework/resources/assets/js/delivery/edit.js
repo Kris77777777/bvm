@@ -14,8 +14,10 @@ new Vue({
         drivers: drivers,
         vehicles: vehicles,
         products: products,
+        bookings: bookings,
         directions: directions,
-        selected_orders: selected_orders
+        selected_orders: selected_orders,
+        selected_descriptions: [data.description]
     },
     mounted() {
         this.data.delivery_date = moment(this.data.delivery_date).format('DD-MM-YY')
@@ -28,11 +30,18 @@ new Vue({
         },
         selectCompartment(index)
         {
-            const order = this.filter_orders[index];
+            const order = this.filtered_orders[index];
+
             const compartment = this.selected_track_info.compartments.find(compartment => !compartment.is_selected && compartment.amount == order.compartment_amount);
             compartment.is_selected = true;
 
             this.selected_orders.push(order);
+            const booking = this.bookings.filter(booking => booking.id == order.booking_id)
+            if(booking) {
+                this.selected_descriptions.push(booking[0].note + ' ')
+                this.data.description = this.selected_descriptions.toString()
+            }
+
             this.getMissionAllowance()
         },
 
@@ -128,25 +137,26 @@ new Vue({
         {
             filtered_orders() {
                 return this.orders.filter(order => {
-                    if(this.data.direction_id != null && order.direction_id != this.data.direction_id) return false;
-
+                    if(this.data.direction_id && order.main_direction_id != this.data.direction_id) return false;
+    
+                    if(this.data.vehicle_id && order.vehicle_id != this.data.vehicle_id) return false;
+    
                     if(this.selected_orders.find(selected_order => selected_order.booking_id == order.booking_id && selected_order.compartment_id == order.compartment_id)) return false;
-
-                    if(this.data.vehicle_id != null) {
+    
+                    if(this.data.vehicle_id) {
                         let can_select = false;
                         this.selected_track_info.compartments.forEach(compartment => {
                             if(!compartment.is_selected && compartment.amount == order.compartment_amount) {
                                 can_select = true;
                             }
                         });
-
+    
                         return can_select;
                     }
-
+    
                     return true;
                 });
             },
-
             selected_track_info()
             {
                 return this.vehicles.find(vehicle => vehicle.id  == this.data.vehicle_id);

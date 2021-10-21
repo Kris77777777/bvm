@@ -273,7 +273,7 @@ class BookingController extends Controller
                     ->orderBy('compartments_count', 'desc')
                     ->get()
                     ->map(function($vehicle) {
-                        return [
+                        return (object) [
                             'id' => $vehicle->id,
                             'model' => $vehicle->model,
                             'vehicle_with_amount' => $vehicle->plate_number.' '.'('.$vehicle->compartments->sum('amount').')',
