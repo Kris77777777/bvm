@@ -164,7 +164,8 @@ class Delivery extends Model
 
     public function scopeOwnerDriver($q)
     {
-        return $q->where('driver_id', auth()->user()->id);
+        return $q->where('driver_id', auth()->user()->id)
+            ->orWhere('second_driver_id', auth()->user()->id);
     }
 
     public static function listAdmin($params)

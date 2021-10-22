@@ -558,7 +558,7 @@ class DeliveryController extends Controller
                 'status' => config('delivery.status.confirmed')
             ]);
 
-            $user_ids = array($delivery->driver_id);
+            $user_ids = array($delivery->driver_id, $delivery->second_driver_id);
             if($user_ids) {
                 $data = [
                     'title' => [
