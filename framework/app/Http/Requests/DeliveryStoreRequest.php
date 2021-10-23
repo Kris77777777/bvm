@@ -14,7 +14,6 @@ class DeliveryStoreRequest extends DefaultFormRequest
             'selected_orders' => 'required|array',
             'delivery_date' => 'required',
             'driver_id' => 'required',
-            'expect_complete_delivery_date' => 'required',
         ];
         if($this->id) {
             $rules['trip_order'] = [
@@ -41,7 +40,7 @@ class DeliveryStoreRequest extends DefaultFormRequest
 	public function messages()
     {
         return [
-            'selected_order.required' => 'Orders filed is required',
+            'selected_orders.required' => 'Please select booking order.',
             'selected_order.array' => 'Orders filed must be array',
             'trip_order.unique' => 'You cannot assign trip order '.$this->trip_order.' to this driver because this trip order not completed yet.'
         ];

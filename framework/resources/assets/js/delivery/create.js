@@ -85,9 +85,13 @@ new Vue({
                     var msg = ''
                     if(res.data.message.trip_order) {
                         msg = res.data.message.trip_order.toString()
-                    }else {
-                        msg = res.data.message
+                    }else if(res.data.message.selected_orders) {
+                        msg = res.data.message.selected_orders.toString()
                     }
+                    else {
+                        msg = res.data.message.toString()
+                    }
+                    
                     $.confirm({
                         title: 'Message!',
                         content: msg,
@@ -100,7 +104,7 @@ new Vue({
                         }
                     });
                 }
-            }).catch(err => {
+            }).catch(error => {
                 $.confirm({
                     title: 'Message!',
                     content: 'Oop! Something went wrong.',
