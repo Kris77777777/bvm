@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Model\Role;
 use App\Model\User;
+use App\Model\Issue;
 use App\Model\Order;
 use App\Model\Action;
 use App\Model\Driver;
@@ -26,6 +27,7 @@ use App\Exports\VehicleReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\CustomerReportExport;
 use App\Exports\DeliveryReportExport;
+use App\Exports\TripIssueReportExport;
 use App\Model\ProductInventoryTracking;
 use App\Exports\MaintenanceReportExport;
 use App\Exports\RepairIssueReportExport;
@@ -312,5 +314,32 @@ class ReportController extends Controller
         $query_string = request()->input();
 
         return view('reports.user.role', compact('data', 'query_string', 'roles', 'permissions'));
+    }
+
+    public function getTripIssueReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $data = Issue::when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })
+            ->where('from_type', Delivery::class)
+            ->with('trip_issue', 'from', 'driver')
+            ->orderBy('created_at', 'desc');
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new TripIssueReportExport($data, $from_date, $to_date), 'TripIssueReport-'.Carbon::now().'.xlsx');
+        }
+
+        $data = $data->paginate(15)->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+// dd($data);
+        $query_string = request()->input();
+
+        return view('reports.delivery.trip_issue', compact('data', 'query_string'));
     }
 }

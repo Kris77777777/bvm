@@ -253,6 +253,12 @@ class PermissionTableSeeder extends Seeder
                 'slug' => 'report-role',
                 'enable_status' => 1,
             ],
+            [
+                'sort' => 380, //40
+                'category' => 'Report',
+                'slug' => 'report-trip-issue',
+                'enable_status' => 1,
+            ],
         ]);
 
         /**
@@ -327,5 +333,6 @@ class PermissionTableSeeder extends Seeder
         Module::find(37)->actions()->sync([1, 6]); // Empty Compartment
         Module::find(38)->actions()->sync([1, 6]); // User
         Module::find(39)->actions()->sync([1, 6]); // Role
+        Module::find(40)->actions()->sync([1, 6]); // Daily booking
     }
 }

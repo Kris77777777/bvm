@@ -28,6 +28,11 @@ class Issue extends Model
         return $this->morphTo('user');
     }
 
+    public function driver()
+    {
+        return $this->hasOne(Driver::class, 'id', 'user_id');
+    }
+
     public function trip_issue()
     {
         return $this->belongsTo(TripIssue::class);

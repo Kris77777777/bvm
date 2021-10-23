@@ -469,6 +469,15 @@
                                 </a>
                             </li>
                             @endif
+                            @if(checkUserPermission($user_per, 'report-trip-issue-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('report/trip_issue') }}"
+                                    class="nav-link @if(Request::is('report/trip_issue')) active @endif">
+                                    <i class="fa fa-wrench nav-icon"></i>
+                                    <p>@lang('menu.trip_issues')</p>
+                                </a>
+                            </li>
+                            @endif
                             @if(checkUserPermission($user_per, 'report-customer-contract-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/contract') }}"

@@ -102,6 +102,8 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::get('/user', 'ReportController@getUserReport')->middleware('permission:report-user-read');;
         //Role
         Route::get('/role', 'ReportController@getRoleReport')->middleware('permission:report-role-read');;
+        //Trip issue
+        Route::get('/trip_issue', 'ReportController@getTripIssueReport')->middleware('permission:report-trip-issue-read');;
     });
 
     Route::group(['prefix' => 'vehicles'], function () { 

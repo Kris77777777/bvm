@@ -65,4 +65,8 @@ return [
     'is_active' => 'Is Active',
 
     'user_name' => 'User Name',
+
+    'time' => 'Time',
+    'delivery_id' => 'Delivery ID',
+    'issue_name' => 'Issue Name',
 ];

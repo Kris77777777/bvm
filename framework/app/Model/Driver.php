@@ -152,4 +152,9 @@ class Driver extends Authenticatable
     {
         return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
     }
+
+    public function trip_issue() 
+    {
+        return $this->morphOne('driver');
+    }
 }
