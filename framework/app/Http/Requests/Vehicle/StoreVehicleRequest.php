@@ -28,7 +28,6 @@ class StoreVehicleRequest extends FormRequest
             'model' => 'required',
             'brand' => 'required',
             'vehicle_made_year' => 'required',
-            'vehicle_registration_id' => 'required',
             'frame_number' => 'required',
             'engine_number' => 'required',
             'vehicle_weight' => 'required',
@@ -49,7 +48,6 @@ class StoreVehicleRequest extends FormRequest
         if($this->vehicle_type == 'tanker_truck') {
             $rules['fuel_consumption_rate'] = 'required';
             $rules['mileage'] = 'required';
-            $rules['insurance_policy_issue_date'] = 'required';
             $rules['schedule_inspection_interval'] = 'required';
             $rules['next_schedule_inspection_mile'] = 'required';
         }

@@ -62,6 +62,7 @@ import MultiFileUploader from '../components/MultiFileUploader';
         save() {
             axios.post(`/vehicles/store`, this.data)
             .then(response => {
+                enableBtnSave()
                 if (response.data.success) {
                     window.location.href = '/vehicles';
                 } else {
@@ -78,6 +79,7 @@ import MultiFileUploader from '../components/MultiFileUploader';
                  });
                 }
             }).catch(error => {
+                enableBtnSave()
                 $.confirm({
                     title: 'Message!',
                     content:  'Cannot create vehicle.',
