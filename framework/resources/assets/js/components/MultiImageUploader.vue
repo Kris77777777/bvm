@@ -12,11 +12,16 @@
 
             <input
                 type="file"
-                accept="image/jpeg,image/png"
+                accept="image/jpeg,image/png,image/jpg,image/gif"
+                v-validate="'image'"
+                :name="'image' + index"
+                data-vv-as="Image"
                 ref="choosefile"
                 @change="uploadImages($event, index)"
                 style="display: none;"
                 :data-size="size"/>
+
+                <span class="text-danger"> {{errors.first('image' + index)}} </span>
 
             <button type="button" 
                 class="btn btn-link text-danger"
@@ -31,6 +36,7 @@
                 <i class="fa fa-plus"></i>
                 Add Image
             </button>
+            <p class="small text-info">** Image should be .jpg, .jpeg, .png, .gif</p>
         </div>
     </div>
 </template>

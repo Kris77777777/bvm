@@ -18,10 +18,15 @@
             <input
                 type="file"
                 accept=".pdf"
+                v-validate="'ext:pdf'"
+                :name="'document' + index"
+                data-vv-as="Document"
                 ref="choosefile"
                 @change="uploadFiles($event, index)"
                 style="display: none;"
                 :data-size="size"/>
+
+                <span class="text-danger"> {{errors.first('document' + index)}} </span>
 
             <button type="button" 
                 class="btn btn-link text-danger"
@@ -41,6 +46,7 @@
                 <i class="fa fa-plus"></i>
                 Add Document
             </button>
+            <p class="small text-info">** File is only .pdf</p>
         </div>
         
         <div class="modal fade" id="pdf_view_modal" tabindex="-1" role="dialog" aria-labelledby="pdf_view" aria-hidden="true">
