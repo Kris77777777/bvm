@@ -10,6 +10,7 @@ use App\Model\Order;
 use App\Model\Action;
 use App\Model\Driver;
 use App\Model\Module;
+use App\Model\Booking;
 use App\Model\Product;
 use App\Model\Customer;
 use App\Model\Delivery;
@@ -31,6 +32,7 @@ use App\Exports\TripIssueReportExport;
 use App\Model\ProductInventoryTracking;
 use App\Exports\MaintenanceReportExport;
 use App\Exports\RepairIssueReportExport;
+use App\Exports\DailyBookingReportExport;
 use App\Exports\CustomerContractReportExport;
 use App\Exports\EmptyCompartmentReportExport;
 use App\Exports\ProductAdjustmentReportExport;
@@ -337,9 +339,42 @@ class ReportController extends Controller
             'from_date' => $from_date ?? '',
             'to_date' => $to_date ?? '',
         ]);
-// dd($data);
+
         $query_string = request()->input();
 
         return view('reports.delivery.trip_issue', compact('data', 'query_string'));
+    }
+
+    public function getDailyBookingReport() 
+    {
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
+        $products = Product::select('id', 'name')->get();
+
+        $data = Booking::select('*')
+            ->with('customer', 'vehicle')
+            ->with(['orders' => function($q) {
+                return $q->with('customer');
+            }])
+            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })
+            ->groupBy('booking_date')
+            ->groupBy('vehicle_id')
+            ->orderBy('booking_date', 'desc');
+
+        if(request('export')) {
+            $data = $data->get();
+            
+            return Excel::download(new DailyBookingReportExport($data, $from_date, $to_date, $products), 'DailyBookingReport-'.Carbon::now().'.xlsx');
+        }
+
+        $data = $data->paginate(15)->appends([
+            'from_date' => $from_date ?? '',
+            'to_date' => $to_date ?? '',
+        ]);
+        $query_string = request()->input();
+
+        return view('reports.booking.daily', compact('data', 'query_string', 'products'));
     }
 }

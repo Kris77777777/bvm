@@ -103,7 +103,9 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         //Role
         Route::get('/role', 'ReportController@getRoleReport')->middleware('permission:report-role-read');;
         //Trip issue
-        Route::get('/trip_issue', 'ReportController@getTripIssueReport')->middleware('permission:report-trip-issue-read');;
+        Route::get('/trip_issue', 'ReportController@getTripIssueReport')->middleware('permission:report-trip-issue-read');
+        //Daily booking
+        Route::get('/daily_booking', 'ReportController@getDailyBookingReport')->middleware('permission:report-daily-booking-read');
     });
 
     Route::group(['prefix' => 'vehicles'], function () { 

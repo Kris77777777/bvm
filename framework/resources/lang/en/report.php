@@ -69,4 +69,6 @@ return [
     'time' => 'Time',
     'delivery_id' => 'Delivery ID',
     'issue_name' => 'Issue Name',
+    'distance_km' => 'Distance (KM)',
+    'move_to_delivery' => 'Moved To Delivery'
 ];

@@ -541,6 +541,15 @@
                                 </a>
                             </li>
                             @endif
+                            @if(checkUserPermission($user_per, 'report-daily-booking-read'))
+                            <li class="nav-item">
+                                <a href="{{ url('report/daily_booking') }}"
+                                    class="nav-link @if(Request::is('report/daily_booking')) active @endif">
+                                    <i class="fa fa-calendar-plus-o nav-icon"></i>
+                                    <p>@lang('menu.daily_bookings')</p>
+                                </a>
+                            </li>
+                            @endif
                             @if(checkUserPermission($user_per, 'report-empty-compartment-read'))
                             <li class="nav-item">
                                 <a href="{{ url('report/compartment') }}"
