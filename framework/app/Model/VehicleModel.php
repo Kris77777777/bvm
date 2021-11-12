@@ -190,6 +190,11 @@ class VehicleModel extends Model
     public function documents()
     {
         return $this->morphMany(Media::class, 'media', 'mediable_type', 'mediable_id')->where('file_type', 'file');
+	}
+	
+	public function maintenance()
+    {
+        return $this->hasOne(Maintenance::class, 'vehicle_id');
     }
 
 }

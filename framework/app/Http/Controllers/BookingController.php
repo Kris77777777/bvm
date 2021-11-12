@@ -74,6 +74,12 @@ class BookingController extends Controller
         $vehicles = VehicleModel::withCount('compartments')
             ->approved()
             ->whereHas('driver')
+            ->with('maintenance')
+            ->doesntHave('maintenance')
+            ->orWhereHas('maintenance', function($q) {
+                $q->where('state_id', '<>', 1)
+                ->approved();
+            })
             ->with('driver')
             // ->with(['compartments' => function($q) {
             //     $q->where('is_booked', false);
@@ -82,6 +88,7 @@ class BookingController extends Controller
             ->get()
             ->map(function($vehicle) {
                 return (object) [
+                    'm' => $vehicle->maintenance,
                     'id' => $vehicle->id,
                     'model' => $vehicle->model,
                     'plate_number' => $vehicle->plate_number,
@@ -269,6 +276,11 @@ class BookingController extends Controller
         $vehicles = VehicleModel::withCount('compartments')
                     ->approved()
                     ->whereHas('driver')
+                    ->doesntHave('maintenance')
+                    ->orWhereHas('maintenance', function($q) {
+                        $q->where('state_id', '<>', 1)
+                        ->approved();
+                    })
                     ->with('driver', 'compartments')
                     ->orderBy('compartments_count', 'desc')
                     ->get()

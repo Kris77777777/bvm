@@ -88,6 +88,11 @@ class DeliveryController extends Controller
                             ->whereHas('driver')
                             ->approved()
                             ->has('compartments')
+                            ->doesntHave('maintenance')
+                            ->orWhereHas('maintenance', function($q) {
+                                $q->where('state_id', '<>', 1)
+                                ->approved();
+                            })
                             ->get()
                             ->map(function ($vehicle) {
                                 return $vehicle->only('id', 'plate_number') + [
@@ -282,6 +287,11 @@ class DeliveryController extends Controller
         $vehicles = VehicleModel::with(['compartments' => function($q) {
                         return $q->approved();
                     }])
+                    ->doesntHave('maintenance')
+                    ->orWhereHas('maintenance', function($q) {
+                        $q->where('state_id', '<>', 1)
+                        ->approved();
+                    })
                     ->approved()
                     ->whereHas('driver')
                     ->has('compartments')
