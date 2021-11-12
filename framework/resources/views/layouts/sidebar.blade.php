@@ -277,8 +277,8 @@
                     </li>
                 @endif
 
-                @if(checkUserPermissionOr($user_per,['province-read','station-read','direction-read']))
-                    @if(Request::is('location*') || Request::is('station*') || Request::is('direction*'))
+                @if(checkUserPermissionOr($user_per,['station-type-read','station-read','direction-read']))
+                    @if(Request::is('station*') || Request::is('direction*'))
                         @php($class="menu-open")
                         @php($active="active")
 

@@ -111,7 +111,7 @@ new Vue({
             if(!this.temp_product_compartment.location_id || !this.temp_product_compartment.compartment_id || !this.temp_product_compartment.product_id) {
                 $.confirm({
                     title: 'Message!',
-                    content: 'Please fill all field to add new order!',
+                    content: 'Please fill all fields to add new order!',
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -184,6 +184,12 @@ new Vue({
 
             return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
 
+        },
+        getAmount(id) {
+            let compartment = this.compartments.filter(com => com.id == id)
+            if(compartment) {
+                this.temp_product_compartment.amount = compartment[0].amount
+            }
         }
     },
 
@@ -206,4 +212,12 @@ new Vue({
             }
         },
     },
+
+    computed: {
+        total_seleted_amount() {
+            return this.product_compartments.reduce((total, compartment) => {
+                return total += parseFloat(compartment.amount)
+            }, 0)
+        }
+    }
 });

@@ -59,6 +59,7 @@
                             label="compartment"
                             v-model="temp_product_compartment.compartment_id" 
                             name="compartment_id"
+                            @input="getAmount($event)"
                             placeholder="Select Compartment"
                             track-by="id"
                             :custom-label-fields="['license_plate', 'name_with_amount']"

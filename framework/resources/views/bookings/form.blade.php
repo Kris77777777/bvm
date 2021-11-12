@@ -126,5 +126,7 @@
      <div class="col-md-12 col-sm-12 col-xs-12">
         <h4 for="compartment">Order Informations</h4>
         @include('bookings.compartment')
+
+        <strong> @lang('fleet.total'): <span>@{{ total_seleted_amount }}</span></strong>
     </div>
 </div>

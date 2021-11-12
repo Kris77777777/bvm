@@ -308,6 +308,7 @@ class BookingController extends Controller
                                     });
 
         $product_compartments = Order::select(
+                                'amount',
                                 'status', 
                                 'booking_id', 
                                 'product_id', 

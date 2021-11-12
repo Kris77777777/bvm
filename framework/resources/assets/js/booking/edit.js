@@ -180,6 +180,20 @@ new Vue({
             }
             
             return this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
+        },
+        getAmount(id) {
+            let compartment = this.compartments.filter(com => com.id == id)
+            if(compartment) {
+                this.temp_product_compartment.amount = compartment[0].amount
+            }
         }
     },
+
+    computed: {
+        total_seleted_amount() {
+            return this.product_compartments.reduce((total, compartment) => {
+                return total += parseFloat(compartment.amount)
+            }, 0)
+        }
+    }
 });
