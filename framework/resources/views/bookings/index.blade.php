@@ -83,6 +83,7 @@
                                 <tr id="tbl_head">
                                     <th>@lang('fleet.n_o')</th>
                                     <th>@lang('fleet.customer')</th>
+                                    <th>@lang('fleet.vehicle')</th>
                                     <th>@lang('fleet.booking_date')</th>
                                     <th>@lang('fleet.expected_delivery_date')</th>
                                     <th>@lang('fleet.created_by')</th>
@@ -96,6 +97,7 @@
                                 <tr>
                                     <td class="td">{{ $data->firstItem() + $key }}</td>
                                     <td class="td">{{ $list->customer->name ?? 'N/A' }}</td>
+                                    <td class="td">{{ $list->vehicle->model . ' ('. $list->vehicle->plate_number . ')' ?? 'N/A' }}</td>
                                     <td class="td">{{ $list->booking_date ?? 'N/A' }}</td>
                                     <td class="td">{{ $list->expect_delivery_date ?? 'N/A' }}</td>
                                     <td class="td">{{ $list->creator->name ?? 'N/A' }}</td>

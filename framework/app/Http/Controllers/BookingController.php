@@ -33,7 +33,7 @@ class BookingController extends Controller
         $order = in_array(request('order'), $only_columns) ? request('order') : 'bookings.created_at';
 
         $data = Booking::select('bookings.*', 'bookings.id as id')
-                            ->join('customers', 'customers.id', 'bookings.customer_id')
+                            ->join('customers', 'customers.id', 'bookings.customer_id', 'vehicle')
                             ->when(filled(request('search')), function ($q) {
                                 $q->whereHas('customer', function ($query) {
                                     $query->where('name','LIKE', '%' . request()->get('search') . '%');
@@ -47,7 +47,6 @@ class BookingController extends Controller
                             'sort' => request('sort'),
                             'order' => request('order'),
                         ]);
-
  
         $vehicles = VehicleModel::withCount('compartments')
                                 ->with('driver', 'compartments')
@@ -71,7 +70,12 @@ class BookingController extends Controller
     public function create()
     {
         $products = Product::getProductInventory();
-        $vehicles = VehicleModel::withCount('compartments')
+        $vehicles = VehicleModel::withCount(['compartments' =>  function($q) {
+                $q->approved();
+            }])
+            ->whereHas('compartments', function($q) {
+                $q->approved();
+            })
             ->approved()
             ->whereHas('driver')
             ->with('maintenance')
@@ -81,14 +85,10 @@ class BookingController extends Controller
                 ->approved();
             })
             ->with('driver')
-            // ->with(['compartments' => function($q) {
-            //     $q->where('is_booked', false);
-            // }])
             ->orderBy('compartments_count', 'desc')
             ->get()
             ->map(function($vehicle) {
                 return (object) [
-                    'm' => $vehicle->maintenance,
                     'id' => $vehicle->id,
                     'model' => $vehicle->model,
                     'plate_number' => $vehicle->plate_number,
@@ -104,7 +104,6 @@ class BookingController extends Controller
 
         $compartments = Compartment::has('vehicle')
                                     ->approved()
-                                    // ->where('is_booked', false)
                                     ->get()
                                     ->map(function ($compartment) {
                                         return [
@@ -273,7 +272,12 @@ class BookingController extends Controller
 
         $customers = Customer::approved()->get();
         $products = Product::getProductInventory();
-        $vehicles = VehicleModel::withCount('compartments')
+        $vehicles = VehicleModel::withCount(['compartments' =>  function($q) {
+                        $q->approved();
+                    }])
+                    ->whereHas('compartments', function($q) {
+                        $q->approved();
+                    })
                     ->approved()
                     ->whereHas('driver')
                     ->doesntHave('maintenance')

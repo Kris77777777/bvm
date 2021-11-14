@@ -140,7 +140,13 @@
                                     <td class="td">{{ $list->truck_broken_date == '0000-00-00' ? null :formatDate($list->truck_broken_date) }}</td>
                                     <td class="td">{{ $list->request_date == '0000-00-00' ? null : formatDate($list->request_date) }}</td>
                                     <td class="td">{{ number_format($list->maintenance_vendors->sum('total_amount'),'2','.',',') }} ៛</td>
-                                    <td>{{ $list->state->name ?? '' }}</td>
+                                    <td>
+                                        @if($list->state_id == 1) 
+                                            <span class="badge badge-warning">{{ $list->state->name }}</span>
+                                        @else 
+                                            <span class="badge badge-success">{{ $list->state->name }}</span>
+                                        @endif
+                                    </td>
                                     <td>{{ $list->creator->name ?? 'N\A' }}</td>
                                     <td>{{ $list->approver->name ?? 'N\A' }}</td>
                                     <td class="td">
@@ -227,7 +233,7 @@
                                                 <th>Vendor</th>
                                                 <th>Note</th>
                                                 <th>Unit Cost</th>
-                                                <th>Number of Unit</th>
+                                                <th>Number of Unit(s)</th>
                                                 <th>Expense</th>
                                                 <th>Reference</th>
                                             </tr>
@@ -235,12 +241,12 @@
                                             <tbody>
                                             @forelse ($list->maintenance_vendors as $maintenance_vendor)
                                                 <tr>
-                                                    <td><b class="small_head">No:</b>&nbsp;{{ $loop->iteration }}</td>
-                                                    <td><b class="small_head">Vendor:</b>&nbsp;{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
-                                                    <td><b class="small_head">Note:</b>&nbsp;{{ $maintenance_vendor->note }}</td>                                                
-                                                    <td><b class="small_head">Unit cost:</b>&nbsp;{{ number_format($maintenance_vendor->unit_cost,'2','.',',') }} ៛</td>
-                                                    <td><b class="small_head">Number of unit:</b>&nbsp;{{ $maintenance_vendor->number_of_unit }}</td>
-                                                    <td><b class="small_head">Expense:</b>&nbsp;{{ number_format($maintenance_vendor->total_amount,'2','.',',') }} ៛</td>
+                                                    <td><b class="small_head"></b>&nbsp;{{ $loop->iteration }}</td>
+                                                    <td><b class="small_head"></b>&nbsp;{{ $maintenance_vendor->vendor->name ?? 'N/A' }}</td>
+                                                    <td><b class="small_head"></b>&nbsp;{{ $maintenance_vendor->note }}</td>                                                
+                                                    <td><b class="small_head"></b>&nbsp;{{ number_format($maintenance_vendor->unit_cost,'2','.',',') }} ៛</td>
+                                                    <td><b class="small_head"></b>&nbsp;{{ $maintenance_vendor->number_of_unit }}</td>
+                                                    <td><b class="small_head"></b>&nbsp;{{ number_format($maintenance_vendor->total_amount,'2','.',',') }} ៛</td>
                                                     <td>
                                                         <div class="row"><b class="small_head">Reference:</b>&nbsp;
                                                             <a href="{{ $maintenance_vendor->reference }}" target="_blank">Click Here</a>
