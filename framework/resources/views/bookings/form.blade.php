@@ -126,7 +126,17 @@
      <div class="col-md-12 col-sm-12 col-xs-12">
         <h4 for="compartment">Order Informations</h4>
         @include('bookings.compartment')
-
-        <strong> @lang('fleet.total'): <span>@{{ total_seleted_amount }}</span></strong>
+    </div>
+    <div class="col-md-6"></div>
+    <div class="col-md-6">
+        <p v-for="(product, index) in products">
+            <span v-if="product_compartments.length > 0">
+                @lang('fleet.total') <span><b>@{{ product.name }}</b></span> :
+                <template v-for="total in total_products">
+                    <span v-if="total.product_id === product.id"> @{{ total.amount }} L</span>
+                </template>
+            </span>
+        </p>
+        <strong> @lang('fleet.total'): <span>@{{ total_seleted_amount }} L</span></strong>
     </div>
 </div>

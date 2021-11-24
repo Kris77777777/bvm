@@ -25,6 +25,7 @@ new Vue({
         note: '',
         customers: customers,
         vehicles: vehicles,
+        total_products:  []
     },
 
     mounted() {
@@ -104,6 +105,7 @@ new Vue({
                     }
                 });
             }
+            this.getTotalProductAmount()
         },
 
         addProductCompartment()
@@ -145,7 +147,9 @@ new Vue({
             this.product_compartments.push(Object.assign({}, this.temp_product_compartment));
 
             this.clearProductCompartment();
+            this.getTotalProductAmount()
         },
+
 
         getCompartmentLabel(id)
         {
@@ -190,7 +194,25 @@ new Vue({
             if(compartment) {
                 this.temp_product_compartment.amount = compartment[0].amount
             }
-        }
+        },
+        getTotalProductAmount() {
+            let sumsArray = {}
+
+            this.product_compartments.forEach(item => {
+                let sums = sumsArray[item.product_id]
+                if (sums) {
+                    sums.amount =  parseFloat(sums.amount) + parseFloat(item.amount) 
+                } else {
+                  sumsArray[item.product_id] = {
+                    product_id: item.product_id,
+                    amount: item.amount,
+                  }
+                }
+            })
+
+            this.total_products = sumsArray;
+            
+        },
     },
 
     watch: {
@@ -218,6 +240,6 @@ new Vue({
             return this.product_compartments.reduce((total, compartment) => {
                 return total += parseFloat(compartment.amount)
             }, 0)
-        }
+        },
     }
 });

@@ -27,11 +27,13 @@ new Vue({
         vehicle_id: booking.vehicle_id,
         note: booking.note,
         vehicles: vehicles,
+        total_products: []
     },
     mounted() {
         this.locations = stations.filter(station => station.customer_id === this.customer_id);
         //Initial get compartments by vehicle when loading page
         this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
+        this.getTotalProductAmount()
     },
     methods:{
         getCustomerPhoneNumber() {
@@ -99,6 +101,8 @@ new Vue({
                     }
                 });
             }
+
+            this.getTotalProductAmount()
         },
 
         showProductName(product_id)
@@ -146,6 +150,7 @@ new Vue({
             this.temp_product_compartment.main_direction_id = station ? station.main_direction_id : ''
             this.product_compartments.push(Object.assign({}, this.temp_product_compartment));
             this.clearProductCompartment();
+            this.getTotalProductAmount()
         },
 
         getCompartmentLabel(id)
@@ -186,7 +191,24 @@ new Vue({
             if(compartment) {
                 this.temp_product_compartment.amount = compartment[0].amount
             }
-        }
+        },
+        getTotalProductAmount() {
+            let sumsArray = {}
+
+            this.product_compartments.forEach(item => {
+                let sums = sumsArray[item.product_id]
+                if (sums) {
+                    sums.amount =  parseFloat(sums.amount) + parseFloat(item.amount) 
+                } else {
+                  sumsArray[item.product_id] = {
+                    product_id: item.product_id,
+                    amount: item.amount,
+                  }
+                }
+            })
+
+            this.total_products = sumsArray;
+        },
     },
 
     computed: {
