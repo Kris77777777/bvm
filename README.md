@@ -60,6 +60,12 @@ npm num development
 http://bvm-dev.test
 ```
 
+**If your configuration on server is not work please use this command:**
+
+```
+sudo a2enmod rewrite
+```
+
 **To import region code run command:**
 ```
 php artisan region:import
@@ -68,6 +74,15 @@ php artisan region:import
 **To give permission to store excel file run command:**
 ```
 sudo chmod -R 777 storage/framework/*
+```
+
+**Please create these folders in storage/framework directory and grant permission to access them:**
+```
+views/
+cache/
+sessions/
+
+ex: sudo chmod -R 777 storage/framework/views
 ```
 
 **Happy Coding!**

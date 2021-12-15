@@ -229,7 +229,7 @@ class DeliveryController extends Controller
                 $direction_id = $order->direction_id;
             }
 
-            if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
+            // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
 
             $delivery->update(['direction_id' => $direction_id]);
 
@@ -445,7 +445,7 @@ class DeliveryController extends Controller
                 $direction_id = $order->direction_id;
             }
 
-            if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
+            // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
 
             $delivery->update([
                 'vehicle_id' => $request->vehicle_id,

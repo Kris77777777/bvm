@@ -45,8 +45,8 @@ class VehiclesController extends Controller {
 		$total_load = request()->total_load;
 		$plate_number = request()->plate_number;
 		$brand = request()->brand;
-		$status = filled(request()->status) ? request()->status == 'approved' ? true : false : '';
-		$pump_built_in = filled(request()->pump_built_in) ? request()->pump_built_in == 'yes' ? true : false : '';
+        $status = filled(request()->status) ? (request()->status == 'approved' ? true : false) : '';
+        $pump_built_in = filled(request()->status) ? (request()->pump_built_in == 'yes' ? true : false) : '';
 
         $sort=request()->get('sort');
 
