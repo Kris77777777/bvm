@@ -19,8 +19,8 @@ return [
                 'content' => 'Delivery has been approved.',
             ],
             'confirm_delivery' => [
-                'title' => 'New Delivery',
-                'content' => 'Delivery has been confirmed.',
+                'title' => 'New Delivery Job',
+                'content' => 'You has been assigned on delivery ID :delivery_id.',
             ],
             'start_delivery' => [
                 'title' => 'Start Delivery',
@@ -58,7 +58,7 @@ return [
         'kh' => [
             'confirm_delivery' => [
                 'title' => 'អ្នកទទួលបានការងារ',
-                'content' => 'អ្នកត្រូវបានផ្ដល់ភារកិច្ចដឹកជញ្ជូន :delivery_id ទៅកាន់ :road_name',
+                'content' => 'អ្នកត្រូវបានផ្ដល់ភារកិច្ចដឹកជញ្ជូនលេខ :delivery_id។',
             ],
 
             '30km_distance' => [

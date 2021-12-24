@@ -576,7 +576,6 @@ class DeliveryController extends Controller
                     ],
                     'message' => [
                         'kh' => replaceAttributes(config('notification.template.kh.confirm_delivery.content'), [
-                            ':road_name' => $delivery->main_direction->name,
                             ':delivery_id' => 'ID #'.$delivery->id
                         ])
                     ]
@@ -591,7 +590,7 @@ class DeliveryController extends Controller
         }catch (Exception $exception){
             DB::rollback();
             report($exception);
-            return $this->fail('Cannot confirm delivery');
+            return $this->fail($exception->getMessage(), 500);
         }
     }
 
