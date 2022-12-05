@@ -75,7 +75,7 @@ class RoleController extends Controller
 
             DB::beginTransaction();
             $role = Role::create($request->only('name', 'description') + [
-                'enable_status' => !!$request->enable_status
+                'enable_status' => $request->get('enable_status', 0)
             ]);
 
             $role->permissions()->sync($request->permissions);

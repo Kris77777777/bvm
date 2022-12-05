@@ -14,6 +14,7 @@ class Role extends Model
         'name', 
         'description', 
         'status',
+        'enable_status',
         'approved_by',
         'created_by',
         'updated_by'
