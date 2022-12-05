@@ -262,7 +262,7 @@ class ReportController extends Controller
     {
         $from_date = request('from_date') ?? '';
         $to_date = request('to_date') ?? '';
-        $data = User::when(filled($to_date), function($q) use ($from_date, $to_date){
+        $data = User::with('manager')->when(filled($to_date), function($q) use ($from_date, $to_date){
                 $q->whereBetween('created_at', [$from_date." 00:00:00", $to_date." 23:59:59"]);
             })
             ->orderBy('created_at', 'desc');
