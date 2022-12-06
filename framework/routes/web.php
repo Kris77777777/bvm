@@ -1,6 +1,11 @@
 <?php
 
+use App\Model\Hyvikk;
 use App\Model\VehicleTypeModel;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 Route::get('fare', function () {
 
