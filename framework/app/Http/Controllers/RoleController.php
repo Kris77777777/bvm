@@ -100,9 +100,16 @@ class RoleController extends Controller
 
             DB::beginTransaction();
 
-            $role = Role::where('id', '<>', 1)->where('id', $id)->first();
+            $role = Role::with('users')->where('id', '<>', 1)->where('id', $id)->first();
 
             if(!$role) return $this->fail('Role not found', 404);
+
+            $enable_status = $request->get('enable_status', false);
+            if (!$enable_status) {
+                if ($role->users->count()) {
+                    return $this->fail('Can not deactivated, role already in used.', 200);
+                }
+            }
 
             $role->permissions()->sync($request->permissions);
 

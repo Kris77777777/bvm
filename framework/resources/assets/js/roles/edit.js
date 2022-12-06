@@ -10,6 +10,7 @@ editRole = new Vue({
             axios.put(`/roles/${data.id}`,
                 this.data
             ).then(response => {
+                console.log(response);
                 if (response.data.success) {
                     window.location.href = '/roles';
                 } else {
@@ -24,12 +25,12 @@ editRole = new Vue({
                             },
                         }
                     });
-                    hideLoading()
+                    // hideLoading()
                 }
                 this.button_submit = true;
             }).catch(error => {
                 this.button_submit = true;
-                hideLoading();
+                // hideLoading();
                 $.confirm({
                     title: 'Message!',
                     content: 'Can not edit role!',
