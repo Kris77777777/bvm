@@ -148,6 +148,16 @@ class Delivery extends Model
         return $this->belongsTo(Driver::class, 'driver_id', 'id');
     }
 
+    /**
+     * Get the driver's allowance.
+     *
+     * @return string
+     */
+    public function getAllownanceAttribute()
+    {
+        return ($this->mission_allowance + $this->additional_mission_allowance);
+    }      
+
     /*
     |--------------------------------------------------------------------------
     | Scopes
