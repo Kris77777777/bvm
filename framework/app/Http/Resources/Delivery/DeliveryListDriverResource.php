@@ -42,7 +42,7 @@ class DeliveryListDriverResource extends JsonResource
             'id', 
             'status'
             ) + [
-            'fuel_for_mission' => numeric_format($this->fuel_for_mission) ?? 0,
+            'fuel_for_mission' => number_format($this->fuel_for_mission),
             'mission_allowance' => currency_format($total_mission_allowance) ?? 0,
             'has_delivery_note' => $this->delivery_note ? true : false,
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
