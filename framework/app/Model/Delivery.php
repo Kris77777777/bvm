@@ -153,7 +153,7 @@ class Delivery extends Model
      *
      * @return string
      */
-    public function getAllownanceAttribute()
+    public function getAllowanceAttribute()
     {
         return ($this->mission_allowance + $this->additional_mission_allowance);
     }      
