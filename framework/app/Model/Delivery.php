@@ -217,7 +217,7 @@ class Delivery extends Model
 
     public static function listForDriver($params)
     {
-        $list = self::whereIn('status', $params['status'])
+        $list = self::with('driver')->whereIn('status', $params['status'])
                 ->ownerDriver();
 
         if(filled($params['is_next_day'])) {

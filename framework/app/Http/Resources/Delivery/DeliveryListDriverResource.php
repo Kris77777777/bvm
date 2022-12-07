@@ -43,6 +43,7 @@ class DeliveryListDriverResource extends JsonResource
             'mission_allowance' => currency_format($total_mission_allowance) ?? 0,
             'has_delivery_note' => $this->delivery_note ? true : false,
             'has_custom_delivery_note' => $this->custom_delivery_note ? true : false,
+            'main_driver_name' => $this->driver->name ?? '',
             'second_driver_name' => $this->second_driver->name ?? '',
             'distance' => numeric_format($distance) ?? 0,
             'provinces' => $provinces ? $provinces->unique()->toArray() : [],
