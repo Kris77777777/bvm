@@ -158,6 +158,7 @@ return [
         App\Providers\AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
         App\Providers\EventServiceProvider::class,
+        App\Providers\TelescopeServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
         LaravelFCM\FCMServiceProvider::class,
@@ -166,7 +167,8 @@ return [
         SafeStudio\Firebase\FirebaseServiceProvider::class,
         niklasravnsborg\LaravelPdf\PdfServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
-        App\Providers\DateFilterProvider::class
+        App\Providers\DateFilterProvider::class,
+        Laravel\Telescope\TelescopeServiceProvider::class
     ],
 
 	'aliases' => [
