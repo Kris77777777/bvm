@@ -190,7 +190,6 @@
                                                             </a>
                                                         @endif
                                                     @endif
-                                                @endif
                                             </div>
                                         </div>
 

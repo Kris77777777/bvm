@@ -89,7 +89,9 @@
                                     <th>@lang('fleet.created_by')</th>
                                     <th>@lang('fleet.approved_by')</th>
                                     <th>@lang('fleet.approve')</th>
+                                    @if(checkUserPermissionOr($user_per, ['booking-update', 'booking-delete']))
                                     <th>@lang('fleet.action')</th>
+                                    @endif
                                 </tr>
                             </thead>
                             <tbody>
@@ -122,6 +124,7 @@
                                             @endif
                                         @endif
                                     </td>
+                                @if(checkUserPermissionOr($user_per, ['booking-update', 'booking-delete']))
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
@@ -130,7 +133,6 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermissionOr($user_per, ['booking-update', 'booking-delete']))
                                                     @if(checkUserPermission($user_per, 'booking-update'))
                                                         <a class="dropdown-item" href="{{ url("/booking/".$list->id."/edit") }}"> <span
                                                                     aria-hidden="true" class="fa fa-edit"
@@ -155,13 +157,13 @@
                                                             @lang('fleet.delete')
                                                         </a>
                                                     @endif
-                                                @endif
+                                                </div>
                                             </div>
-                                        </div>
-
-                                        @include('bookings.delete')
-                                        @include('bookings.cancel')
-                                    </td>
+                                            
+                                            @include('bookings.delete')
+                                            @include('bookings.cancel')
+                                        </td>
+                                        @endif
                                 </tr>
                             @empty
                                 <tr>
