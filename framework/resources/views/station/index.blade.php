@@ -101,7 +101,9 @@
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approved_at')</th>
                                 <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['station-update', 'station-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
@@ -140,6 +142,7 @@
                                         @endif
                                         @include('station.approve')
                                     </td>
+                                @if(checkUserPermissionOr($user_per, ['station-update', 'station-delete']))
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
@@ -174,6 +177,7 @@
                                             </div>
                                         </div>
                                     </td>
+                                    @endif
                                 </tr>
                             @empty
                                 <tr>
