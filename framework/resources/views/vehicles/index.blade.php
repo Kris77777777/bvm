@@ -236,6 +236,7 @@
                                         @endif
                                         @include('vehicles.approve')
                                     </td>
+                                    @if(checkUserPermissionOr($user_per, ['vehicle-delete', 'vehicle-delete']))
                                     <td class="td">
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-success dropdown-toggle"
@@ -270,7 +271,7 @@
 
                                             {!! Form::close() !!}
                                         </td>
-
+                                        @endif
                                     </tr>
                                 @empty
                                     <tr>
