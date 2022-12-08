@@ -229,6 +229,15 @@
                                                         @lang('fleet.detail')
                                                     @endif
                                                 </a>
+                                            @elseif(checkUserPermission($user_per, 'delivery-read'))
+                                                @if($list->status != 'preparation')
+                                                <a href="{{url('delivery/'.$list->id)}}"
+                                                    class="dropdown-item">
+                                                    <span class="fa fa-info-circle" aria-hidden="true"
+                                                        style="color:#275380"></span>
+                                                    @lang('fleet.detail')
+                                                </a>
+                                                @endif
                                             @endif
                                             @if($list->status == 'preparation')
                                                 @if(checkUserPermission($user_per, 'delivery-approve'))

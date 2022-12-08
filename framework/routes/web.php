@@ -465,6 +465,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/store', 'DeliveryController@store')->middleware('permission:delivery-create')->name('delivery.store');
         Route::get('/detail','DeliveryController@detail')->middleware('permission:delivery-read')->name('delivery.detail');
         Route::get('/{id}/edit', 'DeliveryController@edit')->middleware('permission:delivery-update')->name('delivery.edit');
+        Route::get('/{id}', 'DeliveryController@edit')->middleware('permission:delivery-read')->name('delivery.show');
         Route::post('{id}/update', 'DeliveryController@update')->middleware('permission:delivery-update')->name('delivery.update');
         Route::post('/{id}/confirm', 'DeliveryController@confirmDelivery')->middleware('permission:delivery-confirm')->name('delivery.confirm');
         Route::post('/{id}/approve', 'DeliveryController@approveDelivery')->middleware('permission:delivery-approve')->name('delivery.approve');
