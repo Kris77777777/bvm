@@ -273,6 +273,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/confirm', 'BookingController@confirmBooking')->middleware('permission:booking-confirm');
         Route::get('/{id}/quickbooking', 'BookingController@quickBooking')->middleware('permission:booking-create');
         Route::get('/{id}/detail', 'BookingController@detail')->middleware('permission:booking-read');
+        Route::get('/{id}', 'BookingController@edit')->middleware('permission:booking-read');
         Route::get('/print_booking', 'BookingController@printBooking');
         Route::get('/print_booking/{id}','BookingController@print');
 
