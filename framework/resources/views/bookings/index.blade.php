@@ -139,9 +139,11 @@
                                                                     style="color: #f0ad4e;"></span>
                                                                     @lang('fleet.edit')</a>
                                                     @elseif(checkUserPermission($user_per, 'booking-read'))
-                                                        <a class="dropdown-item" href="{{ url("/booking/".$list->id) }}"> <span
-                                                            aria-hidden="true" class="fa fa-eye text-info"></span>
-                                                            @lang('fleet.view')</a>
+                                                        <a class="dropdown-item" href="{{ url("/booking/".$list->id) }}">
+                                                            <span class="fa fa-info-circle" aria-hidden="true"
+                                                            style="color:#275380"></span>
+                                                            @lang('fleet.detail')                                                        
+                                                        </a>
                                                     @endif
                                                     @if(checkUserPermission($user_per, 'booking-cancel') && $list->status != 'cancelled')
                                                         <a class="dropdown-item" 
