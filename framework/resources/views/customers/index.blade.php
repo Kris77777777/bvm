@@ -136,7 +136,9 @@
                                 <th>@lang('fleet.created_by')</th>
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['customer-update', 'customer-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
@@ -175,6 +177,7 @@
                                         @endif
                                         @include('customers.approve')
                                     </td>
+                                    @if(checkUserPermissionOr($user_per, ['customer-update', 'customer-delete']))
                                     <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
@@ -211,6 +214,7 @@
 
                                         {!! Form::close() !!}
                                     </td>
+                                    @endif
                                 </tr>
                                 @empty
                                     <tr>
