@@ -163,8 +163,8 @@
                                             @endif
                                         @endif
                                     </td>
+                                    @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
                                     <td class="td">
-                                        @if(checkUserPermissionOr($user_per, ['vehicle-inspection-update', 'vehicle-inspection-delete']))
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-success dropdown-toggle"
                                                         data-toggle="dropdown">
@@ -221,8 +221,8 @@
                                                     </div>
                                                 </div>
                                             @endif
+                                        </td>
                                         @endif
-                                    </td>
                                 </tr>
                             @empty
                                 <tr>
