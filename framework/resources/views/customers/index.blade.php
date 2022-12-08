@@ -185,13 +185,14 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-
+                                                @if(checkUserPermission($user_per, 'customer-update'))
                                                 <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
                                                 data-toggle="modal" data-target="#changepass" href="#"
                                                 title="@lang('fleet.change_password')"><i class="fa fa-key"
                                                                                             aria-hidden="true"
                                                                                             style="color:#269abc;"></i> @lang('fleet.change_password')
                                                 </a>
+                                                @endif
                                                 @if(checkUserPermission($user_per, 'customer-update'))
                                                 <a class="dropdown-item"
                                                 href="{{ url("/customers/".$row->id."/edit")}}">
