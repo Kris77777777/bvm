@@ -130,11 +130,16 @@ class RoleController extends Controller
         try {
             DB::beginTransaction();
 
-            $role = Role::pending()->where('id', '<>', 1)->find($id);
+            $role = Role::with('users')->where('id', '<>', 1)->find($id);
 
             if(!$role) {
                 return $this->showNotFound();
             }
+
+            if ($role->users->count()) {
+                return back()->with(['error' => __('fleet.can_not_delete_resource_in_used', ['attribute' => 'role'])]);
+            }
+
             $role->delete();
 
             DB::commit();

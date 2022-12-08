@@ -317,6 +317,7 @@ return [
 	'confirm_fill' => 'Please fill informations to confirm this :attribute.',
     'confirm_cancel' => 'Are sure want to cancel this :attribute ?',
 	'confirm_arrive_in_parking' => 'Are you sure you want to confirm arrive in parking this :attribute ?',
+	'can_not_delete_resource_in_used' => 'Can not delete, :attribute already in used!',
 	'renew_driving_licence' => 'Renew Driving Licence',
 	'selectDriver' => 'Select Driver',
 	'myProfile' => 'My Profile',
