@@ -349,7 +349,8 @@
                         });
                         document.getElementById("changepass_form").reset();
                         $('#changepass').modal("hide");
-
+                        window.location.href = '/drivers';
+                    
                     }else{
                         $.confirm({
                             title: 'Message!',
