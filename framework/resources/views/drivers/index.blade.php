@@ -125,7 +125,9 @@
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approved_at')</th>
                                 <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['driver-update', 'driver-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -177,8 +179,8 @@
                                         @endif
                                     @endif
                                 </td>
+                                @if(checkUserPermissionOr($user_per, ['driver-update', 'driver-delete']))
                                 <td class="td">
-                                    @if(checkUserPermissionOr($user_per, ['driver-update', 'driver-delete']))
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
                                                 data-toggle="dropdown">
@@ -224,11 +226,11 @@
                                             @endif
                                         </div>
                                     </div>
-                                    @endif
                                     {!! Form::open(['url' => 'drivers/'.$row->id,'method'=>'DELETE','class'=>'form-horizontal','id'=>'form_'.$row->id]) !!}
                                     {!! Form::hidden("id",$row->id) !!}
                                     {!! Form::close() !!}
                                 </td>
+                                @endif
                             </tr>
                         @empty
                             <tr>
