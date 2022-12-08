@@ -229,7 +229,7 @@ class DriverController extends Controller
 
         if ($validator->passes()) {
             $user = Driver::find($request->driver_id);
-            $user->password = bcrypt($request->password);
+            $user->password = $request->password;
             $user->save();
             return response()->json(['success'=>'Password has been changed.']);
         } else {
