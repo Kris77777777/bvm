@@ -134,7 +134,9 @@
                                     <th>@lang('fleet.created_by')</th>
                                     <th>@lang('fleet.approved_by')</th>
                                     <th>@lang('fleet.approve')</th>
+                                    @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
                                     <th>@lang('fleet.action')</th>
+                                    @endif
                                 </tr>
                             </thead>
                             <tbody>
@@ -162,6 +164,7 @@
                                     @endif
                                     @include('inspection-questions.approve')
                                 </td>
+                                @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
@@ -170,7 +173,6 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermissionOr($user_per, ['inspection-question-update', 'inspection-question-delete']))
                                                 @if(checkUserPermission($user_per, 'inspection-question-update'))
                                                     <a class="dropdown-item" href="{{ url("/inspection-question/".$list->id."/edit") }}"> <span
                                                                 aria-hidden="true" class="fa fa-edit"
@@ -194,6 +196,7 @@
 
                                         @include('inspection-questions.delete')
                                     </td>
+                                    @endif
                                 </tr>
                             @empty
                                 <tr>
