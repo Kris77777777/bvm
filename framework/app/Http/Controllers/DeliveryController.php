@@ -624,7 +624,7 @@ class DeliveryController extends Controller
             $delivery = Delivery::where('status','preparation')->find($id);
 
             if(!$delivery) {
-                return $this->showNotFound();
+                return back()->with(['error' => __('fleet.can_not_cancel_resource_in_used', ['attribute' => 'delivery'])]);
             }
 
             $delivery->update(['status'=>'canceled']);

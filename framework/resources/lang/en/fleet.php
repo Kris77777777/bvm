@@ -318,6 +318,7 @@ return [
     'confirm_cancel' => 'Are sure want to cancel this :attribute ?',
 	'confirm_arrive_in_parking' => 'Are you sure you want to confirm arrive in parking this :attribute ?',
 	'can_not_delete_resource_in_used' => 'Can not delete, :attribute already in used!',
+	'can_not_cancel_resource_in_used' => 'Can not cancel, :attribute already canceled!',
 	'renew_driving_licence' => 'Renew Driving Licence',
 	'selectDriver' => 'Select Driver',
 	'myProfile' => 'My Profile',
