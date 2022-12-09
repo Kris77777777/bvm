@@ -611,6 +611,8 @@ return [
     'edit_maintenance' => 'Edit Maintenance',
     'manage_maintenance' => 'Manage Maintenance',
     'maintenance_logs' => 'Maintenance History',
+    'maintenance_state_1' => 'Under Maintenance',
+    'maintenance_state_2' => 'Completed',
 	'tanker_truck' => 'Tanker Truck',
 	'prime_mover' => 'Prime Mover',
 	'booking' => 'Booking',

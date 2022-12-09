@@ -50,7 +50,7 @@ class VehiclesController extends Controller {
 
         $sort=request()->get('sort');
 
-        $q = VehicleModel::with('compartments')->where('deleted_at', null)
+        $q = VehicleModel::with('compartments', 'maintenance')->where('deleted_at', null)
             ->when(filled($plate_number), function ($q) use ($plate_number){
                 $q->where('plate_number', 'LIKE', '%' . $plate_number . '%');
 			})

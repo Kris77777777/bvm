@@ -202,7 +202,15 @@
                                         @if($row->status)
                                             <span class="badge badge-warning">@lang('fleet.booked')</span>
                                         @else
-                                            <span class="badge badge-info">@lang('fleet.free')</span>
+                                            @if($row->maintenance)
+                                                @if($row->maintenance->state->slug == 'under_maintenance')
+                                                    <span class="badge badge-danger">{{$row->maintenance->state->name}}</span>      
+                                                @else
+                                                    <span class="badge badge-info">@lang('fleet.free')</span>                                                                                                  
+                                                @endif
+                                            @else
+                                                <span class="badge badge-info">@lang('fleet.free')</span>
+                                            @endif                                                
                                         @endif
                                     </td>
                                     <td class="td">
