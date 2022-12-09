@@ -138,6 +138,20 @@ class VehicleModel extends Model
     public function getVehicleModelAttribute()
     {
         return $this->plate_number ." (". $this->compartments->sum('amount').")";
+    }
+
+    public function getIsUnderMaintenanceAttribute()
+    {
+        $hasUnderMaintenance = $this
+			->maintenances()
+			->where('state_id', 1)
+			->count();
+
+		if ($hasUnderMaintenance) {
+			return true;
+		}
+
+		return false;
     }	
 	
 	/*
@@ -221,4 +235,8 @@ class VehicleModel extends Model
         return $this->hasOne(Maintenance::class, 'vehicle_id');
     }
 
+	public function maintenances()
+    {
+        return $this->hasMany(Maintenance::class, 'vehicle_id');
+    }
 }
