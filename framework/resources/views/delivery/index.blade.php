@@ -171,7 +171,7 @@
                             <th>Expect Return Date</th>
                             <th>Total Orders</th>
                             <th>Status</th>
-                            @if(checkUserPermissionOr($user_per, ['delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
+                            @if(checkUserPermissionOr($user_per, ['delivery-read', 'delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
                                 <th>Action</th>
                             @endif
                         </tr>
@@ -208,7 +208,7 @@
                                 @endswitch
                                         " class="td">{{ str_replace('_', ' ', $list->status) }}
                                 </td>
-                                @if(checkUserPermissionOr($user_per, ['delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
+                                @if(checkUserPermissionOr($user_per, ['delivery-read', 'delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"

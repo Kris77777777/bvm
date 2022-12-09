@@ -89,7 +89,7 @@
                                     <th>@lang('fleet.created_by')</th>
                                     <th>@lang('fleet.approved_by')</th>
                                     <th>@lang('fleet.approve')</th>
-                                    @if(checkUserPermissionOr($user_per, ['booking-update', 'booking-delete']))
+                                    @if(checkUserPermissionOr($user_per, ['booking-read', 'booking-update', 'booking-delete']))
                                     <th>@lang('fleet.action')</th>
                                     @endif
                                 </tr>
@@ -124,7 +124,7 @@
                                             @endif
                                         @endif
                                     </td>
-                                @if(checkUserPermissionOr($user_per, ['booking-update', 'booking-delete']))
+                                @if(checkUserPermissionOr($user_per, ['booking-read', 'booking-update', 'booking-delete']))
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
