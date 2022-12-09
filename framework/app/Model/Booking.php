@@ -126,6 +126,11 @@ class Booking extends Model
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
 
+    public function getVehicleModelAttribute()
+    {
+        return $this->vehicle->plate_number ." (". $this->compartments->sum('amount').")";
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Static functions
