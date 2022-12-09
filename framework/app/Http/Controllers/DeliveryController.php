@@ -95,7 +95,7 @@ class DeliveryController extends Controller
                             })
                             ->get()
                             ->map(function ($vehicle) {
-                                return $vehicle->only('id', 'plate_number') + [
+                                return $vehicle->only('id', 'vehicle_model') + [
                                     'fuel_consumption_rate' => $vehicle->fuel_consumption_rate ?? 0,
                                     'compartments' => $vehicle->compartments->map(function ($compartment) {
                                         return $compartment->only('id', 'name', 'amount') + [
@@ -297,7 +297,7 @@ class DeliveryController extends Controller
                     ->has('compartments')
                     ->get()
                     ->map(function ($vehicle) {
-                        return $vehicle->only('id', 'plate_number') + [
+                        return $vehicle->only('id', 'vehicle_model') + [
                             'compartments' => $vehicle->compartments->map(function ($compartment) {
                                 return $compartment->only('id', 'name', 'amount') + [
                                     'is_selected' => false

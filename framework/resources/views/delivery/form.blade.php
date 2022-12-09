@@ -14,7 +14,7 @@
             v-validate="'required'"
             placeholder="Select Vehicle"
             track-by="id"
-            :custom-label-fields="['plate_number']"
+            :custom-label-fields="['vehicle_model']"
         ></single-select>
 
         <span class="text-danger"> @{{errors.first('vehicle')}} </span>
