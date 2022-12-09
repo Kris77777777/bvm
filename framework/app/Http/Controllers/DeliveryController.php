@@ -110,7 +110,8 @@ class DeliveryController extends Controller
 
         $orders = Order::with('booking', 'compartment.vehicle', 'product')
                     ->whereHas('booking', function ($q) {
-                        $q->where('status', 'approved');
+                        $q->where('status', 'approved')
+                            ->where('expect_delivery_date', '>=', date('Y-m-d'));
                     })
                     ->whereNull('delivery_id')
                     ->get()
