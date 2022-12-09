@@ -91,6 +91,25 @@ class VehicleModel extends Model
         return $q->where('is_approve', true);
 	}
 
+	public function scopeNotUnderMaintenance($q, $exceptId = 0)
+    {	
+        return $q->whereNotIn('id', $this->getVehicleUnderMaintenanceId($exceptId));
+	}
+
+	private function getVehicleUnderMaintenanceId($exceptId = 0) {
+		$vehiclesUnderMaintainance = $this->whereHas("maintenance", function($query){
+			$query->where('status', 'approved')
+				->where('state_id', 1); // 1: vehicle under maintenance
+		})->pluck('id');
+		$removeAtIndex =  $vehiclesUnderMaintainance->search($exceptId);
+		if (gettype($removeAtIndex) == "boolean") {
+			$removeAtIndex = -1;
+		}
+		$vehiclesUnderMaintainance->forget($removeAtIndex);
+
+		return $vehiclesUnderMaintainance;
+	}
+
 	public function scopePending($q)
     {
         return $q->where('is_approve', false);
@@ -119,7 +138,18 @@ class VehicleModel extends Model
     public function getVehicleModelAttribute()
     {
         return $this->plate_number ." (". $this->compartments->sum('amount').")";
-    }	
+    }
+	
+    // public function getIsUnderMaintenanceAttribute()
+    // {
+    //     if ($this->maintenance) {
+	// 		if ($this->maintenance->slug === "under_maintenance") {
+	// 			return true;
+	// 		}
+	// 	}
+
+	// 	return false;
+    // }		
 	
 	/*
     |--------------------------------------------------------------------------
