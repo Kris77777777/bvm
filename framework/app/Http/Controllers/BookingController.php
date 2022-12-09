@@ -80,11 +80,7 @@ class BookingController extends Controller
             ->approved()
             ->whereHas('driver')
             ->with('maintenance')
-            ->doesntHave('maintenance')
-            ->orWhereHas('maintenance', function($q) {
-                $q->where('state_id', '<>', 1)
-                ->approved();
-            })
+            ->notUnderMaintenance()
             ->with('driver')
             ->orderBy('compartments_count', 'desc')
             ->get()
@@ -281,11 +277,7 @@ class BookingController extends Controller
                     })
                     ->approved()
                     ->whereHas('driver')
-                    ->doesntHave('maintenance')
-                    ->orWhereHas('maintenance', function($q) {
-                        $q->where('state_id', '<>', 1)
-                        ->approved();
-                    })
+                    ->notUnderMaintenance($booking->vehicle_id)
                     ->with('driver', 'compartments')
                     ->orderBy('compartments_count', 'desc')
                     ->get()
