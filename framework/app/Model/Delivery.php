@@ -184,6 +184,7 @@ class Delivery extends Model
             ->with(
                 'direction',
                 'driver',
+                'vehicle', 
                 'vehicle.compartments', 
                 'direction', 
                 'compartments', 

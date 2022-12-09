@@ -163,7 +163,7 @@
                             <th>ID</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Truck</th>
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">@lang('fleet.vehicle')</th>
                             <th>Amount</th>
                             <th>Driver</th>
                             <th>Direction</th>
@@ -184,7 +184,7 @@
                                 </td>
                                 <td class="td">{{ $data->firstItem() + $key }}</td>
                                 <td class="td">{{ $list->id }}</td>
-                                <td class="td">{{ $list->vehicle->plate_number ?? null }}</td>
+                                <td class="td">{{ $list->vehicle->vehicle_model ?? null }}</td>
                                 <td class="td"><b>{{ $list->orders->sum('amount') ?? 0 }}</b> Lites</td>
                                 <td class="td">{{ $list->driver->name ?? null }}</td>
                                 <td class="td">{{ $list->main_direction->name ?? null }}</td>

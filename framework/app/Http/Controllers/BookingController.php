@@ -40,6 +40,7 @@ class BookingController extends Controller
 
                                 });
                             })
+                            ->with('vehicle')
                             ->orderBy($order, request('sort') ?? 'desc')
                             ->paginate(request('limit') ?? 15)
                         ->appends([

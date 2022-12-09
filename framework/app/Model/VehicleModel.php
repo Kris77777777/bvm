@@ -115,6 +115,11 @@ class VehicleModel extends Model
 
 		return $booked_count > 0 ? true : false;
 	}
+
+    public function getVehicleModelAttribute()
+    {
+        return $this->plate_number ." (". $this->compartments->sum('amount').")";
+    }	
 	
 	/*
     |--------------------------------------------------------------------------
