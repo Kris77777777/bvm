@@ -307,7 +307,7 @@
                                             <th>Booking ID</th>
                                             <th>Product</th>
                                             <th>Compartment - Amount</th>
-                                            <th>Customer</th>
+                                            <th>Station</th>
                                             <th>Booking</th>
                                             <th>Expected Delivery Date</th>
                                             <th>Status</th>
@@ -339,7 +339,7 @@
                                                     {{ $booking->compartment->name ?? '' }} - {{ $booking->amount ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Customer:</b>&nbsp;
-                                                    {{ $booking->booking->customer->name ?? '' }}
+                                                    {{ $booking->location->name ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Booking Date:</b>&nbsp;
                                                     {{ $booking->booking ? formatDate($booking->booking->booking_date) : '' }}
