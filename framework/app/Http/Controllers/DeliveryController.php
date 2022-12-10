@@ -89,6 +89,7 @@ class DeliveryController extends Controller
                             ->approved()
                             ->has('compartments')
                             ->notUnderMaintenance()
+                            ->availableDelivery()
                             ->get()
                             ->map(function ($vehicle) {
                                 return $vehicle->only('id', 'vehicle_model') + [
@@ -286,6 +287,7 @@ class DeliveryController extends Controller
                     }])
                     ->approved()
                     ->notUnderMaintenance($data->vehicle_id)
+                    ->availableDelivery($data->vehicle_id)
                     ->whereHas('driver')
                     ->has('compartments')
                     ->get()
