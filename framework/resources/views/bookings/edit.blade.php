@@ -41,7 +41,7 @@
                         
                         <div class="row">
                             <div class="col-md-12 mt-3 mb-3">
-                                @if(checkUserPermission($user_per, 'booking-update'))
+                                @if(checkUserPermission($user_per, 'booking-update') && !$booking->startedDelivery())
                                 <button type="submit" class="btn btn-success">@lang('fleet.save')</button>&nbsp;
                                 @endif
                                 @if(checkUserPermission($user_per, 'booking-approved'))

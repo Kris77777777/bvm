@@ -126,6 +126,31 @@ class Booking extends Model
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
     }
 
+    public function deliveries()
+    {
+        return $this->belongsToMany(Delivery::class, 'orders');
+    }
+
+    /**
+     * Check if the booking is started delivery
+     *
+     * @return boolean
+     */
+    public function startedDelivery()
+    {
+        $delivery = $this->deliveries()->first();
+        if ($delivery) {
+            return in_array($delivery->status, [
+                config('delivery.status.start_delivery'),
+                config('delivery.status.arrived_in_parking'),
+                config('delivery.status.return'),
+                config('delivery.status.completed'),
+            ]);
+        }
+
+        return false;
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Static functions
