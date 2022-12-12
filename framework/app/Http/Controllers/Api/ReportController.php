@@ -27,7 +27,7 @@ class ReportController extends ApiController
             $this->params['is_next_day'] = '';
             $deliveries = Delivery::listForDriver($this->params);
             $driver = Driver::find(auth()->user()->id);
-            $delivery_allowances = $deliveries->pluck('mission_allowance')->toArray();
+            $delivery_allowances = $deliveries->pluck('allowance')->toArray();
             $keys = array_keys($delivery_allowances);
             $delivery_allowances = array_values($delivery_allowances);
 
@@ -37,7 +37,7 @@ class ReportController extends ApiController
                 'to_date' => $this->getDateRange($this->params)['to_date'] ?? '',
                 'driver_name' => $driver->name ?? '',
                 'total_deliveries' => $deliveries->count() ?? 0,
-                'total_allowance' => currency_format($deliveries->sum('mission_allowance')) ?? 0,
+                'total_allowance' => currency_format($deliveries->sum('allowance')) ?? 0,
                 'deliveries' => $deliveries->map(function($delivery, $key) use($delivery_allowances) {
                     $orders = OrderListResource::collection($delivery->orders);
                     $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
@@ -45,7 +45,7 @@ class ReportController extends ApiController
                     return [
                         'delivery_date' => DateLib::convertDatetoString($delivery->delivery_date, 'd-m-y'),
                         'provinces' => $provinces ?? [],
-                        'mission_allowance' => currency_format($delivery->mission_allowance) ?? 0,
+                        'mission_allowance' => currency_format($delivery->allowance) ?? 0,
                         'mission_allowance_balance' => currency_format(array_sum(array_slice($delivery_allowances, 0, $key+1))) ?? 0
                     ];
                 })

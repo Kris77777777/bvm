@@ -125,7 +125,9 @@
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approved_at')</th>
                                 <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['driver-update', 'driver-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -177,6 +179,7 @@
                                         @endif
                                     @endif
                                 </td>
+                                @if(checkUserPermissionOr($user_per, ['driver-update', 'driver-delete']))
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
@@ -185,12 +188,14 @@
                                             <span class="sr-only">Toggle Dropdown</span>
                                         </button>
                                         <div class="dropdown-menu custom" role="menu">
+                                            @if(checkUserPermission($user_per, 'driver-update'))
                                             <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
                                             data-toggle="modal" data-target="#changepass" href=""
                                             title="@lang('fleet.change_password')">
                                                 <i class="fa fa-key" aria-hidden="true"
                                                 style="color:#269abc;"></i> @lang('fleet.change_password')
                                             </a>
+                                            @endif
                                             @if(checkUserPermission($user_per, 'driver-update'))
                                             <a class="dropdown-item" href="{{ url("drivers/".$row->id."/edit")}}">
                                                 <span aria-hidden="true" class="fa fa-edit"
@@ -203,19 +208,21 @@
                                                     style="color: #dd4b39"></span> @lang('fleet.delete')
                                             </a>
                                             @endif
-                                            @if($row->is_active)
-                                                <a class="dropdown-item" href="{{ url("drivers/disable/".$row->id)}}"
-                                                class="mybtn" data-toggle="tooltip"
-                                                title="@lang('fleet.disable_driver')">
-                                                    <span class="fa fa-times" aria-hidden="true"
-                                                        style="color: red;"></span> @lang('fleet.disable_driver')
-                                                </a>
-                                            @else
-                                                <a class="dropdown-item" href="{{ url("drivers/enable/".$row->id)}}"
-                                                class="mybtn" data-toggle="tooltip" title="@lang('fleet.enable_driver')">
-                                                    <span class="fa fa-check" aria-hidden="true"
-                                                        style="color: #5cb85c;"></span> @lang('fleet.enable_driver')
-                                                </a>
+                                            @if(checkUserPermission($user_per, 'driver-update'))
+                                                @if($row->is_active)
+                                                    <a class="dropdown-item" href="{{ url("drivers/disable/".$row->id)}}"
+                                                    class="mybtn" data-toggle="tooltip"
+                                                    title="@lang('fleet.disable_driver')">
+                                                        <span class="fa fa-times" aria-hidden="true"
+                                                            style="color: red;"></span> @lang('fleet.disable_driver')
+                                                    </a>
+                                                @else
+                                                    <a class="dropdown-item" href="{{ url("drivers/enable/".$row->id)}}"
+                                                    class="mybtn" data-toggle="tooltip" title="@lang('fleet.enable_driver')">
+                                                        <span class="fa fa-check" aria-hidden="true"
+                                                            style="color: #5cb85c;"></span> @lang('fleet.enable_driver')
+                                                    </a>
+                                                @endif
                                             @endif
                                         </div>
                                     </div>
@@ -223,6 +230,7 @@
                                     {!! Form::hidden("id",$row->id) !!}
                                     {!! Form::close() !!}
                                 </td>
+                                @endif
                             </tr>
                         @empty
                             <tr>
@@ -341,7 +349,8 @@
                         });
                         document.getElementById("changepass_form").reset();
                         $('#changepass').modal("hide");
-
+                        window.location.href = '/drivers';
+                    
                     }else{
                         $.confirm({
                             title: 'Message!',

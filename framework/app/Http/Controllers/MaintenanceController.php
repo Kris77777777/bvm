@@ -56,7 +56,7 @@ class MaintenanceController extends Controller
 
     public function create()
     {
-        $vehicles = VehicleModel::approved()->get();
+        $vehicles = VehicleModel::approved()->notUnderMaintenance()->get();
         $vendors = Vendor::approved()->get();
         $repair_issues = RepairIssue::approved()->get();
         $states = MaintenanceState::get();
@@ -109,7 +109,7 @@ class MaintenanceController extends Controller
         $data = Maintenance::with('maintenance_vendors')->find($id);
         if(!$data) return $this->showNotFound();
 
-        $vehicles = VehicleModel::approved()->get();
+        $vehicles = VehicleModel::approved()->notUnderMaintenance($data->vehicle_id)->get();
         $vendors = Vendor::approved()->get();
         $repair_issues = RepairIssue::approved()->get();
         $states = MaintenanceState::get();

@@ -136,7 +136,9 @@
                                 <th>@lang('fleet.created_by')</th>
                                 <th>@lang('fleet.approved_by')</th>
                                 <th>@lang('fleet.approve')</th>
+                                @if(checkUserPermissionOr($user_per, ['customer-update', 'customer-delete']))
                                 <th>@lang('fleet.action')</th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
@@ -175,6 +177,7 @@
                                         @endif
                                         @include('customers.approve')
                                     </td>
+                                    @if(checkUserPermissionOr($user_per, ['customer-update', 'customer-delete']))
                                     <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
@@ -182,13 +185,14 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-
+                                                @if(checkUserPermission($user_per, 'customer-update'))
                                                 <a class="dropdown-item" class="mybtn changepass" data-id="{{$row->id}}"
                                                 data-toggle="modal" data-target="#changepass" href="#"
                                                 title="@lang('fleet.change_password')"><i class="fa fa-key"
                                                                                             aria-hidden="true"
                                                                                             style="color:#269abc;"></i> @lang('fleet.change_password')
                                                 </a>
+                                                @endif
                                                 @if(checkUserPermission($user_per, 'customer-update'))
                                                 <a class="dropdown-item"
                                                 href="{{ url("/customers/".$row->id."/edit")}}">
@@ -211,6 +215,7 @@
 
                                         {!! Form::close() !!}
                                     </td>
+                                    @endif
                                 </tr>
                                 @empty
                                     <tr>

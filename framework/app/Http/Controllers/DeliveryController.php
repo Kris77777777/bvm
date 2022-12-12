@@ -88,14 +88,11 @@ class DeliveryController extends Controller
                             ->whereHas('driver')
                             ->approved()
                             ->has('compartments')
-                            ->doesntHave('maintenance')
-                            ->orWhereHas('maintenance', function($q) {
-                                $q->where('state_id', '<>', 1)
-                                ->approved();
-                            })
+                            ->notUnderMaintenance()
+                            ->availableDelivery()
                             ->get()
                             ->map(function ($vehicle) {
-                                return $vehicle->only('id', 'plate_number') + [
+                                return $vehicle->only('id', 'vehicle_model') + [
                                     'fuel_consumption_rate' => $vehicle->fuel_consumption_rate ?? 0,
                                     'compartments' => $vehicle->compartments->map(function ($compartment) {
                                         return $compartment->only('id', 'name', 'amount') + [
@@ -114,7 +111,8 @@ class DeliveryController extends Controller
 
         $orders = Order::with('booking', 'compartment.vehicle', 'product')
                     ->whereHas('booking', function ($q) {
-                        $q->where('status', 'approved');
+                        $q->where('status', 'approved')
+                            ->where('expect_delivery_date', '>=', date('Y-m-d'));
                     })
                     ->whereNull('delivery_id')
                     ->get()
@@ -167,11 +165,11 @@ class DeliveryController extends Controller
                 'description' => $request->description,
                 'second_driver_id'=> $request->second_driver_id,
                 'second_driver_mission_allowance' => $request->second_driver_mission_allowance ?? 0,
-                'fuel_for_mission' => $request->fuel_for_mission,
-                'mission_allowance' => $request->mission_allowance,
-                'additional_fuel_for_mission' => $request->additional_fuel_for_mission,
-                'additional_mission_allowance' => $request->additional_mission_allowance,
-                'trip_order' => $request->trip_order,
+                'fuel_for_mission' => $request->fuel_for_mission??0,
+                'mission_allowance' => $request->mission_allowance??0,
+                'additional_fuel_for_mission' => $request->additional_fuel_for_mission??0,
+                'additional_mission_allowance' => $request->additional_mission_allowance??0,
+                'trip_order' => $request->trip_order??0,
                 'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : null,
                 'seal_number' => $request->seal_number ?? '',
                 'delivery_note' => $request->delivery_note ?? '',
@@ -287,17 +285,14 @@ class DeliveryController extends Controller
         $vehicles = VehicleModel::with(['compartments' => function($q) {
                         return $q->approved();
                     }])
-                    ->doesntHave('maintenance')
-                    ->orWhereHas('maintenance', function($q) {
-                        $q->where('state_id', '<>', 1)
-                        ->approved();
-                    })
                     ->approved()
+                    ->notUnderMaintenance($data->vehicle_id)
+                    ->availableDelivery($data->vehicle_id)
                     ->whereHas('driver')
                     ->has('compartments')
                     ->get()
                     ->map(function ($vehicle) {
-                        return $vehicle->only('id', 'plate_number') + [
+                        return $vehicle->only('id', 'vehicle_model') + [
                             'compartments' => $vehicle->compartments->map(function ($compartment) {
                                 return $compartment->only('id', 'name', 'amount') + [
                                     'is_selected' => false
@@ -632,7 +627,7 @@ class DeliveryController extends Controller
             $delivery = Delivery::where('status','preparation')->find($id);
 
             if(!$delivery) {
-                return $this->showNotFound();
+                return back()->with(['error' => __('fleet.can_not_cancel_resource_in_used', ['attribute' => 'delivery'])]);
             }
 
             $delivery->update(['status'=>'canceled']);

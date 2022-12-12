@@ -148,6 +148,16 @@ class Delivery extends Model
         return $this->belongsTo(Driver::class, 'driver_id', 'id');
     }
 
+    /**
+     * Get the driver's allowance.
+     *
+     * @return string
+     */
+    public function getAllowanceAttribute()
+    {
+        return ($this->mission_allowance + $this->additional_mission_allowance);
+    }      
+
     /*
     |--------------------------------------------------------------------------
     | Scopes
@@ -174,6 +184,7 @@ class Delivery extends Model
             ->with(
                 'direction',
                 'driver',
+                'vehicle', 
                 'vehicle.compartments', 
                 'direction', 
                 'compartments', 
@@ -207,7 +218,7 @@ class Delivery extends Model
 
     public static function listForDriver($params)
     {
-        $list = self::whereIn('status', $params['status'])
+        $list = self::with('driver')->whereIn('status', $params['status'])
                 ->ownerDriver();
 
         if(filled($params['is_next_day'])) {

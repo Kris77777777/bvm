@@ -104,7 +104,9 @@
                                     <th>@lang('fleet.created_by')</th>
                                     <th>@lang('fleet.approved_by')</th>
                                     <th>@lang('fleet.approve')</th>
+                                    @if(checkUserPermissionOr($user_per, ['inspection-question-group-update', 'inspection-question-group-delete']))
                                     <th>@lang('fleet.action')</th>
+                                    @endif
                                 </tr>
                             </thead>
                             <tbody>
@@ -134,6 +136,7 @@
                                         @endif
                                         @include('inspection-question-groups.approve')
                                     </td>
+                                @if(checkUserPermissionOr($user_per, ['inspection-question-group-update', 'inspection-question-group-delete']))
                                 <td class="td">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-success dropdown-toggle"
@@ -142,7 +145,6 @@
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
-                                                @if(checkUserPermissionOr($user_per, ['inspection-question-group-update', 'inspection-question-group-delete']))
                                                     @if(checkUserPermission($user_per, 'inspection-question-group-update'))
                                                         <a class="dropdown-item" 
                                                             href="{{ url("/inspection-question-group/".$list->id."/edit") }}"> <span
@@ -163,12 +165,12 @@
 
                                                         @endif
                                                     @endif
-                                                @endif
                                             </div>
                                         </div>
 
                                         @include('inspection-question-groups.delete')
                                     </td>
+                                    @endif
                                 </tr>
                             @empty
                                 <tr>

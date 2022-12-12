@@ -118,9 +118,7 @@
                                         @endforeach
                                     </td>
                                     <td class="td">
-                                        @foreach($user->roles as $role)
-                                            <span class="badge badge-info">{{ $role->name }}</span>
-                                        @endforeach
+                                        <span class="badge badge-info">{{ $user->manager->name??'' }}</span>
                                     </td>
                                     <td class="td">{{formatDate($user->created_at) ?? ''}}</td>
                                     <td class="td">

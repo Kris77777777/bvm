@@ -51,8 +51,15 @@
                 this.selectOptions = []
                 if (this.value) {
                     this.value.map(item => {
-                        let index = this.options.findIndex(x => x.id === item)
-                        this.selectOptions.push(this.options[index])
+                        let index = this.options.findIndex(function(x) {
+                            if (x !== 'undefined') {
+                                return x.id === item;
+                            }
+                            return false;
+                        })
+                        if (index !== -1) {
+                            this.selectOptions.push(this.options[index])
+                        }
                     })
                 }
             },

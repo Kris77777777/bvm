@@ -75,7 +75,7 @@ class RoleController extends Controller
 
             DB::beginTransaction();
             $role = Role::create($request->only('name', 'description') + [
-                'enable_status' => !!$request->enable_status
+                'enable_status' => $request->get('enable_status', 0)
             ]);
 
             $role->permissions()->sync($request->permissions);
@@ -100,9 +100,16 @@ class RoleController extends Controller
 
             DB::beginTransaction();
 
-            $role = Role::where('id', '<>', 1)->where('id', $id)->first();
+            $role = Role::with('users')->where('id', '<>', 1)->where('id', $id)->first();
 
             if(!$role) return $this->fail('Role not found', 404);
+
+            $enable_status = $request->get('enable_status', false);
+            if (!$enable_status) {
+                if ($role->users->count()) {
+                    return $this->fail('Can not deactivated, role already in used.', 200);
+                }
+            }
 
             $role->permissions()->sync($request->permissions);
 
@@ -123,11 +130,16 @@ class RoleController extends Controller
         try {
             DB::beginTransaction();
 
-            $role = Role::pending()->where('id', '<>', 1)->find($id);
+            $role = Role::with('users')->where('id', '<>', 1)->find($id);
 
             if(!$role) {
                 return $this->showNotFound();
             }
+
+            if ($role->users->count()) {
+                return back()->with(['error' => __('fleet.can_not_delete_resource_in_used', ['attribute' => 'role'])]);
+            }
+
             $role->delete();
 
             DB::commit();

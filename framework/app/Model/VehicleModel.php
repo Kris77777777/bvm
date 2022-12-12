@@ -91,6 +91,35 @@ class VehicleModel extends Model
         return $q->where('is_approve', true);
 	}
 
+	public function scopeAvailableDelivery($query, $exceptId = 0)
+    {
+		$vehicleNotAvailableDelivery = $this->whereHas('deliveries', function($query) use($exceptId){
+			$query->whereNotIn('status', ['completed', 'canceled'])
+				->where('vehicle_id', '!=', $exceptId);
+		})->pluck('id');
+        
+		return $query->whereNotIn('id', $vehicleNotAvailableDelivery);
+	}	
+
+	public function scopeNotUnderMaintenance($q, $exceptId = 0)
+    {	
+        return $q->whereNotIn('id', $this->getVehicleUnderMaintenanceId($exceptId));
+	}
+
+	private function getVehicleUnderMaintenanceId($exceptId = 0) {
+		$vehiclesUnderMaintenance = $this->whereHas("maintenance", function($query){
+			$query->where('status', 'approved')
+				->where('state_id', 1); // 1: vehicle under maintenance
+		})->pluck('id');
+		$removeAtIndex =  $vehiclesUnderMaintenance->search($exceptId);
+		if (gettype($removeAtIndex) == "boolean") {
+			$removeAtIndex = -1;
+		}
+		$vehiclesUnderMaintenance->forget($removeAtIndex);
+
+		return $vehiclesUnderMaintenance;
+	}
+
 	public function scopePending($q)
     {
         return $q->where('is_approve', false);
@@ -115,6 +144,25 @@ class VehicleModel extends Model
 
 		return $booked_count > 0 ? true : false;
 	}
+
+    public function getVehicleModelAttribute()
+    {
+        return $this->plate_number ." (". $this->compartments->sum('amount').")";
+    }
+
+    public function getIsUnderMaintenanceAttribute()
+    {
+        $hasUnderMaintenance = $this
+			->maintenances()
+			->where('state_id', 1)
+			->count();
+
+		if ($hasUnderMaintenance) {
+			return true;
+		}
+
+		return false;
+    }	
 	
 	/*
     |--------------------------------------------------------------------------
@@ -172,6 +220,11 @@ class VehicleModel extends Model
         return $this->hasOne(Delivery::class, 'vehicle_id')->whereIn('status', ['start_delivery'])->orderBy('delivery_date', 'desc');
     }
 
+    public function deliveries()
+    {
+        return $this->hasMany(Delivery::class, 'vehicle_id');
+    }	
+
     function vehicle_inspections()
     {
         return $this->hasMany(VehicleInspection::class, 'vehicle_id');
@@ -197,4 +250,8 @@ class VehicleModel extends Model
         return $this->hasOne(Maintenance::class, 'vehicle_id');
     }
 
+	public function maintenances()
+    {
+        return $this->hasMany(Maintenance::class, 'vehicle_id');
+    }
 }

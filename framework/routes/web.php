@@ -1,6 +1,11 @@
 <?php
 
+use App\Model\Hyvikk;
 use App\Model\VehicleTypeModel;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 Route::get('fare', function () {
 
@@ -268,6 +273,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/{id}/confirm', 'BookingController@confirmBooking')->middleware('permission:booking-confirm');
         Route::get('/{id}/quickbooking', 'BookingController@quickBooking')->middleware('permission:booking-create');
         Route::get('/{id}/detail', 'BookingController@detail')->middleware('permission:booking-read');
+        Route::get('/{id}', 'BookingController@edit')->middleware('permission:booking-read');
         Route::get('/print_booking', 'BookingController@printBooking');
         Route::get('/print_booking/{id}','BookingController@print');
 
@@ -459,6 +465,7 @@ Route::group(['middleware' => ['lang_check', 'auth', 'officeadmin']], function (
         Route::post('/store', 'DeliveryController@store')->middleware('permission:delivery-create')->name('delivery.store');
         Route::get('/detail','DeliveryController@detail')->middleware('permission:delivery-read')->name('delivery.detail');
         Route::get('/{id}/edit', 'DeliveryController@edit')->middleware('permission:delivery-update')->name('delivery.edit');
+        Route::get('/{id}', 'DeliveryController@edit')->middleware('permission:delivery-read')->name('delivery.show');
         Route::post('{id}/update', 'DeliveryController@update')->middleware('permission:delivery-update')->name('delivery.update');
         Route::post('/{id}/confirm', 'DeliveryController@confirmDelivery')->middleware('permission:delivery-confirm')->name('delivery.confirm');
         Route::post('/{id}/approve', 'DeliveryController@approveDelivery')->middleware('permission:delivery-approve')->name('delivery.approve');

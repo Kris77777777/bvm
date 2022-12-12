@@ -199,11 +199,15 @@
                                 <td class="td">{{$row->brand ?? ''}}</td>
                                 <td class="td">{{$row->plate_number}}</td>
                                 <td class="td">
+                                    @if($row->is_under_maintenance)
+                                        <span class="badge badge-danger">@lang('fleet.maintenance_state_1')</span>      
+                                    @else
                                         @if($row->status)
                                             <span class="badge badge-warning">@lang('fleet.booked')</span>
                                         @else
                                             <span class="badge badge-info">@lang('fleet.free')</span>
                                         @endif
+                                    @endif                                   
                                     </td>
                                     <td class="td">
                                         @if($row->travel_status == 'return')
@@ -236,6 +240,7 @@
                                         @endif
                                         @include('vehicles.approve')
                                     </td>
+                                    @if(checkUserPermissionOr($user_per, ['vehicle-delete', 'vehicle-delete']))
                                     <td class="td">
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-success dropdown-toggle"
@@ -270,7 +275,7 @@
 
                                             {!! Form::close() !!}
                                         </td>
-
+                                        @endif
                                     </tr>
                                 @empty
                                     <tr>

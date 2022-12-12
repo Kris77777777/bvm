@@ -142,7 +142,7 @@
                                     <td class="td">{{ number_format($list->maintenance_vendors->sum('total_amount'),'2','.',',') }} ៛</td>
                                     <td>
                                         @if($list->state_id == 1) 
-                                            <span class="badge badge-warning">{{ $list->state->name }}</span>
+                                            <span class="badge badge-danger">{{ $list->state->name }}</span>
                                         @else 
                                             <span class="badge badge-success">{{ $list->state->name }}</span>
                                         @endif

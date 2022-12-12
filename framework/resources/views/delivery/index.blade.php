@@ -163,7 +163,7 @@
                             <th>ID</th>
                             <th style="cursor:pointer;"
                                 class="{{ getClassSorting('vehicles.plate_number', request('order'), request('sort')) }}"
-                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">Truck</th>
+                                onclick="location.href = '{{ getUrlOrderAndSort('vehicles.plate_number', request('order'), request('sort')) }}';">@lang('fleet.vehicle')</th>
                             <th>Amount</th>
                             <th>Driver</th>
                             <th>Direction</th>
@@ -171,7 +171,7 @@
                             <th>Expect Return Date</th>
                             <th>Total Orders</th>
                             <th>Status</th>
-                            @if(checkUserPermissionOr($user_per, ['delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
+                            @if(checkUserPermissionOr($user_per, ['delivery-read', 'delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
                                 <th>Action</th>
                             @endif
                         </tr>
@@ -184,7 +184,7 @@
                                 </td>
                                 <td class="td">{{ $data->firstItem() + $key }}</td>
                                 <td class="td">{{ $list->id }}</td>
-                                <td class="td">{{ $list->vehicle->plate_number ?? null }}</td>
+                                <td class="td">{{ $list->vehicle->vehicle_model ?? null }}</td>
                                 <td class="td"><b>{{ $list->orders->sum('amount') ?? 0 }}</b> Lites</td>
                                 <td class="td">{{ $list->driver->name ?? null }}</td>
                                 <td class="td">{{ $list->main_direction->name ?? null }}</td>
@@ -208,7 +208,7 @@
                                 @endswitch
                                         " class="td">{{ str_replace('_', ' ', $list->status) }}
                                 </td>
-                                @if(checkUserPermissionOr($user_per, ['delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
+                                @if(checkUserPermissionOr($user_per, ['delivery-read', 'delivery-update', 'delivery-approve', 'delivery-confirm', 'delivery-cancel', 'delivery-start']))
                                 <td class="td">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-success dropdown-toggle"
@@ -229,6 +229,15 @@
                                                         @lang('fleet.detail')
                                                     @endif
                                                 </a>
+                                            @elseif(checkUserPermission($user_per, 'delivery-read'))
+                                                @if($list->status != 'preparation')
+                                                <a href="{{url('delivery/'.$list->id)}}"
+                                                    class="dropdown-item">
+                                                    <span class="fa fa-info-circle" aria-hidden="true"
+                                                        style="color:#275380"></span>
+                                                    @lang('fleet.detail')
+                                                </a>
+                                                @endif
                                             @endif
                                             @if($list->status == 'preparation')
                                                 @if(checkUserPermission($user_per, 'delivery-approve'))
@@ -298,7 +307,7 @@
                                             <th>Booking ID</th>
                                             <th>Product</th>
                                             <th>Compartment - Amount</th>
-                                            <th>Customer</th>
+                                            <th>Station</th>
                                             <th>Booking</th>
                                             <th>Expected Delivery Date</th>
                                             <th>Status</th>
@@ -330,7 +339,7 @@
                                                     {{ $booking->compartment->name ?? '' }} - {{ $booking->amount ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Customer:</b>&nbsp;
-                                                    {{ $booking->booking->customer->name ?? '' }}
+                                                    {{ $booking->location->name ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Booking Date:</b>&nbsp;
                                                     {{ $booking->booking ? formatDate($booking->booking->booking_date) : '' }}
