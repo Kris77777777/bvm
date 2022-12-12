@@ -147,7 +147,6 @@
                                         <input type="checkbox" class="main-module-permission" data-main-module="{{$key}}" id="module{{$key}}" @click="checkModule('{{$key}}')" value="{{$key}}">
                                         <label for="module{{$key}}"><span></span></label>
                                         <span class="text-success" style="text-transform: capitalize">{{str_replace('-', ' ', $key)}}:</span>
-                                        {{--                <span class="text-warning" style="text-transform: capitalize">{{ implode(', ', array_column($permission, 'action')) }}</span>--}}
                                         <ul class="list-unstyled list-permission-actions">
                                             @foreach($items as $item)
                                                 <li class="checkbox-inline">

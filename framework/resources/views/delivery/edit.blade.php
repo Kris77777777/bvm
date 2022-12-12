@@ -10,7 +10,7 @@
     <li class="breadcrumb-item active">@lang('fleet.edit') @lang('fleet.delivery')</li>
 @endsection
 @section('content')
-    @if(checkUserPermission($user_per, 'vehicles-&-compartments-availability-status-read'))
+    @if(checkUserPermission($user_per, 'vehicles-compartments-availability-status-read'))
         <div class="row">
             <div class="col-md-12">
                 <div class="card card-success @if(!request('show_collapsed_vehicle')) collapsed-card @endif">
