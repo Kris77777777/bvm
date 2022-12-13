@@ -45,9 +45,7 @@ class DeliveryController extends ApiController
         try {
             $delivery = Delivery::with('direction')
                     ->with(['orders' => function($q) {
-                        $q->orderBy('distance', 'asc')
-                            ->groupBy('customer_location_id')
-                            ->get();
+                        $q->groupBy('customer_location_id')->get();
                     }])
                     ->whereIn('status', [config('delivery.status.confirmed'), config('delivery.status.start_delivery')])
                     ->withCount('orders')
