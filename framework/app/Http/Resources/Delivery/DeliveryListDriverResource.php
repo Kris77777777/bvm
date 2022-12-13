@@ -31,9 +31,13 @@ class DeliveryListDriverResource extends JsonResource
         }
 
         $total_mission_allowance = $this->mission_allowance + $this->additional_mission_allowance;
-        if (auth()->user()->id == $this->second_driver->id) {
-            $total_mission_allowance = $this->second_driver_mission_allowance;
+        
+        if ($this->second_driver && auth()->user()) {
+            if (auth()->user()->id == $this->second_driver->id) {
+                $total_mission_allowance = $this->second_driver_mission_allowance;
+            }
         }
+
         $total_fuel_for_mission = $this->fuel_for_mission + $this->additional_fuel_for_mission;
 
         return $this->only(
