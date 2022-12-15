@@ -145,7 +145,7 @@
                                                             @lang('fleet.detail')                                                        
                                                         </a>
                                                     @endif
-                                                    @if(checkUserPermission($user_per, 'booking-cancel') && $list->status != 'cancelled')
+                                                    @if(checkUserPermission($user_per, 'booking-cancel') && $list->status != 'cancelled' && !$list->startedDelivery())
                                                         <a class="dropdown-item" 
                                                             data-toggle="modal" 
                                                             href="#"

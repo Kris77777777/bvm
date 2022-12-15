@@ -21,9 +21,7 @@ class DriverAuthController extends ApiController
         try {
             $exit_phone_number = Driver::checkExistPhoneNumber($request);
             if(!$exit_phone_number) {
-                return self::fail(__('validation.not_exist', [
-                    'attribute' => __('fleet.phone')
-                ]));
+                return self::fail(__('validation.phone_password_incorrect'));
             }
 
             $approved_phone_number = Driver::checkApprovedPhoneNumber($request);

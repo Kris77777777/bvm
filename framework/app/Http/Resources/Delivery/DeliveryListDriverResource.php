@@ -22,20 +22,22 @@ class DeliveryListDriverResource extends JsonResource
         $orders = OrderListResource::collection($this->orders);
         $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
         $distance = collect(json_decode(json_encode($orders)))->sum('distance');
-        $first_delivery = Delivery::where('status', '=', config('delivery.status.confirmed'))
+        $first_delivery = Delivery::whereIn('status', [config('delivery.status.confirmed'), config('delivery.status.start_delivery')])
                 ->ownerDriver()->first();
-        if($first_delivery && $first_delivery->id == $this->id && $first_delivery->status == config('delivery.status.confirmed')) {
-            $is_visible = true;
-        }
-
-        if($first_delivery && $first_delivery->id == $this->id && $first_delivery->status == config('delivery.status.start_delivery')) {
-            $is_visible = true;
+        if($first_delivery) {
+            if ($first_delivery->id == $this->id) {
+                $is_visible = true;
+            }
         }
 
         $total_mission_allowance = $this->mission_allowance + $this->additional_mission_allowance;
-        if (auth()->user()->id == $this->second_driver->id) {
-            $total_mission_allowance = $this->second_driver_mission_allowance;
+        
+        if ($this->second_driver && auth()->user()) {
+            if (auth()->user()->id == $this->second_driver->id) {
+                $total_mission_allowance = $this->second_driver_mission_allowance;
+            }
         }
+
         $total_fuel_for_mission = $this->fuel_for_mission + $this->additional_fuel_for_mission;
 
         return $this->only(

@@ -160,7 +160,7 @@ class PermissionTableSeeder extends Seeder
             [
                 'sort' => 230, //24
                 'category' => 'Vehicle Management',
-                'slug' => 'vehicles-&-compartments-availability-status',
+                'slug' => 'vehicles-compartments-availability-status',
                 'enable_status' => 1,
             ],
             [
@@ -322,7 +322,7 @@ class PermissionTableSeeder extends Seeder
         Module::find(21)->actions()->sync([1,2,4,8,10,13]);//Product inventory
         Module::find(22)->actions()->sync([15,16,18,19]);//notification
         Module::find(23)->actions()->sync([1]);//product-stock-qty-status
-        Module::find(24)->actions()->sync([1]);//vehicles-&-compartments-availability-status
+        Module::find(24)->actions()->sync([1]);//vehicles-compartments-availability-status
         Module::find(25)->actions()->sync([1, 2, 3, 4,9]); //Station type
         Module::find(26)->actions()->sync([1, 2, 4, 9, 13]); // Product reserve history
         Module::find(27)->actions()->sync([1, 2, 3, 4, 9]); // Compartment
