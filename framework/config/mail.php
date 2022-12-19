@@ -3,13 +3,13 @@
 // save your email config here:
 return array(
 	"driver" => env('MAIL_DRIVER', 'smtp'),
-	"host" => env('MAIL_HOST', 'smtp.mailgun.org'),
-	"port" => env('MAIL_PORT', 465), // YOUR_MAIL_PORT
+	"host" => env('MAIL_HOST', 'smtp.gmail.com'),
+	"port" => env('MAIL_PORT', 465),
 	"from" => array(
-		"address" => "codingadev@gmail.com", // FROM_EMAIL_ADDRESS
-		"name" => env('MAIL_FROM_NAME', 'BVM'), // FROM_USERNAME
+		"address" => env("MAIL_FROM_ADDRESS", "noreply.codingate@gmail.com"),
+		"name" => env('MAIL_FROM_NAME', 'BVM'),
 	),
-	"username" => env('MAIL_USERNAME', 'codingadev@gmail.com'),
-	"password" => env('MAIL_PASSWORD', 'Dev12345678'),
-	"encryption" => env('MAIL_ENCRYPTION', 'ssl'), // E.G.: SSL/TLS/...
+	"username" => env('MAIL_USERNAME', 'noreply.codingate@gmail.com'),
+	"password" => env('MAIL_PASSWORD', 'gbejauqyqnxgzhfr'),
+	"encryption" => env('MAIL_ENCRYPTION', 'ssl'),
 );
