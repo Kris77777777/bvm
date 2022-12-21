@@ -169,6 +169,8 @@ new Vue({
                     return can_select;
                 }
 
+                if(this.data.delivery_date && order.expect_delivery_date != this.data.delivery_date) return false;
+
                 return true;
             });
         },
