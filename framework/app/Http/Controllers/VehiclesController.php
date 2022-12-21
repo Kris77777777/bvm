@@ -2,14 +2,9 @@
 
 namespace App\Http\Controllers;
 use DB;
-use Auth;
-use Input;
-use Redirect;
-// use App\Model\AcquisitionModel;
 use Carbon\Carbon;
 use App\Model\User;
 use App\Model\Media;
-// use App\Model\InsuranceModel;
 use App\Core\DateLib;
 use App\Model\Driver;
 use App\Core\MediaLib;
@@ -17,7 +12,6 @@ use App\Model\Delivery;
 use App\Model\FuelModel;
 use App\Model\Compartment;
 use App\Model\VehicleModel;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Model\DriverLogsModel;
 use App\Model\NotificationUser;
@@ -25,12 +19,7 @@ use App\Model\VehicleTypeModel;
 use League\Flysystem\Exception;
 use App\Model\VehicleGroupModel;
 use App\Model\DriverVehicleModel;
-use App\Model\VehicleReviewModel;
 use App\Model\ServiceReminderModel;
-use App\Http\Requests\VehicleRequest;
-use App\Http\Requests\InsuranceRequest;
-use Illuminate\Support\Facades\Validator;
-use App\Http\Requests\VehiclReviewRequest;
 use App\Http\Requests\Vehicle\StoreVehicleRequest;
 
 class VehiclesController extends Controller {
@@ -43,6 +32,7 @@ class VehiclesController extends Controller {
 
         $type = request()->type;
 		$total_load = request()->total_load;
+        $code = request()->code;
 		$plate_number = request()->plate_number;
 		$brand = request()->brand;
         $status = filled(request()->status) ? (request()->status == 'approved' ? true : false) : '';
@@ -53,6 +43,9 @@ class VehiclesController extends Controller {
         $q = VehicleModel::with('compartments', 'maintenances')->where('deleted_at', null)
             ->when(filled($plate_number), function ($q) use ($plate_number){
                 $q->where('plate_number', 'LIKE', '%' . $plate_number . '%');
+			})
+            ->when(filled($code), function ($q) use ($code){
+                $q->where('code', 'LIKE', '%' . $code . '%');
 			})
 			->when(filled($type), function ($q) use ($type){
                 $q->where('vehicle_type', $type);
@@ -162,6 +155,7 @@ class VehiclesController extends Controller {
 			
             $vehicle->update([
                 'brand' => $request->brand,
+                'code' => $request->code,
                 'vehicle_type' => $request->vehicle_type,
                 'model' => $request->model,
                 'vehicle_made_year' => $request->vehicle_made_year ?? null,
@@ -242,6 +236,7 @@ class VehiclesController extends Controller {
 			\DB::beginTransaction();
             $vehicle = VehicleModel::create([
                 'brand' => $request->brand,
+                'code' => $request->code,
                 'vehicle_type' => $request->vehicle_type,
                 'model' => $request->model,
                 'vehicle_made_year' => $request->vehicle_made_year ?? null,

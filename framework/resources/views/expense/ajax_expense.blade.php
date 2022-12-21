@@ -4,6 +4,7 @@
 
       <th>@lang('fleet.make')</th>
       <th>@lang('fleet.model')</th>
+      <th>@lang('fleet.code')</th>
       <th>@lang('fleet.licensePlate')</th>
       <th>@lang('fleet.expenseType')</th>
       <th>@lang('fleet.vendor')</th>
@@ -20,6 +21,7 @@
       <td>{{$row->vehicle->make}}</td>
 
       <td>{{$row->vehicle->model}}</td>
+      <td>{{$row->vehicle->code}}</td>
       <td>{{$row->vehicle->license_plate}}</td>
       <td>
         @if($row->type == "s")

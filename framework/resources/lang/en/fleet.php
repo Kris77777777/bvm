@@ -31,6 +31,7 @@ return [
 	'vehicle_types' => 'Vehicle Types',
 	'add_udf' => 'Add User defined field',
 	'select_vendor' => 'Select Vendor',
+	'code' => 'Vehicle Registration ID',
 	'view_vehicle_inspection' => 'View Vehicle Inspection',
 	'edit_vehicle_inspection' => 'Edit Vehicle Inspection',
 	'add_vehicle_inspection' => 'Add Vehicle Inspection',

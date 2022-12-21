@@ -168,6 +168,9 @@
                                     class="{{ getClassSorting('color', request('order'), request('sort')) }}"
                                     onclick="location.href = '{{ getUrlOrderAndSort('color', request('order'), request('sort')) }}';">@lang('fleet.brands')</th>
                                 <th  style="cursor:pointer;"
+                                    class="{{ getClassSorting('code', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('code', request('order'), request('sort')) }}';">@lang('fleet.code')</th>
+                                <th  style="cursor:pointer;"
                                     class="{{ getClassSorting('plate_number', request('order'), request('sort')) }}"
                                     onclick="location.href = '{{ getUrlOrderAndSort('plate_number', request('order'), request('sort')) }}';">@lang('fleet.licensePlate')</th>
                                 <th>@lang('fleet.booking_status')</th>
@@ -197,6 +200,7 @@
                                         @endif
                                 </td>
                                 <td class="td">{{$row->brand ?? ''}}</td>
+                                <td class="td">{{$row->code ?? ''}}</td>
                                 <td class="td">{{$row->plate_number}}</td>
                                 <td class="td">
                                     @if($row->is_under_maintenance)

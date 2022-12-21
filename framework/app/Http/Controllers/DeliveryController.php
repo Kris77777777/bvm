@@ -229,7 +229,7 @@ class DeliveryController extends Controller
 
             // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
 
-            if(!isset($direction_id) && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
+            if(count($request->selected_orders) < 1 && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
             if(isset($direction_id)) {
                 $delivery->update(['direction_id' => $direction_id]);
             }
@@ -444,6 +444,7 @@ class DeliveryController extends Controller
             }
 
             // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
+            if(count($request->selected_orders) < 1 && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
 
             $delivery->update([
                 'vehicle_id' => $request->vehicle_id,

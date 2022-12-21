@@ -15,6 +15,7 @@ import MultiFileUploader from '../components/MultiFileUploader';
     data: {
         data:{
             brand: '',
+            code: '',
             vehicle_type: '',
             model: '',
             vehicle_made_year: '',
