@@ -154,7 +154,7 @@ class DeliveryController extends Controller
     {
         try {
             DB::BeginTransaction();
-            $vehicle = VehicleModel::where('id', $request->vehicle_id)->first();
+            // $vehicle = VehicleModel::where('id', $request->vehicle_id)->first();
 
             $delivery = Delivery::create([
                 'vehicle_id' => $request->vehicle_id,
@@ -229,8 +229,11 @@ class DeliveryController extends Controller
 
             // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
 
-            $delivery->update(['direction_id' => $direction_id]);
-
+            if(!isset($direction_id) && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
+            if(isset($direction_id)) {
+                $delivery->update(['direction_id' => $direction_id]);
+            }
+    
             $delivery->trackings()->create([
                 'user_id' => auth()->user()->id,
                 'user_type' => User::class,

@@ -139,6 +139,8 @@ new Vue({
             filtered_orders() {
                 return this.orders.filter(order => {
                     // if(this.data.direction_id && order.main_direction_id != this.data.direction_id) return false;
+                    if(this.data.delivery_date && order.expect_delivery_date != this.data.delivery_date) return false;
+
                     if(!this.selected_track_info) {
                         this.data.vehicle_id = ''
                     }
@@ -157,8 +159,6 @@ new Vue({
     
                         return can_select;
                     }
-    
-                    if(this.data.delivery_date && order.expect_delivery_date != this.data.delivery_date) return false;
 
                     return true;
                 });
