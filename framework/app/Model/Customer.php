@@ -20,6 +20,7 @@ class Customer extends Authenticatable
 
     protected $fillable = [
         'name', 
+        'name_kh', 
         'email', 
         'password',
         'phone_number',

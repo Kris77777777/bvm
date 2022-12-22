@@ -398,6 +398,8 @@ return [
 	'save' => 'Save',
 	'change_details' => 'Change Details',
 	'name' => 'Name',
+	'name_en' => 'Name EN',
+	'name_kh' => 'Name KH',
 	'volume' => 'Stock',
 	'email' => 'Email Address',
 	'password' => 'Password',
