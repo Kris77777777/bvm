@@ -29,6 +29,7 @@ mix.js('resources/assets/js/app.js', 'dist/js')
     .js('resources/assets/js/product/create.js','dist/js/product')
     .js('resources/assets/js/booking/create.js','dist/js/booking')
     .js('resources/assets/js/booking/edit.js','dist/js/booking')
+    .js('resources/assets/js/booking/index.js','dist/js/booking')
     .js('resources/assets/js/customer_location/create.js','dist/js/customer_location')
     .js('resources/assets/js/customer_location/edit.js','dist/js/customer_location')
     //Delivery
