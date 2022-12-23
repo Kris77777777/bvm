@@ -116,6 +116,7 @@
     <tr>
       <th>@lang('fleet.make')</th>
       <th>@lang('fleet.model')</th>
+      <th>@lang('fleet.code')</th>
       <th>@lang('fleet.licensePlate')</th>
       <th>@lang('fleet.incomeType')</th>
       <th>@lang('fleet.date')</th>
@@ -135,6 +136,11 @@
       <td>
         @if($row->vehicle_id != null)
         {{$row->vehicle->model}}
+        @endif
+      </td>
+      <td>
+        @if($row->vehicle_id != null)
+        {{$row->vehicle->code}}
         @endif
       </td>
       <td>

@@ -17,7 +17,6 @@ use App\Model\Compartment;
 use App\Model\VehicleModel;
 use Illuminate\Http\Request;
 use App\Core\NotificationLib;
-use App\Model\CustomerLocation;
 use App\Model\NotificationUser;
 use App\Model\ProductInventoryTracking;
 use App\Http\Resources\Station\ListAllStationResource;
@@ -29,22 +28,28 @@ class BookingController extends Controller
     public function index()
     {
         $only_columns = ['bookings.id','customers.name'];
+        $from_date = request('from_date') ?? '';
+        $to_date = request('to_date') ?? '';
 
         $order = in_array(request('order'), $only_columns) ? request('order') : 'bookings.created_at';
 
         $data = Booking::select('bookings.*', 'bookings.id as id')
                             ->join('customers', 'customers.id', 'bookings.customer_id', 'vehicle')
-                            ->when(filled(request('search')), function ($q) {
+                            ->when(filled(request('name')), function ($q) {
                                 $q->whereHas('customer', function ($query) {
-                                    $query->where('name','LIKE', '%' . request()->get('search') . '%');
-
+                                    $query->where('name','LIKE', '%' . request()->get('name') . '%');
                                 });
                             })
+                            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                                 $q->whereBetween('booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+                             })
                             ->with('vehicle')
                             ->orderBy($order, request('sort') ?? 'desc')
                             ->paginate(request('limit') ?? 15)
                         ->appends([
-                            'search' => request('search'),
+                            'name' => request('name'),
+                            'from_date' => $from_date,
+                            'to_date' => $to_date,
                             'sort' => request('sort'),
                             'order' => request('order'),
                         ]);
@@ -60,11 +65,13 @@ class BookingController extends Controller
                                 ->get();
 
         $products = Product::getProductInventory();
+        $query_string = request()->input();
 
         return view('bookings.index',compact(
                 'data', 
                 'vehicles', 
-                'products'
+                'products',
+                'query_string'
             ));
     }
 

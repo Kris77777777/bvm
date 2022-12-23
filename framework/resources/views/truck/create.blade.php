@@ -129,6 +129,13 @@
                                         </div>
                                     </div>
 
+                                    <div class="form-group">
+                                        {!! Form::label('code', __('fleet.code'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>
+
+                                        <div class="col-xs-6">
+                                            {!! Form::text('code', null,['class' => 'form-control','required']) !!}
+                                        </div>
+                                    </div>
 
                                     <div class="form-group">
                                         {!! Form::label('year', __('fleet.year'), ['class' => 'col-xs-5 control-label']) !!}<b style="color: red">*</b>

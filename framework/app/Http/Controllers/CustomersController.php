@@ -13,20 +13,13 @@ use App\Model\Village;
 use App\Model\Customer;
 use App\Model\District;
 use App\Model\Province;
-use App\Model\Direction;
 use App\Model\SubCustomer;
 use Illuminate\Http\Request;
 use App\Model\CustomerCategory;
 use App\Model\CustomerLocation;
-use App\Rules\UniqueCustomerNo;
 use League\Flysystem\Exception;
-use App\Rules\UniqueCustomerNoEdit;
-use App\Model\CustomerLocationDirection;
-use PhpParser\Node\Scalar\MagicConst\Dir;
 use App\Model\CustomerAdditionalInformation;
-use App\Http\Requests\Customers as CustomerRequest;
 use App\Http\Requests\Customer\StoreCustomerRequest;
-use App\Http\Resources\Customer\CustomerMobileResource as CustomerList;
 
 class CustomersController extends Controller {
 
@@ -37,6 +30,7 @@ class CustomersController extends Controller {
         $order = in_array(request('order'), $only_columns) ? request('order') : 'created_at';
 
 		$name = request()->name;
+		$name_kh = request()->name_kh;
 		$approved_by = request()->approved_by;
 		$province = request()->province;
 		$phone_number = request()->phone;
@@ -47,6 +41,10 @@ class CustomersController extends Controller {
         $q = Customer::where('deleted_at', null)
             ->when(filled($name), function ($q) use ($name){
 				$q->where('name','LIKE', '%' . $name . '%');
+
+			})
+            ->when(filled($name_kh), function ($q) use ($name_kh){
+				$q->where('name_kh','LIKE', '%' . $name_kh . '%');
 
 			})
 			->when(filled($phone_number), function($q) use ($phone_number){
@@ -61,7 +59,7 @@ class CustomersController extends Controller {
 			->when(filled($province), function($q) use ($province){
 				$q->where('province_id', $province);
 			})
-			->orderBy($order ?? created_at, request('sort') ?? 'desc');
+			->orderBy($order ?? 'created_at', request('sort') ?? 'desc');
 
 		$data['data'] = $q
 			->with('province')
@@ -109,6 +107,7 @@ class CustomersController extends Controller {
 			DB::beginTransaction();
 			$customer = Customer::create([
 				"name"                 => $request->entity_name ? $request->entity_name : $request->first_name . " " . $request->last_name,
+				"name_kh"              => $request->entity_name_kh ? $request->entity_name_kh : $request->first_name_kh . " " . $request->last_name_kh,
 				"email"                => $request->email,
 				"password"             => bcrypt($request->password),
 				"phone_number"         => $request->phone_number,
@@ -237,8 +236,14 @@ class CustomersController extends Controller {
 			$name = explode(' ', $data->name);
 			$data['first_name'] = $name ? $name[0] : '';
 			$data['last_name'] = $name ? $name[1] : '';
+			
+			$data->name_kh = $data->name_kh." ";
+			$name_kh = explode(' ', $data->name_kh);
+			$data['first_name_kh'] = $name_kh ? $name_kh[0] : '';
+			$data['last_name_kh'] = $name_kh ? $name_kh[1] : '';
 		}else {
 			$data['entity_name'] = $data->name;
+			$data['entity_name_kh'] = $data->name_kh;
 		}
 		$data->image = asset($data->image);
 		$data['phone_numbers'] = CustomerAdditionalInformation::where('customer_id', $id)->where('type', 'phone')->get();
@@ -274,6 +279,7 @@ class CustomersController extends Controller {
 
 			$result = $customer->update([
 				"name"                 => $request->entity_name ? $request->entity_name : $request->first_name . " " . $request->last_name,
+				"name_kh"              => $request->entity_name_kh ? $request->entity_name_kh : $request->first_name_kh . " " . $request->last_name_kh,
 				"email"                => $request->email,
 				"password"             => bcrypt($request->password),
 				"phone_number"         => $request->phone_number,

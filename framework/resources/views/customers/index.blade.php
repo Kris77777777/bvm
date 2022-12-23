@@ -126,7 +126,10 @@
                                 <th>@lang('fleet.image')</th>
                                 <th style="cursor:pointer;"
                                     class="{{ getClassSorting('name', request('order'), request('sort')) }}"
-                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name')</th>
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name', request('order'), request('sort')) }}';">@lang('fleet.name_en')</th>
+                                <th style="cursor:pointer;"
+                                    class="{{ getClassSorting('name_kh', request('order'), request('sort')) }}"
+                                    onclick="location.href = '{{ getUrlOrderAndSort('name_kh', request('order'), request('sort')) }}';">@lang('fleet.name_kh')</th>
                                 <th>@lang('fleet.customer_no')</th>
                                 <th>@lang('fleet.customer_type')</th>
                                 <th>@lang('fleet.email')</th>
@@ -147,6 +150,7 @@
                                     <td class="td">{{ $data->firstItem() + $index}}</td>
                                     <td><img src="{{ $row->image ? asset($row->image) : asset('img/no-user.jpg') }}" alt="" height="70px" width="70px"></td>
                                     <td class="td">{{$row->name ?? ""}}</td>
+                                    <td class="td">{{$row->name_kh ?? ""}}</td>
                                     <td class="td">{{$row->customer_no ?? ""}}</td>
                                     <td class="td">
                                         @if($row->customer_type == 'individual_customer')

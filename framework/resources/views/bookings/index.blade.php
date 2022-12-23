@@ -15,7 +15,7 @@
     
     @include('bookings.head_status')
 
-    <div class="row">
+    <div class="row" id="booking">
         <div class="col-md-12">
             <div class="card card-success">
                 <div class="card-header">
@@ -42,24 +42,38 @@
                                     </h3>
                                 </div>
                                 <div class="card-body table-responsive" 
-                                    style="@if(request('name') || request('approved_by') || request('question_group')) display: block; @else display: none @endif">
+                                    style="@if(request('name') || request('from_date') || request('to_date') || request('approved_by') || request('question_group')) display: block; @else display: none @endif">
                                     <form action="/booking" method="get">
                                         <div class="row form-group">
-                                            <div class="col-md-4">
+                                            <div class="col-md-6">
                                                 <label for="name">@lang('fleet.name')</label>
                                                 <input type="text" 
                                                         id="name" 
                                                         name="name" 
                                                         placeholder="Search by name"
+                                                        v-model="name"
                                                         value="{{ request()->name }}" 
                                                         class="form-control"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label>
+                                                    From Date - To Date
+                                                </label>
+                                                <date-picker
+                                                    v-model="daterange"
+                                                    value-type="YYYY-MM-DD"
+                                                    range
+                                                ></date-picker>
                                             </div>
                                         </div>
                                         <div class="row mb-2">
                                             <div class="col-md-12">
                                                 <div class="input-group">
                                                     <div class="input-group-append">
-                                                        <button class="btn btn-success" type="submit" title="Search" style="border-radius: 3px">
+                                                        <button class="btn btn-success" 
+                                                            type="button"
+                                                            @click="filter"
+                                                            style="border-radius: 3px">
                                                             <i class="fa fa-search"></i>
                                                             <span>Search</span>
                                                         </button>&nbsp;
@@ -188,6 +202,12 @@
 @endsection
 
 @section("script")
+    <script>
+        var query_string = <?php echo json_encode($query_string) ?>
+    </script>
+    <script src="{{ asset('assets/js/moment.js') }}"></script>
+    <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/booking/index.js')) }}"></script>
     <script>
         $('.select2').select2({
             width: '100%'

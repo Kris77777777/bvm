@@ -33,11 +33,11 @@
 
 <div class="row form-group">
     <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-        <label for="first_name">First Name<span style="color: red">*</span></label>
+        <label for="first_name">First Name EN<span style="color: red">*</span></label>
         <input type="text" 
             id="first_name"
             class="form-control"
-            data-vv-as="First Name"
+            data-vv-as="First Name EN"
             v-model="data.first_name"
             name="first_name"
             v-validate="'required|alpha'"/>
@@ -46,11 +46,11 @@
     </div>
 
     <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
-        <label for="last_name">Last Name<span style="color: red">*</span></label>
+        <label for="last_name">Last Name EN<span style="color: red">*</span></label>
         <input type="text" 
             id="last_name"
             class="form-control"
-            data-vv-as="Last Name"
+            data-vv-as="Last Name EN"
             v-model="data.last_name"
             name="last_name"
             v-validate="'required|alpha'"/>
@@ -60,17 +60,32 @@
 
     <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
         <span >
-        <label for="entity_name">Entity Name<span style="color: red">*</span></label>
+        <label for="entity_name">Entity Name EN<span style="color: red">*</span></label>
         <input type="text" 
             id="entity_name"
             class="form-control"
-            data-vv-as="Entity Name"
+            data-vv-as="Entity Name EN"
             v-model="data.entity_name"
             name="entity_name"
             v-validate="'required'"/>
         </span>
 
         <span class="text-danger"> @{{errors.first('entity_name')}} </span>  
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
+        <span >
+        <label for="entity_name_kh">Entity Name KH<span style="color: red">*</span></label>
+        <input type="text" 
+            id="entity_name_kh"
+            class="form-control"
+            data-vv-as="Entity Name KH"
+            v-model="data.entity_name_kh"
+            name="entity_name_kh"
+            v-validate="'required'"/>
+        </span>
+
+        <span class="text-danger"> @{{errors.first('entity_name_kh')}} </span>  
     </div>
 
     <div class="col-md-4" v-if="data.customer_type == 'entity_customer'">
@@ -104,6 +119,32 @@
         </div>
 
         <span class="text-danger"> @{{errors.first('phone_number')}} </span>
+    </div>
+    
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="first_name_kh">First Name KH<span style="color: red">*</span></label>
+        <input type="text" 
+            id="first_name_kh"
+            class="form-control"
+            data-vv-as="First Name KH"
+            v-model="data.first_name_kh"
+            name="first_name_kh"
+            v-validate="'required|alpha'"/>
+
+        <span class="text-danger"> @{{errors.first('first_name_kh')}} </span>
+    </div>
+
+    <div class="col-md-4" v-if="data.customer_type == 'individual_customer'">
+        <label for="last_name_kh">Last Name KH<span style="color: red">*</span></label>
+        <input type="text" 
+            id="last_name_kh"
+            class="form-control"
+            data-vv-as="Last Name KH"
+            v-model="data.last_name_kh"
+            name="last_name_kh"
+            v-validate="'required|alpha'"/>
+
+        <span class="text-danger"> @{{errors.first('last_name_kh')}} </span>
     </div>
 
     <div class="col-md-4" v-if="data.customer_type">

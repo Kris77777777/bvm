@@ -33,6 +33,19 @@
 
 <div class="row form-group">
     <div class="col-md-6" v-if="data.vehicle_type">
+        <label for="code">Vehicle Registration ID<span style="color: red">*</span></label>
+        <input type="text" 
+            id="code"
+            class="form-control"
+            data-vv-as="Vehicle Registration ID"
+            v-model="data.code"
+            name="code"
+            v-validate="'required'"/>
+
+        <span class="text-danger"> @{{errors.first('code')}} </span>
+    </div>
+
+    <div class="col-md-6" v-if="data.vehicle_type">
         <label for="brand">Brand Name<span style="color: red">*</span></label>
         <input type="text" 
             id="brand"

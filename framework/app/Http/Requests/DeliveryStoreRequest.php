@@ -11,7 +11,8 @@ class DeliveryStoreRequest extends DefaultFormRequest
 	public function rules() {
         $rules = [
             'vehicle_id' => 'required',
-            'selected_orders' => 'required|array',
+            // 'selected_orders' => 'required|array',
+            'selected_orders' => 'array',
             'delivery_date' => 'required',
             'driver_id' => 'required',
         ];

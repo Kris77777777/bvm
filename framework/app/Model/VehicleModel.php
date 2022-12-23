@@ -17,6 +17,7 @@ class VehicleModel extends Model
 	protected $metaTable = 'vehicles_meta'; //optional.
 	protected $fillable = [
 		'brand',
+		'code',
 		'vehicle_type',
 		'model',
 		'vehicle_made_year',
