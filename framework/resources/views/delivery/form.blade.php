@@ -169,6 +169,34 @@
 
         <span class="text-danger"> @{{errors.first('additional_fuel_for_mission')}} </span>
     </div>
+    
+    <div class="col-md-6">
+        <label class="form-label" for="fuel_for_in_city">Fuel for In-city</label>
+        <input type="number" 
+                id="fuel_for_in_city"
+                class="form-control"
+                data-vv-as="Fuel for In-city"
+                v-model="data.fuel_for_in_city"
+                min="0"
+                name="fuel_for_in_city"
+                v-validate="'numeric'">
+
+        <span class="text-danger"> @{{errors.first('fuel_for_in_city')}} </span>
+    </div>
+    
+    <div class="col-md-6">
+        <label class="form-label" for="fuel_for_pumping">Fuel for Pumping</label>
+        <input type="number" 
+                id="fuel_for_pumping"
+                class="form-control"
+                data-vv-as="Fuel for Pumping"
+                v-model="data.fuel_for_pumping"
+                min="0"
+                name="fuel_for_pumping"
+                v-validate="'numeric'">
+
+        <span class="text-danger"> @{{errors.first('fuel_for_pumping')}} </span>
+    </div>
 
     <div class="col-md-6">
         <label class="form-label" for="product">Product

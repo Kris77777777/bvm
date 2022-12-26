@@ -168,6 +168,8 @@ class DeliveryController extends Controller
                 'fuel_for_mission' => $request->fuel_for_mission??0,
                 'mission_allowance' => $request->mission_allowance??0,
                 'additional_fuel_for_mission' => $request->additional_fuel_for_mission??0,
+                'fuel_for_in_city' => $request->fuel_for_in_city??0,
+                'fuel_for_pumping' => $request->fuel_for_pumping??0,
                 'additional_mission_allowance' => $request->additional_mission_allowance??0,
                 'trip_order' => $request->trip_order??0,
                 'expect_complete_delivery_date' => checkValidDate($request->expect_complete_delivery_date) ? DateLib::convertDateFromString($request->expect_complete_delivery_date) : null,
@@ -480,7 +482,9 @@ class DeliveryController extends Controller
 
                     $delivery->update([
                         'fuel_for_mission' => 0,
-                        'additional_fuel_for_mission' => 0
+                        'additional_fuel_for_mission' => 0,
+                        'fuel_for_in_city' => 0,
+                        'fuel_for_pumping' => 0
                     ]);
                 } 
             }
@@ -518,6 +522,8 @@ class DeliveryController extends Controller
             $delivery->update([
                 'fuel_for_mission' => $request->fuel_for_mission ? $request->fuel_for_mission : 0,
                 'additional_fuel_for_mission' => $request->additional_fuel_for_mission ? $request->additional_fuel_for_mission : 0,
+                'fuel_for_in_city' => $request->fuel_for_in_city ? $request->fuel_for_in_city : 0,
+                'fuel_for_pumping' => $request->fuel_for_pumping ? $request->fuel_for_pumping : 0,
                 'product_id' => $request->product_id
             ]);
 
