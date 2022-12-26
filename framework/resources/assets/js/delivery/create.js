@@ -24,6 +24,8 @@ new Vue({
             additional_fuel_for_mission: 0,
             mission_allowance: 0,
             additional_mission_allowance: 0,
+            fuel_for_in_city: 0,
+            fuel_for_pumping: 0,
             description: '',
             seal_number: '',
             delivery_note: '',

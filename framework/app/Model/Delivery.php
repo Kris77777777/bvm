@@ -32,6 +32,8 @@ class Delivery extends Model
         'custom_delivery_note',
         'additional_mission_allowance',
         'additional_fuel_for_mission',
+        'fuel_for_in_city',
+        'fuel_for_pumping',
         'created_by',
         'updated_by',
         'approved_by',
