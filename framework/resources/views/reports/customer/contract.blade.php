@@ -86,6 +86,7 @@
                                 <tr>
                                     <th>No</th>
                                     <th>@lang('report.customer_name')</th>
+                                    <th>@lang('report.customer_name_kh')</th>
                                     <th>@lang('report.phone_number')</th>
                                     <th>@lang('report.customer_credit_limit')</th>
                                     <th>@lang('report.contract_expired_date')</th>
@@ -97,6 +98,7 @@
                                 <tr>
                                 <td class="td">{{$data->firstItem()+$index}}</td>
                                 <td class="td">{{$customer->name ?? ''}}</td>
+                                <td class="td">{{$customer->name_kh ?? ''}}</td>
                                 <td class="td">{{$customer->phone_number ?? ''}}</td>
                                 <td class="td">{{$customer->credit_limit ?? ''}}</td>
                                 <td class="td">{{ formatDate($customer->contract_expriy_date) ?? null }}</td>

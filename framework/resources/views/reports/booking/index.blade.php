@@ -96,23 +96,31 @@
                                 <tr>
                                     <th>No</th>
                                     <th>@lang('report.truck')</th>
-                                    <th>@lang('report.capacity')</th>
-                                    <th>@lang('report.customer_name')</th>
-                                    <th>@lang('report.customer_location_code')</th>
                                     <th>@lang('report.booking_date')</th>
                                     <th>@lang('report.cancellation_date')</th>
+                                    <th>@lang('report.customer_name')</th>
+                                    <th>@lang('report.customer_location_code')</th>
+                                    <th>@lang('report.capacity')</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse($data as $index => $order)
+                                @forelse($data as $index => $booking)
                                 <tr>
-                                    <td class="td">{{$data->firstItem()+$index}}</td>
-                                    <td class="td">{{ $order->booking ? $order->booking->vehicle->model : '' }}</td>
-                                    <td class="td">{{ $order->amount ?? 0 }}</td>
-                                    <td class="td">{{ $order->customer->name ?? '' }}</td>
-                                    <td class="td">{{ $order->location->location_code ?? '' }}</td>
-                                    <td class="td">{{ formatDate($order->booking->booking_date ?? '') }}</td>
-                                    <td class="td">{{ formatDateTime($order->booking->cancelled_date ?? '') }}</td>
+                                    <td class="td">{{ $data->firstItem()+$index}}</td>
+                                    <td class="td">{{ $booking->vehicle->model ?? 'N/A' }}</td>
+                                    <td class="td">{{ formatDate($booking->booking_date ?? '') }}</td>
+                                    <td class="td">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
+                                    <td class="td" colspan="2">
+                                        <table class="table">
+                                            @foreach($booking->orders as $order)
+                                            <tr>
+                                                <td width="50%">{{ $order->customer->name ?? '' }}</td>
+                                                <td>{{ $order->location->location_code ?? 'N/A' }}</td>
+                                            </tr>
+                                            @endforeach
+                                        </table>
+                                    </td>
+                                    <td class="td">{{ $booking->orders->sum('amount') ?? 0 }}</td>
                                 </tr>
                                 @empty
                                     <tr>
