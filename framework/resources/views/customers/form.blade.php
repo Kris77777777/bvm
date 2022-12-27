@@ -129,7 +129,7 @@
             data-vv-as="First Name KH"
             v-model="data.first_name_kh"
             name="first_name_kh"
-            v-validate="'required|alpha'"/>
+            v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('first_name_kh')}} </span>
     </div>
@@ -142,7 +142,7 @@
             data-vv-as="Last Name KH"
             v-model="data.last_name_kh"
             name="last_name_kh"
-            v-validate="'required|alpha'"/>
+            v-validate="'required'"/>
 
         <span class="text-danger"> @{{errors.first('last_name_kh')}} </span>
     </div>

@@ -2,6 +2,7 @@
 return [
     'date' => 'Date',
     'customer_name' => 'Customer Name',
+    'customer_name_kh' => 'Customer Name KH',
     'customer_type' => 'Customer Type',
     'wholesaler' => 'Wholesaler',
     'station' => 'Station',

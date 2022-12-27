@@ -208,11 +208,17 @@ class ReportController extends Controller
     {
         $from_date = request('from_date') ?? '';
         $to_date = request('to_date') ?? '';
-        $data = Order::select('*')
-            ->join('bookings', 'bookings.id', '=', 'orders.booking_id')
+        $data = Booking::select('*')
+            ->with('customer', 'vehicle')
+            ->with(['orders' => function($q) {
+                return $q->with('customer');
+            }])
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
-                $q->whereBetween('bookings.booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
-            })->orderBy('bookings.booking_date', 'desc');
+                $q->whereBetween('booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })
+            ->groupBy('booking_date')
+            ->groupBy('vehicle_id')
+            ->orderBy('booking_date', 'desc');
 
         if(request('export')) {
             $data = $data->get();

@@ -15,22 +15,30 @@
     <thead>
         <tr>
             <th>@lang('report.truck')</th>
-            <th>@lang('report.capacity')</th>
-            <th>@lang('report.customer_name')</th>
-            <th>@lang('report.customer_location_code')</th>
             <th>@lang('report.booking_date')</th>
             <th>@lang('report.cancellation_date')</th>
+            <th>@lang('report.customer_name')</th>
+            <th>@lang('report.customer_location_code')</th>
+            <th>@lang('report.capacity')</th>
         </tr>
     </thead>
     <tbody>
     @forelse($data as $index => $order)
         <tr>
-            <td width="15">{{ $order->booking ? $order->booking->vehicle->model : '' }}</td>
-            <td width="15">{{ $order->amount ?? 0 }}</td>
-            <td width="15">{{ $order->customer->name ?? '' }}</td>
-            <td width="15">{{ $order->location->location_code ?? '' }}</td>
-            <td width="15">{{ formatDate($order->booking->booking_date ?? '') }}</td>
-            <td width="15">{{ formatDateTime($order->booking->cancelled_date ?? '') }}</td>
+            <td class="15">{{ $booking->vehicle->model ?? 'N/A' }}</td>
+            <td class="15">{{ formatDate($booking->booking_date ?? '') }}</td>
+            <td class="15">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
+            <td width="15">
+                    @foreach($booking->orders as $order)
+                        <p>{{ $order->customer->name ?? '' }}</p>
+                    @endforeach
+            </td>
+            <td width="15">
+                    @foreach($booking->orders as $order)
+                        <p>{{ $order->location->location_code ?? 'N/A' }}</p>
+                    @endforeach
+            </td>
+            <td class="15">{{ $booking->orders->sum('amount') ?? 0 }}</td>
         </tr>
     @empty
         <tr>

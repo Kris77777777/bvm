@@ -86,6 +86,7 @@
                                 <tr>
                                     <th>No</th>
                                     <th>@lang('report.customer_name')</th>
+                                    <th>@lang('report.customer_name_kh')</th>
                                     <th>@lang('report.phone_number')</th>
                                     <th>@lang('report.customer_type')</th>
                                     <th>@lang('report.wholesaler')</th>
@@ -104,6 +105,7 @@
                                 <tr>
                                     <td class="td">{{$data->firstItem()+$index}}</td>
                                     <td class="td">{{$customer->name ?? ''}}</td>
+                                    <td class="td">{{$customer->name_kh ?? ''}}</td>
                                     <td class="td">{{$customer->phone_number ?? ''}}</td>
                                     <td class="td">
                                         {{$customer->customer_type == 'individual_customer' ? 'Individual' : 'Entity'}}
