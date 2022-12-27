@@ -23,7 +23,7 @@
         </tr>
     </thead>
     <tbody>
-    @forelse($data as $index => $order)
+    @forelse($data as $index => $booking)
         <tr>
             <td class="15">{{ $booking->vehicle->model ?? 'N/A' }}</td>
             <td class="15">{{ formatDate($booking->booking_date ?? '') }}</td>
