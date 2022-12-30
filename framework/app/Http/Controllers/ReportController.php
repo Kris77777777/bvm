@@ -208,6 +208,8 @@ class ReportController extends Controller
     {
         $from_date = request('from_date') ?? '';
         $to_date = request('to_date') ?? '';
+        $products = Product::select('id', 'name')->get();
+
         $data = Booking::select('*')
             ->with('customer', 'vehicle')
             ->with(['orders' => function($q) {
@@ -223,7 +225,7 @@ class ReportController extends Controller
         if(request('export')) {
             $data = $data->get();
             
-            return Excel::download(new BookingReportExport($data, $from_date, $to_date), 'BookingReport-'.Carbon::now().'.xlsx');
+            return Excel::download(new BookingReportExport($data, $from_date, $to_date, $products), 'BookingReport-'.Carbon::now().'.xlsx');
         }
 
         $data = $data->paginate(15)->appends([
@@ -232,7 +234,7 @@ class ReportController extends Controller
         ]);
         $query_string = request()->input();
 
-        return view('reports.booking.index', compact('data', 'query_string'));
+        return view('reports.booking.index', compact('data', 'query_string', 'products'));
     }
 
     public function getEmptyCompartmentReport() 
