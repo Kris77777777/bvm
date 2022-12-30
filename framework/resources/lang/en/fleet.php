@@ -721,4 +721,5 @@ return [
 	'product_adjustments' => 'Product Adjustments',
 	'view_all' => 'View All',
 	'tanks' => 'Tanks',
+	'start_delivery_fail' => 'Vehicle is currently not available.'
 ];

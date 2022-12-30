@@ -1,7 +1,6 @@
 <?php
 namespace App\Http\Controllers;
 
-use DB;
 use Exception;
 use App\Model\User;
 use App\Model\Order;
@@ -11,7 +10,6 @@ use App\Model\Booking;
 use App\Model\Product;
 use App\Model\Delivery;
 use App\Model\Tracking;
-use App\Model\Direction;
 use App\Model\MainRoute;
 use App\Model\TripIssue;
 use App\Model\Compartment;
@@ -19,9 +17,9 @@ use App\Model\VehicleModel;
 use App\Core\NotificationLib;
 use App\Model\CanceledDelivery;
 use App\Model\NotificationUser;
-use App\Model\DriverVehicleModel;
 use App\Model\ProductInventoryTracking;
 use App\Http\Requests\DeliveryStoreRequest;
+use Illuminate\Support\Facades\DB;
 
 class DeliveryController extends Controller
 {
@@ -88,8 +86,8 @@ class DeliveryController extends Controller
                             ->whereHas('driver')
                             ->approved()
                             ->has('compartments')
-                            ->notUnderMaintenance()
-                            ->availableDelivery()
+                            // ->notUnderMaintenance()
+                            // ->availableDelivery()
                             ->get()
                             ->map(function ($vehicle) {
                                 return $vehicle->only('id', 'vehicle_model') + [
@@ -154,7 +152,10 @@ class DeliveryController extends Controller
     {
         try {
             DB::BeginTransaction();
-            // $vehicle = VehicleModel::where('id', $request->vehicle_id)->first();
+            $vehicle = VehicleModel::where('id', $request->vehicle_id)->notUnderMaintenance()->first();
+            if (!$vehicle) {
+                return $this->fail('The selected vehicle is under maintenance.', 200);
+            }
 
             $delivery = Delivery::create([
                 'vehicle_id' => $request->vehicle_id,
