@@ -24,14 +24,30 @@
         </tr>
     </thead>
     <tbody>
-    @forelse($data as $index => $order)
+    @forelse($data as $index => $delivery)
         <tr>
-            <td>{{formatDate($order->delivery->delivery_date) ?? null }}</td>
-            <td>{{$order->truck->vehicle_model ?? 'N/A' }}</td>
-            <td>{{$order->location->name ?? 'N/A'}}</td>
-            <td>{{$order->location->location_code ?? 'N/A'}}</td>
+            <td>{{formatDate($delivery->delivery_date) ?? null }}</td>
+            <td>{{$delivery->vehicle->vehicle_model ?? 'N/A' }}</td>
+            <td>
+                @foreach($delivery->orders->unique('customer_location_id') as $order)
+                    <p>{{$order->location->name ?? 'N/A'}}</p>
+                @endforeach
+            </td>
+            <td>
+                @foreach($delivery->orders->unique('customer_location_id') as $order)
+                    <p>{{$order->location->location_code ?? 'N/A'}}</p>
+                @endforeach
+            </td>
             @foreach($products as $product)
-            <td>{{ $order->product_id == $product->id ? $order->amount : 0 }}</td>
+                @php
+                    $total = 0;
+                    foreach ($delivery->orders as $order) {
+                        if ($order->product_id == $product->id) {
+                            $total += $order->amount;
+                        }
+                    }
+                @endphp
+                <td>{{ $total }}</td>
             @endforeach
         </tr>
     @empty

@@ -105,16 +105,32 @@
                                 </tr>
                             </thead>
                             <tbody>
-                            @forelse($data as $index => $order)
+                            @forelse($data as $index => $delivery)
                                 <tr>
                                 <td class="td">{{$data->firstItem()+$index}}</td>
-                                <td class="td">{{formatDate($order->delivery->delivery_date) ?? null }}</td>
-                                <td class="td">{{$order->truck->vehicle_model ?? 'N/A' }}</td>
-                                <td class="td">{{$order->location->name ?? 'N/A'}}</td>
-                                <td class="td">{{$order->location->location_code ?? 'N/A'}}</td>
+                                <td class="td">{{formatDate($delivery->delivery_date) ?? null }}</td>
+                                <td class="td">{{$delivery->vehicle->vehicle_model ?? 'N/A' }}</td>
+                                <td class="td" colspan="2">
+                                    <table class="table">
+                                        @foreach($delivery->orders->unique('customer_location_id') as $order)
+                                            <tr>
+                                            <td width="50%">{{$order->location->name ?? 'N/A'}}</td>
+                                            <td>{{$order->location->location_code ?? 'N/A'}}</td>
+                                            </tr>
+                                        @endforeach
+                                    </table>
+                                </td>
                                 @foreach($products as $product)
-                                    <td>{{ $order->product_id == $product->id ? $order->amount : 0 }}</td>
-                                    @endforeach
+                                    @php
+                                        $total = 0;
+                                        foreach ($delivery->orders as $order) {
+                                            if ($order->product_id == $product->id) {
+                                                $total += $order->amount;
+                                            }
+                                        }
+                                    @endphp
+                                    <td>{{ $total }}</td>
+                                @endforeach
                                 </tr>
                             @empty
                                 <tr>

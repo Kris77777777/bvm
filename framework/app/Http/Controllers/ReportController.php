@@ -7,9 +7,7 @@ use App\Model\Role;
 use App\Model\User;
 use App\Model\Issue;
 use App\Model\Order;
-use App\Model\Action;
 use App\Model\Driver;
-use App\Model\Module;
 use App\Model\Booking;
 use App\Model\Product;
 use App\Model\Customer;
@@ -18,8 +16,6 @@ use App\Model\Permission;
 use App\Model\Compartment;
 use App\Model\Maintenance;
 use App\Model\VehicleModel;
-use Illuminate\Http\Request;
-use App\Model\RolePermission;
 use App\Exports\RoleReportExport;
 use App\Exports\UserReportExport;
 use App\Exports\DriverReportExport;
@@ -31,7 +27,6 @@ use App\Exports\DeliveryReportExport;
 use App\Exports\TripIssueReportExport;
 use App\Model\ProductInventoryTracking;
 use App\Exports\MaintenanceReportExport;
-use App\Exports\RepairIssueReportExport;
 use App\Exports\DailyBookingReportExport;
 use App\Exports\CustomerContractReportExport;
 use App\Exports\EmptyCompartmentReportExport;
@@ -45,13 +40,15 @@ class ReportController extends Controller
         $to_date = request('to_date') ?? '';
 
         $products = Product::approved()->get();
-        $data = Order::with('location', 'customer', 'truck', 'driver')
-            ->join('deliveries', 'deliveries.id', '=', 'orders.delivery_id')
-            ->where('deliveries.status', 'completed')
+        $data = Delivery::select('*')
+            ->with(['orders' => function($q) {
+                return $q->with('location', 'customer', 'truck', 'driver');
+            }])
+            ->where('status', 'completed')
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
-                $q->whereBetween('deliveries.delivery_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+                $q->whereBetween('delivery_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
             })
-            ->orderBy('deliveries.delivery_date', 'desc');;
+            ->orderBy('delivery_date', 'desc');
 
         if(request('export')) {
             $data = $data->get();
