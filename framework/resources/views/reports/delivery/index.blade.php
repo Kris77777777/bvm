@@ -96,14 +96,9 @@
                                 <tr>
                                     <th>No</th>
                                     <th>@lang('report.date')</th>
-                                    <th>@lang('report.customer_name')</th>
-                                    <th>@lang('report.customer_type')</th>
-                                    <th>@lang('report.wholesaler')</th>
-                                    <th>@lang('report.station')</th>
-                                    <th>@lang('report.province')</th>
-                                    <th>@lang('report.customer_location_code')</th>
                                     <th>@lang('report.truck')</th>
-                                    <th>@lang('report.driver')</th>
+                                    <th>@lang('report.station_name')</th>
+                                    <th>@lang('report.location_code')</th>
                                     @foreach($products as $product)
                                     <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
                                     @endforeach
@@ -113,17 +108,10 @@
                             @forelse($data as $index => $order)
                                 <tr>
                                 <td class="td">{{$data->firstItem()+$index}}</td>
-                                <td class="td">{{ formatDate($order->delivery->delivery_date) ?? null }}</td>
-                                <td class="td">{{$order->customer->name ?? ''}}</td>
-                                <td class="td">
-                                        {{$order->customer->customer_type == 'individual_customer' ? 'Individual' : 'Entity'}}
-                                    </td>
-                                <td class="td">{{$order->customer->wholesaler_name ?? ''}}</td>
+                                <td class="td">{{formatDate($order->delivery->delivery_date) ?? null }}</td>
+                                <td class="td">{{$order->truck->vehicle_model ?? 'N/A' }}</td>
                                 <td class="td">{{$order->location->name ?? 'N/A'}}</td>
-                                <td class="td">{{$order->customer->province->name ?? 'N/A'}}</td>
                                 <td class="td">{{$order->location->location_code ?? 'N/A'}}</td>
-                                <td class="td">{{$order->truck->model ?? 'N/A'}}</td>
-                                <td class="td">{{$order->driver->name ?? 'N/A'}}</td>
                                 @foreach($products as $product)
                                     <td>{{ $order->product_id == $product->id ? $order->amount : 0 }}</td>
                                     @endforeach

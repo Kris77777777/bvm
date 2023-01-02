@@ -96,7 +96,7 @@
                                 <tr>
                                     <th>No</th>
                                     <th>@lang('fleet.booking_id')</th>
-                                    <th>@lang('fleet.vehicle')</th>
+                                    <th>@lang('report.truck')</th>
                                     <th>@lang('report.booking_date')</th>
                                     <th>@lang('report.cancellation_date')</th>
                                     <th>@lang('report.customer_name')</th>
