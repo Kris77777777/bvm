@@ -30,6 +30,8 @@ return [
     'employee_end_date' => 'Employment End Date',
     'employee_status' => 'Employment Status',
     'license_expiry_date' => 'License Expired Date',
+    'location_code' => 'Location Code',
+    'station_name' => 'Station Name',
 
     'model' => 'Model',
     'brand' => 'Brand',

@@ -14,18 +14,22 @@
 <table>
     <thead>
         <tr>
+            <th>@lang('fleet.booking_id')</th>
             <th>@lang('report.truck')</th>
             <th>@lang('report.booking_date')</th>
             <th>@lang('report.cancellation_date')</th>
             <th>@lang('report.customer_name')</th>
             <th>@lang('report.customer_location_code')</th>
-            <th>@lang('report.capacity')</th>
+            @foreach($products as $product)
+            <th>@lang('fleet.total') {{ $product->name ?? '' }}</th>
+            @endforeach
         </tr>
     </thead>
     <tbody>
     @forelse($data as $index => $booking)
         <tr>
-            <td class="15">{{ $booking->vehicle->model ?? 'N/A' }}</td>
+            <td class="15">{{ $booking->id ?? '' }}</td>
+            <td class="15">{{ $booking->vehicle->vehicle_model ?? 'N/A' }}</td>
             <td class="15">{{ formatDate($booking->booking_date ?? '') }}</td>
             <td class="15">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
             <td width="15">
@@ -38,7 +42,18 @@
                         <p>{{ $order->location->location_code ?? 'N/A' }}</p>
                     @endforeach
             </td>
-            <td class="15">{{ $booking->orders->sum('amount') ?? 0 }}</td>
+            @foreach($products as $product)
+                <td width="15">
+                @php
+                    $volumns = App\Model\Order::whereHas('booking', function($q) use($booking, $product) {
+                        $q->whereDate('booking_date', $booking->booking_date);
+                    })
+                    ->where('product_id', $product->id)->get();
+                @endphp
+
+                {{ $volumns->sum('amount') ?? 0 }}
+                </td>
+            @endforeach
         </tr>
     @empty
         <tr>

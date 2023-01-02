@@ -95,19 +95,23 @@
                             <thead class="thead-inverse" id="tbl_head">
                                 <tr>
                                     <th>No</th>
+                                    <th>@lang('fleet.booking_id')</th>
                                     <th>@lang('report.truck')</th>
                                     <th>@lang('report.booking_date')</th>
                                     <th>@lang('report.cancellation_date')</th>
                                     <th>@lang('report.customer_name')</th>
                                     <th>@lang('report.customer_location_code')</th>
-                                    <th>@lang('report.capacity')</th>
+                                    @foreach($products as $product)
+                                    <th>@lang('fleet.total') <strong>{{ $product->name ?? '' }}</strong></th>
+                                    @endforeach
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($data as $index => $booking)
                                 <tr>
                                     <td class="td">{{ $data->firstItem()+$index}}</td>
-                                    <td class="td">{{ $booking->vehicle->model ?? 'N/A' }}</td>
+                                    <td class="td">{{ $booking->id ?? '' }}</td>
+                                    <td class="td">{{ $booking->vehicle->vehicle_model ?? 'N/A' }}</td>
                                     <td class="td">{{ formatDate($booking->booking_date ?? '') }}</td>
                                     <td class="td">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
                                     <td class="td" colspan="2">
@@ -120,7 +124,17 @@
                                             @endforeach
                                         </table>
                                     </td>
-                                    <td class="td">{{ $booking->orders->sum('amount') ?? 0 }}</td>
+                                    @foreach($products as $product)
+                                        <td>
+                                        @php
+                                            $volumns = App\Model\Order::whereHas('booking', function($q) use($booking, $product) {
+                                                $q->whereDate('booking_date', $booking->booking_date);
+                                            })
+                                            ->where('product_id', $product->id)->get();
+                                        @endphp
+                                        {{ $volumns->sum('amount') ?? 0 }}
+                                        </td>
+                                    @endforeach
                                 </tr>
                                 @empty
                                     <tr>

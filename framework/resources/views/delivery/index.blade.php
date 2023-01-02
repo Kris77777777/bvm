@@ -272,12 +272,21 @@
 
                                             @if($list->status == 'confirmed')
                                                 @if(checkUserPermission($user_per, 'delivery-confirm'))
-                                                    <a class="dropdown-item" data-toggle="modal" href=""
-                                                        data-target="#start-delivery-{{$list->id}}">
-                                                        <span class="fa fa-forward text-primary" aria-hidden="true"
-                                                        style="font-size:18px"></span>
-                                                        @lang('fleet.start') @lang('fleet.delivery')
-                                                    </a>
+                                                    @if (count($data->where('vehicle_id', $list->vehicle_id)->where('status', 'start_delivery')) > 0)
+                                                        <a class="dropdown-item" data-toggle="modal" href=""
+                                                            data-target="#start-delivery-fail">
+                                                            <span class="fa fa-forward text-primary" aria-hidden="true"
+                                                            style="font-size:18px"></span>
+                                                            @lang('fleet.start') @lang('fleet.delivery')
+                                                        </a>
+                                                    @else
+                                                        <a class="dropdown-item" data-toggle="modal" href=""
+                                                            data-target="#start-delivery-{{$list->id}}">
+                                                            <span class="fa fa-forward text-primary" aria-hidden="true"
+                                                            style="font-size:18px"></span>
+                                                            @lang('fleet.start') @lang('fleet.delivery')
+                                                        </a>
+                                                    @endif
                                                 @endif
                                             @endif
 
@@ -382,6 +391,22 @@
 
                             @if($list->status == 'confirmed')
                                 @include('delivery.start_delivery')
+                                <div id="start-delivery-fail" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">@lang('fleet.start')</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>@lang('fleet.start_delivery_fail')</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-danger save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             @endif
 
                             @if($list->status == 'start_delivery')
