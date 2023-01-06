@@ -110,16 +110,12 @@
                                 <td class="td">{{$data->firstItem()+$index}}</td>
                                 <td class="td">{{formatDate($delivery->delivery_date) ?? null }}</td>
                                 <td class="td">{{$delivery->vehicle->vehicle_model ?? 'N/A' }}</td>
-                                <td class="td" colspan="2">
-                                    <table class="table">
-                                        @foreach($delivery->orders->unique('customer_location_id') as $order)
-                                            <tr>
-                                            <td width="50%">{{$order->location->name ?? 'N/A'}}</td>
-                                            <td>{{$order->location->location_code ?? 'N/A'}}</td>
-                                            </tr>
-                                        @endforeach
-                                    </table>
-                                </td>
+                                @php
+                                    $location_ids = $delivery->orders->unique('customer_location_id')->pluck('customer_location_id');
+                                    $location = App\Model\Station::whereIn('id', $location_ids)->orderBy('distance', 'desc')->first();
+                                @endphp
+                                <td class="td">{{$location->name ?? 'N/A'}}</td>
+                                <td class="td">{{$location->location_code ?? 'N/A'}}</td>
                                 @foreach($products as $product)
                                     @php
                                         $total = 0;
