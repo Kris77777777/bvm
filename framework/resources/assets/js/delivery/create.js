@@ -22,6 +22,7 @@ new Vue({
             second_driver_mission_allowance: 0,
             fuel_for_mission: 0,
             additional_fuel_for_mission: 0,
+            additional_km: 0,
             mission_allowance: 0,
             additional_mission_allowance: 0,
             fuel_for_in_city: 0,
