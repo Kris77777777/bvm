@@ -92,41 +92,91 @@
 
                     <div class="table-responsive">
                         <table class="table table-bordered table-striped" style="padding-bottom: 25px">
+                            @php
+                                $all_locations = [];
+                                $all_customers = [];
+                                foreach ($data as $delivery) {
+                                    $count_location = count($delivery->orders->unique('customer_location_id'));
+                                    $count_customer = count($delivery->orders->unique('customer'));
+                                    $all_locations[] = $count_location;
+                                    $all_customers[] = $count_customer;
+                                }
+                                $max_count_locations = max($all_locations);
+                                $max_count_customers = max($all_customers);
+                            @endphp
                             <thead class="thead-inverse" id="tbl_head">
                                 <tr>
-                                    <th>No</th>
-                                    <th>@lang('report.date')</th>
-                                    <th>@lang('report.truck')</th>
-                                    <th>@lang('report.station_name')</th>
-                                    <th>@lang('report.location_code')</th>
-                                    @foreach($products as $product)
-                                    <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
-                                    @endforeach
+                                    <th width="15">@lang('report.date')</th>
+                                    @for ($i = 0; $i < $max_count_locations; $i++)
+                                        <th width="15">@lang('report.location_code') ({{ $i + 1 }})</th>
+                                    @endfor
+                                    <th width="15">@lang('report.truck')</th>
+                                    <th width="15">@lang('report.driver')</th>
+                                    <th width="15">@lang('report.second_driver')</th>
+                                    @for ($i = 0; $i < $max_count_customers; $i++)
+                                        <th width="15">@lang('fleet.customer') ({{ $i + 1 }})</th>
+                                    @endfor
+                                    <th width="15">@lang('fleet.distance')</th>
+                                    <th width="15">@lang('report.fuel_for_mission')</th>
+                                    <th width="15">@lang('report.mission_allowance')</th>
+                                    <th width="15">@lang('report.fuel_for_in_city')</th>
+                                    <th width="15">@lang('report.fuel_for_pump')</th>
+                                    <th width="15">@lang('report.second_driver_mission_allowance')</th>
+                                    @for ($i = 0; $i < $max_count_customers; $i++)
+                                        <th width="15">@lang('report.customer_phone_number') ({{ $i + 1 }})</th>
+                                    @endfor
+                                    <th width="15">@lang('report.delivery_date')</th>
+                                    <th width="15">@lang('fleet.expected_delivery_date')</th>
+                                    <th width="15">@lang('report.seal_number')</th>
                                 </tr>
                             </thead>
                             <tbody>
                             @forelse($data as $index => $delivery)
                                 <tr>
-                                <td class="td">{{$data->firstItem()+$index}}</td>
-                                <td class="td">{{formatDate($delivery->delivery_date) ?? null }}</td>
-                                <td class="td">{{$delivery->vehicle->vehicle_model ?? 'N/A' }}</td>
-                                @php
-                                    $location_ids = $delivery->orders->unique('customer_location_id')->pluck('customer_location_id');
-                                    $location = App\Model\Station::whereIn('id', $location_ids)->orderBy('distance', 'desc')->first();
-                                @endphp
-                                <td class="td">{{$location->name ?? 'N/A'}}</td>
-                                <td class="td">{{$location->location_code ?? 'N/A'}}</td>
-                                @foreach($products as $product)
+                                    <td>{{formatDate($delivery->created_at) ?? null }}</td>
+                                    @foreach($delivery->orders->unique('customer_location_id') as $order)
+                                        <td><p>{{$order->location->name ?? 'N/A'}}</p></td>
+                                    @endforeach
+                                    @if (count($delivery->orders->unique('customer_location_id')) < $max_count_locations)
+                                        @for ($i = 0; $i < ($max_count_locations - count($delivery->orders->unique('customer_location_id'))); $i++)
+                                            <td>N/A</td>
+                                        @endfor
+                                    @endif
+                                    <td>{{$delivery->vehicle->vehicle_model ?? 'N/A' }}</td>
+                                    <td>{{$delivery->driver->name ?? 'N/A' }}</td>
+                                    <td>{{$delivery->second_driver->name ?? 'N/A' }}</td>
+                                    @foreach($delivery->orders->unique('customer') as $order)
+                                        <td><p>{{$order->customer->name ?? 'N/A'}}</p></td>
+                                    @endforeach
+                                    @if (count($delivery->orders->unique('customer')) < $max_count_customers)
+                                        @for ($i = 0; $i < ($max_count_customers - count($delivery->orders->unique('customer'))); $i++)
+                                            <td>N/A</td>
+                                        @endfor
+                                    @endif
                                     @php
-                                        $total = 0;
-                                        foreach ($delivery->orders as $order) {
-                                            if ($order->product_id == $product->id) {
-                                                $total += $order->amount;
+                                        foreach ($delivery->orders->unique('customer_location_id') as $order) {
+                                            if ($order->location->max('distance')) {
+                                                $distance = $order->location->max('distance');
                                             }
-                                        }
+                                        };
                                     @endphp
-                                    <td>{{ $total }}</td>
-                                @endforeach
+                                    <td>{{ $distance }}</td>
+                                    <td>{{ $delivery->fuel_for_mission ?? '0' }}</td>
+                                    <td>{{ $delivery->mission_allowance ?? '0.00' }}</td>
+                                    <td>{{ $delivery->fuel_for_in_city ?? '0' }}</td>
+                                    <td>{{ $delivery->fuel_for_pump ?? '0' }}</td>
+                                    <td>{{ $delivery->second_driver_mission_allowance ?? '0.00' }}</td>
+                                    @foreach($delivery->orders->unique('customer') as $order)
+                                        <td><p>{{$order->customer->phone_number ?? 'N/A'}}</p></td>
+                                    @endforeach
+                                    @if (count($delivery->orders->unique('customer')) < $max_count_customers)
+                                        @for ($i = 0; $i < ($max_count_customers - count($delivery->orders->unique('customer'))); $i++)
+                                            <td>N/A</td>
+                                        @endfor
+                                    @endif
+                                    <td>{{ formatDate($delivery->delivery_date) ?? 'N/A' }}</td>
+                                    <td>{{ $delivery->expect_complete_delivery_date != null ? formatDate($delivery->expect_complete_delivery_date) : 'N/A' }}</td>
+                                    <td>{{ $delivery->seal_number != null ? $delivery->seal_number : 'N/A' }}</td>
                                 </tr>
                             @empty
                                 <tr>
