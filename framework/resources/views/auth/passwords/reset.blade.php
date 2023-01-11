@@ -42,8 +42,9 @@
             <form class="form-horizontal" role="form" method="POST" action="{{ route('reset') }}">
                 {{ csrf_field() }}
                 <input type="hidden" name="token" value="{{ $token }}">
+                <input type="hidden" name="email" value="{{ $email ?? old('email') }}">
 
-                <div class="form-group has-feedback {{ $errors->has('email') ? ' has-error' : '' }}">
+                {{-- <div class="form-group has-feedback {{ $errors->has('email') ? ' has-error' : '' }}">
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="fa fa-envelope form-control-feedback input-group-text"></span>
@@ -52,11 +53,11 @@
                                value="{{ $email ?? old('email') }}" id="email" autofocus required>
                         @if ($errors->has('email'))
                             <span class="help-block">
-              <strong>{{ $errors->first('email') }}</strong>
-            </span>
+                                <strong>{{ $errors->first('email') }}</strong>
+                            </span>
                         @endif
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="form-group has-feedback {{ $errors->has('password') ? ' has-error' : '' }}">
                     <div class="input-group">

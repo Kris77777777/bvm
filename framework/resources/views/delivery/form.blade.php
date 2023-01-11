@@ -142,20 +142,19 @@
     </div>
 
     <div class="col-md-6">
-        <label class="form-label" for="fuel_for_mission">Fuel for Mission</label>
+        <label class="form-label" for="additional_km">Additional Kilometer</label>
         <input type="number" 
-                id="fuel_for_mission"
+                id="additional_km"
                 class="form-control"
-                data-vv-as="Fuel for Mission"
-                v-model="data.fuel_for_mission"
+                data-vv-as="Additional Kilometer"
+                v-model="data.additional_km"
                 min="0"
-                name="fuel_for_mission"
-                v-validate="'numeric'"
-                disabled>
+                name="additional_km"
+                v-validate="'numeric'">
 
-        <span class="text-danger"> @{{errors.first('fuel_for_mission')}} </span>
+        <span class="text-danger"> @{{errors.first('additional_km')}} </span>
     </div>
-
+    
     <div class="col-md-6">
         <label class="form-label" for="additional_fuel_for_mission">Additional Fuel for Mission</label>
         <input type="number" 
@@ -168,6 +167,21 @@
                 v-validate="'numeric'">
 
         <span class="text-danger"> @{{errors.first('additional_fuel_for_mission')}} </span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="fuel_for_mission">Fuel for Mission</label>
+        <input type="number" 
+                id="fuel_for_mission"
+                class="form-control"
+                data-vv-as="Fuel for Mission"
+                v-model="data.fuel_for_mission"
+                min="0"
+                name="fuel_for_mission"
+                v-validate="'numeric'"
+                disabled>
+
+        <span class="text-danger"> @{{errors.first('fuel_for_mission')}} </span>
     </div>
     
     <div class="col-md-6">
