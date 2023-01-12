@@ -241,12 +241,24 @@
                                             @endif
                                             @if($list->status == 'preparation')
                                                 @if(checkUserPermission($user_per, 'delivery-approve'))
-                                                    <a class="dropdown-item" data-toggle="modal" href=""
-                                                        data-target="#approve-{{$list->id}}">
-                                                    <span class="fa fa-check-square-o text-primary" aria-hidden="true"
-                                                            style="font-size:18px"></span>
-                                                        @lang('fleet.approve')
-                                                    </a>
+                                                    @php
+                                                        $maintenance = $list->vehicle->maintenances()->where('state_id', 1)->count();
+                                                    @endphp
+                                                    @if ($maintenance > 0)
+                                                        <a class="dropdown-item" data-toggle="modal" href=""
+                                                            data-target="#approve-fail">
+                                                        <span class="fa fa-forward text-primary" aria-hidden="true"
+                                                                style="font-size:18px"></span>
+                                                            @lang('fleet.approve')
+                                                        </a>
+                                                    @else
+                                                        <a class="dropdown-item" data-toggle="modal" href=""
+                                                            data-target="#approve-{{$list->id}}">
+                                                        <span class="fa fa-check-square-o text-primary" aria-hidden="true"
+                                                                style="font-size:18px"></span>
+                                                            @lang('fleet.approve')
+                                                        </a>
+                                                    @endif
                                                 @endif
                                             @endif
 
@@ -387,6 +399,22 @@
 
                                 @include('delivery.cancel')
                                 
+                                <div id="approve-fail" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">@lang('fleet.approve')</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>@lang('fleet.approve_fail')</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-danger save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             @endif
 
                             @if($list->status == 'confirmed')

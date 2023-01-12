@@ -125,9 +125,32 @@
                                             @elseif($list->status == 'cancelled')
                                                 <span class="text-danger bold">{{ ucfirst($list->status) }}</span>
                                             @else
-                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                                @php
+                                                    $maintenance = $list->vehicle->maintenances()->where('state_id', 1)->count();
+                                                @endphp
+                                                @if ($maintenance > 0)
+                                                    <button class="btn btn-warning"  data-toggle="modal" data-target="#approve-fail">@lang('fleet.approve')</button>
+                                                @else
+                                                    <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$list->id}}">@lang('fleet.approve')</button>
+                                                @endif
                                             @endif
                                             @include('bookings.approve')
+                                            <div id="approve-fail" class="modal fade" role="dialog">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">@lang('fleet.approve')</h4>
+                                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>@lang('fleet.approve_fail')</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-danger save-cancel" data-dismiss="modal">@lang('fleet.close')</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         @else 
                                             @if($list->status == 'approved')
                                                 <span class="badge badge-info">@lang('fleet.approved')</span>
