@@ -144,6 +144,11 @@ class BookingController extends Controller
 
             if($request->status && !count($request->product_compartments ?? [])) return $this->fail('Please add at least one order to confirm booking', 200);
 
+            $vehicle = VehicleModel::where('id', $request->vehicle_id)->notUnderMaintenance()->first();
+            if (!$vehicle) {
+                return $this->fail('The selected vehicle is under maintenance.', 200);
+            }
+
             $booking = Booking::create([
                 'customer_id'=>$request->customer_id,
                 'expect_delivery_date' => DateLib::convertDateFromString($request->expected_at),
@@ -361,6 +366,11 @@ class BookingController extends Controller
 
             if($request->status && !count($request->product_compartments ?? [])) {
                 return $this->fail('Please add at least one order to confirm booking', 200);
+            }
+            
+            $vehicle = VehicleModel::where('id', $request->vehicle_id)->notUnderMaintenance()->first();
+            if (!$vehicle) {
+                return $this->fail('The selected vehicle is under maintenance.', 200);
             }
 
             $booking->update([

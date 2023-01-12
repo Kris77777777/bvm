@@ -86,7 +86,7 @@ class DeliveryController extends Controller
                             ->whereHas('driver')
                             ->approved()
                             ->has('compartments')
-                            // ->notUnderMaintenance()
+                            ->notUnderMaintenance()
                             // ->availableDelivery()
                             ->get()
                             ->map(function ($vehicle) {
@@ -294,7 +294,7 @@ class DeliveryController extends Controller
                     }])
                     ->approved()
                     ->notUnderMaintenance($data->vehicle_id)
-                    ->availableDelivery($data->vehicle_id)
+                    // ->availableDelivery($data->vehicle_id)
                     ->whereHas('driver')
                     ->has('compartments')
                     ->get()
@@ -409,6 +409,11 @@ class DeliveryController extends Controller
 
             if(!$delivery) {
                 return $this->showNotFound();
+            }
+            
+            $vehicle = VehicleModel::where('id', $request->vehicle_id)->notUnderMaintenance()->first();
+            if (!$vehicle) {
+                return $this->fail('The selected vehicle is under maintenance.', 200);
             }
 
             Order::where('delivery_id', $id)->update(['delivery_id' => null]);
