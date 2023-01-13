@@ -94,48 +94,44 @@
                         <table class="table table-bordered table-striped" style="padding-bottom: 25px">
                             <thead class="thead-inverse" id="tbl_head">
                                 <tr>
-                                    <th>No</th>
-                                    <th>@lang('fleet.booking_id')</th>
-                                    <th>@lang('report.truck')</th>
-                                    <th>@lang('report.booking_date')</th>
-                                    <th>@lang('report.cancellation_date')</th>
-                                    <th>@lang('report.customer_name')</th>
-                                    <th>@lang('report.customer_location_code')</th>
+                                    <th width="3%">No</th>
+                                    <th width="8%">@lang('fleet.booking_id')</th>
+                                    <th width="13%">@lang('report.truck')</th>
+                                    <th width="10%">@lang('report.booking_date')</th>
+                                    <th width="10%">@lang('report.cancellation_date')</th>
+                                    <th width="20%">@lang('report.customer_name')</th>
+                                    <th width="17%">@lang('report.customer_location_code')</th>
                                     @foreach($products as $product)
                                     <th>@lang('fleet.total') <strong>{{ $product->name ?? '' }}</strong></th>
                                     @endforeach
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse($data as $index => $booking)
+                                @forelse($data as $index => $order)
                                 <tr>
                                     <td class="td">{{ $data->firstItem()+$index}}</td>
-                                    <td class="td">{{ $booking->id ?? '' }}</td>
-                                    <td class="td">{{ $booking->vehicle->vehicle_model ?? 'N/A' }}</td>
-                                    <td class="td">{{ formatDate($booking->booking_date ?? '') }}</td>
-                                    <td class="td">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
-                                    @php
-                                        $location_ids = $booking->orders->unique('customer_location_id')->pluck('customer_location_id');
-                                        $location = App\Model\Station::whereIn('id', $location_ids)->orderBy('distance', 'desc')->first();
-                                        $customer_name = $booking->orders->where('customer_location_id', $location->id)->first()->customer->name;
-                                    @endphp
-                                    <td class="td">{{$customer_name ?? 'N/A'}}</td>
-                                    <td class="td">{{$location->location_code ?? 'N/A'}}</td>
-                                    {{-- <td class="td" colspan="2">
+                                    <td class="td" colspan="6">
                                         <table class="table">
-                                            @foreach($booking->orders as $order)
-                                            <tr>
-                                                <td width="50%">{{ $order->customer->name ?? '' }}</td>
-                                                <td>{{ $order->location->location_code ?? 'N/A' }}</td>
-                                            </tr>
+                                            @php
+                                                $booking_ids = $bookings->where('booking_date', $order->booking->booking_date)->pluck('id');
+                                            @endphp
+                                            @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                                                <tr>
+                                                    <td width="9%">{{ $mini_order->booking ? $mini_order->booking->id : '' }}</td>
+                                                    <td width="16%">{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_model : '' }}</td>
+                                                    <td width="13%">{{ formatDate($mini_order->booking->booking_date ?? '') }}</td>
+                                                    <td width="13%">{{ formatDateTime($mini_order->booking->cancelled_date ?? '') }}</td>
+                                                    <td width="25%">{{ $mini_order->customer->name ?? '' }}</td>
+                                                    <td width="19%">{{ $mini_order->location->location_code ?? '' }}</td>
+                                                </tr>
                                             @endforeach
                                         </table>
-                                    </td> --}}
+                                    </td>
                                     @foreach($products as $product)
                                         <td>
                                         @php
-                                            $volumns = App\Model\Order::whereHas('booking', function($q) use($booking, $product) {
-                                                $q->whereDate('booking_date', $booking->booking_date);
+                                            $volumns = App\Model\Order::whereHas('booking', function($q) use($order, $product) {
+                                                $q->whereDate('booking_date', $order->booking->booking_date);
                                             })
                                             ->where('product_id', $product->id)->get();
                                         @endphp

@@ -42,7 +42,7 @@
             <form class="form-horizontal" role="form" method="POST" action="{{ route('reset') }}">
                 {{ csrf_field() }}
                 <input type="hidden" name="token" value="{{ $token }}">
-                <input type="hidden" name="email" value="{{ $email ?? old('email') }}">
+                <input type="email" name="email" value="{{ $email ?? old('email') }}" hidden>
 
                 {{-- <div class="form-group has-feedback {{ $errors->has('email') ? ' has-error' : '' }}">
                     <div class="input-group">

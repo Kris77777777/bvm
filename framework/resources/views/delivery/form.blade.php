@@ -148,9 +148,7 @@
                 class="form-control"
                 data-vv-as="Additional Kilometer"
                 v-model="data.additional_km"
-                min="0"
-                name="additional_km"
-                v-validate="'numeric'">
+                name="additional_km">
 
         <span class="text-danger"> @{{errors.first('additional_km')}} </span>
     </div>

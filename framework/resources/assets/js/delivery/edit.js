@@ -60,19 +60,46 @@ new Vue({
 
         save()
         {
-            this.data.selected_orders = this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}})
-            axios.post("/delivery/"+data.id+"/update", this.data).then(res => {
-                if(res.data.success) {
-                    window.location.replace('/delivery');
-                } else {
-                    let msg = ''
-                    if(res.data.message.trip_order) {
-                        msg = res.data.message.trip_order.toString()
-                    }else if(res.data.message.selected_orders) {
-                        msg = res.data.message.selected_orders.toString()
+            var check_date = true;
+            var msg_order = null;
+            var count_order = 0;
+            this.selected_orders.forEach(order => {
+                if (order.expect_delivery_date != this.data.delivery_date) {
+                    check_date = false;
+                    count_order += 1;
+                }
+            });
+            if (check_date) {
+                this.data.selected_orders = this.selected_orders.map(order => { return {'booking_id': order.booking_id, 'compartment_id' : order.compartment_id}})
+                axios.post("/delivery/"+data.id+"/update", this.data).then(res => {
+                    if(res.data.success) {
+                        window.location.replace('/delivery');
+                    } else {
+                        let msg = ''
+                        if(res.data.message.trip_order) {
+                            msg = res.data.message.trip_order.toString()
+                        }else if(res.data.message.selected_orders) {
+                            msg = res.data.message.selected_orders.toString()
+                        }
+                        else {
+                            msg = res.data.message.toString()
+                        }
+                        $.confirm({
+                            title: 'Message!',
+                            content: msg,
+                            type: 'orange',
+                            typeAnimated: true,
+                            buttons: {
+                                close: {
+                                    text: 'Close',
+                                },
+                            }
+                        });
                     }
-                    else {
-                        msg = res.data.message.toString()
+                }).catch(err => {
+                    var msg = ''
+                    if(err.response.data) {
+                        msg = err.response.data.message || ''
                     }
                     $.confirm({
                         title: 'Message!',
@@ -85,15 +112,17 @@ new Vue({
                             },
                         }
                     });
-                }
-            }).catch(err => {
-                var msg = ''
-                if(err.response.data) {
-                    msg = err.response.data.message || ''
+                })
+            } else {
+                if (count_order > 1) {
+                    msg_order = count_order;
+                    msg_order = "The expected delivery date of " + count_order + " seleted orders doesn't match the selected delivery date.";
+                } else {
+                    msg_order = "The expected delivery date of a seleted order doesn't match the selected delivery date.";
                 }
                 $.confirm({
                     title: 'Message!',
-                    content: msg,
+                    content: msg_order,
                     type: 'orange',
                     typeAnimated: true,
                     buttons: {
@@ -102,7 +131,7 @@ new Vue({
                         },
                     }
                 });
-            })
+            }
         },
 
         submit() {

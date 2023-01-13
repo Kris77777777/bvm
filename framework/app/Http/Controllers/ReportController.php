@@ -206,23 +206,26 @@ class ReportController extends Controller
         $from_date = request('from_date') ?? '';
         $to_date = request('to_date') ?? '';
         $products = Product::select('id', 'name')->get();
+        $bookings = Booking::select('id', 'booking_date')->get();
 
-        $data = Booking::select('*')
-            ->with('customer', 'vehicle')
-            ->with(['orders' => function($q) {
-                return $q->with('customer');
-            }])
+        $data = Order::select('*')
+            ->join('bookings', 'bookings.id', '=', 'orders.booking_id')
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
-                $q->whereBetween('booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
-            })
-            ->groupBy('booking_date')
-            ->groupBy('vehicle_id')
-            ->orderBy('booking_date', 'desc');
+                $q->whereBetween('bookings.booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })->orderBy('bookings.booking_date', 'desc')
+            ->groupBy('bookings.booking_date');
+            
+        $mini_orders = Order::select('*')
+            ->join('bookings', 'bookings.id', '=', 'orders.booking_id')
+            ->when(filled($to_date), function($q) use ($from_date, $to_date){
+                $q->whereBetween('bookings.booking_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
+            })->orderBy('bookings.booking_date', 'desc')
+            ->get()->unique('booking');
 
         if(request('export')) {
             $data = $data->get();
             
-            return Excel::download(new BookingReportExport($data, $from_date, $to_date, $products), 'BookingReport-'.Carbon::now().'.xlsx');
+            return Excel::download(new BookingReportExport($data, $from_date, $to_date, $products, $mini_orders, $bookings), 'BookingReport-'.Carbon::now().'.xlsx');
         }
 
         $data = $data->paginate(15)->appends([
@@ -231,7 +234,7 @@ class ReportController extends Controller
         ]);
         $query_string = request()->input();
 
-        return view('reports.booking.index', compact('data', 'query_string', 'products'));
+        return view('reports.booking.index', compact('data', 'mini_orders', 'query_string', 'products', 'bookings'));
     }
 
     public function getEmptyCompartmentReport() 

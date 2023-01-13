@@ -21,36 +21,54 @@
             <th>@lang('report.customer_name')</th>
             <th>@lang('report.customer_location_code')</th>
             @foreach($products as $product)
-            <th>@lang('fleet.total') {{ $product->name ?? '' }}</th>
+                <th>@lang('fleet.total') {{ $product->name ?? '' }}</th>
             @endforeach
         </tr>
     </thead>
     <tbody>
-    @forelse($data as $index => $booking)
+    @forelse($data as $index => $order)
         <tr>
-            <td class="15">{{ $booking->id ?? '' }}</td>
-            <td class="15">{{ $booking->vehicle->vehicle_model ?? 'N/A' }}</td>
-            <td class="15">{{ formatDate($booking->booking_date ?? '') }}</td>
-            <td class="15">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
-            <td width="15">
-                    @foreach($booking->orders as $order)
-                        <p>{{ $order->customer->name ?? '' }}</p>
-                    @endforeach
+            @php
+                $booking_ids = $bookings->where('booking_date', $order->booking->booking_date)->pluck('id');
+            @endphp
+            <td width="15" style="text-align: left">
+                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                    <p>{{ $mini_order->booking ? $mini_order->booking->id : '' }}</p>
+                @endforeach
             </td>
-            <td width="15">
-                    @foreach($booking->orders as $order)
-                        <p>{{ $order->location->location_code ?? 'N/A' }}</p>
-                    @endforeach
+            <td width="15" style="text-align: left">
+                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                    <p>{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_model : '' }}</p>
+                @endforeach
+            </td>
+            <td width="15" style="text-align: left">
+                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                    <p>{{ formatDate($mini_order->booking->booking_date ?? '') }}</p>
+                @endforeach
+            </td>
+            <td width="15" style="text-align: left">
+                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                    <p>{{ formatDateTime($mini_order->booking->cancelled_date ?? '') }}</p>
+                @endforeach
+            </td>
+            <td width="15" style="text-align: left">
+                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                    <p>{{ $mini_order->customer->name ?? '' }}</p>
+                @endforeach
+            </td>
+            <td width="15" style="text-align: left">
+                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                    <p>{{ $mini_order->location->location_code ?? '' }}</p>
+                @endforeach
             </td>
             @foreach($products as $product)
                 <td width="15">
                 @php
-                    $volumns = App\Model\Order::whereHas('booking', function($q) use($booking, $product) {
-                        $q->whereDate('booking_date', $booking->booking_date);
+                    $volumns = App\Model\Order::whereHas('booking', function($q) use($order, $product) {
+                        $q->whereDate('booking_date', $order->booking->booking_date);
                     })
                     ->where('product_id', $product->id)->get();
                 @endphp
-
                 {{ $volumns->sum('amount') ?? 0 }}
                 </td>
             @endforeach
