@@ -17,7 +17,8 @@ new Vue({
         bookings: bookings,
         directions: directions,
         selected_orders: selected_orders,
-        selected_descriptions: [data.description]
+        selected_descriptions: [data.description],
+        old_fuel: data.fuel_for_mission
     },
     mounted() {
         this.data.delivery_date = moment(this.data.delivery_date).format('DD-MM-YY')
@@ -160,6 +161,14 @@ new Vue({
             let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
             this.data.mission_allowance = Math.max(...amount_arr)
             this.data.fuel_for_mission = parseFloat(Math.max(...distance_arr)) * parseFloat(vehicle[0].fuel_consumption_rate)
+            this.old_fuel =  this.data.fuel_for_mission
+        },
+        
+        additionalFuel()
+        {
+            let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
+            var distance = this.old_fuel / parseFloat(vehicle[0].fuel_consumption_rate);
+            this.data.fuel_for_mission = (parseFloat(distance) + parseFloat(this.data.additional_km)) * parseFloat(vehicle[0].fuel_consumption_rate)
         }
     },
 
@@ -216,6 +225,9 @@ new Vue({
                 });
             }
 
+            this.selected_orders = []
+            this.data.fuel_for_mission = 0
+            this.data.mission_allowance = 0
             let driver = drivers.filter(driver => driver.vehicle_id == this.data.vehicle_id)
             this.data.driver_id = driver != '' ? driver[0].id : ''
             if(this.data.driver_id == this.data.second_driver_id) this.data.second_driver_id = ''
@@ -234,5 +246,8 @@ new Vue({
                 }
             }
         },
+        'data.additional_km': function() {
+            if(this.data.vehicle_id != '') this.additionalFuel()
+        }
     }
 });
