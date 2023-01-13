@@ -32,7 +32,7 @@
     <!-- /.login-logo -->
     <div class="card">
         <div class="card-body login-card-body">
-            uiyuoip
+            {{-- uiyuoip --}}
             @if (session('not_found_error'))
                 <div class="alert alert-danger">
                     {{ session('not_found_error') }}
@@ -42,7 +42,7 @@
             <form class="form-horizontal" role="form" method="POST" action="{{ route('reset') }}">
                 {{ csrf_field() }}
                 <input type="hidden" name="token" value="{{ $token }}">
-                <input type="email" name="email" value="{{ $email ?? old('email') }}" hidden>
+                <input type="hidden" name="email" value="{{ $email ?? old('email') }}">
 
                 {{-- <div class="form-group has-feedback {{ $errors->has('email') ? ' has-error' : '' }}">
                     <div class="input-group">
