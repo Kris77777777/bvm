@@ -176,6 +176,16 @@ new Vue({
             let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
             this.data.mission_allowance = Math.max(...amount_arr)
             this.data.fuel_for_mission = parseFloat(Math.max(...distance_arr)) * parseFloat(vehicle[0].fuel_consumption_rate)
+        },
+        
+        additionalFuel()
+        {
+            var distance_arr = []
+            this.selected_orders.map(function(order) {
+                distance_arr.push(order.distance)
+            })
+            let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
+            this.data.fuel_for_mission = (parseFloat(Math.max(...distance_arr)) + parseFloat(this.data.additional_km)) * parseFloat(vehicle[0].fuel_consumption_rate)
         }
     },
 
@@ -228,6 +238,7 @@ new Vue({
                 });
             }
 
+            this.additionalFuel()
             let driver = drivers.filter(driver => driver.vehicle_id == this.data.vehicle_id)
             this.data.driver_id = driver != '' ? driver[0].id : ''
             if(this.data.driver_id == this.data.second_driver_id) this.data.second_driver_id = ''
@@ -247,6 +258,9 @@ new Vue({
         },
         'data.product_id': function() {
             if(this.data.product_id == '') this.data.fuel_for_mission = 0
+        },
+        'data.additional_km': function() {
+            if(this.data.vehicle_id != '') this.additionalFuel()
         }
     }
 });
