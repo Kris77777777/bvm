@@ -39,12 +39,11 @@ class ForgotPasswordController extends Controller
     public function submitResetPassword(Request $request)
     {
         try {
-            $user = UserForgotPasswordCode::where('email', $request->email)->where('reset_token' ,$request->token)->first();
-            if(!$user) {
-                return redirect()->back()->with(['not_found_error' => 'This email is invalid']);
-            }
-
-            $user->delete();
+            // $user = UserForgotPasswordCode::where('email', $request->email)->where('reset_token' ,$request->token)->first();
+            // if(!$user) {
+            //     return redirect()->back()->with(['not_found_error' => 'This email is invalid']);
+            // }
+            // $user->delete();
 
             User::where('email',$request->email)->update([
                 'password' => bcrypt($request->password),
