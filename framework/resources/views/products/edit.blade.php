@@ -68,18 +68,25 @@
                         </form>
                     </div>
                     <div class="tab-pane" id="stock_tracking" v-cloak>
-                        <form action="#" @submit.prevent="submit">
-                            @include('products.stock_form')
-
-                            <div class="row text-right">
-                                <div class="col-md-12">
+                        @include('products.stock_form')
+                        <div class="row">
+                            <div class="col-md-6 text-left">
+                                <form action="#" @submit.prevent="settle">
+                                    <button type="submit" 
+                                        class="btn btn-warning">
+                                        @lang('fleet.settle')
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <form action="#" @submit.prevent="submit">
                                     <button type="submit" 
                                         class="btn btn-success">
                                         @lang('fleet.save')
                                     </button>
-                                </div>
+                                </form>
                             </div>
-                        </form>
+                        </div>
                         <br/>
 
                         <div class="nav-tabs-custom">

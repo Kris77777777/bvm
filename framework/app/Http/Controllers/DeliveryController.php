@@ -61,7 +61,8 @@ class DeliveryController extends Controller
                     ->with('inventory_trackings')
                     ->get()
                     ->map(function($product) {
-                        $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
+                        // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
+                        $available_qty = $product->qty - $product->booked_qty;
                         return [
                             'id' => $product->id,
                             'name' => $product->name,
@@ -156,6 +157,8 @@ class DeliveryController extends Controller
             if (!$vehicle) {
                 return $this->fail('The selected vehicle is under maintenance.', 200);
             }
+            
+            if(count($request->selected_orders) < 1 && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
 
             $delivery = Delivery::create([
                 'vehicle_id' => $request->vehicle_id,
@@ -184,7 +187,8 @@ class DeliveryController extends Controller
             $product_inventory_trackings = [];
             if($request->fuel_for_mission > 0) {
                 $product = Product::find($request->product_id);
-                $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
+                // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
+                $available_qty = $product->qty - $product->booked_qty;
                 if($request->fuel_for_mission > $available_qty) {
 
                     return $this->fail('Product is not enough stock (' . $product->name . ').');
@@ -233,7 +237,6 @@ class DeliveryController extends Controller
 
             // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
 
-            if(count($request->selected_orders) < 1 && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
             if(isset($direction_id)) {
                 $delivery->update(['direction_id' => $direction_id]);
             }
@@ -416,6 +419,8 @@ class DeliveryController extends Controller
             if (!$vehicle) {
                 return $this->fail('The selected vehicle is under maintenance.', 200);
             }
+            
+            if(count($request->selected_orders) < 1 && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
 
             Order::where('delivery_id', $id)->update(['delivery_id' => null]);
             foreach ($request->selected_orders as $order) {
@@ -454,7 +459,6 @@ class DeliveryController extends Controller
             }
 
             // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
-            if(count($request->selected_orders) < 1 && !isset($request->description)) return $this->fail('Input why no order is selected in the description.', 200);
 
             $delivery->update([
                 'vehicle_id' => $request->vehicle_id,
@@ -502,7 +506,8 @@ class DeliveryController extends Controller
                 $product = Product::find($request->product_id);
 
                 //Stock calculation block
-                $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
+                // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
+                $available_qty = $product->qty - $product->booked_qty;
                 $total_fuel_for_mission = (int) $request->fuel_for_mission + (int) $request->additional_fuel_for_mission;
                 if($total_fuel_for_mission > $available_qty) {
 
@@ -694,15 +699,14 @@ class DeliveryController extends Controller
             $product_inventory_trackings = ProductInventoryTracking::whereIn('able_id', $delivery->bookings->pluck('pivot.id'))
                                     ->where('able_type', Order::class)->where('status', 'pending');
 
-            foreach ($product_inventory_trackings->get() as $product_inventory_tracking) {
-                $product = $product_inventory_tracking->product;
-
-                if($product) {
-                    $product->update([
-                        'qty' => $product->qty + $product_inventory_tracking->qty
-                    ]);
-                }
-            }
+            // foreach ($product_inventory_trackings->get() as $product_inventory_tracking) {
+            //     $product = $product_inventory_tracking->product;
+            //     if($product) {
+            //         $product->update([
+            //             'qty' => $product->qty + $product_inventory_tracking->qty
+            //         ]);
+            //     }
+            // }
 
             $product_inventory_trackings->update([
                 'status' => config('delivery.status.confirmed')

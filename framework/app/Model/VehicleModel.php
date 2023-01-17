@@ -150,6 +150,11 @@ class VehicleModel extends Model
     {
         return $this->plate_number ." (". $this->compartments->sum('amount').")";
     }
+	
+    public function getVehicleCompartmentAttribute()
+    {
+        return $this->model ." (". $this->compartments->sum('amount').")";
+    }
 
     public function getIsUnderMaintenanceAttribute()
     {

@@ -722,5 +722,6 @@ return [
 	'view_all' => 'View All',
 	'tanks' => 'Tanks',
 	'start_delivery_fail' => 'The vehicle is currently not available.',
-	'approve_fail' => 'The vehicle is currently under maintenance.'
+	'approve_fail' => 'The vehicle is currently under maintenance.',
+	'settle' => 'Settle'
 ];
