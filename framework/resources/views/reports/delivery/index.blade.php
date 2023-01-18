@@ -97,7 +97,7 @@
                                     <th>No</th>
                                     <th>@lang('report.date')</th>
                                     <th>@lang('report.truck')</th>
-                                    <th width="20%">@lang('report.station_name')</th>
+                                    <th>@lang('report.station_name')</th>
                                     <th>@lang('report.location_code')</th>
                                     @foreach($products as $product)
                                     <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
