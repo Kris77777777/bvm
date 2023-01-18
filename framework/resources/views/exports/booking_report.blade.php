@@ -38,7 +38,7 @@
             </td>
             <td width="15" style="text-align: left">
                 @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_model : '' }}</p>
+                    <p>{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_compartment : '' }}</p>
                 @endforeach
             </td>
             <td width="15" style="text-align: left">

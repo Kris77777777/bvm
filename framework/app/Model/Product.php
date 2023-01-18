@@ -112,8 +112,10 @@ class Product extends Model
                             'mission_qty' => $product->mission_qty ?? 0,
                             'adjustment_qty' => $product->inventory_trackings()->where('status', 'pending')->get()->sum('qty') ?? 0,
                             'image' => $product->image ?? '',
-                            'available_qty' => (int) $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty) ?? 0,
-                            'name_with_amount' => $product->name. ' ('. ($product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty) ?? 0) .')'
+                            // 'available_qty' => (int) $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty) ?? 0,
+                            // 'name_with_amount' => $product->name. ' ('. ($product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty) ?? 0) .')'
+                            'available_qty' => (int) $product->qty - $product->booked_qty ?? 0,
+                            'name_with_amount' => $product->name. ' ('. ($product->qty ?? 0) .')'
                         ];                       
                     });
     }

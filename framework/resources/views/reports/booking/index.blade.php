@@ -118,7 +118,7 @@
                                             @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
                                                 <tr>
                                                     <td width="9%">{{ $mini_order->booking ? $mini_order->booking->id : '' }}</td>
-                                                    <td width="16%">{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_model : '' }}</td>
+                                                    <td width="16%">{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_compartment : '' }}</td>
                                                     <td width="13%">{{ formatDate($mini_order->booking->booking_date ?? '') }}</td>
                                                     <td width="13%">{{ formatDateTime($mini_order->booking->cancelled_date ?? '') }}</td>
                                                     <td width="25%">{{ $mini_order->customer->name ?? '' }}</td>

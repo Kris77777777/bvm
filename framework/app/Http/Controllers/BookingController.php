@@ -226,7 +226,8 @@ class BookingController extends Controller
                             $q->where('status', 'pending');
                         }])->find($key);
 
-                        $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
+                        // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
+                        $available_qty = $product->qty - $product->booked_qty;
 
                         if($amount > $available_qty) {
                             $product_names[] = $product->name;
@@ -459,7 +460,8 @@ class BookingController extends Controller
                             $q->where('status', 'pending');
                         }])->find($key);
 
-                        $available_qty = ($product->qty - ($product->total_booked_qty + $product->reserved_qty) + $product->mission_qty) + $product->booked_qty;
+                        // $available_qty = ($product->qty - ($product->total_booked_qty + $product->reserved_qty) + $product->mission_qty) + $product->booked_qty;
+                        $available_qty = $product->qty - $product->booked_qty;
                         $total_booked_qty = ($amount - $product->booked_qty) + $product->booked_qty;
 
                         if($amount > $available_qty) {

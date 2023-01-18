@@ -7,6 +7,7 @@ new Vue({
     },
     data: {
         data: {
+            id: data.id,
             qty: data.qty,
             reserved_qty: data.reserved_qty,
             available_qty: 0,
@@ -27,7 +28,8 @@ new Vue({
     },
     methods: {
         calculateStock() {
-            this.data.available_qty = parseInt(this.data.qty) - (parseInt(this.data.total_booked_qty) + parseInt(this.data.reserved_qty) + parseInt(data.mission_qty))
+            // this.data.available_qty = parseInt(this.data.qty) - (parseInt(this.data.total_booked_qty) + parseInt(this.data.reserved_qty) + parseInt(data.mission_qty))
+            this.data.available_qty = parseInt(this.data.qty) - parseInt(this.data.booked_qty)
         },
         save() {
             axios.post(`/product/balance/store`, this.data.adjustment)
@@ -94,6 +96,28 @@ new Vue({
             $('#reserve_stock').attr("disabled", false);
             $('#button_update').attr('hidden', true)
             $('#button_save').attr('hidden', false)
+        },
+        settle() {
+            axios.post(`/product/${this.data.id}/settle`, null)
+            .then(response => {
+                if (response.data.success) {
+                    location.reload();
+                } else {
+                    $.confirm({
+                        title: 'Message!',
+                        content:  'Oop! Something went wrong.',
+                        type: 'orange',
+                        typeAnimated: true,
+                        buttons: {
+                            close: {
+                                text: 'Close',
+                            },
+                        }
+                    });
+                }
+            }).catch(error => {
+                showAlertError('Can not settle stock');
+            });
         }
     },
     watch: {

@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use League\Flysystem\Exception;
 use App\Model\StockAdjustmentType;
 use App\Http\Requests\ProductRequest;
+use App\Model\Delivery;
+use App\Model\Order;
 
 class ProductController extends Controller
 {
@@ -22,7 +24,7 @@ class ProductController extends Controller
 
             $q->where('name','LIKE', '%' . request()->get('name') . '%');
 
-        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+        })->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15)
             ->appends([
@@ -57,7 +59,7 @@ class ProductController extends Controller
             return $this->ok($product);
         } catch (Exception $exception) {
             report($exception);
-            return $this->fail($e->getMessage());
+            return $this->fail($exception->getMessage());
         }
     }
  
@@ -73,7 +75,7 @@ class ProductController extends Controller
             return redirect('/product')->with('success', 'This Product was Deleted Successfully!');
         } catch (Exception $exception) {
             report($exception);
-            return $this->fail($e->getMessage());
+            return $this->fail($exception->getMessage());
         }
     }
 
@@ -116,7 +118,7 @@ class ProductController extends Controller
             return $this->ok($product);
         } catch (Exception $exception) {
             report($exception);
-            return $this->fail($e->getMessage());
+            return $this->fail($exception->getMessage());
         }
     }
 
@@ -150,5 +152,42 @@ class ProductController extends Controller
     {
         $product=Product::where('status', 1)->all();
         return $this->ok($product ?? []);
+    }
+
+    public function settle($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $delivery_ids = Delivery::where('status', 'completed')->pluck('id');
+            $data = Order::where('product_id', $id)->whereIn('delivery_id', $delivery_ids)->where('is_settled', 0)->get();
+            $product = Product::find($id);
+            if(!$data || !$product) {
+                return $this->showNotFound();
+            }
+            if (count($data) == 0) {
+                session()->put('error', 'No completed order to settle');
+                DB::rollBack();
+                return $this->ok();
+            }
+
+            foreach ($data as $key => $value) {
+                $order = Order::find($value->id);
+                $order->is_settled = 1;
+                $order->save();
+                $product->update([
+                    'qty' => $product->qty - $order->amount,
+                    'booked_qty' => $product->booked_qty - $order->amount
+                ]);
+            }
+
+            session()->put('success', 'Stock has been settled successfully');
+            DB::commit();
+
+            return $this->ok();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            session()->put('error', $e->getMessage());
+        }
     }
 }
