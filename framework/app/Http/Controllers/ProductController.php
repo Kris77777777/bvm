@@ -24,7 +24,7 @@ class ProductController extends Controller
 
             $q->where('name','LIKE', '%' . request()->get('name') . '%');
 
-        })->orderBy($order ?? created_at, request('sort') ?? 'desc')
+        })->orderBy($order ?? 'created_at', request('sort') ?? 'desc')
 
             ->paginate(request('limit') ?? 15)
             ->appends([
@@ -59,7 +59,7 @@ class ProductController extends Controller
             return $this->ok($product);
         } catch (Exception $exception) {
             report($exception);
-            return $this->fail($e->getMessage());
+            return $this->fail($exception->getMessage());
         }
     }
  
@@ -75,7 +75,7 @@ class ProductController extends Controller
             return redirect('/product')->with('success', 'This Product was Deleted Successfully!');
         } catch (Exception $exception) {
             report($exception);
-            return $this->fail($e->getMessage());
+            return $this->fail($exception->getMessage());
         }
     }
 
@@ -118,7 +118,7 @@ class ProductController extends Controller
             return $this->ok($product);
         } catch (Exception $exception) {
             report($exception);
-            return $this->fail($e->getMessage());
+            return $this->fail($exception->getMessage());
         }
     }
 

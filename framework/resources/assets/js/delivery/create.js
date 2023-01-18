@@ -238,7 +238,9 @@ new Vue({
                 });
             }
 
-            this.additionalFuel()
+            if (this.selected_orders.length > 0) {
+                this.additionalFuel()
+            }
             let driver = drivers.filter(driver => driver.vehicle_id == this.data.vehicle_id)
             this.data.driver_id = driver != '' ? driver[0].id : ''
             if(this.data.driver_id == this.data.second_driver_id) this.data.second_driver_id = ''
