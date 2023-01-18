@@ -26,15 +26,15 @@
             $existed_orders = $products->whereIn('id', $all_product_ids);
         @endphp
         <tr>
-            <th width="15">@lang('report.date')</th>
+            <th width="15">Date (DD/MM/YY)</th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">@lang('report.location_code') ({{ $i + 1 }})</th>
+                <th width="15">@lang('report.location_code') {{ $i + 1 }}</th>
             @endfor
-            <th width="15">@lang('report.truck')</th>
-            <th width="15">@lang('report.driver')</th>
-            <th width="15">@lang('report.second_driver')</th>
+            <th width="15">រថយន្ត</th>
+            <th width="15">អ្នកបើកបរ</th>
+            <th width="15">អ្នកបើកបរ​ (អម)</th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">@lang('fleet.customer') ({{ $i + 1 }})</th>
+                <th width="15">ឈ្មោះអតិថិជន ({{ $i + 1 }})</th>
             @endfor
             @foreach($existed_orders as $product)
                 @for ($i = 0; $i < $max_count_locations; $i++)
@@ -42,18 +42,18 @@
                 @endfor
                 <th width="15"><strong>{{ $product->name ?? '' }}</strong> (@lang('fleet.total'))</th>
             @endforeach
-            <th width="15">@lang('fleet.distance')</th>
-            <th width="15">@lang('report.fuel_for_mission')</th>
-            <th width="15">@lang('report.mission_allowance')</th>
-            <th width="15">@lang('report.fuel_for_in_city')</th>
-            <th width="15">@lang('report.fuel_for_pump')</th>
-            <th width="15">@lang('report.second_driver_mission_allowance')</th>
+            <th width="15">ចម្ងាយផ្លូវទៅដល់គោលដៅសរុប (គម)</th>
+            <th width="15">ចំណុះប្រេងរបប (លីត្រ)</th>
+            <th width="15">បេសកកម្ម (រៀល)</th>
+            <th width="15">ថែមប្រេង ចូលក្រុង (លីត្រ)</th>
+            <th width="15">ថែមបូម​(លីត្រ)</th>
+            <th width="15">បេសកកម្ម (រៀល)</th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">@lang('report.customer_phone_number') ({{ $i + 1 }})</th>
+                <th width="15">លេខទូរស័ព្ទអតិថិជន ({{ $i + 1 }})</th>
             @endfor
-            <th width="15">@lang('fleet.expected_delivery_date')</th>
-            <th width="15">@lang('report.delivery_date')</th>
-            <th width="15">@lang('report.seal_number')</th>
+            <th width="15">ម៉ោងគួរទៅដល់ដល់ (hh:mm)</th>
+            <th width="15">ម៉ោងទៅដល់ជាក់ស្តែង (hh:mm)</th>
+            <th width="15">ស្លាកសញ្ញាស្ថានីយ៍ដែលទម្លាក់ប្រេងជាក់ស្តែង</th>
         </tr>
     </thead>
     <tbody>
@@ -122,7 +122,7 @@
                 @endfor
             @endif
             <td>{{ $delivery->expect_complete_delivery_date != null ? formatDate($delivery->expect_complete_delivery_date) : 'N/A' }}</td>
-            <td>{{ formatDate($delivery->expect_return_date) ?? 'N/A' }}</td>
+            <td>{{ $delivery->expect_complete_delivery_date != null ? formatDate($delivery->expect_return_date) : 'N/A' }}</td>
             <td>{{ $delivery->seal_number != null ? $delivery->seal_number : 'N/A' }}</td>
         </tr>
     @empty
