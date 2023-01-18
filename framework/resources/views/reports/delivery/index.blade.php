@@ -97,7 +97,7 @@
                                     <th>No</th>
                                     <th>@lang('report.date')</th>
                                     <th>@lang('report.truck')</th>
-                                    <th>@lang('report.station_name')</th>
+                                    <th width="20%">@lang('report.station_name')</th>
                                     <th>@lang('report.location_code')</th>
                                     @foreach($products as $product)
                                     <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
@@ -110,15 +110,15 @@
                                     <td class="td">{{$data->firstItem()+$index}}</td>
                                     <td class="td">{{formatDate($delivery->delivery_date) ?? null }}</td>
                                     <td class="td">{{$delivery->vehicle->vehicle_model ?? 'N/A' }}</td>
-                                    <td class="td" colspan="2">
-                                        <table class="table">
-                                            @foreach($delivery->orders->unique('customer_location_id') as $order)
-                                            <tr>
-                                                <td width="50%">{{ $order->customer->name ?? '' }}</td>
-                                                <td>{{ $order->location->location_code ?? 'N/A' }}</td>
-                                            </tr>
-                                            @endforeach
-                                        </table>
+                                    <td class="td">
+                                        @foreach($delivery->orders->unique('customer_location_id') as $order)
+                                            <p>{{ $order->customer->name ?? '' }}</p>
+                                        @endforeach
+                                    </td>
+                                    <td class="td">
+                                        @foreach($delivery->orders->unique('customer_location_id') as $order)
+                                            <p>{{ $order->location->location_code ?? 'N/A' }}</p>
+                                        @endforeach
                                     </td>
                                     @foreach($products as $product)
                                         @php

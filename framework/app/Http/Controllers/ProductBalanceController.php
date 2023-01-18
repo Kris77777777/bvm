@@ -72,15 +72,15 @@ class ProductBalanceController extends Controller
                 if(!checkUserPermission($request->get('user_per'), 'product-inventory-confirm')) abort(403);
             }
 
-            // if($status == config('product.status.confirmed')) {
-            //     $product = $product_inventory_tracking->product;
-            //     $qty = $product->qty + $product_inventory_tracking->qty;
-            //     if($product) {
-            //         $product->update([
-            //             'qty' => $qty
-            //         ]);
-            //     }
-            // }
+            if($status == config('product.status.confirmed')) {
+                $product = $product_inventory_tracking->product;
+                $qty = $product->qty + $product_inventory_tracking->qty;
+                if($product) {
+                    $product->update([
+                        'qty' => $qty
+                    ]);
+                }
+            }
 
             $product_inventory_tracking->update(['status' => request('status')]);
             DB::commit();
