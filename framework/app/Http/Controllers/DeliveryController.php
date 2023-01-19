@@ -189,9 +189,9 @@ class DeliveryController extends Controller
                 $product = Product::find($request->product_id);
                 // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
                 $available_qty = $product->qty - $product->booked_qty;
-                if($request->fuel_for_mission > $available_qty) {
-
-                    return $this->fail('Product is not enough stock (' . $product->name . ').');
+                if($request->fuel_for_mission > $available_qty)
+                {
+                    return $this->fail("Product(" . $product->name . ") doesn't have enough stock.", 200);
                 } 
                 $mission_qty = $request->fuel_for_mission + $product->mission_qty;
                 $product->update([

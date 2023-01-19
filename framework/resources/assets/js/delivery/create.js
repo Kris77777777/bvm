@@ -175,7 +175,7 @@ new Vue({
 
             let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
             this.data.mission_allowance = Math.max(...amount_arr)
-            this.data.fuel_for_mission = parseFloat(Math.max(...distance_arr)) * parseFloat(vehicle[0].fuel_consumption_rate)
+            this.data.fuel_for_mission = (parseFloat(Math.max(...distance_arr)) * 2) * parseFloat(vehicle[0].fuel_consumption_rate)
         },
         
         additionalFuel()
@@ -185,7 +185,7 @@ new Vue({
                 distance_arr.push(order.distance)
             })
             let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
-            this.data.fuel_for_mission = (parseFloat(Math.max(...distance_arr)) + parseFloat(this.data.additional_km)) * parseFloat(vehicle[0].fuel_consumption_rate)
+            this.data.fuel_for_mission = ((parseFloat(Math.max(...distance_arr)) * 2) + parseFloat(this.data.additional_km)) * parseFloat(vehicle[0].fuel_consumption_rate)
         }
     },
 
