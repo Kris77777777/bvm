@@ -26,9 +26,9 @@
             $existed_orders = $products->whereIn('id', $all_product_ids);
         @endphp
         <tr>
-            <th width="15">Date (DD/MM/YY)</th>
+            <th width="15">កាលបរិច្ឆេទដឹកជញ្ជូន (DD/MM/YY)</th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">@lang('report.location_code') {{ $i + 1 }}</th>
+                <th width="15">ទីតាំងលេខកូដ {{ $i + 1 }}</th>
             @endfor
             <th width="15">រថយន្ត</th>
             <th width="15">អ្នកបើកបរ</th>
@@ -51,8 +51,8 @@
             @for ($i = 0; $i < $max_count_locations; $i++)
                 <th width="15">លេខទូរស័ព្ទអតិថិជន ({{ $i + 1 }})</th>
             @endfor
-            <th width="15">ម៉ោងគួរទៅដល់ដល់ (hh:mm)</th>
-            <th width="15">ម៉ោងទៅដល់ជាក់ស្តែង (hh:mm)</th>
+            <th width="15">កាលបរិច្ឆេទគួរទៅដល់ (DD/MM/YY)</th>
+            <th width="15">កាលបរិច្ឆេទត្រឡប់មកវិញ (DD/MM/YY)</th>
             <th width="15">ស្លាកសញ្ញាស្ថានីយ៍ដែលទម្លាក់ប្រេងជាក់ស្តែង</th>
         </tr>
     </thead>
@@ -122,7 +122,7 @@
                 @endfor
             @endif
             <td>{{ $delivery->expect_complete_delivery_date != null ? formatDate($delivery->expect_complete_delivery_date) : 'N/A' }}</td>
-            <td>{{ $delivery->expect_complete_delivery_date != null ? formatDate($delivery->expect_return_date) : 'N/A' }}</td>
+            <td>{{ $delivery->expect_return_date != null ? formatDate($delivery->expect_return_date) : 'N/A' }}</td>
             <td>{{ $delivery->seal_number != null ? $delivery->seal_number : 'N/A' }}</td>
         </tr>
     @empty
