@@ -26,34 +26,34 @@
             $existed_orders = $products->whereIn('id', $all_product_ids);
         @endphp
         <tr>
-            <th width="15">កាលបរិច្ឆេទដឹកជញ្ជូន (DD/MM/YY)</th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>កាលបរិច្ឆេទដឹកជញ្ជូន (DD/MM/YY)</strong></th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">ទីតាំងលេខកូដ {{ $i + 1 }}</th>
+                <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ទីតាំងលេខកូដ {{ $i + 1 }}</strong></th>
             @endfor
-            <th width="15">រថយន្ត</th>
-            <th width="15">អ្នកបើកបរ</th>
-            <th width="15">អ្នកបើកបរ​ (អម)</th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>រថយន្ត</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>អ្នកបើកបរ</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>អ្នកបើកបរ​ (អម)</strong></th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">ឈ្មោះអតិថិជន ({{ $i + 1 }})</th>
+                <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ឈ្មោះអតិថិជន ({{ $i + 1 }})</strong></th>
             @endfor
             @foreach($existed_orders as $product)
                 @for ($i = 0; $i < $max_count_locations; $i++)
-                    <th width="15"><strong>{{ $product->name ?? '' }}</strong> ({{ $i + 1 }})</th>
+                    <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>{{ $product->name ?? '' }}</strong> ({{ $i + 1 }})</th>
                 @endfor
-                <th width="15"><strong>{{ $product->name ?? '' }}</strong> (@lang('fleet.total'))</th>
+                <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>{{ $product->name ?? '' }}</strong> (@lang('fleet.total'))</th>
             @endforeach
-            <th width="15">ចម្ងាយផ្លូវទៅដល់គោលដៅសរុប (គម)</th>
-            <th width="15">ចំណុះប្រេងរបប (លីត្រ)</th>
-            <th width="15">បេសកកម្ម (រៀល)</th>
-            <th width="15">ថែមប្រេង ចូលក្រុង (លីត្រ)</th>
-            <th width="15">ថែមបូម​(លីត្រ)</th>
-            <th width="15">បេសកកម្ម (រៀល)</th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ចម្ងាយផ្លូវទៅដល់គោលដៅសរុប (គម)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ចំណុះប្រេងរបប (លីត្រ)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>បេសកកម្ម (រៀល)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ថែមប្រេង ចូលក្រុង (លីត្រ)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ថែមបូម​(លីត្រ)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>បេសកកម្ម (រៀល)</strong></th>
             @for ($i = 0; $i < $max_count_locations; $i++)
-                <th width="15">លេខទូរស័ព្ទអតិថិជន ({{ $i + 1 }})</th>
+                <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>លេខទូរស័ព្ទអតិថិជន ({{ $i + 1 }})</strong></th>
             @endfor
-            <th width="15">កាលបរិច្ឆេទគួរទៅដល់ (DD/MM/YY)</th>
-            <th width="15">កាលបរិច្ឆេទត្រឡប់មកវិញ (DD/MM/YY)</th>
-            <th width="15">ស្លាកសញ្ញាស្ថានីយ៍ដែលទម្លាក់ប្រេងជាក់ស្តែង</th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>កាលបរិច្ឆេទគួរទៅដល់ (DD/MM/YY)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>កាលបរិច្ឆេទត្រឡប់មកវិញ (DD/MM/YY)</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ស្លាកសញ្ញាស្ថានីយ៍ដែលទម្លាក់ប្រេងជាក់ស្តែង</strong></th>
         </tr>
     </thead>
     <tbody>
