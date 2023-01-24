@@ -114,13 +114,13 @@
                                     <td class="td">{{ formatDate($booking->booking_date ?? '') }}</td>
                                     <td class="td">{{ $booking->vehicle->model ?? 'N/A' }}</td>
                                     <td class="td">{{ $booking->orders->sum('amount') ?? 0 }}</td>
-                                    @php
+                                    {{-- @php
                                         $location_ids = $booking->orders->unique('customer_location_id')->pluck('customer_location_id');
                                         $location = App\Model\Station::whereIn('id', $location_ids)->orderBy('distance', 'desc')->first();
                                         $customer_name = $booking->orders->where('customer_location_id', $location->id)->first()->customer->name;
                                     @endphp
                                     <td class="td">{{$customer_name ?? 'N/A'}}</td>
-                                    <td class="td">{{$location->location_code ?? 'N/A'}}</td>
+                                    <td class="td">{{$location->location_code ?? 'N/A'}}</td> --}}
                                     {{-- <td class="td" colspan="2">
                                         <table class="table">
                                             @foreach($booking->orders as $order)
@@ -132,8 +132,17 @@
                                         </table>
                                     </td> --}}
                                     <td class="td">
+                                        @foreach($booking->orders->unique('customer_location_id') as $order)
+                                            <p>{{ $order->customer->name ?? '' }}</p>
+                                        @endforeach
+                                    </td>
+                                    <td class="td">
+                                        @foreach($booking->orders->unique('customer_location_id') as $order)
+                                            <p>{{ $order->location->location_code ?? 'N/A' }}</p>
+                                        @endforeach
+                                    </td>
+                                    <td class="td">
                                     @php
-                                       
                                         $distances = App\Model\Order::whereHas('booking', function($q) use($booking) {
                                             $q->whereDate('booking_date', $booking->booking_date);
                                         })
