@@ -101,11 +101,15 @@
                 <td style="font-family: 'hanuman'">{{ number_format($total, 2) }}</td>
             @endforeach
             @php
-                foreach ($delivery->orders->unique('customer_location_id') as $order) {
-                    if ($order->location->max('distance')) {
-                        $distance = $order->location->max('distance');
-                    }
-                };
+                $distances = App\Model\Order::whereHas('booking', function($q) use($order) {
+                    $q->whereDate('booking_date', $order->booking->booking_date);
+                })
+                ->with('location')
+                ->get()
+                ->map(function($order) {
+                    return $order->location->distance ?? 0;
+                });
+                $distance = $distances->unique()->sum();
             @endphp
             <td style="font-family: 'hanuman'">{{ $distance + $delivery->additional_km ?? '0' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_mission ?? '0' }}</td>
