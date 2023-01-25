@@ -115,7 +115,7 @@
             <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_mission ?? '0' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->mission_allowance + $delivery->additional_mission_allowance ?? '0.00' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_in_city ?? '0' }}</td>
-            <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_pump ?? '0' }}</td>
+            <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_pumping ?? '0' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->second_driver_mission_allowance ?? '0.00' }}</td>
             @foreach($delivery->orders->unique('customer') as $order)
                 <td style="font-family: 'hanuman'"><p>{{$order->customer->phone_number ?? 'N/A'}}</p></td>
