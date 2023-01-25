@@ -114,13 +114,6 @@
                                     <td class="td">{{ formatDate($booking->booking_date ?? '') }}</td>
                                     <td class="td">{{ $booking->vehicle->model ?? 'N/A' }}</td>
                                     <td class="td">{{ $booking->orders->sum('amount') ?? 0 }}</td>
-                                    {{-- @php
-                                        $location_ids = $booking->orders->unique('customer_location_id')->pluck('customer_location_id');
-                                        $location = App\Model\Station::whereIn('id', $location_ids)->orderBy('distance', 'desc')->first();
-                                        $customer_name = $booking->orders->where('customer_location_id', $location->id)->first()->customer->name;
-                                    @endphp
-                                    <td class="td">{{$customer_name ?? 'N/A'}}</td>
-                                    <td class="td">{{$location->location_code ?? 'N/A'}}</td> --}}
                                     {{-- <td class="td" colspan="2">
                                         <table class="table">
                                             @foreach($booking->orders as $order)

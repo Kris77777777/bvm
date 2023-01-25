@@ -28,37 +28,38 @@
     <tbody>
     @forelse($data as $index => $order)
         <tr>
-            @php
-                $booking_ids = $bookings->where('booking_date', $order->booking->booking_date)->pluck('id');
-            @endphp
             <td width="15" style="text-align: left">
-                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ $mini_order->booking ? $mini_order->booking->id : '' }}</p>
+                @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
+                    <p>{{ $booking ? $booking->id : '' }}</p>
                 @endforeach
             </td>
             <td width="15" style="text-align: left">
-                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_compartment : '' }}</p>
+                @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
+                    <p>{{ $booking ? $booking->vehicle->vehicle_compartment : '' }}</p>
                 @endforeach
             </td>
             <td width="15" style="text-align: left">
-                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ formatDate($mini_order->booking->booking_date ?? '') }}</p>
+                @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
+                    <p>{{ formatDate($booking->booking_date ?? '') }}</p>
                 @endforeach
             </td>
             <td width="15" style="text-align: left">
-                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ formatDateTime($mini_order->booking->cancelled_date ?? '') }}</p>
+                @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
+                    <p>{{ formatDateTime($booking->cancelled_date ?? '') }}</p>
                 @endforeach
             </td>
             <td width="15" style="text-align: left">
-                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ $mini_order->customer->name ?? '' }}</p>
+                @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
+                    @foreach($booking->orders->unique('customer_location_id') as $order)
+                        <p>{{ $order->customer->name ?? '' }}</p>
+                    @endforeach
                 @endforeach
             </td>
             <td width="15" style="text-align: left">
-                @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
-                    <p>{{ $mini_order->location->location_code ?? '' }}</p>
+                @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
+                    @foreach($booking->orders->unique('customer_location_id') as $order)
+                        <p>{{ $order->location->location_code ?? 'N/A' }}</p>
+                    @endforeach
                 @endforeach
             </td>
             @foreach($products as $product)
