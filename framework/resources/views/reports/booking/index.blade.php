@@ -112,17 +112,22 @@
                                     <td class="td">{{ $data->firstItem()+$index}}</td>
                                     <td class="td" colspan="6">
                                         <table class="table">
-                                            @php
-                                                $booking_ids = $bookings->where('booking_date', $order->booking->booking_date)->pluck('id');
-                                            @endphp
-                                            @foreach($mini_orders->whereIn('booking_id', $booking_ids)->unique('customer_location_id') as $mini_order)
+                                            @foreach($bookings->where('booking_date', $order->booking->booking_date) as $booking)
                                                 <tr>
-                                                    <td width="9%">{{ $mini_order->booking ? $mini_order->booking->id : '' }}</td>
-                                                    <td width="16%">{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_compartment : '' }}</td>
-                                                    <td width="13%">{{ formatDate($mini_order->booking->booking_date ?? '') }}</td>
-                                                    <td width="13%">{{ formatDateTime($mini_order->booking->cancelled_date ?? '') }}</td>
-                                                    <td width="25%">{{ $mini_order->customer->name ?? '' }}</td>
-                                                    <td width="19%">{{ $mini_order->location->location_code ?? '' }}</td>
+                                                    <td width="9%">{{ $booking ? $booking->id : '' }}</td>
+                                                    <td width="16%">{{ $booking ? $booking->vehicle->vehicle_compartment : '' }}</td>
+                                                    <td width="13%">{{ formatDate($booking->booking_date ?? '') }}</td>
+                                                    <td width="13%">{{ formatDateTime($booking->cancelled_date ?? '') }}</td>
+                                                    <td width="25%">
+                                                        @foreach($booking->orders->unique('customer_location_id') as $order)
+                                                            <p>{{ $order->customer->name ?? '' }}</p>
+                                                        @endforeach
+                                                    </td>
+                                                    <td width="19%">
+                                                        @foreach($booking->orders->unique('customer_location_id') as $order)
+                                                            <p>{{ $order->location->location_code ?? 'N/A' }}</p>
+                                                        @endforeach
+                                                    </td>
                                                 </tr>
                                             @endforeach
                                         </table>

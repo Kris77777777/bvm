@@ -33,14 +33,14 @@
             <td width="15">{{ $booking->vehicle->model ?? 'N/A' }}</td>
             <td width="15">{{ $booking->orders->sum('amount') ?? 0 }}</td>
             <td width="15">
-                    @foreach($booking->orders as $order)
-                        <p>{{ $order->customer->name ?? '' }}</p>
-                    @endforeach
+                @foreach($booking->orders->unique('customer_location_id') as $order)
+                    <p>{{ $order->customer->name ?? '' }}</p>
+                @endforeach
             </td>
             <td width="15">
-                    @foreach($booking->orders as $order)
-                        <p>{{ $order->location->location_code ?? 'N/A' }}</p>
-                    @endforeach
+                @foreach($booking->orders->unique('customer_location_id') as $order)
+                    <p>{{ $order->location->location_code ?? 'N/A' }}</p>
+                @endforeach
             </td>
             <td width="15">
             @php
