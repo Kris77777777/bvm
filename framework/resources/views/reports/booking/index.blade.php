@@ -115,7 +115,7 @@
                                             @php
                                                 $booking_ids = $bookings->where('booking_date', $order->booking->booking_date)->pluck('id');
                                             @endphp
-                                            @foreach($mini_orders->whereIn('booking_id', $booking_ids) as $mini_order)
+                                            @foreach($mini_orders->whereIn('booking_id', $booking_ids)->unique('customer_location_id') as $mini_order)
                                                 <tr>
                                                     <td width="9%">{{ $mini_order->booking ? $mini_order->booking->id : '' }}</td>
                                                     <td width="16%">{{ $mini_order->booking ? $mini_order->booking->vehicle->vehicle_compartment : '' }}</td>
