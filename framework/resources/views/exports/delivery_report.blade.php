@@ -111,7 +111,7 @@
                 });
                 $distance = $distances->unique()->sum();
             @endphp
-            <td style="font-family: 'hanuman'">{{ $distance + $delivery->additional_km ?? '0' }}</td>
+            <td style="font-family: 'hanuman'">{{ ($distance + $delivery->additional_km) * 2 ?? '0' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_mission ?? '0' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->mission_allowance + $delivery->additional_mission_allowance ?? '0.00' }}</td>
             <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_in_city ?? '0' }}</td>
