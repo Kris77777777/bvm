@@ -38,8 +38,9 @@ new Vue({
             this.selected_orders.push(order);
             const booking = this.bookings.filter(booking => booking.id == order.booking_id)
             if(booking) {
-                this.selected_descriptions.push(booking[0].note + ' ')
+                this.selected_descriptions.push(booking[0].note)
                 this.data.description = this.selected_descriptions.toString()
+                this.data.description = this.data.description.replace(/,/g, ", ");
             }
 
             this.getMissionAllowance()
