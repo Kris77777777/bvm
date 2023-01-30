@@ -355,6 +355,7 @@ class DeliveryController extends Controller
                         'vehicle_id' => $order->compartment->vehicle->id ?? null,
                         'compartment_name' => $order->compartment->name ?? null,
                         'compartment_amount' => $compartment_amount,
+                        'distance' => $order->location->distance ?? 0,
                         'product_name' => $order->product->name ?? null,
                         'booking_date' => formatDate($order->booking->booking_date ?? null),
                         'expect_delivery_date' => formatDate($order->booking->expect_delivery_date ?? null),

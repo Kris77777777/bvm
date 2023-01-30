@@ -17,8 +17,7 @@ new Vue({
         bookings: bookings,
         directions: directions,
         selected_orders: selected_orders,
-        selected_descriptions: [data.description],
-        old_fuel: data.fuel_for_mission
+        selected_descriptions: [data.description]
     },
     mounted() {
         this.data.delivery_date = moment(this.data.delivery_date).format('DD-MM-YY')
@@ -159,17 +158,20 @@ new Vue({
             })
 
             let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
-            this.data.mission_allowance = Math.max(...amount_arr)
-            this.data.fuel_for_mission = (parseFloat(Math.max(...distance_arr)) * 2) * parseFloat(vehicle[0].fuel_consumption_rate)
-            this.old_fuel =  this.data.fuel_for_mission
+            this.data.mission_allowance = Math.max(...amount_arr);
+            var max_distance = (parseFloat(Math.max(...distance_arr)) + parseFloat(this.data.additional_km)) * 2;
+            this.data.fuel_for_mission = Math.round(max_distance * parseFloat(vehicle[0].fuel_consumption_rate));
         },
         
         additionalFuel()
         {
+            var distance_arr = []
+            this.selected_orders.map(function(order) {
+                distance_arr.push(order.distance)
+            })
             let vehicle = this.vehicles.filter(vehicle => vehicle.id  == this.data.vehicle_id);
-            var distance = this.old_fuel / parseFloat(vehicle[0].fuel_consumption_rate);
-            var max_distance = (parseFloat(distance) + parseFloat(this.data.additional_km)) * 2;
-            this.data.fuel_for_mission = max_distance * parseFloat(vehicle[0].fuel_consumption_rate)
+            var max_distance = (parseFloat(Math.max(...distance_arr)) + parseFloat(this.data.additional_km)) * 2;
+            this.data.fuel_for_mission = Math.round(max_distance * parseFloat(vehicle[0].fuel_consumption_rate));
         }
     },
 
