@@ -15,7 +15,7 @@ before_script:
 
 deploy_development:
   stage: deploy
-  type: deploy
+  # type: deploy
   environment:
     name: development
     url: 167.99.75.252
@@ -27,7 +27,7 @@ deploy_development:
 
 deploy_staging:
   stage: deploy
-  type: deploy
+  # type: deploy
   environment:
     name: staging
     url: 167.99.75.252
