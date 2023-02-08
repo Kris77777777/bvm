@@ -187,8 +187,7 @@
                 id="contract_number"
                 data-vv-as="Contract Number"
                 v-model="data.contract_number"
-                name="contract_number"
-                v-validate="'alpha_num'"/>
+                name="contract_number"/>
         </div>
 
         <span class="text-danger"> @{{errors.first('contract_number')}} </span>
