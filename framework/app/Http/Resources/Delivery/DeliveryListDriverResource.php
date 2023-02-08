@@ -21,7 +21,8 @@ class DeliveryListDriverResource extends JsonResource
         $is_visible = false;
         $orders = OrderListResource::collection($this->orders);
         $provinces = collect(json_decode(json_encode($orders)))->pluck('province');
-        $distance = collect(json_decode(json_encode($orders)))->sum('distance');
+        $distance = collect(json_decode(json_encode($orders)))->max('distance');
+        $distance = ($distance + $this->additional_km) * 2;
         $first_delivery = Delivery::whereIn('status', [config('delivery.status.confirmed'), config('delivery.status.start_delivery')])
                 ->ownerDriver()->first();
         if($first_delivery) {
