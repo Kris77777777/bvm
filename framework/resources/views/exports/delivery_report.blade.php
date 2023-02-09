@@ -34,7 +34,7 @@
                         $count[] = $value[$product->id];
                     }
                 }
-                $all_count_products[] = max($count);
+                $all_count_products[] = count($count) > 0 ? max($count) : 1;
             }
         @endphp
         <tr>

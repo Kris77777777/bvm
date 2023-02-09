@@ -238,7 +238,7 @@
                     ៛
                 </span>
             </div>
-            <input type="text" 
+            <input type="text" v-if="selected_orders.length > 0"
                 id="mission_allowance"
                 class="form-control"
                 data-vv-as="Mission Allowance"
@@ -246,6 +246,13 @@
                 name="mission_allowance"
                 v-validate="'decimal'"
                 disabled>
+            <input type="text" v-if="selected_orders.length == 0"
+                id="mission_allowance"
+                class="form-control"
+                data-vv-as="Mission Allowance"
+                v-model="data.mission_allowance"
+                name="mission_allowance"
+                v-validate="'decimal'">
         </div>
 
         <span class="text-danger"> @{{errors.first('mission_allowance')}} </span>
