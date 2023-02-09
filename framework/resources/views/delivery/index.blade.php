@@ -220,7 +220,7 @@
                                             @if(checkUserPermission($user_per, 'delivery-update'))
                                                 <a href="{{url('delivery/'.$list->id.'/edit')}}"
                                                    class="dropdown-item">
-                                                    @if($list->status == 'preparation')
+                                                    @if($list->status == 'preparation' || $list->status == 'confirmed' || $list->status == 'approved')
                                                         <span class="fa fa-edit" style="color:#f0ad4e"></span>
                                                         @lang('fleet.edit')
                                                     @else
@@ -230,7 +230,7 @@
                                                     @endif
                                                 </a>
                                             @elseif(checkUserPermission($user_per, 'delivery-read'))
-                                                @if($list->status != 'preparation')
+                                                @if($list->status != 'preparation' || $list->status != 'confirmed' || $list->status != 'approved')
                                                 <a href="{{url('delivery/'.$list->id)}}"
                                                     class="dropdown-item">
                                                     <span class="fa fa-info-circle" aria-hidden="true"
@@ -272,7 +272,7 @@
                                                 @endif
                                             @endif
 
-                                            @if($list->status == 'preparation')
+                                            @if($list->status == 'preparation' || $list->status == 'confirmed' || $list->status == 'approved')
                                                 @if(checkUserPermission($user_per, 'delivery-cancel'))
                                                     <a class="dropdown-item" data-toggle="modal" href=""
                                                     data-target="#cancelModal-{{$list->id}}">
