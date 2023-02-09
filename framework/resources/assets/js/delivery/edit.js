@@ -259,6 +259,12 @@ new Vue({
         },
         'data.additional_km': function() {
             if(this.data.vehicle_id != '') this.additionalFuel()
+        },
+        'selected_orders': function() {
+            if(this.selected_orders.length == 0) {
+                this.data.mission_allowance = 0;
+                this.data.fuel_for_mission = 0;
+            }
         }
     }
 });
