@@ -38,17 +38,21 @@ class ReportController extends Controller
     {
         $from_date = request('from_date') ?? '';
         $to_date = request('to_date') ?? '';
+        $status = request('status') ?? '';
 
         $products = Product::approved()->get();
         $data = Delivery::select('*')
             ->with(['orders' => function($q) {
                 return $q->with('location', 'customer', 'truck', 'driver');
             }])
-            ->where('status', 'completed')
+            ->when(filled($status), function ($q) use ($status) {
+                $q->where('status', $status);
+            })
             ->when(filled($to_date), function($q) use ($from_date, $to_date){
                 $q->whereBetween('delivery_date', [$from_date." 00:00:00", $to_date." 23:59:59"]);
             })
             ->orderBy('delivery_date', 'desc');
+        $states = collect(config('delivery.states'))->take(3);
 
         if(request('export')) {
             $data = $data->get();
@@ -59,10 +63,11 @@ class ReportController extends Controller
         $data = $data->paginate(15)->appends([
             'from_date' => $from_date ?? '',
             'to_date' => $to_date ?? '',
+            'status' => $status ?? '',
         ]);
         $query_string = request()->input();
 
-        return view('reports.delivery.index', compact('data', 'products', 'query_string'));
+        return view('reports.delivery.index', compact('data', 'products', 'states', 'query_string'));
     }
 
     public function getCustomerContractReport() 

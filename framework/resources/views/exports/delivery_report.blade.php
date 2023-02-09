@@ -25,7 +25,7 @@
                 $all_products[] = array_count_values($product_ids);
                 $all_product_ids = array_merge($all_product_ids, $product_ids);
             }
-            $max_count_locations = max($all_locations);
+            $max_count_locations = count($all_locations) > 0 ? max($all_locations) : 1;
             $existed_orders = $products->whereIn('id', $all_product_ids);
             foreach ($existed_orders as $key => $product) {
                 $count = [];
@@ -69,21 +69,23 @@
         </tr>
     </thead>
     <tbody>
-        @php
-            $total_all = [];
-            foreach ($existed_orders as $key => $product) {
-                for ($i = 0; $i < ($all_count_products[$key]); $i++) {
-                    $total_all[$product->name][$i] = 0;
+        @if (count($data) > 0)
+            @php
+                $total_all = [];
+                foreach ($existed_orders as $key => $product) {
+                    for ($i = 0; $i < ($all_count_products[$key]); $i++) {
+                        $total_all[$product->name][$i] = 0;
+                    }
+                    $total_all['Total_'.$product->name] = 0;
                 }
-                $total_all['Total_'.$product->name] = 0;
-            }
-            $total_all['Distance'] = 0;
-            $total_all['Fuel_for_mission'] = 0;
-            $total_all['Mission_allowance'] = 0;
-            $total_all['Fuel_for_in_city'] = 0;
-            $total_all['Fuel_for_pumping'] = 0;
-            $total_all['Second_driver_mission_allowance'] = 0;
-        @endphp
+                $total_all['Distance'] = 0;
+                $total_all['Fuel_for_mission'] = 0;
+                $total_all['Mission_allowance'] = 0;
+                $total_all['Fuel_for_in_city'] = 0;
+                $total_all['Fuel_for_pumping'] = 0;
+                $total_all['Second_driver_mission_allowance'] = 0;
+            @endphp
+        @endif
         @forelse($data as $index => $delivery)
             <tr>
                 <td style="font-family: 'hanuman'">{{ formatDate($delivery->delivery_date) ?? 'N/A' }}</td>
