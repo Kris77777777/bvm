@@ -27,6 +27,7 @@ return [
     'station_type' => 'Station Type',
     'premise_type' => 'Premise Type',
     'number_of_station' => 'Number of Stations',
+    'remark_description' => 'Remark Description',
     'total' => 'Total',
     'driver_name' => 'Driver Name',
     'assigned_truck' => 'Assigned Vehicle',

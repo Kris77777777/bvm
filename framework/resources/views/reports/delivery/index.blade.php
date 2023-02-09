@@ -41,7 +41,7 @@
                                     </h3>
                                 </div>
                                 <div class="card-body table-responsive" 
-                                    style="@if (request('from_date') || request('to_date')) display: block; @else display: none @endif">
+                                    style="@if (request('from_date') || request('to_date') || request('status')) display: block; @else display: none @endif">
                                     <form action="/report/delivery" method="get">
                                         <div class="row form-group">
                                             <div class="col-md-6">
@@ -63,6 +63,20 @@
                                                     value-type="YYYY-MM-DD"
                                                     format="DD-MM-YY"
                                                 ></date-picker>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="status">@lang('fleet.status')</label>
+                                                <select id="status" name="status" v-model="status" class="form-control">
+                                                    <option value=" ">All</option>
+                                                    @foreach($states as $status)
+                                                        <option value="{{strtolower(str_replace(' ', '_', $status['name']))}}" @if(request()->status == strtolower(str_replace(' ', '_', $status['name']))) selected @endif>
+                                                            {{ $status['name'] }}
+                                                        </option>
+                                                    @endforeach
+                                                    <option value="completed" @if(request()->status == 'completed') selected @endif>
+                                                        Completed
+                                                    </option>
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="row mb-2">
@@ -102,6 +116,8 @@
                                     @foreach($products as $product)
                                     <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
                                     @endforeach
+                                    <th>@lang('report.remark_description')</th>
+                                    <th>@lang('fleet.status')</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -131,6 +147,24 @@
                                         @endphp
                                         <td>{{ $total }}</td>
                                     @endforeach
+                                    <td class="td">{{$delivery->description ?? 'N/A' }}</td>
+                                    <td style="text-transform: capitalize;
+                                        @switch ($delivery->status)
+                                        @case('preparation')
+                                        @break
+                                        @case('confirmed')
+                                                color:#3674B3;
+                                        @case('approved')
+                                                color:#3674B3;
+                                        @case('start_delivery')
+                                                color:#3674B3;
+                                        @break
+                                        @case('canceled')
+                                                color:#FA8072;
+                                        @break
+                                        @endswitch
+                                            " class="td">{{ str_replace('_', ' ', $delivery->status) }}
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
@@ -153,5 +187,5 @@
     </script>
     <script src="{{ asset('assets/js/moment.js') }}"></script>
     <script src="{{ url('framework/public'. mix('dist/js/app.js')) }}"></script>
-    <script src="{{ url('framework/public'.mix('dist/js/report/multi_period.js')) }}"></script>
+    <script src="{{ url('framework/public'.mix('dist/js/report/delivery.js')) }}"></script>
 @endsection
