@@ -103,7 +103,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="table-responsive">
                         <table class="table table-bordered table-striped" style="padding-bottom: 25px">
                             <thead class="thead-inverse" id="tbl_head">
