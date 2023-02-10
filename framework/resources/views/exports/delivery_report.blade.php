@@ -187,23 +187,23 @@
         @endforelse
         @if (count($data) > 0)
             <tr>
-                <td colspan="8"></td>
+                <td colspan="8" style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
                 @foreach ($existed_products as $key => $product)
                     @php
                         $name = strtolower(str_replace(' ', '_', $product->name));
                     @endphp
                     @for ($i = 0; $i < $max_count_locations; $i++)
-                        <td style="font-family: 'hanuman'">{{ $total_all[$name][$i] }}</td>
+                        <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all[$name][$i] }}</td>
                     @endfor
-                    <td style="font-family: 'hanuman'">{{ $total_all['total_'.$name] }}</td>
+                    <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['total_'.$name] }}</td>
                 @endforeach
-                <td style="font-family: 'hanuman'">{{ $total_all['distance'] }}</td>
-                <td style="font-family: 'hanuman'">{{ $total_all['fuel_for_mission'] }}</td>
-                <td style="font-family: 'hanuman'">{{ $total_all['mission_allowance'] }}</td>
-                <td style="font-family: 'hanuman'">{{ $total_all['fuel_for_in_city'] }}</td>
-                <td style="font-family: 'hanuman'">{{ $total_all['fuel_for_pumping'] }}</td>
-                <td style="font-family: 'hanuman'">{{ $total_all['second_driver_mission_allowance'] }}</td>
-                <td colspan="7"></td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['distance'] }}</td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['fuel_for_mission'] }}</td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['mission_allowance'] }}</td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['fuel_for_in_city'] }}</td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['fuel_for_pumping'] }}</td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['second_driver_mission_allowance'] }}</td>
+                <td colspan="7" style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
             </tr>
         @endif
     </tbody>
