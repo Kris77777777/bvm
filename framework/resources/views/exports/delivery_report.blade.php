@@ -124,7 +124,7 @@
                                     }
                                 @endphp
                             @endforeach
-                            <td style="font-family: 'hanuman'">{{ number_format($sum_amount, 2) }}</td>
+                            <td style="font-family: 'hanuman'">{{ $sum_amount }}</td>
                             @php
                                 $total_all[$name][$i] += $sum_amount;
                                 if ($i < count($delivery->orders->unique('customer_location_id'))) {
@@ -134,14 +134,14 @@
                         @endforeach
                         @if (count($delivery->orders->unique('customer_location_id')) < $max_count_locations)
                             @for ($i = 0; $i < ($max_count_locations - count($delivery->orders->unique('customer_location_id'))); $i++)
-                                <td style="font-family: 'hanuman'">0.00</td>
+                                <td style="font-family: 'hanuman'">0</td>
                             @endfor
                         @endif
                     @else
-                        <td style="font-family: 'hanuman'">0.00</td>
-                        <td style="font-family: 'hanuman'">0.00</td>
+                        <td style="font-family: 'hanuman'">0</td>
+                        <td style="font-family: 'hanuman'">0</td>
                     @endif
-                    <td style="font-family: 'hanuman'">{{ number_format($total_amount, 2) }}</td>
+                    <td style="font-family: 'hanuman'">{{ $total_amount }}</td>
                     @php
                         $total_all['total_'.$name] += $total_amount;
                     @endphp
@@ -197,9 +197,9 @@
                         $name = strtolower(str_replace(' ', '_', $product->name));
                     @endphp
                     @for ($i = 0; $i < $max_count_locations; $i++)
-                        <td style="font-family: 'hanuman'">{{ number_format($total_all[$name][$i], 2) }}</td>
+                        <td style="font-family: 'hanuman'">{{ $total_all[$name][$i] }}</td>
                     @endfor
-                    <td style="font-family: 'hanuman'">{{ number_format($total_all['total_'.$name], 2) }}</td>
+                    <td style="font-family: 'hanuman'">{{ $total_all['total_'.$name] }}</td>
                 @endforeach
                 <td style="font-family: 'hanuman'">{{ $total_all['distance'] }}</td>
                 <td style="font-family: 'hanuman'">{{ $total_all['fuel_for_mission'] }}</td>
