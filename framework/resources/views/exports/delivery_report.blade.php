@@ -147,15 +147,11 @@
                     @endphp
                 @endforeach
                 @php
-                    $distances = App\Model\Order::whereHas('booking', function($q) use($order) {
-                        $q->whereDate('booking_date', $order->booking->booking_date);
-                    })
-                    ->with('location')
-                    ->get()
-                    ->map(function($order) {
-                        return $order->location->distance ?? 0;
-                    });
-                    $distance = $distances->max();
+                    $distances = [];
+                    foreach ($delivery->orders->unique('customer_location_id') as $order) {
+                        $distances[] = $order->location->distance;
+                    }
+                    $distance = max($distances);
                     $total_all['distance'] += (($distance + $delivery->additional_km) * 2);
                     $total_all['fuel_for_mission'] += $delivery->fuel_for_mission;
                     $total_all['mission_allowance'] += ($delivery->mission_allowance + $delivery->additional_mission_allowance);
@@ -169,11 +165,11 @@
                 <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_in_city ?? '0' }}</td>
                 <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_pumping ?? '0' }}</td>
                 <td style="font-family: 'hanuman'">{{ $delivery->second_driver_mission_allowance ?? '0' }}</td>
-                @foreach($delivery->orders->unique('customer') as $order)
-                    <td style="font-family: 'hanuman'"><p>{{$order->customer->phone_number ?? 'N/A'}}</p></td>
+                @foreach($delivery->orders->unique('customer_location_id') as $order)
+                    <td style="font-family: 'hanuman'"><p>{{$order->location->station_contact_number ?? 'N/A'}}</p></td>
                 @endforeach
-                @if (count($delivery->orders->unique('customer')) < $max_count_locations)
-                    @for ($i = 0; $i < ($max_count_locations - count($delivery->orders->unique('customer'))); $i++)
+                @if (count($delivery->orders->unique('customer_location_id')) < $max_count_locations)
+                    @for ($i = 0; $i < ($max_count_locations - count($delivery->orders->unique('customer_location_id'))); $i++)
                         <td style="font-family: 'hanuman'">N/A</td>
                     @endfor
                 @endif

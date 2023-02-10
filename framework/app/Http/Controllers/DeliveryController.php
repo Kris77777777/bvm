@@ -237,8 +237,8 @@ class DeliveryController extends Controller
 
             // if(!isset($direction_id)) return $this->fail('Cannot found direction for delivery.', 200);
 
-            if(isset($direction_id)) {
-                $delivery->update(['direction_id' => $direction_id]);
+            if(isset($request->direction_id)) {
+                $delivery->update(['direction_id' => $request->direction_id]);
             }
     
             $delivery->trackings()->create([
@@ -542,6 +542,9 @@ class DeliveryController extends Controller
                 'fuel_for_pumping' => $request->fuel_for_pumping ? $request->fuel_for_pumping : 0,
                 'product_id' => $request->product_id
             ]);
+            if(isset($request->direction_id)) {
+                $delivery->update(['direction_id' => $request->direction_id]);
+            }
 
             DB::commit();
             return $this->ok();
