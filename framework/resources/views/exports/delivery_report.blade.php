@@ -151,7 +151,7 @@
                     foreach ($delivery->orders->unique('customer_location_id') as $order) {
                         $distances[] = $order->location->distance;
                     }
-                    $distance = max($distances);
+                    $distance = count($distances) > 0 ? max($distances) : 0;
                     $total_all['distance'] += (($distance + $delivery->additional_km) * 2);
                     $total_all['fuel_for_mission'] += $delivery->fuel_for_mission;
                     $total_all['mission_allowance'] += ($delivery->mission_allowance + $delivery->additional_mission_allowance);
