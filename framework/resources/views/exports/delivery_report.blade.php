@@ -147,15 +147,11 @@
                     @endphp
                 @endforeach
                 @php
-                    $distances = App\Model\Order::whereHas('booking', function($q) use($order) {
-                        $q->whereDate('booking_date', $order->booking->booking_date);
-                    })
-                    ->with('location')
-                    ->get()
-                    ->map(function($order) {
-                        return $order->location->distance ?? 0;
-                    });
-                    $distance = $distances->max();
+                    $distances = [];
+                    foreach ($delivery->orders->unique('customer_location_id') as $order) {
+                        $distances[] = $order->location->distance;
+                    }
+                    $distance = max($distances);
                     $total_all['distance'] += (($distance + $delivery->additional_km) * 2);
                     $total_all['fuel_for_mission'] += $delivery->fuel_for_mission;
                     $total_all['mission_allowance'] += ($delivery->mission_allowance + $delivery->additional_mission_allowance);
