@@ -410,7 +410,8 @@ class DeliveryController extends Controller
         try {
             DB::beginTransaction();
 
-            $delivery = Delivery::where('status', 'preparation')->find($id);
+            // $delivery = Delivery::where('status', 'preparation')->find($id);
+            $delivery = Delivery::whereIn('status', ['preparation', 'approved'])->find($id);
 
             if(!$delivery) {
                 return $this->showNotFound();
@@ -477,7 +478,7 @@ class DeliveryController extends Controller
                 'seal_number' => $request->seal_number ?? '',
                 'delivery_note' => $request->delivery_note ?? '',
                 'custom_delivery_note' => $request->custom_delivery_note ?? '',
-                'status' => config('delivery.status.preparation')
+                // 'status' => config('delivery.status.preparation')
             ]);
 
             //Product tracking block
@@ -649,7 +650,8 @@ class DeliveryController extends Controller
         try {
             DB::beginTransaction();
 
-            $delivery = Delivery::where('status','preparation')->find($id);
+            // $delivery = Delivery::where('status','preparation')->find($id);
+            $delivery = Delivery::whereIn('status', ['preparation', 'approved'])->find($id);
 
             if(!$delivery) {
                 return back()->with(['error' => __('fleet.can_not_cancel_resource_in_used', ['attribute' => 'delivery'])]);
