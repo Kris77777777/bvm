@@ -115,8 +115,6 @@
                                     @foreach($products as $product)
                                     <th><strong>{{ $product->name ?? '' }}</strong> @lang('report.delivery_amount')</th>
                                     @endforeach
-                                    <th>@lang('report.remark_description')</th>
-                                    <th>@lang('fleet.status')</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -146,24 +144,6 @@
                                         @endphp
                                         <td>{{ $total }}</td>
                                     @endforeach
-                                    <td class="td">{{$delivery->description ?? 'N/A' }}</td>
-                                    <td style="text-transform: capitalize;
-                                        @switch ($delivery->status)
-                                        @case('preparation')
-                                        @break
-                                        @case('confirmed')
-                                                color:#3674B3;
-                                        @case('approved')
-                                                color:#3674B3;
-                                        @case('start_delivery')
-                                                color:#3674B3;
-                                        @break
-                                        @case('canceled')
-                                                color:#FA8072;
-                                        @break
-                                        @endswitch
-                                            " class="td">{{ str_replace('_', ' ', $delivery->status) }}
-                                    </td>
                                 </tr>
                             @empty
                                 <tr>

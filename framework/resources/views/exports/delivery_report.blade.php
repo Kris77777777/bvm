@@ -57,6 +57,8 @@
             <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>កាលបរិច្ឆេទគួរទៅដល់ (DD/MM/YY)</strong></th>
             <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>កាលបរិច្ឆេទត្រឡប់មកវិញ (DD/MM/YY)</strong></th>
             <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ស្លាកសញ្ញាស្ថានីយ៍ដែលទម្លាក់ប្រេងជាក់ស្តែង</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ការពិពណ៌នាកត់សម្គាល់</strong></th>
+            <th width="20" style="font-family: 'hanuman'; background-color: #007B5F; color: white; font-size: 13px"><strong>ស្ថានភាព</strong></th>
         </tr>
     </thead>
     <tbody>
@@ -135,7 +137,7 @@
                                 <td style="font-family: 'hanuman'">0.00</td>
                             @endfor
                         @endif
-                    @else      
+                    @else
                         <td style="font-family: 'hanuman'">0.00</td>
                         <td style="font-family: 'hanuman'">0.00</td>
                     @endif
@@ -178,6 +180,9 @@
                 <td style="font-family: 'hanuman'">{{ $delivery->expect_complete_delivery_date != null ? formatDate($delivery->expect_complete_delivery_date) : 'N/A' }}</td>
                 <td style="font-family: 'hanuman'">{{ $delivery->expect_return_date != null ? formatDate($delivery->expect_return_date) : 'N/A' }}</td>
                 <td style="font-family: 'hanuman'">{{ $delivery->seal_number != null ? $delivery->seal_number : 'N/A' }}</td>
+                <td style="font-family: 'hanuman'">{{ $delivery->description ?? 'N/A' }}</td>
+                <td style="font-family: 'hanuman'">{{ str_replace('_', ' ', $delivery->status) }}
+                </td>
             </tr>
         @empty
             <tr>
@@ -202,7 +207,7 @@
                 <td style="font-family: 'hanuman'">{{ $total_all['fuel_for_in_city'] }}</td>
                 <td style="font-family: 'hanuman'">{{ $total_all['fuel_for_pumping'] }}</td>
                 <td style="font-family: 'hanuman'">{{ $total_all['second_driver_mission_allowance'] }}</td>
-                <td colspan="5"></td>
+                <td colspan="7"></td>
             </tr>
         @endif
     </tbody>

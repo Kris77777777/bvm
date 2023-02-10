@@ -147,7 +147,7 @@
                                                     <th>Booking Date</th>
                                                     <th>Expected Delivery Date</th>
                                                     <th>Status</th>
-                                                    <th v-if="data.status == 'preparation'">Action</th>
+                                                    <th v-if="data.status == 'preparation' || data.status == 'approved'">Action</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -163,7 +163,7 @@
                                                     <td>@{{ order.booking_date }}</td>
                                                     <td>@{{ order.expect_delivery_date }}</td>
                                                     <td style="text-transform: capitalize">@{{ _.replace(order.status, '_', ' ') }}</td>
-                                                    <td v-if="data.status == 'preparation'">
+                                                    <td v-if="data.status == 'preparation' || data.status == 'approved'">
                                                         <button class="btn btn-danger" @click="removeSelectCompartment(index)">
                                                             Remove
                                                         </button>
@@ -212,7 +212,7 @@
                             <div class="row">
                                 <div class="col-md-12 mt-3 mb-3">
                                     <button type="submit"
-                                    v-if="data.status == 'preparation'"
+                                    v-if="data.status == 'preparation' || data.status == 'approved'"
                                     class="btn btn-success">Save</button>
                                     <a href="{{ url('delivery')}}">
                                         <button type="button" class="btn btn-secondary">Back</button>
