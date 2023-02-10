@@ -165,11 +165,11 @@
                 <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_in_city ?? '0' }}</td>
                 <td style="font-family: 'hanuman'">{{ $delivery->fuel_for_pumping ?? '0' }}</td>
                 <td style="font-family: 'hanuman'">{{ $delivery->second_driver_mission_allowance ?? '0' }}</td>
-                @foreach($delivery->orders->unique('customer') as $order)
-                    <td style="font-family: 'hanuman'"><p>{{$order->customer->phone_number ?? 'N/A'}}</p></td>
+                @foreach($delivery->orders->unique('customer_location_id') as $order)
+                    <td style="font-family: 'hanuman'"><p>{{$order->location->station_contact_number ?? 'N/A'}}</p></td>
                 @endforeach
-                @if (count($delivery->orders->unique('customer')) < $max_count_locations)
-                    @for ($i = 0; $i < ($max_count_locations - count($delivery->orders->unique('customer'))); $i++)
+                @if (count($delivery->orders->unique('customer_location_id')) < $max_count_locations)
+                    @for ($i = 0; $i < ($max_count_locations - count($delivery->orders->unique('customer_location_id'))); $i++)
                         <td style="font-family: 'hanuman'">N/A</td>
                     @endfor
                 @endif
