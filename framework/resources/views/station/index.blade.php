@@ -125,23 +125,23 @@
                                 </td>
                                 <td class="td">{{$station->creator->name ?? 'N/A'}}</td>
                                 <td class="td">{{$station->approver->name ?? 'N/A'}}</td>
-                                <td class="td">{{ formatDateTime($station->created_at) ?? null }}</td>
+                                <td class="td">{{ $station->status == 'approved' ? formatDateTime($station->updated_at) : null }}</td>
                                 <td class="td">
-                                        @if(checkUserPermission($user_per, 'station-create'))
-                                            @if($station->status == 'approved')
-                                                <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
-                                            @else
-                                                <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$station->id}}">@lang('fleet.approve')</button>
-                                            @endif
-                                        @else 
-                                            @if($station->status == 'approved')
-                                                <span class="badge badge-info">@lang('fleet.approved')</span>
-                                            @else
-                                                <span class="badge badge-warning">@lang('fleet.pending')</span>
-                                            @endif
+                                    @if(checkUserPermission($user_per, 'station-create'))
+                                        @if($station->status == 'approved')
+                                            <button disabled="disabled" class="btn btn-info">@lang('fleet.approved')</button>
+                                        @else
+                                            <button class="btn btn-warning"  data-toggle="modal" data-target="#approve{{$station->id}}">@lang('fleet.approve')</button>
                                         @endif
-                                        @include('station.approve')
-                                    </td>
+                                    @else 
+                                        @if($station->status == 'approved')
+                                            <span class="badge badge-info">@lang('fleet.approved')</span>
+                                        @else
+                                            <span class="badge badge-warning">@lang('fleet.pending')</span>
+                                        @endif
+                                    @endif
+                                    @include('station.approve')
+                                </td>
                                 @if(checkUserPermissionOr($user_per, ['station-update', 'station-delete']))
                                 <td class="td">
                                         <div class="btn-group">
