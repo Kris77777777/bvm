@@ -660,6 +660,16 @@ class BookingController extends Controller
                 return $this->showNotFound();
             }
 
+            foreach($booking->orders as $order) {
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
+                $order->product_trackings()->delete();
+            }
+
             $booking->update([
                 'status' => 'cancelled',
                 'cancelled_date' => Carbon::now()

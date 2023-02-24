@@ -659,6 +659,16 @@ class DeliveryController extends Controller
             if(!$delivery) {
                 return back()->with(['error' => __('fleet.can_not_cancel_resource_in_used', ['attribute' => 'delivery'])]);
             }
+            
+            foreach($delivery->orders as $order) {
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
+                $order->product_trackings()->delete();
+            }
 
             $delivery->update(['status'=>'canceled']);
 
