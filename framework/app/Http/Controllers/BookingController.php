@@ -227,7 +227,7 @@ class BookingController extends Controller
                         }])->find($key);
 
                         // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
-                        $available_qty = $product->qty - $product->booked_qty;
+                        $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
 
                         if($amount > $available_qty) {
                             $product_names[] = $product->name;
@@ -461,7 +461,7 @@ class BookingController extends Controller
                         }])->find($key);
 
                         // $available_qty = ($product->qty - ($product->total_booked_qty + $product->reserved_qty) + $product->mission_qty) + $product->booked_qty;
-                        $available_qty = $product->qty - $product->booked_qty;
+                        $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
                         $total_booked_qty = ($amount - $product->booked_qty) + $product->booked_qty;
 
                         if($amount > $available_qty) {
@@ -658,6 +658,16 @@ class BookingController extends Controller
 
             if(!$booking) {
                 return $this->showNotFound();
+            }
+
+            foreach($booking->orders as $order) {
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
+                $order->product_trackings()->delete();
             }
 
             $booking->update([

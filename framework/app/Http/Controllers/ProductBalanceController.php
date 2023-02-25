@@ -138,7 +138,8 @@ class ProductBalanceController extends Controller
             };
 
             $reserve_stock_history->update([
-                'status' => 'approved'
+                'status' => 'approved',
+                'approved_by' => auth()->user()->id
             ]);
 
             $reserve_stock_history->product()->update([
@@ -148,7 +149,7 @@ class ProductBalanceController extends Controller
             session()->put('success', 'Reserve stock was approved.');
 
             DB::commit();
-            return redirect()->to('product/'. $reserve_stock_history->product_id . '/edit#stock_tracking');
+            return redirect()->to('product/'. $reserve_stock_history->product_id . '/edit#reserve_stock_history');
         } catch (Exception $exception) {
             DB::rollBack();
             report($exception);

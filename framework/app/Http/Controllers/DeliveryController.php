@@ -62,7 +62,7 @@ class DeliveryController extends Controller
                     ->get()
                     ->map(function($product) {
                         // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty + $product->mission_qty);
-                        $available_qty = $product->qty - $product->booked_qty;
+                        $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
                         return [
                             'id' => $product->id,
                             'name' => $product->name,
@@ -188,7 +188,7 @@ class DeliveryController extends Controller
             if($request->fuel_for_mission > 0) {
                 $product = Product::find($request->product_id);
                 // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
-                $available_qty = $product->qty - $product->booked_qty;
+                $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
                 if($request->fuel_for_mission > $available_qty)
                 {
                     return $this->fail("Product(" . $product->name . ") doesn't have enough stock.", 200);
@@ -509,7 +509,7 @@ class DeliveryController extends Controller
 
                 //Stock calculation block
                 // $available_qty = $product->qty - ($product->total_booked_qty + $product->reserved_qty);
-                $available_qty = $product->qty - $product->booked_qty;
+                $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
                 $total_fuel_for_mission = (int) $request->fuel_for_mission + (int) $request->additional_fuel_for_mission;
                 if($total_fuel_for_mission > $available_qty) {
 
@@ -658,6 +658,16 @@ class DeliveryController extends Controller
 
             if(!$delivery) {
                 return back()->with(['error' => __('fleet.can_not_cancel_resource_in_used', ['attribute' => 'delivery'])]);
+            }
+            
+            foreach($delivery->orders as $order) {
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
+                $order->product_trackings()->delete();
             }
 
             $delivery->update(['status'=>'canceled']);
