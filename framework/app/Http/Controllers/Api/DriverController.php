@@ -61,7 +61,7 @@ class DriverController extends ApiController
 
             $distance = $this->calculateDeliveryDistance($delivery->id, $driver->latitude, $driver->longitude);
 
-            if($distance && (float) $distance <= 31 && (float) $distance >= 30) {
+            if($distance && (float) $distance <= env('DRIVER_DISTANCE_END_KM', 32) && (float) $distance >= env('DRIVER_DISTANCE_START_KM', 30)) {
                 $this->sendNotificationForThirtyKm($delivery->id); 
             }
 
