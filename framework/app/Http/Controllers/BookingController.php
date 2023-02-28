@@ -22,6 +22,7 @@ use App\Model\ProductInventoryTracking;
 use App\Http\Resources\Station\ListAllStationResource;
 use App\Http\Resources\Driver\DriverListSuggestionAdminResource;
 use App\Http\Resources\Driver\DriverListSuggestionByBookingAdminResource;
+use Illuminate\Support\Facades\Log;
 
 class BookingController extends Controller
 {
@@ -386,7 +387,6 @@ class BookingController extends Controller
 
             $orders = [];
 
-            $current_compartments = [];
             foreach ($request->product_compartments as $product_compartment )
             {
                 $compartment = Compartment::has('vehicle')
@@ -417,20 +417,17 @@ class BookingController extends Controller
                     'direction_id' => $product_compartment['main_direction_id'],
                     'amount' => $compartment->amount
                 ];
-                $current_compartments[] = $product_compartment['compartment_id'];
             }
             
             foreach($booking->orders as $order) {
-                if (!in_array($order->compartment_id, $current_compartments)) {
-                    $booked_qty = $order->product['booked_qty'] - $order['amount'];
-                    $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
-                    $order->product->update([
-                        'booked_qty' => $booked_qty,
-                        'total_booked_qty' => $total_booked_qty
-                    ]);
-    
-                    $order->product_trackings()->delete();
-                }
+                $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                $order->product->update([
+                    'booked_qty' => $booked_qty,
+                    'total_booked_qty' => $total_booked_qty
+                ]);
+
+                $order->product_trackings()->delete();
             }
             
             $booking->compartments()->sync($orders);
@@ -466,13 +463,14 @@ class BookingController extends Controller
 
                         // $available_qty = ($product->qty - ($product->total_booked_qty + $product->reserved_qty) + $product->mission_qty) + $product->booked_qty;
                         $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
-                        $total_booked_qty = ($amount - $product->booked_qty) + $product->booked_qty;
+                        $total_booked_qty = $amount + $product->booked_qty;
+                        log::debug($total_booked_qty);
 
                         if($amount > $available_qty) {
                             $product_names[] = $product->name;
                         } else {
                             $product->update([
-                                'booked_qty' => $amount,
+                                'booked_qty' => $total_booked_qty,
                                 'total_booked_qty' => $total_booked_qty,
                             ]);
                         }
