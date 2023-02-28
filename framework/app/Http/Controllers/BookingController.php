@@ -386,6 +386,7 @@ class BookingController extends Controller
 
             $orders = [];
 
+            $current_compartments = [];
             foreach ($request->product_compartments as $product_compartment )
             {
                 $compartment = Compartment::has('vehicle')
@@ -416,17 +417,20 @@ class BookingController extends Controller
                     'direction_id' => $product_compartment['main_direction_id'],
                     'amount' => $compartment->amount
                 ];
+                $current_compartments[] = $product_compartment['compartment_id'];
             }
             
             foreach($booking->orders as $order) {
-                $booked_qty = $order->product['booked_qty'] - $order['amount'];
-                $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
-                $order->product->update([
-                    'booked_qty' => $booked_qty,
-                    'total_booked_qty' => $total_booked_qty
-                ]);
-
-                $order->product_trackings()->delete();
+                if (!in_array($order->compartment_id, $current_compartments)) {
+                    $booked_qty = $order->product['booked_qty'] - $order['amount'];
+                    $total_booked_qty = $order->product['total_booked_qty'] - $order['amount'] ;
+                    $order->product->update([
+                        'booked_qty' => $booked_qty,
+                        'total_booked_qty' => $total_booked_qty
+                    ]);
+    
+                    $order->product_trackings()->delete();
+                }
             }
             
             $booking->compartments()->sync($orders);
