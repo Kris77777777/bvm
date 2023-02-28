@@ -464,7 +464,6 @@ class BookingController extends Controller
                         // $available_qty = ($product->qty - ($product->total_booked_qty + $product->reserved_qty) + $product->mission_qty) + $product->booked_qty;
                         $available_qty = $product->qty - ($product->booked_qty + $product->reserved_qty);
                         $total_booked_qty = $amount + $product->booked_qty;
-                        log::debug($total_booked_qty);
 
                         if($amount > $available_qty) {
                             $product_names[] = $product->name;
