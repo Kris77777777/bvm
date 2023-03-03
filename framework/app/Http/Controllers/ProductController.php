@@ -159,14 +159,14 @@ class ProductController extends Controller
         try {
             DB::beginTransaction();
 
-            $delivery_ids = Delivery::where('status', 'completed')->pluck('id');
+            $delivery_ids = Delivery::whereIn('status', ['completed', 'start_delivery', 'confirmed'])->pluck('id');
             $data = Order::where('product_id', $id)->whereIn('delivery_id', $delivery_ids)->where('is_settled', 0)->get();
             $product = Product::find($id);
             if(!$data || !$product) {
                 return $this->showNotFound();
             }
             if (count($data) == 0) {
-                session()->put('error', 'No completed order to settle');
+                session()->put('error', 'No confirmed order to settle');
                 DB::rollBack();
                 return $this->ok();
             }

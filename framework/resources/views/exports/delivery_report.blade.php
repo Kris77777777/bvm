@@ -124,7 +124,7 @@
                                     }
                                 @endphp
                             @endforeach
-                            <td style="font-family: 'hanuman'">{{ $sum_amount }}</td>
+                            <td style="font-family: 'hanuman'">{{ number_format($sum_amount,'2','.',',') }}</td>
                             @php
                                 $total_all[$name][$i] += $sum_amount;
                                 if ($i < count($delivery->orders->unique('customer_location_id'))) {
@@ -138,10 +138,10 @@
                             @endfor
                         @endif
                     @else
-                        <td style="font-family: 'hanuman'">0</td>
-                        <td style="font-family: 'hanuman'">0</td>
+                        <td style="font-family: 'hanuman'">0.00</td>
+                        <td style="font-family: 'hanuman'">0.00</td>
                     @endif
-                    <td style="font-family: 'hanuman'">{{ $total_amount }}</td>
+                    <td style="font-family: 'hanuman'">{{ number_format($total_amount,'2','.',',') }}</td>
                     @php
                         $total_all['total_'.$name] += $total_amount;
                     @endphp
@@ -187,15 +187,22 @@
         @endforelse
         @if (count($data) > 0)
             <tr>
-                <td colspan="8" style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                <td style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                @for ($i = 0; $i < $max_count_locations; $i++)
+                    <td style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                @endfor
+                <td colspan="3" style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                @for ($i = 0; $i < $max_count_locations; $i++)
+                    <td style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                @endfor
                 @foreach ($existed_products as $key => $product)
                     @php
                         $name = strtolower(str_replace(' ', '_', $product->name));
                     @endphp
                     @for ($i = 0; $i < $max_count_locations; $i++)
-                        <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all[$name][$i] }}</td>
+                        <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ number_format($total_all[$name][$i],'2','.',',') }}</td>
                     @endfor
-                    <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['total_'.$name] }}</td>
+                    <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ number_format($total_all['total_'.$name],'2','.',',') }}</td>
                 @endforeach
                 <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['distance'] }}</td>
                 <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['fuel_for_mission'] }}</td>
@@ -203,7 +210,10 @@
                 <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['fuel_for_in_city'] }}</td>
                 <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['fuel_for_pumping'] }}</td>
                 <td style="font-family: 'hanuman'; background-color: #007B5F; color: white">{{ $total_all['second_driver_mission_allowance'] }}</td>
-                <td colspan="7" style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                @for ($i = 0; $i < $max_count_locations; $i++)
+                    <td style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
+                @endfor
+                <td colspan="5" style="font-family: 'hanuman'; background-color: #007B5F; color: white"></td>
             </tr>
         @endif
     </tbody>

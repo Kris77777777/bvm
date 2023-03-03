@@ -126,7 +126,7 @@
                                                 <tr v-for="(compartment, index) in selected_track_info.compartments">
                                                     <td>@{{ index + 1 }}</td>
                                                     <td>@{{ compartment.name }}</td>
-                                                    <td>@{{ compartment.amount }}</td>
+                                                    <td>@{{ Number(compartment.amount).toLocaleString() }}.00</td>
                                                 </tr>
                                                 </tbody>
                                             </table>
@@ -157,7 +157,7 @@
                                                     <td>@{{ order.direction }}</td>
                                                     <td>@{{ order.product_name }}</td>
                                                     <td>@{{ order.compartment_name + ' - ' +
-                                                        order.compartment_amount }}
+                                                        Number(order.compartment_amount).toLocaleString() }}.00
                                                     </td>
                                                     <td>@{{ order.customer_name }}-@{{ order.station_name }}</td>
                                                     <td>@{{ order.booking_date }}</td>
