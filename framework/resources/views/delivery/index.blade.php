@@ -185,7 +185,7 @@
                                 <td class="td">{{ $data->firstItem() + $key }}</td>
                                 <td class="td">{{ $list->id }}</td>
                                 <td class="td">{{ $list->vehicle->vehicle_model ?? null }}</td>
-                                <td class="td"><b>{{ $list->orders->sum('amount') ?? 0 }}</b> Lites</td>
+                                <td class="td"><b>{{ number_format($list->orders->sum('amount'),'2','.',',') ?? 0 }}</b> Lites</td>
                                 <td class="td">{{ $list->driver->name ?? null }}</td>
                                 <td class="td">{{ $list->main_direction->name ?? null }}</td>
                                 <td class="td">{{ formatDate($list->delivery_date) }}</td>
@@ -357,7 +357,7 @@
                                                     {{ $booking->product->name ?? 'N/A' }}
                                                 </td>
                                                 <td><b class="small_head">Compartment - Amount:</b>&nbsp;
-                                                    {{ $booking->compartment->name ?? '' }} - {{ $booking->amount ?? '' }}
+                                                    {{ $booking->compartment->name ?? '' }} - {{ number_format($booking->amount,'2','.',',') ?? '' }}
                                                 </td>
                                                 <td><b class="small_head">Customer:</b>&nbsp;
                                                     {{ $booking->location->name ?? '' }}
