@@ -27,15 +27,24 @@ new Vue({
         vehicle_id: booking.vehicle_id,
         note: booking.note,
         vehicles: vehicles,
-        total_products: []
+        total_products: [],
+        location_count: []
     },
     mounted() {
         this.locations = stations.filter(station => station.customer_id === this.customer_id);
         //Initial get compartments by vehicle when loading page
-        this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id)
-        this.getTotalProductAmount()
+        this.compartments = compartments.filter(x => x.vehicle_id == this.vehicle_id);
+        this.getTotalProductAmount();
+        this.getLocationCount();
     },
     methods:{
+        getLocationCount() {
+            product_compartments.forEach(e => {
+                if(this.location_count.findIndex(item => item === e.location_id) == -1) {
+                    this.location_count.push(e.location_id);
+                }
+            });
+        },
         getCustomerPhoneNumber() {
             const customer = this.customers.find(customer => customer.id == this.customer_id);
             this.phone_number = customer ? customer.phone_number : ''
@@ -129,6 +138,22 @@ new Vue({
                 return false;
             }
 
+            if(this.location_count.length == 2 && this.location_count.findIndex(item => item === this.temp_product_compartment.location_id) == -1) {
+                $.confirm({
+                    title: 'Message!',
+                    content: 'Can not add more than two locations!',
+                    type: 'green',
+                    typeAnimated: true,
+                    buttons: {
+                        ok: {
+                            text: 'ok',
+                            btnClass: 'btn-green',
+                        },
+                    }
+                });
+                return false;
+            }
+
             if(this.product_compartments.findIndex(item => item.compartment_id === this.temp_product_compartment.compartment_id) !== -1) {
                 $.confirm({
                     title: 'Message!',
@@ -149,6 +174,11 @@ new Vue({
 
             this.temp_product_compartment.main_direction_id = station ? station.main_direction_id : ''
             this.product_compartments.push(Object.assign({}, this.temp_product_compartment));
+    
+            if(this.location_count.length < 2 && this.location_count.findIndex(item => item === this.temp_product_compartment.location_id) == -1) {
+                this.location_count.push(this.temp_product_compartment.location_id);
+            }
+
             this.clearProductCompartment();
             this.getTotalProductAmount()
         },

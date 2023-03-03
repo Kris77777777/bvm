@@ -6,12 +6,12 @@
                 <tr>
                     <th width="350px">@lang('fleet.physical_stock')</th>
                     <td>
-                        <strong>@{{ data.qty }}</strong>
+                        <strong>@{{ Number(data.qty).toLocaleString() }}.00</strong>
                     </td>
                 </tr>
                 <tr>
                     <th width="350px">@lang('fleet.stock_booked')</th>
-                    <td>@{{ data.booked_qty }}</td>
+                    <td>@{{ Number(data.booked_qty).toLocaleString() }}.00</td>
                 </tr>
                 {{-- <tr>
                     <th width="350px">@lang('fleet.total_stock_booked')</th>
@@ -19,7 +19,7 @@
                 </tr> --}}
                 <tr>
                     <th width="350px">@lang('fleet.available_stock')</th>
-                    <td>@{{ data.available_qty }}</td>
+                    <td>@{{ Number(data.available_qty).toLocaleString() }}.00</td>
                 </tr>
                 <tr>
                     <th width="350px">@lang('fleet.reserve_stock')<b style="color:red;">*</b>
