@@ -171,10 +171,15 @@
                                             </button>
                                             <div class="dropdown-menu custom" role="menu">
                                                     @if(checkUserPermission($user_per, 'booking-update'))
-                                                        <a class="dropdown-item" href="{{ url("/booking/".$list->id."/edit") }}"> <span
-                                                                    aria-hidden="true" class="fa fa-edit"
-                                                                    style="color: #f0ad4e;"></span>
-                                                                    @lang('fleet.edit')</a>
+                                                        <a class="dropdown-item" href="{{ url("/booking/".$list->id."/edit") }}">
+                                                            @if ($list->startedDelivery() || $list->status == 'cancelled')
+                                                                <span class="fa fa-info-circle" aria-hidden="true" style="color:#275380"></span>
+                                                                @lang('fleet.detail')
+                                                            @else
+                                                                <span aria-hidden="true" class="fa fa-edit" style="color: #f0ad4e;"></span>
+                                                                @lang('fleet.edit')
+                                                            @endif
+                                                        </a>
                                                     @elseif(checkUserPermission($user_per, 'booking-read'))
                                                         <a class="dropdown-item" href="{{ url("/booking/".$list->id) }}">
                                                             <span class="fa fa-info-circle" aria-hidden="true"
