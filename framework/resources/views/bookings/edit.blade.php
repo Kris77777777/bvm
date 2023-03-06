@@ -41,14 +41,16 @@
                         
                         <div class="row">
                             <div class="col-md-12 mt-3 mb-3">
-                                @if(checkUserPermission($user_per, 'booking-update') && !$booking->startedDelivery())
-                                <button type="submit" class="btn btn-success">@lang('fleet.save')</button>&nbsp;
-                                @endif
-                                @if(checkUserPermission($user_per, 'booking-approved'))
-                                <button type="submit" 
-                                    @click="status = 'approved'" 
-                                    class="btn btn-info">Save & Confirm
-                                </button>
+                                @if ($booking->status != "cancelled")
+                                    @if(checkUserPermission($user_per, 'booking-update') && !$booking->startedDelivery())
+                                        <button type="submit" class="btn btn-success">@lang('fleet.save')</button>&nbsp;
+                                    @endif
+                                    @if(checkUserPermission($user_per, 'booking-approved'))
+                                        <button type="submit" 
+                                            @click="status = 'approved'" 
+                                            class="btn btn-info">Save & Confirm
+                                        </button>
+                                    @endif
                                 @endif
                                 <a href="{{url('booking')}}">
                                     <button type="button" class="btn btn-secondary">@lang('fleet.back')</button>
