@@ -42,7 +42,8 @@ class NotificationLib
             'small_icon' => 'ic_noti_logo',
             'headings' => [
                 'en' => $data['title']
-            ]
+            ],
+            'android_channel_id' => env('ONESIGNAL_ANDROID_CHANNEL_ID', 'a1801355-6b87-4798-962f-bf9c4268d019')
         ];
 
         if (filled($data)) {
