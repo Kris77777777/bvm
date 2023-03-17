@@ -43,6 +43,7 @@ class NotificationLib
             'headings' => [
                 'en' => $data['title']
             ],
+            'priority' => 10,
             'android_channel_id' => env('ONESIGNAL_ANDROID_CHANNEL_ID', 'a1801355-6b87-4798-962f-bf9c4268d019')
         ];
 
