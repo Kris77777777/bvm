@@ -43,6 +43,7 @@ class NotificationLib
             'headings' => [
                 'en' => $data['title']
             ],
+            'priority' => 10,
             'android_channel_id' => env('ONESIGNAL_ANDROID_CHANNEL_ID', 'a1801355-6b87-4798-962f-bf9c4268d019')
         ];
 
@@ -87,23 +88,25 @@ class NotificationLib
         Log::info('Notification Onesignal: ' . json_encode(['user_type' => $user_type, 'user_ids' => $user_ids]));
 
         $filters = array();
-        if($user_type == 'driver') $lang = 'km';
-        foreach ($user_ids as $index => $user_id) {
-            $temp_filter = [
-                'field' => 'tag',
-                'key' => 'private',
-                'relation' => '=',
-                'value' => $user_type. ':' . $user_id . ':' . $lang,
-            ];
-
-            if ($index > 0) {
-                array_push($filters, ["operator" => "OR"]);
+        foreach (['en', 'km'] as $lang) {
+            foreach ($user_ids as $index => $user_id) {
+                $temp_filter = [
+                    'field' => 'tag',
+                    'key' => 'private',
+                    'relation' => '=',
+                    'value' => $user_type. ':' . $user_id . ':' . $lang,
+                ];
+    
+                if ($index > 0) {
+                    array_push($filters, ["operator" => "OR"]);
+                }
+    
+                array_push($filters, $temp_filter);
             }
-
-            array_push($filters, $temp_filter);
+            self::oneSignalSend($user_type, $filters, $data);
+            $filters = array();
+            $temp_filter = array();
         }
-
-        self::oneSignalSend($user_type, $filters, $data);
         
     }
 
