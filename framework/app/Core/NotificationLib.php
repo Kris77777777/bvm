@@ -87,22 +87,22 @@ class NotificationLib
         Log::info('Notification Onesignal: ' . json_encode(['user_type' => $user_type, 'user_ids' => $user_ids]));
 
         $filters = array();
-        if($user_type == 'driver') $lang = 'km';
-        foreach ($user_ids as $index => $user_id) {
-            $temp_filter = [
-                'field' => 'tag',
-                'key' => 'private',
-                'relation' => '=',
-                'value' => $user_type. ':' . $user_id . ':' . $lang,
-            ];
-
-            if ($index > 0) {
-                array_push($filters, ["operator" => "OR"]);
+        foreach (['en', 'km'] as $lang) {
+            foreach ($user_ids as $index => $user_id) {
+                $temp_filter = [
+                    'field' => 'tag',
+                    'key' => 'private',
+                    'relation' => '=',
+                    'value' => $user_type. ':' . $user_id . ':' . $lang,
+                ];
+    
+                if ($index > 0) {
+                    array_push($filters, ["operator" => "OR"]);
+                }
+    
+                array_push($filters, $temp_filter);
             }
-
-            array_push($filters, $temp_filter);
         }
-
         self::oneSignalSend($user_type, $filters, $data);
         
     }
