@@ -102,8 +102,10 @@ class NotificationLib
     
                 array_push($filters, $temp_filter);
             }
+            self::oneSignalSend($user_type, $filters, $data);
+            $filters = array();
+            $temp_filter = array();
         }
-        self::oneSignalSend($user_type, $filters, $data);
         
     }
 
