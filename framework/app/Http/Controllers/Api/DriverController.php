@@ -152,13 +152,18 @@ class DriverController extends ApiController
         if($driver_ids) {
             $data = [
                 'title' => [
-                    'kh' => config('notification.template.kh.30km_distance.title')
+                    'kh' => config('notification.template.kh.30km_distance.title'),
+                    'en' => config('notification.template.en.30km_distance.title')
                 ],
                 'message' => [
                     'kh' => replaceAttributes(config('notification.template.kh.30km_distance.content'), [
                         ':station_name' => $station->name,
                         ':delivery_id' => 'ID '.$delivery_id
-                    ])
+                    ]),
+                    'en' => replaceAttributes(config('notification.template.en.30km_distance.content'), [
+                        ':station_name' => $station->name,
+                        ':delivery_id' => 'ID '.$delivery_id
+                    ])                    
                 ]
             ];
 
