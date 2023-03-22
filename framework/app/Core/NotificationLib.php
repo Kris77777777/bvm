@@ -18,7 +18,7 @@ class NotificationLib
     protected $apiKey;
     protected $appUrl;
 
-    public static function oneSignalSend($user_type, $filters, $data)
+    public static function oneSignalSend($user_type, $filters, $data, $lang = 'en')
     {
         $notification = new NotificationLib;
         $notification->appUrl = config('broadcasting.onesignal.app_url');
@@ -35,13 +35,13 @@ class NotificationLib
             'filters' => $filters,
             'data' => $data,
             'contents' => [
-                'en' => $data['message']
+                'en' => ($lang == 'en')? $data['message']: $data['message_kh']
             ],
             'ios_badgeCount' => 1,
             'ios_badgeType' => 'Increase',
             'small_icon' => 'ic_noti_logo',
             'headings' => [
-                'en' => $data['title']
+                'en' => ($lang == 'en')? $data['title']: $data['title_kh']
             ],
             'priority' => 10,
             'android_channel_id' => env('ONESIGNAL_ANDROID_CHANNEL_ID', 'a1801355-6b87-4798-962f-bf9c4268d019')
@@ -103,7 +103,7 @@ class NotificationLib
     
                 array_push($filters, $temp_filter);
             }
-            self::oneSignalSend($user_type, $filters, $data);
+            self::oneSignalSend($user_type, $filters, $data, $lang);
             $filters = array();
             $temp_filter = array();
         }
@@ -164,6 +164,8 @@ class NotificationLib
 
         $notification_data['title'] = $notification->title_en ? $notification->title_en : $notification->title_kh;
         $notification_data['message'] = $notification->content_en ? $notification->content_en : $notification->content_kh;
+        $notification_data['title_kh'] = $notification->title_kh ? $notification->title_kh : $notification->title_en;
+        $notification_data['message_kh'] = $notification->content_kh ? $notification->content_kh : $notification->content_en;
 
         self::send($user_type, $user_ids, $notification_data);
     }
