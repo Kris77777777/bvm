@@ -19,8 +19,8 @@ return [
                 'content' => 'Delivery has been approved.',
             ],
             'confirm_delivery' => [
-                'title' => 'New Delivery Job',
-                'content' => 'You has been assigned on delivery ID :delivery_id.',
+                'title' => 'Mission Assigned!',
+                'content' => 'You are assigned to a delivery mission :delivery_id.',
             ],
             'start_delivery' => [
                 'title' => 'Start Delivery',
