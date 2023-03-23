@@ -596,10 +596,14 @@ class DeliveryController extends Controller
             if($user_ids) {
                 $data = [
                     'title' => [
-                        'kh' => config('notification.template.kh.confirm_delivery.title')
+                        'kh' => config('notification.template.kh.confirm_delivery.title'),
+                        'en' => config('notification.template.en.confirm_delivery.title')
                     ],
                     'message' => [
                         'kh' => replaceAttributes(config('notification.template.kh.confirm_delivery.content'), [
+                            ':delivery_id' => 'ID #'.$delivery->id
+                        ]),
+                        'en' => replaceAttributes(config('notification.template.en.confirm_delivery.content'), [
                             ':delivery_id' => 'ID #'.$delivery->id
                         ])
                     ]
