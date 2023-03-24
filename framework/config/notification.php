@@ -32,7 +32,7 @@ return [
             ],
             '30km_distance' => [
                 'title' => '30km to go!',
-                'content' => 'In 30km, you will reach your destination :station_name Station for Delivery Mission ID :delivery_id .',
+                'content' => 'In 30km, you will reach your destination :station_name Station for Delivery Mission :delivery_id .',
             ],
             'arrive_station' => [
                 'title' => 'Arrive Station',
