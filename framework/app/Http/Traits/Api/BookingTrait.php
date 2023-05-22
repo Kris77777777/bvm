@@ -17,8 +17,7 @@ trait BookingTrait
 
     public function scopeOwnerDriver($query)
     {
-        return $query->where('driver_id', auth()->user()->id)
-                    ->orWhere('second_driver_id', auth()->user()->id);
+        return $query->where('driver_id', auth()->user()->id);
     }
 
     public static function listCustomer($params)
