@@ -38,7 +38,8 @@ class Delivery extends Model
         'created_by',
         'updated_by',
         'approved_by',
-        'max_delivery_distance'
+        'max_delivery_distance',
+        'sent_driver_delivery_notice',
     ];
 
     /*

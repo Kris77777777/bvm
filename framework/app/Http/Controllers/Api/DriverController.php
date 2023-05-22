@@ -61,8 +61,10 @@ class DriverController extends ApiController
 
             $distance = $this->calculateDeliveryDistance($delivery->id, $driver->latitude, $driver->longitude);
 
-            if($distance && (float) $distance <= env('DRIVER_DISTANCE_END_KM', 32) && (float) $distance >= env('DRIVER_DISTANCE_START_KM', 30)) {
-                $this->sendNotificationForThirtyKm($delivery->id); 
+            if($distance && (float) $distance <= env('DRIVER_DISTANCE_KM', 30) && !$delivery->sent_driver_delivery_notice) {
+                $this->sendNotificationForThirtyKm($driver, $delivery->id); 
+                $delivery->sent_driver_delivery_notice = true;
+                $delivery->save();
             }
 
             DB::commit();
@@ -102,7 +104,7 @@ class DriverController extends ApiController
         return $distances ? min($distances) : 0;
     }
 
-    public function sendNotificationForThirtyKm($delivery_id = null)
+    public function sendNotificationForThirtyKm($driver, $delivery_id = null)
     {
         $station = Station::whereHas('orders', function($q) use ($delivery_id){
             return $q->where('delivery_id', $delivery_id)
@@ -115,13 +117,13 @@ class DriverController extends ApiController
             ]);
 
         DriverLogsModel::create([
-            'driver_id' => auth()->user()->id,
+            'driver_id' => $driver->id,
             'vehicle_id' => Delivery::find($delivery_id)->vehicle_id ?? null,
             'from_type_id' => $delivery_id,
             'from_type' => Delivery::class,
             'date' => Carbon::now(),
             'description' => replaceAttributes(config('driver_log.template.arrive_30km'), [
-                ':driver_name' => auth()->user()->name,
+                ':driver_name' => $driver->name,
                 ':station_name' => $station->name ?? '',
                 ':delivery_id' => $delivery_id
             ])
@@ -150,13 +152,18 @@ class DriverController extends ApiController
         if($driver_ids) {
             $data = [
                 'title' => [
-                    'kh' => config('notification.template.kh.30km_distance.title')
+                    'kh' => config('notification.template.kh.30km_distance.title'),
+                    'en' => config('notification.template.en.30km_distance.title')
                 ],
                 'message' => [
                     'kh' => replaceAttributes(config('notification.template.kh.30km_distance.content'), [
                         ':station_name' => $station->name,
-                        ':delivery_id' => 'ID '.$delivery_id
-                    ])
+                        ':delivery_id' => 'ID #'.$delivery_id
+                    ]),
+                    'en' => replaceAttributes(config('notification.template.en.30km_distance.content'), [
+                        ':station_name' => $station->name,
+                        ':delivery_id' => 'ID #'.$delivery_id
+                    ])                    
                 ]
             ];
 

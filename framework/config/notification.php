@@ -19,8 +19,8 @@ return [
                 'content' => 'Delivery has been approved.',
             ],
             'confirm_delivery' => [
-                'title' => 'New Delivery Job',
-                'content' => 'You has been assigned on delivery ID :delivery_id.',
+                'title' => 'Mission Assigned!',
+                'content' => 'You are assigned to a delivery mission :delivery_id.',
             ],
             'start_delivery' => [
                 'title' => 'Start Delivery',
@@ -31,8 +31,8 @@ return [
                 'content' => 'Delivery has been completed.',
             ],
             '30km_distance' => [
-                'title' => 'Remaining 30KM',
-                'content' => 'Remaining 30km will arrive the station :station_name on delivery :delivery_id .',
+                'title' => '30km to go!',
+                'content' => 'In 30km, you will reach your destination :station_name Station for Delivery Mission :delivery_id .',
             ],
             'arrive_station' => [
                 'title' => 'Arrive Station',
