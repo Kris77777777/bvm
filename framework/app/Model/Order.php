@@ -113,7 +113,8 @@ class Order extends Model
     public function scopeOwnerDriver($q)
     {
         return $q->whereHas('delivery', function($q) {
-            $q->where('driver_id', auth()->user()->id);
+            $q->where('driver_id', auth()->user()->id)
+            ->orWhere('second_driver_id', auth()->user()->id);
         });
     }
 
