@@ -12,7 +12,8 @@ trait DeliveryTrait
     {
         return $query->whereHas('vehicle', function ($q) {
             $q->whereHas('driver', function ($q) {
-                $q->where('driver_id', auth()->user()->id);
+                $q->where('driver_id', auth()->user()->id)
+                ->orWhere('second_driver_id', auth()->user()->id);;
             });
         });
     }
