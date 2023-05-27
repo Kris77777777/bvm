@@ -15,11 +15,13 @@ class DriverListNotificationResource extends JsonResource
      */
     public function toArray($request)
     {
+        $title = app()->getLocale() == 'km' ? ($this->notification->title_kh ? $this->notification->title_kh : $this->notification->title_en) : ($this->notification->title_en ? $this->notification->title_en : $this->notification->title_kh);
+        $content = app()->getLocale() == 'km' ? ($this->notification->content_kh ? $this->notification->content_kh : $this->notification->content_en) : ($this->notification->content_en ? $this->notification->content_en : $this->notification->content_kh);
         return [
             'id' => $this->not_id,
             'read' => !!$this->read,
-            'title' => $this->notification->title_kh,
-            'content' => $this->notification->content_kh,
+            'title' => $title,
+            'content' => $content,
             'type' => $this->notification->type,
             'status' => $this->notification->delivery ? $this->notification->delivery->status : '',
             'type_id' => $this->notification->type_id,
