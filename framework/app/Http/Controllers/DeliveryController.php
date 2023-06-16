@@ -19,6 +19,7 @@ use App\Model\CanceledDelivery;
 use App\Model\NotificationUser;
 use App\Model\ProductInventoryTracking;
 use App\Http\Requests\DeliveryStoreRequest;
+use App\Model\Issue;
 use Illuminate\Support\Facades\DB;
 
 class DeliveryController extends Controller
@@ -389,6 +390,8 @@ class DeliveryController extends Controller
                             ->get();
 
         NotificationUser::read('delivery', $data->id);
+        $issue = Issue::all()->where('from_id',$id);
+
 
         return view('delivery.edit', compact(
                 'data', 
@@ -402,7 +405,8 @@ class DeliveryController extends Controller
                 'trip_issues',
                 'products',
                 'bookings',
-                'drivers'));
+                'drivers',
+                'issue'));
     }
 
     public function update($id, DeliveryStoreRequest $request)

@@ -99,7 +99,7 @@
                             <nav>
                                 <div class="nav nav-tabs" id="nav-tab" role="tablist">
                                     <a class="nav-link nav-text active" id="nav-info-tab" data-toggle="tab" href="#nav-info" role="tab" aria-controls="nav-info" aria-selected="false">@lang('fleet.general_info')</a>
-                                    <a class="nav-link nav-text" id="nav-trip-issue-tab" data-toggle="tab" href="#nav-trip-issue" role="tab" aria-controls="nav-trip-issue" aria-selected="false">@lang('fleet.trip_issue') (<span class="text-danger">{{ count($data->issues) }}</span>)</a>
+                                    <a class="nav-link nav-text" id="nav-trip-issue-tab" data-toggle="tab" href="#nav-trip-issue" role="tab" aria-controls="nav-trip-issue" aria-selected="false">@lang('fleet.trip_issue') (<span class="text-danger">{{ count($issue) }}</span>)</a>
                                 </div>
                             </nav>
 
@@ -188,12 +188,12 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @forelse($data->issues as $issue)
+                                                        @forelse($issue as $item)
                                                         <tr>
-                                                            <td>{{ $issue->trip_issue->name ?? '' }}</td>
-                                                            <td>{{ $issue->note ?? '' }}</td>
-                                                            <td>{{ formatDateTime($issue->created_at) ?? '' }}</td>
-                                                            <td>{{ $issue->user->name ?? '' }}</td>
+                                                            <td>{{ $item->trip_issue->name ?? '' }}</td>
+                                                            <td>{{ $item->note ?? '' }}</td>
+                                                            <td>{{ formatDateTime($item->created_at) ?? '' }}</td>
+                                                            <td>{{ $item->user->name ?? '' }}</td>
                                                         </tr>
                                                         @empty
                                                         <tr>
