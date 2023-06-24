@@ -34,6 +34,7 @@ class ShowDeliveryStationResource extends JsonResource
         $finish_date = $orders->unique('finish_date')->pluck('finish_date')->toArray();
         $arrive_thirty_km_date = $orders->unique('arrive_thirty_km_date')->pluck('arrive_thirty_km_date')->toArray();
         $station_status = $orders->unique('status')->pluck('status')->toArray();
+        $customer_name = $station ? (app()->getLocale() == 'km' ? $station->customer->name_kh : $station->customer->name) : '';
 
         return [
             'delivery_id' => (int) $this->id,
@@ -41,7 +42,7 @@ class ShowDeliveryStationResource extends JsonResource
             'station_id' => $this->station_id ?? '',
             'station_status' => implode('', $station_status) ?? '',
             'station' => $station ? $station->name : '',
-            'customer' => $station ? $station->customer->name : '',
+            'customer' => $customer_name,
             'phone_number' => $station ? $station->customer->phone_number : '',
             'total_amount' => numeric_format(collect(json_decode(json_encode($orders)))->sum('amount')) ?? 0,
             'start_date' => $start_date ? DateLib::convertDatetoString(implode('', $start_date), 'd-m-y h:i') : '',
