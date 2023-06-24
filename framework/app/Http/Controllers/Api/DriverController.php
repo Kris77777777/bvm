@@ -16,6 +16,7 @@ use App\Model\DriverLogsModel;
 use App\Http\Resources\Order\OrderListResource;
 use App\Http\Resources\Driver\DriverMobileResource;
 use App\Http\Requests\Api\Driver\Profile\DriverUpdateLocationRequest;
+use Illuminate\Support\Facades\Log;
 
 class DriverController extends ApiController
 {
@@ -51,9 +52,9 @@ class DriverController extends ApiController
             DB::BeginTransaction();
             $driver_id = request()->header('Driver-Id');
             $driver = Driver::find($driver_id);
-            $delivery = Delivery::where('driver_id', $driver_id)->whereStatus(config('delivery.status.start_delivery'))->first();
-
-            if(!$driver || !$delivery) {
+            $delivery = Delivery::where('driver_id', $driver_id)->orWhere('second_driver_id', $driver_id)->whereStatus(config('delivery.status.start_delivery'))->first();            
+            $drivers = array($delivery->driver_id, $delivery->second_driver_id);
+            if(!$drivers || !$delivery) {
                 return $this->fail('Driver not found');
             }
 
@@ -62,7 +63,7 @@ class DriverController extends ApiController
             $distance = $this->calculateDeliveryDistance($delivery->id, $driver->latitude, $driver->longitude);
 
             if($distance && (float) $distance <= env('DRIVER_DISTANCE_KM', 30) && !$delivery->sent_driver_delivery_notice) {
-                $this->sendNotificationForThirtyKm($driver, $delivery->id); 
+                $this->sendNotificationForThirtyKm($drivers, $delivery->id);
                 $delivery->sent_driver_delivery_notice = true;
                 $delivery->save();
             }
@@ -148,7 +149,11 @@ class DriverController extends ApiController
         }
 
         //Send to driver
-        $driver_ids = array(request()->header('Driver-Id'));
+
+        // $driver_ids = array(request()->header('Driver-Id'));
+        $delivery = Delivery::all();
+        $driver_ids = array($delivery->driver_id, $delivery->second_driver_id);
+        Log::info($driver_ids);
         if($driver_ids) {
             $data = [
                 'title' => [
