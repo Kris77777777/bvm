@@ -52,18 +52,17 @@ class DriverController extends ApiController
             DB::BeginTransaction();
             $driver_id = request()->header('Driver-Id');
             $driver = Driver::find($driver_id);
-            $delivery = Delivery::where('driver_id', $driver_id)->orWhere('second_driver_id', $driver_id)->whereStatus(config('delivery.status.start_delivery'))->first();            
-            $drivers = array($delivery->driver_id, $delivery->second_driver_id);
-            if(!$drivers || !$delivery) {
+            $delivery = Delivery::where('driver_id', $driver_id)->whereStatus(config('delivery.status.start_delivery'))->first();            
+            if(!$driver || !$delivery) {
                 return $this->fail('Driver not found');
             }
 
             $driver->update($request->only('latitude', 'longitude'));
 
             $distance = $this->calculateDeliveryDistance($delivery->id, $driver->latitude, $driver->longitude);
-
+            
             if($distance && (float) $distance <= env('DRIVER_DISTANCE_KM', 30) && !$delivery->sent_driver_delivery_notice) {
-                $this->sendNotificationForThirtyKm($drivers, $delivery->id);
+                $this->sendNotificationForThirtyKm($driver, $delivery->id);
                 $delivery->sent_driver_delivery_notice = true;
                 $delivery->save();
             }
