@@ -148,9 +148,10 @@
                 class="form-control"
                 data-vv-as="Additional Kilometer"
                 v-model="data.additional_km"
-                name="additional_km">
-
-        <span class="text-danger"> @{{errors.first('additional_km')}} </span>
+                name="additional_km"
+                v-validate="'required'">
+        
+        <span class="text-danger" v-if="errors.first('additional_km')"> The field must be 0 default if no additional kilometer to be added. </span>
     </div>
     
     <div class="col-md-6">
